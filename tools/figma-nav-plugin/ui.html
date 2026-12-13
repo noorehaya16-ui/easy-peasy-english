@@ -1,0 +1,31 @@
+<style>
+  body { font: 12px sans-serif; margin: 12px; }
+  h3 { margin: 8px 0 4px; }
+  textarea { width: 100%; height: 150px; font: 11px monospace; box-sizing: border-box; }
+  button { margin: 4px 4px 4px 0; padding: 6px 10px; }
+  #status { color: #555; margin: 4px 0; }
+</style>
+<h3>Step 1 — Audit (read only)</h3>
+<button id="audit">Run audit</button><button id="dl" disabled>Download epe-audit.json</button>
+<div id="status"></div>
+<textarea id="out" readonly placeholder="Audit result appears here"></textarea>
+<h3>Step 2 — Apply navigation plan</h3>
+<textarea id="plan" placeholder="Paste epe-plan.json here"></textarea>
+<button id="dry">Dry run</button><button id="apply">Apply</button>
+<textarea id="log" readonly placeholder="Log"></textarea>
+<script>
+  const $ = id => document.getElementById(id);
+  $('audit').onclick = () => { $('status').textContent = 'Auditing…'; parent.postMessage({ pluginMessage: { type: 'audit' } }, '*'); };
+  $('dl').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([$('out').value], { type: 'application/json' }));
+    a.download = 'epe-audit.json'; a.click();
+  };
+  $('dry').onclick = () => parent.postMessage({ pluginMessage: { type: 'apply', plan: $('plan').value, dryRun: true } }, '*');
+  $('apply').onclick = () => parent.postMessage({ pluginMessage: { type: 'apply', plan: $('plan').value, dryRun: false } }, '*');
+  onmessage = e => {
+    const m = e.data.pluginMessage;
+    if (m.type === 'audit') { $('out').value = m.json; $('status').textContent = m.summary; $('dl').disabled = false; }
+    if (m.type === 'log') $('log').value = m.text;
+  };
+</script>

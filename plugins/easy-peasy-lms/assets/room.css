@@ -1,0 +1,87 @@
+/* Easy Peasy Live Class Room (logo colours: #682872 purple, #bc3265 pink) */
+.epe-room { --rp: #682872; --rk: #bc3265; --rd: #1c1124; }
+.epe-room svg { width: 22px; height: 22px; display: block; }
+.epe-room-title { font-size: 22px; margin: 0 0 12px; color: var(--rp); }
+.epe-room video { background: #2a1a33; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+.epe-room-lobby { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; background: #fff; border: 2px solid #eadcec; border-radius: 20px; padding: 18px; }
+.epe-room-preview { position: relative; aspect-ratio: 4 / 3; }
+.epe-room-nocam { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; }
+.epe-room-lobby-side h3 { margin: 0 0 6px; color: var(--rp); }
+.epe-room-status { font-weight: 700; color: #15803d; }
+.epe-room-status.is-bad { color: #b91c1c; }
+.epe-room-check { display: flex; gap: 8px; align-items: center; font-weight: 700; margin: 10px 0; color: inherit !important; }
+.epe-room .epe-btn { background: var(--rp); border-color: var(--rp); }
+.epe-room .epe-btn.epe-btn-live { background: var(--rk); border-color: var(--rk); }
+.epe-room-backup { font-size: 14px; margin-top: 12px; }
+
+/* teacher */
+.epe-room-t, .epe-room-s { position: relative; background: var(--rd); border-radius: 20px; padding: 10px; color: #fff; }
+.epe-room-stage { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 10px; }
+.epe-room-me { position: relative; aspect-ratio: 16 / 9; }
+.epe-room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; align-content: start; }
+.epe-room-tile { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; outline: 3px solid transparent; }
+.epe-room-tile.is-spot { outline-color: var(--rk); }
+.epe-room-tile.has-hand { outline-color: #f59e0b; }
+.epe-room-tile[data-state="failed"] video, .epe-room-tile[data-state="disconnected"] video, .epe-room-tile[data-state="new"] video, .epe-room-tile[data-state="connecting"] video { opacity: .35; }
+.epe-room-name { position: absolute; left: 6px; bottom: 6px; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; max-width: 80%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.epe-room-flags { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; }
+.epe-room-flags b { background: rgba(0,0,0,.6); border-radius: 99px; padding: 3px; color: #fff; }
+.epe-room-flags b.is-hand { background: #f59e0b; }
+.epe-room-flags svg { width: 16px; height: 16px; }
+.epe-room-tools { position: absolute; top: 6px; left: 6px; display: none; gap: 4px; flex-direction: column; }
+.epe-room-tile:hover .epe-room-tools, .epe-room-tile:focus-within .epe-room-tools { display: flex; }
+.epe-room-tools button { display: flex; align-items: center; gap: 4px; background: rgba(255,255,255,.92); color: var(--rp); border: 0; border-radius: 99px; font-size: 12px; font-weight: 800; padding: 3px 9px 3px 5px; cursor: pointer; }
+.epe-room-tools svg { width: 14px; height: 14px; }
+.epe-room-wait { font-size: 13px; color: #e9d8ee; margin: 8px 4px; }
+
+/* student */
+.epe-room-main { position: relative; aspect-ratio: 16 / 9; max-height: 72vh; margin: 0 auto; }
+.epe-room-main > video { object-fit: contain; background: #000; }
+.epe-room-connect { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; text-align: center; padding: 20px; font-weight: 700; background: rgba(28,17,36,.8); border-radius: 14px; }
+.epe-room-connect a { color: #f9c7d9; }
+.epe-room-connect[hidden], .epe-room-spot[hidden], .epe-room-onstage[hidden] { display: none; }
+.epe-room-spot { position: absolute; right: 10px; top: 10px; width: 26%; aspect-ratio: 4 / 3; border: 3px solid var(--rk); border-radius: 16px; }
+.epe-room-self { position: absolute; right: 10px; bottom: 10px; width: 18%; min-width: 90px; aspect-ratio: 4 / 3; border: 2px solid #fff; border-radius: 14px; }
+.epe-room-self video { transform: scaleX(-1); }
+.epe-room-onstage { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); background: var(--rk); padding: 4px 12px; border-radius: 99px; font-weight: 800; font-size: 13px; }
+
+/* buttons */
+.epe-room-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.epe-room-b { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 70px; padding: 8px 10px; border: 0; border-radius: 14px; background: #3b2448; color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; position: relative; }
+.epe-room-b:hover { background: #4d2f5d; }
+.epe-room-b.is-off { background: #7f1d1d; }
+.epe-room-b.is-on { background: var(--rk); }
+.epe-room-b.is-rec { background: #b91c1c; animation: epeRecBlink 1.6s infinite; }
+.epe-room-b.is-end { background: var(--rk); }
+.epe-room-b.has-new::after { content: ''; position: absolute; top: 6px; right: 14px; width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; }
+@keyframes epeRecBlink { 50% { background: #7f1d1d; } }
+
+/* chat */
+.epe-room-chat { position: absolute; right: 10px; bottom: 84px; width: min(340px, calc(100% - 20px)); background: #fff; color: #1f1534; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.35); padding: 10px; z-index: 5; }
+.epe-room-chat[hidden] { display: none; }
+.epe-room-msgs { max-height: 260px; overflow: auto; font-size: 14px; }
+.epe-room-msgs p { margin: 0 0 6px; word-wrap: break-word; }
+.epe-room-chat form { display: flex; gap: 6px; }
+.epe-room-chat input { flex: 1; min-width: 0; padding: 8px; border: 2px solid #eadcec; border-radius: 10px; }
+.epe-room-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--rp); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; z-index: 99999; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+.epe-room-end { background: #fff; color: #1f1534; border-radius: 16px; padding: 30px; text-align: center; }
+.epe-room-end h3 { color: var(--rp); }
+
+@media (max-width: 760px) {
+	.epe-room-lobby, .epe-room-stage { grid-template-columns: 1fr; }
+	.epe-room-main { aspect-ratio: 3 / 4; }
+	.epe-room-spot { width: 34%; }
+	.epe-room-self { width: 28%; }
+	.epe-room-b { min-width: 58px; padding: 8px 6px; }
+}
+
+/* keep theme / Elementor button styles out of the room */
+.epe-room.epe-room button { text-transform: none; letter-spacing: normal; box-shadow: none; line-height: 1.2; min-height: 0; width: auto; }
+.epe-room.epe-room button.epe-room-b { padding: 8px 10px; border-radius: 14px; background: #3b2448; color: #fff; font-size: 12px; font-weight: 700; border: 0; min-width: 70px; }
+.epe-room.epe-room button.epe-room-b:hover, .epe-room.epe-room button.epe-room-b:focus { background: #4d2f5d; color: #fff; }
+.epe-room.epe-room button.epe-room-b.is-off { background: #7f1d1d; }
+.epe-room.epe-room button.epe-room-b.is-on, .epe-room.epe-room button.epe-room-b.is-end { background: #bc3265; }
+.epe-room.epe-room button.epe-room-b.is-rec { background: #b91c1c; }
+.epe-room.epe-room .epe-room-tools button { background: rgba(255,255,255,.92); color: #682872; padding: 3px 9px 3px 5px; border-radius: 99px; font-size: 12px; border: 0; }
+.epe-room.epe-room .epe-room-chat button { padding: 8px 12px; border-radius: 10px; background: #682872; color: #fff; border: 0; }
+@media (max-width: 760px) { .epe-room.epe-room button.epe-room-b { min-width: 56px; padding: 7px 6px; font-size: 11px; } }

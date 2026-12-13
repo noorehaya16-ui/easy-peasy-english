@@ -1,0 +1,41 @@
+# Easy Peasy English LMS — WordPress plugin
+
+## Install
+1. WordPress admin → Plugins → Add New → Upload Plugin → choose `easy-peasy-lms.zip` → Install → Activate.
+2. Two pages are created automatically:
+   - **/lms-login/** — login for students, parents and teachers
+   - **/learning-portal/** — the portal (each person sees their own dashboard)
+3. Add "LMS Login" to your website menu (Appearance → Menus / Editor → Navigation).
+4. Open **/learning-portal/** while logged in as the WordPress admin to reach the Admin Dashboard
+   (or WordPress admin → "Easy Peasy LMS" → Open the LMS Admin Dashboard).
+
+## First setup (in this order)
+1. Teachers tab → add teachers.
+2. Groups tab → create class groups (name, level, teacher, time, days, Google Meet link).
+3. Parents tab → add parents.
+4. Students tab → add students (level, group, parent, start date, expiry date).
+5. Lessons tab → add lessons to the library (text/HTML, YouTube link, PDF, audio, video, HTML lesson file).
+6. Tick lessons → "Unlock for students" to release them to a group or one student (optionally from a future date).
+
+## Who sees what
+- **Admin**: everything — students, teachers, parents, groups, full library, all homework, reports, renewals.
+- **Teacher**: only their own groups and students; the full course library; release lessons, assign homework,
+  review homework and give written + video/audio feedback.
+- **Student**: only lessons released to them, their homework, feedback and progress.
+- **Parent**: only their own children — lessons, homework submitted/pending, feedback, progress.
+
+## Access expiry
+After a student's expiry date, lessons and homework close but the student can still log in and see old
+homework, feedback and progress. Parents still see the history. To renew, edit the student and set a new expiry date.
+
+## Privacy
+Homework videos, files and lesson files are stored in `wp-content/uploads/epe-private/` and are only served
+through a permission check. That folder is blocked with `.htaccess` (works on Hostinger/LiteSpeed and Apache).
+If the site ever runs on Nginx, ask the host to deny direct access to `/wp-content/uploads/epe-private/`.
+
+## Video homework size
+Phone videos can be large. The upload limit is set by the hosting (shown on the homework form).
+On Hostinger: hPanel → Advanced → PHP Configuration → raise `upload_max_filesize` and `post_max_size` (e.g. 256M).
+
+## Not in this version (next phases)
+Quizzes, learning games, listening activities as separate modules, attendance, and email/WhatsApp notifications.

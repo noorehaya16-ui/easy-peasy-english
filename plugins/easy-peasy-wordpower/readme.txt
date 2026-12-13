@@ -1,0 +1,21 @@
+=== Easy Peasy WordPower ===
+Stable tag: 0.1.0
+Requires PHP: 7.4
+License: GPLv2 or later
+
+Learn English words. Adults: batches of 100 words, most common first (A1 to C1), and topic packs.
+Kids: a word map with stations, games and stars. "I know it" / "Teach me" on every word,
+practice, tests with marks, review after 1, 3 and 7 days, and a report.
+
+Page: /wordpower (made on activation) with the shortcode [easy_peasy_wordpower].
+Free sign-up: batches 1-5, free packs, first 5 kids stations. Course students, teachers and admins: everything.
+New words: POST /wp-json/epw/v1/import {"words":[{track,word,pos,meaning,urdu,example,batch,packs[],station}]} (admins).
+
+Updates: upload "easy-peasy-wordpower-vX.Y.Z.zip" to Media as an admin; WordPress shows "Update now".
+
+Word order uses wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq), data under CC BY-SA 4.0.
+Meanings, Urdu and examples are written by Easy Peasy English.
+
+== Changelog ==
+= 0.1.0 =
+* First version: adults batches 1-2 (200 words), 3 topic packs, kids Starter Garden stations 1-5 (50 words).

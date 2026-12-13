@@ -1,0 +1,85 @@
+/* Easy Peasy Mascot. All rules are scoped to #epe-pz so the rest of the site is not changed. */
+#epe-pz{--p:#682872;--k:#bc3265;--pd:#4a1c52;--kd:#8c2149;--bg:#fff6f9;--ink:#2a1030;--mute:#6b5170}
+#epe-pz,#epe-pz *{box-sizing:border-box;min-width:0}
+#epe-pz{background:var(--bg);color:var(--ink);text-align:left;font-size:16px;line-height:1.55;font-family:inherit;overflow-x:clip}
+#epe-pz .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+#epe-pz .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding:36px 20px 48px}
+#epe-pz h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:0 0 16px;color:var(--p);font-weight:800}
+#epe-pz h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 8px;color:var(--p)}
+#epe-pz .lead{font-size:17px;color:var(--mute);max-width:34em;margin:0 0 26px}
+#epe-pz .btns{display:flex;gap:12px;flex-wrap:wrap}
+#epe-pz .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;font-family:inherit;text-decoration:none;border:2px solid var(--k);cursor:pointer;transition:transform .3s,box-shadow .3s}
+#epe-pz .btn.pri{background:var(--k);color:#fff}
+#epe-pz .btn.pri:hover{background:var(--kd);border-color:var(--kd)}
+#epe-pz .btn.sec{background:#fff;color:var(--p);border-color:var(--p)}
+#epe-pz .btn:focus-visible,#epe-pz .ctl button:focus-visible{outline:3px solid #f5a9c6;outline-offset:3px}
+#epe-pz .stage{position:relative;aspect-ratio:1/1;max-height:76vh;width:100%;border-radius:28px;background:radial-gradient(circle at 50% 42%,#fff 0,#fde4ee 55%,#f7cfe0 100%)}
+#epe-pz .ctl{position:absolute;left:12px;right:12px;bottom:14px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:60}
+#epe-pz .ctl button{min-height:46px;border-radius:999px;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer;border:0}
+#epe-pz .play{background:var(--p);color:#fff;padding:0 18px;display:inline-flex;gap:8px;align-items:center}
+#epe-pz .play.alt{background:var(--k)}
+#epe-pz .play svg{width:16px;height:16px;fill:#fff}
+#epe-pz .seg{display:inline-flex;background:#fff;border-radius:999px;padding:4px;box-shadow:0 2px 10px rgba(104,40,114,.15)}
+#epe-pz .seg button{background:transparent;color:var(--p);padding:0 14px;min-height:38px}
+#epe-pz .seg button[aria-pressed=true]{background:var(--k);color:#fff}
+#epe-pz .ur{font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;font-size:15px;line-height:1}
+#epe-pz .sec2{padding:56px 0}
+#epe-pz .sub{color:var(--mute);margin:0 0 26px}
+#epe-pz .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+#epe-pz .card{background:#fff;border-radius:22px;padding:24px;border:2px solid #f3dbe6;transition:box-shadow .3s,border-color .3s,transform .3s}
+#epe-pz .card i{display:inline-block;vertical-align:top;font-size:20px!important;width:52px;height:52px;border-radius:16px;margin-bottom:14px;font-weight:800;font-size:24px;line-height:52px;font-family:inherit;font-style:normal;text-align:center;color:#fff;background:var(--p)}
+#epe-pz .card:nth-child(even) i{background:var(--k)}
+#epe-pz .card b{display:block;font-size:20px;color:var(--p);margin-bottom:6px}
+#epe-pz .card p{margin:0 0 14px;color:var(--mute);font-size:15px}
+#epe-pz .card a{font-weight:700;color:var(--k);text-decoration:none}
+#epe-pz .hl{border-color:var(--k)!important;box-shadow:0 0 0 6px rgba(188,50,101,.2),0 14px 34px rgba(104,40,114,.18)!important;transform:translateY(-4px)}
+#epe-pz .btn.hl{transform:scale(1.06)}
+#epe-pz .pill{display:inline-block;background:#fff;border:2px solid #f3dbe6;border-radius:999px;padding:10px 18px;color:var(--pd);margin:0 0 24px;transition:box-shadow .3s,border-color .3s,transform .3s}
+#epe-pz .pill b{color:var(--k)}
+#epe-pz .tag{float:right;background:#fde4ee;color:var(--k);font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px;margin-top:4px}
+#epe-pz .prac{background:#fbe9f1;padding-top:48px}
+#epe-pz h3{font-size:22px;color:var(--pd);margin:26px 0 14px}
+#epe-pz .card .tag{float:none;display:inline-block;margin:0 0 10px 10px;vertical-align:top}
+#epe-pz .cta{background:var(--p);color:#fff;padding:56px 0;text-align:center}
+#epe-pz .cta h2{color:#fff}
+#epe-pz .cta p{color:#f3e6f6;margin:0 0 22px}
+#epe-pz-c{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
+#epe-pz-bub{position:fixed;left:0;top:0;z-index:65;max-width:min(300px,80vw);background:#fff;color:var(--pd);border-radius:18px;padding:10px 14px;font-size:15px;line-height:1.45;text-align:center;box-shadow:0 8px 26px rgba(104,40,114,.22);pointer-events:none}
+#epe-pz-bub:after{content:"";position:absolute;left:var(--tail,50%);bottom:-8px;width:16px;height:16px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:3px}
+#epe-pz-bub.below:after{bottom:auto;top:-8px}
+#epe-pz-bub span.on{color:var(--k);font-weight:700}
+#epe-pz-bub small{color:var(--mute);font-size:13px}
+@media(max-width:900px){
+  #epe-pz .hero{grid-template-columns:minmax(0,1fr);padding-top:24px}
+  #epe-pz .stage{aspect-ratio:4/5;max-height:none}
+  #epe-pz .ctl button{font-size:14px}
+  #epe-pz .play{padding:0 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  #epe-pz .card,#epe-pz .btn{transition:none}
+  #epe-pz .hl,#epe-pz .btn.hl{transform:none}
+}
+#epe-pz .card p.hook{font-weight:700;color:#bc3265;margin:.35em 0 .2em}
+#epe-pz a{color:inherit}
+#epe-pz .card a{color:var(--k)}
+#epe-pz .btn.pri,#epe-pz .btn.pri:hover,#epe-pz .btn.pri:focus{color:#fff}
+#epe-pz .btn.sec:hover,#epe-pz .btn.sec:focus{background:#fff;color:var(--p)}
+#epe-pz .play:hover,#epe-pz .play:focus{background:var(--p);color:#fff}
+#epe-pz .play.alt:hover,#epe-pz .play.alt:focus{background:var(--k);color:#fff}
+#epe-pz .seg button:hover,#epe-pz .seg button:focus{background:transparent;color:var(--p)}
+#epe-pz .seg button[aria-pressed=true]:hover,#epe-pz .seg button[aria-pressed=true]:focus{background:var(--k);color:#fff}
+#epe-pz .ctl button{padding-top:0;padding-bottom:0;line-height:1;text-transform:none;letter-spacing:normal}
+#epe-pz h1,#epe-pz h2,#epe-pz h3{text-transform:none;letter-spacing:normal}
+#epe-pz .wrap{width:100%}
+#epe-pz .cta{margin-bottom:0}
+#epe-pz .card b,#epe-pz .pill b{font-weight:700}
+#epe-pz h1,#epe-pz h2{font-weight:800}
+/* When the page column is narrow (for example a boxed Elementor section), stack the hero like on a phone. */
+#epe-pz{container-type:inline-size}
+@container (max-width:900px){
+  #epe-pz .hero{grid-template-columns:minmax(0,1fr);padding-top:24px}
+  #epe-pz .stage{aspect-ratio:4/5;max-height:none}
+  #epe-pz .ctl button{font-size:14px}
+  #epe-pz .play{padding:0 14px}
+}
+@container (min-width:901px){#epe-pz #epe-pz-courses .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}

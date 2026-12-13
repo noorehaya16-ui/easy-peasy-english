@@ -1,0 +1,35 @@
+# Kaam Ki List
+
+Last updated: 13 December 2026. Claude updates this file after every piece of work.
+
+## Aap Ke Zimme (Owner)
+- [ ] **Plugins upload karein** (Plugins → Add New → Upload Plugin). Upload ke baad Claude live site par check karega.
+  - [ ] easy-peasy-lms **v1.8.3** (live: 1.8.2), jis mein live class room, recordings aur library numbering fix hai
+  - [ ] easy-peasy-games **v1.2.0** (live: 1.1.0)
+  - [ ] easy-peasy-wordpower **v0.1.0** (new)
+  - [ ] easy-peasy-mascot **v0.1.0** (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
+- [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
+- [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
+
+## Mascot (Peasy)
+- [x] 3D Peasy, welcome awaz (Urdu aur English), guided tour, tap karne par bolna, link dabane par chup hona
+- [x] Course cards par hooks (speaking par zor, creative writing), Title Case, Book A Trial Class button
+- [x] Chhoti tour awaz (64 second), plugin v0.1.0
+- [ ] Live site par test, jab owner plugin upload kar de
+- [ ] Har course page par Peasy us course ki outline samjhaye. Har page ki script pehle owner ko dikhani hai.
+- [ ] Welcome awaz (Suniye) nayi baaton ke mutabiq dobara banani hai (trial class, speaking). ElevenLabs credits January mein bharenge.
+
+## LMS
+- [ ] Live class room ko asli teacher, asli phones aur Pakistani mobile data par test karna
+- [ ] TURN server (agar students connect na ho sakein)
+- [ ] Baqi levels ke lessons ki tasveerein
+- [ ] Pre A1 units 21–30 ki illustrations
+
+## Games
+- [ ] True/False games 4078 aur 4172 mein reasons daalne hain
+
+## WordPower
+- [ ] Upload ke baad check karna ke rozana ke word batches theek se add ho rahe hain
+
+## Blogs
+- Rozana ek storytelling draft khud banta hai. Owner parh kar khud Publish karti hain.
