@@ -2,7 +2,10 @@
 /**
  * Admin-only REST endpoints so the daily lesson writer can add lessons to the library.
  * Lessons added here are NOT shown to students until a teacher releases them to a group.
- * POST /lessons/<id> changes only the picture, title, description, content or order of a lesson. There is no delete endpoint.
+ * GET /lessons/<id> reads one lesson in full (content, quiz or game lines, words, games).
+ * POST /lessons/<id> changes only the fields it is sent (picture, title, description, content, order, or the
+ * quiz or game lines), and writes only those that are really different. "dry_run": true shows what would
+ * change without changing anything. There is no delete endpoint.
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -75,31 +78,75 @@ add_action( 'rest_api_init', function () {
 	) );
 
 	register_rest_route( 'epe/v1', '/lessons/(?P<id>\d+)', array(
-		'methods'             => 'POST',
-		'permission_callback' => $can,
-		'callback'            => function ( WP_REST_Request $r ) {
-			global $wpdb;
-			$l = epe_get_lesson( (int) $r['id'] );
-			if ( ! $l ) return new WP_Error( 'epe_404', 'Lesson not found.', array( 'status' => 404 ) );
-			$p   = (array) $r->get_json_params();
-			$set = array();
-			if ( array_key_exists( 'image', $p ) ) $set['image'] = epe_rest_image_url( $p['image'] );
-			if ( array_key_exists( 'image_credit', $p ) ) $set['image_credit'] = sanitize_text_field( (string) $p['image_credit'] );
-			if ( isset( $p['description'] ) ) $set['description'] = sanitize_textarea_field( (string) $p['description'] );
-			if ( isset( $p['content'] ) ) $set['content'] = wp_kses( (string) $p['content'], epe_lesson_kses() );
-			if ( isset( $p['sort_order'] ) ) $set['sort_order'] = (int) $p['sort_order'];
-			if ( isset( $p['title'] ) ) {
-				$t = sanitize_text_field( (string) $p['title'] );
-				if ( '' === $t ) return new WP_Error( 'epe_bad_lesson', 'The title cannot be empty.', array( 'status' => 400 ) );
-				$dupe = $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'lessons' ) . ' WHERE level = %s AND title = %s AND id <> %d', $l->level, $t, $l->id ) );
-				if ( $dupe ) return new WP_Error( 'epe_dupe_lesson', 'Another lesson in this level has this title (id ' . $dupe . ').', array( 'status' => 409 ) );
-				$set['title'] = $t;
-			}
-			if ( ! $set ) return new WP_Error( 'epe_nothing', 'Nothing to change.', array( 'status' => 400 ) );
-			$wpdb->update( epe_table( 'lessons' ), $set, array( 'id' => $l->id ) );
-			$l = epe_get_lesson( $l->id );
-			return array( 'id' => (int) $l->id, 'title' => $l->title, 'image' => $l->image, 'label' => epe_lesson_label( $l ) );
-		},
+		array(
+			'methods'             => 'GET',
+			'permission_callback' => $can,
+			'callback'            => function ( WP_REST_Request $r ) {
+				$l = epe_get_lesson( (int) $r['id'] );
+				if ( ! $l ) return new WP_Error( 'epe_404', 'Lesson not found.', array( 'status' => 404 ) );
+				$json = function ( $v ) { $d = $v ? json_decode( $v, true ) : null; return is_array( $d ) ? $d : null; };
+				return array(
+					'id' => (int) $l->id, 'level' => $l->level, 'topic' => $l->topic, 'title' => $l->title, 'kind' => $l->kind,
+					'ext_id' => $l->ext_id, 'description' => (string) $l->description, 'content' => (string) $l->content,
+					'activity' => (string) $l->activity, 'image' => $l->image, 'image_credit' => $l->image_credit,
+					'sort_order' => (int) $l->sort_order, 'pattern' => $l->pattern,
+					'words' => $json( $l->words ), 'games' => $json( $l->games ), 'plan' => $json( $l->plan ),
+					'created_at' => $l->created_at,
+				);
+			},
+		),
+		array(
+			'methods'             => 'POST',
+			'permission_callback' => $can,
+			'callback'            => function ( WP_REST_Request $r ) {
+				global $wpdb;
+				$l = epe_get_lesson( (int) $r['id'] );
+				if ( ! $l ) return new WP_Error( 'epe_404', 'Lesson not found.', array( 'status' => 404 ) );
+				$p   = (array) $r->get_json_params();
+				$new = array();
+				if ( array_key_exists( 'image', $p ) ) $new['image'] = epe_rest_image_url( $p['image'] );
+				if ( array_key_exists( 'image_credit', $p ) ) $new['image_credit'] = sanitize_text_field( (string) $p['image_credit'] );
+				if ( isset( $p['description'] ) ) $new['description'] = sanitize_textarea_field( (string) $p['description'] );
+				if ( isset( $p['content'] ) ) $new['content'] = wp_kses( (string) $p['content'], epe_lesson_kses() );
+				if ( isset( $p['sort_order'] ) ) $new['sort_order'] = (int) $p['sort_order'];
+				if ( isset( $p['title'] ) ) {
+					$t = sanitize_text_field( (string) $p['title'] );
+					if ( '' === $t ) return new WP_Error( 'epe_bad_lesson', 'The title cannot be empty.', array( 'status' => 400 ) );
+					$dupe = $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'lessons' ) . ' WHERE level = %s AND title = %s AND id <> %d', $l->level, $t, $l->id ) );
+					if ( $dupe ) return new WP_Error( 'epe_dupe_lesson', 'Another lesson in this level has this title (id ' . $dupe . ').', array( 'status' => 409 ) );
+					$new['title'] = $t;
+				}
+				$items = null;
+				if ( isset( $p['activity'] ) ) {
+					// Quiz questions or game words. Checked the same way as when a quiz or game is added.
+					$a = sanitize_textarea_field( (string) $p['activity'] );
+					if ( in_array( $l->kind, array( 'quiz', 'listening' ), true ) ) {
+						$items = count( epe_parse_quiz( $a ) );
+						if ( ! $items ) return new WP_Error( 'epe_bad_quiz', 'No quiz questions could be read from activity. Nothing was changed.', array( 'status' => 400 ) );
+					} elseif ( 'game' === $l->kind ) {
+						$items = count( epe_parse_words( $a ) );
+						if ( $items < 2 ) return new WP_Error( 'epe_bad_game', 'A game needs at least 2 lines like "cat = a small pet animal". Nothing was changed.', array( 'status' => 400 ) );
+					} else {
+						return new WP_Error( 'epe_no_activity', 'This lesson is not a quiz or game, so it has no activity. Nothing was changed.', array( 'status' => 400 ) );
+					}
+					$new['activity'] = $a;
+				}
+				if ( ! $new ) return new WP_Error( 'epe_nothing', 'Nothing to change.', array( 'status' => 400 ) );
+				// Write only the fields that are really different. Everything else stays exactly as it is.
+				$set = array();
+				foreach ( $new as $k => $v ) if ( (string) $l->$k !== (string) $v ) $set[ $k ] = $v;
+				$dry = ! empty( $p['dry_run'] );
+				if ( $set && ! $dry ) {
+					$wpdb->update( epe_table( 'lessons' ), $set, array( 'id' => $l->id ) );
+					$l = epe_get_lesson( $l->id );
+				}
+				return array(
+					'id' => (int) $l->id, 'title' => $l->title, 'image' => $l->image, 'label' => epe_lesson_label( $l ),
+					'changed' => array_keys( $set ), 'unchanged' => array_values( array_diff( array_keys( $new ), array_keys( $set ) ) ),
+					'dry_run' => $dry, 'items' => $items,
+				);
+			},
+		),
 	) );
 } );
 

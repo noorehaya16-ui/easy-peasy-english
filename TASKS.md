@@ -4,7 +4,7 @@ Last updated: 13 December 2026. Claude updates this file after every piece of wo
 
 ## Aap Ke Zimme (Owner)
 - [ ] **Plugins upload karein** (Plugins → Add New → Upload Plugin). Upload ke baad Claude live site par check karega.
-  - [ ] easy-peasy-lms **v1.8.3** (live: 1.8.2), jis mein live class room, recordings aur library numbering fix hai
+  - [ ] easy-peasy-lms **v1.8.4** (live: 1.8.2). Is mein 1.8.3 ki sab cheezein (live class room, recordings, library numbering fix) + audit ki theek ki hui cheezein hain. Upload ke baad: LMS > Lessons > Course Updates mein Kids aur Phonics dono ka "Update" dabana hai (kids 9 lessons, phonics 26 lessons badlenge, baqi nahi)
   - [ ] easy-peasy-games **v1.2.0** (live: 1.1.0)
   - [ ] easy-peasy-wordpower **v0.1.0** (new)
   - [ ] easy-peasy-mascot **v0.1.0** (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
@@ -21,7 +21,9 @@ Last updated: 13 December 2026. Claude updates this file after every piece of wo
 
 ## LMS
 - [x] Audit (14 Dec): audits/2026-12-14-lessons-audit.md. Sirf report, website par kuch nahi badla.
-- [ ] Audit ke 5 faislon ka owner se jawab (report ka aakhri hissa), phir theek karna
+- [x] Audit faisla 1, 2 aur 5: LMS 1.8.4 mein theek (10 first-sound sawal hataye, teacher note theek, 14 phonics words/pictures, REST se lesson parhna aur quiz/game badalna, sirf badli hui cheez likhi jati hai)
+- [ ] Audit faisla 3 (6 game features) aur 4 (B1 vs Spoken): owner ka jawab baqi
+- [ ] 549 lessons ki pictures: owner ki ijazat baqi
 - [ ] Adult ke 750 items (lessons, quizzes, games) ka content audit: LMS mein "read lesson" feature chahiye
 - [ ] Live class room ko asli teacher, asli phones aur Pakistani mobile data par test karna
 - [ ] TURN server (agar students connect na ho sakein)

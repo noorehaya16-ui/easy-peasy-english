@@ -80,7 +80,7 @@ function epe_import_pack( $raw ) {
 	$data = json_decode( $raw, true );
 	if ( ! is_array( $data ) || empty( $data['lessons'] ) || ! is_array( $data['lessons'] ) ) return new WP_Error( 'pack', 'This file is not a lesson pack (no "lessons" list found).' );
 	$t = epe_table( 'lessons' );
-	$n = array( 'created' => 0, 'updated' => 0, 'skipped' => 0 );
+	$n = array( 'created' => 0, 'updated' => 0, 'unchanged' => 0, 'skipped' => 0 );
 	foreach ( $data['lessons'] as $L ) {
 		if ( ! is_array( $L ) ) { $n['skipped']++; continue; }
 		$ext   = substr( preg_replace( '/[^A-Za-z0-9_-]/', '', (string) ( isset( $L['lesson_id'] ) ? $L['lesson_id'] : '' ) ), 0, 40 );
@@ -111,10 +111,20 @@ function epe_import_pack( $raw ) {
 			'games'       => wp_json_encode( $games ),
 			'plan'        => wp_json_encode( $plan ),
 		);
-		$id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $t WHERE ext_id = %s", $ext ) );
-		if ( $id ) {
-			$wpdb->update( $t, $row, array( 'id' => $id ) ); // teacher's own content / file / video stay as they are
-			$n['updated']++;
+		$old = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $t WHERE ext_id = %s", $ext ), ARRAY_A );
+		if ( $old ) {
+			// Only the course material (words, games, teacher plan, speaking pattern, unit) comes from the pack.
+			// Title, description, order, picture, teacher's content, file and video stay as they are on the site.
+			$set = array();
+			foreach ( array( 'topic', 'pattern', 'words', 'games', 'plan' ) as $col ) {
+				if ( (string) $old[ $col ] !== (string) $row[ $col ] ) $set[ $col ] = $row[ $col ];
+			}
+			if ( $set ) {
+				$wpdb->update( $t, $set, array( 'id' => (int) $old['id'] ) );
+				$n['updated']++;
+			} else {
+				$n['unchanged']++;
+			}
 		} else {
 			$row['kind']       = 'lesson';
 			$row['created_by'] = get_current_user_id();
@@ -147,7 +157,7 @@ epe_handler( 'epe_import_lessons', 'admin', function () {
 	$r = epe_import_pack( $raw );
 	if ( is_wp_error( $r ) ) epe_fail( $r->get_error_message() );
 	if ( in_array( epe_post( 'source' ), array( 'bundled', 'phonics' ), true ) ) update_option( 'epe_pack_hash_' . epe_post( 'source' ), md5( $raw ), false );
-	epe_done( sprintf( 'Lesson pack imported: %d new lessons, %d updated, %d skipped. Students see a lesson only after you release it.', $r['created'], $r['updated'], $r['skipped'] ) );
+	epe_done( sprintf( 'Lesson pack imported: %d new lessons, %d updated, %d already up to date (not touched), %d skipped. Students see a lesson only after you release it.', $r['created'], $r['updated'], $r['unchanged'], $r['skipped'] ) );
 } );
 
 /** Hash of a built-in pack, to know if the plugin brought a newer version than the one imported. */
@@ -190,7 +200,7 @@ function epe_import_panel() {
 	$t    = epe_table( 'lessons' );
 	$have = (int) $wpdb->get_var( "SELECT COUNT(*) FROM $t WHERE ext_id <> '' AND ext_id NOT LIKE 'PH-%'" );
 	$hp   = (int) $wpdb->get_var( "SELECT COUNT(*) FROM $t WHERE ext_id LIKE 'PH-%'" );
-	$h  = '<p>Ready-made courses with words, Urdu meanings, a teacher plan and games. An update never makes copies — your releases, extra notes and files stay.</p>';
+	$h  = '<p>Ready-made courses with words, Urdu meanings, a teacher plan and games. An update never makes copies and only changes lessons whose words or games changed. Your releases, titles, pictures, notes and files stay.</p>';
 	if ( is_readable( EPE_PACK_FILE ) ) $h .= epe_pack_button( 'bundled', $have, 'Kids course (Pre A1, A1, A2)' );
 	$h .= epe_pack_button( 'phonics', $hp, 'Phonics course (42 sounds)' );
 	$h .= epe_form( 'epe_import_lessons', true, 'epe-inline-form' ) . '<input type="hidden" name="source" value="upload"><label>Or upload a lesson pack (.json) <input type="file" name="pack" accept=".json,application/json"></label> <button class="epe-btn epe-btn-small">Import file</button></form>';
