@@ -149,7 +149,7 @@ function epe_pz_shortcode() {
 
 	ob_start();
 	?>
-<div id="epe-pz" class="epe-pz" data-base="<?php echo esc_url( EPE_PZ_URL . 'assets/' ); ?>">
+<div id="epe-pz" class="epe-pz" data-base="<?php echo esc_url( EPE_PZ_URL . 'assets/' ); ?>" data-ver="<?php echo esc_attr( EPE_PZ_VERSION ); ?>">
 <section class="wrap hero">
   <div>
     <h1>Where Learning English Feels Like An Adventure</h1>
