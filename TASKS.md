@@ -42,7 +42,8 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
 ## WordPower
 - [x] v0.1.0 live: /wordpower/ chal raha hai, REST theek hai
 - [x] v0.1.1 banaya: phone par top bar (title alag line par, counters screen ke andar), sab headings aur buttons Title Case mein
-- [ ] v0.1.1 upload ke baad phone par dobara check karna
+- [x] v0.2.0 banaya: kids Word Map ab garden (plants stars se ugte hain) aur town (ghar bante hain); theme ki wajah se purple text button dabane par chhup jata tha, wo theek
+- [ ] v0.2.0 upload ke baad phone par dobara check karna (0.1.1 ki jagah seedha 0.2.0)
 - [ ] Upload ke baad check karna ke rozana ke word batches theek se add ho rahe hain
 
 ## Blogs

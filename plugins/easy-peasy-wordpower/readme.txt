@@ -1,5 +1,5 @@
 === Easy Peasy WordPower ===
-Stable tag: 0.1.1
+Stable tag: 0.2.0
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -17,6 +17,10 @@ Word order uses wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq), da
 Meanings, Urdu and examples are written by Easy Peasy English.
 
 == Changelog ==
+= 0.2.0 =
+* Kids Word Map is now a picture garden (Pre A1) and a town (A1): each station is a plant that grows with stars, or a house that gets built. Start Here marker on the next station.
+* Buttons keep their own colours when tapped. The site theme was painting them dark purple and hiding the purple text.
+
 = 0.1.1 =
 * Phone top bar: the title gets its own line, counters stay on screen.
 * Title Case for all headings, buttons, tags and card names.

@@ -411,22 +411,130 @@
 	}
 
 	/* ---------- kids ---------- */
-	function kids() {
-		var st = S.st, html = topbar('Word Map', 'home'), idx = 0;
-		if (st.tier === 'guest') html += signupBox();
-		st.worlds.forEach(function (w, wi) {
-			html += '<section class="epw-world is-w' + wi + '"><h3><span>' + esc(w.name) + '</span><em>' + esc(w.level) + '</em></h3><div class="epw-path">';
-			if (!w.stations.length) html += '<div class="epw-soon">Coming Soon</div>';
-			w.stations.forEach(function (s) {
-				var cls = 'epw-stop' + (idx % 2 ? ' is-r' : ''), stars = [0, 1, 2].map(function (k) { return '<i class="' + (k < s.stars ? 'is-on' : '') + '">' + ICON.star + '</i>'; }).join('');
-				if (!s.count) html += '<div class="' + cls + ' is-soon"><span class="epw-dot">' + (idx + 1) + '</span><strong>' + esc(s.name) + '</strong><small>Coming Soon</small></div>';
-				else if (!s.open) html += '<button type="button" class="' + cls + ' is-locked" data-locked="' + (st.tier === 'guest' ? 'guest' : 'paid') + '"><span class="epw-dot">' + ICON.lock + '</span><strong class="epw-blur">' + esc(s.name) + '</strong><small>' + (st.tier === 'guest' ? 'Sign Up Free' : 'Course Students') + '</small></button>';
-				else html += '<button type="button" class="' + cls + (s.stars ? ' is-done' : '') + '" data-go="set:' + esc(s.key) + '"><span class="epw-dot">' + (idx + 1) + '</span><strong>' + esc(s.name) + '</strong><span class="epw-sstars">' + stars + '</span></button>';
-				idx++;
-			});
-			html += '</div></section>';
+	/* ---------- kids word map: a garden that grows, a town that gets built ---------- */
+	function rng(seed) { return function () { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
+	var PETALS = ['#f472b6', '#facc15', '#fb923c', '#a78bfa', '#f87171', '#60a5fa', '#f9a8d4', '#fde047', '#c084fc', '#fb7185'];
+	function plant(stars, color) {
+		var soil = '<ellipse cx="40" cy="70" rx="30" ry="9" fill="#7c4a24"/><ellipse cx="40" cy="67" rx="27" ry="7" fill="#9a5b2c"/><ellipse cx="34" cy="65" rx="8" ry="2" fill="#b4743e" opacity=".7"/>';
+		var leaf = function (x, y, r, s) { var f = function (v) { return (+v).toFixed(1); }, tx = f(x + 22 * s), ty = f(y - 4 * r);
+			return '<path d="M' + x + ' ' + y + 'Q' + f(x + 12 * s) + ' ' + f(y - 10 * r) + ' ' + tx + ' ' + ty + 'Q' + f(x + 12 * s) + ' ' + f(y + 5 * r) + ' ' + x + ' ' + y + 'z" fill="#22a447"/><path d="M' + x + ' ' + y + 'Q' + f(x + 11 * s) + ' ' + f(y - 4 * r) + ' ' + tx + ' ' + ty + '" stroke="#15803d" stroke-width="1" fill="none"/>'; };
+		var g = '';
+		if (stars <= 0) g = '<path d="M40 66v-9" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/>' + leaf(40, 58, .7, -.6) + leaf(40, 58, .7, .6);
+		else if (stars === 1) g = '<path d="M40 66V40" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>' + leaf(40, 58, 1, -1) + leaf(40, 50, 1, 1) + leaf(40, 43, .8, -.8);
+		else if (stars === 2) g = '<path d="M40 66V30" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>' + leaf(40, 60, 1, -1) + leaf(40, 52, 1, 1) + leaf(40, 44, .9, -.9) +
+			'<ellipse cx="40" cy="24" rx="7" ry="10" fill="' + color + '"/><path d="M33 28q7 6 14 0l-2 6h-10z" fill="#22a447"/>';
+		else {
+			var p = '';
+			for (var k = 0; k < 8; k++) p += '<ellipse cx="40" cy="12" rx="6.5" ry="11" fill="' + color + '" transform="rotate(' + (k * 45) + ' 40 23)"/>';
+			g = '<path d="M40 66V30" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>' + leaf(40, 60, 1, -1) + leaf(40, 52, 1, 1) + leaf(40, 44, .9, -.9) +
+				'<g class="epw-bloom">' + p + '<circle cx="40" cy="23" r="7.5" fill="#fbbf24"/><circle cx="37.5" cy="20.5" r="2.2" fill="#fde68a"/></g>';
+		}
+		return '<svg class="epw-plant" viewBox="0 0 80 80" aria-hidden="true">' + soil + g + '</svg>';
+	}
+	function house(stars, color) {
+		var base = '<ellipse cx="40" cy="72" rx="32" ry="6" fill="rgba(0,0,0,.18)"/><rect x="10" y="64" width="60" height="8" rx="2" fill="#9ca3af"/><rect x="10" y="64" width="60" height="3" fill="#d1d5db"/>';
+		var g = '';
+		if (stars <= 0) g = '<path d="M18 64V40M62 64V40M18 42h44" stroke="#d97706" stroke-width="3" stroke-dasharray="4 3"/><rect x="34" y="50" width="12" height="14" fill="#fbbf24"/>';
+		else {
+			g = '<rect x="16" y="36" width="48" height="28" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/><rect x="16" y="36" width="10" height="28" fill="#fde68a"/>' +
+				'<rect x="35" y="46" width="11" height="18" rx="1" fill="#92400e"/><rect x="21" y="43" width="9" height="8" fill="' + (stars === 3 ? '#fde047' : '#bae6fd') + '" stroke="#b45309"/><rect x="51" y="43" width="9" height="8" fill="' + (stars === 3 ? '#fde047' : '#bae6fd') + '" stroke="#b45309"/>';
+			if (stars >= 2) g += '<path d="M10 38L40 14l30 24z" fill="' + color + '"/><path d="M10 38L40 14l6 5-28 21z" fill="rgba(255,255,255,.25)"/>';
+			if (stars === 3) g += '<path d="M54 24V6" stroke="#6b7280" stroke-width="2"/><path d="M54 6h13l-4 4 4 4H54z" fill="#ef4444" class="epw-flag"/>';
+		}
+		return '<svg class="epw-plant" viewBox="0 0 80 80" aria-hidden="true">' + base + g + '</svg>';
+	}
+	function gate() {
+		return '<svg class="epw-plant" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="70" rx="30" ry="8" fill="#a16207" opacity=".55"/>' +
+			'<g fill="#c08a4a" stroke="#7c4a24" stroke-width="1.2"><rect x="14" y="36" width="8" height="34" rx="1"/><rect x="58" y="36" width="8" height="34" rx="1"/><rect x="26" y="40" width="6" height="30"/><rect x="37" y="40" width="6" height="30"/><rect x="48" y="40" width="6" height="30"/><rect x="14" y="46" width="52" height="5"/><rect x="14" y="60" width="52" height="5"/></g>' +
+			'<g transform="translate(29 18)"><rect x="3" y="10" width="16" height="13" rx="3" fill="#682872"/><path d="M6 10V7a5 5 0 0 1 10 0v3" stroke="#682872" stroke-width="2.6" fill="none"/></g></svg>';
+	}
+	function tree(x, y, s, town) {
+		var t = '<ellipse cx="' + x + '" cy="' + (y + 2) + '" rx="' + 18 * s + '" ry="' + 5 * s + '" fill="rgba(0,0,0,.15)"/><rect x="' + (x - 3 * s) + '" y="' + (y - 20 * s) + '" width="' + 6 * s + '" height="' + 22 * s + '" rx="2" fill="#8b5a2b"/>';
+		return t + '<circle cx="' + (x - 8 * s) + '" cy="' + (y - 24 * s) + '" r="' + 12 * s + '" fill="' + (town ? '#15803d' : '#16a34a') + '"/><circle cx="' + (x + 8 * s) + '" cy="' + (y - 24 * s) + '" r="' + 12 * s + '" fill="#15803d"/>' +
+			'<circle cx="' + x + '" cy="' + (y - 36 * s) + '" r="' + 14 * s + '" fill="#22c55e"/><circle cx="' + (x - 5 * s) + '" cy="' + (y - 40 * s) + '" r="' + 5 * s + '" fill="#4ade80" opacity=".8"/>';
+	}
+	function flowerDot(x, y, c) {
+		var p = '';
+		for (var k = 0; k < 5; k++) { var a = k * 1.2566; p += '<circle cx="' + (x + Math.cos(a) * 3.2).toFixed(1) + '" cy="' + (y + Math.sin(a) * 3.2).toFixed(1) + '" r="2.6" fill="' + c + '"/>'; }
+		return p + '<circle cx="' + x + '" cy="' + y + '" r="1.8" fill="#fef08a"/>';
+	}
+	function curve(pts) {
+		var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+		for (var i = 0; i < pts.length - 1; i++) {
+			var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+			d += 'C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ',' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ',' + p2[0] + ' ' + p2[1];
+		}
+		return d;
+	}
+	function scene(w, wi, start, tier, nextKey) {
+		var town = wi > 0, W = 400, GAP = 140, TOP = 210, n = w.stations.length, H = TOP + (n - 1) * GAP + 150, R = rng(wi * 97 + 7);
+		var pts = [[200, 120]], i, x, y, bg = '', deco = '';
+		var pos = w.stations.map(function (s, i) { var r = (i >> 1) % 2 ? 18 : 0; return [i % 2 ? 292 - r : 108 + r, TOP + i * GAP]; });
+		pts = pts.concat(pos); pts.push([200, H + 10]);
+		var path = curve(pts);
+		/* sky and far land */
+		bg += '<defs><linearGradient id="epw-sky' + wi + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + (town ? '#bfdbfe' : '#bae6fd') + '"/><stop offset="1" stop-color="#f0f9ff"/></linearGradient>' +
+			'<linearGradient id="epw-gr' + wi + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + (town ? '#bef264' : '#a3e635') + '"/><stop offset=".25" stop-color="' + (town ? '#86c95a' : '#84cc16') + '"/><stop offset="1" stop-color="' + (town ? '#5fa64a' : '#4d9a2a') + '"/></linearGradient>' +
+			'<radialGradient id="epw-sun' + wi + '"><stop offset=".55" stop-color="#fde047"/><stop offset="1" stop-color="#fde047" stop-opacity="0"/></radialGradient></defs>';
+		bg += '<rect width="' + W + '" height="140" fill="url(#epw-sky' + wi + ')"/><circle cx="335" cy="46" r="40" fill="url(#epw-sun' + wi + ')"/><circle cx="335" cy="46" r="20" fill="#facc15"/>';
+		bg += '<g class="epw-cloud" fill="#fff"><ellipse cx="80" cy="44" rx="30" ry="12"/><ellipse cx="98" cy="36" rx="20" ry="14"/><ellipse cx="64" cy="38" rx="14" ry="10"/></g>' +
+			'<g class="epw-cloud is-2" fill="#fff" opacity=".9"><ellipse cx="220" cy="28" rx="24" ry="9"/><ellipse cx="234" cy="22" rx="14" ry="10"/></g>';
+		if (town) {
+			var bx = 0, hues = ['#c4b5fd', '#fca5a5', '#93c5fd', '#fdba74', '#a5b4fc', '#f9a8d4', '#86efac'];
+			while (bx < W) { var bw = 34 + R() * 26, bh = 40 + R() * 55, c = hues[Math.floor(R() * hues.length)]; bg += '<rect x="' + bx.toFixed(0) + '" y="' + (128 - bh).toFixed(0) + '" width="' + bw.toFixed(0) + '" height="' + (bh + 12).toFixed(0) + '" fill="' + c + '" opacity=".85"/>';
+				for (var wy = 128 - bh + 8; wy < 118; wy += 14) for (var wx = bx + 6; wx < bx + bw - 10; wx += 12) bg += '<rect x="' + wx.toFixed(0) + '" y="' + wy.toFixed(0) + '" width="6" height="7" fill="#fff" opacity=".7"/>';
+				bx += bw + 4; }
+		} else {
+			bg += '<path d="M0 118Q60 80 130 104T260 96T400 100V140H0z" fill="#86efac"/><path d="M0 128Q90 100 190 120T400 114V150H0z" fill="#4ade80"/>';
+		}
+		bg += '<rect y="126" width="' + W + '" height="' + (H - 126) + '" fill="url(#epw-gr' + wi + ')"/>';
+		for (y = 150; y < H; y += 46) bg += '<path d="M0 ' + y + 'L' + W + ' ' + (y - 30) + 'v16L0 ' + (y + 16) + 'z" fill="#fff" opacity=".05"/>';
+		if (!town) { bg += '<g fill="#a16207">'; for (x = 6; x < W; x += 22) bg += '<rect x="' + x + '" y="124" width="6" height="18" rx="2"/>'; bg += '<rect x="0" y="128" width="' + W + '" height="3"/><rect x="0" y="136" width="' + W + '" height="3"/></g>'; }
+		/* the path */
+		if (town) bg += '<path d="' + path + '" stroke="#4b5563" stroke-width="46" fill="none" stroke-linecap="round"/><path d="' + path + '" stroke="#6b7280" stroke-width="38" fill="none" stroke-linecap="round"/><path d="' + path + '" stroke="#fff" stroke-width="3" stroke-dasharray="14 12" fill="none" opacity=".9"/>';
+		else bg += '<path d="' + path + '" stroke="#c99a5b" stroke-width="44" fill="none" stroke-linecap="round" transform="translate(0 4)" opacity=".5"/><path d="' + path + '" stroke="#e8c48a" stroke-width="40" fill="none" stroke-linecap="round"/><path d="' + path + '" stroke="#f6dcae" stroke-width="16" stroke-dasharray="2 26" stroke-linecap="round" fill="none"/>';
+		/* side decoration, away from the path and the stops */
+		pos.forEach(function (p, i) {
+			var side = i % 2 ? 46 + R() * 22 : 340 + R() * 22;
+			deco += tree(side, p[1] + 10 + R() * 20, .9 + R() * .3, town);
+			for (var k = 0; k < 4; k++) {
+				var fx = (i % 2 ? 20 + R() * 90 : 300 + R() * 90), fy = p[1] + 40 + R() * 70;
+				if (town) deco += k ? '' : '<g><rect x="' + (fx - 1.5).toFixed(0) + '" y="' + (fy - 30).toFixed(0) + '" width="3" height="32" fill="#374151"/><circle cx="' + fx.toFixed(0) + '" cy="' + (fy - 32).toFixed(0) + '" r="5" fill="#fde68a"/></g>';
+				else deco += flowerDot(+fx.toFixed(0), +fy.toFixed(0), PETALS[Math.floor(R() * PETALS.length)]);
+			}
+			if (!town && i % 3 === 1) deco += '<ellipse cx="' + (i % 2 ? 62 : 338) + '" cy="' + (p[1] + 92) + '" rx="22" ry="12" fill="#16a34a"/><ellipse cx="' + (i % 2 ? 54 : 330) + '" cy="' + (p[1] + 88) + '" rx="10" ry="6" fill="#22c55e"/>';
 		});
-		show(html);
+		var html = '<div class="epw-scene' + (town ? ' is-town' : ' is-garden') + '" style="aspect-ratio:' + W + '/' + H + '">' +
+			'<svg class="epw-scene-bg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + bg + deco + '</svg>';
+		if (!town) html += '<span class="epw-fly" style="left:20%;top:' + ((TOP + GAP * .5) / H * 100).toFixed(1) + '%"></span><span class="epw-fly is-2" style="left:72%;top:' + ((TOP + GAP * 3.5) / H * 100).toFixed(1) + '%"></span>';
+		html += '<div class="epw-gatesign">' + esc(w.name) + '<em>' + esc(w.level) + '</em></div>';
+		w.stations.forEach(function (s, i) {
+			var p = pos[i], st = 'left:' + (p[0] / W * 100).toFixed(2) + '%;top:' + (p[1] / H * 100).toFixed(2) + '%', num = start + i + 1, color = PETALS[(start + i) % PETALS.length];
+			var stars = '<span class="epw-sstars">' + [0, 1, 2].map(function (k) { return '<i class="' + (k < s.stars ? 'is-on' : '') + '">' + ICON.star + '</i>'; }).join('') + '</span>';
+			if (!s.count) html += '<div class="epw-spot is-soon" style="' + st + '">' + (town ? house(0, color) : plant(-1, color)) + '<span class="epw-sign"><b>' + num + '</b><strong>' + esc(s.name) + '</strong><small>Coming Soon</small></span></div>';
+			else if (!s.open) html += '<button type="button" class="epw-spot is-locked" style="' + st + '" data-locked="' + (tier === 'guest' ? 'guest' : 'paid') + '" aria-label="' + esc(s.name) + ': locked">' + gate() + '<span class="epw-sign"><b>' + num + '</b><strong>' + esc(s.name) + '</strong><small>' + (tier === 'guest' ? 'Sign Up Free' : 'Course Students') + '</small></span></button>';
+			else html += '<button type="button" class="epw-spot' + (s.stars === 3 ? ' is-done' : '') + (s.key === nextKey ? ' is-next' : '') + '" style="' + st + '" data-go="set:' + esc(s.key) + '">' + (s.key === nextKey ? '<span class="epw-here">Start Here</span>' : '') +
+				(town ? house(s.stars, color) : plant(s.stars, color)) + '<span class="epw-sign"><b>' + num + '</b><strong>' + esc(s.name) + '</strong>' + stars + '</span></button>';
+		});
+		return html + '</div>';
+	}
+	var SOON = {
+		city: '<rect x="20" y="30" width="22" height="40" fill="#93c5fd"/><rect x="46" y="16" width="18" height="54" fill="#60a5fa"/><rect x="68" y="36" width="24" height="34" fill="#93c5fd"/><rect x="96" y="24" width="16" height="46" fill="#3b82f6"/>',
+		hills: '<path d="M0 70Q30 20 60 50T120 40V70z" fill="#4ade80"/><path d="M0 70Q50 40 90 60T120 56V70z" fill="#16a34a"/>',
+		island: '<ellipse cx="60" cy="62" rx="44" ry="10" fill="#fcd34d"/><path d="M60 58V30" stroke="#92400e" stroke-width="4"/><path d="M60 30q-18-6-26 6M60 30q18-6 26 6M60 30q-8-14-20-14M60 30q8-14 20-14" stroke="#16a34a" stroke-width="5" fill="none" stroke-linecap="round"/>',
+		mountain: '<path d="M0 70L40 18l22 26 14-14 44 40z" fill="#a78bfa"/><path d="M40 18l10 12-6 4-6-4-6 6z M76 30l7 7-5 3z" fill="#fff"/>'
+	};
+	function kids() {
+		var st = S.st, html = topbar('Word Map', 'home'), idx = 0, nextKey = null, total = 0, got = 0;
+		st.worlds.forEach(function (w) { w.stations.forEach(function (s) { if (s.count && s.open) { total += 3; got += s.stars; if (!nextKey && s.stars < 3) nextKey = s.key; } }); });
+		if (st.tier === 'guest') html += signupBox();
+		else if (total) html += '<div class="epw-garden-sum">' + ICON.star + '<span><b>' + got + ' / ' + total + '</b> stars. Every game makes your garden grow!</span></div>';
+		html += '<div class="epw-worlds">';
+		st.worlds.forEach(function (w, wi) {
+			if (w.stations.length) { html += scene(w, wi, idx, st.tier, nextKey); idx += w.stations.length; }
+			else html += '<div class="epw-soonworld is-' + esc(w.slug || '') + '"><svg viewBox="0 0 120 70" aria-hidden="true">' + (SOON[w.slug] || SOON.hills) + '</svg><div><strong>' + esc(w.name) + '</strong><em>' + esc(w.level) + '</em><span>' + ICON.lock + 'Coming Soon</span></div></div>';
+		});
+		show(html + '</div>');
 	}
 	/* A station: meet the words, then a game of 10 questions, then stars. */
 	function station(key, words, info) {
