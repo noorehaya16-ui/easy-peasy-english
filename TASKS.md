@@ -3,11 +3,13 @@
 Last updated: 13 December 2026. Claude updates this file after every piece of work.
 
 ## Aap Ke Zimme (Owner)
+- [ ] LMS → Lessons → Course Updates: Kids aur Phonics ka "Update" dabana (15 Dec tak nahi dabaya)
+- [ ] Peasy: test page par `[easy_peasy_mascot]`, phir homepage hero mein
 - [ ] **Plugins upload karein** (Plugins → Add New → Upload Plugin). Upload ke baad Claude live site par check karega.
-  - [ ] easy-peasy-lms **v1.9.0** (live: 1.8.2). Is mein 1.8.3 aur 1.8.4 ki sab cheezein (live class room, recordings, library numbering fix) + audit ki theek ki hui cheezein hain. Upload ke baad: LMS > Lessons > Course Updates mein Kids aur Phonics dono ka "Update" dabana hai (kids 9 lessons, phonics 26 lessons badlenge, baqi nahi)
-  - [ ] easy-peasy-games **v1.2.0** (live: 1.1.0)
-  - [ ] easy-peasy-wordpower **v0.1.0** (new)
-  - [ ] easy-peasy-mascot **v0.1.0** (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
+  - [x] easy-peasy-lms **v1.9.0** (15 Dec live) (live: 1.8.2). Is mein 1.8.3 aur 1.8.4 ki sab cheezein (live class room, recordings, library numbering fix) + audit ki theek ki hui cheezein hain. Upload ke baad: LMS > Lessons > Course Updates mein Kids aur Phonics dono ka "Update" dabana hai (kids 9 lessons, phonics 26 lessons badlenge, baqi nahi)
+  - [x] easy-peasy-games **v1.2.0** (15 Dec live) (live: 1.1.0)
+  - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
+  - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
 
