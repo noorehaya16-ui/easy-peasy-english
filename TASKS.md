@@ -17,6 +17,8 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
 - [x] 3D Peasy, welcome awaz (Urdu aur English), guided tour, tap karne par bolna, link dabane par chup hona
 - [x] Course cards par hooks (speaking par zor, creative writing), Title Case, Book A Trial Class button
 - [x] Chhoti tour awaz (64 second), plugin v0.1.0
+- [x] v0.2.0: English tour (Kokoro awaz 'Heart', muft), Shuru Se / Start Again button, tour ke dauran neeche Start Again / Stop bar, laptop par screen hilna theek
+- [ ] ElevenLabs credits (11 Jan) ke baad English tour Peasy ki asal awaz mein dobara banani hai (owner ne kaha tab tak Kokoro theek hai)
 - [ ] Live site par test, jab owner plugin upload kar de
 - [ ] Har course page par Peasy us course ki outline samjhaye. Har page ki script pehle owner ko dikhani hai.
 - [ ] Welcome awaz (Suniye) nayi baaton ke mutabiq dobara banani hai (trial class, speaking). ElevenLabs credits January mein bharenge.

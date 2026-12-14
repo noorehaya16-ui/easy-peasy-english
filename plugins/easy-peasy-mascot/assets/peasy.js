@@ -6,7 +6,10 @@ const CFG={base:ROOT.getAttribute('data-base')||''};
 ['c','bub'].forEach(id=>{const e=document.getElementById('epe-pz-'+id);if(e&&e.parentNode!==document.body)document.body.appendChild(e)});
 
 const LINES={"ur": {"src": "ur.mp3", "words": [["Assalam", 0.137], ["o", 0.44], ["Alaikum", 0.507], ["dosto!", 0.84], ["Main", 1.76], ["hoon", 1.92], ["Peasy…", 2.16], ["aur", 2.88], ["Easy", 3.2], ["Peasy", 3.52], ["English", 3.8], ["mein", 4.16], ["aap ka", 4.44], ["dil", 4.96], ["se", 5.2], ["khush", 5.38], ["aamdeed!", 5.6], ["Yahan", 6.56], ["bachay", 7], ["aur", 7.52], ["baray,", 7.68], ["live", 8.32], ["classes", 8.64], ["mein", 9.08], ["maze", 9.4], ["maze", 9.68], ["se", 9.96], ["English", 10.053], ["seekhte", 10.36], ["hain.", 10.72], ["To", 11.269], ["der", 11.44], ["kis", 11.68], ["baat", 11.88], ["ki?", 12.12], ["Aaj", 12.64], ["hi", 12.853], ["enroll", 12.96], ["kijiye!", 13.32]]}, "en": {"src": "en.mp3", "words": [["Hi", 0.16], ["friends!", 0.4], ["I'm", 1.12], ["Peasy…", 1.44], ["and", 2.36], ["welcome", 2.72], ["to", 3.08], ["Easy", 3.28], ["Peasy", 3.68], ["English!", 4.16], ["Here,", 5.296], ["kids", 5.8], ["and", 6], ["adults", 6.24], ["learn", 6.56], ["English", 6.8], ["in", 7.32], ["fun,", 7.52], ["live", 8.16], ["classes.", 8.4], ["So", 9.36], ["what", 9.6], ["are", 9.72], ["you", 9.84], ["waiting", 10.08], ["for?", 10.32], ["Enroll", 10.88], ["today!", 11.44]]}, "tour": {"src": "tour.mp3", "words": [["Chaliye,", 0], ["main", 0.48], ["aap", 0.74], ["ko", 0.96], ["sab", 1.11], ["dikhati", 1.33], ["hoon!", 1.75], ["Yahan", 2.5], ["se", 2.77], ["enroll", 2.91], ["karein,", 3.22], ["ya", 3.88], ["pehle", 4.02], ["trial", 4.29], ["class", 4.56], ["book", 4.83], ["karein.", 5.06], ["Har", 5.87], ["class", 6.19], ["live,", 6.66], ["teacher", 7.42], ["ke", 7.77], ["saath,", 7.9], ["ek", 8.49], ["group", 8.67], ["mein", 9.03], ["sirf", 9.33], ["das", 9.64], ["students.", 9.88], ["Bachcha", 10.92], ["English", 11.32], ["bolne", 11.72], ["se", 12.03], ["ghabrata", 12.18], ["hai?", 12.63], ["Pre", 13.34], ["A1,", 13.7], ["teen", 14.34], ["se", 14.62], ["paanch", 14.8], ["saal:", 15.19], ["khel", 15.54], ["khel", 15.82], ["mein", 16.1], ["bolna", 16.39], ["aur", 16.73], ["phonics.", 16.96], ["Teen", 17.72], ["maheene.", 17.9], ["School", 18.63], ["mein", 19.04], ["parhta", 19.33], ["hai,", 19.73], ["par", 20.03], ["bol", 20.26], ["nahi", 20.49], ["pata?", 20.78], ["A1,", 21.57], ["chhe", 21.86], ["se", 22.23], ["nau", 22.45], ["saal:", 22.75], ["speaking", 23.52], ["aur", 24.01], ["creative", 24.23], ["writing.", 24.72], ["Do", 25.47], ["maheene.", 25.61], ["Jumle", 26.45], ["nahi", 26.8], ["bante,", 27.1], ["essay", 27.51], ["mushkil", 27.87], ["lagta", 28.34], ["hai?", 28.69], ["A2,", 29.4], ["das", 30.08], ["se", 30.31], ["terah", 30.48], ["saal.", 30.82], ["Do", 31.42], ["maheene.", 31.57], ["English", 32.42], ["samajh", 32.91], ["nahi", 33.34], ["aati,", 33.65], ["ya", 34.01], ["bolni", 34.2], ["nahi", 34.57], ["aati?", 34.87], ["Basic", 35.6], ["English,", 35.95], ["A1", 36.76], ["aur", 36.96], ["A2", 37.22], ["level,", 37.41], ["teen", 37.87], ["maheene.", 38.2], ["Bol", 39.21], ["to", 39.48], ["lete", 39.68], ["hain,", 40.01], ["par", 40.41], ["atak", 40.67], ["atak", 41.01], ["kar?", 41.34], ["Spoken", 41.98], ["English,", 42.49], ["B1", 43.14], ["aur", 43.36], ["B2", 43.65], ["level,", 43.87], ["do", 44.38], ["maheene.", 44.6], ["Band", 45.66], ["score", 45.93], ["ki", 46.25], ["fikr?", 46.42], ["Chhe", 47.06], ["hafte", 47.37], ["ka", 47.74], ["IELTS,", 47.93], ["one", 48.36], ["on", 48.61], ["one.", 48.8], ["Meetings", 49.45], ["aur", 49.93], ["emails", 50.15], ["ke", 50.53], ["liye", 50.69], ["Business", 50.96], ["English,", 51.44], ["sirf", 51.93], ["one", 52.19], ["on", 52.41], ["one.", 52.57], ["Group", 53.2], ["mein", 53.52], ["jhijhak?", 53.78], ["Apna", 54.55], ["teacher,", 54.82], ["aap", 55.56], ["ke", 55.77], ["time", 55.93], ["par,", 56.19], ["har", 56.46], ["umar", 56.67], ["ke", 56.93], ["liye.", 57.09], ["Ghar", 57.74], ["par", 58.06], ["WordPower", 58.31], ["aur", 58.95], ["Games", 59.21], ["se", 59.59], ["practice!", 59.78], ["To", 60.74], ["abhi", 60.9], ["trial", 61.16], ["class", 61.48], ["book", 61.8], ["karein,", 62.06], ["ya", 62.48], ["aaj", 62.64], ["hi", 62.85], ["enroll", 63.01], ["kijiye!", 63.38]]}};
-const STEPS=[{t:0,el:'stage'},{t:2.5,el:'b-demo'},{t:3.88,el:'b-trial'},{t:5.87,el:'c-live'},{t:10.92,el:'c-prea1'},{t:18.63,el:'c-a1'},{t:26.45,el:'c-a2'},{t:32.42,el:'c-basic'},{t:39.21,el:'c-spoken'},{t:45.66,el:'c-ielts'},{t:49.45,el:'c-biz'},{t:53.2,el:'c-one'},{t:57.74,el:'c-word'},{t:60.74,el:'b-trial2'}];
+LINES.tour_en={"src":"tour-en.mp3","words":[["Come",0.07],["on,",0.32],["let",0.52],["me",0.72],["show",0.89],["you",1.13],["around!",1.33],["Enrol",2.26],["from",2.62],["here,",2.93],["or",3.65],["book",3.83],["a",4.1],["trial",4.23],["class",4.55],["first.",4.86],["Every",5.9],["class",6.2],["is",6.5],["live,",6.67],["with",6.97],["a",7.22],["teacher,",7.35],["and",7.78],["only",7.99],["ten",8.25],["students",8.46],["in",8.89],["a",9.06],["group.",9.19],["Is",10.42],["your",10.62],["child",10.91],["shy",11.26],["to",11.5],["speak",11.7],["English?",12.05],["Pre",12.54],["A1,",12.78],["ages",13.03],["three",13.33],["to",13.67],["five:",13.87],["speaking",14.21],["through",14.71],["games,",15.15],["and",15.54],["phonics.",15.79],["Three",16.28],["months.",16.63],["Studies",18.1],["English",18.55],["at",19.0],["school,",19.2],["but",19.64],["can't",19.89],["speak",20.24],["it?",20.59],["A1,",20.84],["ages",21.09],["six",21.38],["to",21.63],["nine:",21.83],["speaking",22.18],["and",22.68],["creative",22.93],["writing.",23.42],["Two",23.92],["months.",24.17],["Can't",25.57],["make",25.93],["sentences,",26.25],["and",26.88],["essays",27.14],["feel",27.56],["hard?",27.87],["A2,",28.24],["ages",28.5],["ten",28.81],["to",29.07],["thirteen.",29.28],["Two",29.86],["months.",30.12],["Can't",31.48],["understand",31.86],["or",32.5],["speak",32.72],["English?",33.09],["Basic",33.63],["English,",34.01],["A1",34.55],["and",34.76],["A2",35.03],["level.",35.25],["Three",35.68],["months.",36.06],["You",37.41],["can",37.66],["speak,",37.91],["but",38.31],["you",38.56],["get",38.81],["stuck?",39.05],["Spoken",39.45],["English,",39.85],["B1",40.35],["and",40.55],["B2",40.79],["level.",40.99],["Two",41.39],["months.",41.64],["Worried",42.88],["about",43.28],["your",43.6],["band",43.87],["score?",44.14],["Six-week",44.5],["IELTS,",44.95],["one",45.32],["on",45.54],["one.",45.72],["For",46.73],["meetings",46.97],["and",47.45],["emails:",47.69],["Business",48.13],["English,",48.61],["one",49.09],["on",49.33],["one",49.52],["only.",49.77],["Shy",50.85],["in",51.06],["a",51.24],["group?",51.37],["Your",51.72],["own",51.99],["teacher,",52.21],["at",52.65],["your",52.82],["time,",53.09],["for",53.39],["every",53.61],["age.",53.92],["Practise",54.87],["at",55.28],["home",55.44],["with",55.69],["WordPower",55.93],["and",56.38],["Games!",56.58],["So",57.56],["book",57.75],["a",58.04],["trial",58.18],["class",58.52],["now,",58.85],["or",59.14],["enrol",59.33],["today!",59.67]]};
+const STEPS_UR=[{t:0,el:'stage'},{t:2.5,el:'b-demo'},{t:3.88,el:'b-trial'},{t:5.87,el:'c-live'},{t:10.92,el:'c-prea1'},{t:18.63,el:'c-a1'},{t:26.45,el:'c-a2'},{t:32.42,el:'c-basic'},{t:39.21,el:'c-spoken'},{t:45.66,el:'c-ielts'},{t:49.45,el:'c-biz'},{t:53.2,el:'c-one'},{t:57.74,el:'c-word'},{t:60.74,el:'b-trial2'}];
+const STEPS_EN=[{t:0,el:'stage'},{t:2.22,el:'b-demo'},{t:3.58,el:'b-trial'},{t:5.74,el:'c-live'},{t:10.13,el:'c-prea1'},{t:17.82,el:'c-a1'},{t:25.35,el:'c-a2'},{t:31.26,el:'c-basic'},{t:37.21,el:'c-spoken'},{t:42.74,el:'c-ielts'},{t:46.58,el:'c-biz'},{t:50.7,el:'c-one'},{t:54.78,el:'c-word'},{t:57.45,el:'b-trial2'}];
+const isTour=t=>t.indexOf('tour')===0,tourTrack=()=>lang==='en'&&LINES.tour_en?'tour_en':'tour',steps=()=>track==='tour_en'?STEPS_EN:STEPS_UR;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById('epe-pz-'+id);
 const audio=$('a'),bub=$('bub'),stage=$('stage');
@@ -15,9 +18,12 @@ let actx=null,an=null,buf=null;
 
 function hint(){bub.innerHTML='<small>'+(lang==='ur'?'Salam! Mujhe tap karein ya Suniye dabayen':'Hi! Tap me or press Listen')+'</small>';spans=[];shown=-1}
 function setIcons(){
+  labels();
   const pl=!audio.paused;
-  [['play',track!=='tour'],['tour',track==='tour']].forEach(([id,mine])=>{const b=$(id);b.querySelector('.ico').innerHTML=pl&&mine?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4l13 8-13 8z"/>';b.querySelector('span').textContent=pl&&mine?'Pause':id==='play'?(lang==='ur'?'Suniye':'Listen'):(lang==='ur'?'Sab Dikhao':'Show Me Around')});
+  [['play',!isTour(track)],['tour',isTour(track)]].forEach(([id,mine])=>{const b=$(id);b.querySelector('.ico').innerHTML=pl&&mine?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4l13 8-13 8z"/>';b.querySelector('span').textContent=pl&&mine?'Pause':id==='play'?(lang==='ur'?'Suniye':'Listen'):(lang==='ur'?'Sab Dikhao':'Show Me Around')});
 }
+function labels(){const u=lang==='ur';$('re').querySelector('span').textContent=u?'Shuru Se':'Start Again';$('tb-re').querySelector('span').textContent=u?'Shuru Se':'Start Again';$('tb-x').querySelector('span').textContent=u?'Band Karein':'Stop'}
+let tbOn=false;function tourbar(){const on=mode==='tour';if(on!==tbOn){tbOn=on;$('tb').classList.toggle('on',on)}}
 function load(t){
   track=t;audio.pause();audio.src=CFG.base+LINES[t].src;audio.load();
   const w=LINES[t].words;phr=[];let cur=[];w.forEach((x,i)=>{cur.push(i);if(/[!.,?…]$/.test(x[0])&&cur.length>2||i===w.length-1){phr.push(cur);cur=[]}});
@@ -29,17 +35,20 @@ async function unlock(){
 }
 async function toggle(t){
   await unlock();
-  if(track!==t){if(t!=='tour')stopTour();load(t)}
-  if(audio.paused){if(audio.ended||audio.currentTime>=(audio.duration||1e9)-.05)audio.currentTime=0;if(t==='tour'){mode='tour';step=-1}try{await audio.play()}catch(e){}}
+  if(track!==t){if(!isTour(t))stopTour();load(t)}
+  if(audio.paused){if(audio.ended||audio.currentTime>=(audio.duration||1e9)-.05)audio.currentTime=0;if(isTour(t)){mode='tour';step=-1;tourbar()}try{await audio.play()}catch(e){}}
   else audio.pause();
 }
+function jump(y){window.scrollTo({top:y,left:0,behavior:'instant'})}
 function bring(el){if(el===stage&&visible(stage.getBoundingClientRect()))return;const r=el.getBoundingClientRect(),small=innerWidth<700;let top=scrollY+r.top+r.height/2-innerHeight*(small?.55:.5);top=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,top));scrollGoal=top;stuck=0;lastY=-1;bringAt=performance.now()}
 ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,e=>{if(ev==='keydown'&&!/Arrow|Page|Home|End|Space/.test(e.code))return;userAt=performance.now();scrollGoal=null},{passive:true}));
-function stopTour(){mode='home';step=-1;if(hlEl)hlEl.classList.remove('hl');hlEl=null}
+function stopTour(){mode='home';step=-1;if(hlEl)hlEl.classList.remove('hl');hlEl=null;tourbar()}
 $('l-ur').onclick=()=>setLang('ur');$('l-en').onclick=()=>setLang('en');
-$('play').onclick=()=>toggle(lang);$('tour').onclick=()=>toggle('tour');
+$('play').onclick=()=>toggle(lang);$('tour').onclick=()=>toggle(tourTrack());
+$('re').onclick=restart;$('tb-re').onclick=restart;$('tb-x').onclick=()=>{audio.pause();stopTour();scrollGoal=null;hint();setIcons()};
+async function restart(){await unlock();const t=isTour(track)?tourTrack():lang;if(track!==t)load(t);audio.pause();audio.currentTime=0;if(isTour(t)){if(hlEl)hlEl.classList.remove('hl');hlEl=null;mode='tour';step=-1}shown=-1;try{await audio.play()}catch(e){}}
 audio.onplay=audio.onpause=setIcons;
-audio.onended=()=>{setIcons();setTimeout(()=>{if(audio.paused){if(track==='tour')stopTour();hint()}},2500)};
+audio.onended=()=>{setIcons();setTimeout(()=>{if(audio.paused){if(isTour(track))stopTour();hint()}},2500)};
 load('ur');hint();setIcons();
 
 function curWord(){const t=audio.currentTime,w=LINES[track].words;let i=-1;for(let k=0;k<w.length;k++)if(t>=w[k][1])i=k;return i}
@@ -76,15 +85,15 @@ function placeBubble(){
   bub.classList.toggle('below',below);
   bub.style.transform='translate('+Math.round(l)+'px,'+Math.round(t)+'px)';bub.style.setProperty('--tail',Math.max(16,Math.min(w-16,pos.x-l))+'px');
 }
-document.addEventListener('click',e=>{const l=e.target.closest('a,button');if(!l||l.closest('.ctl')||onPeasy(e.clientX,e.clientY))return;audio.pause();if(mode==='tour'){stopTour();scrollGoal=null}hint()});
+document.addEventListener('click',e=>{const l=e.target.closest('a,button');if(!l||l.closest('.ctl,.tourbar')||onPeasy(e.clientX,e.clientY))return;audio.pause();if(mode==='tour'){stopTour();scrollGoal=null}hint()});
 function onPeasy(x,y){return Math.hypot(x-pos.x,(y-pos.y)*0.8)<pos.s*.42}
 document.addEventListener('click',e=>{
   if(!onPeasy(e.clientX,e.clientY)||e.target.closest('.ctl'))return;
   e.preventDefault();e.stopPropagation();
   if(performance.now()-jumpAt>950)jumpAt=performance.now();
-  if(mode==='tour')toggle('tour');
-  else if(visible(stage.getBoundingClientRect()))toggle(track==='tour'?lang:track);
-  else toggle('tour');
+  if(mode==='tour')toggle(track);
+  else if(visible(stage.getBoundingClientRect()))toggle(isTour(track)?lang:track);
+  else toggle(tourTrack());
 },true);
 document.addEventListener('pointermove',e=>{const near=onPeasy(e.clientX,e.clientY)&&!e.target.closest('.ctl');document.documentElement.style.cursor=near?'pointer':''});
 setTimeout(()=>{jumpAt=performance.now()},900);
@@ -165,10 +174,11 @@ addEventListener('resize',size);size();
 
 let open=0,blinkT=2,lastW=-2,t0=performance.now(),last=t0;
 function loop(now){
+  tourbar();
   const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000,sp=reduce?.25:1;
-  if(mode==='tour'&&!audio.paused){let k=-1;STEPS.forEach((s,i)=>{if(audio.currentTime>=s.t)k=i});if(k!==step){step=k;if(hlEl)hlEl.classList.remove('hl');hlEl=k>=0?$(STEPS[k].el):null;if(hlEl){if(hlEl!==stage)hlEl.classList.add('hl');bring(hlEl)}}}
-  if(mode==='tour'&&hlEl&&!audio.paused&&now-userAt>1500&&now-bringAt>900&&scrollGoal==null){const r=hlEl.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-30)bring(hlEl)}
-  if(scrollGoal!=null){const y=scrollY,d=scrollGoal-y;if(Math.abs(d)<2||reduce){scrollTo(0,scrollGoal);scrollGoal=null}else{scrollTo(0,y+d*.14);if(Math.abs(scrollY-lastY)<.5){if(++stuck>12){hlEl&&hlEl.scrollIntoView({block:'center'});scrollGoal=null}}else stuck=0;lastY=scrollY}}
+  if(mode==='tour'&&!audio.paused){let k=-1;const ST=steps();ST.forEach((s,i)=>{if(audio.currentTime>=s.t)k=i});if(k!==step){step=k;if(hlEl)hlEl.classList.remove('hl');hlEl=k>=0?$(ST[k].el):null;if(hlEl){if(hlEl!==stage)hlEl.classList.add('hl');bring(hlEl)}}}
+  if(mode==='tour'&&hlEl&&!audio.paused&&now-userAt>1500&&now-bringAt>900&&scrollGoal==null){const r=hlEl.getBoundingClientRect(),tall=r.height>innerHeight-140;if(tall?(r.top>innerHeight*.45||r.bottom<innerHeight*.35):(r.top<40||r.bottom>innerHeight+10))bring(hlEl)}
+  if(scrollGoal!=null){const y=scrollY,d=scrollGoal-y;if(Math.abs(d)<2||reduce){jump(scrollGoal);scrollGoal=null}else{jump(y+d*.14);if(Math.abs(scrollY-lastY)<.5){if(++stuck>12){scrollGoal=null}}else stuck=0;lastY=scrollY}}
   plan();
   const f=reduce?1:1-Math.pow(.02,dt*1.6),dist=Math.hypot(goal.x-pos.x,goal.y-pos.y);
   pos.x+=(goal.x-pos.x)*f;pos.y+=(goal.y-pos.y)*f;pos.s+=(goal.s-pos.s)*f;
