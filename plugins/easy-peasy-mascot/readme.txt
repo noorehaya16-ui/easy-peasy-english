@@ -1,5 +1,5 @@
 === Easy Peasy Mascot ===
-Version: 0.2.0
+Version: 0.2.1
 
 Peasy, the talking 3D guide for the Easy Peasy English homepage.
 
@@ -18,6 +18,8 @@ Peasy, the talking 3D guide for the Easy Peasy English homepage.
 3D library: three.js r128 (MIT licence, see assets/three-LICENSE.txt). Voice: ElevenLabs (Urdu, English welcome). English tour voice: Kokoro 82M (Apache 2.0 licence).
 
 == Changelog ==
+= 0.2.1 =
+* English tour: IELTS now said the right way ("eye-elts").
 = 0.2.0 =
 * English tour: with English chosen, "Show Me Around" now speaks English.
 * "Shuru Se" (Start Again) button, and a small bar at the bottom during the tour to start again or stop.
