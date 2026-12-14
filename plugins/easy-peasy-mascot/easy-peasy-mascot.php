@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Easy Peasy Mascot
  * Description: Peasy, the talking 3D guide for the homepage. Add the shortcode [easy_peasy_mascot] to a page. Peasy welcomes visitors in Urdu or English and gives a guided tour of the courses.
- * Version: 0.2.2
+ * Version: 0.3.0
  * Author: Easy Peasy English
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EPE_PZ_VERSION', '0.2.2' );
+define( 'EPE_PZ_VERSION', '0.3.0' );
 define( 'EPE_PZ_URL', plugin_dir_url( __FILE__ ) );
 
 /** Link settings, with defaults taken from the current website. */
@@ -171,6 +171,7 @@ function epe_pz_shortcode() {
       <button type="button" class="play re" id="epe-pz-re"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M4 4v6h6z" fill="#fff"/></svg><span>Shuru Se</span></button>
     </div>
     <div class="tourbar" id="epe-pz-tb" role="group" aria-label="Tour">
+      <button type="button" class="play snd" id="epe-pz-tb-snd" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Awaz Chalayen</span></button>
       <button type="button" class="play" id="epe-pz-tb-re"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M4 4v6h6z" fill="#fff"/></svg><span>Shuru Se</span></button>
       <button type="button" class="play alt" id="epe-pz-tb-x"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="#fff"/></svg><span>Band Karein</span></button>
     </div>
