@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Easy Peasy Mascot
  * Description: Peasy, the talking 3D guide for the homepage. Add the shortcode [easy_peasy_mascot] to a page. Peasy welcomes visitors in Urdu or English and gives a guided tour of the courses.
- * Version: 0.2.1
+ * Version: 0.2.2
  * Author: Easy Peasy English
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EPE_PZ_VERSION', '0.2.1' );
+define( 'EPE_PZ_VERSION', '0.2.2' );
 define( 'EPE_PZ_URL', plugin_dir_url( __FILE__ ) );
 
 /** Link settings, with defaults taken from the current website. */

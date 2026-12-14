@@ -1,5 +1,5 @@
 === Easy Peasy Mascot ===
-Version: 0.2.1
+Version: 0.2.2
 
 Peasy, the talking 3D guide for the Easy Peasy English homepage.
 
@@ -18,6 +18,8 @@ Peasy, the talking 3D guide for the Easy Peasy English homepage.
 3D library: three.js r128 (MIT licence, see assets/three-LICENSE.txt). Voice: ElevenLabs (Urdu, English welcome). English tour voice: Kokoro 82M (Apache 2.0 licence).
 
 == Changelog ==
+= 0.2.2 =
+* Voice files carry the plugin version, so browsers load the new voice after an update instead of an old saved copy.
 = 0.2.1 =
 * English tour: IELTS now said the right way ("eye-elts").
 = 0.2.0 =
