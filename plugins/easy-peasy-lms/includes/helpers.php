@@ -11,8 +11,15 @@ function epe_levels() {
 		'b1'     => array( 'label' => 'B1', 'ages' => 'Adults', 'topics' => array( 'Everyday English', 'Conversation', 'Fluency', 'Pronunciation', 'Listening Practice' ) ),
 		'basic'    => array( 'label' => 'Basic English Course', 'ages' => 'Adults · 4 weeks', 'topics' => array( 'Week 1 – Communication & Grammar Basics', 'Week 2 – Tenses in Daily Life', 'Week 3 – Pronouns', 'Week 4 – Prepositions, Articles & Punctuation' ) ),
 		'spoken'   => array( 'label' => 'Spoken English Course', 'ages' => 'Adults · 8 weeks', 'topics' => array( 'Week 1 – Getting Comfortable', 'Week 2 – Fluency & Intonation', 'Week 3 – Idioms & Phrasal Verbs', 'Week 4 – Conversation Skills', 'Week 5 – Vocabulary & Role Plays', 'Week 6 – Culture, Debates & Storytelling', 'Week 7 – Accents & Listening', 'Week 8 – Professional Communication & Interviews' ) ),
-		'business' => array( 'label' => 'Business English Course', 'ages' => 'Professionals · 8 weeks', 'topics' => array( 'Week 1 – Introduction to Business English', 'Week 2 – Meetings & Negotiations', 'Week 3 – Business Writing', 'Week 4 – Presentations & Public Speaking', 'Week 5 – Business Vocabulary & Expressions', 'Week 6 – Cross-Cultural Communication', 'Week 7 – Customer Service & Client Relations', 'Week 8 – Professional Development & Networking' ) ),
+		'business-starter' => array( 'label' => 'Business English: Starter (A2)', 'ages' => 'Professionals · basic English · 8 weeks', 'topics' => epe_business_topics() ),
+		'business' => array( 'label' => 'Business English: Intermediate (B1)', 'ages' => 'Professionals · 8 weeks', 'topics' => array( 'Week 1 – Introduction to Business English', 'Week 2 – Meetings & Negotiations', 'Week 3 – Business Writing', 'Week 4 – Presentations & Public Speaking', 'Week 5 – Business Vocabulary & Expressions', 'Week 6 – Cross-Cultural Communication', 'Week 7 – Customer Service & Client Relations', 'Week 8 – Professional Development & Networking' ) ),
+		'business-advanced' => array( 'label' => 'Business English: Advanced (B2)', 'ages' => 'Professionals · confident English · 8 weeks', 'topics' => epe_business_topics() ),
 	);
+}
+
+/** The 8 weeks every Business English level follows (Starter, Intermediate, Advanced). */
+function epe_business_topics() {
+	return array( 'Week 1 – Introduction to Business English', 'Week 2 – Meetings & Negotiations', 'Week 3 – Business Writing', 'Week 4 – Presentations & Public Speaking', 'Week 5 – Business Vocabulary & Expressions', 'Week 6 – Cross-Cultural Communication', 'Week 7 – Customer Service & Client Relations', 'Week 8 – Professional Development & Networking' );
 }
 
 function epe_level_label( $level ) {

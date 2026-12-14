@@ -111,7 +111,8 @@ function epe_score_stars( $score, $total ) {
 
 function epe_activity_student( $l, $sid ) {
 	if ( ! epe_is_activity( $l ) ) return '';
-	return 'game' === $l->kind ? epe_game_student( $l, $sid ) : epe_quiz_student( $l, $sid );
+	if ( 'game' === $l->kind ) return '' !== epe_game_type( $l->activity ) ? epe_typed_game_student( $l, $sid ) : epe_game_student( $l, $sid );
+	return epe_quiz_student( $l, $sid );
 }
 
 function epe_quiz_student( $l, $sid ) {
@@ -271,11 +272,23 @@ epe_handler( 'epe_save_game', 'student', function () {
 	$sid = get_current_user_id();
 	$l   = epe_get_lesson( (int) epe_post( 'lesson_id' ) );
 	if ( ! $l || 'game' !== $l->kind || 'active' !== epe_student_state( $sid ) || ! epe_lesson_released_to( $l->id, $sid ) ) epe_fail( 'This game is not available.' );
-	$game  = 'spell' === epe_post( 'game' ) ? 'spell' : 'match';
-	$total = max( 1, min( 8, (int) epe_post( 'total' ), count( epe_parse_words( $l->activity ) ) ) );
+	$typed = epe_game_type( $l->activity );
+	if ( '' !== $typed ) {
+		$g = epe_parse_typed_game( $l->activity );
+		if ( ! $g['items'] ) epe_fail( 'This game is not available.' );
+		$game  = $g['type'];
+		$total = max( 1, epe_typed_game_total( $g ) );
+	} else {
+		$game  = 'spell' === epe_post( 'game' ) ? 'spell' : 'match';
+		$total = max( 1, min( 8, (int) epe_post( 'total' ), count( epe_parse_words( $l->activity ) ) ) );
+	}
 	$score = max( 0, min( $total, (int) epe_post( 'score' ) ) );
 	$wpdb->insert( epe_table( 'attempts' ), array( 'lesson_id' => $l->id, 'student_id' => $sid, 'score' => $score, 'total' => $total, 'answers' => $game, 'created_at' => epe_now() ) );
 	$wpdb->replace( epe_table( 'progress' ), array( 'student_id' => $sid, 'lesson_id' => $l->id, 'completed_at' => epe_now() ) );
+	if ( '' !== $typed ) {
+		if ( ! empty( $_POST['quiet'] ) ) { wp_send_json_success( array( 'score' => $score, 'total' => $total ) ); }
+		epe_done( 'You scored ' . round( 100 * $score / $total ) . '% in ' . epe_game_types()[ $game ] . '. Play again to beat your score.' );
+	}
 	epe_done( epe_score_stars( $score, $total ) . ' You scored ' . $score . ' / ' . $total . ' in ' . ( 'spell' === $game ? 'Spell it' : 'Match the pairs' ) . '! Play again to beat your score.' );
 } );
 
@@ -283,7 +296,9 @@ epe_handler( 'epe_save_game', 'student', function () {
 
 function epe_activity_preview( $l ) {
 	if ( ! epe_is_activity( $l ) ) return '';
-	if ( 'game' === $l->kind ) {
+	if ( 'game' === $l->kind && '' !== epe_game_type( $l->activity ) ) {
+		$h = epe_typed_game_preview( $l );
+	} elseif ( 'game' === $l->kind ) {
 		$w = epe_parse_words( $l->activity );
 		$rows = array_map( function ( $x ) { return array( esc_html( $x['w'] ), esc_html( $x['m'] ) ); }, $w );
 		$h = epe_card( '🎮 Game words (' . count( $w ) . ')', '<p class="epe-muted">Students play “Match the pairs” and “Spell it” with up to 8 random words each time.</p>' . epe_table_html( array( 'Word', 'Meaning / clue' ), $rows, 'No words yet — add lines like “cat = 🐱”.' ) );

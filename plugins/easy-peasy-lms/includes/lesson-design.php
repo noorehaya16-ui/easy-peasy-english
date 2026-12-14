@@ -229,6 +229,9 @@ function epe_dialogue_bubbles( $html ) {
 function epe_format_lesson_html( $html ) {
 	$html  = epe_strip_emoji( $html );
 	$html  = preg_replace( '#<p>\s*</p>#', '', $html );
+	$practice = epe_has_practice( $html );
+	$staff    = epe_is_staff();
+	if ( $practice ) epe_enqueue_practice();
 	$parts = preg_split( '#(<h[234][^>]*>.*?</h[234]>)#is', $html, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
 	$out   = '';
 	$intro = '';
@@ -248,6 +251,15 @@ function epe_format_lesson_html( $html ) {
 			if ( $chat ) $body = $chat;
 		}
 		$head = '<span class="epe-sec-ico">' . epe_icon( $kind, 22 ) . '</span><span class="epe-sec-title">' . esc_html( $title ) . '</span>';
+		if ( 'answers' === $kind && $practice ) {
+			// With practice, students get their answers by pressing Check. The answer key is for teachers only.
+			if ( $staff ) $out .= '<details class="epe-sec epe-sec-answers"><summary class="epe-sec-head">' . $head . '<span class="epe-sec-more">Teachers Only</span></summary><div class="epe-sec-body">' . $body . '</div></details>';
+			continue;
+		}
+		if ( $practice && epe_has_practice( $body ) ) {
+			$out .= '<section class="epe-sec epe-sec-' . esc_attr( $kind ) . ' epe-has-practice"><div class="epe-sec-head">' . $head . '</div><div class="epe-sec-body">' . epe_practice_fields( $body ) . '</div></section>';
+			continue;
+		}
 		if ( 'answers' === $kind ) {
 			$out .= '<details class="epe-sec epe-sec-answers"><summary class="epe-sec-head">' . $head . '<span class="epe-sec-more">Show</span></summary><div class="epe-sec-body">' . $body . '</div></details>';
 		} else {
@@ -257,7 +269,8 @@ function epe_format_lesson_html( $html ) {
 	if ( trim( wp_strip_all_tags( $intro ) ) ) {
 		$intro = preg_replace( '#<table#i', '<div class="epe-table-wrap"><table', $intro );
 		$intro = preg_replace( '#</table>#i', '</table></div>', $intro );
-		$out   = '<div class="epe-sec epe-sec-intro"><div class="epe-sec-body">' . $intro . '</div></div>' . $out;
+		$out   = '<div class="epe-sec epe-sec-intro' . ( $practice && epe_has_practice( $intro ) ? ' epe-has-practice' : '' ) . '"><div class="epe-sec-body">' . ( $practice ? epe_practice_fields( $intro ) : $intro ) . '</div></div>' . $out;
 	}
+	if ( $practice ) $out = '<div class="epe-practice-lesson">' . $out . '</div>';
 	return $out;
 }

@@ -3,7 +3,7 @@
  * Admin-only REST endpoints so the daily lesson writer can add lessons to the library.
  * Lessons added here are NOT shown to students until a teacher releases them to a group.
  * GET /lessons/<id> reads one lesson in full (content, quiz or game lines, words, games).
- * POST /lessons/<id> changes only the fields it is sent (picture, title, description, content, order, or the
+ * POST /lessons/<id> changes only the fields it is sent (picture, title, description, content, order, level, topic, or the
  * quiz or game lines), and writes only those that are really different. "dry_run": true shows what would
  * change without changing anything. There is no delete endpoint.
  */
@@ -67,6 +67,9 @@ add_action( 'rest_api_init', function () {
 				if ( in_array( $kind, array( 'quiz', 'listening' ), true ) ) {
 					$check = count( epe_parse_quiz( $data['activity'] ) );
 					if ( ! $check ) return new WP_Error( 'epe_bad_quiz', 'No quiz questions could be read from activity.', array( 'status' => 400 ) );
+				} elseif ( 'game' === $kind && '' !== epe_game_type( $data['activity'] ) ) {
+					$check = epe_check_typed_game( $data['activity'] );
+					if ( is_wp_error( $check ) ) return $check;
 				} elseif ( 'game' === $kind ) {
 					$check = count( epe_parse_words( $data['activity'] ) );
 					if ( $check < 2 ) return new WP_Error( 'epe_bad_game', 'A game needs at least 2 lines like "cat = a small pet animal".', array( 'status' => 400 ) );
@@ -109,10 +112,17 @@ add_action( 'rest_api_init', function () {
 				if ( isset( $p['description'] ) ) $new['description'] = sanitize_textarea_field( (string) $p['description'] );
 				if ( isset( $p['content'] ) ) $new['content'] = wp_kses( (string) $p['content'], epe_lesson_kses() );
 				if ( isset( $p['sort_order'] ) ) $new['sort_order'] = (int) $p['sort_order'];
-				if ( isset( $p['title'] ) ) {
-					$t = sanitize_text_field( (string) $p['title'] );
+				if ( isset( $p['level'] ) ) {
+					$lv = epe_valid_level( sanitize_key( (string) $p['level'] ) );
+					if ( ! $lv ) return new WP_Error( 'epe_bad_level', 'Unknown level. Nothing was changed.', array( 'status' => 400 ) );
+					$new['level'] = $lv;
+				}
+				if ( isset( $p['topic'] ) ) $new['topic'] = substr( sanitize_text_field( (string) $p['topic'] ), 0, 100 );
+				$to_level = isset( $new['level'] ) ? $new['level'] : $l->level;
+				if ( isset( $p['title'] ) || $to_level !== $l->level ) {
+					$t = isset( $p['title'] ) ? sanitize_text_field( (string) $p['title'] ) : $l->title;
 					if ( '' === $t ) return new WP_Error( 'epe_bad_lesson', 'The title cannot be empty.', array( 'status' => 400 ) );
-					$dupe = $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'lessons' ) . ' WHERE level = %s AND title = %s AND id <> %d', $l->level, $t, $l->id ) );
+					$dupe = $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'lessons' ) . ' WHERE level = %s AND title = %s AND id <> %d', $to_level, $t, $l->id ) );
 					if ( $dupe ) return new WP_Error( 'epe_dupe_lesson', 'Another lesson in this level has this title (id ' . $dupe . ').', array( 'status' => 409 ) );
 					$new['title'] = $t;
 				}
@@ -123,6 +133,9 @@ add_action( 'rest_api_init', function () {
 					if ( in_array( $l->kind, array( 'quiz', 'listening' ), true ) ) {
 						$items = count( epe_parse_quiz( $a ) );
 						if ( ! $items ) return new WP_Error( 'epe_bad_quiz', 'No quiz questions could be read from activity. Nothing was changed.', array( 'status' => 400 ) );
+					} elseif ( 'game' === $l->kind && '' !== epe_game_type( $a ) ) {
+						$items = epe_check_typed_game( $a );
+						if ( is_wp_error( $items ) ) return $items;
 					} elseif ( 'game' === $l->kind ) {
 						$items = count( epe_parse_words( $a ) );
 						if ( $items < 2 ) return new WP_Error( 'epe_bad_game', 'A game needs at least 2 lines like "cat = a small pet animal". Nothing was changed.', array( 'status' => 400 ) );

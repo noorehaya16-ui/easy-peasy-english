@@ -418,7 +418,10 @@ epe_handler( 'epe_save_lesson', 'staff', function () {
 		$data['created_at'] = epe_now();
 		$wpdb->insert( epe_table( 'lessons' ), $data );
 	}
-	if ( 'game' === $data['kind'] && count( epe_parse_words( $data['activity'] ) ) < 2 ) epe_notice( 'Saved, but the game needs at least 2 lines like “cat = a small pet animal”.', 'error' );
+	if ( 'game' === $data['kind'] && '' !== epe_game_type( $data['activity'] ) ) {
+		$chk = epe_check_typed_game( $data['activity'] );
+		if ( is_wp_error( $chk ) ) epe_notice( 'Saved, but: ' . $chk->get_error_message(), 'error' );
+	} elseif ( 'game' === $data['kind'] && count( epe_parse_words( $data['activity'] ) ) < 2 ) epe_notice( 'Saved, but the game needs at least 2 lines like “cat = a small pet animal”.', 'error' );
 	if ( in_array( $data['kind'], array( 'quiz', 'listening' ), true ) && ! epe_parse_quiz( $data['activity'] ) ) epe_notice( 'Saved, but no questions could be read. Please check the question format.', 'error' );
 	epe_done( 'Saved.' );
 } );

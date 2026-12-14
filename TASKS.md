@@ -4,7 +4,7 @@ Last updated: 13 December 2026. Claude updates this file after every piece of wo
 
 ## Aap Ke Zimme (Owner)
 - [ ] **Plugins upload karein** (Plugins → Add New → Upload Plugin). Upload ke baad Claude live site par check karega.
-  - [ ] easy-peasy-lms **v1.8.4** (live: 1.8.2). Is mein 1.8.3 ki sab cheezein (live class room, recordings, library numbering fix) + audit ki theek ki hui cheezein hain. Upload ke baad: LMS > Lessons > Course Updates mein Kids aur Phonics dono ka "Update" dabana hai (kids 9 lessons, phonics 26 lessons badlenge, baqi nahi)
+  - [ ] easy-peasy-lms **v1.9.0** (live: 1.8.2). Is mein 1.8.3 aur 1.8.4 ki sab cheezein (live class room, recordings, library numbering fix) + audit ki theek ki hui cheezein hain. Upload ke baad: LMS > Lessons > Course Updates mein Kids aur Phonics dono ka "Update" dabana hai (kids 9 lessons, phonics 26 lessons badlenge, baqi nahi)
   - [ ] easy-peasy-games **v1.2.0** (live: 1.1.0)
   - [ ] easy-peasy-wordpower **v0.1.0** (new)
   - [ ] easy-peasy-mascot **v0.1.0** (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
@@ -25,7 +25,9 @@ Last updated: 13 December 2026. Claude updates this file after every piece of wo
 - [ ] Audit faisla 3 (6 game features) aur 4 (B1 vs Spoken): owner ka jawab baqi
 - [ ] 549 lessons ki pictures: owner ki ijazat baqi
 - [x] 14 Dec: 977 lesson titles Title Case mein kiye, aur Business/B1/Spoken/Basic mein do dafa lage numbers theek kiye (backup: audits/backups/2026-12-14-lesson-titles-before.json). Roz ke LMS task mein Title Case aur sahi numbering ka rule daala
-- [ ] Business (aur baqi adult) lessons ka content audit: LMS 1.8.4 upload hone ke baad
+- [x] LMS 1.9.0: Business ke 3 levels (Starter A2, Intermediate B1, Advanced B2), lesson ke andar Check wali practice (answers sirf teacher ko), 6 naye game types (docs/LESSON-FORMATS.md)
+- [ ] 1.9.0 upload ke baad: 72 Business lessons parh kar 3 levels mein baantna, practice gaps daalna, aur har lesson ke games naye types mein badalna (owner ko pehle 1 sample lesson dikhana)
+- [ ] Roz ke LMS task ko naye Business levels aur formats sikhana (task abhi band hai)
 - [ ] Adult ke 750 items (lessons, quizzes, games) ka content audit: LMS mein "read lesson" feature chahiye
 - [ ] Live class room ko asli teacher, asli phones aur Pakistani mobile data par test karna
 - [ ] TURN server (agar students connect na ho sakein)

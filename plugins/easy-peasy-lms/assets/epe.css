@@ -864,3 +864,80 @@ a.epe-gcard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(76,29,1
 .epe-rec summary { cursor: pointer; }
 .epe-rec video { width: 100%; max-height: 420px; margin: 8px 0; background: #000; border-radius: 10px; }
 
+
+/* ---------- Practice inside lessons (1.9.0) ---------- */
+.epe-pq-progress { position: sticky; top: 0; z-index: 3; background: #fff; border: 1px solid var(--epe-border); border-radius: 12px; padding: 10px 14px; margin: 0 0 14px; }
+.epe-pq-progress-label { font-weight: 800; font-size: 13px; color: var(--epe-purple-dark); margin: 0 0 6px; }
+.epe-pq-track, .epe-bg-track { height: 8px; background: var(--epe-purple-soft); border-radius: 99px; overflow: hidden; }
+.epe-pq-fill, .epe-bg-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--epe-purple), var(--epe-pink)); transition: width .3s; }
+.epe-pq { display: inline-block; vertical-align: baseline; margin: 2px 2px; }
+.epe-pq-gap input { font: inherit; padding: 4px 8px; border: 2px solid var(--epe-border); border-radius: 8px; background: #fff; min-width: 6ch; }
+.epe-pq-gap input:focus { outline: none; border-color: var(--epe-purple); }
+.epe-pq-write { display: block; margin: 6px 0; }
+.epe-pq-write textarea { width: 100%; font: inherit; padding: 8px 10px; border: 2px solid var(--epe-border); border-radius: 10px; box-sizing: border-box; }
+.epe-pq-opt { font: inherit; font-size: 14px; padding: 4px 10px; margin: 2px; border: 2px solid var(--epe-border); background: #fff; border-radius: 99px; cursor: pointer; min-height: 34px; }
+.epe-pq-opt.is-sel { border-color: var(--epe-purple); background: var(--epe-purple-soft); font-weight: 700; }
+.epe-pq.is-right input, .epe-pq.is-right .epe-pq-opt.is-sel { border-color: var(--epe-green); background: #ecfdf3; }
+.epe-pq.is-wrong input, .epe-pq.is-wrong .epe-pq-opt.is-sel { border-color: #dc2626; background: #fef2f2; text-decoration: line-through; }
+.epe-pq.is-empty input, .epe-pq.is-empty textarea, .epe-pq-choice.is-empty { border-color: var(--epe-orange); box-shadow: 0 0 0 2px #fde68a; border-radius: 8px; }
+.epe-pq-opt.is-answer { border-color: var(--epe-green); border-style: dashed; }
+.epe-pq-fix { margin-left: 6px; color: var(--epe-green); font-weight: 800; }
+.epe-pq-model { margin-top: 6px; padding: 8px 10px; border-left: 4px solid var(--epe-green); background: #f0fdf4; border-radius: 8px; }
+.epe-pq-bar, .epe-bg-bar, .epe-pq-listen, .epe-bg-listen { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.epe-pq-msg, .epe-bg-feedback { margin: 6px 0 0; font-weight: 700; }
+.epe-pq-msg.is-good, .epe-bg-feedback.is-good { color: var(--epe-green); }
+.epe-pq-msg.is-some, .epe-bg-feedback.is-bad { color: #b91c1c; }
+.epe-pq-msg.is-warn, .epe-bg-feedback.is-warn { color: #b45309; }
+.epe-pq-total { display: none; margin: 16px 0; padding: 14px 16px; border-radius: 12px; background: var(--epe-purple-soft); font-weight: 800; color: var(--epe-purple-dark); }
+.epe-pq-total.is-on { display: block; }
+
+/* ---------- Adult game types (1.9.0) ---------- */
+.epe-bg { font-size: 16px; }
+.epe-bg-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--epe-purple-dark); margin: 0 0 8px; }
+.epe-bg-clock { font-size: 26px; min-width: 2.5ch; }
+.epe-bg-clock.is-low { color: #dc2626; }
+.epe-bg-note { font-size: 13px; color: #b45309; font-weight: 700; }
+.epe-bg-item { margin-top: 12px; }
+.epe-bg-situation { background: var(--epe-purple-soft); border-radius: 14px; padding: 14px 16px; font-weight: 600; line-height: 1.5; }
+.epe-bg-options, .epe-bg-groups { display: grid; gap: 10px; margin-top: 12px; }
+.epe-bg-groups { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.epe-bg-option, .epe-bg-part, .epe-bg-word, .epe-bg-slot { font: inherit; cursor: pointer; border: 2px solid var(--epe-border); background: #fff; border-radius: 12px; color: var(--epe-text); }
+.epe-bg-option { text-align: left; padding: 12px 14px; min-height: 48px; }
+.epe-bg-option:hover:not(:disabled), .epe-bg-part:hover:not(:disabled) { border-color: var(--epe-purple); }
+.epe-bg-part { padding: 8px 12px; margin: 4px; min-height: 42px; text-align: left; }
+.epe-bg-part.is-sel { border-color: var(--epe-purple); background: var(--epe-purple-soft); }
+.epe-bg-word { padding: 4px 8px; margin: 2px 0; }
+.epe-bg-sentence { line-height: 2.4; }
+.is-right.epe-bg-option, .is-right.epe-bg-part, .is-right.epe-bg-word, .epe-bg-slot.is-right, .epe-bg-built li.is-right .epe-bg-part { border-color: var(--epe-green); background: #ecfdf3; }
+.is-wrong.epe-bg-option, .is-wrong.epe-bg-part, .is-wrong.epe-bg-word, .epe-bg-slot.is-wrong, .epe-bg-built li.is-wrong .epe-bg-part { border-color: #dc2626; background: #fef2f2; }
+.epe-bg-slot.is-shown, .epe-bg-built li.is-shown .epe-bg-part { border-style: dashed; border-color: var(--epe-green); }
+.epe-bg-built { min-height: 48px; border: 2px dashed var(--epe-border); border-radius: 12px; padding: 8px 8px 8px 32px; margin: 12px 0; }
+.epe-bg-built .epe-bg-part { width: 100%; margin: 3px 0; }
+.epe-bg-pool { display: flex; flex-wrap: wrap; margin: 8px 0; }
+.epe-bg-gaptext { line-height: 2.5; background: #fff; border: 1px solid var(--epe-border); border-radius: 12px; padding: 12px 14px; }
+.epe-bg-slot { display: inline-block; min-width: 90px; padding: 2px 10px; border-style: dashed; vertical-align: middle; }
+.epe-bg-slot.is-full { border-style: solid; border-color: var(--epe-purple); }
+.epe-bg-race { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.epe-bg-race > div { display: flex; flex-direction: column; }
+.epe-bg-meaning { font-size: 14px; }
+.epe-bg-result { text-align: center; padding: 10px; }
+.epe-bg-result .epe-bg-bar { justify-content: center; }
+.epe-bg-big { font-size: 44px; font-weight: 900; color: var(--epe-purple); }
+.epe-bg-review { text-align: left; max-width: 620px; margin: 8px auto; }
+@media (max-width: 560px) { .epe-bg-race { grid-template-columns: 1fr; } }
+/* Keep the theme's big button style away from practice and game tiles. */
+.epe-app button.epe-pq-opt, .epe-app button.epe-bg-option, .epe-app button.epe-bg-part, .epe-app button.epe-bg-word, .epe-app button.epe-bg-slot {
+	display: inline-block; width: auto; height: auto; min-width: 0; margin: 3px; padding: 6px 12px; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.35;
+	color: var(--epe-text) !important; background: #fff; border: 2px solid var(--epe-border); border-radius: 12px; box-shadow: none; text-transform: none; letter-spacing: normal; text-align: left; white-space: normal;
+}
+.epe-app button.epe-pq-opt { border-radius: 99px; padding: 4px 12px; }
+.epe-app button.epe-bg-option { display: block; width: 100%; margin: 0; padding: 12px 14px; }
+.epe-app .epe-bg-built button.epe-bg-part { display: block; width: 100%; margin: 3px 0; }
+.epe-app button.epe-bg-slot { min-width: 90px; border-style: dashed; padding: 2px 10px; }
+.epe-app button.epe-pq-opt.is-sel, .epe-app button.epe-bg-part.is-sel { border-color: var(--epe-purple); background: var(--epe-purple-soft); font-weight: 800; }
+.epe-app button.epe-bg-slot.is-full { border-style: solid; border-color: var(--epe-purple); }
+.epe-app .epe-pq.is-right .epe-pq-opt.is-sel, .epe-app button.is-right.epe-bg-option, .epe-app button.is-right.epe-bg-part, .epe-app button.is-right.epe-bg-word, .epe-app button.epe-bg-slot.is-right, .epe-app .epe-bg-built li.is-right button.epe-bg-part { border-color: var(--epe-green); background: #ecfdf3; }
+.epe-app .epe-pq.is-wrong .epe-pq-opt.is-sel, .epe-app button.is-wrong.epe-bg-option, .epe-app button.is-wrong.epe-bg-part, .epe-app button.is-wrong.epe-bg-word, .epe-app button.epe-bg-slot.is-wrong, .epe-app .epe-bg-built li.is-wrong button.epe-bg-part { border-color: #dc2626; background: #fef2f2; }
+.epe-app button.epe-pq-opt.is-answer, .epe-app button.epe-bg-slot.is-shown, .epe-app .epe-bg-built li.is-shown button.epe-bg-part { border-color: var(--epe-green); border-style: dashed; }
+.epe-app button.epe-pq-opt:disabled, .epe-app button.epe-bg-option:disabled, .epe-app button.epe-bg-part:disabled, .epe-app button.epe-bg-word:disabled { opacity: 1; cursor: default; }
+.epe-pq-progress { position: static; }

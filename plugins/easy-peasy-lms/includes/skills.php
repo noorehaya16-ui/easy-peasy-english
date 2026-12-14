@@ -214,7 +214,11 @@ function epe_learning_extract( $sid ) {
 			if ( ! empty( $g['sound'] ) ) $sounds[] = $g['sound'];
 			if ( 'sentence_builder' === ( isset( $g['game_type'] ) ? $g['game_type'] : '' ) ) foreach ( (array) $g['sentences'] as $s ) if ( ! empty( $s['audio_text'] ) ) $sents[] = $s['audio_text'];
 		}
-		if ( 'game' === $l->kind ) foreach ( epe_parse_words( $l->activity ) as $w ) $words[] = $w['w'];
+		if ( 'game' === $l->kind ) {
+			$gt = epe_game_type( $l->activity );
+			if ( '' === $gt ) foreach ( epe_parse_words( $l->activity ) as $w ) $words[] = $w['w'];
+			elseif ( 'race' === $gt ) foreach ( epe_parse_typed_game( $l->activity )['items'] as $w ) $words[] = $w['w'];
+		}
 		$words = array_unique( array_map( 'strtolower', array_filter( array_map( 'trim', $words ) ) ) );
 		if ( $ok ) {
 			foreach ( $words as $w ) $out['words'][ $w ] = 1;
