@@ -24,14 +24,14 @@ function epw_admin_page() {
 	echo '<div class="wrap"><h1>Easy Peasy WordPower</h1>';
 	echo '<p>Adults words: <strong>' . (int) $c['adult'] . '</strong> in <strong>' . count( $c['batch'] ) . '</strong> batches &middot; Kids words: <strong>' . (int) $c['kids'] . '</strong> &middot; Learners: <strong>' . $players . '</strong> &middot; Tests taken: <strong>' . $tests . '</strong></p>';
 	if ( $page ) echo '<p>App page: <a href="' . esc_url( get_permalink( $page ) ) . '" target="_blank">' . esc_html( get_permalink( $page ) ) . '</a> (shortcode <code>[easy_peasy_wordpower]</code>). Add it to your menu from Appearance &gt; Menus or Elementor.</p>';
-	echo '<h2>Words in each batch</h2><p>';
+	echo '<h2>Words In Each Batch</h2><p>';
 	foreach ( $c['batch'] as $b => $n ) echo 'Batch ' . (int) $b . ' (' . esc_html( epw_batch_level( $b ) ) . '): ' . (int) $n . ' &nbsp; ';
-	echo '</p><h2>Topic packs</h2><p>';
+	echo '</p><h2>Topic Packs</h2><p>';
 	foreach ( epw_packs() as $slug => $p ) echo esc_html( $p[0] ) . ': ' . (int) ( $c['pack'][ $slug ] ?? 0 ) . ( $p[2] ? ' (free)' : '' ) . ' &nbsp; ';
 	echo '</p><h2>Settings</h2><form method="post" action="options.php">';
 	settings_fields( 'epw' );
-	echo '<table class="form-table"><tr><th>"Join a course" link</th><td><input class="regular-text" name="epw_settings[premium_url]" value="' . esc_attr( $s['premium_url'] ) . '"></td></tr>';
-	echo '<tr><th>Daily goal (new words)</th><td><input type="number" min="5" max="200" name="epw_settings[daily_goal]" value="' . (int) $s['daily_goal'] . '"></td></tr></table>';
+	echo '<table class="form-table"><tr><th>"Join A Course" Link</th><td><input class="regular-text" name="epw_settings[premium_url]" value="' . esc_attr( $s['premium_url'] ) . '"></td></tr>';
+	echo '<tr><th>Daily Goal (New Words)</th><td><input type="number" min="5" max="200" name="epw_settings[daily_goal]" value="' . (int) $s['daily_goal'] . '"></td></tr></table>';
 	submit_button();
 	echo '</form><p style="color:#666">Free players (free sign-up) get batches 1 to ' . epw_free_batches() . ', the free topic packs and the first ' . epw_free_stations() . ' kids stations. Course students, teachers and admins get everything. New words are added with the REST route epw/v1/import, so new batches need no plugin update.</p></div>';
 }

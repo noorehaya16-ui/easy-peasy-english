@@ -24,7 +24,8 @@
 .epw-brand { font-weight: 800; color: var(--c1); letter-spacing: .3px; }
 .epw .epw-back { display: inline-flex; align-items: center; gap: 4px; background: var(--soft); border: 0; border-radius: 999px; padding: 8px 14px 8px 10px; color: var(--c1); font-weight: 700; }
 .epw-title { flex: 1; margin: 0; font-size: 22px; line-height: 1.2; color: var(--ink); min-width: 120px; }
-.epw-chips { display: flex; gap: 6px; }
+.epw-chips { display: flex; gap: 6px; flex: none; margin-left: auto; }
+.epw-brand, .epw-chip, .epw .epw-back { white-space: nowrap; flex: none; }
 .epw-chip { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 4px 10px; font-weight: 800; font-size: 14px; }
 .epw-chip.is-fire { background: #fff1e6; color: #ea580c; } .epw-chip.is-xp { background: #fef9c3; color: #a16207; }
 
@@ -101,7 +102,7 @@
 .epw .epw-sound { border: 0; background: var(--soft); color: var(--c1); border-radius: 999px; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; margin: 0 2px; padding: 0; }
 .epw .epw-sound.is-big { width: 64px; height: 64px; } .epw .epw-sound.is-big svg { width: 30px; height: 30px; }
 .epw .epw-sound.is-slow { background: #fef3c7; color: #b45309; }
-.epw .epw-sound.is-slow::after { content: 'slow'; font-size: 10px; font-weight: 800; margin-left: 1px; }
+.epw .epw-sound.is-slow::after { content: 'Slow'; font-size: 10px; font-weight: 800; margin-left: 1px; }
 .epw .epw-sound.is-slow svg { width: .9em; }
 .epw-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 520px; margin: 16px auto 0; }
 .epw .epw-choice .epw-btn { min-height: 76px; font-size: 18px; }
@@ -206,3 +207,10 @@
 .epw .epw-stop { z-index: 1; }
 .epw .epw-tiles .epw-tile-l { flex: none; width: 50px; height: 54px; min-width: 0; min-height: 0; padding: 0; margin: 0; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
 .epw .epw-opts .epw-tiles, .epw .epw-opts .epw-slots { display: flex; }
+
+/* 0.1.1: phone top bar. Row 1: brand or Back, then the counters on the right. Row 2: the title, full width. */
+@media (max-width: 600px) {
+	.epw-top { gap: 8px 10px; }
+	.epw .epw-title { order: 3; flex: 1 1 100%; min-width: 0; font-size: 20px; overflow-wrap: break-word; }
+	.epw-chip { padding: 4px 8px; font-size: 13px; }
+}

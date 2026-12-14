@@ -1,6 +1,6 @@
 # Kaam Ki List
 
-Last updated: 13 December 2026. Claude updates this file after every piece of work.
+Last updated: 15 December 2026. Claude updates this file after every piece of work.
 
 ## Aap Ke Zimme (Owner)
 - [ ] LMS → Lessons → Course Updates: Kids aur Phonics ka "Update" dabana (15 Dec tak nahi dabaya)
@@ -40,6 +40,9 @@ Last updated: 13 December 2026. Claude updates this file after every piece of wo
 - [ ] True/False games 4078 aur 4172 mein reasons daalne hain
 
 ## WordPower
+- [x] v0.1.0 live: /wordpower/ chal raha hai, REST theek hai
+- [x] v0.1.1 banaya: phone par top bar (title alag line par, counters screen ke andar), sab headings aur buttons Title Case mein
+- [ ] v0.1.1 upload ke baad phone par dobara check karna
 - [ ] Upload ke baad check karna ke rozana ke word batches theek se add ho rahe hain
 
 ## Blogs

@@ -1,5 +1,5 @@
 === Easy Peasy WordPower ===
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -17,5 +17,9 @@ Word order uses wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq), da
 Meanings, Urdu and examples are written by Easy Peasy English.
 
 == Changelog ==
+= 0.1.1 =
+* Phone top bar: the title gets its own line, counters stay on screen.
+* Title Case for all headings, buttons, tags and card names.
+
 = 0.1.0 =
 * First version: adults batches 1-2 (200 words), 3 topic packs, kids Starter Garden stations 1-5 (50 words).
