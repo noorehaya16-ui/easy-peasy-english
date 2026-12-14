@@ -20,7 +20,9 @@ Last updated: 13 December 2026. Claude updates this file after every piece of wo
 - [ ] Welcome awaz (Suniye) nayi baaton ke mutabiq dobara banani hai (trial class, speaking). ElevenLabs credits January mein bharenge.
 
 ## LMS
-- [ ] **Saare lessons, quizzes aur games recheck karne hain** (LESSON-RULES.md ke mutabiq). Pehle owner ke 3 sawalon ke jawab chahiye (LESSON-RULES.md, Open Questions).
+- [x] Audit (14 Dec): audits/2026-12-14-lessons-audit.md. Sirf report, website par kuch nahi badla.
+- [ ] Audit ke 5 faislon ka owner se jawab (report ka aakhri hissa), phir theek karna
+- [ ] Adult ke 750 items (lessons, quizzes, games) ka content audit: LMS mein "read lesson" feature chahiye
 - [ ] Live class room ko asli teacher, asli phones aur Pakistani mobile data par test karna
 - [ ] TURN server (agar students connect na ho sakein)
 - [ ] Baqi levels ke lessons ki tasveerein
