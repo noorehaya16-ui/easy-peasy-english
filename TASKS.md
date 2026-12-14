@@ -24,6 +24,8 @@ Last updated: 13 December 2026. Claude updates this file after every piece of wo
 - [x] Audit faisla 1, 2 aur 5: LMS 1.8.4 mein theek (10 first-sound sawal hataye, teacher note theek, 14 phonics words/pictures, REST se lesson parhna aur quiz/game badalna, sirf badli hui cheez likhi jati hai)
 - [ ] Audit faisla 3 (6 game features) aur 4 (B1 vs Spoken): owner ka jawab baqi
 - [ ] 549 lessons ki pictures: owner ki ijazat baqi
+- [x] 14 Dec: 977 lesson titles Title Case mein kiye, aur Business/B1/Spoken/Basic mein do dafa lage numbers theek kiye (backup: audits/backups/2026-12-14-lesson-titles-before.json). Roz ke LMS task mein Title Case aur sahi numbering ka rule daala
+- [ ] Business (aur baqi adult) lessons ka content audit: LMS 1.8.4 upload hone ke baad
 - [ ] Adult ke 750 items (lessons, quizzes, games) ka content audit: LMS mein "read lesson" feature chahiye
 - [ ] Live class room ko asli teacher, asli phones aur Pakistani mobile data par test karna
 - [ ] TURN server (agar students connect na ho sakein)
