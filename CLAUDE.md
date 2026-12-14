@@ -1,6 +1,6 @@
 # Easy Peasy English: Instructions For Claude
 
-Read this file, `FACTS.md` and `TASKS.md` at the start of every session, before doing any work.
+Read this file, `FACTS.md`, `TASKS.md` and (for any lesson, quiz or game work) `LESSON-RULES.md` at the start of every session, before doing any work.
 
 ## Who
 - Easy Peasy English: an online English school in Pakistan. Website: https://easypeasyeng.net (WordPress, Elementor, Hello Elementor theme, Hostinger, LiteSpeed Cache).

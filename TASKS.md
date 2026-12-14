@@ -20,6 +20,7 @@ Last updated: 13 December 2026. Claude updates this file after every piece of wo
 - [ ] Welcome awaz (Suniye) nayi baaton ke mutabiq dobara banani hai (trial class, speaking). ElevenLabs credits January mein bharenge.
 
 ## LMS
+- [ ] **Saare lessons, quizzes aur games recheck karne hain** (LESSON-RULES.md ke mutabiq). Pehle owner ke 3 sawalon ke jawab chahiye (LESSON-RULES.md, Open Questions).
 - [ ] Live class room ko asli teacher, asli phones aur Pakistani mobile data par test karna
 - [ ] TURN server (agar students connect na ho sakein)
 - [ ] Baqi levels ke lessons ki tasveerein
