@@ -93,7 +93,7 @@ function epp_char_slot_defs() {
 	);
 }
 function epp_char_defaults() {
-	return array( 'setup' => 'peasy', 'home' => 'peasy', 'word' => 'peasy', 'listen' => 'blu', 'speak' => 'honey', 'read' => 'lulu', 'write' => 'minty', 'play' => 'minty', 'free' => 'peasy', 'catch' => 'minty', 'show' => 'honey', 'lock' => 'blu', 'sticker' => 'peasy', 'cert' => 'lulu', 'pguide' => 'lulu' );
+	return array( 'setup' => 'peasy', 'home' => 'peasy', 'word' => 'peasy', 'listen' => 'blu', 'speak' => 'honey', 'read' => 'peasy', 'write' => 'minty', 'play' => 'minty', 'free' => 'peasy', 'catch' => 'minty', 'show' => 'honey', 'lock' => 'blu', 'sticker' => 'peasy', 'cert' => 'peasy', 'pguide' => 'minty' );
 }
 function epp_char_slots() {
 	$o = get_option( 'epp_char_slots', array() ); $o = is_array( $o ) ? $o : array();
@@ -101,7 +101,7 @@ function epp_char_slots() {
 	foreach ( $o as $k => $v ) if ( 'none' !== $v && ! isset( epp_char_names()[ $v ] ) && 0 !== strpos( (string) $v, 'http' ) ) unset( $o[ $k ] );
 	return array_merge( epp_char_defaults(), $o );
 }
-function epp_char_names() { return array( 'peasy' => 'Peasy', 'minty' => 'Minty', 'blu' => 'Blu', 'honey' => 'Honey', 'lulu' => 'Lulu' ); }
+function epp_char_names() { return array( 'peasy' => 'Peasy', 'minty' => 'Minty', 'blu' => 'Blu', 'honey' => 'Honey' ); }
 function epp_char_set( $slot, $value ) {
 	if ( ! isset( epp_char_slot_defs()[ $slot ] ) ) return false;
 	$o = get_option( 'epp_char_slots', array() ); $o = is_array( $o ) ? $o : array();

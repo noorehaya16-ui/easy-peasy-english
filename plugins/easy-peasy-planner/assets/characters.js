@@ -44,17 +44,11 @@ var C = {
       + '<path d="M54 24q-6-12 2-16 1 8 5 12 3-9 9-10-1 11-4 16z" fill="#ffd05a"/>'
       + '<circle cx="60" cy="64" r="42" fill="#ffe08f"/><circle cx="21" cy="76" r="12" fill="#ffd05a"/><circle cx="99" cy="76" r="12" fill="#ffd05a"/><ellipse cx="60" cy="74" rx="26" ry="20" fill="#fff3c4"/>'
       + eyes(ex) + cheeks() + '<path d="M52 70h16l-8 11z" fill="#ff9d5c"/>' + (ex === 'wow' ? '<ellipse cx="60" cy="88" rx="4" ry="3" fill="#7a2748"/>' : '') + hand(ex, '#ffd05a') + think(ex);
-  },
-  lulu: function (ex) {
-    return '<path d="M12 120q4-34 48-34t48 34z" fill="#d6c6ff"/>'
-      + '<circle cx="60" cy="60" r="50" fill="#d6c6ff"/><path d="M14 66q4 42 46 50 42-8 46-50-8 22-46 24T14 66z" fill="#c4afff"/>'
-      + '<ellipse cx="60" cy="64" rx="33" ry="35" fill="' + SKIN + '"/><path d="M27 52q4-28 33-28t33 28q-12-16-33-16T27 52z" fill="#d6c6ff"/>'
-      + eyes(ex) + '<path d="M36 52q8-5 16-1M68 51q8-4 16 1" stroke="#7a4a8c" stroke-width="2.4" fill="none" stroke-linecap="round"/>' + cheeks() + mouth(ex, '#a0405f') + hand(ex, SKIN) + think(ex);
   }
 };
 window.EPPChars = {
   names: Object.keys(C),
-  labels: { peasy: 'Peasy', minty: 'Minty', blu: 'Blu', honey: 'Honey', lulu: 'Lulu' },
+  labels: { peasy: 'Peasy', minty: 'Minty', blu: 'Blu', honey: 'Honey' },
   svg: function (name, ex) { var f = C[name]; return f ? '<svg class="epp-char-svg" viewBox="0 -10 120 134" role="img" aria-label="' + name + '">' + f(ex || 'smile') + '</svg>' : ''; }
 };
 })();
