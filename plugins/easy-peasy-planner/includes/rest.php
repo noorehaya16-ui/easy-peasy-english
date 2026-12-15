@@ -1,0 +1,61 @@
+<?php
+/** REST: unit content (locked after the sample), code check, progress backup. */
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+add_action( 'rest_api_init', function () {
+	$any = '__return_true';
+	register_rest_route( 'epp/v1', '/verify', array( 'methods' => 'POST', 'permission_callback' => $any, 'callback' => 'epp_rest_verify' ) );
+	register_rest_route( 'epp/v1', '/unit', array( 'methods' => 'GET', 'permission_callback' => $any, 'callback' => 'epp_rest_unit' ) );
+	register_rest_route( 'epp/v1', '/state', array( 'methods' => 'GET,POST', 'permission_callback' => $any, 'callback' => 'epp_rest_state' ) );
+} );
+
+function epp_throttle( $key, $max ) {
+	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? $_SERVER['REMOTE_ADDR'] : 'x';
+	$k = 'epp_t_' . md5( $key . $ip ); $n = (int) get_transient( $k );
+	if ( $n >= $max ) return false;
+	set_transient( $k, $n + 1, MINUTE_IN_SECONDS );
+	return true;
+}
+function epp_req_type( $r ) { $t = sanitize_key( $r->get_param( 'type' ) ); return isset( epp_types()[ $t ] ) ? $t : 'adults'; }
+function epp_req_code( $r ) { $c = $r->get_header( 'x-epp-code' ); return $c ? $c : $r->get_param( 'code' ); }
+
+function epp_rest_verify( $r ) {
+	if ( ! epp_throttle( 'verify', 10 ) ) return new WP_REST_Response( array( 'ok' => false, 'msg' => 'Too many tries. Please wait a minute.' ), 429 );
+	$t = epp_req_type( $r ); $code = strtoupper( trim( (string) $r->get_param( 'code' ) ) );
+	$rec = epp_check_code( $code, $t );
+	if ( ! $rec ) return array( 'ok' => false, 'msg' => 'This code is not valid for this planner.' );
+	$all = epp_codes(); $all[ $code ]['uses'] = (int) ( $all[ $code ]['uses'] ?? 0 ) + 1; $all[ $code ]['last'] = gmdate( 'Y-m-d' ); update_option( 'epp_codes', $all, false );
+	return array( 'ok' => true, 'code' => $code, 'expires' => $rec['expires'] ?? '' );
+}
+
+function epp_rest_unit( $r ) {
+	$t = epp_req_type( $r ); $n = (int) $r->get_param( 'n' ); $track = $r->get_param( 'track' ) === 'a2' ? 'a2' : 'a1';
+	if ( $n < 1 || $n > 6 ) return new WP_REST_Response( array( 'ok' => false ), 404 );
+	if ( $n > 1 && ! epp_check_code( epp_req_code( $r ), $t ) ) return new WP_REST_Response( array( 'ok' => false, 'locked' => true ), 403 );
+	$d = $t === 'kids' ? epp_data( "kids-$track-u$n" ) : epp_data( "adults-u$n" );
+	return $d ? array( 'ok' => true, 'unit' => $d ) : new WP_REST_Response( array( 'ok' => false ), 404 );
+}
+
+/** Library and baseline lists are part of the paid planner. */
+function epp_rest_meta( $t, $code ) {
+	$m = epp_data( $t . '-meta' ); if ( ! $m ) return null;
+	if ( $t === 'adults' && epp_check_code( $code, 'adults' ) ) $m['library'] = epp_data( 'adults-library' );
+	elseif ( $t === 'adults' ) { $l = epp_data( 'adults-library' ); $m['library'] = array( 'cando' => $l['cando'], 'baseline' => $l['baseline'], 'voice_passage' => $l['voice_passage'], 'how_to' => $l['how_to'], 'systems' => $l['systems'] ); }
+	return $m;
+}
+
+function epp_rest_state( $r ) {
+	$t = epp_req_type( $r ); $code = strtoupper( trim( (string) epp_req_code( $r ) ) );
+	if ( ! epp_check_code( $code, $t ) ) return new WP_REST_Response( array( 'ok' => false ), 403 );
+	if ( ! epp_throttle( 'state', 60 ) ) return new WP_REST_Response( array( 'ok' => false ), 429 );
+	$key = 'epp_state_' . $t . '_' . md5( $code );
+	if ( $r->get_method() === 'POST' ) {
+		$body = $r->get_json_params(); $st = isset( $body['state'] ) ? $body['state'] : null;
+		$json = wp_json_encode( $st );
+		if ( ! is_array( $st ) || strlen( $json ) > 600000 ) return new WP_REST_Response( array( 'ok' => false, 'msg' => 'Too large' ), 413 );
+		update_option( $key, array( 'at' => time(), 'json' => $json ), false );
+		return array( 'ok' => true, 'at' => time() );
+	}
+	$s = get_option( $key );
+	return array( 'ok' => true, 'at' => $s ? $s['at'] : 0, 'state' => $s ? json_decode( $s['json'], true ) : null );
+}

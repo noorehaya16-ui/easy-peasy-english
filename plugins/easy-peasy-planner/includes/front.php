@@ -1,0 +1,61 @@
+<?php
+/** Shortcode, installable-app files (manifest, service worker) and assets. */
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+add_shortcode( 'easy_peasy_planner', function ( $atts ) {
+	$a = shortcode_atts( array( 'type' => 'adults' ), $atts ); $t = isset( epp_types()[ $a['type'] ] ) ? $a['type'] : 'adults';
+	$s = epp_settings(); $m = epp_rest_meta( $t, "" );
+	$cfg = array(
+		'type' => $t, 'rest' => esc_url_raw( rest_url( 'epp/v1/' ) ), 'meta' => $m, 'home' => get_permalink(),
+		'wa' => preg_replace( '/\D/', '', $s['whatsapp'] ), 'sw' => esc_url_raw( home_url( '/?epp_sw=1' ) ),
+		'manifest' => esc_url_raw( home_url( '/?epp_manifest=' . $t ) ), 'swscope' => trailingslashit( wp_parse_url( get_permalink(), PHP_URL_PATH ) ),
+		'v' => EPP_VERSION,
+	);
+	wp_enqueue_style( 'epp', EPP_URL . 'assets/planner.css', array(), EPP_VERSION );
+	wp_enqueue_script( 'epp', EPP_URL . 'assets/planner.js', array(), EPP_VERSION, true );
+	wp_add_inline_script( 'epp', 'window.EPP_CFG=' . wp_json_encode( $cfg ) . ';', 'before' );
+	return '<div id="epp-app" class="epp epp-' . esc_attr( $t ) . '" data-type="' . esc_attr( $t ) . '"><noscript>Please turn on JavaScript to use the planner.</noscript></div>';
+} );
+
+/** Library for locked adults part: sent only with a valid code. */
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'epp/v1', '/library', array( 'methods' => 'GET', 'permission_callback' => '__return_true', 'callback' => function ( $r ) {
+		if ( ! epp_check_code( epp_req_code( $r ), 'adults' ) ) return new WP_REST_Response( array( 'ok' => false ), 403 );
+		return array( 'ok' => true, 'library' => epp_data( 'adults-library' ) );
+	} ) );
+} );
+
+add_action( 'wp_head', function () {
+	if ( ! is_singular() ) return;
+	global $post; if ( ! $post || ! has_shortcode( $post->post_content, 'easy_peasy_planner' ) ) return;
+	$t = preg_match( '/type="kids"/', $post->post_content ) ? 'kids' : 'adults';
+	echo '<link rel="manifest" href="' . esc_url( home_url( '/?epp_manifest=' . $t ) ) . '">' . "\n" . '<meta name="theme-color" content="#682872">' . "\n" . '<meta name="apple-mobile-web-app-capable" content="yes">' . "\n" . '<meta name="apple-mobile-web-app-title" content="' . ( $t === 'kids' ? 'EP Kids Planner' : 'EP Planner' ) . '">' . "\n" . '<link rel="apple-touch-icon" href="' . esc_url( EPP_URL . 'assets/icon-192.png' ) . '">' . "\n";
+} );
+
+add_action( 'template_redirect', function () {
+	if ( isset( $_GET['epp_manifest'] ) ) {
+		$t = $_GET['epp_manifest'] === 'kids' ? 'kids' : 'adults'; $s = epp_settings(); $pid = (int) $s[ $t . '_page' ];
+		$url = $pid ? get_permalink( $pid ) : home_url( '/' ); $scope = trailingslashit( wp_parse_url( $url, PHP_URL_PATH ) );
+		nocache_headers(); header( 'Content-Type: application/manifest+json; charset=utf-8' );
+		echo wp_json_encode( array(
+			'name' => $t === 'kids' ? 'Easy Peasy English Planner For Kids' : 'Easy Peasy English Planner', 'short_name' => $t === 'kids' ? 'EP Kids' : 'EP Planner',
+			'start_url' => add_query_arg( 'pwa', '1', $url ), 'scope' => $scope, 'display' => 'standalone', 'orientation' => 'portrait',
+			'background_color' => '#fbf7fc', 'theme_color' => '#682872', 'description' => 'Your English planner: fill it in daily and watch your progress grow.',
+			'icons' => array(
+				array( 'src' => EPP_URL . 'assets/icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any' ),
+				array( 'src' => EPP_URL . 'assets/icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any' ),
+				array( 'src' => EPP_URL . 'assets/icon-maskable-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable' ),
+			),
+		), JSON_UNESCAPED_SLASHES );
+		exit;
+	}
+	if ( isset( $_GET['epp_sw'] ) ) {
+		$s = epp_settings(); $paths = array();
+		foreach ( array( 'adults', 'kids' ) as $t ) if ( $s[ $t . '_page' ] ) $paths[] = trailingslashit( wp_parse_url( get_permalink( $s[ $t . '_page' ] ), PHP_URL_PATH ) );
+		header( 'Content-Type: application/javascript; charset=utf-8' ); header( 'Cache-Control: no-cache' );
+		header( 'Service-Worker-Allowed: /' );
+		echo 'const V="epp-' . EPP_VERSION . '",PAGES=' . wp_json_encode( $paths ) . ',ASSET="' . wp_parse_url( EPP_URL, PHP_URL_PATH ) . '",REST="' . wp_parse_url( rest_url( 'epp/v1/' ), PHP_URL_PATH ) . '";' . "\n";
+		readfile( EPP_DIR . 'assets/sw.js' );
+		exit;
+	}
+} );

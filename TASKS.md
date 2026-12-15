@@ -11,6 +11,7 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
   - [ ] easy-peasy-wordpower **v0.3.0** (0.1.1 aur 0.2.0 ki jagah seedha ye): "My Words" box, Mastered ki wazahat. Real photos wala v0.3.1 aa raha hai
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
+- [ ] **Planner plugin**: easy-peasy-planner v0.1.0 upload karein (Plugins > Add New > Upload). Phir "English Planner" menu mein code banayen, aur draft pages planner-adults aur planner-kids dekh kar Publish karein
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
 
@@ -57,3 +58,11 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
 
 ## Blogs
 - Rozana ek storytelling draft khud banta hai. Owner parh kar khud Publish karti hain.
+
+## Planner (Naya, 15 Dec)
+- [x] easy-peasy-planner v0.1.0 banaya: Adults (6 mahine, 180 din) aur Kids (12 hafte, 84 din, A1 aur A2). App ki tarah phone par install hota hai (PWA), offline chalta hai, progress ring, streak, words, sticker book (kids), voice recording, certificate
+- [x] Pehla hafta muft dekhne ke liye; baqi sab access code se. Payment system site par nahi, is liye: student WhatsApp par fee de, aap admin mein code banayen. Code se online backup bhi hota hai (naye phone par wapas)
+- [ ] Qeemat (price) aap batayen: site par kahin likhni ho to, main khud koi qeemat nahi likhta
+- [ ] Kids ke teen sawal: 6 mahine ya 12 hafte theek hain? Pre A1 (3 se 5 saal) ka alag planner chahiye? Urdu translations kids mein chahiye?
+- [ ] Adults ke daily task ki Urdu lines (PDF se) abhi sirf din ke naam, mission aur lesson titles ki Urdu hai
+- [ ] Live site par test jab upload ho jaye (install, offline, code)
