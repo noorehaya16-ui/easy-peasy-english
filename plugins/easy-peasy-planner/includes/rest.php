@@ -9,6 +9,8 @@ add_action( 'rest_api_init', function () {
 	register_rest_route( 'epp/v1', '/state', array( 'methods' => 'GET,POST', 'permission_callback' => $any, 'callback' => 'epp_rest_state' ) );
 	register_rest_route( 'epp/v1', '/pics', array( array( 'methods' => 'GET', 'permission_callback' => $any, 'callback' => function () { $p = epp_pics(); $miss = array_values( array_diff( epp_kid_words(), array_keys( $p ) ) ); return array( 'have' => $p, 'missing' => $miss ); } ),
 		array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => 'epp_rest_pic_set' ) ) );
+	register_rest_route( 'epp/v1', '/chars', array( array( 'methods' => 'GET', 'permission_callback' => $any, 'callback' => function () { return array( 'slots' => epp_char_slots(), 'characters' => epp_char_names(), 'places' => epp_char_slot_defs() ); } ),
+		array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function ( $r ) { $ok = epp_char_set( sanitize_key( $r->get_param( 'slot' ) ), (string) $r->get_param( 'value' ) ); return $ok ? array( 'ok' => true ) : new WP_REST_Response( array( 'ok' => false ), 400 ); } ) ) );
 } );
 
 function epp_rest_pic_set( $r ) {

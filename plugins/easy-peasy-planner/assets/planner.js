@@ -116,13 +116,40 @@ function scale(path, max) {
 }
 function lockCard(what) {
   var wa = 'https://wa.me/' + C.wa + '?text=' + encodeURIComponent('Assalam o Alaikum, I would like the access code for the ' + (KIDS ? 'Kids' : 'Adults') + ' English Planner.');
-  return '<div class="epp-card epp-lock"><h3>This Part Is Locked</h3><p>' + esc(what || 'The rest of the planner') + ' opens with your access code. The first week is free to try, so you can see how the planner works.</p><div class="epp-row"><a class="epp-btn" href="' + wa + '" target="_blank" rel="noopener">Get Access Code On WhatsApp</a><button class="epp-btn alt" data-act="go" data-to="code">I Have A Code</button></div></div>';
+  return slot('lock') + '<div class="epp-card epp-lock"><h3>This Part Is Locked</h3><p>' + esc(what || 'The rest of the planner') + ' opens with your access code. The first week is free to try, so you can see how the planner works.</p><div class="epp-row"><a class="epp-btn" href="' + wa + '" target="_blank" rel="noopener">Get Access Code On WhatsApp</a><button class="epp-btn alt" data-act="go" data-to="code">I Have A Code</button></div></div>';
 }
 var UIUR = { 'Home': 'ہوم', 'Today': 'آج', 'Words': 'الفاظ', 'Months': 'مہینے', 'More': 'مزید', 'My Words': 'میرے الفاظ', 'Goals': 'اہداف', 'My Goals': 'میرے اہداف', 'Library': 'لائبریری', 'My Voice': 'میری آواز', 'Where I Am Now': 'میں اس وقت کہاں ہوں', 'Word Baseline': 'الفاظ کا ابتدائی جائزہ', 'Vocabulary Baseline': 'الفاظ کا ابتدائی جائزہ', 'My Commitment': 'میرا عہد', 'My Promise': 'میرا وعدہ', 'Sticker Book': 'اسٹیکر بک', 'Parent Guide': 'والدین کے لیے رہنمائی', 'For Parents': 'والدین کے لیے', 'Access Code': 'رسائی کوڈ', 'My Certificate': 'میری سند', 'Certificate': 'سند', 'Adventures': 'مہینے', 'Journey Map': 'سفر کا نقشہ', 'My Details': 'میری معلومات', 'Help': 'مدد' };
 function uiur(t) { return UIUR[t] ? '<span class="epp-ur epp-uiur">' + UIUR[t] + '</span>' : ''; }
 var COLW = { red: ['#ff6b6b', '#fff'], blue: ['#5aa9ff', '#fff'], green: ['#4cc38a', '#fff'], yellow: ['#ffd84d', '#4a3b00'], orange: ['#ffa54d', '#fff'], pink: ['#ff9ec4', '#fff'], black: ['#3a3a3a', '#fff'], white: ['#ffffff', '#4a2f55'], brown: ['#a9744f', '#fff'], purple: ['#a77bf0', '#fff'] };
 function wstyle(w) { var c = COLW[String(w).toLowerCase()]; return c ? ' style="background:' + c[0] + ';color:' + c[1] + (c[0] === '#ffffff' ? ';box-shadow:inset 0 0 0 2px #e6dcea' : '') + '"' : ''; }
 function pic(w) { var u = (M.pics || {})[String(w).toLowerCase()]; return u ? '<img class="epp-wpic" src="' + esc(u) + '" alt="' + esc(w) + '" loading="lazy">' : ''; }
+var SAY = {
+  setup: ['Hi! Tell me your name and let us start.', 'ہیلو! اپنا نام بتائیں اور شروع کریں۔', 'wave'],
+  home: ["Hello! Ready for today's adventure?", 'ہیلو! آج کی مہم کے لیے تیار ہیں؟', 'happy'],
+  word: ['Today we learn new words. Tap each one to hear it!', 'آج ہم نئے الفاظ سیکھیں گے۔ سننے کے لیے ہر لفظ دبائیں!', 'happy'],
+  listen: ['Open your ears and listen carefully.', 'کان کھول کر غور سے سنیں۔', 'think'],
+  speak: ['Your turn to speak. Say it loud and clear!', 'اب آپ کی باری۔ بلند اور صاف بولیں!', 'wow'],
+  read: ['Let us read together, word by word.', 'آئیں مل کر ایک ایک لفظ پڑھیں۔', 'smile'],
+  write: ['Time to draw and write. Take your time.', 'لکھنے اور تصویر بنانے کا وقت۔ آرام سے کریں۔', 'think'],
+  play: ['Play time! Games help us remember.', 'کھیل کا وقت! کھیل سے الفاظ یاد رہتے ہیں۔', 'wow'],
+  free: ['You choose today. What will you do?', 'آج آپ کی مرضی۔ کیا کریں گے؟', 'happy'],
+  catch: ['No worries. Let us finish what we missed.', 'کوئی بات نہیں۔ جو رہ گیا وہ مکمل کریں۔', 'smile'],
+  show: ['Show off your stickers. You did great!', 'اپنے اسٹیکر دکھائیں۔ آپ نے بہت اچھا کیا!', 'wave'],
+  lock: ['Want to see more? Ask for your access code.', 'مزید دیکھنا چاہتے ہیں؟ رسائی کوڈ لیں۔', 'happy'],
+  sticker: ['New sticker! Well done!', 'نیا اسٹیکر! شاباش!', 'wow'],
+  cert: ['You did it! I am so proud of you.', 'آپ نے کر دکھایا! مجھے آپ پر فخر ہے۔', 'happy'],
+  pguide: ['Hello parents! Sit with your child and have fun.', 'والدین، بچے کے ساتھ بیٹھیں اور لطف اٹھائیں۔', 'wave']
+};
+function charHtml(slot) {
+  var v = (M.chars || {})[slot]; if (!KIDS || !v || v === 'none') return '';
+  if (v.indexOf('http') === 0) return '<img class="epp-char-img" src="' + esc(v) + '" alt="" loading="lazy">';
+  return window.EPPChars ? window.EPPChars.svg(v, (SAY[slot] || [])[2]) : '';
+}
+function slot(name, noBubble) {
+  var c = charHtml(name); if (!c) return '';
+  var t = SAY[name] || [];
+  return '<div class="epp-says" data-slot="' + name + '"><div class="epp-char">' + c + '</div>' + (noBubble ? '' : '<div class="epp-bubble"><b>' + esc(t[0] || '') + '</b><span class="epp-ur">' + esc(t[1] || '') + '</span></div>') + '</div>';
+}
 function urp(t) { return t ? '<p class="epp-ur">' + esc(t) + '</p>' : ''; }
 function head(title, back, sub) { return '<div class="epp-head">' + (back ? '<button class="epp-back" data-act="go" data-to="' + back + '" aria-label="Back">&lsaquo;</button>' : '') + '<div><h2>' + esc(title) + '</h2>' + (UIUR[title] ? '<p class="epp-ur">' + UIUR[title] + '</p>' : '') + (sub ? '<p class="epp-muted">' + esc(sub) + '</p>' : '') + '</div></div>'; }
 
@@ -130,7 +157,7 @@ function head(title, back, sub) { return '<div class="epp-head">' + (back ? '<bu
 var V = {};
 V.setup = function () {
   var t = KIDS ? 'Welcome, Young Learner' : "Let's Begin Your Journey";
-  var h = '<div class="epp-card epp-hero"><div class="epp-logo">EP</div><h1>' + esc(M.title) + '</h1><p>' + (KIDS ? 'Six months of small English adventures. Do a little every day, collect a sticker, and watch your adventure map fill up.' : 'Six months. One page a day. Fill it in, see your progress grow, and keep it on your phone like an app.') + '</p></div>';
+  var h = '<div class="epp-card epp-hero">' + (KIDS && charHtml('setup') ? '<div class="epp-char big">' + charHtml('setup') + '</div>' : '<div class="epp-logo">EP</div>') + '<h1>' + esc(M.title) + '</h1><p>' + (KIDS ? 'Six months of small English adventures. Do a little every day, collect a sticker, and watch your adventure map fill up.' : 'Six months. One page a day. Fill it in, see your progress grow, and keep it on your phone like an app.') + '</p></div>';
   h += '<div class="epp-card"><h3>' + t + '</h3><label>' + (KIDS ? 'Your Name' : 'Your Name / آپ کا نام') + '</label><input id="s-name" placeholder="Write your name" value="' + esc(S.profile.name || '') + '"><label>Journey Start Date</label><input id="s-start" type="date" value="' + esc(S.profile.start || today()) + '">';
   if (KIDS) h += '<label>Your Level</label><div class="epp-seg">' + M.tracks.map(function (t) { return '<button type="button" class="' + ((S.profile.track || 'a1') === t.k ? 'on' : '') + '" data-act="track" data-v="' + t.k + '"><b>' + t.name + '</b><span>' + t.ages + '</span></button>'; }).join('') + '</div><p class="epp-muted">A grown-up can help choose. Pre A1 is for the youngest learners: a parent sits with the child and does each task together.</p><label>Pick Your Colour</label>' + colors();
   else h += '<label>Minutes I Will Practise Each Day</label><input id="s-mins" type="number" min="5" max="120" value="' + esc(S.profile.mins || 20) + '">';
@@ -148,6 +175,7 @@ V.pledge = function () {
 V.home = function () {
   var st = stats(), n = st.cur, u = unitOf(n), name = esc(S.profile.name || '');
   var h = '<div class="epp-card epp-top"><div><p class="epp-muted">' + (KIDS ? 'Hello' : 'Welcome back') + '</p><h2>' + name + '</h2><p class="epp-muted">' + (st.complete ? 'Journey complete' : M.unit_word + ' ' + u + ': ' + esc(M.unit_names[u - 1])) + '</p></div>' + ring(st.done / TOTAL, st.done + '/' + TOTAL, 'Days Done') + '</div>';
+  h += slot('home');
   h += '<div class="epp-stats"><div><b>' + st.streak + '</b><span>Day Streak</span></div><div><b>' + st.mins + '</b><span>Minutes</span></div><div><b>' + st.words + '</b><span>Words</span></div><div><b>' + st.mood + '</b><span>Avg Feeling</span></div></div>';
   if (!st.complete) {
     var open = isOpen(n);
@@ -242,6 +270,7 @@ function dueWords(n) {
 }
 function dayHtml(un, n) {
   var dd = un.days[dayIn(n) - 1], t = dtype(dd.type), k = 'days.' + n, h = '', d = S.days[n] || {};
+  if (KIDS) h += slot(dd.type);
   h += '<div class="epp-card epp-task" data-t="' + dd.type + '"><p class="epp-tag" data-t="' + dd.type + '">' + esc(t.en) + (t.ur ? ' &middot; <span class="epp-ur">' + esc(t.ur) + '</span>' : '') + '</p><h3>' + (KIDS ? 'Today\'s Adventure' : 'Today\'s Task') + '</h3><p>' + esc(dd.task) + '</p>' + urp(dd.task_ur) + '</div>';
   if (KIDS) {
     h += '<div class="epp-card"><h3>Today\'s Words</h3><div class="epp-chips">' + (dd.words || un.words).map(function (w) { return '<span class="epp-chip' + ((M.pics || {})[w] ? ' wp' : '') + '">' + pic(w) + '<button type="button" data-act="say" data-w="' + esc(w) + '"' + wstyle(w) + '>' + esc(w) + '</button><small class="epp-ur">' + esc((un.wur || {})[w] || '') + '</small></span>'; }).join('') + '</div><p class="epp-muted">Tap a word to hear it.</p></div>';
@@ -364,13 +393,13 @@ V.lib = function () {
 };
 
 V.pguide = function () {
-  return head('Parent Guide', 'home', 'For Pre A1, ages 3 to 5') + M.pre_guide.map(function (g, gi) { var u2 = (M.pre_guide_ur || [])[gi] || []; return '<div class="epp-card epp-tipbox"><h3>' + esc(g[0]) + '</h3><p>' + esc(g[1]) + '</p>' + (u2[0] ? '<h3 class="epp-ur">' + esc(u2[0]) + '</h3>' + urp(u2[1]) : '') + '</div>'; }).join('');
+  return head('Parent Guide', 'home', 'For Pre A1, ages 3 to 5') + slot('pguide') + M.pre_guide.map(function (g, gi) { var u2 = (M.pre_guide_ur || [])[gi] || []; return '<div class="epp-card epp-tipbox"><h3>' + esc(g[0]) + '</h3><p>' + esc(g[1]) + '</p>' + (u2[0] ? '<h3 class="epp-ur">' + esc(u2[0]) + '</h3>' + urp(u2[1]) : '') + '</div>'; }).join('');
 };
 
 V.cert = function () {
   var st = stats();
   if (!st.complete) return head('Certificate', 'home') + '<div class="epp-card"><p>Your certificate opens when you have finished all ' + TOTAL + ' days. You have finished ' + st.done + ' so far. Keep going.</p></div>';
-  return head('My Certificate', 'home') + '<div class="epp-cert" id="cert"><div class="in"><p class="epp-tag">Certificate Of Completion</p><p>This certifies that</p><h1>' + esc(S.profile.name || 'Your Name') + '</h1><p>has completed all ' + TOTAL + ' days of the</p><h2>' + esc(M.title) + '</h2><p>Self-completion certificate for the planner journey.<br>' + st.mins + ' minutes practised &middot; ' + st.words + ' words saved</p><p>' + fmt(today()) + '</p><p class="epp-muted">Easy Peasy English &middot; easypeasyeng.net</p></div></div><button class="epp-btn big" onclick="window.print()">Print Or Save As PDF</button>';
+  return head('My Certificate', 'home') + slot('cert') + '<div class="epp-cert" id="cert"><div class="in"><p class="epp-tag">Certificate Of Completion</p><p>This certifies that</p><h1>' + esc(S.profile.name || 'Your Name') + '</h1><p>has completed all ' + TOTAL + ' days of the</p><h2>' + esc(M.title) + '</h2><p>Self-completion certificate for the planner journey.<br>' + st.mins + ' minutes practised &middot; ' + st.words + ' words saved</p><p>' + fmt(today()) + '</p><p class="epp-muted">Easy Peasy English &middot; easypeasyeng.net</p></div></div><button class="epp-btn big" onclick="window.print()">Print Or Save As PDF</button>';
 };
 
 V.more = function () {
@@ -438,7 +467,7 @@ root.addEventListener('click', function (e) {
   if (a === 'export') { var bl = new Blob([JSON.stringify(S)], { type: 'application/json' }), l = document.createElement('a'); l.href = URL.createObjectURL(bl); l.download = 'english-planner-' + C.type + '-' + today() + '.json'; l.click(); return; }
   if (a === 'reset') { if (confirm('This erases all your pages on this phone. If you have a code and a backup, you can restore it. Continue?')) { localStorage.removeItem(KEY); S = null; load(); go('setup'); } return; }
 });
-function stickerPop() { var d = document.createElement('div'); d.className = 'epp-pop'; d.innerHTML = '<div>' + sticker('star', '#ffcf6b') + '<b>New Sticker!</b></div>'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1800); }
+function stickerPop() { var d = document.createElement('div'); d.className = 'epp-pop'; d.innerHTML = '<div>' + (charHtml('sticker') ? '<div class="epp-char pop">' + charHtml('sticker') + '</div>' : '') + sticker('star', '#ffcf6b') + '<b>New Sticker!</b></div>'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1800); }
 
 /* ---------- boot ---------- */
 load();

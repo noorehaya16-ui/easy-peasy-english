@@ -84,3 +84,28 @@ function epp_pic_save_file( $word, $file ) {
 	$m = get_option( 'epp_pics', array() ); $m = is_array( $m ) ? $m : array(); $m[ $word ] = $r['url']; update_option( 'epp_pics', $m, false );
 	return $r['url'];
 }
+
+/** Where characters appear (kids planner). Each slot shows one character: a built-in name, an uploaded picture, or none. */
+function epp_char_slot_defs() {
+	return array(
+		'setup' => 'First Page (Welcome)', 'home' => 'Home Page', 'word' => 'Word Day', 'listen' => 'Listen Day', 'speak' => 'Say-It Day', 'read' => 'Read Day', 'write' => 'Write Day',
+		'play' => 'Play Day', 'free' => 'Free Day', 'catch' => 'Catch-Up Day', 'show' => 'Show-Off Day', 'lock' => 'Locked Page', 'sticker' => 'New Sticker Pop-Up', 'cert' => 'Certificate', 'pguide' => 'Parent Guide',
+	);
+}
+function epp_char_defaults() {
+	return array( 'setup' => 'peasy', 'home' => 'peasy', 'word' => 'peasy', 'listen' => 'blu', 'speak' => 'honey', 'read' => 'lulu', 'write' => 'zain', 'play' => 'minty', 'free' => 'peasy', 'catch' => 'minty', 'show' => 'honey', 'lock' => 'blu', 'sticker' => 'peasy', 'cert' => 'lulu', 'pguide' => 'lulu' );
+}
+function epp_char_slots() {
+	$o = get_option( 'epp_char_slots', array() ); $o = is_array( $o ) ? $o : array();
+	return array_merge( epp_char_defaults(), array_intersect_key( $o, epp_char_slot_defs() ) );
+}
+function epp_char_names() { return array( 'peasy' => 'Peasy', 'minty' => 'Minty', 'blu' => 'Blu', 'honey' => 'Honey', 'lulu' => 'Lulu', 'zain' => 'Zain' ); }
+function epp_char_set( $slot, $value ) {
+	if ( ! isset( epp_char_slot_defs()[ $slot ] ) ) return false;
+	$o = get_option( 'epp_char_slots', array() ); $o = is_array( $o ) ? $o : array();
+	if ( '' === $value ) unset( $o[ $slot ] );
+	elseif ( 'none' === $value || isset( epp_char_names()[ $value ] ) ) $o[ $slot ] = $value;
+	elseif ( 0 === strpos( $value, 'http' ) && wp_parse_url( $value, PHP_URL_HOST ) === wp_parse_url( home_url(), PHP_URL_HOST ) ) $o[ $slot ] = esc_url_raw( $value );
+	else return false;
+	update_option( 'epp_char_slots', $o, false ); return true;
+}

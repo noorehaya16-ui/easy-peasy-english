@@ -28,6 +28,17 @@ add_action( 'admin_init', function () {
 		wp_safe_redirect( admin_url( 'admin.php?page=epp&pics_ok=' . $ok . '&pics_bad=' . rawurlencode( implode( ', ', $bad ) ) ) ); exit;
 	}
 	if ( $a === 'picdel' ) { $w = sanitize_text_field( $_POST['word'] ?? '' ); $m = get_option( 'epp_pics', array() ); if ( is_array( $m ) ) { unset( $m[ $w ] ); update_option( 'epp_pics', $m, false ); } wp_safe_redirect( admin_url( 'admin.php?page=epp' ) ); exit; }
+	if ( $a === 'chars' ) {
+		foreach ( epp_char_slot_defs() as $slot => $lab ) {
+			$v = sanitize_text_field( $_POST['char'][ $slot ] ?? '' );
+			if ( ! empty( $_FILES['charfile']['name'][ $slot ] ) && empty( $_FILES['charfile']['error'][ $slot ] ) ) {
+				$f = array( 'name' => $_FILES['charfile']['name'][ $slot ], 'type' => $_FILES['charfile']['type'][ $slot ], 'tmp_name' => $_FILES['charfile']['tmp_name'][ $slot ], 'error' => 0, 'size' => $_FILES['charfile']['size'][ $slot ] );
+				$u = epp_pic_save_file( 'char-' . $slot, $f ); if ( $u ) { $m = get_option( 'epp_pics', array() ); unset( $m[ 'char-' . $slot ] ); update_option( 'epp_pics', $m, false ); $v = $u; }
+			}
+			epp_char_set( $slot, $v );
+		}
+		wp_safe_redirect( admin_url( 'admin.php?page=epp&chars_ok=1' ) ); exit;
+	}
 	if ( $a === 'settings' ) { $s = epp_settings(); $s['whatsapp'] = preg_replace( '/\D/', '', $_POST['whatsapp'] ?? '' ); update_option( 'epp_settings', $s ); }
 	update_option( 'epp_codes', $codes, false );
 	wp_safe_redirect( admin_url( 'admin.php?page=epp&done=1' ) ); exit;
@@ -52,6 +63,22 @@ function epp_admin_page() {
 	submit_button( 'Upload Pictures', 'secondary', 'submit', false ); echo '</form>';
 	echo '<p><strong>' . ( count( $words ) - count( $miss ) ) . ' of ' . count( $words ) . ' words have a picture.</strong> Missing: ' . ( $miss ? esc_html( implode( ', ', $miss ) ) : 'none' ) . '</p><div style="display:flex;flex-wrap:wrap;gap:8px">';
 	foreach ( $words as $w ) { if ( empty( $pics[ $w ] ) ) continue; echo '<div style="text-align:center;width:84px"><img src="' . esc_url( $pics[ $w ] ) . '" style="width:72px;height:72px;object-fit:cover;border-radius:8px"><br>' . esc_html( $w ) . '<form method="post" style="margin:0">' . $nonce . '<input type="hidden" name="epp_action" value="picdel"><input type="hidden" name="word" value="' . esc_attr( $w ) . '"><button class="button-link" style="color:#b32d2e">Remove</button></form></div>'; }
-	echo '</div><h2>Settings</h2><form method="post">' . $nonce . '<input type="hidden" name="epp_action" value="settings"><table class="form-table"><tr><th>WhatsApp Number (For Get Access Button)</th><td><input class="regular-text" name="whatsapp" value="' . esc_attr( $s['whatsapp'] ) . '"></td></tr></table>';
+	echo '</div>';
+	if ( isset( $_GET['chars_ok'] ) ) echo '<div class="notice notice-success"><p>Characters saved.</p></div>';
+	$cs = epp_char_slots();
+	echo '<h2>Characters (Kids Planner)</h2><p>Friendly characters guide the children. Choose who appears where, or upload your own picture for any place (jpg, png, webp or svg). Pictures must be CC0 or public domain or made by us, no pigs, and no real photos of girls or women.</p><div id="epp-char-prev" style="display:flex;gap:12px;flex-wrap:wrap;margin:8px 0">';
+	foreach ( epp_char_names() as $k => $n ) echo '<div style="text-align:center;width:90px"><div data-ch="' . esc_attr( $k ) . '" style="width:84px"></div>' . esc_html( $n ) . '</div>';
+	echo '</div><form method="post" enctype="multipart/form-data">' . $nonce . '<input type="hidden" name="epp_action" value="chars"><table class="widefat striped" style="max-width:820px"><thead><tr><th>Place</th><th>Character</th><th>Or Upload Your Own Picture</th></tr></thead><tbody>';
+	foreach ( epp_char_slot_defs() as $slot => $lab ) {
+		$cur = $cs[ $slot ]; $isurl = 0 === strpos( $cur, 'http' );
+		echo '<tr><td>' . esc_html( $lab ) . '</td><td><select name="char[' . esc_attr( $slot ) . ']"><option value="none"' . selected( $cur, 'none', false ) . '>No Character</option>';
+		foreach ( epp_char_names() as $k => $n ) echo '<option value="' . esc_attr( $k ) . '"' . selected( $cur, $k, false ) . '>' . esc_html( $n ) . '</option>';
+		if ( $isurl ) echo '<option value="' . esc_attr( $cur ) . '" selected>My Own Picture</option>';
+		echo '</select></td><td>' . ( $isurl ? '<img src="' . esc_url( $cur ) . '" style="width:40px;height:40px;object-fit:contain;vertical-align:middle"> ' : '' ) . '<input type="file" name="charfile[' . esc_attr( $slot ) . ']" accept="image/*"></td></tr>';
+	}
+	echo '</tbody></table>'; submit_button( 'Save Characters' ); echo '</form>';
+	wp_enqueue_script( 'epp-chars-admin', EPP_URL . 'assets/characters.js', array(), EPP_VERSION, true );
+	wp_add_inline_script( 'epp-chars-admin', 'document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-ch]").forEach(function(e){e.innerHTML=EPPChars.svg(e.dataset.ch,"happy")})});' );
+	echo '<h2>Settings</h2><form method="post">' . $nonce . '<input type="hidden" name="epp_action" value="settings"><table class="form-table"><tr><th>WhatsApp Number (For Get Access Button)</th><td><input class="regular-text" name="whatsapp" value="' . esc_attr( $s['whatsapp'] ) . '"></td></tr></table>';
 	submit_button(); echo '</form></div>';
 }

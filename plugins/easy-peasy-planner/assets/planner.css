@@ -223,3 +223,20 @@
 .epp-kids .epp-task .epp-tag{display:inline-block;padding:3px 10px;border-radius:999px;color:#4a2f55}
 .epp-kids .epp-task[data-t=word] .epp-tag{background:#ffcfe0}.epp-kids .epp-task[data-t=listen] .epp-tag{background:#cfe3ff}.epp-kids .epp-task[data-t=speak] .epp-tag{background:#ffeaa3}.epp-kids .epp-task[data-t=read] .epp-tag{background:#bff0dd}.epp-kids .epp-task[data-t=write] .epp-tag{background:#e2d6ff}.epp-kids .epp-task[data-t=play] .epp-tag{background:#ffdcc0}.epp-kids .epp-task[data-t=free] .epp-tag,.epp-kids .epp-task[data-t=catch] .epp-tag,.epp-kids .epp-task[data-t=show] .epp-tag{background:#dcf0b8}
 .epp-kids .epp-task .epp-tag .epp-ur{color:#4a2f55}
+
+/* ---- Characters ---- */
+.epp-says{display:flex;align-items:center;gap:10px;margin:12px 0}
+.epp-char{width:84px;flex:none;animation:epp-float 3.2s ease-in-out infinite}
+.epp-char.big{width:120px;margin:0 auto 6px}.epp-char.pop{width:110px;margin:0 auto -6px}
+.epp-char-svg,.epp-char-img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 0 rgba(120,80,140,.12))}
+.epp-char-img{object-fit:contain;max-height:110px}
+.epp-bubble{position:relative;background:#fff;border:2px solid #f0e3f3;border-radius:18px;padding:10px 14px;box-shadow:0 4px 0 rgba(200,160,190,.18);flex:1}
+.epp-bubble:before{content:"";position:absolute;left:-9px;top:26px;width:14px;height:14px;background:#fff;border-left:2px solid #f0e3f3;border-bottom:2px solid #f0e3f3;transform:rotate(45deg)}
+.epp-bubble b{display:block;color:#6b3b78;font-weight:700;line-height:1.35}
+.epp-bubble .epp-ur{display:block;margin-top:2px}
+.epp-blink{transform-box:fill-box;transform-origin:center;animation:epp-blink 4.5s infinite}
+.epp-wave{transform-box:fill-box;transform-origin:20% 90%;animation:epp-wave 1.2s ease-in-out infinite}
+@keyframes epp-float{50%{transform:translateY(-5px)}}
+@keyframes epp-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes epp-wave{50%{transform:rotate(-18deg)}}
+@media(prefers-reduced-motion:reduce){.epp-char,.epp-blink,.epp-wave{animation:none}}
