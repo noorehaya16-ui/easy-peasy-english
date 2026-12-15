@@ -81,3 +81,4 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
 - [x] v0.7.0: Recorded mp3 ki jagah (admin > Kids Voice, ya REST epp/v1/audio): file ka naam say-home-en.mp3, say-home-ur.mp3, word-mango.mp3. mp3 hone par wo bajti hai, warna phone ki awaz
 - [ ] ElevenLabs awaz: 30 lines ki script docs/PLANNER-VOICE-SCRIPTS.md mein hai. Owner ki "yes" ke baad hi generate hogi (credits 11 Jan ke baad bhi chalenge, ye chhota hissa hai)
 - [x] Bug theek: kids ki tasveerain aur characters ka data page tak pahunchane wali line front.php mein reh gayi thi (v0.7.0 mein lag gayi). Pichle versions (0.4 se 0.6) mein characters/tasveerain page par nahi aate
+- [x] Owner ne kaha: sab characters ki awaz Monika wali hi hogi. Script ki 'yes' abhi baqi

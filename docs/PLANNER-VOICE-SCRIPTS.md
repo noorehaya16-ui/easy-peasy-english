@@ -28,5 +28,5 @@ Until the audio is added, the planner reads the same lines with the phone's own 
 | pguide | [warmly] | Hello parents! Sit with your child and have fun. | हेलो पेरेंट्स! बच्चे के साथ बैठिए और मज़े कीजिए। |
 
 Open questions:
-1. One voice for every character is fine for now. Should each animal get its own voice later?
+1. Decided (owner): every character uses the Monika Sogam voice.
 2. The word-by-word audio (`word-mango.mp3` and so on) is a second step.
