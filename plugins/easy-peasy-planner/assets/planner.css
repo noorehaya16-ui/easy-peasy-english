@@ -240,3 +240,9 @@
 @keyframes epp-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes epp-wave{50%{transform:rotate(-18deg)}}
 @media(prefers-reduced-motion:reduce){.epp-char,.epp-blink,.epp-wave{animation:none}}
+
+.epp-listen{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0 10px;padding:12px 16px;border:0;border-radius:18px;background:linear-gradient(180deg,#c6f4e2,#9fe6cb);color:#1f5a47;font:700 1.05rem inherit;box-shadow:0 5px 0 #86d6b9;cursor:pointer;text-align:left}
+.epp-listen small{margin-left:auto;font-size:1rem;color:#1f5a47}
+.epp-listen.on{background:linear-gradient(180deg,#ffe0ec,#ffc7dc);box-shadow:0 5px 0 #f3a7c4;color:#5a1f45}.epp-listen.on small{color:#5a1f45}
+.epp-listen:active{transform:translateY(3px);box-shadow:0 2px 0 #86d6b9}
+.epp-says{cursor:pointer;-webkit-tap-highlight-color:transparent}

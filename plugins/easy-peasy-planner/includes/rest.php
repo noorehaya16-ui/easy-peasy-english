@@ -11,6 +11,8 @@ add_action( 'rest_api_init', function () {
 		array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => 'epp_rest_pic_set' ) ) );
 	register_rest_route( 'epp/v1', '/chars', array( array( 'methods' => 'GET', 'permission_callback' => $any, 'callback' => function () { return array( 'slots' => epp_char_slots(), 'characters' => epp_char_names(), 'places' => epp_char_slot_defs() ); } ),
 		array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function ( $r ) { $ok = epp_char_set( sanitize_key( $r->get_param( 'slot' ) ), (string) $r->get_param( 'value' ) ); return $ok ? array( 'ok' => true ) : new WP_REST_Response( array( 'ok' => false ), 400 ); } ) ) );
+	register_rest_route( 'epp/v1', '/audio', array( array( 'methods' => 'GET', 'permission_callback' => $any, 'callback' => function () { return array( 'have' => epp_audio() ); } ),
+		array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function ( $r ) { $k = sanitize_text_field( $r->get_param( 'key' ) ); $u = esc_url_raw( $r->get_param( 'url' ) ); if ( ! epp_audio_key_ok( $k ) ) return new WP_REST_Response( array( 'ok' => false ), 400 ); $m = get_option( 'epp_audio', array() ); $m = is_array( $m ) ? $m : array(); if ( ! $u ) unset( $m[ $k ] ); elseif ( wp_parse_url( $u, PHP_URL_HOST ) === wp_parse_url( home_url(), PHP_URL_HOST ) ) $m[ $k ] = $u; else return new WP_REST_Response( array( 'ok' => false ), 400 ); update_option( 'epp_audio', $m, false ); return array( 'ok' => true ); } ) ) );
 } );
 
 function epp_rest_pic_set( $r ) {

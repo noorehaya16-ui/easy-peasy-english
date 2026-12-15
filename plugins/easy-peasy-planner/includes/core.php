@@ -69,7 +69,7 @@ function epp_pics() {
 	if ( is_array( $m ) ) foreach ( $m as $word => $url ) $out[ $word ] = $url;
 	return $out;
 }
-function epp_pics_subdir( $u ) { $u['subdir'] = '/easy-peasy-planner/pics'; $u['path'] = $u['basedir'] . $u['subdir']; $u['url'] = $u['baseurl'] . $u['subdir']; return $u; }
+function epp_pics_subdir( $u ) { $u['subdir'] = isset( $GLOBALS['epp_sub'] ) ? $GLOBALS['epp_sub'] : '/easy-peasy-planner/pics'; $u['path'] = $u['basedir'] . $u['subdir']; $u['url'] = $u['baseurl'] . $u['subdir']; return $u; }
 /** Saves a picture file (already validated as image) for a word; returns url or false. */
 function epp_pic_save_file( $word, $file ) {
 	require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -110,4 +110,26 @@ function epp_char_set( $slot, $value ) {
 	elseif ( 0 === strpos( $value, 'http' ) && wp_parse_url( $value, PHP_URL_HOST ) === wp_parse_url( home_url(), PHP_URL_HOST ) ) $o[ $slot ] = esc_url_raw( $value );
 	else return false;
 	update_option( 'epp_char_slots', $o, false ); return true;
+}
+
+/** Voice: recorded audio (mp3) for characters and words. Key examples: say-home-en, say-home-ur, word-mango. Missing audio falls back to the phone's own voice. */
+function epp_audio_key_ok( $k ) { return (bool) preg_match( '/^(say-[a-z]+-(en|ur)|word-[a-z0-9-]+|task-[a-z]+-(en|ur))$/', $k ); }
+function epp_audio() {
+	$out = array();
+	foreach ( (array) glob( EPP_DIR . 'assets/audio/*.mp3' ) as $f ) $out[ pathinfo( $f, PATHINFO_FILENAME ) ] = EPP_URL . 'assets/audio/' . basename( $f );
+	$m = get_option( 'epp_audio', array() );
+	if ( is_array( $m ) ) foreach ( $m as $k => $u ) $out[ $k ] = $u;
+	return $out;
+}
+function epp_audio_save_file( $key, $file ) {
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	if ( ! epp_audio_key_ok( $key ) ) return false;
+	$ft = wp_check_filetype( $file['name'], array( 'mp3' => 'audio/mpeg' ) ); if ( empty( $ft['ext'] ) ) return false;
+	$file['name'] = $key . '-' . substr( md5( microtime() ), 0, 5 ) . '.mp3';
+	$GLOBALS['epp_sub'] = '/easy-peasy-planner/audio'; add_filter( 'upload_dir', 'epp_pics_subdir' );
+	$r = wp_handle_upload( $file, array( 'test_form' => false, 'mimes' => array( 'mp3' => 'audio/mpeg' ) ) );
+	remove_filter( 'upload_dir', 'epp_pics_subdir' ); unset( $GLOBALS['epp_sub'] );
+	if ( ! empty( $r['error'] ) || empty( $r['url'] ) ) return false;
+	$m = get_option( 'epp_audio', array() ); $m = is_array( $m ) ? $m : array(); $m[ $key ] = $r['url']; update_option( 'epp_audio', $m, false );
+	return $r['url'];
 }

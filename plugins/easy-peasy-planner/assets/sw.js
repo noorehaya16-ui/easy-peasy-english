@@ -6,5 +6,5 @@ self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url); if (u.origin !== location.origin || !mine(u)) return;
   if (u.pathname.indexOf('/state') > 0) return; // never cache saved progress
-  e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(V).then(ch => ch.put(r, c)); } return res; }).catch(() => caches.match(r).then(m => m || (r.mode === 'navigate' ? caches.match(PAGES[0] || '/') : Response.error()))));
+  e.respondWith(fetch(r).then(res => { if (res.status === 200) { const c = res.clone(); caches.open(V).then(ch => ch.put(r, c)); } return res; }).catch(() => caches.match(r).then(m => m || (r.mode === 'navigate' ? caches.match(PAGES[0] || '/') : Response.error()))));
 });

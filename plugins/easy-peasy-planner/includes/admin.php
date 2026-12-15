@@ -27,6 +27,17 @@ add_action( 'admin_init', function () {
 		}
 		wp_safe_redirect( admin_url( 'admin.php?page=epp&pics_ok=' . $ok . '&pics_bad=' . rawurlencode( implode( ', ', $bad ) ) ) ); exit;
 	}
+	if ( $a === 'audio' && ! empty( $_FILES['aud']['name'] ) ) {
+		$ok = 0; $bad = array();
+		foreach ( (array) $_FILES['aud']['name'] as $i => $nm ) {
+			if ( ! $nm || ! empty( $_FILES['aud']['error'][ $i ] ) ) continue;
+			$key = strtolower( pathinfo( $nm, PATHINFO_FILENAME ) );
+			$f = array( 'name' => $nm, 'type' => $_FILES['aud']['type'][ $i ], 'tmp_name' => $_FILES['aud']['tmp_name'][ $i ], 'error' => 0, 'size' => $_FILES['aud']['size'][ $i ] );
+			if ( epp_audio_save_file( $key, $f ) ) $ok++; else $bad[] = $nm;
+		}
+		wp_safe_redirect( admin_url( 'admin.php?page=epp&aud_ok=' . $ok . '&aud_bad=' . rawurlencode( implode( ', ', $bad ) ) ) ); exit;
+	}
+	if ( $a === 'auddel' ) { $k = sanitize_text_field( $_POST['key'] ?? '' ); $m = get_option( 'epp_audio', array() ); if ( is_array( $m ) ) { unset( $m[ $k ] ); update_option( 'epp_audio', $m, false ); } wp_safe_redirect( admin_url( 'admin.php?page=epp' ) ); exit; }
 	if ( $a === 'picdel' ) { $w = sanitize_text_field( $_POST['word'] ?? '' ); $m = get_option( 'epp_pics', array() ); if ( is_array( $m ) ) { unset( $m[ $w ] ); update_option( 'epp_pics', $m, false ); } wp_safe_redirect( admin_url( 'admin.php?page=epp' ) ); exit; }
 	if ( $a === 'chars' ) {
 		foreach ( epp_char_slot_defs() as $slot => $lab ) {
@@ -79,6 +90,15 @@ function epp_admin_page() {
 	echo '</tbody></table>'; submit_button( 'Save Characters' ); echo '</form>';
 	wp_enqueue_script( 'epp-chars-admin', EPP_URL . 'assets/characters.js', array(), EPP_VERSION, true );
 	wp_add_inline_script( 'epp-chars-admin', 'document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-ch]").forEach(function(e){e.innerHTML=EPPChars.svg(e.dataset.ch,"happy")})});' );
+	if ( isset( $_GET['aud_ok'] ) ) echo '<div class="notice notice-success"><p>Audio added: ' . (int) $_GET['aud_ok'] . '.' . ( ! empty( $_GET['aud_bad'] ) ? ' Not added (file name is not a known voice name, or not an mp3): ' . esc_html( wp_unslash( $_GET['aud_bad'] ) ) : '' ) . '</p></div>';
+	$aud = epp_audio(); $akeys = array();
+	foreach ( array_keys( epp_char_slot_defs() ) as $sl ) { $akeys[] = 'say-' . $sl . '-en'; $akeys[] = 'say-' . $sl . '-ur'; }
+	echo '<h2>Kids Voice (Recorded Audio)</h2><p style="max-width:820px">The planner already reads everything aloud with the phone\'s own voice. When you add a recorded mp3 here, the recording plays instead. Name each file after what it says: <code>say-home-en.mp3</code> (character line, English), <code>say-home-ur.mp3</code> (Urdu), or <code>word-mango.mp3</code> (a word). You can choose many files at once.</p>';
+	echo '<form method="post" enctype="multipart/form-data">' . $nonce . '<input type="hidden" name="epp_action" value="audio"><input type="file" name="aud[]" multiple accept="audio/mpeg,.mp3"> '; submit_button( 'Upload Audio', 'secondary', 'submit', false ); echo '</form>';
+	$have = 0; foreach ( $akeys as $k ) if ( ! empty( $aud[ $k ] ) ) $have++;
+	echo '<p><strong>' . $have . ' of ' . count( $akeys ) . ' character lines recorded.</strong> Words recorded: ' . count( array_filter( array_keys( $aud ), function ( $k ) { return 0 === strpos( $k, 'word-' ); } ) ) . '.</p><p style="max-width:820px">';
+	foreach ( $aud as $k => $u ) echo '<span style="display:inline-block;margin:2px 8px 2px 0"><code>' . esc_html( $k ) . '</code> <form method="post" style="display:inline">' . $nonce . '<input type="hidden" name="epp_action" value="auddel"><input type="hidden" name="key" value="' . esc_attr( $k ) . '"><button class="button-link" style="color:#b32d2e">Remove</button></form></span>';
+	echo '</p>';
 	echo '<h2>Settings</h2><form method="post">' . $nonce . '<input type="hidden" name="epp_action" value="settings"><table class="form-table"><tr><th>WhatsApp Number (For Get Access Button)</th><td><input class="regular-text" name="whatsapp" value="' . esc_attr( $s['whatsapp'] ) . '"></td></tr></table>';
 	submit_button(); echo '</form></div>';
 }

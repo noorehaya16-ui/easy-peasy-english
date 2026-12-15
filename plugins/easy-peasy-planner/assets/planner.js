@@ -62,7 +62,35 @@ function stats() {
 function allWords() { var o = []; Object.keys(S.days).forEach(function (n) { var d = S.days[n]; wl(d).forEach(function (w, i) { if (w && w.w) o.push({ n: +n, i: i, w: w.w, m: w.m, s: w.s }); }); }); return o.sort(function (a, b) { return a.n - b.n; }); }
 
 /* ---------- speech + recording ---------- */
-function speak(t, slow) { try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = slow ? 0.6 : 0.85; speechSynthesis.speak(u); } catch (e) {} }
+var curAudio = null, seqId = 0;
+function pickVoice(lang) {
+  try {
+    var vs = speechSynthesis.getVoices() || [];
+    if (lang === 'ur') return vs.filter(function (v) { return /^ur/i.test(v.lang); })[0] || null;
+    var en = vs.filter(function (v) { return /^en/i.test(v.lang); });
+    return en.filter(function (v) { return /female|samantha|karen|serena|moira|zira|hazel|susan|google uk english female|google us english/i.test(v.name); })[0] || en.filter(function (v) { return /en-GB/i.test(v.lang); })[0] || en[0] || null;
+  } catch (e) { return null; }
+}
+function stopVoice() { seqId++; try { speechSynthesis.cancel(); } catch (e) {} if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; } $$('.epp-listen.on').forEach(function (b) { b.classList.remove('on'); }); }
+function tts(t, slow, lang, done) {
+  try {
+    var v = pickVoice(lang); if (lang === 'ur' && !v) return done && done();
+    var u = new SpeechSynthesisUtterance(t); u.lang = lang === 'ur' ? 'ur-PK' : 'en-GB'; if (v) u.voice = v; u.rate = slow ? 0.6 : (KIDS ? 0.8 : 0.85); u.pitch = KIDS ? 1.15 : 1;
+    u.onend = function () { done && done(); }; u.onerror = function () { done && done(); }; speechSynthesis.speak(u);
+  } catch (e) { done && done(); }
+}
+/* items: [{t, lang, key, slow}] played one after another. A recorded mp3 (M.audio[key]) is used when it exists, otherwise the phone's voice. */
+function playItems(items, onEnd) {
+  stopVoice(); var id = seqId, i = 0;
+  (function next() {
+    if (id !== seqId) return; if (i >= items.length) { onEnd && onEnd(); return; }
+    var it = items[i++], url = it.key && M.audio && M.audio[it.key];
+    if (url) { var a = new Audio(url); curAudio = a; a.onended = next; a.onerror = function () { tts(it.t, it.slow, it.lang, next); }; var pr = a.play(); if (pr && pr.catch) pr.catch(function () { tts(it.t, it.slow, it.lang, next); }); }
+    else tts(it.t, it.slow, it.lang, next);
+  })();
+}
+function wkey(w) { return /^[A-Za-z][A-Za-z' -]{0,30}$/.test(w) ? 'word-' + String(w).toLowerCase().replace(/[^a-z0-9]+/g, '-') : ''; }
+function speak(t, slow) { playItems([{ t: t, lang: 'en', slow: slow, key: wkey(t) }]); }
 var idb;
 function db(cb) { if (idb) return cb(idb); var r = indexedDB.open('epp_rec', 1); r.onupgradeneeded = function () { r.result.createObjectStore('r'); }; r.onsuccess = function () { idb = r.result; cb(idb); }; r.onerror = function () { cb(null); }; }
 function recPut(k, blob, cb) { db(function (d) { if (!d) return cb && cb(); var t = d.transaction('r', 'readwrite'); t.objectStore('r').put(blob, C.type + k); t.oncomplete = function () { cb && cb(); }; }); }
@@ -145,10 +173,18 @@ function charHtml(slot) {
   if (v.indexOf('http') === 0) return '<img class="epp-char-img" src="' + esc(v) + '" alt="" loading="lazy">';
   return window.EPPChars ? window.EPPChars.svg(v, (SAY[slot] || [])[2]) : '';
 }
+var SPK = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+var curDay = null;
+function readTask() {
+  if (!curDay) return; var d = curDay.dd, it = [], t = SAY[d.type] || [];
+  it.push({ t: t[0], lang: 'en', key: 'say-' + d.type + '-en' }); it.push({ t: t[1], lang: 'ur', key: 'say-' + d.type + '-ur' });
+  it.push({ t: d.task, lang: 'en', key: '' }); if (d.task_ur) it.push({ t: d.task_ur, lang: 'ur', key: '' });
+  var b = $('.epp-listen'); if (b) b.classList.add('on'); playItems(it, function () { if (b) b.classList.remove('on'); });
+}
 function slot(name, noBubble) {
   var c = charHtml(name); if (!c) return '';
   var t = SAY[name] || [];
-  return '<div class="epp-says" data-slot="' + name + '"><div class="epp-char">' + c + '</div>' + (noBubble ? '' : '<div class="epp-bubble"><b>' + esc(t[0] || '') + '</b><span class="epp-ur">' + esc(t[1] || '') + '</span></div>') + '</div>';
+  return '<div class="epp-says" data-act="sayslot" data-slot="' + name + '" role="button" tabindex="0" aria-label="Tap to hear"><div class="epp-char">' + c + '</div>' + (noBubble ? '' : '<div class="epp-bubble"><b>' + esc(t[0] || '') + '</b><span class="epp-ur">' + esc(t[1] || '') + '</span></div>') + '</div>';
 }
 function urp(t) { return t ? '<p class="epp-ur">' + esc(t) + '</p>' : ''; }
 function head(title, back, sub) { return '<div class="epp-head">' + (back ? '<button class="epp-back" data-act="go" data-to="' + back + '" aria-label="Back">&lsaquo;</button>' : '') + '<div><h2>' + esc(title) + '</h2>' + (UIUR[title] ? '<p class="epp-ur">' + UIUR[title] + '</p>' : '') + (sub ? '<p class="epp-muted">' + esc(sub) + '</p>' : '') + '</div></div>'; }
@@ -258,7 +294,7 @@ V.day = function (n) {
   getUnit(u, function (un, locked) {
     var b = $('#day-body'); if (!b) return;
     if (!un) { b.innerHTML = locked ? lockCard('Day ' + n) : '<p>This page could not load. Please check your internet.</p>'; return; }
-    b.innerHTML = dayHtml(un, n); recInit();
+    b.innerHTML = dayHtml(un, n); recInit(); if (KIDS && S.profile.autoread) setTimeout(readTask, 400);
     var tt = $('#epp-todaytask'); if (tt) tt.textContent = un.days[dayIn(n) - 1].task;
   });
   return head('Day ' + n + ' Of ' + TOTAL, 'unit/' + u, M.unit_word + ' ' + u + ': ' + M.unit_names[u - 1]) + h;
@@ -270,8 +306,8 @@ function dueWords(n) {
 }
 function dayHtml(un, n) {
   var dd = un.days[dayIn(n) - 1], t = dtype(dd.type), k = 'days.' + n, h = '', d = S.days[n] || {};
-  if (KIDS) h += slot(dd.type);
-  h += '<div class="epp-card epp-task" data-t="' + dd.type + '"><p class="epp-tag" data-t="' + dd.type + '">' + esc(t.en) + (t.ur ? ' &middot; <span class="epp-ur">' + esc(t.ur) + '</span>' : '') + '</p><h3>' + (KIDS ? 'Today\'s Adventure' : 'Today\'s Task') + '</h3><p>' + esc(dd.task) + '</p>' + urp(dd.task_ur) + '</div>';
+  if (KIDS) { curDay = { dd: dd }; h += slot(dd.type); }
+  h += '<div class="epp-card epp-task" data-t="' + dd.type + '"><p class="epp-tag" data-t="' + dd.type + '">' + esc(t.en) + (t.ur ? ' &middot; <span class="epp-ur">' + esc(t.ur) + '</span>' : '') + '</p><h3>' + (KIDS ? 'Today\'s Adventure' : 'Today\'s Task') + '</h3>' + (KIDS ? '<button type="button" class="epp-listen" data-act="readtask">' + SPK + '<span>Listen To Today\'s Task</span><small class="epp-ur">آج کا کام سنیں</small></button>' : '') + '<p>' + esc(dd.task) + '</p>' + urp(dd.task_ur) + '</div>';
   if (KIDS) {
     h += '<div class="epp-card"><h3>Today\'s Words</h3><div class="epp-chips">' + (dd.words || un.words).map(function (w) { return '<span class="epp-chip' + ((M.pics || {})[w] ? ' wp' : '') + '">' + pic(w) + '<button type="button" data-act="say" data-w="' + esc(w) + '"' + wstyle(w) + '>' + esc(w) + '</button><small class="epp-ur">' + esc((un.wur || {})[w] || '') + '</small></span>'; }).join('') + '</div><p class="epp-muted">Tap a word to hear it.</p></div>';
     if (dd.type === 'speak' || dd.type === 'show') h += recBox('d' + n, 'Record Your Voice');
@@ -405,6 +441,7 @@ V.cert = function () {
 V.more = function () {
   var h = head(KIDS ? 'For Parents' : 'More', 'home'), pr = S.profile;
   h += '<div class="epp-card"><h3>My Details</h3><label>Name</label><input data-bind="profile.name" value="' + esc(pr.name || '') + '"><label>Start Date</label><input type="date" data-bind="profile.start" value="' + esc(pr.start || '') + '">' + (KIDS ? '<label>Level</label><div class="epp-seg">' + M.tracks.map(function (t) { return '<button type="button" class="' + ((pr.track || 'a1') === t.k ? 'on' : '') + '" data-act="track2" data-v="' + t.k + '"><b>' + t.name + '</b><span>' + t.ages + '</span></button>'; }).join('') + '</div>' : '<label>Daily Minutes</label><input type="number" data-bind="profile.mins" value="' + esc(pr.mins || 20) + '">') + '</div>';
+  if (KIDS) h += '<div class="epp-card"><h3>Voice Helper</h3><p class="epp-muted">Children can tap a character, a word, or the Listen button to hear the task. No grown-up needed.</p><label class="epp-chk"><input type="checkbox" data-bind="profile.autoread"' + (pr.autoread ? ' checked' : '') + '> <span>Read each day\'s task aloud automatically</span></label><button class="epp-btn alt" data-act="testvoice">Test The Voice</button><p class="epp-muted">Urdu is spoken when this phone has an Urdu voice, or when a recorded Urdu voice has been added to the planner.</p></div>';
   h += '<div class="epp-card"><h3>Access Code</h3>' + (hasCode() ? '<p class="epp-ok">Active: <code>' + esc(S.code) + '</code></p><p class="epp-muted">Your progress is backed up online with this code. Use the same code on a new phone to bring everything back.</p><button class="epp-btn alt" data-act="backup">Back Up Now</button> <button class="epp-btn alt" data-act="restore">Restore From Backup</button>' : '<p>Enter the code you received to unlock every ' + M.unit_word.toLowerCase() + '.</p><button class="epp-btn" data-act="go" data-to="code">Enter Code</button>') + '</div>';
   h += '<div class="epp-card"><h3>Back Up On This Phone</h3><p class="epp-muted">Save a file with all your progress, or load one.</p><button class="epp-btn alt" data-act="export">Save Backup File</button> <label class="epp-btn alt">Load Backup File<input type="file" accept="application/json" data-act="import" hidden></label></div>';
   h += '<div class="epp-card"><h3>Help</h3><p>Your pages are saved on this phone as you type. Recordings stay on this phone only and are not uploaded.' + (KIDS ? ' A grown-up should sit with younger children and read each task together.' : '') + '</p></div>';
@@ -418,6 +455,7 @@ V.code = function () {
 
 /* ---------- router ---------- */
 function route() {
+  stopVoice();
   var hs = (location.hash || '').replace(/^#/, '') || 'home', p = hs.split('/'), v = p[0];
   if (!S.profile.name && v !== 'setup') { v = 'setup'; }
   var f = V[v] || V.home, html = f(p[1]);
@@ -449,6 +487,9 @@ root.addEventListener('click', function (e) {
   var b = e.target.closest('[data-act]'); if (!b || b.type === 'file') return; var a = b.dataset.act;
   if (a === 'go') return go(b.dataset.to);
   if (a === 'say') return speak(b.dataset.w, !!b.dataset.slow);
+  if (a === 'readtask') { if (b.classList.contains('on')) return stopVoice(); return readTask(); }
+  if (a === 'sayslot') { var sn = b.dataset.slot, st = SAY[sn] || []; return playItems([{ t: st[0], lang: 'en', key: 'say-' + sn + '-en' }, { t: st[1], lang: 'ur', key: 'say-' + sn + '-ur' }]); }
+  if (a === 'testvoice') return playItems([{ t: 'Hello! I am your English friend. Let us learn together.', lang: 'en', key: '' }, { t: 'ہیلو! میں آپ کا انگریزی کا دوست ہوں۔', lang: 'ur', key: '' }]);
   if (a === 'scale') { var cur = +getp(S, b.dataset.path) === +b.dataset.v; setp(S, b.dataset.path, cur ? 0 : +b.dataset.v); save(); $$('[data-path="' + b.dataset.path + '"]').forEach(function (x) { x.classList.toggle('on', +x.dataset.v === +getp(S, b.dataset.path)); }); return; }
   if (a === 'setv') { setp(S, b.dataset.path, b.dataset.v); save(); $$('[data-path="' + b.dataset.path + '"]').forEach(function (x) { x.classList.toggle('on', x.dataset.v === b.dataset.v); }); return; }
   if (a === 'tier') { setp(S, 'unit.' + b.dataset.u + '.tier', b.dataset.v); save(); $$('[data-act=tier]').forEach(function (x) { x.classList.toggle('on', x.dataset.v === b.dataset.v); }); return; }
@@ -467,7 +508,7 @@ root.addEventListener('click', function (e) {
   if (a === 'export') { var bl = new Blob([JSON.stringify(S)], { type: 'application/json' }), l = document.createElement('a'); l.href = URL.createObjectURL(bl); l.download = 'english-planner-' + C.type + '-' + today() + '.json'; l.click(); return; }
   if (a === 'reset') { if (confirm('This erases all your pages on this phone. If you have a code and a backup, you can restore it. Continue?')) { localStorage.removeItem(KEY); S = null; load(); go('setup'); } return; }
 });
-function stickerPop() { var d = document.createElement('div'); d.className = 'epp-pop'; d.innerHTML = '<div>' + (charHtml('sticker') ? '<div class="epp-char pop">' + charHtml('sticker') + '</div>' : '') + sticker('star', '#ffcf6b') + '<b>New Sticker!</b></div>'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1800); }
+function stickerPop() { var ss = SAY.sticker || []; playItems([{ t: ss[0], lang: 'en', key: 'say-sticker-en' }, { t: ss[1], lang: 'ur', key: 'say-sticker-ur' }]); var d = document.createElement('div'); d.className = 'epp-pop'; d.innerHTML = '<div>' + (charHtml('sticker') ? '<div class="epp-char pop">' + charHtml('sticker') + '</div>' : '') + sticker('star', '#ffcf6b') + '<b>New Sticker!</b></div>'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1800); }
 
 /* ---------- boot ---------- */
 load();
