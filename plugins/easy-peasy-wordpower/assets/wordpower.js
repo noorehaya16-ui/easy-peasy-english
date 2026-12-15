@@ -39,13 +39,57 @@
 	function soundBtn(word, cls) { return '<button type="button" class="epw-sound ' + (cls || '') + '" data-say="' + esc(word) + '" aria-label="Listen to ' + esc(word) + '">' + ICON.sound + '</button>'; }
 	root.addEventListener('click', function (e) { var b = e.target.closest('[data-say]'); if (b) { e.preventDefault(); speak(b.getAttribute('data-say'), b.classList.contains('is-slow')); } });
 
+	/* ---------- pictures ---------- */
+	function pic(w, cls) { return w && w.img ? '<div class="epw-pic ' + (cls || '') + '"><img src="' + esc(w.img) + '" alt="" loading="lazy" decoding="async"></div>' : ''; }
+	var STEP = ['New', 'Learning', 'Known', 'Mastered'];
+	/* Where one word is on its way to Mastered: 4 dots (learned, day 1, day 3, day 7). */
+	function wordStep(w) {
+		var st = w.status || 0, box = w.box || 0, dots = '';
+		for (var k = 1; k <= 4; k++) dots += '<i class="' + (st && box >= k ? 'is-on' : '') + '"></i>';
+		var tip = !st ? 'New word' : st === 3 ? 'Mastered' : st === 1 ? 'Learning: answer it right to make it Known' : (4 - box) + ' more review day' + (4 - box === 1 ? '' : 's') + ' to Mastered';
+		return '<div class="epw-step is-s' + st + '"><b>' + STEP[st] + '</b><span class="epw-dots" aria-hidden="true">' + dots + '</span><small>' + tip + '</small></div>';
+	}
+
+	/* ---------- live box under every game: totals that change while you play ---------- */
+	var ROUND = { start: null };
+	function roundStart() { var s = stats(); ROUND.start = s ? { learning: s.learning, known: s.known, mastered: s.mastered } : null; }
+	function live() {
+		var s = stats(); if (!s) return '';
+		function box(k, label, urdu) {
+			var d = ROUND.start ? s[k] - ROUND.start[k] : 0;
+			return '<div class="epw-live-b is-' + k + '" data-live="' + k + '"><b>' + s[k] + '</b><span>' + label + '</span>' + ur(urdu) + '<em>' + (d > 0 ? '+' + d + ' now' : d < 0 ? d + ' now' : '') + '</em></div>';
+		}
+		return '<div class="epw-live" aria-live="polite"><div class="epw-live-h"><strong>My Words</strong><button type="button" class="epw-link" data-how>How Words Become Mastered</button></div><div class="epw-live-row">' +
+			box('learning', 'Learning', 'سیکھ رہے ہیں') + box('known', 'Known', 'آ گئے') + box('mastered', 'Mastered', 'پکے ہو گئے') + '</div></div>';
+	}
+	function updateLive() {
+		var bar = root.querySelector('.epw-live'); if (!bar) return;
+		var old = {}; bar.querySelectorAll('[data-live]').forEach(function (b) { old[b.getAttribute('data-live')] = +b.querySelector('b').textContent; });
+		var fresh = el(live());
+		fresh.querySelectorAll('[data-live]').forEach(function (b) {
+			var k = b.getAttribute('data-live');
+			if (+b.querySelector('b').textContent !== old[k]) { b.classList.add('is-pop'); }
+		});
+		bar.parentNode.replaceChild(fresh, bar);
+		setTimeout(function () { fresh.querySelectorAll('.is-pop').forEach(function (b) { b.classList.remove('is-pop'); }); }, 1200);
+	}
+	function howBox() {
+		return '<div class="epw-how"><h3>How Words Become Mastered</h3><ol>' +
+			'<li><b class="is-s0">New</b><span>A word you have not seen yet.</span>' + ur('نیا لفظ جو آپ نے ابھی نہیں دیکھا۔') + '</li>' +
+			'<li><b class="is-s1">Learning</b><span>You tapped "Teach Me", or gave a wrong answer. It comes back tomorrow.</span>' + ur('آپ نے "مجھے سکھائیں" دبایا یا غلط جواب دیا۔ یہ لفظ کل دوبارہ آئے گا۔') + '</li>' +
+			'<li><b class="is-s2">Known</b><span>You answered it right in Practice or in the game, or tapped "I Know It" and passed the quick check.</span>' + ur('آپ نے پریکٹس یا گیم میں صحیح جواب دیا، یا "مجھے آتا ہے" دبا کر چھوٹا ٹیسٹ پاس کیا۔') + '</li>' +
+			'<li><b class="is-s3">Mastered</b><span>A Known word comes back in Review after 1 day, then 3 days, then 7 days. Answer it right each time and it is Mastered. A wrong answer sends it back to Learning.</span>' + ur('جاننے والا لفظ 1 دن، پھر 3 دن، پھر 7 دن بعد ریویو میں آتا ہے۔ ہر بار صحیح جواب دیں تو لفظ پکا ہو جاتا ہے۔ غلط جواب پر لفظ دوبارہ سیکھنے میں چلا جاتا ہے۔') + '</li></ol>' +
+			'<p class="epw-tip">Playing the same word many times on one day does not make it Mastered. Come back on review days: the Home page shows "Review" when words are waiting.</p></div>';
+	}
+	root.addEventListener('click', function (e) { if (e.target.closest('[data-how]')) { e.preventDefault(); modal(howBox()); } });
+
 	/* ---------- state ---------- */
 	var S = { st: null, sets: {} };
 	function load() { return api('state').then(function (j) { S.st = j; return j; }); }
 	function stats() { return S.st && S.st.stats; }
 	function setStats(s) { if (S.st && S.st.stats && s) for (var k in s) S.st.stats[k] = s[k]; }
 	function mark(w, act) {
-		return api('mark', { id: w.id, act: act }).then(function (j) { w.status = j.status; w.box = j.box; setStats(j.stats); return j; }).catch(function () {});
+		return api('mark', { id: w.id, act: act }).then(function (j) { w.status = j.status; w.box = j.box; setStats(j.stats); updateLive(); return j; }).catch(function () {});
 	}
 	function show(html) { root.innerHTML = ''; var n = el('<div class="epw-screen">' + html + '</div>'); root.appendChild(n); window.scrollTo({ top: Math.max(0, root.getBoundingClientRect().top + window.pageYOffset - 90), behavior: 'smooth' }); return n; }
 
@@ -124,7 +168,8 @@
 		html += '<div class="epw-doors">' +
 			'<button type="button" class="epw-door is-kids" data-go="kids"><span class="epw-door-k">Kids</span><strong>Play And Learn</strong><span>Word map, games, stars</span>' + ur('بچوں کے لیے کھیل') + '</button>' +
 			'<button type="button" class="epw-door is-adults" data-go="adults"><span class="epw-door-k">Adults</span><strong>Word Batches</strong><span>100 words at a time, A1 to C1</span>' + ur('بڑوں کے لیے الفاظ') + '</button></div>';
-		if (!guest) html += '<div class="epw-mini"><span><b>' + s.known + '</b> known</span><span><b>' + s.learning + '</b> learning</span><span><b>' + s.mastered + '</b> mastered</span><button type="button" class="epw-link" data-go="report">My Report</button></div>';
+		if (!guest) html += '<div class="epw-mini"><span><b>' + s.learning + '</b> Learning</span><span><b>' + s.known + '</b> Known</span><span><b>' + s.mastered + '</b> Mastered</span><button type="button" class="epw-link" data-go="report">My Report</button></div>';
+		html += howBox();
 		show(html);
 	}
 
@@ -187,7 +232,8 @@
 	function setHome(key, words, info) {
 		var c = counts(words);
 		var html = topbar(info ? info.title : 'Words', key.indexOf('pack-') === 0 ? 'packs' : 'adults') +
-			'<div class="epw-stats3"><div><b>' + c.fresh + '</b>new</div><div class="is-l"><b>' + c.learning + '</b>learning</div><div class="is-k"><b>' + c.known + '</b>known</div><div class="is-m"><b>' + c.mastered + '</b>mastered</div></div>' +
+			'<p class="epw-tip"><button type="button" class="epw-link" data-how>How Words Become Mastered</button></p>' +
+			'<div class="epw-stats3"><div><b>' + c.fresh + '</b>New</div><div class="is-l"><b>' + c.learning + '</b>Learning</div><div class="is-k"><b>' + c.known + '</b>Known</div><div class="is-m"><b>' + c.mastered + '</b>Mastered</div></div>' +
 			'<div class="epw-actions">' +
 			'<button type="button" class="epw-act" data-a="learn"><strong>Learn New Words</strong><span>"I Know It" or "Teach Me" on every word</span>' + ur('ہر لفظ پر: مجھے آتا ہے یا مجھے سکھائیں') + '</button>' +
 			'<button type="button" class="epw-act" data-a="practice"' + (c.learning ? '' : ' disabled') + '><strong>Practice (' + c.learning + ')</strong><span>Games with the words you are learning</span>' + ur('جو الفاظ سیکھ رہے ہیں ان کی مشق') + '</button>' +
@@ -207,7 +253,7 @@
 		var html = topbar(info ? info.title : 'Words', 'set:' + key) + '<div class="epw-list">';
 		words.forEach(function (w) {
 			var s = ['new', 'learning', 'known', 'mastered'][w.status || 0];
-			html += '<div class="epw-row is-' + s + '">' + soundBtn(w.word) + '<div><strong>' + esc(w.word) + '</strong> <em>' + esc(w.pos) + '</em><span>' + esc(w.meaning) + '</span>' + ur(w.urdu) + '</div><small>' + s + '</small></div>';
+			html += '<div class="epw-row is-' + s + '">' + (w.img ? '<img class="epw-thumb" src="' + esc(w.img) + '" alt="" loading="lazy">' : '') + soundBtn(w.word) + '<div><strong>' + esc(w.word) + '</strong> <em>' + esc(w.pos) + '</em><span>' + esc(w.meaning) + '</span>' + ur(w.urdu) + '</div><small>' + s + '</small></div>';
 		});
 		show(html + '</div>');
 	}
@@ -218,15 +264,15 @@
 		if (!queue.length) queue = words.filter(function (w) { return w.status === 1; });
 		if (!queue.length) queue = words.slice();
 		queue = queue.slice(0, 10);
-		var i = 0, knew = 0, taught = 0;
+		var i = 0, knew = 0, taught = 0; roundStart();
 		function next() {
 			if (i >= queue.length) return doneLearn();
 			var w = queue[i];
 			var n = show(topbar(info.title, 'set:' + key) + '<div class="epw-count">Word ' + (i + 1) + ' of ' + queue.length + '</div>' +
-				'<div class="epw-card" tabindex="0"><div class="epw-card-word">' + esc(w.word) + '</div><div class="epw-card-pos">' + esc(w.pos) + '</div>' + soundBtn(w.word, 'is-big') + '</div>' +
+				'<div class="epw-card" tabindex="0">' + pic(w) + '<div class="epw-card-word">' + esc(w.word) + '</div><div class="epw-card-pos">' + esc(w.pos) + '</div>' + soundBtn(w.word, 'is-big') + wordStep(w) + '</div>' +
 				'<div class="epw-choice"><button type="button" class="epw-btn is-know" data-k="know">I Know It<span lang="ur" dir="rtl" class="epw-ur">مجھے آتا ہے</span></button>' +
 				'<button type="button" class="epw-btn is-teach" data-k="teach">Teach Me<span lang="ur" dir="rtl" class="epw-ur">مجھے سکھائیں</span></button></div>' +
-				'<p class="epw-tip">On a phone you can swipe: right for "I Know It", left for "Teach Me".</p>');
+				'<p class="epw-tip">On a phone you can swipe: right for "I Know It", left for "Teach Me".</p>' + live());
 			speak(w.word);
 			var card = n.querySelector('.epw-card'), x0 = null;
 			card.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
@@ -240,24 +286,25 @@
 				// one quick check: pick the meaning
 				var q = makeQ(w, words, 'meaning');
 				ask(q, n, function (ok) {
-					if (ok) { knew++; mark(w, 'know_ok'); } else { mark(w, 'know_wrong'); }
+					if (ok) { knew++; mark(w, 'know_ok').then(stepNow); } else { mark(w, 'know_wrong').then(stepNow); }
 					reveal(w, ok ? 'Well done. You know this word.' : 'Not quite. This word goes to your learning list.', ok);
 				}, 'Quick check: what does it mean?');
 			}
-			function teach() { taught++; mark(w, 'teach'); reveal(w, 'New Word For You', null); }
+			function teach() { taught++; mark(w, 'teach').then(stepNow); reveal(w, 'New Word For You', null); }
+			function stepNow() { var d = root.querySelector('[data-step]'); if (d) d.innerHTML = wordStep(w); }
 		}
 		function reveal(w, head, ok) {
-			var n = show(topbar(info.title, 'set:' + key) + '<div class="epw-teach' + (ok === true ? ' is-ok' : ok === false ? ' is-bad' : '') + '"><div class="epw-teach-h">' + esc(head) + '</div>' +
+			var n = show(topbar(info.title, 'set:' + key) + '<div class="epw-teach' + (ok === true ? ' is-ok' : ok === false ? ' is-bad' : '') + '"><div class="epw-teach-h">' + esc(head) + '</div>' + pic(w, 'is-big') +
 				'<div class="epw-card-word">' + esc(w.word) + ' ' + soundBtn(w.word) + soundBtn(w.word, 'is-slow') + '</div><div class="epw-card-pos">' + esc(w.pos) + '</div>' +
-				'<p class="epw-mean">' + esc(w.meaning) + '</p><p class="epw-urdu">' + ur(w.urdu) + '</p>' +
+				'<p class="epw-mean">' + esc(w.meaning) + '</p><p class="epw-urdu">' + ur(w.urdu) + '</p>' + '<div data-step>' + wordStep(w) + '</div>' +
 				(w.example ? '<p class="epw-ex">' + highlight(w.example, w.word) + ' ' + soundBtn(w.example) + '</p>' : '') + '</div>' +
-				'<button type="button" class="epw-btn is-wide" data-n>Next Word</button>');
+				'<button type="button" class="epw-btn is-wide" data-n>Next Word</button>' + live());
 			n.querySelector('[data-n]').addEventListener('click', function () { i++; next(); });
 		}
 		function doneLearn() {
-			var n = show(topbar(info.title, 'set:' + key) + '<div class="epw-result"><div class="epw-big">' + ICON.check + '</div><h3>' + queue.length + ' words done</h3>' +
-				'<p>You knew ' + knew + '. You are learning ' + (queue.length - knew) + '.</p><p>' + ur('شاباش! سیکھنے والے الفاظ کل دوبارہ آئیں گے۔') + '</p>' +
-				'<div class="epw-row-btns"><button type="button" class="epw-btn" data-r="more">10 more words</button>' +
+			var n = show(topbar(info.title, 'set:' + key) + '<div class="epw-result"><div class="epw-big">' + ICON.check + '</div><h3>' + queue.length + ' Words Done</h3>' +
+				'<p>You knew ' + knew + '. You are learning ' + (queue.length - knew) + '.</p><p>' + ur('شاباش! سیکھنے والے الفاظ کل دوبارہ آئیں گے۔') + '</p>' + live() +
+				'<div class="epw-row-btns"><button type="button" class="epw-btn" data-r="more">10 More Words</button>' +
 				((queue.length - knew) ? '<button type="button" class="epw-btn is-ghost" data-r="practice">Practice Now</button>' : '') +
 				'<button type="button" class="epw-btn is-ghost" data-go="set:' + esc(key) + '">Back To The Set</button></div></div>');
 			n.addEventListener('click', function (e) {
@@ -309,15 +356,16 @@
 	}
 	/* Shows one question inside node n (replacing its body). done(ok) after the answer. */
 	function ask(q, n, done, title) {
-		var box = el('<div class="epw-q"><div class="epw-q-title">' + esc(title || '') + '</div>' + q.prompt + '<div class="epw-opts"></div><div class="epw-fb" role="status"></div></div>');
+		var box = el('<div class="epw-q"><div class="epw-q-title">' + esc(title || '') + '</div>' + (q.noPic ? '' : pic(q.w, 'is-q')) + q.prompt + '<div class="epw-opts"></div><div class="epw-fb" role="status"></div></div>');
 		var keep = n.querySelector('.epw-top');
 		n.innerHTML = ''; if (keep) n.appendChild(keep); n.appendChild(box);
+		if (stats()) n.appendChild(el(live()));
 		if (q.say) setTimeout(function () { speak(q.say); }, 250);
 		var opts = box.querySelector('.epw-opts'), fb = box.querySelector('.epw-fb'), answered = false;
 		function finish(ok) {
 			if (answered) return; answered = true;
 			fb.className = 'epw-fb ' + (ok ? 'is-ok' : 'is-bad');
-			fb.innerHTML = ok ? ICON.check + ' Right!' : 'The answer: <strong>' + esc(q.w.word) + '</strong> = ' + ur(q.w.urdu);
+			fb.innerHTML = ok ? ICON.check + ' Right!' : 'The answer: <strong>' + esc(q.w.word) + '</strong> = ' + ur(q.w.urdu) + '<br><small>This word goes back to Learning.</small>';
 			setTimeout(function () { done(ok); }, ok ? 650 : 1700);
 		}
 		if (q.type === 'spell') {
@@ -351,11 +399,11 @@
 
 	/* Practice: each word until it is right once. Every answer moves the word's review day. */
 	function practice(key, list, pool, back, title) {
-		var queue = shuffle(list).slice(0, 15), types = ['meaning', 'urdu', 'listen', 'fill', 'spell'], right = 0, total = 0;
+		var queue = shuffle(list).slice(0, 15), types = ['meaning', 'urdu', 'listen', 'fill', 'spell'], right = 0, total = 0; roundStart();
 		var n = show(topbar(title || 'Practice', 'home'));
 		function next() {
 			if (!queue.length) {
-				var r = show(topbar(title || 'Practice', 'home') + '<div class="epw-result"><div class="epw-big">' + ICON.star + '</div><h3>Practice Done</h3><p>' + right + ' right out of ' + total + ' answers.</p><p>' + ur('شاباش! ہر لفظ اپنے وقت پر دوبارہ آئے گا: 1، 3 اور 7 دن بعد۔') + '</p><button type="button" class="epw-btn" data-b>Continue</button></div>');
+				var r = show(topbar(title || 'Practice', 'home') + '<div class="epw-result"><div class="epw-big">' + ICON.star + '</div><h3>Practice Done</h3><p>' + right + ' right out of ' + total + ' answers.</p><p>Right words are now Known. They come back in Review after 1, 3 and 7 days. Right every time = Mastered.</p><p>' + ur('شاباش! ہر لفظ اپنے وقت پر دوبارہ آئے گا: 1، 3 اور 7 دن بعد۔ ہر بار صحیح جواب = لفظ پکا۔') + '</p><button type="button" class="epw-btn" data-b>Continue</button></div>' + live());
 				r.querySelector('[data-b]').addEventListener('click', back);
 				return;
 			}
@@ -382,7 +430,7 @@
 
 	/* Test: up to 20 questions, marks saved. Wrong words go back to learning. */
 	function test(key, words, info, kids, onDone) {
-		var list = pick(words, Math.min(20, words.length)), i = 0, score = 0, wrong = [];
+		var list = pick(words, Math.min(20, words.length)), i = 0, score = 0, wrong = []; if (!onDone) roundStart();
 		var types = kids ? ['listen', 'urdu', 'tf', 'spell'] : ['meaning', 'urdu', 'listen', 'fill', 'spell'];
 		var n = show(topbar(info.title + ': Test', kids ? 'kids' : 'set:' + key));
 		function next() {
@@ -538,13 +586,13 @@
 	}
 	/* A station: meet the words, then a game of 10 questions, then stars. */
 	function station(key, words, info) {
-		var i = 0;
+		var i = 0; roundStart();
 		function meet() {
 			if (i >= words.length) return play();
 			var w = words[i];
 			var n = show(topbar(info.title, 'kids') + '<div class="epw-count">Meet The Words: ' + (i + 1) + ' / ' + words.length + '</div>' +
-				'<div class="epw-kcard"><div class="epw-card-word">' + esc(w.word) + '</div>' + soundBtn(w.word, 'is-big') + '<p class="epw-urdu">' + ur(w.urdu) + '</p><p class="epw-ex">' + highlight(w.example, w.word) + ' ' + soundBtn(w.example) + '</p></div>' +
-				'<div class="epw-row-btns"><button type="button" class="epw-btn is-wide" data-n>Next</button>' + (i === 0 && words.every(function (x) { return x.status; }) ? '<button type="button" class="epw-btn is-ghost" data-p>Skip To The Game</button>' : '') + '</div>');
+				'<div class="epw-kcard">' + pic(w, 'is-big') + '<div class="epw-card-word">' + esc(w.word) + '</div>' + soundBtn(w.word, 'is-big') + '<p class="epw-urdu">' + ur(w.urdu) + '</p><p class="epw-ex">' + highlight(w.example, w.word) + ' ' + soundBtn(w.example) + '</p></div>' +
+				'<div class="epw-row-btns"><button type="button" class="epw-btn is-wide" data-n>Next</button>' + (i === 0 && words.every(function (x) { return x.status; }) ? '<button type="button" class="epw-btn is-ghost" data-p>Skip To The Game</button>' : '') + '</div>' + live());
 			speak(w.word);
 			if (!w.status) mark(w, 'teach');
 			n.querySelector('[data-n]').addEventListener('click', function () { i++; meet(); });
@@ -556,7 +604,7 @@
 				var pc = Math.round(score * 100 / total), stars = pc >= 90 ? 3 : pc >= 70 ? 2 : pc >= 50 ? 1 : 0;
 				show(topbar(info.title, 'kids') + '<div class="epw-result is-kids"><div class="epw-stars">' + [0, 1, 2].map(function (k) { return '<span class="' + (k < stars ? 'is-on' : '') + '">' + ICON.star + '</span>'; }).join('') + '</div>' +
 					'<h3>' + (stars === 3 ? 'Super Star!' : stars ? 'Well Done!' : 'Good Try!') + '</h3><p>' + score + ' / ' + total + ' right. +' + score * 2 + ' XP</p><p>' + ur(stars ? 'زبردست! اگلا اسٹیشن کھیلیں۔' : 'دوبارہ کوشش کریں!') + '</p>' +
-					'<div class="epw-row-btns"><button type="button" class="epw-btn" data-go="kids">Back To The Map</button><button type="button" class="epw-btn is-ghost" data-go="set:' + esc(key) + '">Play Again</button></div></div>');
+					'<div class="epw-row-btns"><button type="button" class="epw-btn" data-go="kids">Back To The Map</button><button type="button" class="epw-btn is-ghost" data-go="set:' + esc(key) + '">Play Again</button></div></div>' + live());
 			});
 		}
 		meet();
@@ -572,8 +620,8 @@
 			S.st.packs.forEach(function (p) { names[p.key] = p.name; });
 			S.st.worlds.forEach(function (w) { w.stations.forEach(function (x) { names[x.key] = x.name + ' (kids)'; }); });
 			var html = topbar('My Report', 'home') +
-				'<div class="epw-stats3"><div class="is-k"><b>' + s.known + '</b>known</div><div class="is-l"><b>' + s.learning + '</b>learning</div><div class="is-m"><b>' + s.mastered + '</b>mastered</div><div><b>' + s.streak + '</b>day streak</div></div>' +
-				'<p class="epw-tip">Known = you knew it or learned it. Mastered = right in review after 1, 3 and 7 days. ' + ur('مہارت: 1، 3 اور 7 دن بعد بھی صحیح جواب') + '</p>';
+				'<div class="epw-stats3"><div class="is-l"><b>' + s.learning + '</b>Learning</div><div class="is-k"><b>' + s.known + '</b>Known</div><div class="is-m"><b>' + s.mastered + '</b>Mastered</div><div><b>' + s.streak + '</b>Day Streak</div></div>' +
+				'<p class="epw-tip"><button type="button" class="epw-link" data-how>How Words Become Mastered</button></p>';
 			html += '<h3 class="epw-h">Test Marks</h3>';
 			if (!j.tests.length) html += '<p class="epw-tip">No tests yet. Open a batch and take its test.</p>';
 			else {

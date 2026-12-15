@@ -39,6 +39,7 @@ function epw_install() {
 		packs varchar(255) NOT NULL DEFAULT '',
 		station varchar(32) NOT NULL DEFAULT '',
 		wrank int(10) unsigned NOT NULL DEFAULT 0,
+		img varchar(255) NOT NULL DEFAULT '',
 		PRIMARY KEY  (id),
 		UNIQUE KEY one_word (track,word,pos),
 		KEY batch (batch),
@@ -94,6 +95,8 @@ function epw_import( $rows ) {
 			'station' => sanitize_key( $r['station'] ?? '' ),
 			'wrank'   => absint( $r['rank'] ?? 0 ),
 		);
+		// Picture: a full https URL (Media Library) or a file name in assets/pics/. Left alone when not sent.
+		if ( isset( $r['img'] ) ) $data['img'] = substr( epw_clean_img( (string) $r['img'] ), 0, 255 );
 		$batch = absint( $r['batch'] ?? 0 );
 		$packs = array_filter( array_map( 'sanitize_key', (array) ( $r['packs'] ?? array() ) ) );
 		$old = $wpdb->get_row( $wpdb->prepare( "SELECT id, batch, packs FROM $t WHERE track=%s AND word=%s AND pos=%s", $track, $word, $pos ) );
@@ -111,6 +114,28 @@ function epw_import( $rows ) {
 	}
 	delete_transient( 'epw_counts' );
 	return array( $add, $upd, $skip );
+}
+
+/** A picture value: https URL, or a plain file name like adult-door.webp. */
+function epw_clean_img( $v ) {
+	$v = trim( $v );
+	if ( preg_match( '#^https?://#i', $v ) ) return esc_url_raw( $v );
+	return preg_match( '/^[a-z0-9][a-z0-9._-]*\.(webp|jpg|jpeg|png|svg)$/', $v ) ? $v : '';
+}
+
+/**
+ * The picture URL of a word: its own picture if it has one, else a picture
+ * that ships with the plugin (assets/pics/<track>-<station>-<word>.webp or <track>-<word>.webp), else ''.
+ */
+function epw_img_url( $r ) {
+	$v = isset( $r->img ) ? (string) $r->img : '';
+	if ( preg_match( '#^https?://#i', $v ) ) return $v;
+	$slug = preg_replace( '/[^a-z0-9]+/', '-', strtolower( $r->word ) );
+	$try  = '' !== $v ? array( $v ) : array_filter( array( ! empty( $r->station ) ? $r->track . '-' . $r->station . '-' . $slug . '.webp' : '', $r->track . '-' . $slug . '.webp' ) );
+	foreach ( $try as $f ) {
+		if ( file_exists( EPW_DIR . 'assets/pics/' . $f ) ) return EPW_URL . 'assets/pics/' . rawurlencode( $f ) . '?v=' . EPW_VERSION;
+	}
+	return '';
 }
 
 /** Packs stored as ",daily,greetings," so one LIKE finds a pack. */

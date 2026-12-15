@@ -71,7 +71,12 @@ function epw_stats( $uid ) {
 	if ( $last && $last !== $today && $last !== epw_day_plus( -1 ) ) $streak = 0;
 	$day = (array) get_user_meta( $uid, 'epw_day', true );
 	$due = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM " . epw_t( 'progress' ) . " WHERE user_id=%d AND due<=%s", $uid, $today ) );
+	$all = array( 1 => 0, 2 => 0, 3 => 0 );
+	foreach ( (array) $wpdb->get_results( $wpdb->prepare( "SELECT status, COUNT(*) n FROM " . epw_t( 'progress' ) . " WHERE user_id=%d GROUP BY status", $uid ) ) as $r ) $all[ (int) $r->status ] = (int) $r->n;
 	return array(
+		'learning' => $all[1],
+		'known'    => $all[2] + $all[3],
+		'mastered' => $all[3],
 		'xp'     => (int) get_user_meta( $uid, 'epw_xp', true ),
 		'streak' => $streak,
 		'today'  => ( ( $day['d'] ?? '' ) === $today ) ? (int) $day['n'] : 0,
@@ -116,7 +121,7 @@ function epw_rest_state() {
 	return rest_ensure_response( array(
 		'tier'    => $tier,
 		'name'    => $u ? $u->display_name : '',
-		'stats'   => $uid ? epw_stats( $uid ) + array( 'learning' => $mine['all'][1], 'known' => $mine['all'][2] + $mine['all'][3], 'mastered' => $mine['all'][3] ) : null,
+		'stats'   => $uid ? epw_stats( $uid ) : null,
 		'total'   => array( 'adult' => $c['adult'], 'kids' => $c['kids'] ),
 		'batches' => $batches,
 		'packs'   => $packs,
@@ -128,6 +133,7 @@ function epw_rest_state() {
 function epw_word_out( $r ) {
 	return array(
 		'id' => (int) $r->id, 'word' => $r->word, 'pos' => $r->pos, 'meaning' => $r->meaning, 'urdu' => $r->urdu, 'example' => $r->example,
+		'img' => epw_img_url( $r ),
 		'status' => isset( $r->status ) ? (int) $r->status : 0, 'box' => isset( $r->box ) ? (int) $r->box : 0, 'due' => $r->due ?? null,
 	);
 }
@@ -176,12 +182,16 @@ function epw_pool( $tier ) {
 }
 
 /**
- * One answer. act:
- *   teach      "Teach me": learning, back tomorrow
- *   know_ok    "I know it" and the check was right: known, back in 7 days
- *   know_wrong "I know it" but the check was wrong: learning, back tomorrow
- *   right      right in practice / review / kids game: one box up (1, 3, 7 days, then mastered)
- *   wrong      wrong in practice / review: back to the start
+ * One answer. Status: 1 learning, 2 known, 3 mastered. Box = review step.
+ *   teach      "Teach Me": learning, back tomorrow
+ *   know_ok    "I Know It" and the check was right: known, next check in 7 days (box 3)
+ *   know_wrong "I Know It" but the check was wrong: learning, back tomorrow
+ *   right      first right answer: known (box 1, back in 1 day).
+ *              After that a right answer only moves the word up when its review day has come:
+ *              box 2 (3 days), box 3 (7 days), box 4 = mastered (check again in 30 days).
+ *              So mastered = right on 3 review days (after 1, 3 and 7 days). Playing many times
+ *              on one day does not make a word mastered.
+ *   wrong      wrong answer: back to learning, back tomorrow
  */
 function epw_rest_mark( WP_REST_Request $req ) {
 	global $wpdb;
@@ -202,15 +212,20 @@ function epw_rest_mark( WP_REST_Request $req ) {
 	$box = $old ? (int) $old->box : 0; $status = $old ? (int) $old->status : 1;
 	$rights = $old ? (int) $old->rights : 0; $wrongs = $old ? (int) $old->wrongs : 0;
 	$gap = array( 0 => 1, 1 => 1, 2 => 3, 3 => 7, 4 => 30 );
-	$xp = 0;
+	$xp = 0; $row_keep_due = null;
 	switch ( $act ) {
 		case 'teach':      $status = 1; $box = 0; $xp = 1; break;
 		case 'know_ok':    $status = max( 2, $status ); $box = max( 3, $box ); $rights++; $xp = 3; break;
 		case 'know_wrong': $status = 1; $box = 0; $wrongs++; $xp = 0; break;
-		case 'right':      $box = min( 4, $box + 1 ); $rights++; $xp = 2; if ( $box >= 4 ) $status = 3; break;
+		case 'right':
+			$rights++; $xp = 2;
+			if ( $box < 1 ) { $box = 1; $status = max( 2, $status ); }
+			elseif ( ! $old || ! $old->due || $old->due <= epw_today() ) { $box = min( 4, $box + 1 ); $status = $box >= 4 ? 3 : max( 2, $status ); }
+			else { $row_keep_due = $old->due; }
+			break;
 		case 'wrong':      $status = 1; $box = 0; $wrongs++; break;
 	}
-	$row = array( 'status' => $status, 'box' => $box, 'due' => epw_day_plus( $gap[ $box ] ), 'rights' => $rights, 'wrongs' => $wrongs, 'updated' => current_time( 'mysql' ) );
+	$row = array( 'status' => $status, 'box' => $box, 'due' => $row_keep_due ? $row_keep_due : epw_day_plus( $gap[ $box ] ), 'rights' => $rights, 'wrongs' => $wrongs, 'updated' => current_time( 'mysql' ) );
 	if ( $old ) $wpdb->update( $t, $row, array( 'user_id' => $uid, 'word_id' => $id ) );
 	else        $wpdb->insert( $t, $row + array( 'user_id' => $uid, 'word_id' => $id ) );
 

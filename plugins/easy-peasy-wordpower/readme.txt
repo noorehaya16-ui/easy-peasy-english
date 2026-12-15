@@ -1,5 +1,5 @@
 === Easy Peasy WordPower ===
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -17,6 +17,11 @@ Word order uses wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq), da
 Meanings, Urdu and examples are written by Easy Peasy English.
 
 == Changelog ==
+= 0.3.0 =
+* Pictures: every word can have a picture (word cards, questions, word list). Kids words ship with cartoon pictures (Fluent Emoji 3D, MIT licence, see assets/pics/LICENSE-fluentui-emoji.txt; colour pictures are our own). Other words get a picture with "img" in /epw/v1/import (an https Media Library URL).
+* "My Words" box under every game: Learning, Known and Mastered totals that change and light up after each answer.
+* Clear rule and help box "How Words Become Mastered": Known after a right answer; Mastered after right answers on review days 1, 3 and 7. Playing many times on one day no longer makes a word Mastered.
+
 = 0.2.0 =
 * Kids Word Map is now a picture garden (Pre A1) and a town (A1): each station is a plant that grows with stars, or a house that gets built. Start Here marker on the next station.
 * Buttons keep their own colours when tapped. The site theme was painting them dark purple and hiding the purple text.

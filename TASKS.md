@@ -9,6 +9,7 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
   - [x] easy-peasy-lms **v1.9.0** (15 Dec live) (live: 1.8.2). Is mein 1.8.3 aur 1.8.4 ki sab cheezein (live class room, recordings, library numbering fix) + audit ki theek ki hui cheezein hain. Upload ke baad: LMS > Lessons > Course Updates mein Kids aur Phonics dono ka "Update" dabana hai (kids 9 lessons, phonics 26 lessons badlenge, baqi nahi)
   - [x] easy-peasy-games **v1.2.0** (15 Dec live) (live: 1.1.0)
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
+  - [ ] easy-peasy-wordpower **v0.3.0** (0.1.1 aur 0.2.0 ki jagah seedha ye): pictures, "My Words" box, Mastered ki wazahat
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
@@ -46,7 +47,12 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
 - [x] v0.1.0 live: /wordpower/ chal raha hai, REST theek hai
 - [x] v0.1.1 banaya: phone par top bar (title alag line par, counters screen ke andar), sab headings aur buttons Title Case mein
 - [x] v0.2.0 banaya: kids Word Map ab garden (plants stars se ugte hain) aur town (ghar bante hain); theme ki wajah se purple text button dabane par chhup jata tha, wo theek
-- [ ] v0.2.0 upload ke baad phone par dobara check karna (0.1.1 ki jagah seedha 0.2.0)
+- [x] v0.3.0 banaya: kids ke 49 words par 3D cartoon pictures (LMS jaisi, Fluent Emoji 3D), colours apne banaye hue rang; har game ke neeche "My Words" box (Learning, Known, Mastered, har jawab par number chamakta hai); "How Words Become Mastered" box (English + Urdu)
+- [x] Mastered ka rule saaf: sahi jawab = Known; phir 1, 3 aur 7 din baad Review mein sahi = Mastered. Ek hi din bar bar khelne se Mastered nahi hota
+- [ ] Owner ne kaha: taaron wali aur cartoon bache wali pictures achi nahi, is liye hata di. Kids = cartoon, adults = real photo (owner ki pasand, 15 Dec)
+- [ ] Adults ke 249 words ki real photos (CC0 / Public Domain, koi insaan nahi). Pehle 10 ka sample owner ko dikhana hai. Openverse aur Wikimedia ne 15 Dec ko kuch ghanton ke liye rok laga di thi
+- [ ] guava (kids) ki cartoon picture abhi nahi hai
+- [ ] v0.3.0 upload ke baad phone par dobara check karna
 - [ ] Upload ke baad check karna ke rozana ke word batches theek se add ho rahe hain
 
 ## Blogs
