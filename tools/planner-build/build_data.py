@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Builds plugins/easy-peasy-planner/data/*.php from the owner's planner (adults) and the kids plan below.
 Run: python3 tools/planner-build/build_data.py"""
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import urdu_data as UR
 OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'plugins', 'easy-peasy-planner', 'data')
 os.makedirs(OUT, exist_ok=True)
 
@@ -87,10 +89,12 @@ def adult_unit(i, m):
     days = []
     for d in range(1, 29):
         k = (d - 1) % 7
-        days.append(dict(n=d, type=TYPES[k][0], task=m['t'][k]))
-    days.append(dict(n=29, type='catch', task=CATCH))
-    days.append(dict(n=30, type='lock', task=LOCK))
-    return dict(n=i+1, name=m['name'], ur=m['ur'], mission=m['mission'], tiers=m['tiers'], steps=m['steps'], reward=m['reward'], days=days, lessonA=m['la'], lessonB=m['lb'])
+        days.append(dict(n=d, type=TYPES[k][0], task=m['t'][k], task_ur=UR.A_TASKS[i][k]))
+    days.append(dict(n=29, type='catch', task=CATCH, task_ur=UR.A_CATCH))
+    days.append(dict(n=30, type='lock', task=LOCK, task_ur=UR.A_LOCK))
+    tiers_ur = [UR.A_TIERS[i][0], UR.A_MISSION[i], UR.A_TIERS[i][2]]
+    la = dict(m['la'], intro_ur=UR.A_LA[i]); lb = dict(m['lb'], intro_ur=UR.A_LB[i])
+    return dict(n=i+1, name=m['name'], ur=m['ur'], mission=m['mission'], mission_ur=UR.A_MISSION[i], tiers=m['tiers'], tiers_ur=tiers_ur, steps=m['steps'], steps_ur=UR.A_STEPS[i], reward=m['reward'], reward_ur=UR.A_REWARD[i], days=days, lessonA=la, lessonB=lb)
 
 adult_meta = dict(type='adults', title='English Learning Planner For Adults', units=6, unit_days=30, unit_word='Month',
   day_types=[dict(k=k, en=e, ur=u) for k,e,u in TYPES] + [dict(k='catch',en='Catch-Up Day',ur='باقی کام کا دن'), dict(k='lock',en='Lock It In Day',ur='پکا کرنے کا دن')],
@@ -187,6 +191,10 @@ PRE_GUIDE = [
  ['Your Child Is Not Behind','Children learn at their own speed. Every child who practises a little most days is doing well. Do not compare with other children.'],
 ]
 MONTH_NAMES = ['First Steps', 'Growing Words', 'Everyday Life', 'Me And My World', 'Out And About', 'Play And Express']
+def day_ur(track, k, theme, d):
+    ws = rot(theme[1], d); f = theme[2][0] if track != 'a2' else theme[2][1]
+    snd = ' و '.join(theme[3]) if len(theme) > 3 and theme[3] else ''
+    return UR.kids_task_ur(track, k, theme[0], ws, f, snd)
 def kids_unit(track, i):
     themes = T_PRE if track == 'pre' else T_AB
     A, B = themes[2*i], themes[2*i+1]
@@ -195,15 +203,17 @@ def kids_unit(track, i):
         th = A if d <= 14 else B
         k = KT[(d - 1) % 7][0]
         dd = (d - 1) % 14 + 1
-        days.append(dict(n=d, type=k, task=kids_task(track, k, th, dd), tip=PARENT[k], words=th[1], **({'guide': GUIDE[k]} if track == 'pre' else {})))
-    days.append(dict(n=29, type='catch', task='Catch-up day. Finish the days you missed, and say your favourite five words out loud.', tip=PARENT['catch'], words=A[1][:5] + B[1][:5], **({'guide': GUIDE['catch']} if track == 'pre' else {})))
-    days.append(dict(n=30, type='show', task='Show-off day. Show your stickers and say ten words from this month to a family member. Then colour your month badge.', tip=PARENT['show'], words=A[1][:5] + B[1][:5], **({'guide': GUIDE['show']} if track == 'pre' else {})))
+        days.append(dict(n=d, type=k, task=kids_task(track, k, th, dd), task_ur=day_ur(track, k, th, dd), tip=PARENT[k], tip_ur=UR.PARENT_UR[k], words=th[1], **({'guide': GUIDE[k], 'guide_ur': UR.GUIDE_UR[k]} if track == 'pre' else {})))
+    days.append(dict(n=29, type='catch', task='Catch-up day. Finish the days you missed, and say your favourite five words out loud.', task_ur=UR.K_CATCH_UR, tip=PARENT['catch'], tip_ur=UR.PARENT_UR['catch'], words=A[1][:5] + B[1][:5], **({'guide': GUIDE['catch'], 'guide_ur': UR.GUIDE_UR['catch']} if track == 'pre' else {})))
+    days.append(dict(n=30, type='show', task='Show-off day. Show your stickers and say ten words from this month to a family member. Then colour your month badge.', task_ur=UR.K_SHOW_UR, tip=PARENT['show'], tip_ur=UR.PARENT_UR['show'], words=A[1][:5] + B[1][:5], **({'guide': GUIDE['show'], 'guide_ur': UR.GUIDE_UR['show']} if track == 'pre' else {})))
     steps = ['Learn the words of %s.' % A[0], 'Use the words of %s in sentences.' % A[0], 'Learn the words of %s.' % B[0], 'Use the words of %s in sentences.' % B[0]]
-    return dict(n=i+1, name=MONTH_NAMES[i], themes=[A[0], B[0]], words=A[1] + B[1], frames=[A[2][0] if track != 'a2' else A[2][1], B[2][0] if track != 'a2' else B[2][1]], steps=steps, days=days,
+    allw = A[1] + B[1]; miss = [w for w in allw if w not in UR.WUR]; assert not miss, miss
+    steps_ur = ['%s کے الفاظ سیکھیں۔' % UR.THEME_UR[A[0]], '%s کے الفاظ جملوں میں استعمال کریں۔' % UR.THEME_UR[A[0]], '%s کے الفاظ سیکھیں۔' % UR.THEME_UR[B[0]], '%s کے الفاظ جملوں میں استعمال کریں۔' % UR.THEME_UR[B[0]]]
+    return dict(n=i+1, name=MONTH_NAMES[i], name_ur=UR.MONTH_UR[i], themes=[A[0], B[0]], themes_ur=[UR.THEME_UR[A[0]], UR.THEME_UR[B[0]]], wur={w: UR.WUR[w] for w in allw}, steps_ur=steps_ur, mission_ur=UR.K_MISSION_UR, words=A[1] + B[1], frames=[A[2][0] if track != 'a2' else A[2][1], B[2][0] if track != 'a2' else B[2][1]], steps=steps, days=days,
                 mission='Say ten words and one full sentence from "%s" and "%s" to someone at home.' % (A[0], B[0]))
 kmeta = dict(type='kids', title='English Adventure Planner For Kids', units=6, unit_days=30, unit_word='Month',
-  day_types=[dict(k=k, en=e, ur='') for k,e,_ in KT] + [dict(k='catch', en='Catch-Up Day', ur=''), dict(k='show', en='Show-Off Day', ur='')],
-  unit_names=MONTH_NAMES, unit_sub=['' for _ in MONTH_NAMES], sample_days=7, pre_guide=PRE_GUIDE,
+  day_types=[dict(k=k, en=e, ur=UR.KT_UR[k]) for k,e,_ in KT] + [dict(k='catch', en='Catch-Up Day', ur=UR.KT_UR['catch']), dict(k='show', en='Show-Off Day', ur=UR.KT_UR['show'])],
+  unit_names=MONTH_NAMES, unit_ur=UR.MONTH_UR, unit_sub=['' for _ in MONTH_NAMES], sample_days=7, pre_guide=PRE_GUIDE, pre_guide_ur=UR.PRE_GUIDE_UR,
   tracks=[dict(k='pre', name='Pre A1', ages='3 To 5 Years'), dict(k='a1', name='Level A1', ages='6 To 9 Years'), dict(k='a2', name='Level A2', ages='10 To 13 Years')])
 write('kids-meta', kmeta)
 import glob
@@ -231,5 +241,6 @@ LIB = dict(
   ['Phrasebook',[['Meeting People','Nice to meet you. How have you been? This is my colleague, Ayesha. Take care.'],['Shops And Travel','Could I get a receipt, please? Does this come in another size? Which platform does it leave from? I\'d like to book an appointment.'],['When You Do Not Understand','Sorry, I didn\'t catch that. Could you say that more slowly? What does this word mean? Let me check I\'ve understood you correctly.'],['Meetings And Calls','Can I add something here? I see your point, but I\'d suggest… Just to confirm the next step… Is now a good time to talk? Let me put you through.'],['Interviews','My strongest skill is ___, for example… I\'m working on improving ___. Could you tell me more about the team?'],['Small Talk','Have you been busy this week? How was the weekend? Any plans for Eid? Really? What happened next? How do you find that? Same here, actually.']]],
   ['Emails And Idioms',[['A Short Email','Subject: four to six words. Greeting: Dear Sir or Madam, Hi Ahmed, Hello team. One idea per paragraph, three lines at most. Close with the action you want and a date.'],['Useful Lines','I\'m writing to ask about… Please find attached… Could you confirm by Thursday? Thanks in advance for your help.'],['Sign-Offs','Kind regards: safe for most work email. Best wishes: warmer, for people you know. Yours sincerely: named formal letters.'],['Idioms','Practice makes perfect. Rome wasn\'t built in a day. Keep your chin up. Bite the bullet. It\'s on the tip of my tongue. Break the ice. Get straight to the point. We\'re on the same page. Better late than never. Once in a blue moon. Call it a day. Miss the boat.']]],
  ])
+LIB['cando_ur'] = UR.CANDO_UR; LIB['cando_sec_ur'] = UR.CANDO_SECTIONS_UR
 write('adults-library', LIB)
 print('done')

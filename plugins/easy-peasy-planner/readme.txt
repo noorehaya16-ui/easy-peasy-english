@@ -1,5 +1,5 @@
 === Easy Peasy English Planner ===
-Version: 0.2.0
+Version: 0.3.0
 Shortcodes: [easy_peasy_planner type="adults"] and [easy_peasy_planner type="kids"]
 
 An installable English planner (adults, and kids in three levels: Pre A1, A1, A2; each 6 months, 180 days). Pre A1 is parent-guided.
