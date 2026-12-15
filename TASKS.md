@@ -11,7 +11,7 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
   - [ ] easy-peasy-wordpower **v0.3.0** (0.1.1 aur 0.2.0 ki jagah seedha ye): "My Words" box, Mastered ki wazahat. Real photos wala v0.3.1 aa raha hai
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
-- [ ] **Planner plugin**: easy-peasy-planner v0.5.0 upload karein (Plugins > Add New > Upload). Phir "English Planner" menu mein code banayen, aur draft pages planner-adults aur planner-kids dekh kar Publish karein
+- [ ] **Planner plugin**: easy-peasy-planner v0.5.1 upload karein (Plugins > Add New > Upload). Phir "English Planner" menu mein code banayen, aur draft pages planner-adults aur planner-kids dekh kar Publish karein
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
 
@@ -72,5 +72,6 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
 - [x] v0.4.0: Kids ki tasveeron ke liye jagah: WordPress admin > English Planner > Kids Pictures mein bulk upload (file ka naam word ho, jaise mango.jpg). Claude bhi REST route epp/v1/pics se tasveer laga sakta hai. Tasveerain sirf CC0 / Public Domain, koi suar nahi, asli aurat/larki ki photo nahi
 - [ ] Kids ke ~240 words ki tasveerain (sample ke taur par pehle 10 owner ko dikhani hain)
 - [x] v0.4.1: Today's Words mein rang wale words (red, blue, green, yellow...) ab apne asli rang mein
-- [x] v0.5.0: Kids planner mein characters: Peasy, Minty (khargosh), Blu (chidiya), Honey (chuza), Lulu (hijab wali cartoon larki), Zain (cartoon larka). 15 jagahon par bolte hain (Urdu + English bubble). Admin > English Planner > Characters se har jagah ka character badal sakte hain, ya apni picture upload. Claude bhi REST route epp/v1/chars se laga sakta hai
-- [ ] Characters ke naam (Minty, Blu, Honey, Lulu, Zain) abhi mere rakhe hue hain, owner chahe to badal de. Characters ki awaz (ElevenLabs) abhi nahi, script pehle dikhani hogi
+- [x] v0.5.0: Kids planner mein characters: Peasy, Minty (khargosh), Blu (chidiya), Honey (chuza), Lulu (hijab wali cartoon larki), 15 jagahon par bolte hain (Urdu + English bubble). Admin > English Planner > Characters se har jagah ka character badal sakte hain, ya apni picture upload. Claude bhi REST route epp/v1/chars se laga sakta hai
+- [ ] Characters ke naam (Minty, Blu, Honey, Lulu) abhi mere rakhe hue hain, owner chahe to badal de. Characters ki awaz (ElevenLabs) abhi nahi, script pehle dikhani hogi
+- [x] v0.5.1: Zain character hata diya (owner ke kehne par). Write Day par ab Minty

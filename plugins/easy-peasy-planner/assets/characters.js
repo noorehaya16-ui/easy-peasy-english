@@ -50,17 +50,11 @@ var C = {
       + '<circle cx="60" cy="60" r="50" fill="#d6c6ff"/><path d="M14 66q4 42 46 50 42-8 46-50-8 22-46 24T14 66z" fill="#c4afff"/>'
       + '<ellipse cx="60" cy="64" rx="33" ry="35" fill="' + SKIN + '"/><path d="M27 52q4-28 33-28t33 28q-12-16-33-16T27 52z" fill="#d6c6ff"/>'
       + eyes(ex) + '<path d="M36 52q8-5 16-1M68 51q8-4 16 1" stroke="#7a4a8c" stroke-width="2.4" fill="none" stroke-linecap="round"/>' + cheeks() + mouth(ex, '#a0405f') + hand(ex, SKIN) + think(ex);
-  },
-  zain: function (ex) {
-    return '<ellipse cx="60" cy="112" rx="32" ry="18" fill="#ffd0ae"/>'
-      + '<circle cx="60" cy="64" r="38" fill="' + SKIN + '"/><path d="M22 58q0-36 38-36t38 36q-10-16-38-16T22 58z" fill="#6b4630"/>'
-      + '<path d="M24 50q36-34 72 0z" fill="#a9ecd4"/><path d="M88 46q18-4 22 6-14 2-26-2z" fill="#8fdcbe"/>'
-      + eyes(ex) + cheeks() + mouth(ex, '#a0405f') + hand(ex, SKIN) + think(ex);
   }
 };
 window.EPPChars = {
   names: Object.keys(C),
-  labels: { peasy: 'Peasy', minty: 'Minty', blu: 'Blu', honey: 'Honey', lulu: 'Lulu', zain: 'Zain' },
+  labels: { peasy: 'Peasy', minty: 'Minty', blu: 'Blu', honey: 'Honey', lulu: 'Lulu' },
   svg: function (name, ex) { var f = C[name]; return f ? '<svg class="epp-char-svg" viewBox="0 -10 120 134" role="img" aria-label="' + name + '">' + f(ex || 'smile') + '</svg>' : ''; }
 };
 })();

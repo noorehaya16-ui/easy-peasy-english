@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Easy Peasy English Planner
  * Description: A 6-month English planner as an installable app. Adults and Kids editions (Pre A1, A1, A2). Students fill it in on screen, see their progress, and install it on their phone. The first week is free to try; the rest opens with an access code.
- * Version:     0.5.0
+ * Version:     0.5.1
  * Author:      Easy Peasy English
  * Text Domain: easy-peasy-planner
  * Requires PHP: 7.4
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'EPP_VERSION', '0.5.0' );
+define( 'EPP_VERSION', '0.5.1' );
 define( 'EPP_FILE', __FILE__ );
 define( 'EPP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EPP_URL', plugin_dir_url( __FILE__ ) );
