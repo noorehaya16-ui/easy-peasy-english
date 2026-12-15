@@ -39,6 +39,20 @@ var C = {
       + '<circle cx="60" cy="64" r="42" fill="#b9d8ff"/><circle cx="22" cy="74" r="12" fill="#9ec5f7"/><circle cx="98" cy="74" r="12" fill="#9ec5f7"/><ellipse cx="60" cy="72" rx="26" ry="22" fill="#e8f2ff"/>'
       + eyes(ex) + cheeks() + '<path d="M52 70h16l-8 11z" fill="#ffc46b"/>' + (ex === 'wow' ? '<ellipse cx="60" cy="88" rx="4" ry="3" fill="#7a2748"/>' : '') + hand(ex, '#9ec5f7') + think(ex);
   },
+  kiki: function (ex) {
+    return '<ellipse cx="60" cy="112" rx="32" ry="18" fill="#a9ecd4"/>'
+      + '<path d="M22 50L26 12l30 22z" fill="#d6c6ff"/><path d="M98 50L94 12 64 34z" fill="#d6c6ff"/><path d="M30 40l1-16 13 10z" fill="#ffd9e8"/><path d="M90 40l-1-16-13 10z" fill="#ffd9e8"/>'
+      + '<circle cx="60" cy="64" r="41" fill="#d6c6ff"/><ellipse cx="60" cy="76" rx="22" ry="16" fill="#f1eaff"/>'
+      + '<path d="M54 40l2 9M60 38v10M66 40l-2 9" stroke="#b9a3f5" stroke-width="3" stroke-linecap="round"/>'
+      + eyes(ex) + cheeks() + '<path d="M56 69h8l-4 5z" fill="#e0709f"/>' + mouth(ex)
+      + '<path d="M30 76l-16-3M30 80l-16 3M90 76l16-3M90 80l16 3" stroke="#b9a3f5" stroke-width="2" stroke-linecap="round"/>' + hand(ex, '#d6c6ff') + think(ex);
+  },
+  leo: function (ex) {
+    return '<ellipse cx="60" cy="112" rx="32" ry="18" fill="#bff0dd"/>'
+      + '<circle cx="60" cy="62" r="52" fill="#ffb067"/><circle cx="28" cy="22" r="13" fill="#ffd0ae"/><circle cx="92" cy="22" r="13" fill="#ffd0ae"/><circle cx="28" cy="22" r="6" fill="#ffe9d6"/><circle cx="92" cy="22" r="6" fill="#ffe9d6"/>'
+      + '<circle cx="60" cy="64" r="38" fill="#ffd9b3"/><ellipse cx="60" cy="77" rx="20" ry="14" fill="#fff0e0"/>'
+      + eyes(ex) + cheeks() + '<path d="M55 69h10l-5 6z" fill="#c9566f"/>' + mouth(ex) + hand(ex, '#ffd9b3') + think(ex);
+  },
   honey: function (ex) {
     return '<ellipse cx="60" cy="112" rx="32" ry="18" fill="#ffd0ae"/>'
       + '<path d="M54 24q-6-12 2-16 1 8 5 12 3-9 9-10-1 11-4 16z" fill="#ffd05a"/>'
@@ -48,7 +62,7 @@ var C = {
 };
 window.EPPChars = {
   names: Object.keys(C),
-  labels: { peasy: 'Peasy', minty: 'Minty', blu: 'Blu', honey: 'Honey' },
+  labels: { peasy: 'Peasy', minty: 'Minty', blu: 'Blu', honey: 'Honey', kiki: 'Kiki', leo: 'Leo' },
   svg: function (name, ex) { var f = C[name]; return f ? '<svg class="epp-char-svg" viewBox="0 -10 120 134" role="img" aria-label="' + name + '">' + f(ex || 'smile') + '</svg>' : ''; }
 };
 })();
