@@ -12,10 +12,30 @@ add_shortcode( 'easy_peasy_planner', function ( $atts ) {
 		'v' => EPP_VERSION,
 	);
 	wp_enqueue_style( 'epp', EPP_URL . 'assets/planner.css', array(), EPP_VERSION );
+	wp_add_inline_style( 'epp', epp_urdu_font_face() );
 	wp_enqueue_script( 'epp', EPP_URL . 'assets/planner.js', array(), EPP_VERSION, true );
 	wp_add_inline_script( 'epp', 'window.EPP_CFG=' . wp_json_encode( $cfg ) . ';', 'before' );
 	return '<div id="epp-app" class="epp epp-' . esc_attr( $t ) . '" data-type="' . esc_attr( $t ) . '"><noscript>Please turn on JavaScript to use the planner.</noscript></div>';
 } );
+
+/** Urdu text uses the website's own Jameel Noori Nastaleeq file (Media Library, Elementor custom font), found once and remembered. */
+function epp_urdu_font_url() {
+	$url = (string) get_option( 'epp_urdu_font_url', '' );
+	if ( $url ) return 'none' === $url ? '' : $url;
+	if ( function_exists( 'epe_urdu_font_url' ) ) $url = (string) epe_urdu_font_url();
+	if ( ! $url ) {
+		global $wpdb;
+		$url = (string) $wpdb->get_var( "SELECT guid FROM {$wpdb->posts} WHERE post_type = 'attachment' AND guid LIKE '%Jameel%Noori%' AND ( guid LIKE '%.ttf' OR guid LIKE '%.woff2' OR guid LIKE '%.woff' OR guid LIKE '%.otf' ) ORDER BY ID DESC LIMIT 1" );
+	}
+	$url = $url ? set_url_scheme( $url ) : '';
+	update_option( 'epp_urdu_font_url', $url ? $url : 'none', false );
+	return $url;
+}
+function epp_urdu_font_face() {
+	$url = epp_urdu_font_url();
+	$src = "local('Jameel Noori Nastaleeq'),url('" . esc_url_raw( EPP_URL . 'assets/fonts/jameel-noori-nastaleeq-subset.woff2' ) . "') format('woff2')" . ( $url ? ",url('" . esc_url_raw( $url ) . "') format('truetype')" : '' );
+	return "@font-face{font-family:'EPP Urdu';src:" . $src . ";font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}";
+}
 
 /** Library for locked adults part: sent only with a valid code. */
 add_action( 'rest_api_init', function () {
@@ -54,6 +74,7 @@ add_action( 'template_redirect', function () {
 		foreach ( array( 'adults', 'kids' ) as $t ) if ( $s[ $t . '_page' ] ) $paths[] = trailingslashit( wp_parse_url( get_permalink( $s[ $t . '_page' ] ), PHP_URL_PATH ) );
 		header( 'Content-Type: application/javascript; charset=utf-8' ); header( 'Cache-Control: no-cache' );
 		header( 'Service-Worker-Allowed: /' );
+		echo 'const UP="' . wp_parse_url( wp_upload_dir()['baseurl'], PHP_URL_PATH ) . '/easy-peasy-planner/";' . "\n";
 		echo 'const V="epp-' . EPP_VERSION . '",PAGES=' . wp_json_encode( $paths ) . ',ASSET="' . wp_parse_url( EPP_URL, PHP_URL_PATH ) . '",REST="' . wp_parse_url( rest_url( 'epp/v1/' ), PHP_URL_PATH ) . '";' . "\n";
 		readfile( EPP_DIR . 'assets/sw.js' );
 		exit;

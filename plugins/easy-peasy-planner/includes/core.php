@@ -52,3 +52,35 @@ function epp_activate() {
 		if ( $id && ! is_wp_error( $id ) ) { $s = epp_settings(); $s[ $t . '_page' ] = $id; update_option( 'epp_settings', $s ); }
 	}
 }
+
+/** Words that can have a picture (all kids words, all levels). */
+function epp_kid_words() {
+	static $w = null; if ( null !== $w ) return $w;
+	$w = array();
+	foreach ( array( 'pre', 'a1' ) as $tr ) for ( $i = 1; $i <= 6; $i++ ) { $d = epp_data( "kids-$tr-u$i" ); if ( $d ) foreach ( $d['words'] as $x ) $w[ strtolower( $x ) ] = 1; }
+	ksort( $w ); $w = array_keys( $w ); return $w;
+}
+
+/** Pictures for kids words: files in assets/pics (named word.png/jpg/webp/svg) and pictures added from the admin page or REST (kept in uploads, so plugin updates never remove them). */
+function epp_pics() {
+	$out = array();
+	foreach ( (array) glob( EPP_DIR . 'assets/pics/*.{png,jpg,jpeg,webp,svg}', GLOB_BRACE ) as $f ) $out[ strtolower( pathinfo( $f, PATHINFO_FILENAME ) ) ] = EPP_URL . 'assets/pics/' . basename( $f );
+	$m = get_option( 'epp_pics', array() );
+	if ( is_array( $m ) ) foreach ( $m as $word => $url ) $out[ $word ] = $url;
+	return $out;
+}
+function epp_pics_subdir( $u ) { $u['subdir'] = '/easy-peasy-planner/pics'; $u['path'] = $u['basedir'] . $u['subdir']; $u['url'] = $u['baseurl'] . $u['subdir']; return $u; }
+/** Saves a picture file (already validated as image) for a word; returns url or false. */
+function epp_pic_save_file( $word, $file ) {
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	$ft = wp_check_filetype( $file['name'], array( 'jpg|jpeg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp', 'svg' => 'image/svg+xml' ) );
+	if ( empty( $ft['ext'] ) ) return false;
+	if ( 'svg' === $ft['ext'] && ! current_user_can( 'manage_options' ) ) return false;
+	$file['name'] = $word . '-' . substr( md5( microtime() ), 0, 5 ) . '.' . $ft['ext'];
+	add_filter( 'upload_dir', 'epp_pics_subdir' );
+	$r = wp_handle_upload( $file, array( 'test_form' => false, 'mimes' => array( 'jpg|jpeg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp', 'svg' => 'image/svg+xml' ) ) );
+	remove_filter( 'upload_dir', 'epp_pics_subdir' );
+	if ( ! empty( $r['error'] ) || empty( $r['url'] ) ) return false;
+	$m = get_option( 'epp_pics', array() ); $m = is_array( $m ) ? $m : array(); $m[ $word ] = $r['url']; update_option( 'epp_pics', $m, false );
+	return $r['url'];
+}

@@ -7,7 +7,17 @@ add_action( 'rest_api_init', function () {
 	register_rest_route( 'epp/v1', '/verify', array( 'methods' => 'POST', 'permission_callback' => $any, 'callback' => 'epp_rest_verify' ) );
 	register_rest_route( 'epp/v1', '/unit', array( 'methods' => 'GET', 'permission_callback' => $any, 'callback' => 'epp_rest_unit' ) );
 	register_rest_route( 'epp/v1', '/state', array( 'methods' => 'GET,POST', 'permission_callback' => $any, 'callback' => 'epp_rest_state' ) );
+	register_rest_route( 'epp/v1', '/pics', array( array( 'methods' => 'GET', 'permission_callback' => $any, 'callback' => function () { $p = epp_pics(); $miss = array_values( array_diff( epp_kid_words(), array_keys( $p ) ) ); return array( 'have' => $p, 'missing' => $miss ); } ),
+		array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => 'epp_rest_pic_set' ) ) );
 } );
+
+function epp_rest_pic_set( $r ) {
+	$word = strtolower( sanitize_text_field( $r->get_param( 'word' ) ) ); $url = esc_url_raw( $r->get_param( 'url' ) );
+	if ( ! in_array( $word, epp_kid_words(), true ) ) return new WP_REST_Response( array( 'ok' => false, 'msg' => 'Unknown word' ), 400 );
+	$m = get_option( 'epp_pics', array() ); $m = is_array( $m ) ? $m : array();
+	if ( ! $url ) { unset( $m[ $word ] ); } else { if ( wp_parse_url( $url, PHP_URL_HOST ) !== wp_parse_url( home_url(), PHP_URL_HOST ) ) return new WP_REST_Response( array( 'ok' => false, 'msg' => 'Picture must be on this website' ), 400 ); $m[ $word ] = $url; }
+	update_option( 'epp_pics', $m, false ); return array( 'ok' => true );
+}
 
 function epp_throttle( $key, $max ) {
 	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? $_SERVER['REMOTE_ADDR'] : 'x';

@@ -16,6 +16,18 @@ add_action( 'admin_init', function () {
 	if ( $a === 'revoke' ) { $c = sanitize_text_field( $_POST['code'] ?? '' ); if ( isset( $codes[ $c ] ) ) $codes[ $c ]['revoked'] = 1; }
 	if ( $a === 'restore' ) { $c = sanitize_text_field( $_POST['code'] ?? '' ); if ( isset( $codes[ $c ] ) ) unset( $codes[ $c ]['revoked'] ); }
 	if ( $a === 'reset' ) { $c = sanitize_text_field( $_POST['code'] ?? '' ); if ( isset( $codes[ $c ] ) ) $codes[ $c ]['devices'] = array(); }
+	if ( $a === 'pics' && ! empty( $_FILES['pics']['name'] ) ) {
+		$known = epp_kid_words(); $ok = 0; $bad = array();
+		foreach ( (array) $_FILES['pics']['name'] as $i => $nm ) {
+			if ( ! $nm || ! empty( $_FILES['pics']['error'][ $i ] ) ) continue;
+			$word = strtolower( pathinfo( $nm, PATHINFO_FILENAME ) );
+			if ( ! in_array( $word, $known, true ) ) { $bad[] = $nm; continue; }
+			$f = array( 'name' => $nm, 'type' => $_FILES['pics']['type'][ $i ], 'tmp_name' => $_FILES['pics']['tmp_name'][ $i ], 'error' => 0, 'size' => $_FILES['pics']['size'][ $i ] );
+			if ( epp_pic_save_file( $word, $f ) ) $ok++; else $bad[] = $nm;
+		}
+		wp_safe_redirect( admin_url( 'admin.php?page=epp&pics_ok=' . $ok . '&pics_bad=' . rawurlencode( implode( ', ', $bad ) ) ) ); exit;
+	}
+	if ( $a === 'picdel' ) { $w = sanitize_text_field( $_POST['word'] ?? '' ); $m = get_option( 'epp_pics', array() ); if ( is_array( $m ) ) { unset( $m[ $w ] ); update_option( 'epp_pics', $m, false ); } wp_safe_redirect( admin_url( 'admin.php?page=epp' ) ); exit; }
 	if ( $a === 'settings' ) { $s = epp_settings(); $s['whatsapp'] = preg_replace( '/\D/', '', $_POST['whatsapp'] ?? '' ); update_option( 'epp_settings', $s ); }
 	update_option( 'epp_codes', $codes, false );
 	wp_safe_redirect( admin_url( 'admin.php?page=epp&done=1' ) ); exit;
@@ -32,6 +44,14 @@ function epp_admin_page() {
 	foreach ( array_reverse( $codes, true ) as $c => $r ) {
 		echo '<tr><td><code>' . esc_html( $c ) . '</code></td><td>' . esc_html( $r['type'] ) . '</td><td>' . esc_html( $r['note'] ) . '</td><td>' . esc_html( $r['created'] ) . '</td><td>' . esc_html( $r['expires'] ?: 'No limit' ) . '</td><td>' . count( (array) ( $r['devices'] ?? array() ) ) . ' / ' . (int) ( $r['max'] ?? 2 ) . '</td><td>' . ( ! empty( $r['revoked'] ) ? 'Switched off' : 'Active' ) . '</td><td><form method="post">' . $nonce . '<input type="hidden" name="code" value="' . esc_attr( $c ) . '"><input type="hidden" name="epp_action" value="' . ( ! empty( $r['revoked'] ) ? 'restore' : 'revoke' ) . '"><button class="button">' . ( ! empty( $r['revoked'] ) ? 'Switch On' : 'Switch Off' ) . '</button></form> <form method="post" style="display:inline">' . $nonce . '<input type="hidden" name="code" value="' . esc_attr( $c ) . '"><input type="hidden" name="epp_action" value="reset"><button class="button">Reset Devices</button></form></td></tr>';
 	}
-	echo '</tbody></table><h2>Settings</h2><form method="post">' . $nonce . '<input type="hidden" name="epp_action" value="settings"><table class="form-table"><tr><th>WhatsApp Number (For Get Access Button)</th><td><input class="regular-text" name="whatsapp" value="' . esc_attr( $s['whatsapp'] ) . '"></td></tr></table>';
+	echo '</tbody></table>';
+	if ( isset( $_GET['pics_ok'] ) ) echo '<div class="notice notice-success"><p>Pictures added: ' . (int) $_GET['pics_ok'] . '.' . ( ! empty( $_GET['pics_bad'] ) ? ' Not added (name does not match a word, or not an image): ' . esc_html( wp_unslash( $_GET['pics_bad'] ) ) : '' ) . '</p></div>';
+	$pics = epp_pics(); $words = epp_kid_words(); $miss = array_diff( $words, array_keys( $pics ) );
+	echo '<h2>Kids Pictures</h2><p>Pictures show next to each word in the kids planner. Name each file after its word, for example <code>mango.jpg</code> or <code>cat.png</code> (jpg, png, webp or svg). You can choose many files at once. Pictures stay safe when the plugin is updated. Please use only CC0 or public domain pictures, no pigs, and no real photos of girls or women (cartoon girls in hijab are fine).</p>';
+	echo '<form method="post" enctype="multipart/form-data">' . $nonce . '<input type="hidden" name="epp_action" value="pics"><input type="file" name="pics[]" multiple accept="image/*"> ';
+	submit_button( 'Upload Pictures', 'secondary', 'submit', false ); echo '</form>';
+	echo '<p><strong>' . ( count( $words ) - count( $miss ) ) . ' of ' . count( $words ) . ' words have a picture.</strong> Missing: ' . ( $miss ? esc_html( implode( ', ', $miss ) ) : 'none' ) . '</p><div style="display:flex;flex-wrap:wrap;gap:8px">';
+	foreach ( $words as $w ) { if ( empty( $pics[ $w ] ) ) continue; echo '<div style="text-align:center;width:84px"><img src="' . esc_url( $pics[ $w ] ) . '" style="width:72px;height:72px;object-fit:cover;border-radius:8px"><br>' . esc_html( $w ) . '<form method="post" style="margin:0">' . $nonce . '<input type="hidden" name="epp_action" value="picdel"><input type="hidden" name="word" value="' . esc_attr( $w ) . '"><button class="button-link" style="color:#b32d2e">Remove</button></form></div>'; }
+	echo '</div><h2>Settings</h2><form method="post">' . $nonce . '<input type="hidden" name="epp_action" value="settings"><table class="form-table"><tr><th>WhatsApp Number (For Get Access Button)</th><td><input class="regular-text" name="whatsapp" value="' . esc_attr( $s['whatsapp'] ) . '"></td></tr></table>';
 	submit_button(); echo '</form></div>';
 }
