@@ -133,3 +133,55 @@ function epp_audio_save_file( $key, $file ) {
 	$m = get_option( 'epp_audio', array() ); $m = is_array( $m ) ? $m : array(); $m[ $key ] = $r['url']; update_option( 'epp_audio', $m, false );
 	return $r['url'];
 }
+
+/* ------------------------------------------------------------------
+ * Extras: links (games, listening, words, reading, videos), sound, picture, note and task-text changes.
+ * Placed by "scope": all | type:<daytype> | unit:<n> | unit:<n>:type:<daytype> | day:<n>   (n = day number 1 to 180).
+ * Added from WordPress admin or from the REST route epp/v1/extras, so nothing needs a plugin update.
+ * ------------------------------------------------------------------ */
+function epp_extra_kinds() { return array( 'game' => 'Game', 'listen' => 'Listening Source', 'words' => 'Word Source', 'read' => 'Reading Source', 'video' => 'Video', 'other' => 'Link' ); }
+function epp_extras_all() { $o = get_option( 'epp_extras', array() ); return is_array( $o ) ? $o : array(); }
+function epp_scope_ok( $sc ) { return (bool) preg_match( '/^(all|type:[a-z]+|unit:[1-6]|unit:[1-6]:type:[a-z]+|day:\d{1,3})$/', (string) $sc ); }
+function epp_url_ok( $u ) { return (bool) preg_match( '#^https?://#i', (string) $u ); }
+
+/** op: add_link {kind,title,url} | remove_link {index} | set {audio,image,note,task,task_ur} | clear. Returns true or an error text. */
+function epp_extras_apply( $type, $scope, $op, $p ) {
+	if ( ! isset( epp_types()[ $type ] ) ) return 'Unknown planner';
+	if ( ! epp_scope_ok( $scope ) ) return 'Unknown place (scope)';
+	$all = epp_extras_all(); $e = isset( $all[ $type ][ $scope ] ) ? $all[ $type ][ $scope ] : array();
+	if ( 'add_link' === $op ) {
+		$kind = isset( epp_extra_kinds()[ $p['kind'] ?? '' ] ) ? $p['kind'] : 'other'; $url = esc_url_raw( (string) ( $p['url'] ?? '' ) ); $title = sanitize_text_field( (string) ( $p['title'] ?? '' ) );
+		if ( ! epp_url_ok( $url ) ) return 'The link must start with http or https'; if ( '' === $title ) $title = epp_extra_kinds()[ $kind ];
+		$e['links'][] = array( 'kind' => $kind, 'title' => $title, 'url' => $url );
+	} elseif ( 'remove_link' === $op ) {
+		$i = (int) ( $p['index'] ?? -1 ); if ( isset( $e['links'][ $i ] ) ) { array_splice( $e['links'], $i, 1 ); }
+	} elseif ( 'set' === $op ) {
+		foreach ( array( 'audio', 'image' ) as $k ) if ( isset( $p[ $k ] ) ) { $u = esc_url_raw( (string) $p[ $k ] ); if ( '' === $u ) unset( $e[ $k ] ); elseif ( epp_url_ok( $u ) ) $e[ $k ] = $u; else return 'The ' . $k . ' link must start with http or https'; }
+		foreach ( array( 'note', 'task', 'task_ur' ) as $k ) if ( isset( $p[ $k ] ) ) { $t = sanitize_textarea_field( (string) $p[ $k ] ); if ( '' === $t ) unset( $e[ $k ] ); else $e[ $k ] = $t; }
+	} elseif ( 'clear' === $op ) { $e = array(); }
+	else return 'Unknown action';
+	if ( empty( $e ) ) unset( $all[ $type ][ $scope ] ); else $all[ $type ][ $scope ] = $e;
+	if ( empty( $all[ $type ] ) ) unset( $all[ $type ] );
+	update_option( 'epp_extras', $all, false ); return true;
+}
+
+/** Everything that applies to one day: links add up; the most specific scope wins for single values. */
+function epp_extras_for_day( $type, $n, $unit, $dtype ) {
+	$a = epp_extras_all(); $a = isset( $a[ $type ] ) ? $a[ $type ] : array(); $out = array( 'links' => array() );
+	foreach ( array( 'all', 'type:' . $dtype, 'unit:' . $unit, 'unit:' . $unit . ':type:' . $dtype, 'day:' . $n ) as $k ) {
+		if ( empty( $a[ $k ] ) ) continue;
+		if ( ! empty( $a[ $k ]['links'] ) ) $out['links'] = array_merge( $out['links'], $a[ $k ]['links'] );
+		foreach ( array( 'audio', 'image', 'note', 'task', 'task_ur' ) as $f ) if ( isset( $a[ $k ][ $f ] ) ) $out[ $f ] = $a[ $k ][ $f ];
+	}
+	return $out;
+}
+function epp_extras_unit_links( $type, $unit ) { $a = epp_extras_all(); return isset( $a[ $type ][ 'unit:' . $unit ]['links'] ) ? $a[ $type ][ 'unit:' . $unit ]['links'] : array(); }
+function epp_extras_resources( $type ) { $a = epp_extras_all(); return isset( $a[ $type ]['all']['links'] ) ? $a[ $type ]['all']['links'] : array(); }
+function epp_extra_save_upload( $file, $sub ) {
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	$mimes = array( 'mp3' => 'audio/mpeg', 'jpg|jpeg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp' );
+	$GLOBALS['epp_sub'] = '/easy-peasy-planner/' . $sub; add_filter( 'upload_dir', 'epp_pics_subdir' );
+	$r = wp_handle_upload( $file, array( 'test_form' => false, 'mimes' => $mimes ) );
+	remove_filter( 'upload_dir', 'epp_pics_subdir' ); unset( $GLOBALS['epp_sub'] );
+	return ( empty( $r['error'] ) && ! empty( $r['url'] ) ) ? $r['url'] : false;
+}

@@ -214,7 +214,7 @@ return json_decode( <<<'EPPJSON'
   }
  ],
  "lessonA": {
-  "title": "Future Forms: will, going to, present continuous",
+  "title": "Future Forms: Will, Going To, Present Continuous",
   "ur": "مستقبل کی صورتیں",
   "intro": "English has three everyday futures. Choosing the right one is what makes a message sound natural.",
   "rules": [

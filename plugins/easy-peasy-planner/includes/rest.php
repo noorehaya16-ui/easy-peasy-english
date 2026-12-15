@@ -13,6 +13,8 @@ add_action( 'rest_api_init', function () {
 		array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function ( $r ) { $ok = epp_char_set( sanitize_key( $r->get_param( 'slot' ) ), (string) $r->get_param( 'value' ) ); return $ok ? array( 'ok' => true ) : new WP_REST_Response( array( 'ok' => false ), 400 ); } ) ) );
 	register_rest_route( 'epp/v1', '/audio', array( array( 'methods' => 'GET', 'permission_callback' => $any, 'callback' => function () { return array( 'have' => epp_audio() ); } ),
 		array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function ( $r ) { $k = sanitize_text_field( $r->get_param( 'key' ) ); $u = esc_url_raw( $r->get_param( 'url' ) ); if ( ! epp_audio_key_ok( $k ) ) return new WP_REST_Response( array( 'ok' => false ), 400 ); $m = get_option( 'epp_audio', array() ); $m = is_array( $m ) ? $m : array(); if ( ! $u ) unset( $m[ $k ] ); elseif ( wp_parse_url( $u, PHP_URL_HOST ) === wp_parse_url( home_url(), PHP_URL_HOST ) ) $m[ $k ] = $u; else return new WP_REST_Response( array( 'ok' => false ), 400 ); update_option( 'epp_audio', $m, false ); return array( 'ok' => true ); } ) ) );
+	register_rest_route( 'epp/v1', '/extras', array( array( 'methods' => 'GET', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function ( $r ) { return array( 'extras' => epp_extras_all(), 'kinds' => epp_extra_kinds(), 'scopes' => 'all | type:<daytype> | unit:<n> | unit:<n>:type:<daytype> | day:<n>' ); } ),
+		array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function ( $r ) { $x = epp_extras_apply( sanitize_key( $r->get_param( 'type' ) ), (string) $r->get_param( 'scope' ), (string) $r->get_param( 'op' ), (array) $r->get_json_params() ); return true === $x ? array( 'ok' => true ) : new WP_REST_Response( array( 'ok' => false, 'msg' => $x ), 400 ); } ) ) );
 } );
 
 function epp_rest_pic_set( $r ) {
@@ -51,7 +53,15 @@ function epp_rest_unit( $r ) {
 	if ( $n < 1 || $n > 6 ) return new WP_REST_Response( array( 'ok' => false ), 404 );
 	if ( $n > 1 && ! epp_check_code( epp_req_code( $r ), $t, epp_req_dev( $r ) ) ) return new WP_REST_Response( array( 'ok' => false, 'locked' => true ), 403 );
 	$d = $t === 'kids' ? epp_data( "kids-$track-u$n" ) : epp_data( "adults-u$n" );
-	return $d ? array( 'ok' => true, 'unit' => $d ) : new WP_REST_Response( array( 'ok' => false ), 404 );
+	if ( ! $d ) return new WP_REST_Response( array( 'ok' => false ), 404 );
+	$ud = (int) ( epp_data( $t . '-meta' )['unit_days'] ?? 30 );
+	foreach ( $d['days'] as $i => $day ) {
+		$x = epp_extras_for_day( $t, ( $n - 1 ) * $ud + $day['n'], $n, $day['type'] );
+		if ( ! empty( $x['links'] ) ) $d['days'][ $i ]['links'] = $x['links'];
+		foreach ( array( 'audio', 'image', 'note', 'task', 'task_ur' ) as $f ) if ( isset( $x[ $f ] ) ) $d['days'][ $i ][ $f ] = $x[ $f ];
+	}
+	$ul = epp_extras_unit_links( $t, $n ); if ( $ul ) $d['links'] = $ul;
+	return array( 'ok' => true, 'unit' => $d );
 }
 
 /** Library and baseline lists are part of the paid planner. */

@@ -246,3 +246,12 @@
 .epp-listen.on{background:linear-gradient(180deg,#ffe0ec,#ffc7dc);box-shadow:0 5px 0 #f3a7c4;color:#5a1f45}.epp-listen.on small{color:#5a1f45}
 .epp-listen:active{transform:translateY(3px);box-shadow:0 2px 0 #86d6b9}
 .epp-says{cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+.epp-links .epp-link{display:flex;align-items:center;gap:10px;padding:11px 14px;margin:8px 0;border:1.5px solid var(--epp-line);border-radius:14px;text-decoration:none;color:var(--epp-ink);background:#fff}
+.epp-link small{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:999px;background:#eee6ff;color:#4a2f55;flex:none}
+.epp-link b{flex:1;color:var(--epp-a)}
+.epp-link.k-game small{background:#ffe0ec}.epp-link.k-listen small{background:#dbe9ff}.epp-link.k-words small{background:#d9f6ea}.epp-link.k-read small{background:#fff3c4}.epp-link.k-video small{background:#ffe8d4}
+.epp-xpic img{width:100%;border-radius:12px;display:block}
+.epp-ws{display:grid;gap:3px;margin:10px 0}.epp-ws button{aspect-ratio:1;border:1px solid var(--epp-line);background:#fff;border-radius:8px;font:700 1rem inherit;color:var(--epp-ink);padding:0;cursor:pointer}
+.epp-ws button.sel{background:#fff3c4;border-color:#e0b400}.epp-ws button.on{background:var(--epp-b);color:#fff;border-color:var(--epp-b)}
+.epp-words{display:flex;flex-wrap:wrap;gap:8px}.epp-words span{padding:4px 10px;border:1px solid var(--epp-line);border-radius:999px;font-weight:600}.epp-words span.ok{background:#d9f6ea;text-decoration:line-through;color:#1f6f55}

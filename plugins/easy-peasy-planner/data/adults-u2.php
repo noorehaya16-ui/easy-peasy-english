@@ -243,7 +243,7 @@ return json_decode( <<<'EPPJSON'
   "intro_ur": "گفتگو زیادہ تر گزرے ہوئے کل کی کہانی ہوتی ہے۔ باقاعدہ افعال کے آخر میں -ed لگتا ہے؛ کچھ عام افعال کی شکل بدل جاتی ہے اور انہیں یاد کرنا پڑتا ہے۔"
  },
  "lessonB": {
-  "title": "Short vs Long Vowels: /ɪ/ and /iː/",
+  "title": "Short Vs Long Vowels: /ɪ/ And /iː/",
   "ur": "چھوٹی اور لمبی آوازیں",
   "intro": "In English, vowel length changes meaning. Ship and sheep are different words, not different accents.",
   "points": [

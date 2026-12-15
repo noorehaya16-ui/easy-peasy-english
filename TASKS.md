@@ -11,7 +11,7 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
   - [ ] easy-peasy-wordpower **v0.3.0** (0.1.1 aur 0.2.0 ki jagah seedha ye): "My Words" box, Mastered ki wazahat. Real photos wala v0.3.1 aa raha hai
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
-- [ ] **Planner plugin**: easy-peasy-planner v0.7.0 upload karein (Plugins > Add New > Upload). Phir "English Planner" menu mein code banayen, aur draft pages planner-adults aur planner-kids dekh kar Publish karein
+- [ ] **Planner plugin**: easy-peasy-planner v0.8.0 upload karein (Plugins > Add New > Upload). Phir "English Planner" menu mein code banayen, aur draft pages planner-adults aur planner-kids dekh kar Publish karein
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
 
@@ -82,3 +82,7 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
 - [ ] ElevenLabs awaz: 30 lines ki script docs/PLANNER-VOICE-SCRIPTS.md mein hai. Owner ki "yes" ke baad hi generate hogi (credits 11 Jan ke baad bhi chalenge, ye chhota hissa hai)
 - [x] Bug theek: kids ki tasveerain aur characters ka data page tak pahunchane wali line front.php mein reh gayi thi (v0.7.0 mein lag gayi). Pichle versions (0.4 se 0.6) mein characters/tasveerain page par nahi aate
 - [x] Owner ne kaha: sab characters ki awaz Monika wali hi hogi. Script ki 'yes' abhi baqi
+- [x] 15 Dec: adults planner poori jaanch (180 din, sab pages, koi error nahi). Do bug mile aur theek: Library dobara kholne par "Loading" par atakna, 5 lesson titles ka Title Case. Kids ke teeno levels (540 din) bhi jaanche, koi error nahi
+- [x] v0.8.0: Extras system: kisi bhi din, din ki type, mahine ya sab dinon par game / listening / words / reading / video ka link, awaz, tasveer, note ya task ka text. Admin > English Planner > Extras ya REST epp/v1/extras. Guide: docs/PLANNER-CHANGE-GUIDE.md
+- [x] v0.8.0: Adults mein PDF ki wo cheezein jo app mein nahi thin: Vocabulary Master Index (khud A se Z), Notes, Games And Puzzles (Word Search), Bilingual Glossary, Vocabulary By Theme, har din ki tareekh
+- [ ] Listening aur words ke asli links (game / source) owner batayegi ya Claude dhoond kar dikhaye, phir Extras mein lagenge. Sirf wo source jo free aur public hon

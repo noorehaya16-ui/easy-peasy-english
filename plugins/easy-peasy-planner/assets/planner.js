@@ -116,15 +116,16 @@ function recStop(b) { if (mr && mr.state !== 'inactive') mr.stop(); $('[data-act
 /* ---------- unit content ---------- */
 function getUnit(n, cb) {
   if (U[n]) return setTimeout(function () { cb(U[n]); }, 0);
-  api('unit?type=' + C.type + '&n=' + n + '&track=' + (S.profile.track || 'a1')).then(function (j) {
-    if (j.ok) { U[n] = j.unit; cb(j.unit); } else cb(null, j.locked);
-  }).catch(function () { cb(null, false, true); });
+  api('unit?type=' + C.type + '&n=' + n + '&track=' + (S.profile.track || 'a1')).then(function (j) { return { j: j }; }, function () { return { err: 1 }; }).then(function (r) {
+    if (r.err) return cb(null, false, true);
+    if (r.j.ok) { U[n] = r.j.unit; cb(r.j.unit); } else cb(null, r.j.locked);
+  });
 }
 var LIB = null;
 function getLib(cb) {
-  if (LIB) return cb(LIB);
-  if (!hasCode()) { LIB = M.library; return cb(LIB); }
-  api('library').then(function (j) { LIB = j.ok ? j.library : M.library; cb(LIB); }).catch(function () { LIB = M.library; cb(LIB); });
+  if (LIB) return setTimeout(function () { cb(LIB); }, 0);
+  if (!hasCode()) { LIB = M.library; return setTimeout(function () { cb(LIB); }, 0); }
+  api('library').then(function (j) { LIB = j.ok ? j.library : M.library; return LIB; }, function () { LIB = M.library; return LIB; }).then(function (l) { cb(l); });
 }
 
 /* ---------- shared pieces ---------- */
@@ -173,6 +174,26 @@ function charHtml(slot) {
   if (v.indexOf('http') === 0) return '<img class="epp-char-img" src="' + esc(v) + '" alt="" loading="lazy">';
   return window.EPPChars ? window.EPPChars.svg(v, (SAY[slot] || [])[2]) : '';
 }
+var KINDL = { game: 'Game', listen: 'Listening Source', words: 'Word Source', read: 'Reading Source', video: 'Video', other: 'Link' };
+function safeUrl(u) { return /^https?:\/\//i.test(u) ? u : '#'; }
+function linksHtml(list, title) {
+  if (!list || !list.length) return '';
+  return '<div class="epp-card epp-links"><h3>' + esc(title || 'Helpful Links') + '</h3>' + list.map(function (l) { return '<a class="epp-link k-' + esc(l.kind || 'other') + '" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener noreferrer"><small>' + esc(KINDL[l.kind] || 'Link') + '</small><b>' + esc(l.title || 'Open') + '</b></a>'; }).join('') + '</div>';
+}
+function extrasHtml(dd) {
+  var h = '';
+  if (dd.image && /^https?:/i.test(dd.image)) h += '<div class="epp-card epp-xpic"><img src="' + esc(dd.image) + '" alt="" loading="lazy"></div>';
+  if (dd.audio && /^https?:/i.test(dd.audio)) h += '<div class="epp-card"><h3>Listen</h3><audio controls preload="none" src="' + esc(dd.audio) + '" style="width:100%"></audio></div>';
+  h += linksHtml(dd.links);
+  if (dd.note) h += '<div class="epp-card epp-tipbox"><b>Note</b><p>' + esc(dd.note) + '</p></div>';
+  return h;
+}
+function resourcesHtml() {
+  var r = M.resources || []; if (!r.length) return '';
+  var g = {}; r.forEach(function (l) { (g[l.kind || 'other'] = g[l.kind || 'other'] || []).push(l); });
+  return Object.keys(g).map(function (k) { return linksHtml(g[k], (KINDL[k] || 'Links') + 's'); }).join('');
+}
+function plannedDate(n) { if (!S.profile.start) return ''; var d = new Date(S.profile.start + 'T00:00:00'); d.setDate(d.getDate() + n - 1); return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
 var SPK = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 var curDay = null;
 function readTask() {
@@ -218,7 +239,7 @@ V.home = function () {
     h += '<div class="epp-card epp-today"><p class="epp-tag">Day ' + n + ' Of ' + TOTAL + '</p><h3>' + esc(dtype(dayType(n)).en) + '</h3><p id="epp-todaytask" class="epp-muted">' + (open ? 'Open to see today\'s task.' : 'This day is locked.') + '</p><button class="epp-btn big" data-act="go" data-to="day/' + n + '">' + (open ? (S.days[n] && (S.days[n].mins || S.days[n].note) ? 'Continue Today' : "Start Today's Page") : 'Unlock To Continue') + '</button></div>';
   } else h += '<div class="epp-card epp-today"><h3>You Finished The Whole Journey</h3><button class="epp-btn big" data-act="go" data-to="cert">Open My Certificate</button></div>';
   h += heat();
-  h += '<div class="epp-grid">' + tile('units', M.unit_word + 's', 'The full plan') + tile('words', 'My Words', allWords().length + ' saved') + tile(KIDS ? 'stickers' : 'assess', KIDS ? 'Sticker Book' : 'Where I Am Now', KIDS ? st.done + ' stickers' : 'Can-do check') + tile(KIDS ? 'pledge' : 'goals', KIDS ? 'My Promise' : 'Goals', KIDS ? '' : 'SMART goals') + (KIDS ? tile('voice', 'My Voice', 'Record and listen') : tile('voice', 'My Voice', 'Start and finish')) + (KIDS ? (S.profile.track === 'pre' ? tile('pguide', 'Parent Guide', 'How to use it together') : '') + tile('more', 'For Parents', 'Backup and help') : tile('lib', 'Library', 'Grammar and sounds')) + (KIDS ? '' : tile('base', 'Word Baseline', '40 words') + tile('more', 'More', 'Backup and help')) + '</div>';
+  h += '<div class="epp-grid">' + tile('units', M.unit_word + 's', 'The full plan') + tile('words', 'My Words', allWords().length + ' saved') + tile(KIDS ? 'stickers' : 'assess', KIDS ? 'Sticker Book' : 'Where I Am Now', KIDS ? st.done + ' stickers' : 'Can-do check') + tile(KIDS ? 'pledge' : 'goals', KIDS ? 'My Promise' : 'Goals', KIDS ? '' : 'SMART goals') + (KIDS ? tile('voice', 'My Voice', 'Record and listen') : tile('voice', 'My Voice', 'Start and finish')) + (KIDS ? (S.profile.track === 'pre' ? tile('pguide', 'Parent Guide', 'How to use it together') : '') + tile('more', 'For Parents', 'Backup and help') : tile('lib', 'Library', 'Grammar and sounds')) + (KIDS ? '' : tile('base', 'Word Baseline', '40 words') + tile('index', 'Master Index', 'All my words A to Z') + tile('puzzles', 'Games And Puzzles', 'Word search') + tile('notes', 'Notes', 'Free page') + tile('more', 'More', 'Backup and help')) + '</div>';
   if (!st.complete && isOpen(n)) setTimeout(function () { getUnit(u, function (un) { var tt = $('#epp-todaytask'); if (un && tt) tt.textContent = un.days[dayIn(n) - 1].task; }); }, 0);
   if (installEv) h += '<button class="epp-btn alt wide" data-act="install">Install This Planner On My Phone</button>';
   else h += '<p class="epp-muted epp-center">On iPhone: tap Share, then Add To Home Screen. On Android: open the browser menu, then Install App.</p>';
@@ -261,6 +282,7 @@ function unitHtml(un) {
     h += '</div><label>Why This Matters To Me</label>' + bind(k + '.why', '', 'ta', 2) + '<label>My Reward When I Finish</label>' + bind(k + '.reward', 'Suggestion: ' + un.reward) + urp(un.reward_ur);
   }
   h += '</div>';
+  h += linksHtml(un.links, 'Links For This ' + M.unit_word);
   h += '<div class="epp-card"><h3>' + (KIDS ? 'My Steps This Month' : 'This Month\'s Four Steps') + '</h3>' + un.steps.map(function (s, i) { return '<label class="epp-chk"><input type="checkbox" data-bind="' + k + '.step' + i + '"' + (getp(S, k + '.step' + i) ? ' checked' : '') + '> <span>' + (KIDS ? 'Weeks ' + (2 * i + 1) + ' and ' + (2 * i + 2) : 'Week ' + (i + 1)) + ': ' + esc(s) + (un.steps_ur ? '<br><span class="epp-ur">' + esc(un.steps_ur[i]) + '</span>' : '') + '</span></label>'; }).join('') + '</div>';
   if (KIDS) {
     h += '<div class="epp-card"><h3>My Ten Words</h3><p class="epp-muted">Themes: ' + un.themes.map(esc).join(' and ') + (un.themes_ur ? ' (' + un.themes_ur.map(esc).join(' اور ') + ')' : '') + '. Tap a word to hear it. Tick the words you can say without help.</p><div class="epp-chips">' + un.words.map(function (w) { return '<span class="epp-chip' + ((M.pics || {})[w] ? ' wp' : '') + '">' + pic(w) + '<button type="button" data-act="say" data-w="' + esc(w) + '"' + wstyle(w) + '>' + esc(w) + '</button><small class="epp-ur">' + esc((un.wur || {})[w] || '') + '</small><input type="checkbox" aria-label="I can say ' + esc(w) + '" data-bind="' + k + '.kw.' + esc(w) + '"' + (getp(S, k + '.kw.' + w) ? ' checked' : '') + '></span>'; }).join('') + '</div>' + un.frames.map(function (f) { return '<p class="epp-ok">Sentence pattern: <b>' + esc(f) + '</b></p>'; }).join('') + '</div>';
@@ -307,7 +329,7 @@ function dueWords(n) {
 function dayHtml(un, n) {
   var dd = un.days[dayIn(n) - 1], t = dtype(dd.type), k = 'days.' + n, h = '', d = S.days[n] || {};
   if (KIDS) { curDay = { dd: dd }; h += slot(dd.type); }
-  h += '<div class="epp-card epp-task" data-t="' + dd.type + '"><p class="epp-tag" data-t="' + dd.type + '">' + esc(t.en) + (t.ur ? ' &middot; <span class="epp-ur">' + esc(t.ur) + '</span>' : '') + '</p><h3>' + (KIDS ? 'Today\'s Adventure' : 'Today\'s Task') + '</h3>' + (KIDS ? '<button type="button" class="epp-listen" data-act="readtask">' + SPK + '<span>Listen To Today\'s Task</span><small class="epp-ur">آج کا کام سنیں</small></button>' : '') + '<p>' + esc(dd.task) + '</p>' + urp(dd.task_ur) + '</div>';
+  h += '<div class="epp-card epp-task" data-t="' + dd.type + '"><p class="epp-tag" data-t="' + dd.type + '">' + (plannedDate(n) ? esc(plannedDate(n)) + ' &middot; ' : '') + esc(t.en) + (t.ur ? ' &middot; <span class="epp-ur">' + esc(t.ur) + '</span>' : '') + '</p><h3>' + (KIDS ? 'Today\'s Adventure' : 'Today\'s Task') + '</h3>' + (KIDS ? '<button type="button" class="epp-listen" data-act="readtask">' + SPK + '<span>Listen To Today\'s Task</span><small class="epp-ur">آج کا کام سنیں</small></button>' : '') + '<p>' + esc(dd.task) + '</p>' + urp(dd.task_ur) + '</div>' + extrasHtml(dd);
   if (KIDS) {
     h += '<div class="epp-card"><h3>Today\'s Words</h3><div class="epp-chips">' + (dd.words || un.words).map(function (w) { return '<span class="epp-chip' + ((M.pics || {})[w] ? ' wp' : '') + '">' + pic(w) + '<button type="button" data-act="say" data-w="' + esc(w) + '"' + wstyle(w) + '>' + esc(w) + '</button><small class="epp-ur">' + esc((un.wur || {})[w] || '') + '</small></span>'; }).join('') + '</div><p class="epp-muted">Tap a word to hear it.</p></div>';
     if (dd.type === 'speak' || dd.type === 'show') h += recBox('d' + n, 'Record Your Voice');
@@ -417,11 +439,13 @@ function sticker(s, c) {
 }
 
 V.lib = function () {
-  var h = head('Library', 'home', 'Grammar, sounds, phrases and common mistakes'), ph = '<div id="libbody"><p class="epp-muted">Loading...</p></div>';
+  var h = head('Library', 'home', 'Grammar, sounds, phrases and common mistakes') + resourcesHtml(), ph = '<div id="libbody"><p class="epp-muted">Loading...</p></div>';
   if (!hasCode()) return h + '<div class="epp-card"><h3>30 English Activities Challenge</h3><p class="epp-muted">Open every month with the full library.</p></div>' + lockCard('The library');
   getLib(function (L) {
     var b = $('#libbody'); if (!b || !L.ref) return; var x = '';
     x += '<div class="epp-card"><h3>30 English Activities Challenge</h3><p class="epp-muted">Tick each one when you finish it.</p>' + L.challenge.map(function (c, i) { return '<label class="epp-chk"><input type="checkbox" data-bind="chal.c' + i + '"' + (getp(S, 'chal.c' + i) ? ' checked' : '') + '> <span>' + esc(c) + '</span></label>'; }).join('') + '</div>';
+    (L.themes || []).forEach(function (sec) { x += '<div class="epp-card"><h3>Vocabulary By Theme: ' + esc(sec[0]) + '</h3>' + sec[1].map(function (r) { return '<details><summary>' + esc(r[0]) + '</summary><p>' + esc(r[1]) + '</p></details>'; }).join('') + '</div>'; });
+    if (L.glossary) x += '<div class="epp-card"><h3>Bilingual Glossary</h3><p class="epp-ur">انگریزی اور اردو الفاظ</p>' + L.glossary.map(function (g) { return '<details><summary>' + esc(g[0]) + '</summary>' + g[1].map(function (w) { return '<p><b>' + esc(w[0]) + '</b> <span class="epp-ur">' + esc(w[1]) + '</span></p>'; }).join('') + '</details>'; }).join('') + '</div>';
     L.ref.forEach(function (sec) { x += '<div class="epp-card"><h3>' + esc(sec[0]) + '</h3>' + sec[1].map(function (r) { return '<details><summary>' + esc(r[0]) + '</summary><p>' + esc(r[1]) + '</p></details>'; }).join('') + '</div>'; });
     b.innerHTML = x;
   });
@@ -432,6 +456,44 @@ V.pguide = function () {
   return head('Parent Guide', 'home', 'For Pre A1, ages 3 to 5') + slot('pguide') + M.pre_guide.map(function (g, gi) { var u2 = (M.pre_guide_ur || [])[gi] || []; return '<div class="epp-card epp-tipbox"><h3>' + esc(g[0]) + '</h3><p>' + esc(g[1]) + '</p>' + (u2[0] ? '<h3 class="epp-ur">' + esc(u2[0]) + '</h3>' + urp(u2[1]) : '') + '</div>'; }).join('');
 };
 
+V.index = function () {
+  var ws = allWords(), h = head('Vocabulary Master Index', 'home', 'Every word you save on the daily pages, in A to Z order');
+  if (!ws.length) return h + '<div class="epp-card"><p>Words you write on the daily pages appear here by themselves.</p></div>';
+  var g = {}; ws.forEach(function (w) { var k = w.w.charAt(0).toUpperCase(); (g[k] = g[k] || []).push(w); });
+  return h + Object.keys(g).sort().map(function (k) { return '<div class="epp-card"><h3>' + esc(k) + '</h3>' + g[k].sort(function (a, b) { return a.w.toLowerCase() < b.w.toLowerCase() ? -1 : 1; }).map(function (w) { return '<p><b>' + esc(w.w) + '</b> <span class="epp-muted">' + esc(w.m || '') + '</span> <span class="epp-tag">Day ' + w.n + '</span></p>'; }).join('') + '</div>'; }).join('');
+};
+V.notes = function () {
+  return head('Notes And Reflections', 'home', 'A free page for anything you want to keep') + '<div class="epp-card"><label>My Notes</label>' + bind('notes.a', '', 'ta', 10) + '<label>What I Am Proud Of</label>' + bind('notes.b', '', 'ta', 4) + '<label>Questions For My Teacher</label>' + bind('notes.c', '', 'ta', 4) + '</div>';
+};
+var WS = { words: ['LEARN', 'ENGLISH', 'GRAMMAR', 'SPEAK', 'FLUENT', 'LISTEN', 'WRITE', 'READ', 'PRACTICE'], n: 12 }, wsSel = null, wsCache = null;
+function wsBuild() {
+  if (wsCache) return wsCache; var n = WS.n, seed = 20201, rnd = function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  var g = []; for (var r = 0; r < n; r++) { g.push([]); for (var c = 0; c < n; c++) g[r].push(''); }
+  var dirs = [[0, 1], [1, 0], [1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]], pl = {};
+  WS.words.slice().sort(function (a, b) { return b.length - a.length; }).forEach(function (w) {
+    for (var t = 0; t < 500; t++) {
+      var d = dirs[Math.floor(rnd() * dirs.length)], r0 = Math.floor(rnd() * n), c0 = Math.floor(rnd() * n), r1 = r0 + d[0] * (w.length - 1), c1 = c0 + d[1] * (w.length - 1);
+      if (r1 < 0 || r1 >= n || c1 < 0 || c1 >= n) continue; var ok = true;
+      for (var i = 0; i < w.length; i++) { var ch = g[r0 + d[0] * i][c0 + d[1] * i]; if (ch && ch !== w[i]) { ok = false; break; } }
+      if (!ok) continue; var cells = [];
+      for (var j = 0; j < w.length; j++) { g[r0 + d[0] * j][c0 + d[1] * j] = w[j]; cells.push([r0 + d[0] * j, c0 + d[1] * j]); }
+      pl[w] = cells; return;
+    }
+  });
+  var A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'; for (var r2 = 0; r2 < n; r2++) for (var c2 = 0; c2 < n; c2++) if (!g[r2][c2]) g[r2][c2] = A[Math.floor(rnd() * 26)];
+  return (wsCache = { g: g, pl: pl });
+}
+V.puzzles = function () {
+  var b = wsBuild(), f = (S.puzzle && S.puzzle.found) || {}, cellOn = {};
+  Object.keys(f).forEach(function (w) { (b.pl[w] || []).forEach(function (c) { cellOn[c[0] + '_' + c[1]] = 1; }); });
+  var h = head('Games And Puzzles', 'home', 'Play with the language');
+  h += '<div class="epp-card"><h3>Word Search</h3><p class="epp-muted">Tap the first letter of a word, then tap its last letter. Words can run in any straight direction.</p><div class="epp-ws" style="grid-template-columns:repeat(' + WS.n + ',1fr)">';
+  b.g.forEach(function (row, r) { row.forEach(function (ch, c) { var k = r + '_' + c; h += '<button type="button" class="' + (cellOn[k] ? 'on' : '') + (wsSel && wsSel[0] === r && wsSel[1] === c ? ' sel' : '') + '" data-act="wscell" data-r="' + r + '" data-c="' + c + '">' + ch + '</button>'; }); });
+  h += '</div><p class="epp-words">' + WS.words.map(function (w) { return '<span class="' + (f[w] ? 'ok' : '') + '">' + w + '</span>'; }).join('') + '</p>' + (Object.keys(f).length === WS.words.length ? '<p class="epp-ok">You found every word. Well done!</p>' : '') + '<button class="epp-btn alt" data-act="wsreset">Start Again</button></div>';
+  h += '<div class="epp-card"><h3>Five Games For Ten Minutes</h3><p class="epp-muted">Play alone, on paper.</p>' + [['Word Chain', 'Each new word starts with the last letter of the one before.'], ['Twenty Questions', 'Write the yes or no questions you would ask to guess a secret word.'], ['Odd One Out', 'Write four words. Circle the stranger and say why.'], ['Story In Six Words', 'Write three different six-word stories.'], ['Daily Challenge', 'Pick one of the 30 English activities in the Library.']].map(function (g) { return '<div class="epp-rule"><b>' + g[0] + '</b><p>' + g[1] + '</p></div>'; }).join('') + '</div>';
+  return h;
+};
+
 V.cert = function () {
   var st = stats();
   if (!st.complete) return head('Certificate', 'home') + '<div class="epp-card"><p>Your certificate opens when you have finished all ' + TOTAL + ' days. You have finished ' + st.done + ' so far. Keep going.</p></div>';
@@ -440,6 +502,7 @@ V.cert = function () {
 
 V.more = function () {
   var h = head(KIDS ? 'For Parents' : 'More', 'home'), pr = S.profile;
+  h += resourcesHtml();
   h += '<div class="epp-card"><h3>My Details</h3><label>Name</label><input data-bind="profile.name" value="' + esc(pr.name || '') + '"><label>Start Date</label><input type="date" data-bind="profile.start" value="' + esc(pr.start || '') + '">' + (KIDS ? '<label>Level</label><div class="epp-seg">' + M.tracks.map(function (t) { return '<button type="button" class="' + ((pr.track || 'a1') === t.k ? 'on' : '') + '" data-act="track2" data-v="' + t.k + '"><b>' + t.name + '</b><span>' + t.ages + '</span></button>'; }).join('') + '</div>' : '<label>Daily Minutes</label><input type="number" data-bind="profile.mins" value="' + esc(pr.mins || 20) + '">') + '</div>';
   if (KIDS) h += '<div class="epp-card"><h3>Voice Helper</h3><p class="epp-muted">Children can tap a character, a word, or the Listen button to hear the task. No grown-up needed.</p><label class="epp-chk"><input type="checkbox" data-bind="profile.autoread"' + (pr.autoread ? ' checked' : '') + '> <span>Read each day\'s task aloud automatically</span></label><button class="epp-btn alt" data-act="testvoice">Test The Voice</button><p class="epp-muted">Urdu is spoken when this phone has an Urdu voice, or when a recorded Urdu voice has been added to the planner.</p></div>';
   h += '<div class="epp-card"><h3>Access Code</h3>' + (hasCode() ? '<p class="epp-ok">Active: <code>' + esc(S.code) + '</code></p><p class="epp-muted">Your progress is backed up online with this code. Use the same code on a new phone to bring everything back.</p><button class="epp-btn alt" data-act="backup">Back Up Now</button> <button class="epp-btn alt" data-act="restore">Restore From Backup</button>' : '<p>Enter the code you received to unlock every ' + M.unit_word.toLowerCase() + '.</p><button class="epp-btn" data-act="go" data-to="code">Enter Code</button>') + '</div>';
@@ -487,6 +550,14 @@ root.addEventListener('click', function (e) {
   var b = e.target.closest('[data-act]'); if (!b || b.type === 'file') return; var a = b.dataset.act;
   if (a === 'go') return go(b.dataset.to);
   if (a === 'say') return speak(b.dataset.w, !!b.dataset.slow);
+  if (a === 'wscell') {
+    var rr = +b.dataset.r, cc = +b.dataset.c;
+    if (!wsSel) { wsSel = [rr, cc]; return route(); }
+    var bd = wsBuild(), dr = rr - wsSel[0], dc = cc - wsSel[1], len = Math.max(Math.abs(dr), Math.abs(dc)) + 1, ok = (dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc));
+    if (ok) { var sr = Math.sign(dr), sc = Math.sign(dc), str = ''; for (var i = 0; i < len; i++) str += bd.g[wsSel[0] + sr * i][wsSel[1] + sc * i]; var rev = str.split('').reverse().join(''); WS.words.forEach(function (w) { if (w === str || w === rev) { S.puzzle = S.puzzle || { found: {} }; S.puzzle.found[w] = 1; save(); } }); }
+    wsSel = null; return route();
+  }
+  if (a === 'wsreset') { S.puzzle = { found: {} }; wsSel = null; save(); return route(); }
   if (a === 'readtask') { if (b.classList.contains('on')) return stopVoice(); return readTask(); }
   if (a === 'sayslot') { var sn = b.dataset.slot, st = SAY[sn] || []; return playItems([{ t: st[0], lang: 'en', key: 'say-' + sn + '-en' }, { t: st[1], lang: 'ur', key: 'say-' + sn + '-ur' }]); }
   if (a === 'testvoice') return playItems([{ t: 'Hello! I am your English friend. Let us learn together.', lang: 'en', key: '' }, { t: 'ہیلو! میں آپ کا انگریزی کا دوست ہوں۔', lang: 'ur', key: '' }]);

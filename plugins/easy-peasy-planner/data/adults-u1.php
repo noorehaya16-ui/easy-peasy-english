@@ -243,7 +243,7 @@ return json_decode( <<<'EPPJSON'
   "intro_ur": "انگریزی کے ہر جملے میں فعل ضروری ہوتا ہے۔ to be (am / is / are) کسی شخص کو اس کی حالت سے جوڑتا ہے، اور حالِ سادہ عادتوں اور حقائق کو بیان کرتا ہے۔"
  },
  "lessonB": {
-  "title": "The TH Sounds: /θ/ and /ð/",
+  "title": "The TH Sounds: /θ/ And /ð/",
   "ur": "TH کی آوازیں",
   "intro": "Urdu has no th sound, so it often becomes t, d or s. Put the tip of your tongue lightly between your teeth and push air out.",
   "points": [

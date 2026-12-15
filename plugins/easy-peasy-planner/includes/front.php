@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 add_shortcode( 'easy_peasy_planner', function ( $atts ) {
 	$a = shortcode_atts( array( 'type' => 'adults' ), $atts ); $t = isset( epp_types()[ $a['type'] ] ) ? $a['type'] : 'adults';
-	$s = epp_settings(); $m = epp_rest_meta( $t, "" ); if ( 'kids' === $t ) { $m['pics'] = epp_pics(); $m['chars'] = epp_char_slots(); $m['audio'] = epp_audio(); }
+	$s = epp_settings(); $m = epp_rest_meta( $t, "" ); if ( $m ) $m['resources'] = epp_extras_resources( $t ); if ( 'kids' === $t ) { $m['pics'] = epp_pics(); $m['chars'] = epp_char_slots(); $m['audio'] = epp_audio(); }
 	$cfg = array(
 		'type' => $t, 'rest' => esc_url_raw( rest_url( 'epp/v1/' ) ), 'meta' => $m, 'home' => get_permalink(),
 		'wa' => preg_replace( '/\D/', '', $s['whatsapp'] ), 'sw' => esc_url_raw( home_url( '/?epp_sw=1' ) ),

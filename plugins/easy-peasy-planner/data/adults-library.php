@@ -315,6 +315,367 @@ return json_decode( <<<'EPPJSON'
    ]
   ]
  ],
+ "glossary": [
+  [
+   "A To D",
+   [
+    [
+     "agree",
+     "اتفاق کرنا"
+    ],
+    [
+     "advice",
+     "مشورہ"
+    ],
+    [
+     "achieve",
+     "حاصل کرنا"
+    ],
+    [
+     "busy",
+     "مصروف"
+    ],
+    [
+     "brave",
+     "بہادر"
+    ],
+    [
+     "borrow",
+     "ادھار لینا"
+    ],
+    [
+     "clear",
+     "واضح"
+    ],
+    [
+     "choose",
+     "چننا"
+    ],
+    [
+     "careful",
+     "محتاط"
+    ],
+    [
+     "describe",
+     "بیان کرنا"
+    ],
+    [
+     "delay",
+     "تاخیر"
+    ],
+    [
+     "decide",
+     "فیصلہ کرنا"
+    ]
+   ]
+  ],
+  [
+   "E To H",
+   [
+    [
+     "explain",
+     "وضاحت کرنا"
+    ],
+    [
+     "expect",
+     "توقع"
+    ],
+    [
+     "enough",
+     "کافی"
+    ],
+    [
+     "fluent",
+     "روان"
+    ],
+    [
+     "forget",
+     "بھولنا"
+    ],
+    [
+     "familiar",
+     "مانوس"
+    ],
+    [
+     "guess",
+     "اندازہ"
+    ],
+    [
+     "grateful",
+     "شکرگزار"
+    ],
+    [
+     "gather",
+     "جمع کرنا"
+    ],
+    [
+     "hurry",
+     "جلدی"
+    ],
+    [
+     "honest",
+     "ایماندار"
+    ],
+    [
+     "healthy",
+     "صحت مند"
+    ]
+   ]
+  ],
+  [
+   "I To L",
+   [
+    [
+     "issue",
+     "مسئلہ"
+    ],
+    [
+     "invite",
+     "دعوت دینا"
+    ],
+    [
+     "improve",
+     "بہتر بنانا"
+    ],
+    [
+     "journey",
+     "سفر"
+    ],
+    [
+     "join",
+     "شامل ہونا"
+    ],
+    [
+     "knowledge",
+     "علم"
+    ],
+    [
+     "kindly",
+     "مہربانی سے"
+    ],
+    [
+     "keen",
+     "شوقین"
+    ],
+    [
+     "lucky",
+     "خوش قسمت"
+    ],
+    [
+     "listen",
+     "سننا"
+    ],
+    [
+     "language",
+     "زبان"
+    ]
+   ]
+  ],
+  [
+   "M To Q",
+   [
+    [
+     "mention",
+     "ذکر کرنا"
+    ],
+    [
+     "measure",
+     "ناپنا"
+    ],
+    [
+     "manage",
+     "سنبھالنا"
+    ],
+    [
+     "opinion",
+     "رائے"
+    ],
+    [
+     "offer",
+     "پیشکش"
+    ],
+    [
+     "notice",
+     "دھیان دینا"
+    ],
+    [
+     "prepare",
+     "تیاری کرنا"
+    ],
+    [
+     "polite",
+     "مہذب"
+    ],
+    [
+     "patient",
+     "صابر"
+    ],
+    [
+     "quiet",
+     "خاموش"
+    ],
+    [
+     "question",
+     "سوال"
+    ],
+    [
+     "quantity",
+     "مقدار"
+    ]
+   ]
+  ],
+  [
+   "R To U",
+   [
+    [
+     "reply",
+     "جواب"
+    ],
+    [
+     "remember",
+     "یاد رکھنا"
+    ],
+    [
+     "receive",
+     "وصول کرنا"
+    ],
+    [
+     "support",
+     "مدد"
+    ],
+    [
+     "suggest",
+     "تجویز دینا"
+    ],
+    [
+     "silence",
+     "خاموشی"
+    ],
+    [
+     "try",
+     "کوشش"
+    ],
+    [
+     "trust",
+     "بھروسا"
+    ],
+    [
+     "travel",
+     "سفر کرنا"
+    ],
+    [
+     "urgent",
+     "فوری"
+    ],
+    [
+     "useful",
+     "مفید"
+    ],
+    [
+     "understand",
+     "سمجھنا"
+    ]
+   ]
+  ],
+  [
+   "V To Z",
+   [
+    [
+     "voice",
+     "آواز"
+    ],
+    [
+     "visit",
+     "ملنے جانا"
+    ],
+    [
+     "value",
+     "قدر"
+    ],
+    [
+     "worry",
+     "فکر"
+    ],
+    [
+     "welcome",
+     "خوش آمدید"
+    ],
+    [
+     "weather",
+     "موسم"
+    ],
+    [
+     "young",
+     "نوجوان"
+    ],
+    [
+     "yearly",
+     "سالانہ"
+    ],
+    [
+     "zone",
+     "علاقہ"
+    ],
+    [
+     "zeal",
+     "جوش"
+    ]
+   ]
+  ]
+ ],
+ "themes": [
+  [
+   "Home And Daily Life",
+   [
+    [
+     "Around The House",
+     "kettle, cupboard, drawer, shelf, tap; tidy, sweep, rinse, fold, mend; upstairs, hallway, corridor, balcony; leak, spare, spotless, cluttered"
+    ],
+    [
+     "Food And Shopping",
+     "fresh, stale, ripe, bland, spicy; receipt, discount, refund, queue; boil, fry, roast, simmer, chop; grocery, portion, leftovers"
+    ],
+    [
+     "Health And Body",
+     "ache, sore, dizzy, exhausted; prescription, dose, appointment; recover, rest, breathe, stretch; symptom, treatment, checkup"
+    ]
+   ]
+  ],
+  [
+   "Work And Money",
+   [
+    [
+     "At Work",
+     "deadline, schedule, task, priority; colleague, manager, client, team; report, update, approve, delegate; shift, overtime, leave, notice"
+    ],
+    [
+     "Money",
+     "income, expense, savings, budget; invoice, instalment, deposit, fee; afford, owe, refund, transfer; cheap, affordable, overpriced"
+    ],
+    [
+     "Study",
+     "assignment, revision, deadline, draft; summarise, highlight, outline, cite; lecture, tutorial, seminar; confident, prepared, distracted"
+    ]
+   ]
+  ],
+  [
+   "People And Feelings",
+   [
+    [
+     "Describing People",
+     "generous, patient, reliable, stubborn; outgoing, reserved, thoughtful; hard-working, careless, curious; honest, humble, ambitious"
+    ],
+    [
+     "Feelings Beyond Happy And Sad",
+     "content, grateful, hopeful, proud; anxious, uneasy, disappointed; restless, exhausted, overwhelmed; curious, amused, surprised"
+    ],
+    [
+     "Travel And Place",
+     "departure, arrival, delay, transit; crowded, quiet, spacious, remote; book, cancel, confirm, upgrade; landmark, neighbourhood, route"
+    ]
+   ]
+  ]
+ ],
  "cando_ur": [
   [
    "میں روزمرہ موضوعات پر آہستہ اور صاف انگریزی سمجھ لیتا/لیتی ہوں۔",

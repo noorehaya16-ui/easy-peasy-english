@@ -38,6 +38,24 @@ add_action( 'admin_init', function () {
 		wp_safe_redirect( admin_url( 'admin.php?page=epp&aud_ok=' . $ok . '&aud_bad=' . rawurlencode( implode( ', ', $bad ) ) ) ); exit;
 	}
 	if ( $a === 'auddel' ) { $k = sanitize_text_field( $_POST['key'] ?? '' ); $m = get_option( 'epp_audio', array() ); if ( is_array( $m ) ) { unset( $m[ $k ] ); update_option( 'epp_audio', $m, false ); } wp_safe_redirect( admin_url( 'admin.php?page=epp' ) ); exit; }
+	if ( $a === 'extra' ) {
+		$type = in_array( $_POST['x_type'] ?? '', array( 'adults', 'kids' ), true ) ? $_POST['x_type'] : 'adults';
+		$k = sanitize_key( $_POST['x_scope'] ?? 'all' ); $dt = sanitize_key( $_POST['x_dtype'] ?? '' ); $un = absint( $_POST['x_unit'] ?? 0 ); $dy = absint( $_POST['x_day'] ?? 0 );
+		$scope = 'all';
+		if ( 'type' === $k ) $scope = 'type:' . $dt; elseif ( 'unit' === $k ) $scope = 'unit:' . $un; elseif ( 'unittype' === $k ) $scope = 'unit:' . $un . ':type:' . $dt; elseif ( 'day' === $k ) $scope = 'day:' . $dy;
+		$msg = array();
+		if ( ! empty( $_POST['x_url'] ) ) { $r = epp_extras_apply( $type, $scope, 'add_link', array( 'kind' => $_POST['x_kind'] ?? 'other', 'title' => wp_unslash( $_POST['x_title'] ?? '' ), 'url' => wp_unslash( $_POST['x_url'] ) ) ); if ( true !== $r ) $msg[] = $r; }
+		$set = array();
+		foreach ( array( 'audio', 'image', 'note', 'task', 'task_ur' ) as $f ) if ( isset( $_POST[ 'x_' . $f ] ) && '' !== trim( wp_unslash( $_POST[ 'x_' . $f ] ) ) ) $set[ $f ] = wp_unslash( $_POST[ 'x_' . $f ] );
+		foreach ( array( 'audio' => 'audio', 'image' => 'images' ) as $f => $sub ) if ( ! empty( $_FILES[ 'x_' . $f . '_file' ]['name'] ) && empty( $_FILES[ 'x_' . $f . '_file' ]['error'] ) ) { $u = epp_extra_save_upload( $_FILES[ 'x_' . $f . '_file' ], $sub ); if ( $u ) $set[ $f ] = $u; else $msg[] = 'The ' . $f . ' file was not accepted'; }
+		if ( $set ) { $r = epp_extras_apply( $type, $scope, 'set', $set ); if ( true !== $r ) $msg[] = $r; }
+		wp_safe_redirect( admin_url( 'admin.php?page=epp&x_ok=1' . ( $msg ? '&x_msg=' . rawurlencode( implode( ' / ', $msg ) ) : '' ) ) ); exit;
+	}
+	if ( $a === 'extradel' ) {
+		$type = sanitize_key( $_POST['x_type'] ?? '' ); $scope = sanitize_text_field( $_POST['x_scope'] ?? '' ); $what = sanitize_key( $_POST['x_what'] ?? '' );
+		if ( 'link' === $what ) epp_extras_apply( $type, $scope, 'remove_link', array( 'index' => (int) ( $_POST['x_index'] ?? -1 ) ) ); elseif ( 'all' === $what ) epp_extras_apply( $type, $scope, 'clear', array() ); else epp_extras_apply( $type, $scope, 'set', array( $what => '' ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=epp' ) ); exit;
+	}
 	if ( $a === 'picdel' ) { $w = sanitize_text_field( $_POST['word'] ?? '' ); $m = get_option( 'epp_pics', array() ); if ( is_array( $m ) ) { unset( $m[ $w ] ); update_option( 'epp_pics', $m, false ); } wp_safe_redirect( admin_url( 'admin.php?page=epp' ) ); exit; }
 	if ( $a === 'chars' ) {
 		foreach ( epp_char_slot_defs() as $slot => $lab ) {
@@ -99,6 +117,28 @@ function epp_admin_page() {
 	echo '<p><strong>' . $have . ' of ' . count( $akeys ) . ' character lines recorded.</strong> Words recorded: ' . count( array_filter( array_keys( $aud ), function ( $k ) { return 0 === strpos( $k, 'word-' ); } ) ) . '.</p><p style="max-width:820px">';
 	foreach ( $aud as $k => $u ) echo '<span style="display:inline-block;margin:2px 8px 2px 0"><code>' . esc_html( $k ) . '</code> <form method="post" style="display:inline">' . $nonce . '<input type="hidden" name="epp_action" value="auddel"><input type="hidden" name="key" value="' . esc_attr( $k ) . '"><button class="button-link" style="color:#b32d2e">Remove</button></form></span>';
 	echo '</p>';
+	if ( isset( $_GET['x_ok'] ) ) echo '<div class="notice notice-success"><p>Saved.' . ( ! empty( $_GET['x_msg'] ) ? ' Note: ' . esc_html( wp_unslash( $_GET['x_msg'] ) ) : '' ) . '</p></div>';
+	$dts = array(); foreach ( array( 'adults', 'kids' ) as $tt ) { $mm = epp_data( $tt . '-meta' ); if ( $mm ) foreach ( $mm['day_types'] as $d ) $dts[ $d['k'] ] = $d['en']; }
+	echo '<h2>Extras: Links, Sound, Pictures And Text</h2><p style="max-width:860px">Add a game, a listening source, a word source, a video, a sound, a picture, a note, or a different task text to any day, to every day of one type, to a whole month, or to all days. Nothing needs a plugin update. Locked days stay locked: extras on a locked day only show to students with a code.</p>';
+	echo '<form method="post" enctype="multipart/form-data">' . $nonce . '<input type="hidden" name="epp_action" value="extra"><table class="form-table" style="max-width:860px"><tr><th>Planner</th><td><select name="x_type"><option value="adults">Adults</option><option value="kids">Kids</option></select></td></tr>';
+	echo '<tr><th>Where</th><td><select name="x_scope"><option value="all">All Days</option><option value="type">Every Day Of One Type</option><option value="unit">One Whole Month</option><option value="unittype">One Type In One Month</option><option value="day">One Day</option></select> Type: <select name="x_dtype"><option value="">-</option>';
+	foreach ( $dts as $k => $lab ) echo '<option value="' . esc_attr( $k ) . '">' . esc_html( $lab ) . '</option>';
+	echo '</select> Month: <input type="number" name="x_unit" min="1" max="6" style="width:60px"> Day (1 to 180): <input type="number" name="x_day" min="1" max="180" style="width:70px"></td></tr>';
+	echo '<tr><th>Add A Link</th><td><select name="x_kind">'; foreach ( epp_extra_kinds() as $k => $lab ) echo '<option value="' . esc_attr( $k ) . '">' . esc_html( $lab ) . '</option>'; echo '</select> <input name="x_title" placeholder="Button Title" class="regular-text"><br><input name="x_url" placeholder="https://..." class="large-text"></td></tr>';
+	echo '<tr><th>Sound (mp3)</th><td><input name="x_audio" placeholder="mp3 link" class="regular-text"> or <input type="file" name="x_audio_file" accept="audio/mpeg"></td></tr><tr><th>Picture</th><td><input name="x_image" placeholder="picture link" class="regular-text"> or <input type="file" name="x_image_file" accept="image/*"></td></tr>';
+	echo '<tr><th>Note For The Student</th><td><textarea name="x_note" rows="2" class="large-text"></textarea></td></tr><tr><th>Different Task Text</th><td><textarea name="x_task" rows="2" class="large-text" placeholder="English"></textarea><textarea name="x_task_ur" rows="2" class="large-text" placeholder="Urdu"></textarea></td></tr></table>';
+	submit_button( 'Save Extras' ); echo '</form>';
+	$ex = epp_extras_all();
+	if ( $ex ) {
+		echo '<table class="widefat striped" style="max-width:980px"><thead><tr><th>Planner</th><th>Where</th><th>What</th><th></th></tr></thead><tbody>';
+		foreach ( $ex as $tt => $sc ) foreach ( $sc as $scope => $e ) {
+			$what = '';
+			foreach ( (array) ( $e['links'] ?? array() ) as $i => $l ) $what .= '<div>' . esc_html( epp_extra_kinds()[ $l['kind'] ] ?? 'Link' ) . ': <a href="' . esc_url( $l['url'] ) . '" target="_blank">' . esc_html( $l['title'] ) . '</a> <form method="post" style="display:inline">' . $nonce . '<input type="hidden" name="epp_action" value="extradel"><input type="hidden" name="x_type" value="' . esc_attr( $tt ) . '"><input type="hidden" name="x_scope" value="' . esc_attr( $scope ) . '"><input type="hidden" name="x_what" value="link"><input type="hidden" name="x_index" value="' . (int) $i . '"><button class="button-link" style="color:#b32d2e">Remove</button></form></div>';
+			foreach ( array( 'audio' => 'Sound', 'image' => 'Picture', 'note' => 'Note', 'task' => 'Task Text', 'task_ur' => 'Task Text (Urdu)' ) as $f => $lab ) if ( isset( $e[ $f ] ) ) $what .= '<div>' . esc_html( $lab ) . ': ' . esc_html( mb_substr( $e[ $f ], 0, 80 ) ) . ' <form method="post" style="display:inline">' . $nonce . '<input type="hidden" name="epp_action" value="extradel"><input type="hidden" name="x_type" value="' . esc_attr( $tt ) . '"><input type="hidden" name="x_scope" value="' . esc_attr( $scope ) . '"><input type="hidden" name="x_what" value="' . esc_attr( $f ) . '"><button class="button-link" style="color:#b32d2e">Remove</button></form></div>';
+			echo '<tr><td>' . esc_html( $tt ) . '</td><td><code>' . esc_html( $scope ) . '</code></td><td>' . $what . '</td><td><form method="post">' . $nonce . '<input type="hidden" name="epp_action" value="extradel"><input type="hidden" name="x_type" value="' . esc_attr( $tt ) . '"><input type="hidden" name="x_scope" value="' . esc_attr( $scope ) . '"><input type="hidden" name="x_what" value="all"><button class="button">Clear All Here</button></form></td></tr>';
+		}
+		echo '</tbody></table>';
+	}
 	echo '<h2>Settings</h2><form method="post">' . $nonce . '<input type="hidden" name="epp_action" value="settings"><table class="form-table"><tr><th>WhatsApp Number (For Get Access Button)</th><td><input class="regular-text" name="whatsapp" value="' . esc_attr( $s['whatsapp'] ) . '"></td></tr></table>';
 	submit_button(); echo '</form></div>';
 }

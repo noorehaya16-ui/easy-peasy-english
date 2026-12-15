@@ -243,7 +243,7 @@ return json_decode( <<<'EPPJSON'
   "intro_ur": "جو کام اسی وقت ہو رہا ہو اس کے لیے continuous استعمال کریں، اور تجربے یا ایسے نتیجے کے لیے perfect جو آج بھی اہم ہو۔"
  },
  "lessonB": {
-  "title": "/v/ vs /w/ and /p/ vs /f/",
+  "title": "/v/ Vs /w/ And /p/ Vs /f/",
   "ur": "v/w اور p/f میں فرق",
   "intro": "Urdu speakers often swap v and w, and soften p into f. These four sounds separate very common words.",
   "points": [

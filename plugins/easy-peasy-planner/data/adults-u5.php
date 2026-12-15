@@ -214,7 +214,7 @@ return json_decode( <<<'EPPJSON'
   }
  ],
  "lessonA": {
-  "title": "Modals: can, should, must, would, might",
+  "title": "Modals: Can, Should, Must, Would, Might",
   "ur": "معاون افعال",
   "intro": "Modals carry attitude: ability, advice, obligation and politeness. They are how you sound thoughtful instead of blunt.",
   "rules": [
