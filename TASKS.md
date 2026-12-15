@@ -11,7 +11,7 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
   - [ ] easy-peasy-wordpower **v0.3.0** (0.1.1 aur 0.2.0 ki jagah seedha ye): "My Words" box, Mastered ki wazahat. Real photos wala v0.3.1 aa raha hai
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
-- [ ] **Planner plugin**: easy-peasy-planner v0.1.0 upload karein (Plugins > Add New > Upload). Phir "English Planner" menu mein code banayen, aur draft pages planner-adults aur planner-kids dekh kar Publish karein
+- [ ] **Planner plugin**: easy-peasy-planner v0.2.0 upload karein (Plugins > Add New > Upload). Phir "English Planner" menu mein code banayen, aur draft pages planner-adults aur planner-kids dekh kar Publish karein
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
 
@@ -66,3 +66,5 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
 - [ ] Kids ke teen sawal: 6 mahine ya 12 hafte theek hain? Pre A1 (3 se 5 saal) ka alag planner chahiye? Urdu translations kids mein chahiye?
 - [ ] Adults ke daily task ki Urdu lines (PDF se) abhi sirf din ke naam, mission aur lesson titles ki Urdu hai
 - [ ] Live site par test jab upload ho jaye (install, offline, code)
+- [x] v0.2.0: Kids ke teen planner (Pre A1 3 se 5 saal parent-guided, A1, A2), har ek 6 mahine (180 din). Pre A1 mein har din ka Parent Guide aur alag Parent Guide page
+- [x] v0.2.0: Code sharing roka: har code par devices ki hadd (default 2, admin mein badal sakti hain), teesre device par code nahi chalta. Admin mein Devices column aur Reset Devices button

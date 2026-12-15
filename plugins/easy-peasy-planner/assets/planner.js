@@ -5,6 +5,7 @@ var C = window.EPP_CFG, root = document.getElementById('epp-app');
 if (!C || !root) return;
 var KIDS = C.type === 'kids', M = C.meta, UD = M.unit_days, NU = M.units;
 var KEY = 'epp_' + C.type + '_v1';
+var DEV = (function () { var d = localStorage.getItem('epp_dev'); if (!d) { d = ''; var a = 'abcdefghijklmnopqrstuvwxyz0123456789'; for (var i = 0; i < 24; i++) d += a[Math.floor(Math.random() * a.length)]; localStorage.setItem('epp_dev', d); } return d; })();
 var S, U = {}, view = {}, lockMsg = '';
 
 /* ---------- helpers ---------- */
@@ -33,7 +34,7 @@ function save() {
   clearTimeout(syncT); if (S.code) syncT = setTimeout(push, 4000);
 }
 function api(path, opt) {
-  opt = opt || {}; var h = { 'Content-Type': 'application/json' }; if (S.code) h['X-EPP-Code'] = S.code;
+  opt = opt || {}; var h = { 'Content-Type': 'application/json' }; if (S.code) h['X-EPP-Code'] = S.code; h['X-EPP-Dev'] = DEV;
   return fetch(C.rest + path, { method: opt.method || 'GET', headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined, credentials: 'omit' }).then(function (r) { return r.json().then(function (j) { j._s = r.status; return j; }); });
 }
 function push() { api('state?type=' + C.type, { method: 'POST', body: { state: S } }).catch(function () {}); }
@@ -86,7 +87,7 @@ function recStop(b) { if (mr && mr.state !== 'inactive') mr.stop(); $('[data-act
 
 /* ---------- unit content ---------- */
 function getUnit(n, cb) {
-  if (U[n]) return cb(U[n]);
+  if (U[n]) return setTimeout(function () { cb(U[n]); }, 0);
   api('unit?type=' + C.type + '&n=' + n + '&track=' + (S.profile.track || 'a1')).then(function (j) {
     if (j.ok) { U[n] = j.unit; cb(j.unit); } else cb(null, j.locked);
   }).catch(function () { cb(null, false, true); });
@@ -123,9 +124,9 @@ function head(title, back, sub) { return '<div class="epp-head">' + (back ? '<bu
 var V = {};
 V.setup = function () {
   var t = KIDS ? 'Welcome, Young Learner' : "Let's Begin Your Journey";
-  var h = '<div class="epp-card epp-hero"><div class="epp-logo">EP</div><h1>' + esc(M.title) + '</h1><p>' + (KIDS ? 'Twelve weeks of small English adventures. Do a little every day, collect a sticker, and watch your adventure map fill up.' : 'Six months. One page a day. Fill it in, see your progress grow, and keep it on your phone like an app.') + '</p></div>';
+  var h = '<div class="epp-card epp-hero"><div class="epp-logo">EP</div><h1>' + esc(M.title) + '</h1><p>' + (KIDS ? 'Six months of small English adventures. Do a little every day, collect a sticker, and watch your adventure map fill up.' : 'Six months. One page a day. Fill it in, see your progress grow, and keep it on your phone like an app.') + '</p></div>';
   h += '<div class="epp-card"><h3>' + t + '</h3><label>' + (KIDS ? 'Your Name' : 'Your Name / آپ کا نام') + '</label><input id="s-name" placeholder="Write your name" value="' + esc(S.profile.name || '') + '"><label>Journey Start Date</label><input id="s-start" type="date" value="' + esc(S.profile.start || today()) + '">';
-  if (KIDS) h += '<label>Your Level</label><div class="epp-seg">' + M.tracks.map(function (t) { return '<button type="button" class="' + ((S.profile.track || 'a1') === t.k ? 'on' : '') + '" data-act="track" data-v="' + t.k + '"><b>' + t.name + '</b><span>' + t.ages + '</span></button>'; }).join('') + '</div><p class="epp-muted">A grown-up can help choose. Children under six can use the planner together with a parent.</p><label>Pick Your Colour</label>' + colors();
+  if (KIDS) h += '<label>Your Level</label><div class="epp-seg">' + M.tracks.map(function (t) { return '<button type="button" class="' + ((S.profile.track || 'a1') === t.k ? 'on' : '') + '" data-act="track" data-v="' + t.k + '"><b>' + t.name + '</b><span>' + t.ages + '</span></button>'; }).join('') + '</div><p class="epp-muted">A grown-up can help choose. Pre A1 is for the youngest learners: a parent sits with the child and does each task together.</p><label>Pick Your Colour</label>' + colors();
   else h += '<label>Minutes I Will Practise Each Day</label><input id="s-mins" type="number" min="5" max="120" value="' + esc(S.profile.mins || 20) + '">';
   h += '<button class="epp-btn big" data-act="setup">Start My Journey</button></div>';
   return h;
@@ -147,7 +148,7 @@ V.home = function () {
     h += '<div class="epp-card epp-today"><p class="epp-tag">Day ' + n + ' Of ' + TOTAL + '</p><h3>' + esc(dtype(dayType(n)).en) + '</h3><p id="epp-todaytask" class="epp-muted">' + (open ? 'Open to see today\'s task.' : 'This day is locked.') + '</p><button class="epp-btn big" data-act="go" data-to="day/' + n + '">' + (open ? (S.days[n] && (S.days[n].mins || S.days[n].note) ? 'Continue Today' : "Start Today's Page") : 'Unlock To Continue') + '</button></div>';
   } else h += '<div class="epp-card epp-today"><h3>You Finished The Whole Journey</h3><button class="epp-btn big" data-act="go" data-to="cert">Open My Certificate</button></div>';
   h += heat();
-  h += '<div class="epp-grid">' + tile('units', M.unit_word + 's', 'The full plan') + tile('words', 'My Words', allWords().length + ' saved') + tile(KIDS ? 'stickers' : 'assess', KIDS ? 'Sticker Book' : 'Where I Am Now', KIDS ? st.done + ' stickers' : 'Can-do check') + tile(KIDS ? 'pledge' : 'goals', KIDS ? 'My Promise' : 'Goals', KIDS ? '' : 'SMART goals') + (KIDS ? tile('voice', 'My Voice', 'Record and listen') : tile('voice', 'My Voice', 'Start and finish')) + (KIDS ? tile('more', 'For Parents', 'Backup and help') : tile('lib', 'Library', 'Grammar and sounds')) + (KIDS ? '' : tile('base', 'Word Baseline', '40 words') + tile('more', 'More', 'Backup and help')) + '</div>';
+  h += '<div class="epp-grid">' + tile('units', M.unit_word + 's', 'The full plan') + tile('words', 'My Words', allWords().length + ' saved') + tile(KIDS ? 'stickers' : 'assess', KIDS ? 'Sticker Book' : 'Where I Am Now', KIDS ? st.done + ' stickers' : 'Can-do check') + tile(KIDS ? 'pledge' : 'goals', KIDS ? 'My Promise' : 'Goals', KIDS ? '' : 'SMART goals') + (KIDS ? tile('voice', 'My Voice', 'Record and listen') : tile('voice', 'My Voice', 'Start and finish')) + (KIDS ? (S.profile.track === 'pre' ? tile('pguide', 'Parent Guide', 'How to use it together') : '') + tile('more', 'For Parents', 'Backup and help') : tile('lib', 'Library', 'Grammar and sounds')) + (KIDS ? '' : tile('base', 'Word Baseline', '40 words') + tile('more', 'More', 'Backup and help')) + '</div>';
   if (!st.complete && isOpen(n)) setTimeout(function () { getUnit(u, function (un) { var tt = $('#epp-todaytask'); if (un && tt) tt.textContent = un.days[dayIn(n) - 1].task; }); }, 0);
   if (installEv) h += '<button class="epp-btn alt wide" data-act="install">Install This Planner On My Phone</button>';
   else h += '<p class="epp-muted epp-center">On iPhone: tap Share, then Add To Home Screen. On Android: open the browser menu, then Install App.</p>';
@@ -161,7 +162,7 @@ function heat() {
   return h + '</div><p class="epp-muted">Each square is one day. Filled squares are days you finished.</p></div>';
 }
 var typeCache = {};
-function dayType(n) { var d = typeCache[n]; if (d) return d; var k = dayIn(n); var tk; if (KIDS) tk = k === 14 ? 'show' : ['word', 'listen', 'speak', 'read', 'write', 'play', 'free'][(k - 1) % 7]; else tk = k === 29 ? 'catch' : k === 30 ? 'lock' : ['vocab', 'listen', 'speak', 'read', 'write', 'grammar', 'free'][(k - 1) % 7]; return (typeCache[n] = tk); }
+function dayType(n) { var d = typeCache[n]; if (d) return d; var k = dayIn(n); var tk; if (KIDS) tk = k === 29 ? 'catch' : k === 30 ? 'show' : ['word', 'listen', 'speak', 'read', 'write', 'play', 'free'][(k - 1) % 7]; else tk = k === 29 ? 'catch' : k === 30 ? 'lock' : ['vocab', 'listen', 'speak', 'read', 'write', 'grammar', 'free'][(k - 1) % 7]; return (typeCache[n] = tk); }
 
 V.units = function () {
   var h = head(M.unit_word + 's', 'home', 'Your whole journey');
@@ -183,16 +184,16 @@ V.unit = function (u) {
 };
 function unitHtml(un) {
   var u = un.n, k = 'unit.' + u, h = '';
-  h += '<div class="epp-card"><p class="epp-tag">' + (KIDS ? 'Adventure Mission' : 'Mission Of The Month') + '</p><h3>' + esc(un.mission) + '</h3>';
+  h += '<div class="epp-card"><p class="epp-tag">' + (KIDS ? 'Month Mission' : 'Mission Of The Month') + '</p><h3>' + esc(un.mission) + '</h3>';
   if (!KIDS) {
     h += '<label>Choose Your Tier</label><div class="epp-seg v">';
     ['A', 'B', 'C'].forEach(function (t, i) { h += '<button type="button" class="' + ((getp(S, k + '.tier') || 'B') === t ? 'on' : '') + '" data-act="tier" data-u="' + u + '" data-v="' + t + '"><b>Tier ' + t + '</b><span>' + esc(un.tiers[i]) + '</span><em>' + ['Gentle Start', 'Recommended', 'Stretch'][i] + '</em></button>'; });
     h += '</div><label>Why This Matters To Me</label>' + bind(k + '.why', '', 'ta', 2) + '<label>My Reward When I Finish</label>' + bind(k + '.reward', 'Suggestion: ' + un.reward);
   }
   h += '</div>';
-  h += '<div class="epp-card"><h3>' + (KIDS ? 'Adventure Steps' : 'This Month\'s Four Steps') + '</h3>' + (un.steps ? un.steps.map(function (s, i) { return '<label class="epp-chk"><input type="checkbox" data-bind="' + k + '.step' + i + '"' + (getp(S, k + '.step' + i) ? ' checked' : '') + '> <span>Week ' + (i + 1) + ': ' + esc(s) + '</span></label>'; }).join('') : '<p>Week 1: learn the words. Week 2: use them in sentences.</p>') + '</div>';
+  h += '<div class="epp-card"><h3>' + (KIDS ? 'My Steps This Month' : 'This Month\'s Four Steps') + '</h3>' + un.steps.map(function (s, i) { return '<label class="epp-chk"><input type="checkbox" data-bind="' + k + '.step' + i + '"' + (getp(S, k + '.step' + i) ? ' checked' : '') + '> <span>Weeks ' + (2 * i + 1) + ' and ' + (2 * i + 2) + ': ' + esc(s) + '</span></label>'; }).join('') + '</div>';
   if (KIDS) {
-    h += '<div class="epp-card"><h3>My Ten Words</h3><p class="epp-muted">Tap a word to hear it. Tick the words you can say without help.</p><div class="epp-chips">' + un.words.map(function (w) { return '<span class="epp-chip"><button type="button" data-act="say" data-w="' + esc(w) + '">' + esc(w) + '</button><input type="checkbox" aria-label="I can say ' + esc(w) + '" data-bind="' + k + '.kw.' + esc(w) + '"' + (getp(S, k + '.kw.' + w) ? ' checked' : '') + '></span>'; }).join('') + '</div><p class="epp-ok">Sentence pattern: <b>' + esc(un.frame) + '</b></p></div>';
+    h += '<div class="epp-card"><h3>My Ten Words</h3><p class="epp-muted">Themes: ' + un.themes.map(esc).join(' and ') + '. Tap a word to hear it. Tick the words you can say without help.</p><div class="epp-chips">' + un.words.map(function (w) { return '<span class="epp-chip"><button type="button" data-act="say" data-w="' + esc(w) + '">' + esc(w) + '</button><input type="checkbox" aria-label="I can say ' + esc(w) + '" data-bind="' + k + '.kw.' + esc(w) + '"' + (getp(S, k + '.kw.' + w) ? ' checked' : '') + '></span>'; }).join('') + '</div>' + un.frames.map(function (f) { return '<p class="epp-ok">Sentence pattern: <b>' + esc(f) + '</b></p>'; }).join('') + '</div>';
   } else {
     h += '<div class="epp-card"><h3>My 3 Target Words</h3><p class="epp-muted">Three words you will use out loud every week this month.</p>' + [1, 2, 3].map(function (i) { return bind(k + '.tw' + i, i + '.'); }).join('') + '</div>';
     h += '<div class="epp-card"><h3>Habit Tracker</h3><p class="epp-muted">Name your own habits, then tick a box for each day you keep them.</p>' + [1, 2, 3].map(function (hi) {
@@ -237,10 +238,11 @@ function dayHtml(un, n) {
   var dd = un.days[dayIn(n) - 1], t = dtype(dd.type), k = 'days.' + n, h = '', d = S.days[n] || {};
   h += '<div class="epp-card epp-task"><p class="epp-tag">' + esc(t.en) + (t.ur ? ' &middot; <span class="epp-ur">' + esc(t.ur) + '</span>' : '') + '</p><h3>' + (KIDS ? 'Today\'s Adventure' : 'Today\'s Task') + '</h3><p>' + esc(dd.task) + '</p></div>';
   if (KIDS) {
-    h += '<div class="epp-card"><h3>Today\'s Words</h3><div class="epp-chips">' + un.words.map(function (w) { return '<span class="epp-chip"><button type="button" data-act="say" data-w="' + esc(w) + '">' + esc(w) + '</button></span>'; }).join('') + '</div><p class="epp-muted">Tap a word to hear it.</p></div>';
+    h += '<div class="epp-card"><h3>Today\'s Words</h3><div class="epp-chips">' + (dd.words || un.words).map(function (w) { return '<span class="epp-chip"><button type="button" data-act="say" data-w="' + esc(w) + '">' + esc(w) + '</button></span>'; }).join('') + '</div><p class="epp-muted">Tap a word to hear it.</p></div>';
     if (dd.type === 'speak' || dd.type === 'show') h += recBox('d' + n, 'Record Your Voice');
     h += '<div class="epp-card"><label>How Did It Feel?</label>' + faces(k + '.mood') + '<label>Minutes I Practised</label><input type="number" min="0" max="120" data-bind="' + k + '.mins" value="' + esc(d.mins || '') + '"><label>One Thing I Did Well Today</label>' + bind(k + '.win', '') + '</div>';
-    h += '<div class="epp-card epp-tipbox"><b>Tip For Parents</b><p>' + esc(dd.tip || '') + '</p></div>';
+    if (dd.guide) h += '<div class="epp-card epp-tipbox"><b>Parent Guide</b><ol>' + dd.guide.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol></div>';
+    else h += '<div class="epp-card epp-tipbox"><b>Tip For Parents</b><p>' + esc(dd.tip || '') + '</p></div>';
   } else if (dd.type === 'catch' || dd.type === 'lock') {
     if (dd.type === 'catch') h += '<div class="epp-card"><label>Pages I Did Not Finish</label>' + bind(k + '.skipped', 'Day numbers', 'ta', 2) + '<label>Words That Still Will Not Stick</label>' + bind(k + '.stuck', 'Write them here', 'ta', 3) + '<label>What Got In The Way This Month</label>' + bind(k + '.way', '', 'ta', 2) + '</div>';
     else {
@@ -355,6 +357,10 @@ V.lib = function () {
   return h + ph;
 };
 
+V.pguide = function () {
+  return head('Parent Guide', 'home', 'For Pre A1, ages 3 to 5') + M.pre_guide.map(function (g) { return '<div class="epp-card epp-tipbox"><h3>' + esc(g[0]) + '</h3><p>' + esc(g[1]) + '</p></div>'; }).join('');
+};
+
 V.cert = function () {
   var st = stats();
   if (!st.complete) return head('Certificate', 'home') + '<div class="epp-card"><p>Your certificate opens when you have finished all ' + TOTAL + ' days. You have finished ' + st.done + ' so far. Keep going.</p></div>';
@@ -420,7 +426,7 @@ root.addEventListener('click', function (e) {
   if (a === 'rec-start') return recStart(b.closest('.epp-rec'));
   if (a === 'rec-stop') return recStop(b.closest('.epp-rec'));
   if (a === 'install' && installEv) { installEv.prompt(); installEv = null; return; }
-  if (a === 'verify') { var c = ($('#codein').value || '').trim().toUpperCase(); b.disabled = true; fetch(C.rest + 'verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: C.type, code: c }) }).then(function (r) { return r.json(); }).then(function (j) { b.disabled = false; if (j.ok) { S.code = j.code; U = {}; LIB = null; save(); pull(function () { go('home'); }); } else { lockMsg = j.msg || 'This code is not valid.'; $('#codemsg').textContent = lockMsg; } }).catch(function () { b.disabled = false; $('#codemsg').textContent = 'Could not reach the server. Please check your internet.'; }); return; }
+  if (a === 'verify') { var c = ($('#codein').value || '').trim().toUpperCase(); b.disabled = true; fetch(C.rest + 'verify', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-EPP-Dev': DEV }, body: JSON.stringify({ type: C.type, code: c }) }).then(function (r) { return r.json(); }).then(function (j) { b.disabled = false; if (j.ok) { S.code = j.code; U = {}; LIB = null; save(); pull(function () { go('home'); }); } else { lockMsg = j.msg || 'This code is not valid.'; $('#codemsg').textContent = lockMsg; } }).catch(function () { b.disabled = false; $('#codemsg').textContent = 'Could not reach the server. Please check your internet.'; }); return; }
   if (a === 'backup') { push(); alert('Backed up.'); return; }
   if (a === 'restore') { pull(function () { alert('Restored the latest online backup, if one was newer.'); route(); }); return; }
   if (a === 'export') { var bl = new Blob([JSON.stringify(S)], { type: 'application/json' }), l = document.createElement('a'); l.href = URL.createObjectURL(bl); l.download = 'english-planner-' + C.type + '-' + today() + '.json'; l.click(); return; }

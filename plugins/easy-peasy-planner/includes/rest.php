@@ -17,6 +17,7 @@ function epp_throttle( $key, $max ) {
 	return true;
 }
 function epp_req_type( $r ) { $t = sanitize_key( $r->get_param( 'type' ) ); return isset( epp_types()[ $t ] ) ? $t : 'adults'; }
+function epp_req_dev( $r ) { $d = $r->get_header( 'x-epp-dev' ); $d = $d ? $d : $r->get_param( 'dev' ); return preg_match( '/^[A-Za-z0-9]{8,40}$/', (string) $d ) ? $d : ''; }
 function epp_req_code( $r ) { $c = $r->get_header( 'x-epp-code' ); return $c ? $c : $r->get_param( 'code' ); }
 
 function epp_rest_verify( $r ) {
@@ -24,14 +25,17 @@ function epp_rest_verify( $r ) {
 	$t = epp_req_type( $r ); $code = strtoupper( trim( (string) $r->get_param( 'code' ) ) );
 	$rec = epp_check_code( $code, $t );
 	if ( ! $rec ) return array( 'ok' => false, 'msg' => 'This code is not valid for this planner.' );
-	$all = epp_codes(); $all[ $code ]['uses'] = (int) ( $all[ $code ]['uses'] ?? 0 ) + 1; $all[ $code ]['last'] = gmdate( 'Y-m-d' ); update_option( 'epp_codes', $all, false );
+	$dev = epp_req_dev( $r ); if ( ! $dev ) return array( 'ok' => false, 'msg' => 'This device could not be recognised. Please reload the page.' );
+	$all = epp_codes(); $devs = isset( $all[ $code ]['devices'] ) ? $all[ $code ]['devices'] : array(); $max = max( 1, (int) ( $all[ $code ]['max'] ?? 2 ) );
+	if ( ! in_array( $dev, $devs, true ) ) { if ( count( $devs ) >= $max ) return array( 'ok' => false, 'msg' => 'This code is already used on the maximum number of devices. Please contact Easy Peasy English.' ); $devs[] = $dev; $all[ $code ]['devices'] = $devs; }
+	$all[ $code ]['uses'] = (int) ( $all[ $code ]['uses'] ?? 0 ) + 1; $all[ $code ]['last'] = gmdate( 'Y-m-d' ); update_option( 'epp_codes', $all, false );
 	return array( 'ok' => true, 'code' => $code, 'expires' => $rec['expires'] ?? '' );
 }
 
 function epp_rest_unit( $r ) {
-	$t = epp_req_type( $r ); $n = (int) $r->get_param( 'n' ); $track = $r->get_param( 'track' ) === 'a2' ? 'a2' : 'a1';
+	$t = epp_req_type( $r ); $n = (int) $r->get_param( 'n' ); $track = in_array( $r->get_param( 'track' ), array( 'pre', 'a1', 'a2' ), true ) ? $r->get_param( 'track' ) : 'a1';
 	if ( $n < 1 || $n > 6 ) return new WP_REST_Response( array( 'ok' => false ), 404 );
-	if ( $n > 1 && ! epp_check_code( epp_req_code( $r ), $t ) ) return new WP_REST_Response( array( 'ok' => false, 'locked' => true ), 403 );
+	if ( $n > 1 && ! epp_check_code( epp_req_code( $r ), $t, epp_req_dev( $r ) ) ) return new WP_REST_Response( array( 'ok' => false, 'locked' => true ), 403 );
 	$d = $t === 'kids' ? epp_data( "kids-$track-u$n" ) : epp_data( "adults-u$n" );
 	return $d ? array( 'ok' => true, 'unit' => $d ) : new WP_REST_Response( array( 'ok' => false ), 404 );
 }
@@ -46,7 +50,7 @@ function epp_rest_meta( $t, $code ) {
 
 function epp_rest_state( $r ) {
 	$t = epp_req_type( $r ); $code = strtoupper( trim( (string) epp_req_code( $r ) ) );
-	if ( ! epp_check_code( $code, $t ) ) return new WP_REST_Response( array( 'ok' => false ), 403 );
+	if ( ! epp_check_code( $code, $t, epp_req_dev( $r ) ) ) return new WP_REST_Response( array( 'ok' => false ), 403 );
 	if ( ! epp_throttle( 'state', 60 ) ) return new WP_REST_Response( array( 'ok' => false ), 429 );
 	$key = 'epp_state_' . $t . '_' . md5( $code );
 	if ( $r->get_method() === 'POST' ) {

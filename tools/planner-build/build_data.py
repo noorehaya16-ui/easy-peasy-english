@@ -98,59 +98,117 @@ adult_meta = dict(type='adults', title='English Learning Planner For Adults', un
 write('adults-meta', adult_meta)
 for i, m in enumerate(A): write('adults-u%d' % (i+1), adult_unit(i, m))
 
-# ---------------------------------------------------------------- KIDS (two tracks: A1 6-9, A2 10-13)
-K = [
- ('About Me','Hello, Friends',['name','age','family','mother','father','sister','brother','friend','happy','hello'],
-  ('I am ___. I am ___ years old.','My name is ___. I am ___ years old. I live in ___.')),
- ('Colours And Shapes','Colour Garden',['red','blue','green','yellow','circle','square','triangle','big','small','round'],
-  ('It is a ___ circle.','The ___ square is bigger than the ___ circle.')),
- ('Animals','Animal Friends',['cat','dog','bird','fish','horse','cow','lion','elephant','run','jump'],
-  ('The ___ can ___.','The ___ is bigger than the ___. It can ___.')),
- ('Food And Drink','Yummy Table',['apple','banana','rice','bread','milk','water','egg','chicken','hungry','tasty'],
-  ('I like ___. I do not like ___.','For breakfast I usually eat ___, but yesterday I ate ___.')),
- ('School And Home','My Little World',['book','pen','bag','teacher','desk','door','window','table','bed','lamp'],
-  ('This is my ___. It is on the ___.','There is a ___ next to the ___. I use it every day.')),
- ('My Day','Sun To Moon',['wake','eat','play','study','sleep','morning','afternoon','night','brush','wash'],
-  ('I ___ in the morning.','First I ___. Then I ___. After that I ___.')),
+# ---------------------------------------------------------------- KIDS (three levels, each 6 months / 180 days)
+# Themes: (name, words, (short frame, longer frame), sounds for Pre A1)
+T_AB = [
+ ('About Me',['name','age','family','mother','father','sister','brother','friend','happy','hello'],('I am ___. I am ___ years old.','My name is ___. I am ___ years old. I live in ___.')),
+ ('Colours And Shapes',['red','blue','green','yellow','circle','square','triangle','big','small','round'],('It is a ___ circle.','The ___ square is bigger than the ___ circle.')),
+ ('Animals',['cat','dog','bird','fish','horse','cow','lion','elephant','run','jump'],('The ___ can ___.','The ___ is bigger than the ___. It can ___.')),
+ ('Food And Drink',['apple','banana','rice','bread','milk','water','egg','chicken','hungry','tasty'],('I like ___. I do not like ___.','For breakfast I usually eat ___, but yesterday I ate ___.')),
+ ('School And Home',['book','pen','bag','teacher','desk','door','window','table','bed','lamp'],('This is my ___. It is on the ___.','There is a ___ next to the ___. I use it every day.')),
+ ('My Day',['wake','eat','play','study','sleep','morning','afternoon','night','brush','wash'],('I ___ in the morning.','First I ___. Then I ___. After that I ___.')),
+ ('My Body',['head','eyes','nose','mouth','hand','foot','arm','leg','ear','hair'],('I have two ___.','I use my ___ to ___. I use my ___ every day.')),
+ ('Clothes',['shirt','dress','shoes','socks','cap','coat','scarf','wear','clean','new'],('I wear a ___.','Today I am wearing a ___ and ___. They are ___.')),
+ ('Weather And Seasons',['sunny','rainy','cloudy','windy','hot','cold','summer','winter','snow','sky'],('It is ___ today.','In ___ the weather is ___. I like it because ___.')),
+ ('Places Around Town',['shop','park','school','hospital','mosque','market','road','bus','car','street'],('I go to the ___.','I go to the ___ by ___ with my ___.')),
+ ('Hobbies And Sports',['cricket','football','read','draw','sing','swim','paint','dance','race','game'],('I like to ___.','I like to ___ because it is ___. I do it on ___.')),
+ ('Feelings',['sad','angry','tired','scared','excited','proud','kind','shy','brave','calm'],('I feel ___.','I feel ___ when ___. Then I ___.')),
+]
+T_PRE = [
+ ('Colours',['red','blue','green','yellow','orange','pink','black','white','brown','purple'],('I see ___.','I see ___.'),['s','a','t','p']),
+ ('Shapes',['circle','square','triangle','rectangle','star','heart','oval','round','big','small'],('It is a ___.','It is a ___.'),['i','n','c k','e']),
+ ('Fruits',['apple','banana','mango','orange','grapes','guava','melon','lemon','cherry','pear'],('I like ___.','I like ___.'),['h','r','m','d']),
+ ('Vegetables',['potato','onion','tomato','carrot','peas','corn','cucumber','garlic','chilli','okra'],('I see a ___.','I see a ___.'),['g','o','u','l']),
+ ('Pets',['cat','dog','rabbit','bird','fish','parrot','turtle','kitten','puppy','hamster'],('A ___.','A ___.'),['f','b','ai','j']),
+ ('Farm Animals',['cow','horse','goat','sheep','hen','duck','donkey','buffalo','camel','rooster'],('The ___ is big.','The ___ is big.'),['oa','ie','ee','or']),
+ ('My Body',['head','eyes','ears','nose','mouth','hands','feet','legs','arms','hair'],('This is my ___.','This is my ___.'),['z','w','ng']),
+ ('My Family',['mother','father','sister','brother','baby','grandma','grandpa','uncle','aunt','family'],('This is my ___.','This is my ___.'),['v','oo (short)','oo (long)']),
+ ('Toys',['ball','doll','car','kite','blocks','teddy','drum','robot','train','puzzle'],('I have a ___.','I have a ___.'),['y','x','ch']),
+ ('Numbers One To Ten',['one','two','three','four','five','six','seven','eight','nine','ten'],('I see ___.','I see ___.'),['sh','th (thin)','th (this)']),
+ ('Clothes',['shirt','dress','shoes','socks','cap','coat','scarf','trousers','hat','bag'],('I wear a ___.','I wear a ___.'),['qu','ou','oi']),
+ ('Food And Drink',['bread','rice','egg','milk','water','juice','cake','biscuit','roti','soup'],('I like ___.','I like ___.'),['ue','er','ar']),
 ]
 KT = [('word','Word Day','Learn Ten Words'),('listen','Listen Day','Listen And Show'),('speak','Say-It Day','Say It Out Loud'),
       ('read','Read Day','Read And Find'),('write','Write Day','Write And Draw'),('play','Play Day','Play And Win'),('free','Free Day','Your Choice')]
-def kids_task(track, k, unit, ws, frames):
+def rot(ws, d):
+    return ws[5:] + ws[:5] if ((d - 1) // 7) % 2 == 1 else ws
+def kids_task(track, k, theme, d):
+    name, ws, frames = theme[0], rot(theme[1], d), theme[2]
+    sounds = theme[3] if len(theme) > 3 else []
+    f = frames[0] if track != 'a2' else frames[1]
+    L = ', '.join
+    if track == 'pre':
+        snd = ' and '.join(sounds) if sounds else ''
+        return {
+         'word': 'Parent: point to each one and say the word slowly: %s. Child says it back. Do it three times, then swap: the child says the word and the parent points.' % L(ws[:5]),
+         'listen': 'Press the sound button on each word: %s. Child points to the right picture, toy or thing at home.' % L(ws[:5]),
+         'speak': 'Sound time. Parent says these sounds out loud, short and clear: %s. Child copies. Then say the words %s and %s.' % (snd, ws[0], ws[1]) if snd else 'Say the words %s and %s, loud then quiet.' % (ws[0], ws[1]),
+         'read': 'Parent writes %s on a card in big letters. Child points to the first letter and says the word.' % L(ws[5:8]),
+         'write': 'Draw %s and %s in the air with a finger, then on paper. Colour them in. Parent writes the first letter of each word.' % (ws[0], ws[1]),
+         'play': 'Play Word Hunt. Parent says a word from the list, and the child finds it, points to it or acts it out. Then swap.',
+         'free': 'Your choice. Sing a song, say your favourite word five times, or show a family member one word.',
+        }[k]
     a1 = track == 'a1'
-    w1, w2, w3, w4, w5 = ws[0:2], ws[2:4], ws[4:6], ws[6:8], ws[8:10]
-    f = frames[0] if a1 else frames[1]
     return {
-     'word': ('Say these words three times each: %s. Say each one slowly, then fast, then in a whisper.' % ', '.join(ws[:5])) if a1 else ('Learn these words and say what each one means in your own words: %s. Write one sentence for each.' % ', '.join(ws[:5])),
-     'listen': ('Press the sound button on each word: %s. Point to the word you hear, with someone at home.' % ', '.join(ws[:5])) if a1 else ('Listen to each word: %s. Cover the screen, then write the words you remember hearing.' % ', '.join(ws[:5])),
+     'word': ('Say these words three times each: %s. Say each one slowly, then fast, then in a whisper.' % L(ws[:5])) if a1 else ('Learn these words and say what each one means in your own words: %s. Write one sentence for each.' % L(ws[:5])),
+     'listen': ('Press the sound button on each word: %s. Point to the word you hear, with someone at home.' % L(ws[:5])) if a1 else ('Listen to each word: %s. Cover the screen, then write the words you remember hearing.' % L(ws[:5])),
      'speak': ('Say this sentence with different words from the list: "%s" Say it five times.' % f) if a1 else ('Make three sentences with this pattern and say them to someone at home: "%s"' % f),
-     'read': ('Read the words aloud: %s. Clap once for every word.' % ', '.join(ws[5:])) if a1 else ('Read your sentences from Say-It Day aloud. Find two words you want to use again.'),
-     'write': ('Draw a picture of %s and %s. Write each word under its picture.' % (ws[0], ws[1])) if a1 else ('Write four sentences about this theme. Use at least five words from the list.'),
-     'play': ('Play Word Hunt with a family member. Say a word from the list; they find something for it, or point to it, or act it out. Then swap.'),
+     'read': ('Read the words aloud: %s. Clap once for every word.' % L(ws[5:])) if a1 else 'Read your sentences from Say-It Day aloud. Find two words you want to use again.',
+     'write': ('Draw a picture of %s and %s. Write each word under its picture.' % (ws[0], ws[1])) if a1 else 'Write four sentences about this theme. Use at least five words from the list.',
+     'play': 'Play Word Hunt with a family member. Say a word from the list; they find something for it, point to it, or act it out. Then swap.',
      'free': 'Choose your own practice. Teach one word to someone at home, sing a song in English, or draw your favourite word.',
     }[k]
-PARENT = {'word':'Say the words with your child and let them hear you say them in a relaxed way. Do not correct every sound.',
+PARENT = {'word':'Say the words with your child in a relaxed way. Do not correct every sound.',
  'listen':'Say a word and let your child point or show it. Praise the attempt, not only the right answer.',
- 'speak':'Listen without hurrying. If they get stuck, say the sentence slowly and let them copy it.',
- 'read':'Let your child read to you. Wait before you help.',
+ 'speak':'Listen without hurrying. If they get stuck, say it slowly and let them copy it.',
+ 'read':'Let your child read to you, or point along. Wait before you help.',
  'write':'Look at the drawing and ask about it in English: "What is this?"',
  'play':'Play for five minutes and keep it light. Winning is not the point.',
- 'free':'Ask what they chose and why. Any English they use today counts.'}
+ 'free':'Ask what they chose and why. Any English they use today counts.',
+ 'catch':'Use today to finish what was missed. A short, happy practice is better than a long one.',
+ 'show':'Ask your child to teach you three words. Teaching is the best way to remember.'}
+GUIDE = {
+ 'word':['Sit together, face to face, in a quiet spot. About 10 minutes is enough.','Say each word slowly and point to the real thing or a picture.','Let your child say it back. If it is not clear, say it again yourself. Do not make them repeat it again and again.','Finish with a clap and "Well done!". Then swap: your child says, you point.'],
+ 'listen':['Gather three or four real things or pictures from the list.','Say a word and let your child point to it. Wait a few seconds before you help.','If they point to the wrong one, say "Let us look again" and show the right one with a smile.','End on a success: finish with a word they know.'],
+ 'speak':['Say each sound or word clearly and short. Do not add extra sounds after it.','Show your mouth so your child can watch it.','Copy together, then let your child try alone. Any try is a good try.','Stop when your child is tired. Five happy minutes beat fifteen tired ones.'],
+ 'read':['Write the words big on cards, in clear lowercase letters.','Point to the first letter and say its sound, then say the word.','Let your child point and say it with you. Do not ask them to read alone.','Keep the cards in a box. Look at them again tomorrow.'],
+ 'write':['Sit side by side with crayons and paper. A big movement comes before a small one.','Draw the shape in the air together, then on paper. Holding the crayon well is not the goal yet.','Ask in English: "What is this?" and accept one word as the answer.','Write the first letter yourself and let your child colour or trace it.'],
+ 'play':['Make it a game: hide things, run to find them, act them out.','Use only words from this month. Say each one clearly when the child finds it.','Swap roles, so your child is the one who says the word.','Stop while it is still fun.'],
+ 'free':['Let your child lead. Ask what they would like to do in English today.','Join in and say the English words for what you both are doing.','Keep it light. Any English counts.'],
+ 'catch':['Look at the days that were missed. Pick the easiest one and do it together.','Do not try to catch up on everything. Short and happy is the goal.','Sing one song or say five favourite words before you finish.'],
+ 'show':['Ask your child to show their stickers to someone at home.','Let them teach that person three words. Teaching helps them remember.','Take a moment to say what they can do now that they could not do at the start of the month.'],
+}
+PRE_GUIDE = [
+ ['Before You Start','This planner is made for you and your child to use together. Your child is learning to hear and say English, so you lead and they follow. Sit side by side, switch off the TV, and keep every session short, about ten minutes.'],
+ ['How Each Day Works','Every day has one small task, a Parent Guide with the steps, and a few words your child can tap to hear. When you finish, tap the button and your child gets a sticker.'],
+ ['What To Say And Not To Say','Say "Well done" for every try. If a word is wrong, say it correctly yourself without pointing out the mistake. Never ask a young child to repeat a word again and again.'],
+ ['About The Sounds','Say letter sounds short and clear, not letter names: for example the first sound of sun, not the name of the letter. Your child will hear the sound button on whole words, so you say the single sounds yourself.'],
+ ['If A Day Goes Badly','Skip it. Come back the next day. There is a Catch-Up Day each month for exactly this reason.'],
+ ['Your Child Is Not Behind','Children learn at their own speed. Every child who practises a little most days is doing well. Do not compare with other children.'],
+]
+MONTH_NAMES = ['First Steps', 'Growing Words', 'Everyday Life', 'Me And My World', 'Out And About', 'Play And Express']
 def kids_unit(track, i):
-    name, sub, ws, frames = K[i]
+    themes = T_PRE if track == 'pre' else T_AB
+    A, B = themes[2*i], themes[2*i+1]
     days = []
-    for d in range(1, 15):
-        if d == 14:
-            days.append(dict(n=14, type='show', task='Show your stickers and say five words from this adventure to a family member. Then colour your adventure badge.', tip='Ask your child to teach you three words. Teaching is the best way to remember.'))
-            continue
+    for d in range(1, 29):
+        th = A if d <= 14 else B
         k = KT[(d - 1) % 7][0]
-        days.append(dict(n=d, type=k, task=kids_task(track, k, i, ws, frames), tip=PARENT[k]))
-    return dict(n=i+1, name=name, sub=sub, words=ws, frame=frames[0] if track=='a1' else frames[1], days=days,
-                mission='Say five words and one full sentence about "%s" to someone at home.' % name)
-kmeta = dict(type='kids', title='English Adventure Planner For Kids', units=6, unit_days=14, unit_word='Adventure',
-  day_types=[dict(k=k, en=e, ur='') for k,e,_ in KT] + [dict(k='show', en='Show-Off Day', ur='')],
-  unit_names=[k[0] for k in K], unit_sub=[k[1] for k in K], sample_days=7, tracks=[dict(k='a1', name='Level A1', ages='6 To 9 Years'), dict(k='a2', name='Level A2', ages='10 To 13 Years')])
+        dd = (d - 1) % 14 + 1
+        days.append(dict(n=d, type=k, task=kids_task(track, k, th, dd), tip=PARENT[k], words=th[1], **({'guide': GUIDE[k]} if track == 'pre' else {})))
+    days.append(dict(n=29, type='catch', task='Catch-up day. Finish the days you missed, and say your favourite five words out loud.', tip=PARENT['catch'], words=A[1][:5] + B[1][:5], **({'guide': GUIDE['catch']} if track == 'pre' else {})))
+    days.append(dict(n=30, type='show', task='Show-off day. Show your stickers and say ten words from this month to a family member. Then colour your month badge.', tip=PARENT['show'], words=A[1][:5] + B[1][:5], **({'guide': GUIDE['show']} if track == 'pre' else {})))
+    steps = ['Learn the words of %s.' % A[0], 'Use the words of %s in sentences.' % A[0], 'Learn the words of %s.' % B[0], 'Use the words of %s in sentences.' % B[0]]
+    return dict(n=i+1, name=MONTH_NAMES[i], themes=[A[0], B[0]], words=A[1] + B[1], frames=[A[2][0] if track != 'a2' else A[2][1], B[2][0] if track != 'a2' else B[2][1]], steps=steps, days=days,
+                mission='Say ten words and one full sentence from "%s" and "%s" to someone at home.' % (A[0], B[0]))
+kmeta = dict(type='kids', title='English Adventure Planner For Kids', units=6, unit_days=30, unit_word='Month',
+  day_types=[dict(k=k, en=e, ur='') for k,e,_ in KT] + [dict(k='catch', en='Catch-Up Day', ur=''), dict(k='show', en='Show-Off Day', ur='')],
+  unit_names=MONTH_NAMES, unit_sub=['' for _ in MONTH_NAMES], sample_days=7, pre_guide=PRE_GUIDE,
+  tracks=[dict(k='pre', name='Pre A1', ages='3 To 5 Years'), dict(k='a1', name='Level A1', ages='6 To 9 Years'), dict(k='a2', name='Level A2', ages='10 To 13 Years')])
 write('kids-meta', kmeta)
-for tr in ('a1','a2'):
+import glob
+for f in glob.glob(os.path.join(OUT, 'kids-*-u*.php')): os.remove(f)
+for tr in ('pre','a1','a2'):
     for i in range(6): write('kids-%s-u%d' % (tr, i+1), kids_unit(tr, i))
 
 # ---------------------------------------------------------------- Shared adults library (locked)

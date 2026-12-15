@@ -28,7 +28,7 @@ function epp_make_code() {
 }
 
 /** Returns the code record if the code is valid for this edition, else false. */
-function epp_check_code( $code, $type ) {
+function epp_check_code( $code, $type, $dev = false ) {
 	$code = strtoupper( trim( (string) $code ) );
 	if ( ! $code ) return false;
 	$all = epp_codes();
@@ -37,6 +37,10 @@ function epp_check_code( $code, $type ) {
 	if ( ! empty( $r['revoked'] ) ) return false;
 	if ( ! empty( $r['expires'] ) && $r['expires'] < gmdate( 'Y-m-d' ) ) return false;
 	if ( ! in_array( $r['type'], array( $type, 'both' ), true ) ) return false;
+	if ( $dev !== false ) {
+		$devs = isset( $r['devices'] ) && is_array( $r['devices'] ) ? $r['devices'] : array();
+		if ( ! in_array( $dev, $devs, true ) ) return false;
+	}
 	return $r;
 }
 

@@ -1,8 +1,8 @@
 === Easy Peasy English Planner ===
-Version: 0.1.0
+Version: 0.2.0
 Shortcodes: [easy_peasy_planner type="adults"] and [easy_peasy_planner type="kids"]
 
-An installable English planner (adults: 6 months, 180 days; kids: 12 weeks, 84 days, levels A1 and A2).
+An installable English planner (adults, and kids in three levels: Pre A1, A1, A2; each 6 months, 180 days). Pre A1 is parent-guided.
 - First week is free to try; everything else opens with an access code (WordPress admin > English Planner > Make Access Codes).
 - Progress is saved on the phone, backed up online with the code, and works offline after the first visit.
 - Two draft pages are created on activation: /planner-adults/ and /planner-kids/. Publish them when ready.

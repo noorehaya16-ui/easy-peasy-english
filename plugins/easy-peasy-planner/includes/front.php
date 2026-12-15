@@ -20,7 +20,7 @@ add_shortcode( 'easy_peasy_planner', function ( $atts ) {
 /** Library for locked adults part: sent only with a valid code. */
 add_action( 'rest_api_init', function () {
 	register_rest_route( 'epp/v1', '/library', array( 'methods' => 'GET', 'permission_callback' => '__return_true', 'callback' => function ( $r ) {
-		if ( ! epp_check_code( epp_req_code( $r ), 'adults' ) ) return new WP_REST_Response( array( 'ok' => false ), 403 );
+		if ( ! epp_check_code( epp_req_code( $r ), 'adults', epp_req_dev( $r ) ) ) return new WP_REST_Response( array( 'ok' => false ), 403 );
 		return array( 'ok' => true, 'library' => epp_data( 'adults-library' ) );
 	} ) );
 } );
