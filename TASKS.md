@@ -16,7 +16,8 @@ Last updated: 18 December 2026. Claude updates this file after every piece of wo
 
 ## AI For Teachers Masterclass
 - [x] 18 Dec: poora saaman tayar: content/masterclass-ai-for-teachers/ (25 slides, facilitator guide, 4 free resources docx+pdf, sample marks, 12 backup reports, promo texts, landing page). Dekhein README.md
-- [ ] Owner: tareekh, waqt, fee, platform, demo tool tay karein (poster mein nahi)
+- [x] 18 Dec: slides class-facing (26), alag file Claude-Class-Steps (kab Claude kholna), 4 resource PDF final. Class Saturday 19 Dec, Google Meet, Claude free + Claude Code
+- [ ] Owner: fee aur seats tay karein (poster mein nahi). Claude Code free plan mein nahi (search), isliye Plan B (free chat) guide mein hai
 - [ ] Owner: slides aur guide parh kar badlav batayein; demo ek din pehle tool mein test karein
 - [ ] Landing page website par lagani hai ya nahi (owner ki ijazat)
 
