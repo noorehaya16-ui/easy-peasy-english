@@ -17,7 +17,7 @@ add_shortcode( 'easy_peasy_planner', function ( $atts ) {
 	wp_register_script( 'epp-chars', EPP_URL . 'assets/characters.js', array(), EPP_VERSION, true );
 	wp_enqueue_script( 'epp', EPP_URL . 'assets/planner.js', array( 'epp-chars' ), EPP_VERSION, true );
 	wp_add_inline_script( 'epp', 'window.EPP_CFG=' . wp_json_encode( $cfg ) . ';', 'before' );
-	return '<div id="epp-app" class="epp epp-' . esc_attr( $t ) . ( 'adults' === $t ? ' epp-glass' : '' ) . '" data-type="' . esc_attr( $t ) . '"><noscript>Please turn on JavaScript to use the planner.</noscript></div>';
+	return '<div id="epp-app" class="epp epp-' . esc_attr( $t ) . ' epp-glass' . '" data-type="' . esc_attr( $t ) . '"><noscript>Please turn on JavaScript to use the planner.</noscript></div>';
 } );
 
 /** Urdu text uses the website's own Jameel Noori Nastaleeq file (Media Library, Elementor custom font), found once and remembered. */
