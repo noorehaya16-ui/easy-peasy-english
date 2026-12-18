@@ -1,6 +1,6 @@
 # Kaam Ki List
 
-Last updated: 15 December 2026. Claude updates this file after every piece of work.
+Last updated: 18 December 2026. Claude updates this file after every piece of work.
 
 ## Aap Ke Zimme (Owner)
 - [ ] LMS → Lessons → Course Updates: Kids aur Phonics ka "Update" dabana (15 Dec tak nahi dabaya)
@@ -13,6 +13,12 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
+
+## AI For Teachers Masterclass
+- [x] 18 Dec: poora saaman tayar: content/masterclass-ai-for-teachers/ (25 slides, facilitator guide, 4 free resources docx+pdf, sample marks, 12 backup reports, promo texts, landing page). Dekhein README.md
+- [ ] Owner: tareekh, waqt, fee, platform, demo tool tay karein (poster mein nahi)
+- [ ] Owner: slides aur guide parh kar badlav batayein; demo ek din pehle tool mein test karein
+- [ ] Landing page website par lagani hai ya nahi (owner ki ijazat)
 
 ## Mascot (Peasy)
 - [x] 3D Peasy, welcome awaz (Urdu aur English), guided tour, tap karne par bolna, link dabane par chup hona
