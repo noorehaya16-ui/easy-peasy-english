@@ -11,7 +11,7 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
   - [ ] easy-peasy-wordpower **v0.3.0** (0.1.1 aur 0.2.0 ki jagah seedha ye): "My Words" box, Mastered ki wazahat. Real photos wala v0.3.1 aa raha hai
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
-- [ ] **Planner plugin**: easy-peasy-planner v1.1.0 upload karein (Plugins > Add New > Upload). Phir "English Planner" menu mein code banayen, aur draft pages planner-adults aur planner-kids dekh kar Publish karein
+- [ ] **Planner plugin**: easy-peasy-planner v1.2.0 upload karein (Plugins > Add New > Upload). Phir "English Planner" menu mein code banayen, aur draft pages planner-adults aur planner-kids dekh kar Publish karein
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
 
@@ -102,3 +102,5 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
 - [x] Planner ka content (180 din ke tasks, lessons, assessments, Urdu) bilkul nahi badla: data/ ki files git mein waisi hi hain
 - [ ] Kids planner: abhi ice-cream pastel purane andaaz mein; agar chahiye to usi glass bento andaaz mein pastel theme ke saath banega
 - [ ] Peasy tour ki naye 13 steps ki script (docs/PLANNER-TOUR-SCRIPTS.md) owner ki "yes" ke liye
+- [x] v1.2.0: Bookshelf ab poori Library: teen shelves (Reading Now, Want To Read, Finished) lakdi ki, alag alag design ki kitaben (bands, labels, tirchi), plant/candle/kitabon ka dher, 3D cover, rating, CEFR level, kitab ki type (Book, Graded Reader, Story, Article), "pages a day" (finish-by date se), Reading Session timer (minute din mein jurte hain), kitab ke naye words (seedha Smart Review mein), quotes, notes, saal ka reading goal ring, pages this week chart
+- [x] v1.2.0: Colour theme badalne ka option har page par (upar "Theme" button) aur bookshelf page par; shelf ki lakdi bhi (Walnut, Oak, Ivory, Plum)

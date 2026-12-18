@@ -532,7 +532,7 @@ var IC = {
   puzzles: 'M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4h-4v-2a2 2 0 1 0-4 0v2H6v-4h2a2 2 0 1 0 0-4H6V6h4z', notes: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
   stickers: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', pledge: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
   flame: 'M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z', guide: 'M4 5h16v11H9l-5 4z', share: 'M12 3v12M8 7l4-4 4 4M5 13v7h14v-7', bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',
-  mail: 'M3 6h18v12H3zM3 7l9 7 9-7', timer: 'M12 8v5l3 2M9 2h6M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z', print: 'M7 9V3h10v6M7 17H4v-6h16v6h-3M7 14h10v7H7z', cert: 'M4 5h16v11H4zM8 21l4-3 4 3v-5H8zM8 9h8'
+  mail: 'M3 6h18v12H3zM3 7l9 7 9-7', timer: 'M12 8v5l3 2M9 2h6M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z', print: 'M7 9V3h10v6M7 17H4v-6h16v6h-3M7 14h10v7H7z', cert: 'M4 5h16v11H4zM8 21l4-3 4 3v-5H8zM8 9h8', palette: 'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.5-2.5H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5zM7.5 11h.01M10 7.5h.01M14 7.5h.01M16.5 11h.01'
 };
 function icon(n) { if (n === 'more') return '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg>'; return '<svg viewBox="0 0 24 24"><path d="' + (IC[n] || IC.home) + '"/></svg>'; }
 
@@ -540,7 +540,7 @@ function icon(n) { if (n === 'more') return '<svg viewBox="0 0 24 24"><circle cx
 function topbar() {
   var st = stats();
   return '<div class="epp-bar"><div class="epp-mark">EP</div><div class="epp-brand"><b>' + (KIDS ? 'Adventure Planner' : 'Easy Peasy Planner') + '</b><span>' + (KIDS ? 'Learn &amp; Have Fun' : 'Six Months To Fluency') + '</span></div>'
-    + '<button class="epp-chipbtn" data-act="go" data-to="progress" aria-label="Streak">' + icon('flame') + '<span>' + st.streak + '</span></button><button class="epp-chipbtn" data-act="gopen" aria-label="Guide">' + icon('guide') + '<span>Guide</span></button></div>';
+    + '<button class="epp-chipbtn" data-act="go" data-to="progress" aria-label="Streak">' + icon('flame') + '<span>' + st.streak + '</span></button><button class="epp-chipbtn" data-act="gopen" aria-label="Guide">' + icon('guide') + '<span>Guide</span></button>' + (KIDS ? '' : '<button class="epp-chipbtn" data-act="thememenu" aria-label="Colour theme">' + icon('palette') + '<span>Theme</span></button>') + '</div>';
 }
 function dock(v) {
   var items = [['home', 'Home', 'home'], ['day/' + stats().cur, 'Today', 'today'], ['review', KIDS ? 'Cards' : 'Review', 'review'], ['progress', 'Progress', 'progress'], ['more', 'More', 'more']];
@@ -657,7 +657,7 @@ function coachCard() { var c = coach(); return '<div class="epp-card epp-coach" 
 var RV = { q: [], i: 0, flip: false, n: 0, loaded: false, pool: [] };
 var BOX = [1, 3, 7, 14, 30];
 function addDays(d, n) { var x = new Date(d + 'T00:00:00'); x.setDate(x.getDate() + n); return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); }
-function revPool() { if (!KIDS) { var seen = {}, out = []; allWords().forEach(function (w) { var k = w.w.toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push({ w: w.w, m: w.m, s: w.s }); } }); return out; } return RV.pool; }
+function revPool() { if (!KIDS) { var seen = {}, out = []; allWords().forEach(function (w) { var k = w.w.toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push({ w: w.w, m: w.m, s: w.s }); } }); books().forEach(function (b) { b.words.forEach(function (w) { var k = String(w.w).toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push({ w: w.w, m: w.m, s: 'From: ' + b.title }); } }); }); return out; } return RV.pool; }
 function revDue() {
   var rev = S.rev || {}, t = today(), due = [], fresh = [];
   revPool().forEach(function (c) { var r = rev[c.w.toLowerCase()]; if (!r) fresh.push(c); else if (r.next <= t) due.push(c); });
@@ -712,7 +712,7 @@ var LEVELS_A = ['Beginner', 'Explorer', 'Practiser', 'Speaker', 'Storyteller', '
 var LEVELS_K = ['Little Star', 'Word Explorer', 'Word Collector', 'Brave Speaker', 'Story Friend', 'Super Reader', 'Word Hero', 'English Champion'];
 function xpInfo() {
   var st = stats(), rv = 0; Object.keys(S.revlog || {}).forEach(function (k) { rv += S.revlog[k]; });
-  var xp = st.done * 20 + st.words * 2 + Math.floor(st.mins / 5) + rv + books().filter(function (b) { return b.done; }).length * 50, L = 1 + Math.floor(Math.sqrt(xp / 40)), lo = 40 * (L - 1) * (L - 1), hi = 40 * L * L, names = KIDS ? LEVELS_K : LEVELS_A;
+  var xp = st.done * 20 + st.words * 2 + Math.floor(st.mins / 5) + rv + books().filter(function (b) { return b.status === 'done'; }).length * 50, L = 1 + Math.floor(Math.sqrt(xp / 40)), lo = 40 * (L - 1) * (L - 1), hi = 40 * L * L, names = KIDS ? LEVELS_K : LEVELS_A;
   return { xp: xp, L: L, name: names[Math.min(L - 1, names.length - 1)], pct: Math.min(1, (xp - lo) / (hi - lo)), to: hi - xp };
 }
 function bestStreak() { var ds = {}; Object.keys(S.days).forEach(function (k) { if (S.days[k].done && S.days[k].dt) ds[S.days[k].dt] = 1; }); var ks = Object.keys(ds).sort(), best = 0, run = 0, prev = ''; ks.forEach(function (k) { run = prev && addDays(prev, 1) === k ? run + 1 : 1; best = Math.max(best, run); prev = k; }); return best; }
@@ -938,7 +938,7 @@ function sidebar(v) {
 var THEMES = [['brand', 'My Brand', ['#bc3265', '#682872']], ['magenta', 'Magenta', ['#ff4fa0', '#8a0f55']], ['sunset', 'Sunset', ['#ff8a4c', '#a02357']], ['ocean', 'Ocean', ['#2bb5c4', '#1b4f9e']], ['forest', 'Forest', ['#45b884', '#14594a']], ['night', 'Midnight', ['#6a6af0', '#2b2480']]];
 function themeKey() { var t = S.profile.theme; return THEMES.some(function (x) { return x[0] === t; }) ? t : 'brand'; }
 function themeSwatches() { return '<div class="epp-colors">' + THEMES.map(function (t) { return '<button type="button" style="background:linear-gradient(145deg,' + t[2][0] + ',' + t[2][1] + ')" class="' + (themeKey() === t[0] ? 'on' : '') + '" data-act="theme" data-v="' + t[0] + '" aria-label="' + t[1] + '" title="' + t[1] + '"></button>'; }).join('') + '</div><p class="epp-muted">' + esc((THEMES.filter(function (t) { return t[0] === themeKey(); })[0] || THEMES[0])[1]) + '</p>'; }
-function applyTheme() { if (!KIDS) root.setAttribute('data-theme', themeKey()); }
+function applyTheme() { if (!KIDS) { root.setAttribute('data-theme', themeKey()); root.setAttribute('data-shelf', S.profile.shelf || 'walnut'); } }
 
 /* ---------- growth tree (grows with finished days) ---------- */
 var TREE_NAMES = ['Seed', 'Sprout', 'Seedling', 'Sapling', 'Young Tree', 'Blossom Tree', 'Grand Tree'];
@@ -962,30 +962,99 @@ function sceneSvg() {
   return '<svg class="epp-scene" viewBox="0 0 360 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sky[0] + '"/><stop offset="1" stop-color="' + sky[1] + '"/></linearGradient></defs><rect width="360" height="130" fill="url(#sk)"/>' + stars + '<circle cx="' + sx + '" cy="' + sy + '" r="' + (night ? 12 : 17) + '" fill="' + (night ? '#fff6d6' : '#fff2b8') + '" opacity=".95"/>' + (night ? '' : '<circle cx="' + sx + '" cy="' + sy + '" r="26" fill="#fff2b8" opacity=".25"/>') + '<path d="M0 100q60-34 130-10t120 0 110-14v54H0z" fill="#6cc08a" opacity=".85"/><path d="M0 116q80-22 160-6t200-10v30H0z" fill="#3f9d6a"/><g transform="translate(250 28) scale(.78)">' + treeSvg(st, 'x').replace(/<\/?svg[^>]*>/g, '') + '</g></svg>';
 }
 
-/* ---------- my bookshelf ---------- */
-var BOOKCOL = ['#e86f8f', '#f4a259', '#f2cf66', '#6cc08a', '#5aa9e6', '#9b87f5', '#e07be0', '#4fb5a5'];
-var BK = { sel: '', add: false };
-function books() { S.books = S.books || []; return S.books; }
+/* ---------- my library: bookshelf ---------- */
+var BOOKCOL = ['#e86f8f', '#f4a259', '#f2cf66', '#6cc08a', '#5aa9e6', '#9b87f5', '#e07be0', '#4fb5a5', '#d9534f', '#3d6f9e'];
+var BKTYPES = ['Book', 'Graded Reader', 'Story', 'Article', 'Other'], LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+var BK = { sel: '', add: false, tab: 'prog', ns: { color: BOOKCOL[0], type: 'Book', level: 'B1', status: 'reading' }, filter: 'all' };
+var BKT = { run: false, sec: 0, id: 0, asked: false };
+function books() { S.books = S.books || []; S.books.forEach(function (b) { if (!b.status) b.status = b.done ? 'done' : 'reading'; b.words = b.words || []; b.quotes = b.quotes || []; }); return S.books; }
 function bookFind(id) { return books().filter(function (b) { return b.id === id; })[0]; }
+function bookIdx(id) { var a = books(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return i; return -1; }
+function hsh(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
+function reroute() { var y = window.scrollY; route(); window.scrollTo(0, y); }
 function spine(b) {
-  var h = 104 + Math.min(40, Math.round((b.pages || 150) / 10)), w = 40 + Math.min(26, Math.round((b.pages || 150) / 22));
-  return '<button class="bk' + (BK.sel === b.id ? ' sel' : '') + '" data-act="bksel" data-id="' + b.id + '" style="height:' + h + 'px;width:' + w + 'px;background:linear-gradient(90deg,rgba(255,255,255,.28),rgba(0,0,0,.12)),' + esc(b.color || BOOKCOL[0]) + '" title="' + esc(b.title) + '"><span>' + esc(b.title) + '</span></button>';
+  var v = hsh(b.id) % 3, h = 112 + Math.min(54, Math.round((b.pages || 150) / 9)), w = 38 + Math.min(34, Math.round((b.pages || 150) / 16)), lean = hsh(b.id + 't') % 7 === 0 ? ' lean' : '';
+  var bg = 'linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,0) 18%,rgba(0,0,0,.16) 90%,rgba(0,0,0,.34)),' + esc(b.color || BOOKCOL[0]);
+  return '<button class="bk v' + v + (BK.sel === b.id ? ' sel' : '') + lean + '" data-act="bksel" data-id="' + b.id + '" style="height:' + h + 'px;width:' + w + 'px;background:' + bg + '" title="' + esc(b.title) + '"><i class="bn t"></i><span>' + esc(b.title) + '</span><i class="bn b"></i>' + (v === 2 ? '<u></u>' : '') + '</button>';
 }
-function shelfRow(list, empty) { return '<div class="epp-shelf">' + (list.length ? list.map(spine).join('') : '<p class="epp-muted">' + esc(empty) + '</p>') + '</div>'; }
-function bookEditor(b) {
-  var pct = b.pages ? Math.min(100, Math.round(b.page / b.pages * 100)) : 0;
-  return '<div class="epp-card epp-bkedit"><p class="epp-mono">' + (b.done ? 'Finished' : 'Reading Now') + '</p><h3>' + esc(b.title) + '</h3>' + (b.author ? '<p class="epp-muted">' + esc(b.author) + '</p>' : '') + '<div class="cnt"><button class="rb" data-act="bkpage" data-d="-10" aria-label="Minus ten pages">&minus;</button><div class="cnum"><span class="epp-dot" id="bk-n">' + b.page + '</span><small>Page ' + b.page + ' of ' + b.pages + '</small></div><button class="rb big" data-act="bkpage" data-d="10" aria-label="Plus ten pages">+</button></div><div class="cbar"><i id="bk-f" style="width:' + pct + '%"></i></div><div class="epp-row"><button class="epp-btn alt" data-act="bkpage" data-d="1">+ 1 Page</button><button class="epp-btn" data-act="bkdone">' + (b.done ? 'Read It Again' : 'Mark As Finished') + '</button><button class="epp-btn alt" data-act="bkdel">Remove</button></div></div>';
+var PROPS = [
+  '<svg class="prop" viewBox="0 0 60 80"><path d="M16 56h28l-4 22H20z" fill="#c9835a"/><rect x="14" y="52" width="32" height="7" rx="2" fill="#dd9a70"/><path d="M30 52C22 38 12 34 8 24c12 0 20 8 22 20 2-14 10-26 22-28-2 12-10 22-22 36z" fill="#5fbf86"/><path d="M30 52c-2-14 0-26 10-34" stroke="#3f9d6a" stroke-width="2" fill="none"/></svg>',
+  '<svg class="prop" viewBox="0 0 50 80"><rect x="14" y="40" width="22" height="38" rx="3" fill="#f6ead2"/><rect x="14" y="40" width="22" height="6" rx="3" fill="#e9d6b0"/><path d="M25 38c-6-8 0-14 0-20 6 6 6 12 0 20z" fill="#ffc94d"/><path d="M25 36c-3-4 0-7 0-10 3 3 3 6 0 10z" fill="#fff3b8"/><rect x="24" y="38" width="2" height="4" fill="#7a5a3a"/></svg>',
+  '<svg class="prop" viewBox="0 0 60 60"><rect x="8" y="34" width="44" height="9" rx="2" fill="#9b87f5"/><rect x="12" y="25" width="38" height="9" rx="2" fill="#f4a259"/><rect x="10" y="16" width="40" height="9" rx="2" fill="#6cc08a"/><rect x="8" y="34" width="44" height="2" fill="rgba(255,255,255,.4)"/></svg>'
+];
+function shelfRow(list, empty, pi) { return '<div class="epp-wood"><div class="epp-shelf">' + (list.length ? list.map(spine).join('') : '<p class="epp-muted">' + esc(empty) + '</p>') + '</div><div class="props">' + PROPS[pi % PROPS.length] + '</div></div>'; }
+function bookRead(b) { return b.status === 'done' ? b.pages : (b.page || 0); }
+function daysBetween(a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000); }
+function goalBooks() { return +S.profile.bookgoal || 6; }
+function readWeek() { var out = [], t = today(), i, l = S.readlog || {}; for (i = 6; i >= 0; i--) { var d = addDays(t, -i); out.push([d, l[d] || 0]); } return out; }
+function cover(b, cls) { return '<div class="bkcover ' + (cls || '') + '" style="background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(0,0,0,.18)),' + esc(b.color) + '"><div class="sp"></div><div class="tt"><small>' + esc(b.type || 'Book') + '</small><b>' + esc(b.title) + '</b><i></i><span>' + esc(b.author || '') + '</span></div></div>'; }
+function stars(b) { var s = ''; for (var i = 1; i <= 5; i++) s += '<button type="button" class="st ' + ((b.rating || 0) >= i ? 'on' : '') + '" data-act="bkrate" data-v="' + i + '" aria-label="' + i + ' stars"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button>'; return '<div class="stars">' + s + '</div>'; }
+function chipSet(act, list, cur) { return '<div class="chipset">' + list.map(function (x) { return '<button type="button" class="' + (x === cur ? 'on' : '') + '" data-act="' + act + '" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div>'; }
+function bookPanel(b) {
+  var pct = b.pages ? Math.min(100, Math.round(bookRead(b) / b.pages * 100)) : 0, pace = '';
+  if (b.status === 'reading' && b.target) { var left = Math.max(1, daysBetween(today(), b.target)), need = Math.max(0, b.pages - b.page); pace = '<p class="pace"><b>' + Math.ceil(need / left) + ' pages a day</b> to finish by ' + fmt(b.target) + ' (' + left + ' days left)</p>'; }
+  var h = '<div class="epp-card epp-bkpanel"><div class="bkhead">' + cover(b) + '<div class="bki"><p class="epp-mono">' + ({ want: 'Want To Read', reading: 'Reading Now', done: 'Finished' })[b.status] + (b.level ? ' &middot; ' + esc(b.level) : '') + '</p><h2>' + esc(b.title) + '</h2>' + (b.author ? '<p class="epp-muted">' + esc(b.author) + '</p>' : '') + stars(b) + '<div class="epp-row" style="justify-content:flex-start">' + (b.status === 'want' ? '<button class="epp-btn" data-act="bkstatus" data-v="reading">Start Reading</button>' : '') + (b.status === 'reading' ? '<button class="epp-btn" data-act="bkstatus" data-v="done">Mark As Finished</button>' : '') + (b.status === 'done' ? '<button class="epp-btn alt" data-act="bkstatus" data-v="reading">Read It Again</button>' : '') + '<button class="epp-btn alt" data-act="bkdel">Remove</button></div></div>' + ring(pct / 100, pct + '%', 'Read') + '</div>';
+  h += '<div class="epp-seg bktabs">' + [['prog', 'Progress'], ['words', 'Words (' + b.words.length + ')'], ['quotes', 'Quotes (' + b.quotes.length + ')'], ['notes', 'Notes']].map(function (t) { return '<button type="button" class="' + (BK.tab === t[0] ? 'on' : '') + '" data-act="bktab" data-v="' + t[0] + '"><b>' + t[1] + '</b></button>'; }).join('') + '</div>';
+  if (BK.tab === 'prog') {
+    h += '<div class="cnt"><button class="rb" data-act="bkpage" data-d="-10" aria-label="Minus ten pages">&minus;</button><div class="cnum"><span class="epp-dot" id="bk-n">' + bookRead(b) + '</span><small id="bk-s">Page ' + bookRead(b) + ' of ' + b.pages + '</small></div><button class="rb big" data-act="bkpage" data-d="10" aria-label="Plus ten pages">+</button></div><div class="cbar"><i id="bk-f" style="width:' + pct + '%"></i></div>';
+    h += '<div class="epp-row"><button class="epp-btn alt" data-act="bkpage" data-d="1">+ 1 Page</button><button class="epp-btn alt" data-act="bkpage" data-d="5">+ 5 Pages</button><button class="epp-btn alt" data-act="bkpage" data-d="25">+ 25 Pages</button></div>' + pace;
+    h += '<label>Finish By (Optional)</label><input type="date" data-bind="books.' + bookIdx(b.id) + '.target" value="' + esc(b.target || '') + '">';
+    h += '<div class="bksess"><p class="epp-mono">Reading Session</p><div class="sessrow"><span class="epp-dot" id="bks-t">' + bkFmt(BKT.sec) + '</span><button class="epp-btn' + (BKT.run ? ' alt' : '') + '" data-act="bkread" id="bks-b">' + (BKT.run ? 'Stop' : 'Start Reading') + '</button></div>' + (BKT.asked ? '<div class="sessform"><label>Pages You Read In This Session</label><input id="bks-p" type="number" min="0" max="500" value="10"><button class="epp-btn" data-act="bksess">Save Session</button></div>' : '') + '<p class="epp-muted">The minutes are added to today\'s practice.</p></div>';
+  }
+  if (BK.tab === 'words') h += '<p class="epp-muted">New words from this book go into your Smart Review cards.</p><div class="wrow2"><input id="bkw-w" placeholder="Word"><input id="bkw-m" placeholder="Meaning"><button class="epp-btn" data-act="bkword">Add</button></div>' + (b.words.length ? b.words.map(function (w, i) { return '<div class="bkli"><button class="epp-ico" data-act="say" data-w="' + esc(w.w) + '" aria-label="Hear">&#9654;</button><div><b>' + esc(w.w) + '</b> <span class="epp-muted">' + esc(w.m || '') + '</span></div><button class="x" data-act="bkwdel" data-i="' + i + '" aria-label="Remove">&times;</button></div>'; }).join('') : '<p class="epp-muted">No words yet.</p>');
+  if (BK.tab === 'quotes') h += '<textarea id="bkq-t" rows="3" placeholder="A line worth keeping"></textarea><button class="epp-btn" data-act="bkquote">Save Quote</button>' + (b.quotes.length ? b.quotes.map(function (q, i) { return '<div class="bkq"><p>&ldquo;' + esc(q) + '&rdquo;</p><button class="x" data-act="bkqdel" data-i="' + i + '" aria-label="Remove">&times;</button></div>'; }).join('') : '<p class="epp-muted">Quotes you keep appear here.</p>');
+  if (BK.tab === 'notes') h += '<label>My Notes About This Book</label>' + bind('books.' + bookIdx(b.id) + '.notes', '', 'ta', 6) + '<label>Type</label>' + chipSet('bktypeset', BKTYPES, b.type) + '<label>Level</label>' + chipSet('bklevelset', LEVELS, b.level);
+  return h + '</div>';
 }
+function bkFmt(s) { var m = Math.floor(s / 60), x = s % 60; return ('0' + m).slice(-2) + ':' + ('0' + x).slice(-2); }
 V.shelf = function () {
-  var bs = books(), yr = new Date().getFullYear(), now = bs.filter(function (b) { return !b.done; }), fin = bs.filter(function (b) { return b.done; }), finYr = fin.filter(function (b) { return (b.doneDt || '').indexOf(String(yr)) === 0; }).length, pg = 0; bs.forEach(function (b) { pg += (b.done ? b.pages : b.page) || 0; });
-  var h = head('My Bookshelf', 'lib', 'Books, readers and articles you read in English');
-  h += '<div class="epp-card"><div class="epp-stats" style="margin:0 0 12px"><div><b>' + now.length + '</b><span>Reading</span></div><div><b>' + finYr + '</b><span>Finished This Year</span></div><div><b>' + pg + '</b><span>Pages Read</span></div><div><b>' + fin.length + '</b><span>All Finished</span></div></div>';
-  h += '<p class="epp-mono">Reading Now</p><div class="epp-wood">' + shelfRow(now, 'Add a book to start your shelf.') + '</div><p class="epp-mono" style="margin-top:14px">Finished</p><div class="epp-wood">' + shelfRow(fin, 'Finished books stand here.') + '</div><button class="epp-btn big" data-act="bkadd">' + (BK.add ? 'Close' : '+ Add A Book') + '</button></div>';
-  if (BK.add) h += '<div class="epp-card"><h3>New Book</h3><label>Title</label><input id="bk-t" placeholder="For example: The Little Prince"><label>Author (Optional)</label><input id="bk-a"><label>Number Of Pages</label><input id="bk-p" type="number" min="1" max="2000" value="120"><label>Colour</label><div class="epp-colors" id="bk-c">' + BOOKCOL.map(function (c, i) { return '<button type="button" style="background:' + c + '" class="' + (i === 0 ? 'on' : '') + '" data-act="bkcol" data-v="' + c + '"></button>'; }).join('') + '</div><button class="epp-btn big" data-act="bksave">Put It On The Shelf</button></div>';
-  var sel = bookFind(BK.sel); if (sel) h += bookEditor(sel);
+  var bs = books(), yr = String(new Date().getFullYear()), now = bs.filter(function (b) { return b.status === 'reading'; }), want = bs.filter(function (b) { return b.status === 'want'; }), fin = bs.filter(function (b) { return b.status === 'done'; });
+  var finYr = fin.filter(function (b) { return (b.doneDt || '').indexOf(yr) === 0; }).length, pg = 0; bs.forEach(function (b) { pg += bookRead(b); });
+  var wk = readWeek(), mx = Math.max.apply(null, wk.map(function (x) { return x[1]; }).concat([10])), gl = goalBooks();
+  var h = head('My Bookshelf', 'lib', 'Your reading life in English') + themeCard();
+  h += '<div class="epp-bento shelfstats"><div class="epp-glasscard t-goalring" style="grid-column:span 12"><div class="gh"><i>' + icon('words') + '</i><b>Reading Goal ' + yr + '</b><span class="chip" data-act="bkgoal" data-d="1">+ 1</span><span class="chip" data-act="bkgoal" data-d="-1">&minus; 1</span></div><div class="grow">' + ring(Math.min(1, finYr / gl), finYr + '/' + gl, 'Books') + '<div><p class="epp-muted">' + (finYr >= gl ? 'Goal reached. Wonderful!' : (gl - finYr) + ' more ' + (gl - finYr === 1 ? 'book' : 'books') + ' to reach your goal this year.') + '</p><div class="epp-stats" style="margin:8px 0 0"><div><b>' + now.length + '</b><span>Reading</span></div><div><b>' + want.length + '</b><span>Want To Read</span></div><div><b>' + fin.length + '</b><span>Finished</span></div><div><b>' + pg + '</b><span>Pages</span></div></div></div></div></div></div>';
+  h += '<div class="epp-card"><div class="gh"><i>' + icon('progress') + '</i><b>Pages This Week</b></div><div class="epp-bars">' + wk.map(function (x, i) { return '<div title="' + x[1] + ' pages"><i style="height:' + Math.max(3, Math.round(x[1] / mx * 100)) + '%"></i><span>' + DOW[(new Date(x[0] + 'T00:00:00').getDay() + 6) % 7].charAt(0) + '</span></div>'; }).join('') + '</div></div>';
+  h += '<div class="epp-card epp-library"><div class="libhd"><h3>Library</h3><span class="chip">' + finYr + ' Finished This Year</span></div>';
+  h += '<p class="epp-mono">Reading Now</p>' + shelfRow(now, 'Pick a book and start reading.', 0) + '<p class="epp-mono">Want To Read</p>' + shelfRow(want, 'Books you plan to read wait here.', 1) + '<p class="epp-mono">Finished</p>' + shelfRow(fin, 'Finished books stand here.', 2);
+  h += '<button class="epp-btn big" data-act="bkadd">' + (BK.add ? 'Close' : '+ Add A Book') + '</button></div>';
+  if (BK.add) h += '<div class="epp-card"><h3>New Book</h3><label>Title</label><input id="bk-t" placeholder="For example: The Little Prince"><label>Author (Optional)</label><input id="bk-a"><label>Number Of Pages</label><input id="bk-p" type="number" min="1" max="2000" value="120"><label>Type</label>' + chipSet('bkntype', BKTYPES, BK.ns.type) + '<label>English Level</label>' + chipSet('bknlevel', LEVELS, BK.ns.level) + '<label>Shelf</label>' + chipSet('bknstat', ['Reading Now', 'Want To Read'], BK.ns.status === 'want' ? 'Want To Read' : 'Reading Now') + '<label>Colour</label><div class="epp-colors" id="bk-c">' + BOOKCOL.map(function (c) { return '<button type="button" style="background:' + c + '" class="' + (c === BK.ns.color ? 'on' : '') + '" data-act="bkcol" data-v="' + c + '"></button>'; }).join('') + '</div><button class="epp-btn big" data-act="bksave">Put It On The Shelf</button></div>';
+  var sel = bookFind(BK.sel); if (sel) h += bookPanel(sel);
   return h;
 };
-function bkSet(b, page) { b.page = Math.max(0, Math.min(b.pages, page)); save(); var n = $('#bk-n'), f = $('#bk-f'); if (n) n.textContent = b.page; if (f) f.style.width = Math.round(b.page / b.pages * 100) + '%'; var sm = $('.epp-bkedit small'); if (sm) sm.textContent = 'Page ' + b.page + ' of ' + b.pages; }
+function bkSet(b, page) {
+  var old = bookRead(b); b.page = Math.max(0, Math.min(b.pages, page)); if (b.status === 'done') b.status = b.page >= b.pages ? 'done' : 'reading'; var d = b.page - old;
+  if (d > 0) { S.readlog = S.readlog || {}; S.readlog[today()] = (S.readlog[today()] || 0) + d; }
+  save(); if (b.page >= b.pages && b.status === 'reading') return bkFinish(b);
+  var n = $('#bk-n'), f = $('#bk-f'), sm = $('#bk-s'); if (n) n.textContent = b.page; if (f) f.style.width = Math.round(b.page / b.pages * 100) + '%'; if (sm) sm.textContent = 'Page ' + b.page + ' of ' + b.pages;
+}
+function bkFinish(b) { b.status = 'done'; b.done = true; b.page = b.pages; b.doneDt = today(); if (!b.rating) b.rating = 0; save(); toast('Book Finished. Well Done!'); reroute(); }
+function bkTick() { BKT.sec++; var t = $('#bks-t'); if (t) t.textContent = bkFmt(BKT.sec); }
+function bkAct(a, b, e) {
+  var bk = bookFind(BK.sel), v = b.dataset.v;
+  if (a === 'bkadd') { BK.add = !BK.add; return reroute(); }
+  if (a === 'bkcol') { BK.ns.color = v; $$('#bk-c button').forEach(function (x) { x.classList.toggle('on', x === b); }); return; }
+  if (a === 'bksave') { var t = ($('#bk-t').value || '').trim(); if (!t) { $('#bk-t').focus(); return; } var nb = { id: Date.now().toString(36), title: t, author: ($('#bk-a').value || '').trim(), pages: Math.max(1, Math.min(2000, +$('#bk-p').value || 100)), page: 0, color: BK.ns.color, type: BK.ns.type, level: BK.ns.level, status: BK.ns.status, rating: 0, words: [], quotes: [], start: today() }; books().push(nb); BK.add = false; BK.sel = nb.id; BK.tab = 'prog'; save(); return reroute(); }
+  if (a === 'bksel') { BK.sel = BK.sel === b.dataset.id ? '' : b.dataset.id; BK.tab = 'prog'; clearInterval(BKT.id); BKT = { run: false, sec: 0, id: 0, asked: false }; return reroute(); }
+  if (a === 'bkntype') { BK.ns.type = v; return setOn(b); } if (a === 'bknlevel') { BK.ns.level = v; return setOn(b); } if (a === 'bknstat') { BK.ns.status = v === 'Want To Read' ? 'want' : 'reading'; return setOn(b); }
+  if (a === 'bktab') { BK.tab = v; return reroute(); }
+  if (!bk && a !== 'bkgoal') return;
+  if (a === 'bkpage') return bkSet(bk, bookRead(bk) + (+b.dataset.d));
+  if (a === 'bkstatus') { if (v === 'done') return bkFinish(bk); bk.status = v; if (v === 'reading' && bk.page >= bk.pages) bk.page = 0; bk.done = false; save(); return reroute(); }
+  if (a === 'bkrate') { bk.rating = +v; save(); return reroute(); }
+  if (a === 'bktypeset') { bk.type = v; save(); return reroute(); } if (a === 'bklevelset') { bk.level = v; save(); return reroute(); }
+  if (a === 'bkdel') { if (confirm('Remove this book from the shelf?')) { S.books = books().filter(function (x) { return x.id !== BK.sel; }); BK.sel = ''; save(); reroute(); } return; }
+  if (a === 'bkgoal') { S.profile.bookgoal = Math.max(1, Math.min(60, goalBooks() + (+b.dataset.d))); save(); return reroute(); }
+  if (a === 'bkword') { var w = ($('#bkw-w').value || '').trim(), m = ($('#bkw-m').value || '').trim(); if (!w) { $('#bkw-w').focus(); return; } bk.words.push({ w: w, m: m }); save(); return reroute(); }
+  if (a === 'bkwdel') { bk.words.splice(+b.dataset.i, 1); save(); return reroute(); }
+  if (a === 'bkquote') { var q = ($('#bkq-t').value || '').trim(); if (!q) return; bk.quotes.push(q); save(); return reroute(); }
+  if (a === 'bkqdel') { bk.quotes.splice(+b.dataset.i, 1); save(); return reroute(); }
+  if (a === 'bkread') { if (BKT.run) { BKT.run = false; clearInterval(BKT.id); BKT.asked = true; var m2 = Math.floor(BKT.sec / 60); if (m2 >= 1) { var cd = D(stats().cur); cd.mins = (+cd.mins || 0) + m2; save(); toast(m2 + ' Minutes Added To Today'); } return reroute(); } BKT.run = true; BKT.sec = 0; BKT.asked = false; BKT.id = setInterval(bkTick, 1000); return reroute(); }
+  if (a === 'bksess') { var pgs = Math.max(0, +($('#bks-p').value || 0)); BKT = { run: false, sec: 0, id: 0, asked: false }; if (pgs) return bkSet(bk, bookRead(bk) + pgs), reroute(); return reroute(); }
+}
+function setOn(b) { $$('[data-act=' + b.dataset.act + ']').forEach(function (x) { x.classList.toggle('on', x === b); }); }
+
+function shelfChips() { var cur = S.profile.shelf || 'walnut'; return '<div class="chipset">' + ['Walnut', 'Oak', 'Ivory', 'Plum'].map(function (x) { return '<button type="button" class="' + (x.toLowerCase() === cur ? 'on' : '') + '" data-act="shelfwood" data-v="' + x.toLowerCase() + '">' + x + '</button>'; }).join('') + '</div>'; }
+function themeCard() { return '<div class="epp-card"><div class="gh"><i>' + icon('palette') + '</i><b>Colours</b></div><p class="epp-mono">Colour Theme</p>' + themeSwatches() + '<p class="epp-mono">Shelf Wood</p>' + shelfChips() + '</div>'; }
 
 /* ---------- sunday reset (weekly look back) ---------- */
 V.reset = function () {
@@ -1055,13 +1124,9 @@ root.addEventListener('click', function (e) {
   if (a === 'wsreset') { S.puzzle = { found: {} }; wsSel = null; save(); return route(); }
   if (a === 'theme') { S.profile.theme = b.dataset.v; save(); applyTheme(); $$('[data-act=theme]').forEach(function (x) { x.classList.toggle('on', x === b); }); var tn = THEMES.filter(function (t) { return t[0] === b.dataset.v; })[0]; var pm = b.parentNode.nextElementSibling; if (pm && tn) pm.textContent = tn[1]; return; }
   if (a === 'homestyle') { S.profile.home = b.dataset.v; save(); return route(); }
-  if (a === 'bkadd') { BK.add = !BK.add; return route(); }
-  if (a === 'bkcol') { $$('#bk-c button').forEach(function (x) { x.classList.toggle('on', x === b); }); return; }
-  if (a === 'bksave') { var bt = ($('#bk-t').value || '').trim(); if (!bt) { $('#bk-t').focus(); return; } var bc = $('#bk-c .on'), nb = { id: Date.now().toString(36), title: bt, author: ($('#bk-a').value || '').trim(), pages: Math.max(1, Math.min(2000, +$('#bk-p').value || 100)), page: 0, color: bc ? bc.dataset.v : BOOKCOL[0], done: false }; books().push(nb); BK.add = false; BK.sel = nb.id; save(); return route(); }
-  if (a === 'bksel') { BK.sel = BK.sel === b.dataset.id ? '' : b.dataset.id; return route(); }
-  if (a === 'bkpage') { var bb = bookFind(BK.sel); if (bb) bkSet(bb, bb.page + (+b.dataset.d)); return; }
-  if (a === 'bkdone') { var bd = bookFind(BK.sel); if (bd) { if (!bd.done) { bd.done = true; bd.page = bd.pages; bd.doneDt = today(); toast('Book Finished. Well Done!'); } else { bd.done = false; bd.page = 0; } save(); route(); } return; }
-  if (a === 'bkdel') { if (confirm('Remove this book from the shelf?')) { S.books = books().filter(function (x) { return x.id !== BK.sel; }); BK.sel = ''; save(); route(); } return; }
+  if (a.indexOf('bk') === 0) return bkAct(a, b, e);
+  if (a === 'shelfwood') { S.profile.shelf = b.dataset.v; save(); applyTheme(); $$('[data-act=shelfwood]').forEach(function (x) { x.classList.toggle('on', x === b); }); return; }
+  if (a === 'thememenu') { var op = $('.epp-themepop'); if (op) return op.remove(); var pd = document.createElement('div'); pd.className = 'epp-themepop'; pd.innerHTML = '<p class="epp-mono">Colour Theme</p>' + themeSwatches() + '<p class="epp-mono" style="margin-top:10px">Shelf Wood</p>' + shelfChips(); b.closest('.epp-bar').appendChild(pd); return; }
   if (a === 'wkprev') { WEEKOFF--; return route(); }
   if (a === 'wknext') { WEEKOFF++; return route(); }
   if (a === 'gopen') return guideOpen();

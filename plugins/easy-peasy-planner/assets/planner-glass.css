@@ -196,3 +196,42 @@
 .bk:hover,.bk.sel{transform:translateY(-10px)}.bk.sel{outline:2px solid #fff}
 .epp-bkedit .rb{width:48px;height:48px}
 @media(max-width:520px){.t-scene h2{font-size:1.6rem}}
+
+/* ---- library and bookshelf v2 ---- */
+.epp-glass{--w1:#6b4429;--w2:#4a2c19;--w3:#b07c50;--w4:#7a4a2a}
+.epp-glass[data-shelf=oak]{--w1:#c19660;--w2:#94693a;--w3:#e0b883;--w4:#b08650}
+.epp-glass[data-shelf=ivory]{--w1:#f2e9da;--w2:#d9cdb6;--w3:#fffaf0;--w4:#e4d8c1}
+.epp-glass[data-shelf=plum]{--w1:#5e2d63;--w2:#3a1640;--w3:#8f4d94;--w4:#5e2a62}
+.epp-bar{position:relative}
+.epp-themepop{position:absolute;right:0;top:100%;z-index:45;min-width:270px;padding:16px;border-radius:22px;background:rgba(50,8,44,.88);border:1px solid rgba(255,255,255,.34);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 26px 44px -16px rgba(0,0,0,.7);color:#fff}
+.epp-themepop .epp-colors{flex-wrap:wrap;margin:6px 0}
+.epp-wood{border-radius:20px;padding:18px 16px 18px;margin:8px 0 18px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 3px,rgba(0,0,0,.035) 3px 6px),linear-gradient(180deg,var(--w1),var(--w2));box-shadow:inset 0 5px 14px rgba(0,0,0,.45),inset 0 -2px 0 rgba(0,0,0,.2);position:relative;min-height:190px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;overflow:hidden}
+.epp-wood:after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:linear-gradient(var(--w3),var(--w4));box-shadow:0 -2px 6px rgba(0,0,0,.35)}
+.epp-wood .epp-shelf{display:flex;align-items:flex-end;gap:4px;overflow-x:auto;flex:1;min-height:150px;padding:0 4px 2px;position:relative;z-index:1}
+.epp-wood .props{flex:none;align-self:flex-end;width:58px;position:relative;z-index:1;margin-bottom:0}.prop{width:100%;display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.epp-wood .epp-muted{color:rgba(255,240,220,.85);align-self:center;margin:auto 0}
+.epp-glass[data-shelf=ivory] .epp-wood .epp-muted{color:#6a5a44}
+.bk{position:relative;border:0;border-radius:5px 5px 2px 2px;cursor:pointer;color:#fff;box-shadow:inset -3px 0 6px rgba(0,0,0,.28),inset 2px 0 2px rgba(255,255,255,.22),0 3px 5px rgba(0,0,0,.45);flex:none;transition:transform .18s;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7px 0}
+.bk .bn{display:block;width:100%;height:5px;background:linear-gradient(#f7e2a1,#d1ac54);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.bk span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 .74rem var(--f-body);flex:1;max-height:74%;overflow:hidden;text-overflow:ellipsis;margin:8px auto;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.45);display:block}
+.bk.v1 span{background:#fff8e8;color:#3a2a1a;padding:6px 3px;border-radius:2px;text-shadow:none;width:62%;margin:10px auto;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.bk.v2 u{display:block;width:13px;height:13px;border-radius:50%;border:2px solid #f7e2a1;margin:0 auto 6px;flex:none}
+.bk.lean{transform:rotate(-5deg);transform-origin:bottom left;margin:0 8px}
+.bk:hover{transform:translateY(-8px)}.bk.lean:hover{transform:rotate(-5deg) translateY(-8px)}.bk.sel{transform:translateY(-14px);outline:2px solid #fff;outline-offset:1px}.bk.lean.sel{transform:rotate(-5deg) translateY(-14px)}
+.libhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.grow{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.grow>div:last-child{flex:1;min-width:220px}
+.epp-bkpanel .bkhead{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.bki{flex:1;min-width:210px}.bki h2{margin:2px 0}
+.bkcover{width:128px;height:178px;border-radius:5px 12px 12px 5px;position:relative;box-shadow:-8px 10px 18px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.25);flex:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 10px 12px 22px;color:#fff}
+.bkcover .sp{position:absolute;left:0;top:0;bottom:0;width:13px;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.16));border-radius:5px 0 0 5px}
+.bkcover small{font:500 .55rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;opacity:.9}.bkcover b{display:block;font:600 1.08rem Fraunces,Georgia,serif;margin:6px 0;line-height:1.2;text-shadow:0 1px 2px rgba(0,0,0,.35)}.bkcover i{display:block;width:30px;height:2px;background:rgba(255,255,255,.75);margin:7px auto}.bkcover span{font-size:.72rem;opacity:.92}
+.stars{display:flex;gap:2px;margin:6px 0}.st{border:0;background:none;padding:2px;cursor:pointer}.st svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linejoin:round}.st.on svg{fill:#ffe28a;stroke:#ffe28a}
+.bktabs{margin:8px 0 14px}
+.chipset{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}.chipset button{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:8px 15px;font:500 .88rem var(--f-body);cursor:pointer}.chipset button.on{background:#fff;color:var(--mag);border-color:#fff}
+.pace{margin:12px 0;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.bksess{margin-top:14px;padding:14px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26)}.sessrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.sessrow .epp-dot{font-size:2.6rem}
+.sessform .epp-btn{margin-top:8px}
+.wrow2{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px;margin:8px 0}
+.bkli{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.2)}.bkli>div{flex:1}.bkq{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(255,255,255,.2)}.bkq p{flex:1;margin:0;font-family:Fraunces,Georgia,serif;font-size:1.05rem}
+.x{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:50%;width:30px;height:30px;font-size:1.2rem;cursor:pointer;flex:none}
+@media(max-width:520px){.bkcover{width:104px;height:146px}.wrow2{grid-template-columns:1fr 1fr}.wrow2 .epp-btn{grid-column:1/-1}}
+@media(max-width:520px){.epp-glass .epp-brand span{display:none}.epp-chipbtn[data-act=gopen] span,.epp-chipbtn[data-act=thememenu] span{display:none}.epp-glass .epp-brand b{font-size:.9rem}}
