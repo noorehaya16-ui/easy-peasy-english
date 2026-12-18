@@ -5,7 +5,7 @@ Poster: "AI for Teachers: Smarter Teaching, Better Learning" (1 Hour Masterclass
 ## Is Folder Mein Kya Hai
 | Folder / File | Kya hai |
 |---|---|
-| `slides/AI-For-Teachers-Masterclass-Slides.pptx` | 26 slides, class mein dikhane ke liye (bade font, koi internal note nahi) |
+| `slides/AI-For-Teachers-Masterclass-Slides.pptx` | 27 slides, asaan zubaan, har slide par Roman Urdu line, Free vs Paid Claude ke slides (9 se 12) |
 | `guide/Claude-Class-Steps-Slide-Ke-Baad-Kya-Karna-Hai.docx` | Sirf owner ke liye: kis slide ke baad Claude par exact kya kholna, kaun si prompt paste karni (Claude Code aur free chat dono tareeqe) |
 | `guide/Facilitator-Guide.docx` | Ek ghante ka minute-by-minute plan, 3 demo scripts, mumkin sawal-jawab, tayari checklist |
 | `resources/1-...Prompt-Collection` | 24 ready prompts + 9 advanced agent prompts + follow-ups + safety prompt (docx + pdf) |
@@ -18,7 +18,7 @@ Poster: "AI for Teachers: Smarter Teaching, Better Learning" (1 Hour Masterclass
 | `promo/landing-page.html` | Ek page: poster ki baatein + WhatsApp pre-book button (abhi live nahi kiya) |
 
 ## Poster Ki Har Cheez Kahan Cover Hui
-- Slide numbers purani deck ke thay; nayi deck 26 slides ki hai, guide mein sahi numbers hain.
+- Slide numbers purani deck ke thay; nayi deck 27 slides ki hai, guide mein sahi numbers hain.
 - Chatbot vs agent, chai wali misal: slides 3 se 6
 - 4 hisse (Teaching Material, Results And Records, Apps And Games, Everyday Tasks): slides 7, 8 + eBook ch. 3
 - 8 seekhne wali cheezein: slide 9; tool (10, 11), instruction (12, 13), pehla agent (14), teaching kit (16), quiz/game (17), automation (18, 19), galtiyan aur safety (20 se 22)
