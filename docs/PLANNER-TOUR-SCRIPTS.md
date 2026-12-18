@@ -3,7 +3,7 @@
 Nothing has been generated yet. Please read, change anything, and say yes. Then the audio is made (rule: show every voice script first).
 
 - Voice: Monika Sogam - Lively E-Com Support (`ohvvU75FpBEB8fdaLOMh`), model `eleven_v4`, `generations_count: 1`. Urdu written in Devanagari for a natural sound.
-- File names the planner looks for: `tour-adults-1-ur.mp3` to `tour-adults-12-ur.mp3`, `tour-kids-1-ur.mp3` to `tour-kids-8-ur.mp3`, plus `tour-adults-offer-ur.mp3`, `tour-adults-done-ur.mp3`, `tour-kids-offer-ur.mp3`, `tour-kids-done-ur.mp3`.
+- File names the planner looks for: `tour-adults-1-ur.mp3` to `tour-adults-13-ur.mp3`, `tour-kids-1-ur.mp3` to `tour-kids-8-ur.mp3`, plus `tour-adults-offer-ur.mp3`, `tour-adults-done-ur.mp3`, `tour-kids-offer-ur.mp3`, `tour-kids-done-ur.mp3`.
 - About 1552 characters in total (the offer and done lines are used for both planners). Free plan: 10,000 credits a month, reset around 11 Jan.
 - Until the audio is added, the planner shows the Urdu text and speaks it only on phones that have an Urdu voice (otherwise it speaks the English line).
 
@@ -13,16 +13,17 @@ Nothing has been generated yet. Please read, change anything, and say yes. Then 
 |---|---|---|
 | tour-adults-1-ur | [warmly] | अस्सलामु अलैकुम! मैं पीज़ी हूँ। आइए, मैं आपको दिखाती हूँ कि ये प्लैनर कैसे इस्तेमाल करना है। |
 | tour-adults-2-ur | [happy] | ये आपका सफ़र है। जितने दिन मुकम्मल होंगे, ये दायरा भरता जाएगा। |
-| tour-adults-3-ur | [warmly] | यहाँ मुसलसल दिन, मिनट और अल्फ़ाज़ की गिनती नज़र आती है। रोज़ मश्क़ करेंगे तो ये बढ़ती रहेगी। |
-| tour-adults-4-ur | [happy] | ये आज का काम है। इसका बटन दबाकर आज का सफ़्हा खोलिए। |
-| tour-adults-5-ur | [warmly] | यहाँ आज का काम लिखा होता है। पहले इसे ग़ौर से पढ़ लीजिए। |
-| tour-adults-6-ur | [happy] | मश्क़ के दौरान टाइमर चलाइए। मिनट ख़ुद-ब-ख़ुद आपके दिन में जुड़ जाएँगे। |
-| tour-adults-7-ur | [warmly] | नए अल्फ़ाज़, उनके मा'नी और अपना जुमला यहाँ लिखिए। छोटे बटन से लफ़्ज़ सुन भी सकते हैं। |
-| tour-adults-8-ur | [excited] | अल्फ़ाज़ तीन बार बुलंद आवाज़ में बोलिए और हर बार एक दायरे पर निशान लगाइए। |
-| tour-adults-9-ur | [happy] | जब काम हो जाए तो ये बटन दबाइए। आपका दिन मुकम्मल हो जाएगा। |
-| tour-adults-10-ur | [curious] | स्मार्ट रिव्यू में आपके पुराने अल्फ़ाज़ कार्ड की शक्ल में ऐन वक़्त पर सामने आते हैं। कार्ड पलटकर मा'नी देखिए। |
-| tour-adults-11-ur | [happy] | यहाँ अपना ई-मेल लिखिए तो हर हफ़्ते आपकी रिपोर्ट आपके जी-मेल पर आएगी। |
-| tour-adults-12-ur | [excited] | नीचे वाली पट्टी से किसी भी सफ़्हे पर जाइए। मैं हर वक़्त गुलाबी बटन में मौजूद हूँ। शाबाश! |
+| tour-adults-3-ur | [warmly] | ये आज की फ़ेहरिस्त है। हर काम मुकम्मल होने पर दायरा भर जाता है। |
+| tour-adults-4-ur | [curious] | सुई को घुमाकर बताइए कि आज आपने कितने मिनट मश्क़ की। |
+| tour-adults-5-ur | [happy] | आज जितने नए अल्फ़ाज़ लिखेंगे, ये शीशे का गिलास भरता जाएगा। |
+| tour-adults-6-ur | [excited] | मिनट बढ़ाने या घटाने के लिए प्लस और माइनस दबाइए। प्लस को दबाए रखें तो तेज़ी से बढ़ता है। |
+| tour-adults-7-ur | [happy] | जो दिन आप मुकम्मल करते हैं, इस हफ़्ते का एक तमग़ा रौशन हो जाता है। |
+| tour-adults-8-ur | [warmly] | यहाँ आज का काम लिखा होता है। पहले इसे ग़ौर से पढ़ लीजिए। |
+| tour-adults-9-ur | [warmly] | नए अल्फ़ाज़, उनके मा'नी और अपना जुमला यहाँ लिखिए। छोटे बटन से लफ़्ज़ सुन भी सकते हैं। |
+| tour-adults-10-ur | [happy] | जब काम हो जाए तो ये बटन दबाइए। आपका दिन मुकम्मल हो जाएगा। |
+| tour-adults-11-ur | [curious] | स्मार्ट रिव्यू में आपके पुराने अल्फ़ाज़ कार्ड की शक्ल में ऐन वक़्त पर सामने आते हैं। कार्ड पलटकर मा'नी देखिए। |
+| tour-adults-12-ur | [happy] | यहाँ अपना ई-मेल लिखिए तो हर हफ़्ते आपकी रिपोर्ट आपके जी-मेल पर आएगी। |
+| tour-adults-13-ur | [excited] | इस मेन्यू से किसी भी सफ़्हे पर जाइए। मैं हर वक़्त गुलाबी बटन में मौजूद हूँ। शाबाश! |
 
 ## Kids Planner Tour
 

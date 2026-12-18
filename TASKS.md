@@ -11,7 +11,7 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
   - [ ] easy-peasy-wordpower **v0.3.0** (0.1.1 aur 0.2.0 ki jagah seedha ye): "My Words" box, Mastered ki wazahat. Real photos wala v0.3.1 aa raha hai
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
-- [ ] **Planner plugin**: easy-peasy-planner v1.0.0 upload karein (Plugins > Add New > Upload). Phir "English Planner" menu mein code banayen, aur draft pages planner-adults aur planner-kids dekh kar Publish karein
+- [ ] **Planner plugin**: easy-peasy-planner v1.1.0 upload karein (Plugins > Add New > Upload). Phir "English Planner" menu mein code banayen, aur draft pages planner-adults aur planner-kids dekh kar Publish karein
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
 
@@ -94,3 +94,11 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
 - [x] Nayi features: Smart Review (flash cards, 1-3-7-14-30 din), My Progress (level/XP, skill radar chart, hafta-wari minutes, 9 medals), Focus Timer (minute khud jurte hain), Share Picture (WhatsApp ke liye progress card), Daily Reminder (calendar file), Peasy Coach (Home par Urdu mein hosla), Print Report, "What You Unlock" card
 - [ ] Peasy tour ki Urdu awaz: script dekh kar "yes" kahein
 - [ ] Live site par upload ke baad email test: ek test code se apna email dein, confirm karein, "Send Me A Report Now" dabayen
+
+## Planner v1.1.0 (18 Dec): liquid-glass theme (owner ki video ke mutabiq, sirf theme aur tareeqa, content nahi)
+- [x] Adults planner ab liquid-glass bento dashboard: side menu, "Practice Today" dial (sui haath se ghumti hai), "Words Today" glass jo bharta hai, minutes ka plus/minus (plus dabaye rakhein to tez), "Medals This Week", haftay ka calendar (My Week), Skill Wheel, Goals. Dot-matrix numbers (Doto), Outfit font
+- [x] Colour theme badalne wali: My Brand (aap ke plum + gulabi, default), Magenta, Sunset, Ocean, Forest, Midnight. Setup mein aur More > Colour Theme mein. More mein "Home Page Style": Dashboard ya Classic
+- [x] Doosri video se jo fit hua: My Bookshelf (lakdi ki shelf, kitabon ki spine, Page X of Y, finished books, XP), Growth Tree (progress ke saath darakht bara hota hai), subah/dopahar/shaam/raat ka scene, Sunday Reset (haftay ka jaiza)
+- [x] Planner ka content (180 din ke tasks, lessons, assessments, Urdu) bilkul nahi badla: data/ ki files git mein waisi hi hain
+- [ ] Kids planner: abhi ice-cream pastel purane andaaz mein; agar chahiye to usi glass bento andaaz mein pastel theme ke saath banega
+- [ ] Peasy tour ki naye 13 steps ki script (docs/PLANNER-TOUR-SCRIPTS.md) owner ki "yes" ke liye
