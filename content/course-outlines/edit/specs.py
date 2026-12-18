@@ -62,6 +62,7 @@ a2[4] = [
   P(236, 1045, 420, 26), R(text(238, 1046, 420, 'Tell a short story about a weekend in 3 tenses', 18.5, '#fff')),
 ]
 a2[6] = [
+  P(274, 797, 344, 40, 'light'), R(bullets(294, 800, 322, ['Final Project: Create a mini class newsletter with short articles'], 14.5, DK2, '#222', 0)),
   P(300, 560, 322, 24, 'light'), R(text(302, 561, 322, '&ldquo;My Dream Job&rdquo; or &ldquo;A Person Who Inspires Me&rdquo;', 14.5, DK2)),
 ]
 
