@@ -1,3 +1,8 @@
 *.zip
 .DS_Store
 node_modules/
+content/course-outlines/edit/bg/*.png
+content/course-outlines/edit/*.html
+content/course-outlines/src/*.html
+content/course-outlines/src/sheet.*
+__pycache__/
