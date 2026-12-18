@@ -8,7 +8,7 @@ a1[2] = [
   P(310, 300, 350, 52), R(text(310, 318, 350, 'Theme: <span style="color:#1b3d8f">Home, Family &amp; Numbers</span>', 21, '#1c1c28', 800, align='center')),
   P(266, 412, 222, 92), R(bullets(270, 418, 218, ['Talk about my family', 'Name rooms in my home', 'Write simple sentences'], 15.5, DK, '#222', 9)),
   P(505, 412, 170, 90), R(bullets(508, 418, 170, ['Family members', 'Rooms &amp; furniture', 'Numbers (1&ndash;20)'], 16.5, DK, '#222', 9)),
-  P(172, 576, 302, 148), P(396, 722, 76, 12, 'light'), R(bullets(178, 580, 296, ['Family stories with picture clues', 'Number songs and counting chants', 'Listen and tick the right picture'], 16.5, DK, '#222', 14)),
+  P(172, 576, 302, 159, 'light'), R('<div style="position:absolute;left:398px;top:726px;width:68px;height:10px;background:#fcfcfc"></div><div style="position:absolute;left:398px;top:736px;width:68px;height:1.5px;background:#94b4cb"></div><div style="position:absolute;left:398px;top:737.5px;width:68px;height:4px;background:#f3fafa"></div>'), R(bullets(178, 580, 296, ['Family stories with picture clues', 'Number songs and counting chants', 'Listen and tick the right picture'], 16.5, DK, '#222', 14)),
   P(502, 578, 186, 140), R(bullets(504, 580, 186, ['Introduce my family: &ldquo;This is my brother.&rdquo;', 'Count things at home', 'Ask &ldquo;How many?&rdquo;'], 16, DK, '#222', 10)),
   P(170, 796, 302, 120), R(bullets(178, 800, 296, ['Read sight words (the, is, my)', 'Read short sentences with pictures', 'Match sentence to picture'], 16.5, DK, '#222', 12)),
   P(504, 796, 170, 124), R(bullets(504, 800, 176, ['Capital letters, full stops', 'Label my home picture', 'Numbers one to ten'], 15, DK, '#222', 12)),
