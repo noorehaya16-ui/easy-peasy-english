@@ -11,7 +11,7 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
   - [ ] easy-peasy-wordpower **v0.3.0** (0.1.1 aur 0.2.0 ki jagah seedha ye): "My Words" box, Mastered ki wazahat. Real photos wala v0.3.1 aa raha hai
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
-- [ ] **Planner plugin**: easy-peasy-planner v0.8.0 upload karein (Plugins > Add New > Upload). Phir "English Planner" menu mein code banayen, aur draft pages planner-adults aur planner-kids dekh kar Publish karein
+- [ ] **Planner plugin**: easy-peasy-planner v1.0.0 upload karein (Plugins > Add New > Upload). Phir "English Planner" menu mein code banayen, aur draft pages planner-adults aur planner-kids dekh kar Publish karein
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
 
@@ -86,3 +86,11 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
 - [x] v0.8.0: Extras system: kisi bhi din, din ki type, mahine ya sab dinon par game / listening / words / reading / video ka link, awaz, tasveer, note ya task ka text. Admin > English Planner > Extras ya REST epp/v1/extras. Guide: docs/PLANNER-CHANGE-GUIDE.md
 - [x] v0.8.0: Adults mein PDF ki wo cheezein jo app mein nahi thin: Vocabulary Master Index (khud A se Z), Notes, Games And Puzzles (Word Search), Bilingual Glossary, Vocabulary By Theme, har din ki tareekh
 - [ ] Listening aur words ke asli links (game / source) owner batayegi ya Claude dhoond kar dikhaye, phir Extras mein lagenge. Sirf wo source jo free aur public hon
+
+## Planner v1.0.0 (18 Dec): premium design aur nayi features
+- [x] Naya design: adults Plum And Ivory (Fraunces headings, Plus Jakarta Sans, DM Mono technical labels), kids Ice-Cream (Baloo 2, Nunito). Ubhre hue (raised) buttons, dhanse hue input boxes, neeche floating dock (Home, Today, Review, Progress, More), top bar mein streak. Fonts plugin ke saath bundle (offline bhi)
+- [x] Peasy guide: har page par gulabi button, Urdu tour (adults 12 steps, kids 8 steps, spotlight ke saath), "Ask Peasy" mein 6 sawal-jawab Urdu mein. Pehli dafa khud tour ki peshkash. Urdu awaz: abhi mp3 nahi (script docs/PLANNER-TOUR-SCRIPTS.md aap ki "yes" ke liye), tab tak Urdu text aur jis phone mein Urdu awaz ho
+- [x] Progress report Gmail par: student/parent email deta hai, confirm link dabata hai, phir "Send Now" aur har Sunday shaam khud report (sirf code wale students). Email WordPress mail se jata hai: agar Gmail mein na pahunche to site par SMTP ya Brevo mail plugin lagana hoga
+- [x] Nayi features: Smart Review (flash cards, 1-3-7-14-30 din), My Progress (level/XP, skill radar chart, hafta-wari minutes, 9 medals), Focus Timer (minute khud jurte hain), Share Picture (WhatsApp ke liye progress card), Daily Reminder (calendar file), Peasy Coach (Home par Urdu mein hosla), Print Report, "What You Unlock" card
+- [ ] Peasy tour ki Urdu awaz: script dekh kar "yes" kahein
+- [ ] Live site par upload ke baad email test: ek test code se apna email dein, confirm karein, "Send Me A Report Now" dabayen

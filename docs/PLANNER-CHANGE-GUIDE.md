@@ -9,6 +9,8 @@ All of these work from WordPress admin (English Planner menu) and from the REST 
 | Recorded voice mp3 (`say-home-en.mp3`, `say-home-ur.mp3`, `word-mango.mp3`) | Kids Voice | `POST /audio {key, url}` |
 | Links to games, listening sources, word sources, reading, videos; a sound; a picture; a note; a different task text | Extras | `POST /extras {type, scope, op, ...}` |
 | Access codes (make, switch off, reset devices) | Make Access Codes | admin only |
+| Tour voice (Peasy, Urdu): `tour-adults-1-ur.mp3` ... `tour-kids-8-ur.mp3`, `tour-adults-offer-ur.mp3`, `tour-adults-done-ur.mp3` | Kids Voice (same upload box) | `POST /audio {key, url}` |
+| Progress emails (list, counts) | Progress Emails | students use the Progress page; `POST /report/subscribe`, `/report/send`, `/report/stop` need the student's code |
 
 ## Extras
 - `type`: `adults` or `kids`.

@@ -113,7 +113,7 @@ function epp_char_set( $slot, $value ) {
 }
 
 /** Voice: recorded audio (mp3) for characters and words. Key examples: say-home-en, say-home-ur, word-mango. Missing audio falls back to the phone's own voice. */
-function epp_audio_key_ok( $k ) { return (bool) preg_match( '/^(say-[a-z]+-(en|ur)|word-[a-z0-9-]+|task-[a-z]+-(en|ur))$/', $k ); }
+function epp_audio_key_ok( $k ) { return (bool) preg_match( '/^(say-[a-z]+-(en|ur)|word-[a-z0-9-]+|task-[a-z]+-(en|ur)|tour-[a-z]+-[0-9]+-(en|ur)|faq-[0-9]+-ur)$/', $k ); }
 function epp_audio() {
 	$out = array();
 	foreach ( (array) glob( EPP_DIR . 'assets/audio/*.mp3' ) as $f ) $out[ pathinfo( $f, PATHINFO_FILENAME ) ] = EPP_URL . 'assets/audio/' . basename( $f );

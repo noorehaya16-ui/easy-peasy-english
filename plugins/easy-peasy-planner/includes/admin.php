@@ -139,6 +139,8 @@ function epp_admin_page() {
 		}
 		echo '</tbody></table>';
 	}
+	$subs = epp_subs(); $ver = count( array_filter( $subs, function ( $x ) { return ! empty( $x['verified'] ); } ) ); $wk = count( array_filter( $subs, function ( $x ) { return ! empty( $x['verified'] ) && 'weekly' === $x['freq']; } ) );
+	echo '<h2>Progress Emails</h2><p style="max-width:860px">Students with an access code can give their email (for kids, the parent\'s email) on the Progress page. They confirm it by a link, then get a report on demand and every Sunday evening. Confirmed addresses: <strong>' . $ver . '</strong>, weekly reports on: <strong>' . $wk . '</strong>. Emails are sent with WordPress mail. If emails do not arrive in Gmail, install an SMTP or Brevo mail plugin on the website.</p>';
 	echo '<h2>Settings</h2><form method="post">' . $nonce . '<input type="hidden" name="epp_action" value="settings"><table class="form-table"><tr><th>WhatsApp Number (For Get Access Button)</th><td><input class="regular-text" name="whatsapp" value="' . esc_attr( $s['whatsapp'] ) . '"></td></tr></table>';
 	submit_button(); echo '</form></div>';
 }
