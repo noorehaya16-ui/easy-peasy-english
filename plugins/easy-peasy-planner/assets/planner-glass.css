@@ -323,3 +323,19 @@
 .epp-glass.epp-kids .epp-listen{background:linear-gradient(180deg,#e2fff2,#a9f0d0);color:#145a45;border:0}.epp-glass.epp-kids .epp-listen small{color:#145a45}.epp-glass.epp-kids .epp-listen.on{background:linear-gradient(180deg,#ffe0ec,#ffc3d9);color:#5a1f45}
 .epp-glass.epp-kids .epp-badges .b span{color:#fff}
 .epp-glass.epp-kids .epp-dot{font-weight:900}
+
+.wslots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:4px 0 12px}
+.wslot{border:1.5px dashed rgba(255,255,255,.5);background:rgba(255,255,255,.08);color:#fff;border-radius:16px;padding:12px 4px;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font:inherit}
+.wslot b{font:600 1rem var(--f-body);word-break:break-word;text-align:center}.wslot small{font-size:.66rem;opacity:.8;text-align:center;line-height:1.2;max-height:2.4em;overflow:hidden}
+.wslot.on{border-style:solid;border-color:#fff;background:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 14px rgba(255,255,255,.25)}
+.wslot:not(.on) b{font-size:1.6rem;font-weight:300}
+.stslots{display:flex;justify-content:space-between;gap:6px;margin:6px 0 12px}
+.stslot{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}.stslot i,.stslot svg{width:100%;max-width:46px;aspect-ratio:1;border-radius:50%;display:block}.stslot i{border:2px dashed rgba(255,255,255,.55);background:rgba(255,255,255,.08)}
+.stslot svg{background:#fff;padding:7px;box-shadow:0 0 14px rgba(255,255,255,.55)}.stslot span{font:500 .72rem var(--f-mono);color:rgba(255,255,255,.85)}.stslot.now i{border-color:#fff}
+@media(max-width:520px){.wslots{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.wslot{padding:10px 2px;min-height:74px}.wslot b{font-size:.82rem}}
+
+.stk-ch,.stk-img{display:block;width:100%;height:100%}.stk-ch svg{width:100%;height:100%;display:block}.stk-img{object-fit:contain}
+.epp-stk .s{aspect-ratio:1}.epp-stk .s.on{background:#fff!important;border:0;padding:4px;box-shadow:0 3px 8px rgba(0,0,0,.18)}.epp-stk .s.on .stk-ch svg{filter:none}
+.stslot .stc{display:block;width:100%;max-width:50px;aspect-ratio:1;border-radius:50%;background:#fff;padding:3px;box-shadow:0 0 14px rgba(255,255,255,.55);overflow:hidden}.stslot .stc .stk-ch{width:100%;height:100%}
+.stk-big{width:150px;height:150px;margin:0 auto 6px}
+.epp-pop .stk-big{filter:drop-shadow(0 8px 12px rgba(90,40,110,.35))}

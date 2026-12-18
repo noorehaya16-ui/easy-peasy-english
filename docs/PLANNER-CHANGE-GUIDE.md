@@ -30,3 +30,8 @@ Example, a listening source on every Listening Day of Month 2:
 
 ## Content itself
 The 180 days of text live in `plugins/easy-peasy-planner/data/` and are built by `tools/planner-build/build_data.py` (and `urdu_data.py`). Changes there need a new plugin version.
+
+## Kids Stickers
+- Default: har mukammal din par Peasy aur doston ka ek sticker (built in).
+- Apne sticker: WordPress admin > English Planner > Kids Stickers > upload (PNG/SVG/WebP). Upload hone par wo built-in ki jagah din ba din lagte hain. Hatane ke liye Remove.
+- Claude se: REST `epp/v1/stickers` (POST `{url}` add, `{remove:index}` delete).

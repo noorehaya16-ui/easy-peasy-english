@@ -185,3 +185,17 @@ function epp_extra_save_upload( $file, $sub ) {
 	remove_filter( 'upload_dir', 'epp_pics_subdir' ); unset( $GLOBALS['epp_sub'] );
 	return ( empty( $r['error'] ) && ! empty( $r['url'] ) ) ? $r['url'] : false;
 }
+
+/** Stickers for finished days (kids). Own pictures added here replace the built-in character stickers. */
+function epp_stickers() { $o = get_option( 'epp_stickers', array() ); return is_array( $o ) ? array_values( array_filter( $o ) ) : array(); }
+function epp_sticker_save_file( $file ) {
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	$mimes = array( 'png' => 'image/png', 'jpg|jpeg' => 'image/jpeg', 'webp' => 'image/webp', 'svg' => 'image/svg+xml' );
+	$ft = wp_check_filetype( $file['name'], $mimes ); if ( empty( $ft['ext'] ) ) return false;
+	$file['name'] = 'sticker-' . substr( md5( microtime() . $file['name'] ), 0, 8 ) . '.' . $ft['ext'];
+	$GLOBALS['epp_sub'] = '/easy-peasy-planner/stickers'; add_filter( 'upload_dir', 'epp_pics_subdir' );
+	$r = wp_handle_upload( $file, array( 'test_form' => false, 'mimes' => $mimes ) );
+	remove_filter( 'upload_dir', 'epp_pics_subdir' ); unset( $GLOBALS['epp_sub'] );
+	if ( ! empty( $r['error'] ) || empty( $r['url'] ) ) return false;
+	$m = epp_stickers(); $m[] = $r['url']; update_option( 'epp_stickers', $m, false ); return $r['url'];
+}

@@ -430,11 +430,15 @@ V.voice = function () {
 };
 
 V.stickers = function () {
-  var dn = doneList(), h = head('Sticker Book', 'home', dn.length + ' stickers collected'), shapes = ['star', 'sun', 'moon', 'flower', 'cloud', 'drop', 'leaf', 'bolt'], cols = ['#ff9ec4', '#ffcf6b', '#8fb8f5', '#7fd9b5', '#b9a3f5'];
-  h += '<div class="epp-card"><div class="epp-stk">';
-  for (var i = 1; i <= TOTAL; i++) { var on = S.days[i] && S.days[i].done; h += '<div class="s ' + (on ? 'on' : '') + '">' + (on ? sticker(shapes[i % shapes.length], cols[i % cols.length]) : '<i>' + i + '</i>') + '</div>'; }
-  h += '</div></div><div class="epp-card"><h3>Adventure Badges</h3><div class="epp-badges">';
-  for (var u = 1; u <= NU; u++) { var c = 0; for (var d = 1; d <= UD; d++) if (S.days[gnum(u, d)] && S.days[gnum(u, d)].done) c++; h += '<div class="b ' + (c >= UD - 1 ? 'on' : '') + '">' + sticker('star', c >= UD - 1 ? '#ffcf6b' : '#e6dde9') + '<span>' + esc(M.unit_names[u - 1]) + '</span></div>'; }
+  var dn = doneList(), h = head('Sticker Book', 'home', dn.length + ' stickers collected'), i, u, d, mi;
+  for (u = 1; u <= NU; u++) {
+    var cnt = 0; for (d = 1; d <= UD; d++) if (S.days[gnum(u, d)] && S.days[gnum(u, d)].done) cnt++;
+    h += '<div class="epp-card"><div class="gh"><i>' + icon('stickers') + '</i><b>' + esc(M.unit_word + ' ' + u + ': ' + M.unit_names[u - 1]) + '</b><span class="chip">' + cnt + ' Of ' + UD + '</span></div><div class="epp-stk">';
+    for (d = 1; d <= UD; d++) { i = gnum(u, d); var on = S.days[i] && S.days[i].done; h += '<div class="s ' + (on ? 'on' : '') + '">' + (on ? dayStickerHtml(i) : '<i>' + i + '</i>') + '</div>'; }
+    h += '</div></div>';
+  }
+  h += '<div class="epp-card"><h3>Adventure Badges</h3><div class="epp-badges">';
+  for (u = 1; u <= NU; u++) { var c = 0; for (d = 1; d <= UD; d++) if (S.days[gnum(u, d)] && S.days[gnum(u, d)].done) c++; h += '<div class="b ' + (c >= UD - 1 ? 'on' : '') + '">' + sticker('star', c >= UD - 1 ? '#ffcf6b' : '#e6dde9') + '<span>' + esc(M.unit_names[u - 1]) + '</span></div>'; }
   return h + '</div></div>';
 };
 function sticker(s, c) {
@@ -554,7 +558,7 @@ var TOUR_A = [
   ['home', '.epp-ring', 'This ring is your journey. It fills as you finish days.', 'یہ آپ کا سفر ہے۔ جتنے دن مکمل ہوں گے، یہ دائرہ بھرتا جائے گا۔'],
   ['home', '.t-check', 'This is your list for today. Each circle fills as you finish a job.', 'یہ آج کی فہرست ہے۔ ہر کام مکمل ہونے پر دائرہ بھر جاتا ہے۔'],
   ['home', '.t-dial', 'Drag the needle to set how many minutes you practised.', 'سوئی کو گھما کر بتائیں کہ آج آپ نے کتنے منٹ مشق کی۔'],
-  ['home', '.t-glass', 'The glass fills as you add new words today.', 'آج جتنے نئے الفاظ لکھیں گے، یہ شیشے کا گلاس بھرتا جائے گا۔'],
+  ['home', '.t-glass', 'These are your five word slots for today. Each word you write fills one.', 'یہ آج کے پانچ الفاظ کے خانے ہیں۔ آپ جو لفظ لکھتے ہیں، ایک خانہ بھر جاتا ہے۔'],
   ['home', '.t-count', 'Use plus and minus to add minutes. Hold plus to go faster.', 'منٹ بڑھانے یا گھٹانے کے لیے پلس اور مائنس دبائیں۔ پلس کو دبائے رکھیں تو تیزی سے بڑھتا ہے۔'],
   ['home', '.t-medals', 'Every day you finish lights a medal for the week.', 'جو دن آپ مکمل کرتے ہیں، اس ہفتے کا ایک تمغہ روشن ہو جاتا ہے۔'],
   ['day/1', '.epp-task', 'Read today\'s task here first.', 'یہاں آج کا کام لکھا ہوتا ہے۔ پہلے اسے غور سے پڑھیں۔'],
@@ -864,8 +868,9 @@ function dialDrag(e) {
 
 /* glass: words today fill the glass */
 function glassTile(ts) {
-  var goal = 5, frac = Math.min(1, ts.words / goal), top = 150 - frac * 122;
-  return '<div class="epp-glasscard t-glass"><div class="gh"><i>' + icon('words') + '</i><b>Words Today</b><span class="chip">Quick Add</span></div><div class="gw"><svg viewBox="0 0 120 170" class="epp-jar"><defs><linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a86ff"/><stop offset="1" stop-color="#7fe8ff"/></linearGradient><clipPath id="gc"><path d="M22 22h76l-7 128q-31 9-62 0z"/></clipPath></defs><path d="M22 22h76l-7 128q-31 9-62 0z" class="gl"/><g clip-path="url(#gc)"><rect x="10" y="' + top + '" width="100" height="160" fill="url(#lq)" opacity=".92"/><path class="wv" d="M-20 ' + top + ' q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 v12 h-180z" fill="url(#lq)" opacity=".7"/></g><path d="M22 22h76l-7 128q-31 9-62 0z" class="gs"/></svg><div class="gr"><div>' + dotNum(ts.words) + '<span class="of"> of ' + goal + ' words</span></div><div class="bars">' + [0, 1, 2, 3, 4].map(function (i) { return '<i class="' + (i < ts.words ? 'on' : '') + '"></i>'; }).join('') + '</div><button class="pill" data-act="go" data-to="day/' + ts.n + '">+ Add A Word</button><button class="pill" data-act="go" data-to="review">Review Cards</button></div></div></div>';
+  var ws = wl(ts.d).filter(function (x) { return x && x.w; }), slots = '', i;
+  for (i = 0; i < 5; i++) slots += ws[i] ? '<button class="wslot on" data-act="go" data-to="day/' + ts.n + '"><b>' + esc(ws[i].w) + '</b><small>' + esc(ws[i].m || '') + '</small></button>' : '<button class="wslot" data-act="go" data-to="day/' + ts.n + '"><b>+</b><small>Add A Word</small></button>';
+  return '<div class="epp-glasscard t-glass"><div class="gh"><i>' + icon('words') + '</i><b>Words Today</b><span class="chip">' + Math.min(5, ws.length) + ' Of 5</span></div><div class="wslots">' + slots + '</div><button class="pill" data-act="go" data-to="review">Review Cards</button></div>';
 }
 
 /* counter: minus / plus with hold-to-speed-up */
@@ -912,10 +917,9 @@ function kidsCheck(ts) {
     + '<button class="epp-btn big" data-act="go" data-to="day/' + n + '">' + (ts.done ? 'Open Today\'s Page' : (ts.mins ? 'Continue Today' : 'Start Today\'s Adventure')) + '</button></div>';
 }
 function jarTile() {
-  var ws = weekStart(0), have = {}, cnt = 0, i; Object.keys(S.days).forEach(function (k) { var d = S.days[k]; if (d.done && d.dt) have[d.dt] = 1; });
-  for (i = 0; i < 7; i++) { var x = new Date(ws); x.setDate(ws.getDate() + i); if (have[isoDate(x)]) cnt++; }
-  var top = 150 - (cnt / 7) * 122;
-  return '<div class="epp-glasscard t-glass"><div class="gh"><i>' + icon('stickers') + '</i><b>Sticker Jar</b><span class="chip">This Week</span></div><div class="gw"><svg viewBox="0 0 120 170" class="epp-jar"><defs><linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd86b"/><stop offset="1" stop-color="#ff9ec4"/></linearGradient><clipPath id="gc"><path d="M22 22h76l-7 128q-31 9-62 0z"/></clipPath></defs><path d="M22 22h76l-7 128q-31 9-62 0z" class="gl"/><g clip-path="url(#gc)"><rect x="10" y="' + top + '" width="100" height="160" fill="url(#lq)" opacity=".92"/><path class="wv" d="M-20 ' + top + ' q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 v12 h-180z" fill="url(#lq)" opacity=".7"/></g><path d="M22 22h76l-7 128q-31 9-62 0z" class="gs"/></svg><div class="gr"><div>' + dotNum(cnt) + '<span class="of"> of 7 stickers</span></div><div class="bars">' + [0, 1, 2, 3, 4, 5, 6].map(function (i2) { return '<i class="' + (i2 < cnt ? 'on' : '') + '"></i>'; }).join('') + '</div><button class="pill" data-act="go" data-to="stickers">Sticker Book</button><button class="pill" data-act="go" data-to="review">Word Cards</button></div></div></div>';
+  var ws = weekStart(0), byDate = {}, cnt = 0, i, cells = ''; Object.keys(S.days).forEach(function (k) { var d = S.days[k]; if (d.done && d.dt && !byDate[d.dt]) byDate[d.dt] = +k; });
+  for (i = 0; i < 7; i++) { var x = new Date(ws); x.setDate(ws.getDate() + i); var nn = byDate[isoDate(x)]; if (nn) cnt++; cells += '<div class="stslot' + (nn ? ' on' : '') + (isoDate(x) === today() ? ' now' : '') + '">' + (nn ? '<span class="stc">' + dayStickerHtml(nn) + '</span>' : '<i></i>') + '<span>' + DOW[i].charAt(0) + '</span></div>'; }
+  return '<div class="epp-glasscard t-glass"><div class="gh"><i>' + icon('stickers') + '</i><b>Stickers This Week</b><span class="chip">' + cnt + ' Of 7</span></div><div class="stslots">' + cells + '</div><p class="epp-muted">Finish a day to win a sticker.</p><button class="pill" data-act="go" data-to="stickers">Sticker Book</button><button class="pill" data-act="go" data-to="review">Word Cards</button></div>';
 }
 function promiseTile() {
   var pl = S.pledge || {};
@@ -1190,7 +1194,7 @@ root.addEventListener('click', function (e) {
   if (a === 'track2') { S.profile.track = b.dataset.v; U = {}; save(); $$('[data-act=track2]').forEach(function (x) { x.classList.toggle('on', x === b); }); return; }
   if (a === 'setup') { var n = $('#s-name').value.trim(); if (!n) { $('#s-name').focus(); return; } S.profile.name = n; S.profile.start = $('#s-start').value || today(); if (!KIDS) S.profile.mins = +($('#s-mins').value) || 20; if (KIDS && !S.profile.track) S.profile.track = 'a1'; save(); return go(S.pledge ? 'home' : 'pledge'); }
   if (a === 'sign') { var sg = (S.pledge && S.pledge.sign || '').trim(); if (!sg) { alert('Please type your name to sign.'); return; } S.pledge.date = today(); save(); return route(); }
-  if (a === 'finish') { var n2 = +b.dataset.n, d = D(n2); if (d.done) { d.done = 0; d.dt = ''; } else { d.done = 1; d.dt = today(); if (!d.mins && S.profile.mins && !KIDS) d.mins = S.profile.mins; } save(); if (d.done) { var st = stats(); if (KIDS) { stickerPop(); } return go(st.complete ? 'cert' : (dayIn(n2) === UD ? 'unit/' + unitOf(n2) : 'home')); } return route(); }
+  if (a === 'finish') { var n2 = +b.dataset.n, d = D(n2); if (d.done) { d.done = 0; d.dt = ''; } else { d.done = 1; d.dt = today(); if (!d.mins && S.profile.mins && !KIDS) d.mins = S.profile.mins; } save(); if (d.done) { var st = stats(); if (KIDS) { stickerPop(n2); } return go(st.complete ? 'cert' : (dayIn(n2) === UD ? 'unit/' + unitOf(n2) : 'home')); } return route(); }
   if (a === 'rec-start') return recStart(b.closest('.epp-rec'));
   if (a === 'rec-stop') return recStop(b.closest('.epp-rec'));
   if (a === 'install' && installEv) { installEv.prompt(); installEv = null; return; }
@@ -1200,7 +1204,12 @@ root.addEventListener('click', function (e) {
   if (a === 'export') { var bl = new Blob([JSON.stringify(S)], { type: 'application/json' }), l = document.createElement('a'); l.href = URL.createObjectURL(bl); l.download = 'english-planner-' + C.type + '-' + today() + '.json'; l.click(); return; }
   if (a === 'reset') { if (confirm('This erases all your pages on this phone. If you have a code and a backup, you can restore it. Continue?')) { localStorage.removeItem(KEY); S = null; load(); go('setup'); } return; }
 });
-function stickerPop() { var ss = SAY.sticker || []; playItems([{ t: ss[0], lang: 'en', key: 'say-sticker-en' }, { t: ss[1], lang: 'ur', key: 'say-sticker-ur' }]); var d = document.createElement('div'); d.className = 'epp-pop'; d.innerHTML = '<div>' + (charHtml('sticker') ? '<div class="epp-char pop">' + charHtml('sticker') + '</div>' : '') + sticker('star', '#ffcf6b') + '<b>New Sticker!</b></div>'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1800); }
+var STK_CH = ['peasy', 'minty', 'blu', 'honey', 'kiki', 'leo'], STK_EX = ['happy', 'smile', 'wow', 'wave'];
+function dayStickerHtml(n) {
+  if (M.stickers && M.stickers.length) return '<img class="stk-img" src="' + esc(M.stickers[(n - 1) % M.stickers.length]) + '" alt="">';
+  return '<span class="stk-ch">' + (window.EPPChars ? window.EPPChars.svg(STK_CH[(n - 1) % 6], STK_EX[Math.floor((n - 1) / 6) % 4]) : '') + '</span>';
+}
+function stickerPop(n) { var ss = SAY.sticker || []; playItems([{ t: ss[0], lang: 'en', key: 'say-sticker-en' }, { t: ss[1], lang: 'ur', key: 'say-sticker-ur' }]); var d = document.createElement('div'); d.className = 'epp-pop'; d.innerHTML = '<div><div class="stk-big">' + dayStickerHtml(n || 1) + '</div><b>New Sticker!</b></div>'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1800); }
 
 /* ---------- boot ---------- */
 load();

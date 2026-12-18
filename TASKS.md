@@ -11,7 +11,7 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
   - [ ] easy-peasy-wordpower **v0.3.0** (0.1.1 aur 0.2.0 ki jagah seedha ye): "My Words" box, Mastered ki wazahat. Real photos wala v0.3.1 aa raha hai
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
-- [ ] **Planner plugin**: easy-peasy-planner v1.3.0 upload karein (Plugins > Add New > Upload). Phir "English Planner" menu mein code banayen, aur draft pages planner-adults aur planner-kids dekh kar Publish karein
+- [ ] **Planner plugin**: easy-peasy-planner v1.4.0 upload karein (Plugins > Add New > Upload). Phir "English Planner" menu mein code banayen, aur draft pages planner-adults aur planner-kids dekh kar Publish karein
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
 
@@ -106,4 +106,5 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
 - [x] v1.2.0: Colour theme badalne ka option har page par (upar "Theme" button) aur bookshelf page par; shelf ki lakdi bhi (Walnut, Oak, Ivory, Plum)
 - [x] v1.3.0: Bookshelf 3D: Reading Now mein bari 3D kitaben (cover par design, page ki kinaar, lal feeta, saath mein title/author/Page X of Y), Finished aur Want To Read par serif spine wali kitaben jin ka 3D top/side, plant/candle/kitabon ka dher, "11 of 24 in 2026" ring card, "Pick My Next Read" button, lakdi ki almari (Walnut/Oak/Ivory/Plum)
 - [x] v1.3.0: Kids planner bhi glass dashboard (candy rang, Baloo/Nunito fonts): scene, Peasy ka bubble, Today list, dial, Sticker Jar, Minutes counter, Medals, Skill Wheel, My Promise, side menu. Theme badalne ke 6 rang: Candy, Mint, Peach, Berry, Sky, Sunny
+- [x] v1.4.0: Pani wala glass hata diya (video ka content tha): adults mein "Words Today" ke 5 khaane (aaj ke asli alfaaz), kids mein "Stickers This Week" ki row. Stickers ab Peasy aur doston (Peasy, Minty, Blu, Honey, Kiki, Leo) ke hain, har mukammal din par ek. Admin > English Planner > Kids Stickers se apne sticker upload ho sakte hain (REST: epp/v1/stickers)
 - [ ] Kids ki glass planner ka Pre A1 level mobile par jaanch live site par

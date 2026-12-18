@@ -56,6 +56,16 @@ add_action( 'admin_init', function () {
 		if ( 'link' === $what ) epp_extras_apply( $type, $scope, 'remove_link', array( 'index' => (int) ( $_POST['x_index'] ?? -1 ) ) ); elseif ( 'all' === $what ) epp_extras_apply( $type, $scope, 'clear', array() ); else epp_extras_apply( $type, $scope, 'set', array( $what => '' ) );
 		wp_safe_redirect( admin_url( 'admin.php?page=epp' ) ); exit;
 	}
+	if ( $a === 'stk' && ! empty( $_FILES['stk']['name'] ) ) {
+		$ok = 0;
+		foreach ( (array) $_FILES['stk']['name'] as $i => $nm ) {
+			if ( ! $nm || ! empty( $_FILES['stk']['error'][ $i ] ) ) continue;
+			$f = array( 'name' => $nm, 'type' => $_FILES['stk']['type'][ $i ], 'tmp_name' => $_FILES['stk']['tmp_name'][ $i ], 'error' => 0, 'size' => $_FILES['stk']['size'][ $i ] );
+			if ( epp_sticker_save_file( $f ) ) $ok++;
+		}
+		wp_safe_redirect( admin_url( 'admin.php?page=epp&stk_ok=' . $ok ) ); exit;
+	}
+	if ( $a === 'stkdel' ) { $m = epp_stickers(); unset( $m[ (int) ( $_POST['i'] ?? -1 ) ] ); update_option( 'epp_stickers', array_values( $m ), false ); wp_safe_redirect( admin_url( 'admin.php?page=epp' ) ); exit; }
 	if ( $a === 'picdel' ) { $w = sanitize_text_field( $_POST['word'] ?? '' ); $m = get_option( 'epp_pics', array() ); if ( is_array( $m ) ) { unset( $m[ $w ] ); update_option( 'epp_pics', $m, false ); } wp_safe_redirect( admin_url( 'admin.php?page=epp' ) ); exit; }
 	if ( $a === 'chars' ) {
 		foreach ( epp_char_slot_defs() as $slot => $lab ) {
@@ -141,6 +151,12 @@ function epp_admin_page() {
 	}
 	$subs = epp_subs(); $ver = count( array_filter( $subs, function ( $x ) { return ! empty( $x['verified'] ); } ) ); $wk = count( array_filter( $subs, function ( $x ) { return ! empty( $x['verified'] ) && 'weekly' === $x['freq']; } ) );
 	echo '<h2>Progress Emails</h2><p style="max-width:860px">Students with an access code can give their email (for kids, the parent\'s email) on the Progress page. They confirm it by a link, then get a report on demand and every Sunday evening. Confirmed addresses: <strong>' . $ver . '</strong>, weekly reports on: <strong>' . $wk . '</strong>. Emails are sent with WordPress mail. If emails do not arrive in Gmail, install an SMTP or Brevo mail plugin on the website.</p>';
+	if ( isset( $_GET['stk_ok'] ) ) echo '<div class="notice notice-success"><p>Stickers added: ' . (int) $_GET['stk_ok'] . '.</p></div>';
+	$stk = epp_stickers();
+	echo '<h2>Kids Stickers</h2><p style="max-width:860px">Every finished day gives a sticker. Without any picture here, the stickers are Peasy and her friends (Minty, Blu, Honey, Kiki, Leo). If you add your own pictures (png, webp, jpg or svg, square works best), they are used instead, in the order you add them, and repeat after the last one. Please use only CC0 or public domain pictures, no pigs, and no real photos of girls or women.</p>';
+	echo '<form method="post" enctype="multipart/form-data">' . $nonce . '<input type="hidden" name="epp_action" value="stk"><input type="file" name="stk[]" multiple accept="image/*"> '; submit_button( 'Add Stickers', 'secondary', 'submit', false ); echo '</form><div style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0">';
+	foreach ( $stk as $i => $u ) echo '<div style="text-align:center;width:84px"><img src="' . esc_url( $u ) . '" style="width:72px;height:72px;object-fit:contain;background:#eee;border-radius:12px"><br>' . ( $i + 1 ) . '<form method="post" style="margin:0">' . $nonce . '<input type="hidden" name="epp_action" value="stkdel"><input type="hidden" name="i" value="' . (int) $i . '"><button class="button-link" style="color:#b32d2e">Remove</button></form></div>';
+	echo '</div>' . ( $stk ? '' : '<p>No custom stickers yet. The built-in character stickers are in use.</p>' );
 	echo '<h2>Settings</h2><form method="post">' . $nonce . '<input type="hidden" name="epp_action" value="settings"><table class="form-table"><tr><th>WhatsApp Number (For Get Access Button)</th><td><input class="regular-text" name="whatsapp" value="' . esc_attr( $s['whatsapp'] ) . '"></td></tr></table>';
 	submit_button(); echo '</form></div>';
 }
