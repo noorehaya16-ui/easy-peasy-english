@@ -1,0 +1,56 @@
+CLASS KI PROMPTS: Har prompt ko copy karke Claude mein paste karein (Ctrl+C, Ctrl+V).
+Lakeeron ke beech wali likhai copy karni hai, heading nahi.
+
+============================================================
+1. WEAK PROMPT (Slide 15, pehla chat)
+============================================================
+Make a worksheet on tenses.
+
+============================================================
+2. STRONG PROMPT (Slide 15, naya chat)
+============================================================
+You are an English teacher for Grade 6 students in Pakistan. Create a one-page worksheet on the simple past tense: 8 multiple-choice questions and 6 fill-in-the-blanks, using everyday situations (school, market, family). Then give a separate answer key. Check every answer twice and tell me if any question could have two correct answers.
+
+============================================================
+3. FOLLOW-UP (usi strong wale chat mein)
+============================================================
+Check your own answers again and list any you are not sure about.
+
+============================================================
+4. DEMO 1: Claude Code ke liye (Slide 18)
+============================================================
+My class marks are in the file sample-class-marks.xlsx in this folder. It is sample data with fictional students.
+Task: for the first 3 students (Student 01, Student 02, Student 03), (1) write a separate one-page progress report, (2) find their two weakest topics, (3) prepare a 6-question practice worksheet on those topics, with an answer key for me.
+Rules: do not change my original file. Save everything in a new folder called Reports, one file per student (Word file if you can, otherwise a simple web page). Show me your plan first in 5 lines and wait for my yes. When finished, list every file you made and anything you are unsure about.
+
+============================================================
+5. DEMO 1: Free chat ke liye, Excel upload karne ke baad (Slide 18)
+============================================================
+I have attached a class marks sheet. It is sample data with fictional students. Task: for the first 3 students (Student 01, Student 02, Student 03): (1) write a separate one-page progress report, (2) find their two weakest topics, (3) prepare a 6-question practice worksheet on those topics with an answer key for me. Show me your plan first in 5 lines and wait for my yes.
+
+============================================================
+6. DEMO 2: Teaching Kit (Slide 19), dono ke liye
+============================================================
+You are an English teacher for Grade 4 students in Pakistan. Using the chapter below, create: (1) a 40-minute lesson plan as a table with timings, (2) a worksheet of 8 questions, (3) a quiz of 5 questions, (4) an answer key for both, (5) three versions of the worksheet: for struggling students (with sentence frames), on level, and extension. Show me your plan in 5 lines first and wait for my yes. After creating, check every answer and tell me anything you are unsure about.
+
+Chapter:
+My Daily Routine. Every morning I wake up at six o'clock. I wash my face and say my prayers. Then I eat breakfast with my family. I usually have an egg and a paratha. At seven thirty I go to school by bus. In the afternoon I come home and eat lunch. After lunch I do my homework. In the evening I play cricket with my friends. At night I read a book and go to bed at nine o'clock.
+
+============================================================
+7. DEMO 3: Quiz (Slide 20), dono ke liye
+============================================================
+Build a single web page (one HTML file) quiz with these 10 questions and answers. Requirements: works on a phone, one question at a time, large buttons, shows right or wrong after each answer with a one-line reason, and a score at the end. No internet needed. Tell me how to open it.
+
+1. She ___ to school every day. (go / goes) Answer: goes
+2. They ___ playing now. (is / are) Answer: are
+3. I have ___ apple. (a / an) Answer: an
+4. Yesterday we ___ to the market. (go / went) Answer: went
+5. The opposite of hot is ___. (cold / warm) Answer: cold
+6. ___ you like tea? (Do / Does) Answer: Do
+7. This is ___ book. (my / me) Answer: my
+8. He ___ a doctor. (is / are) Answer: is
+9. The plural of child is ___. (childs / children) Answer: children
+10. There ___ two cats on the sofa. (is / are) Answer: are
+
+Demo 2 sirf Claude Code mein: aakhir mein ye jod dein: Save everything as files in a new folder called Kit.
+Demo 3 sirf Claude Code mein: aakhir mein ye jod dein: Save it as quiz.html in a folder called Quiz.
