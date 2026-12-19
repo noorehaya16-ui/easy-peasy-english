@@ -1,17 +1,21 @@
 # Kaam Ki List
 
-Last updated: 15 December 2026. Claude updates this file after every piece of work.
+Last updated: 19 December 2026. Claude updates this file after every piece of work.
 
 ## Aap Ke Zimme (Owner)
 - [ ] LMS → Lessons → Course Updates: Kids aur Phonics ka "Update" dabana (15 Dec tak nahi dabaya)
 - [ ] Peasy: test page par `[easy_peasy_mascot]`, phir homepage hero mein
 - [ ] **Plugins upload karein** (Plugins → Add New → Upload Plugin). Upload ke baad Claude live site par check karega.
   - [x] easy-peasy-lms **v1.9.0** (15 Dec live) (live: 1.8.2). Is mein 1.8.3 aur 1.8.4 ki sab cheezein (live class room, recordings, library numbering fix) + audit ki theek ki hui cheezein hain. Upload ke baad: LMS > Lessons > Course Updates mein Kids aur Phonics dono ka "Update" dabana hai (kids 9 lessons, phonics 26 lessons badlenge, baqi nahi)
+  - [ ] easy-peasy-lms **v1.9.1** (19 Dec): lesson Edit mein "Unit" dropdown + "New unit name" (quiz aur game bhi saath move), library mein har unit ke neeche "Rename Unit"
   - [x] easy-peasy-games **v1.2.0** (15 Dec live) (live: 1.1.0)
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
   - [ ] easy-peasy-wordpower **v0.3.0** (0.1.1 aur 0.2.0 ki jagah seedha ye): "My Words" box, Mastered ki wazahat. Real photos wala v0.3.1 aa raha hai
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
+- [ ] Games → Drafts: "Idioms In Pictures 1, 2, 3" trash karein (owner ko tasveerein pasand nahi aayin; media delete ho chuka)
+- [x] 19 Dec: Enroll form emails theek (WP Mail SMTP Gmail token dobara allow kiya). 7-10 din baad dobara check karna
+- [ ] Idiom cartoons: website par lagane se pehle owner ko sample dikhana (19 Dec: random lagane par owner naraz, sab hata diya)
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
 
 ## Mascot (Peasy)

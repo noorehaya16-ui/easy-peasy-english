@@ -390,7 +390,7 @@ epe_handler( 'epe_save_lesson', 'staff', function () {
 	if ( $id && ( ! $old || ( ! epe_is_admin() && (int) $old->created_by !== get_current_user_id() ) ) ) epe_fail( 'You can only edit lessons you created.' );
 	$data = array(
 		'level'       => epe_valid_level( epe_post_text( 'level' ) ),
-		'topic'       => epe_post_text( 'topic' ),
+		'topic'       => '' !== epe_post_text( 'new_unit' ) ? substr( epe_post_text( 'new_unit' ), 0, 100 ) : epe_post_text( 'topic' ),
 		'title'       => epe_post_text( 'title' ),
 		'description' => epe_post_textarea( 'description' ),
 		'content'     => wp_kses( epe_post( 'content' ), epe_lesson_kses() ),
@@ -411,8 +411,15 @@ epe_handler( 'epe_save_lesson', 'staff', function () {
 		$data['file_path'] = '';
 		$data['file_name'] = '';
 	}
+	$children = array();
+	if ( $old && 'lesson' === ( $old->kind ? $old->kind : 'lesson' ) && epe_post( 'move_children' ) && ( $old->topic !== $data['topic'] || $old->level !== $data['level'] ) ) {
+		// The lesson's own quiz and game (titles like "<lesson title> – Quiz") move with it.
+		foreach ( epe_lesson_numbers( $old->level ) as $cid => $x ) if ( (int) $x['parent'] === (int) $old->id ) $children[] = (int) $cid;
+	}
+	if ( 'Other' === $data['topic'] ) $data['topic'] = '';
 	if ( $id ) {
 		$wpdb->update( epe_table( 'lessons' ), $data, array( 'id' => $id ) );
+		foreach ( $children as $cid ) $wpdb->update( epe_table( 'lessons' ), array( 'topic' => $data['topic'], 'level' => $data['level'] ), array( 'id' => $cid ) );
 	} else {
 		$data['created_by'] = get_current_user_id();
 		$data['created_at'] = epe_now();
@@ -424,6 +431,21 @@ epe_handler( 'epe_save_lesson', 'staff', function () {
 	} elseif ( 'game' === $data['kind'] && count( epe_parse_words( $data['activity'] ) ) < 2 ) epe_notice( 'Saved, but the game needs at least 2 lines like “cat = a small pet animal”.', 'error' );
 	if ( in_array( $data['kind'], array( 'quiz', 'listening' ), true ) && ! epe_parse_quiz( $data['activity'] ) ) epe_notice( 'Saved, but no questions could be read. Please check the question format.', 'error' );
 	epe_done( 'Saved.' );
+} );
+
+epe_handler( 'epe_rename_unit', 'admin', function () {
+	global $wpdb;
+	$level = epe_valid_level( epe_post_text( 'level' ) );
+	$old   = epe_post_text( 'old_unit' );
+	$new   = substr( epe_post_text( 'new_unit' ), 0, 100 );
+	if ( ! $level || '' === $new ) epe_fail( 'Please write the new unit name.' );
+	$from = 'Other' === $old ? '' : $old;
+	if ( $from === $new ) epe_done( 'The name is the same, nothing changed.' );
+	$n = $wpdb->query( $wpdb->prepare( 'UPDATE ' . epe_table( 'lessons' ) . ' SET topic = %s WHERE level = %s AND topic = %s', $new, $level, $from ) );
+	$back = epe_tab_url( 'library', array( 'level' => $level ) );
+	epe_notice( 'Unit renamed. ' . (int) $n . ' lessons, quizzes and games moved to "' . $new . '".' );
+	wp_safe_redirect( $back );
+	exit;
 } );
 
 epe_handler( 'epe_delete_lesson', 'staff', function () {

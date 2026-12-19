@@ -941,3 +941,8 @@ a.epe-gcard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(76,29,1
 .epe-app button.epe-pq-opt.is-answer, .epe-app button.epe-bg-slot.is-shown, .epe-app .epe-bg-built li.is-shown button.epe-bg-part { border-color: var(--epe-green); border-style: dashed; }
 .epe-app button.epe-pq-opt:disabled, .epe-app button.epe-bg-option:disabled, .epe-app button.epe-bg-part:disabled, .epe-app button.epe-bg-word:disabled { opacity: 1; cursor: default; }
 .epe-pq-progress { position: static; }
+
+/* 1.9.1 unit tools */
+.epe-unit-tools { margin: -4px 0 8px; font-size: 13px; }
+.epe-unit-tools a { color: #6b21a8; font-weight: 700; }
+.epe-check-line { display: flex; gap: 8px; align-items: center; margin: 4px 0 10px; font-size: 14px; }

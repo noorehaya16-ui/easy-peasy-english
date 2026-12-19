@@ -129,10 +129,11 @@ function epe_lesson_form( $l = null ) {
 	if ( $l ) $h .= '<input type="hidden" name="lesson_id" value="' . (int) $l->id . '">';
 	$h .= '<div class="epe-grid2">';
 	$h .= epe_field( 'Level', epe_select( 'level', epe_level_options(), $l ? $l->level : ( isset( $_GET['level'] ) ? sanitize_key( $_GET['level'] ) : '' ), 'Choose level', 'required' ) );
-	$topics = array();
-	foreach ( epe_levels() as $lv ) foreach ( $lv['topics'] as $t ) $topics[ $t ] = $t;
-	$h .= epe_field( 'Topic', epe_input( 'topic', $l ? $l->topic : '', 'text', 'list="epe-topics" placeholder="e.g. Alphabets"' ) );
-	$h .= '<datalist id="epe-topics">' . implode( '', array_map( function ( $t ) { return '<option value="' . esc_attr( $t ) . '">'; }, array_keys( $topics ) ) ) . '</datalist>';
+	$h .= epe_field( 'Unit', epe_unit_select( $l ), 'The unit this lesson is in. Choose another unit to move it.' );
+	$h .= epe_field( 'New unit name', epe_input( 'new_unit', '', 'text', 'placeholder="Only to make a new unit, e.g. Week 3 – Idioms"' ), 'Leave empty to use the unit chosen above.' );
+	if ( $l && 'lesson' === ( $l->kind ? $l->kind : 'lesson' ) ) {
+		$h .= '<label class="epe-check-line"><input type="checkbox" name="move_children" value="1" checked> Move this lesson\'s quiz and game to the same unit</label>';
+	}
 	$h .= epe_field( 'Type', epe_select( 'kind', epe_lesson_kinds(), $l && $l->kind ? $l->kind : ( isset( $_GET['kind'] ) ? sanitize_key( $_GET['kind'] ) : 'lesson' ) ), 'Quiz, listening and game items are released like lessons.' );
 	$h .= epe_field( 'Order', epe_input( 'sort_order', $l ? $l->sort_order : '', 'number', 'placeholder="1"' ), 'Lessons are listed in this order.' );
 	$h .= epe_field( 'Lesson title', epe_input( 'title', $l ? $l->title : '', 'text', 'required placeholder="e.g. Lesson 01 – Alphabets"' ) );
@@ -171,6 +172,14 @@ function epe_view_library() {
 	$h .= '</div>';
 	$h .= epe_details( '+ Add a lesson, quiz, listening or game', epe_lesson_form() ) . ( epe_is_admin() ? epe_import_panel() : '' ) . ( 'phonics' === $level ? epe_phonics_recorder() : '' );
 
+	if ( epe_is_admin() && isset( $_GET['rename_unit'] ) ) {
+		$cur = sanitize_text_field( wp_unslash( $_GET['rename_unit'] ) );
+		$f   = epe_form( 'epe_rename_unit' );
+		$f  .= '<input type="hidden" name="level" value="' . esc_attr( $level ) . '"><input type="hidden" name="old_unit" value="' . esc_attr( $cur ) . '">';
+		$f  .= epe_field( 'New unit name', epe_input( 'new_unit', 'Other' === $cur ? '' : $cur, 'text', 'required' ), 'Keep "Unit 3 ·" or "Week 3 –" at the start so the unit keeps its place and number. All lessons, quizzes and games in this unit move with it.' );
+		$f  .= '<button class="epe-btn">Rename Unit</button> <a href="' . esc_url( epe_tab_url( 'library', array( 'level' => $level ) ) ) . '">Cancel</a></form>';
+		$h  .= epe_card( 'Rename Unit: ' . $cur, $f );
+	}
 	$lessons = epe_get_lessons( $level );
 	if ( ! $lessons ) {
 		$h .= epe_card( $levels[ $level ]['label'] . ' library', '<p class="epe-muted">No lessons yet for this level. Suggested topics: ' . esc_html( implode( ', ', $levels[ $level ]['topics'] ) ) . '.</p>' );
@@ -195,7 +204,9 @@ function epe_view_library() {
 			return $na - $nb ?: (int) $a->id - (int) $b->id;
 		} );
 		$u     = isset( $num[ (int) $list[0]->id ] ) ? $num[ (int) $list[0]->id ]['unit'] : 0;
-		$body .= '<h4 class="epe-topic"><span class="epe-unit-no">' . ( 0 === strpos( $topic, 'Week' ) ? 'Week ' : 'Unit ' ) . (int) $u . '</span> ' . esc_html( epe_strip_emoji( preg_replace( '/^(?:Unit|Week)\s*\d+\s*[·–\-:]\s*/u', '', $topic ) ) ) . ' <small>(' . count( $list ) . ')</small></h4><ul class="epe-lesson-list">';
+		$body .= '<h4 class="epe-topic"><span class="epe-unit-no">' . ( 0 === strpos( $topic, 'Week' ) ? 'Week ' : 'Unit ' ) . (int) $u . '</span> ' . esc_html( epe_strip_emoji( preg_replace( '/^(?:Unit|Week)\s*\d+\s*[·–\-:]\s*/u', '', $topic ) ) ) . ' <small>(' . count( $list ) . ')</small></h4>';
+		if ( epe_is_admin() ) $body .= epe_unit_rename_link( $level, $topic );
+		$body .= '<ul class="epe-lesson-list">';
 		foreach ( $list as $l ) {
 			$own   = epe_is_admin() || (int) $l->created_by === $uid;
 			$kind  = $l->kind ? $l->kind : 'lesson';
@@ -406,4 +417,41 @@ function epe_view_student_detail( $sid, $editable = false ) {
 	$h .= epe_card( 'Homework & feedback', $body ? $body : '<p class="epe-muted">No homework assigned yet.</p>' );
 	$h .= epe_recordings_card( 0, $sid );
 	return $h;
+}
+
+
+/** Unit dropdown for the lesson form: the units of every level, grouped by level. */
+function epe_unit_select( $l = null ) {
+	global $wpdb;
+	$cur  = $l ? (string) $l->topic : '';
+	$want = $l ? $l->level : ( isset( $_GET['level'] ) ? sanitize_key( $_GET['level'] ) : '' );
+	$h    = '<select name="topic">';
+	$h   .= '<option value="">' . esc_html( $cur || $l ? 'No unit (Other)' : 'Choose unit' ) . '</option>';
+	$found = false;
+	$levels = epe_levels();
+	if ( $want && isset( $levels[ $want ] ) ) $levels = array( $want => $levels[ $want ] ) + $levels;
+	foreach ( $levels as $k => $lv ) {
+		$units = $lv['topics'];
+		foreach ( (array) $wpdb->get_col( $wpdb->prepare( 'SELECT DISTINCT topic FROM ' . epe_table( 'lessons' ) . " WHERE level = %s AND topic <> ''", $k ) ) as $t ) $units[] = $t;
+		$units = array_values( array_unique( $units ) );
+		usort( $units, function ( $a, $b ) {
+			$na = preg_match( '/^(?:Unit|Week)\s*(\d+)/u', $a, $m ) ? (int) $m[1] : 999;
+			$nb = preg_match( '/^(?:Unit|Week)\s*(\d+)/u', $b, $m ) ? (int) $m[1] : 999;
+			return $na - $nb;
+		} );
+		$h .= '<optgroup label="' . esc_attr( $lv['label'] ) . '">';
+		foreach ( $units as $t ) {
+			$sel = ( ! $found && $t === $cur && ( ! $l || $k === $l->level ) );
+			if ( $sel ) $found = true;
+			$h .= '<option value="' . esc_attr( $t ) . '"' . ( $sel ? ' selected' : '' ) . '>' . esc_html( epe_strip_emoji( $t ) ) . '</option>';
+		}
+		$h .= '</optgroup>';
+	}
+	if ( $cur && ! $found ) $h .= '<option value="' . esc_attr( $cur ) . '" selected>' . esc_html( $cur ) . '</option>';
+	return $h . '</select>';
+}
+
+/** Small "Rename Unit" link under a unit heading in the library. */
+function epe_unit_rename_link( $level, $topic ) {
+	return '<p class="epe-unit-tools"><a href="' . esc_url( epe_tab_url( 'library', array( 'level' => $level, 'rename_unit' => $topic ) ) ) . '">Rename Unit</a></p>';
 }
