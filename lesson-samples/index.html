@@ -126,6 +126,39 @@ td:first-child{font-weight:800}
 .role .tag{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:13px;padding:2px 10px;border-radius:999px;margin-bottom:6px}
 ol.talk{padding-left:22px}ol.talk li{margin:8px 0}
 .adults .home{background:var(--pink);color:#fff}.adults .home h2{color:#fff}
+.next{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:24px;padding:clamp(18px,3vw,30px)}
+.next h2{margin-bottom:.2em}.next .lead{margin:0}
+.big{font-size:19px;padding:12px 28px;min-height:52px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.tile{background:var(--soft);color:var(--ink);border:3px solid var(--line);border-radius:20px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:96px}
+.tile b{font-size:17px;line-height:1.2}.tile small{color:var(--mute);font-weight:600;font-size:14px}
+.tile .st{margin-top:auto;font-weight:800;color:var(--pi);font-size:15px}
+.tile.on{border-color:var(--pur)}.tile.done .st{color:var(--ok)}
+.kids .tile b{font-size:20px}
+#kg-panel,#ag-panel{scroll-margin-top:90px}
+.gtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.gtop .note{font-weight:700}
+.qtext{font-size:22px;font-weight:800;margin:10px 0}
+.adults .qtext{font-size:19px}
+.qpic{width:150px;background:#fff;border-radius:18px;padding:8px}
+.qpic svg{width:100%;height:auto;display:block}
+.topts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.topts .chip.right{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.topts .chip.wrong{background:var(--badb);border-color:var(--bad);color:var(--bad);animation:sh .35s}
+.adults .chip{border-radius:14px;text-align:left}
+.timer{font-weight:800;color:var(--bad)}
+.pool .tx,.order .tx{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;font-weight:600;text-align:left}
+.order .tx{border-color:var(--ok);background:var(--okb)}
+.pool .tx.wrong{border-color:var(--bad);animation:sh .35s}
+.order.col,.pool.col{flex-direction:column;align-items:stretch}
+.result{font-size:24px;font-weight:800;color:var(--pi)}
+.report{border:3px solid var(--pur);border-radius:24px;padding:clamp(16px,3vw,28px)}
+.report h2{margin-bottom:.1em}
+.rrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 4.5em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+.rbar{height:12px;background:var(--soft);border-radius:9px;overflow:hidden}.rbar i{display:block;height:100%;background:var(--pink)}
+.rrow span:last-child{text-align:right;font-weight:800}
+.rtot{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:14px;font-size:20px;font-weight:800;color:var(--pi)}
+.kmatch button{font-size:19px;min-height:64px}.mp{display:block;width:72px}.mp svg{width:100%;height:auto;display:block}
 </style>
 </head>
 <body>
@@ -135,7 +168,9 @@ ol.talk{padding-left:22px}ol.talk li{margin:8px 0}
     <div class="brand">Easy Peasy English<small>Sample Lessons For Approval</small></div>
     <div class="row tabs" role="tablist">
       <button role="tab" id="t-kids" aria-selected="true" data-go="kids">Kids Lesson</button>
+      <button role="tab" id="t-kids-games" aria-selected="false" data-go="kids-games">Kids Games</button>
       <button role="tab" id="t-adults" aria-selected="false" data-go="adults">Adults Lesson</button>
+      <button role="tab" id="t-adults-games" aria-selected="false" data-go="adults-games">Adults Games</button>
     </div>
     <div class="row" style="flex:1 1 200px;justify-content:flex-end"><span class="note" style="color:#fff">Lesson Progress</span><div class="bar"><i id="prog"></i></div></div>
   </div>
@@ -187,7 +222,7 @@ ol.talk{padding-left:22px}ol.talk li{margin:8px 0}
       <div class="row" style="margin-bottom:14px"><button class="say" id="storyAll">Listen To The Story</button><span class="note">Tap a line to hear it again.</span></div>
       <div class="story" id="kstory"></div>
       <div class="game" id="sq">
-        <h3>Story Check</h3>
+        <h3>Practice: Story Check</h3>
         <p id="sqq"></p>
         <div class="row" id="sqo"></div>
         <div class="fb" id="sqfb" aria-live="polite"></div>
@@ -197,7 +232,7 @@ ol.talk{padding-left:22px}ol.talk li{margin:8px 0}
 
   <section class="band sec" id="k-say">
     <div class="in">
-      <h2>Make Your Sentence</h2>
+      <h2>Practice: Make Your Sentence</h2>
       <p class="lead">Choose what you do. Choose the time. Then say your sentence.</p>
       <div class="made" id="made"></div>
       <h3>What Do You Do?</h3>
@@ -208,25 +243,10 @@ ol.talk{padding-left:22px}ol.talk li{margin:8px 0}
     </div>
   </section>
 
-  <section class="band sec" id="k-play">
-    <div class="in">
-      <h2>Let's Play</h2>
-      <div class="game">
-        <h3>Game 1: Listen And Tap</h3>
-        <p>Listen. Tap the right picture.</p>
-        <div class="row"><button class="pbtn" id="lplay">Play The Word</button><span class="note" id="lround"></span></div>
-        <div class="opts" id="lopts"></div>
-        <div class="fb" id="lfb" aria-live="polite"></div>
-        <div class="stars" id="lstars"></div>
-      </div>
-      <div class="game">
-        <h3>Game 2: Put My Day In Order</h3>
-        <p>What comes first? Tap the pictures in the right order.</p>
-        <div class="order" id="oline" aria-label="My day"></div>
-        <div class="pool" id="opool"></div>
-        <div class="fb" id="ofb" aria-live="polite"></div>
-        <button class="gbtn" id="oreset" style="margin-top:10px">Start Again</button>
-      </div>
+  <section class="band sec">
+    <div class="in next">
+      <div><h2>Now Play 7 Games</h2><p class="lead">Practise all the new words. Your marks go to your teacher and your parents.</p></div>
+      <button class="pbtn big" data-go="kids-games">Go To Games</button>
     </div>
   </section>
 
@@ -275,7 +295,7 @@ ol.talk{padding-left:22px}ol.talk li{margin:8px 0}
   </section>
 
   <nav class="nav band scroll" style="padding-block:10px">
-    <a href="#a-warm">Warm Up</a><a href="#a-phr">Key Phrases</a><a href="#a-dia">Dialogue</a><a href="#a-check">Check</a><a href="#a-gram">Grammar</a><a href="#a-prac">Practice</a><a href="#a-game">Game</a><a href="#a-talk">Let's Talk</a><a href="#a-home">Homework</a>
+    <a href="#a-warm">Warm Up</a><a href="#a-phr">Key Phrases</a><a href="#a-dia">Dialogue</a><a href="#a-check">Practice</a><a href="#a-gram">Grammar</a><a href="#a-prac">Practice</a><a href="#a-talk">Let's Talk</a><a href="#a-home">Homework</a>
   </nav>
 
   <section class="band" id="a-warm">
@@ -310,7 +330,7 @@ ol.talk{padding-left:22px}ol.talk li{margin:8px 0}
 
   <section class="band sec" id="a-check">
     <div class="in">
-      <h2>Check Your Understanding</h2>
+      <h2>Practice: Check Your Understanding</h2>
       <div id="mcq"></div>
       <div class="row" style="margin-top:14px"><button class="pbtn" id="mcqBtn">Check Answers</button><button class="gbtn" id="mcqReset">Try Again</button><span class="score" id="mcqScore"></span></div>
       <div class="fb" id="mcqfb" aria-live="polite"></div>
@@ -348,15 +368,6 @@ ol.talk{padding-left:22px}ol.talk li{margin:8px 0}
     </div>
   </section>
 
-  <section class="band sec" id="a-game">
-    <div class="in">
-      <h2>Game: Match The Phrase</h2>
-      <p class="lead">Tap a phrase, then tap when you use it.</p>
-      <div class="match" id="match"></div>
-      <div class="row" style="margin-top:12px"><span class="score" id="mScore"></span><button class="gbtn" id="mReset">Play Again</button></div>
-    </div>
-  </section>
-
   <section class="band sec" id="a-talk">
     <div class="in">
       <h2>Let's Talk</h2>
@@ -374,11 +385,58 @@ ol.talk{padding-left:22px}ol.talk li{margin:8px 0}
     </div>
   </section>
 
+  <section class="band sec">
+    <div class="in next">
+      <div><h2>Practise With 7 Games</h2><p class="lead">Every game uses the phrases from this lesson. Your scores are saved for your teacher (and for parents, for younger students).</p></div>
+      <button class="pbtn big" data-go="adults-games">Go To Games</button>
+    </div>
+  </section>
+
   <section class="band home" id="a-home">
     <div class="in">
       <h2>Homework</h2>
       <p style="font-size:18px;max-width:62ch">Write a short dialogue (6 to 8 lines) between you and a waiter at your favourite café or dhaba. Use "I would like", "Can I have" and "How much is it?". Read it aloud, record it on your phone and send it to your teacher.</p>
     </div>
+  </section>
+</main>
+
+<!-- ================= KIDS GAMES ================= -->
+<main id="kids-games" class="kids" hidden>
+  <section class="band hero-band">
+    <div class="in">
+      <span class="badge">A1</span><span class="badge">Unit 2</span>
+      <h1>My Daily Routine: Games</h1>
+      <p style="font-size:21px;font-weight:600;max-width:60ch">7 games with the words from your lesson. Play them all to win your stars. Your marks go to your teacher and parents.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="in">
+      <div class="tiles" id="kg-tiles"></div>
+      <div class="game" id="kg-panel"></div>
+    </div>
+  </section>
+  <section class="band sec">
+    <div class="in"><div class="report" id="kg-report"></div></div>
+  </section>
+</main>
+
+<!-- ================= ADULTS GAMES ================= -->
+<main id="adults-games" class="adults" hidden>
+  <section class="band hero-band">
+    <div class="in">
+      <span class="badge">Basic English</span><span class="badge alt">Week 1</span>
+      <h1>Ordering At A Dhaba: Games</h1>
+      <p style="font-size:18px;max-width:62ch">7 games with the phrases from your lesson. Your score for each game is saved.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="in">
+      <div class="tiles" id="ag-tiles"></div>
+      <div class="game" id="ag-panel"></div>
+    </div>
+  </section>
+  <section class="band sec">
+    <div class="in"><div class="report" id="ag-report"></div></div>
   </section>
 </main>
 
@@ -397,14 +455,15 @@ function sayAll(list){try{speechSynthesis.cancel();list.forEach(t=>{const u=new 
 $('kslow').onchange=e=>slow=e.target.checked;$('aslow').onchange=e=>slow=e.target.checked;
 
 /* progress */
-const done={kids:new Set(),adults:new Set()},need={kids:3,adults:3};
+const done={kids:new Set(),adults:new Set(),'kids-games':new Set(),'adults-games':new Set()},need={kids:2,adults:2,'kids-games':7,'adults-games':7};
 let cur='kids';
 function mark(k){done[cur].add(k);prog()}
 function prog(){$('prog').style.width=Math.round(done[cur].size/need[cur]*100)+'%'}
 
 /* tabs */
-function show(v){if(v!=='adults')v='kids';cur=v;$('kids').hidden=v!=='kids';$('adults').hidden=v!=='adults';$('t-kids').setAttribute('aria-selected',v==='kids');$('t-adults').setAttribute('aria-selected',v==='adults');prog()}
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go;show(b.dataset.go);scrollTo(0,0)});
+const VIEWS=['kids','kids-games','adults','adults-games'];
+function show(v){if(!VIEWS.includes(v))v='kids';cur=v;VIEWS.forEach(x=>{$(x).hidden=x!==v;$('t-'+x).setAttribute('aria-selected',x===v)});prog()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;location.hash=b.dataset.go;show(b.dataset.go);scrollTo(0,0)});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1));
 
@@ -441,25 +500,7 @@ const TIME=[6,7,8,1,4,9];let ca=0,ct=0;
 function made(){$('made').innerHTML=`${esc(ACT[ca][1])} at <u>${TIME[ct]} o'clock</u>.`}
 function chips(el,arr,lab,get,set){el.innerHTML=arr.map((x,i)=>`<button class="chip" aria-pressed="${i===get()}" data-i="${i}">${esc(lab(x))}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{set(+b.dataset.i);el.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));made()})}
 chips($('cact'),ACT,x=>x[0],()=>ca,v=>ca=v);chips($('ctime'),TIME,x=>x+" o'clock",()=>ct,v=>ct=v);made();
-$('sayMade').onclick=()=>say($('made').textContent);
-
-/* game 1: listen and tap */
-let L=[],li=0,ls=0,lfirst=true;
-function lStart(){L=shuffle(W).slice(0,5);li=0;ls=0;lDraw()}
-function lDraw(){$('lstars').innerHTML=L.map((_,i)=>star(i<ls)).join('');
- if(li>=L.length){$('lround').textContent='';$('lopts').innerHTML='';$('lfb').className='fb ok';$('lfb').innerHTML=`Great job! You got ${ls} stars out of ${L.length}. <button class="gbtn" id="lagain">Play Again</button>`;$('lagain').onclick=lStart;$('lplay').hidden=true;mark('listen');return}
- $('lplay').hidden=false;lfirst=true;const t=L[li];$('lround').textContent=`Word ${li+1} of ${L.length}`;
- const o=shuffle([t,...shuffle(W.filter(x=>x!==t)).slice(0,3)]);
- $('lopts').innerHTML=o.map(x=>`<button class="opt" data-k="${x.k}" aria-label="${esc(x.w)}">${P[x.k]}</button>`).join('');$('lfb').textContent='';
- $('lopts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.k===t.k){b.classList.add('right');if(lfirst)ls++;$('lfb').className='fb ok';$('lfb').textContent=`Yes! ${t.w}.`;say(t.w);$('lstars').innerHTML=L.map((_,i)=>star(i<ls)).join('');setTimeout(()=>{li++;lDraw();setTimeout(()=>say(L[li]?.w||''),300)},1100)}else{lfirst=false;b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');$('lfb').className='fb no';$('lfb').textContent='Try again. Listen!';say(t.w)}});}
-$('lplay').onclick=()=>say(L[li].w);
-lStart();
-
-/* game 2: order */
-let on=0;
-function oStart(){on=0;$('oline').innerHTML='';$('ofb').textContent='';$('opool').innerHTML=shuffle(W).map(x=>`<button class="opt" data-k="${x.k}" aria-label="${esc(x.w)}">${P[x.k]}<b>${esc(x.w)}</b></button>`).join('');
- $('opool').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b.dataset.k===W[on].k){on++;b.onclick=null;b.classList.add('right');$('oline').appendChild(b);say(W[on-1].w);if(on===W.length){$('ofb').className='fb ok';$('ofb').textContent='Super! That is your day in the right order.';mark('order')}else{$('ofb').textContent=''}}else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');$('ofb').className='fb no';$('ofb').textContent='Not yet. What do you do before that?'}})}
-$('oreset').onclick=oStart;oStart();
+$('sayMade').onclick=()=>{say($('made').textContent);mark('made')};
 
 /* ===== ADULTS ===== */
 const PH=[['Can I see the menu, please?','To ask for the list of food','Can I see the menu, please?'],['I would like ...','To order politely','I would like a cup of tea.'],['Can I have ...?','To ask for something','Can I have a glass of water?'],['What do you recommend?','To ask for advice','What do you recommend for lunch?'],['How much is it?','To ask the price','How much is the paratha?'],['Can I pay by cash?','To ask how to pay','Can I pay by cash or card?'],['Keep the change.','To give a small tip','Here is Rs. 500. Keep the change.']];
@@ -487,14 +528,71 @@ $('gapBtn').onclick=()=>{const blank=G.filter((_,n)=>!$('g'+n).value.trim()).len
 $('gapShow').onclick=()=>G.forEach((g,n)=>{const i=$('g'+n);i.value=g.a[0].replace(/^can$/,'Can');i.classList.remove('wrong');i.classList.add('right');i.readOnly=true});
 $('gapReset').onclick=()=>{G.forEach((g,n)=>{const i=$('g'+n);i.value='';i.readOnly=false;i.classList.remove('right','wrong')});$('gapScore').textContent='';$('gapfb').textContent=''};
 
-let mSel=null,mDone=0,mTries=0;
-function matchStart(){mSel=null;mDone=0;mTries=0;$('mScore').textContent='';const L2=shuffle(PH.map((p,i)=>({t:p[0],i}))),R2=shuffle(PH.map((p,i)=>({t:p[1],i})));
- $('match').innerHTML=L2.map((l,n)=>`<button data-s="l" data-i="${l.i}">${esc(l.t)}</button><button data-s="r" data-i="${R2[n].i}">${esc(R2[n].t)}</button>`).join('');
- $('match').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;
-  if(!mSel||mSel.dataset.s===b.dataset.s){if(mSel)mSel.classList.remove('sel');mSel=b;b.classList.add('sel');if(b.dataset.s==='l')say(b.textContent);return}
-  mTries++;if(mSel.dataset.i===b.dataset.i){[mSel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('done')});mDone++;if(mDone===PH.length){$('mScore').textContent=`All matched. Score ${Math.round(PH.length/mTries*100)}%`;mark('match')}}else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');mSel.classList.remove('sel')}mSel=null})}
-$('mReset').onclick=matchStart;matchStart();
-need.adults=3;
+/* ===== GAMES ENGINE (one engine, many games) ===== */
+const pic=k=>P[k]||'';
+const KG=[
+ {id:'k1',name:'Listen And Tap',kind:'Listening',type:'pick',how:'Listen to the word. Tap the right picture.',items:W.map(t=>({say:t.w,a:t.k,o:shuffle([t,...shuffle(W.filter(x=>x!==t)).slice(0,3)]).map(x=>({k:x.k,pic:x.k,t:x.w}))}))},
+ {id:'k2',name:'Picture Match',kind:'Words',type:'match',how:'Tap a picture, then tap its word.',pairs:W.map(x=>({l:{pic:x.k},r:x.w,key:x.k}))},
+ {id:'k3',name:'Missing Letter',kind:'Spelling',type:'pick',how:'Look at the picture. Which letter is missing?',items:[['brush','br_sh','u',['a','u','o']],['school','sch_ol','o',['o','e','a']],['lunch','l_nch','u',['a','i','u']],['sleep','sl_ep','e',['e','a','i']],['breakfast','br_akfast','e',['a','e','o']],['homework','h_mework','o',['o','u','a']]].map(([k,q,a,o])=>({pic:k,q,say:W.find(x=>x.k===k).w,a,o:o.map(t=>({k:t,t}))}))},
+ {id:'k4',name:'Put My Day In Order',kind:'Thinking',type:'order',how:'What comes first? Tap the pictures in the right order.',rounds:[W.map(x=>({pic:x.k,t:x.w}))]},
+ {id:'k5',name:'Build The Sentence',kind:'Sentences',type:'order',how:'Tap the words in the right order to make the sentence.',rounds:[["I","wake up","at","6 o'clock."],["I","eat","lunch","at","1 o'clock."],["I","go","to","sleep","at","9 o'clock."]].map(r=>r.map(t=>({t})))},
+ {id:'k6',name:'Story True Or False',kind:'Reading',type:'pick',how:"Remember Hina's day. Is it true or false?",items:[["Hina wakes up at 6 o'clock.",'True'],["Hina eats breakfast at 9 o'clock.",'False'],["Hina goes to school at 8 o'clock.",'True'],["Hina does her homework at 1 o'clock.",'False'],["Hina goes to sleep at 9 o'clock.",'True']].map(([q,a])=>({q,say:q,a,o:[{k:'True',t:'True'},{k:'False',t:'False'}]}))},
+ {id:'k7',name:'Morning Or Night?',kind:'Thinking',type:'pick',how:'When do you do this? Tap Morning, Afternoon or Night.',items:[['wake','Morning'],['breakfast','Morning'],['school','Morning'],['lunch','Afternoon'],['homework','Afternoon'],['sleep','Night']].map(([k,a])=>({pic:k,say:W.find(x=>x.k===k).w,a,o:['Morning','Afternoon','Night'].map(t=>({k:t,t}))}))}
+];
+const AG=[
+ {id:'a1',name:'Match The Phrase',kind:'Phrases',type:'match',how:'Tap a phrase, then tap when you use it.',pairs:PH.map((p,i)=>({l:{t:p[0]},r:p[1],key:'p'+i}))},
+ {id:'a2',name:'Polite Or Not Polite?',kind:'Grammar',type:'pick',how:'Read the sentence. Is it polite?',items:[['Give me tea.','Not Polite'],['I would like a cup of tea, please.','Polite'],['Can I have the bill, please?','Polite'],['Water.','Not Polite'],['Could I have two samosas, please?','Polite'],['I want the menu now.','Not Polite']].map(([q,a])=>({q,a,o:[{k:'Polite',t:'Polite'},{k:'Not Polite',t:'Not Polite'}]}))},
+ {id:'a3',name:'Order The Dialogue',kind:'Speaking',type:'order',how:'Tap the lines in the right order.',col:true,rounds:[["Good afternoon. Welcome.","Thank you. Can we see the menu, please?","We have tea, paratha and samosas.","I would like a cup of tea with milk, please.","Sure. Anything else?","No, thank you. How much is it?"].map(t=>({t}))]},
+ {id:'a4',name:'Find The Correct Sentence',kind:'Grammar',type:'pick',how:'Two sentences have a mistake. Tap the correct one.',items:[['I would like a cup of tea.',['I would like a cup of tea.','I would likes a cup of tea.','I would like cup tea.']],['How much is it?',['How many is it?','How much is it?','How much it is?']],['Can I have a glass of water?',['Can I has a glass of water?','Can I have a glass of water?','Can have I a glass of water?']],['What do you recommend?',['What you recommend?','What do you recommends?','What do you recommend?']],['Can we have the bill, please?',['Can we have the bill, please?','Can we has the bill, please?','We can have the bill, please?']]].map(([a,o])=>({q:'Which sentence is correct?',a,o:o.map(t=>({k:t,t}))}))},
+ {id:'a5',name:'Complete The Order',kind:'Writing',type:'type',how:'Write the missing word. Capital letters do not matter.',items:[{b:'Can I',a:['have','get'],e:'two samosas, please?'},{b:'I would',a:['like'],e:'a paratha with tea.'},{b:'What do you',a:['recommend','suggest'],e:'for breakfast?'},{b:'How',a:['much'],e:'is a cup of tea?'},{b:'Can I pay by',a:['cash','card'],e:'?'}]},
+ {id:'a6',name:'Word Race',kind:'Words',type:'pick',time:60,how:'Answer as many as you can in 60 seconds.',items:[['menu','a list of food and prices'],['bill','the paper that shows how much to pay'],['change','money you get back'],['waiter','a person who brings your food'],['recommend','to say something is good'],['order','to ask for food in a restaurant']].map(([w,m],i,all)=>({q:`What does "${w}" mean?`,a:m,o:shuffle([m,...shuffle(all.filter(x=>x[1]!==m).map(x=>x[1])).slice(0,2)]).map(t=>({k:t,t}))}))},
+ {id:'a7',name:'Listen And Choose',kind:'Listening',type:'pick',how:'Press Play and listen. Tap what you heard.',items:[['Can I see the menu, please?',['Can I see the menu, please?','Can I see the money, please?']],['I will have a cup of tea with no sugar.',['I will have a cup of tea with no sugar.','I will have a cup of tea with more sugar.']],['The total is 350 rupees.',['The total is 350 rupees.','The total is 315 rupees.']],['Please keep the change.',['Please keep the change.','Please give me change.']],['The pakoray are very fresh today.',['The pakoray are very fresh today.','The pakoray are not fresh today.']]].map(([a,o])=>({say:a,hide:true,a,o:shuffle(o).map(t=>({k:t,t}))}))}
+];
+
+const RES={k:{},a:{}};
+function setup(pre,list,kid){
+ const tiles=$(pre+'g-tiles'),panel=$(pre+'g-panel'),view=pre==='k'?'kids-games':'adults-games';
+ const drawTiles=on=>{tiles.innerHTML=list.map((g,i)=>{const r=RES[pre][g.id];return `<button class="tile ${r?'done':''} ${g.id===on?'on':''}" data-g="${i}"><small>Game ${i+1} · ${esc(g.kind)}</small><b>${esc(g.name)}</b><span class="st">${r?(kid?'':'')+r.pct+'%':'Not Played Yet'}</span></button>`}).join('');
+  tiles.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{open(+b.dataset.g);panel.scrollIntoView({behavior:'smooth'})})};
+ const report=()=>{const rows=list.map(g=>({g,r:RES[pre][g.id]})),played=rows.filter(x=>x.r),avg=played.length?Math.round(played.reduce((s,x)=>s+x.r.pct,0)/played.length):0;
+  $(pre+'g-report').innerHTML=`<h2>${kid?'Report For Parents':'Your Score Report'}</h2><p class="note">Sample. ${kid?'In the LMS this report is saved and shown to the teacher and in the Parent Portal.':'In the LMS these scores are saved for you and your teacher.'}</p>`+rows.map(({g,r})=>`<div class="rrow"><span>${esc(g.name)}</span><div class="rbar"><i style="width:${r?r.pct:0}%"></i></div><span>${r?r.pct+'%':'-'}</span></div>`).join('')+`<div class="rtot"><span>Games Played: ${played.length} Of ${list.length}</span><span>Average: ${avg}%</span>${kid?`<span class="stars" style="margin:0">${[1,2,3,4,5].map(i=>star(avg>=i*20-10&&played.length)).join('')}</span>`:''}</div>`};
+ const finish=(g,i,sc,tot)=>{const pct=tot?Math.max(0,Math.round(sc/tot*100)):0;const old=RES[pre][g.id];if(!old||pct>old.pct)RES[pre][g.id]={pct};done[view].add(g.id);if(cur===view)prog();drawTiles(g.id);report();
+  const end=document.createElement('div');end.innerHTML=`<p class="result">${kid?'Well done! ':''}Your score: ${pct}%</p>${kid?`<div class="stars">${[1,2,3,4,5].map(n=>star(pct>=n*20-10)).join('')}</div>`:''}<div class="row" style="margin-top:12px"><button class="gbtn" id="${pre}again">Play Again</button>${i<list.length-1?`<button class="pbtn" id="${pre}next">Next Game</button>`:''}</div>`;
+  panel.querySelector('.area').innerHTML='';panel.querySelector('.area').appendChild(end);panel.querySelector('.fb').textContent='';
+  $(pre+'again').onclick=()=>open(i);if($(pre+'next'))$(pre+'next').onclick=()=>open(i+1);if(kid)say(pct>=80?'Well done!':'Good try!')};
+ function open(i){const g=list[i];drawTiles(g.id);clearInterval(panel._t);
+  panel.innerHTML=`<div class="gtop"><h3 style="margin:0">Game ${i+1}: ${esc(g.name)}</h3><span class="note" id="${pre}cnt"></span></div><p>${esc(g.how)}</p><div class="area"></div><div class="fb" aria-live="polite"></div>`;
+  const area=panel.querySelector('.area'),fb=panel.querySelector('.fb'),cnt=$(pre+'cnt');
+  const feed=(ok,t)=>{fb.className='fb '+(ok?'ok':'no');fb.textContent=t};
+  if(g.type==='pick'){const items=g.time?shuffle(g.items):g.items;let n=0,sc=0,left=g.time||0,over=false;
+   if(g.time){panel._t=setInterval(()=>{left--;cnt.innerHTML=`<span class="timer">${left}s</span> · Score ${sc}`;if(left<=0){clearInterval(panel._t);over=true;finish(g,i,sc,items.length)}},1000)}
+   const q=()=>{if(over)return;if(n>=items.length){clearInterval(panel._t);return finish(g,i,sc,items.length)}const it=items[n];let first=true;
+    cnt.innerHTML=g.time?`<span class="timer">${left}s</span> · Score ${sc}`:`${n+1} Of ${items.length}`;
+    const opts=shuffle(it.o),pics=opts.every(o=>o.pic);
+    area.innerHTML=`${it.pic?`<div class="qpic">${pic(it.pic)}</div>`:''}${it.q?`<p class="qtext">${esc(it.q)}</p>`:''}${it.say?`<button class="say" id="${pre}play">${spk}${it.hide?'Play':'Listen'}</button>`:''}`+(pics?`<div class="opts">${opts.map(o=>`<button class="opt" data-k="${esc(o.k)}" aria-label="${esc(o.t)}">${pic(o.pic)}</button>`).join('')}</div>`:`<div class="topts">${opts.map(o=>`<button class="chip" data-k="${esc(o.k)}">${esc(o.t)}</button>`).join('')}</div>`);
+    if(it.say){$(pre+'play').onclick=()=>say(it.say);if(kid||it.hide)setTimeout(()=>say(it.say),250)}
+    fb.textContent='';
+    area.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(b.disabled)return;if(b.dataset.k===it.a){b.classList.add('right');if(first)sc++;area.querySelectorAll('[data-k]').forEach(x=>x.disabled=true);feed(true,kid?'Yes! Great!':'Correct.');n++;setTimeout(q,g.time?500:900)}else{first=false;b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');b.disabled=true;feed(false,kid?'Try again!':'Not quite. Try again.');if(kid&&it.say)say(it.say)}})};q()}
+  if(g.type==='match'){let sel=null,ok=0,miss=0;const L=shuffle(g.pairs),R=shuffle(g.pairs);cnt.textContent=`0 Of ${g.pairs.length}`;
+   area.innerHTML=`<div class="match ${kid?'kmatch':''}">${L.map((p,n)=>`<button data-s="l" data-k="${p.key}">${p.l.pic?`<span class="mp">${pic(p.l.pic)}</span>`:esc(p.l.t)}</button><button data-s="r" data-k="${R[n].key}">${esc(R[n].r)}</button>`).join('')}</div>`;
+   area.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');if(b.dataset.s==='r'&&kid)say(b.textContent);return}
+    if(sel.dataset.k===b.dataset.k){[sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('done')});ok++;cnt.textContent=`${ok} Of ${g.pairs.length}`;feed(true,'Good match!');if(ok===g.pairs.length)setTimeout(()=>finish(g,i,g.pairs.length-miss,g.pairs.length),600)}else{miss++;b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');sel.classList.remove('sel');feed(false,'Not a match. Try again.')}sel=null})}
+  if(g.type==='order'){let r=0,sc=0,tot=g.rounds.reduce((s,x)=>s+x.length,0);
+   const round=()=>{if(r>=g.rounds.length)return finish(g,i,Math.max(0,sc),tot);const items=g.rounds[r];let n=0;cnt.textContent=g.rounds.length>1?`${r+1} Of ${g.rounds.length}`:'';
+    const big=items[0].pic;area.innerHTML=`<div class="order ${g.col?'col':''}"></div><div class="pool ${g.col?'col':''}">${shuffle(items.map((x,j)=>({...x,j}))).map(x=>big?`<button class="opt" data-j="${x.j}" aria-label="${esc(x.t)}">${pic(x.pic)}<b>${esc(x.t)}</b></button>`:`<button class="tx" data-j="${x.j}">${esc(x.t)}</button>`).join('')}</div>`;
+    const line=area.querySelector('.order');sc+=items.length;
+    area.querySelectorAll('.pool button').forEach(b=>b.onclick=()=>{if(+b.dataset.j===n){n++;b.onclick=null;if(big)b.classList.add('right');line.appendChild(b);if(kid)say(items[n-1].t);feed(true,'');if(n===items.length){feed(true,big?'Super!':items.map(x=>x.t).join(' '));if(!big&&kid)say(items.map(x=>x.t).join(' '));r++;setTimeout(round,1400)}}else{sc--;b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');feed(false,'Not yet. What comes before that?')}})};round()}
+  if(g.type==='type'){cnt.textContent=`${g.items.length} Questions`;
+   area.innerHTML=`<div class="gap">${g.items.map((it,n)=>`<div class="q"><p>${n+1}. ${esc(it.b)} <input id="${g.id}_${n}" aria-label="Gap ${n+1}" autocomplete="off"> ${esc(it.e)}</p></div>`).join('')}</div><div class="row" style="margin-top:12px"><button class="pbtn" id="${pre}chk">Check Answers</button><button class="gbtn" id="${pre}show">Show Correct Answers</button></div>`;
+   let shown=null;
+   $(pre+'chk').onclick=()=>{const ins=g.items.map((_,n)=>$(g.id+'_'+n));const blank=ins.filter(x=>!x.value.trim()).length;if(blank)return feed(false,`Please fill all gaps first (${blank} empty).`);
+    let sc=0;ins.forEach((x,n)=>{const ok=g.items[n].a.includes(norm(x.value));x.classList.remove('right','wrong');x.classList.add(ok?'right':'wrong');if(ok)sc++});
+    if(shown!==null)return finish(g,i,shown,g.items.length);if(sc===g.items.length)finish(g,i,sc,g.items.length);else{feed(false,`${sc} of ${g.items.length} correct. Fix the red ones and check again.`);ins.forEach(x=>{if(x.classList.contains('right'))x.readOnly=true})}};
+   $(pre+'show').onclick=()=>{if(shown===null)shown=g.items.filter((_,n)=>$(g.id+'_'+n).classList.contains('right')).length;g.items.forEach((it,n)=>{const x=$(g.id+'_'+n);if(!x.classList.contains('right')){x.value=it.a[0];x.classList.add('wrong')}});feed(false,'These are the answers. Press Check Answers to finish. Only the answers you got right before count.')}}
+ }
+ drawTiles();report();open(0);
+}
+setup('k',KG,true);setup('a',AG,false);
 
 /* any data-say button */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});

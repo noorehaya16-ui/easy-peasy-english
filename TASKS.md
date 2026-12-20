@@ -21,6 +21,7 @@ Last updated: 20 December 2026. Claude updates this file after every piece of wo
 ## LMS Lessons (Owner Ki Nayi Request, 20 Dec)
 - [ ] Lessons abhi teacher instructions jaise hain (physical class ke hisaab se). Owner chahti hain student ke liye proper, achi formatting wale lessons (apna original design) aur un se related games. Sab levels + Business English.
 - [ ] 20 Dec: 2 sample lessons banaye (`lesson-samples/index.html`, artifact "Sample lessons"): Kids A1 "My Daily Routine" aur Basic "Ordering Tea And Snacks At A Dhaba". Owner ki approval ka intezar, phir LMS plugin mein ye format banana aur baqi lessons convert karna
+- [ ] 20 Dec owner ka faisla: lesson proper aur bhar poor ho (andar thodi practice), lekin har lesson ke saath alag Games page jis mein usi lesson ke bohat se games (sample mein 7). Bachon ke marks parents ko jayen. Sample artifact update kiya (Kids Games / Adults Games tabs + Report For Parents). Parent Portal mein scorecard pehle se hai; weekly marks email naya kaam hai (owner se poochna)
 - [ ] Live class room (1.9.0 se live): asli teacher, phones aur mobile data par test
 
 ## Mascot (Peasy)
