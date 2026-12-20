@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live class test checklist</title>
+<meta name="claude:search" content="A step-by-step checklist for testing an online video class room inside a learning portal, written in Roman Urdu. Each step has OK and Problem buttons and a notes box, with device details at the top and a button that copies all results as text. Like a QA test sheet or pre-launch checklist.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140e17);--ink:light-dark(#1d1320,#f3eaf5);--mute:light-dark(#5d5163,#bfb0c6);--soft:light-dark(#f8eff9,#221827);--line:light-dark(#e7d8eb,#3b2d42);--pi:light-dark(#682872,#dcaee6);--ok:light-dark(#18804a,#5fd394);--okb:light-dark(#e4f6eb,#12301f);--bad:light-dark(#b02a5a,#ff8db4);--badb:light-dark(#fbe6ee,#3a1424)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:900px;margin:0 auto}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(30px,5vw,44px)}
+h2{font-size:clamp(22px,3vw,28px);color:var(--pi)}
+p{margin:0 0 .7em}
+header{background:#682872;color:#fff}
+header p{max-width:65ch;opacity:.95}
+.sum{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.sum span{background:#ffffff1f;border-radius:999px;padding:6px 14px;font-weight:700}
+.sum b{color:#ffd75e}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.box{background:var(--soft);border-radius:18px;padding:16px 18px}
+.box h3{color:var(--pi);font-size:18px}
+.box ul{margin:0;padding-left:20px}.box li{margin:4px 0}
+.dev{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-weight:700;font-size:14px;color:var(--mute)}
+input[type=text],textarea{display:block;width:100%;font:inherit;font-size:16px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-top:4px;min-height:44px}
+textarea{min-height:44px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #bc3265;outline-offset:2px}
+section{border-top:1px solid var(--line)}
+.step{padding:14px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.who{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:#bc3265;color:#fff;margin-right:6px}
+.who.s{background:#682872}.who.b{background:#8a6d00}
+.step p{margin:6px 0 8px;font-weight:600}
+.step small{display:block;color:var(--mute);font-weight:500;margin:-4px 0 8px}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.act textarea{flex:1 1 220px;margin:0}
+button{font:inherit;font-weight:800;cursor:pointer;border:2px solid var(--line);border-radius:999px;min-height:44px;padding:8px 16px;background:var(--bg);color:var(--ink)}
+button.ok[aria-pressed=true]{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+button.no[aria-pressed=true]{background:var(--badb);border-color:var(--bad);color:var(--bad)}
+.step.isno{background:linear-gradient(90deg,var(--badb),transparent 60%);padding-left:10px;border-radius:12px}
+.copy{background:#682872;color:#fff;border-color:#682872}
+footer{background:#bc3265;color:#fff}
+footer h2{color:#fff}
+#msg{font-weight:700;margin-top:8px;min-height:1.4em}
+#out{margin-top:10px;min-height:160px;font-size:14px}
+.tip{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="in">
+    <h1>Live Class Test Checklist</h1>
+    <p>Portal wale live class room ka 15 se 20 minute ka test. Har step ke baad "Theek" ya "Masla" dabayein, aur masla ho to chhota sa note likh dein. Aakhir mein "Copy Results" daba kar mujhe chat mein bhej dein.</p>
+    <div class="sum"><span>Theek: <b id="nOk">0</b></span><span>Masla: <b id="nNo">0</b></span><span>Baqi: <b id="nLeft">0</b></span></div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="in">
+    <h2>Pehle Se Tayyari (Test Se Ek Din Pehle)</h2>
+    <div class="need">
+      <div class="box"><h3>Accounts</h3><ul>
+        <li>Ek test group (ya koi chhota group) jis mein 1 teacher ho</li>
+        <li>3 test students, "Active", aur usi group mein shamil</li>
+        <li>1 test parent account, ek test student se linked (recording check ke liye)</li>
+        <li>Har device par portal mein pehle se login</li>
+      </ul></div>
+      <div class="box"><h3>Teacher</h3><ul>
+        <li>Laptop ya computer</li>
+        <li>Google Chrome (recording sirf isi mein chalti hai)</li>
+        <li>Wi-Fi aur headphones</li>
+      </ul></div>
+      <div class="box"><h3>Students (Phones)</h3><ul>
+        <li>Phone 1: Android, Chrome, <b>Wi-Fi</b></li>
+        <li>Phone 2: Android, Chrome, <b>mobile data</b> (Jazz, Zong, Telenor ya Ufone)</li>
+        <li>Phone 3: koi aur network ka mobile data, ya iPhone Safari</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Devices Ki Details</h2>
+    <p class="tip">Phone ka naam, browser aur network likh dein, taake masla ho to pata chale kis par hua.</p>
+    <div class="dev">
+      <label>Teacher (Laptop)<input type="text" id="d0" placeholder="Jaise: Dell laptop, Chrome, PTCL Wi-Fi"></label>
+      <label>Phone 1<input type="text" id="d1" placeholder="Jaise: Samsung A15, Chrome, Wi-Fi"></label>
+      <label>Phone 2<input type="text" id="d2" placeholder="Jaise: Infinix, Chrome, Jazz 4G"></label>
+      <label>Phone 3<input type="text" id="d3" placeholder="Jaise: iPhone 12, Safari, Zong 4G"></label>
+    </div>
+  </div>
+</section>
+
+<main id="list"></main>
+
+<footer class="band">
+  <div class="in">
+    <h2>Results Bhejein</h2>
+    <p>Test ke baad ye button dabayein. Sab results text ban kar copy ho jayenge, phir mujhe chat mein paste kar dein.</p>
+    <button class="copy" id="copyBtn">Copy Results</button>
+    <button id="resetBtn" style="background:transparent;color:#fff;border-color:#ffffff80">Sab Saaf Karein</button>
+    <div id="msg" aria-live="polite"></div>
+    <textarea id="out" readonly aria-label="Results text" hidden></textarea>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// who: T = teacher, S = students, B = both
+const SECS=[
+ ['Class Shuru Karna',[
+  ['T','Portal mein group ke card par "Start class in the portal" dabayein.','Browser camera aur mic ki ijazat mange to "Allow" dabayein.'],
+  ['T','Apni video aur "Camera and microphone are working" nazar aaya?',''],
+  ['S','Har student ke Home par "Live now" wali patti aayi?','Na aaye to page ek dafa reload karein.'],
+  ['S','"Join class" dabaya aur camera aur mic ko "Allow" kiya. Class khul gayi?','Har phone ke liye note mein likhein kitne second mein juda.'],
+  ['S','Mobile data wale phone bhi jur gaye?','Agar "Could not connect… Try Wi-Fi" aaya to note mein network ka naam likhein. Ye sab se zaroori test hai.']
+ ]],
+ ['Awaz Aur Video',[
+  ['B','Teacher sab students ko dekh aur sun sakti hai?',''],
+  ['S','Har student teacher ko saaf dekh aur sun sakta hai?',''],
+  ['S','Students ek doosre ki awaz sun sakte hain?',''],
+  ['B','Goonj (echo) ya seeti ki awaz to nahi aa rahi?','Aaye to note karein kis device par speaker on tha.'],
+  ['B','Mute aur Camera buttons: band aur dobara on karne par theek chale?',''],
+  ['T','"Mute All" dabaya: sab students chup ho gaye?','']
+ ]],
+ ['Class Ke Tools',[
+  ['T','"Share Screen": koi lesson khol kar dikhayein. Students ko screen saaf nazar aayi?','Phir share band karke wapas camera par aayein.'],
+  ['T','Share Screen ki teeno qismein try karein: "Chrome Tab", "Window" aur "Entire Screen". Teeno chalin?','Abhi share ki hui cheez ki awaz (video ya game ka sound) students tak nahi jati. Note karein agar ye chahiye.'],
+  ['T','Ek student ko "Stage" par layein. Baqi students ko wo nazar aaya aur awaz aayi?',''],
+  ['S','Ek student haath uthaye (raise hand). Teacher ko nazar aaya?',''],
+  ['B','Chat: teacher aur student dono ne message bheja. Dono taraf pahuncha?','']
+ ]],
+ ['Mushkil Halaat',[
+  ['S','Ek student page reload kare. Wapas class mein jur gaya?',''],
+  ['S','Ek phone par 10 second ke liye internet band karein (airplane mode), phir on. "Connecting again" ke baad wapas jur gaya?',''],
+  ['B','Class 10 minute chalayein. Video atki, ruki ya awaz kati?','Note mein likhein kis device par.'],
+  ['S','Phone zyada garam hua ya battery bohat tez gayi?','']
+ ]],
+ ['Recording',[
+  ['T','Laptop (Chrome) par "Record" dabayein. "Recording started" aaya?','Recording sirf computer ke Chrome mein chalti hai, phone par nahi.'],
+  ['T','5 minute baad "End" dabayein aur class khatam karein. "Class ended" aaya?','Upload poora hone tak page band na karein.'],
+  ['T','Group ke page par recording aa gayi aur chalti hai? Awaz aur video saaf hai?',''],
+  ['S','Ek test student ke account se recording nazar aati aur chalti hai?',''],
+  ['S','Test parent ke account se bachay ki class recording nazar aati hai?','']
+ ]],
+ ['Class Ke Baad',[
+  ['T','Attendance: jin students ne join kiya, unki "Present" khud lag gayi?','Group ki attendance mein aaj ki date check karein.'],
+  ['B','Koi aur baat jo ajeeb lagi ya teachers ko mushkil lagi?','Jo bhi ho note mein likh dein.']
+ ]]
+];
+const WHO={T:['Teacher',''],S:['Students','s'],B:['Dono','b']};
+let st={};
+try{st=JSON.parse(localStorage.getItem('epeRoomTest')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('epeRoomTest',JSON.stringify(st))}catch(e){};window.claude?.hot?.snapshot?.(()=>st)};
+let n=0;
+$('list').innerHTML=SECS.map(([title,steps])=>`<section class="band"><div class="in"><h2>${esc(title)}</h2>${steps.map(s=>{const id='s'+(++n);const w=WHO[s[0]];return `<div class="step" id="${id}"><span class="who ${w[1]}">${w[0]}</span><p>${n}. ${esc(s[1])}</p>${s[2]?`<small>${esc(s[2])}</small>`:''}<div class="act"><button class="ok" data-id="${id}" data-v="ok" aria-pressed="false">Theek</button><button class="no" data-id="${id}" data-v="no" aria-pressed="false">Masla</button><textarea id="${id}n" rows="1" placeholder="Note (agar masla ho)" aria-label="Note for step ${n}"></textarea></div></div>`}).join('')}</div></section>`).join('');
+const TOTAL=n;
+function draw(){let ok=0,no=0;for(let i=1;i<=TOTAL;i++){const id='s'+i,v=st[id]?.v||'';if(v==='ok')ok++;if(v==='no')no++;
+  document.querySelectorAll(`[data-id="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$(id).classList.toggle('isno',v==='no');const t=$(id+'n');if(document.activeElement!==t)t.value=st[id]?.n||''}
+ for(let i=0;i<4;i++){const e=$('d'+i);if(document.activeElement!==e)e.value=st['d'+i]||''}
+ $('nOk').textContent=ok;$('nNo').textContent=no;$('nLeft').textContent=TOTAL-ok-no}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const id=b.dataset.id;st[id]=st[id]||{};st[id].v=st[id].v===b.dataset.v?'':b.dataset.v;save();draw()});
+document.addEventListener('input',e=>{const t=e.target;if(/^s\d+n$/.test(t.id)){const id=t.id.slice(0,-1);st[id]=st[id]||{};st[id].n=t.value}else if(/^d\d$/.test(t.id))st[t.id]=t.value;else return;save()});
+function text(){let k=0,lines=['Live Class Test Results',''];['Teacher (Laptop)','Phone 1','Phone 2','Phone 3'].forEach((l,i)=>lines.push(l+': '+(st['d'+i]||'-')));
+ SECS.forEach(([title,steps])=>{lines.push('','== '+title+' ==');steps.forEach(s=>{k++;const r=st['s'+k]||{};lines.push(`${k}. [${r.v==='ok'?'Theek':r.v==='no'?'MASLA':'Nahi Kiya'}] ${s[1]}`+(r.n?`\n   Note: ${r.n}`:''))})});
+ lines.push('',`Theek: ${$('nOk').textContent} | Masla: ${$('nNo').textContent} | Baqi: ${$('nLeft').textContent}`);return lines.join('\n')}
+$('copyBtn').onclick=async()=>{const t=text();$('out').value=t;$('out').hidden=false;try{await navigator.clipboard.writeText(t);$('msg').textContent='Copy ho gaya. Ab chat mein paste kar dein.'}catch(e){$('out').select();$('msg').textContent='Copy nahi hua. Neeche wala text select karke khud copy kar lein.'}};
+$('resetBtn').onclick=()=>{if($('resetBtn').dataset.sure){st={};save();draw();$('out').hidden=true;$('msg').textContent='Sab saaf ho gaya.';delete $('resetBtn').dataset.sure;$('resetBtn').textContent='Sab Saaf Karein'}else{$('resetBtn').dataset.sure=1;$('resetBtn').textContent='Pakka? Dobara Dabayein';setTimeout(()=>{delete $('resetBtn').dataset.sure;$('resetBtn').textContent='Sab Saaf Karein'},4000)}};
+const start=d=>{if(d&&typeof d==='object'&&Object.keys(d).length)st=d;draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

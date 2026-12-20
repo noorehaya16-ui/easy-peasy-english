@@ -23,7 +23,9 @@ Last updated: 20 December 2026. Claude updates this file after every piece of wo
 - [ ] 20 Dec: 2 sample lessons banaye (`lesson-samples/index.html`, artifact "Sample lessons"): Kids A1 "My Daily Routine" aur Basic "Ordering Tea And Snacks At A Dhaba". Owner ki approval ka intezar, phir LMS plugin mein ye format banana aur baqi lessons convert karna
 - [ ] 20 Dec owner ka faisla: lesson proper aur bhar poor ho (andar thodi practice), lekin har lesson ke saath alag Games page jis mein usi lesson ke bohat se games (sample mein 7). Bachon ke marks parents ko jayen. Sample artifact update kiya (Kids Games / Adults Games tabs + Report For Parents). Parent Portal mein scorecard pehle se hai; weekly marks email naya kaam hai (owner se poochna)
 - [ ] 20 Dec: Parent Report sample bana (artifact ka "Parent Report" tab): 4 skills (Listening, Reading, Writing, Speaking) marks + pichla mahina, vocabulary (words learned, kaun se kamzor), creative writing (teacher ka 5-point list), speaking aur class habits (teacher), attendance, homework, 3 mahine ki progress, strengths, ghar par practice, agle mahine, teacher ka message. Owner ki approval ke baad LMS mein banana (skills.php par)
-- [ ] Live class room (1.9.0 se live): asli teacher, phones aur mobile data par test
+- [ ] Live class room (1.9.0 se live): asli teacher, phones aur mobile data par test (checklist artifact "Live class test checklist", file `live-room-test/index.html`; owner results paste karegi)
+- [ ] Live class room: trial class ke bachay ke liye "guest link" nahi hai (sirf group ke active students join kar sakte hain). Owner se poochna: guest link banayen?
+- [ ] Live class room: screen share mein awaz nahi jati (audio: false). Zaroorat ho to add karna
 
 ## Mascot (Peasy)
 - [x] 3D Peasy, welcome awaz (Urdu aur English), guided tour, tap karne par bolna, link dabane par chup hona
