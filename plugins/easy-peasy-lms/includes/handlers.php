@@ -403,11 +403,11 @@ epe_handler( 'epe_save_lesson', 'staff', function () {
 	$file = epe_save_upload( 'lesson_file', 'lesson' );
 	if ( is_wp_error( $file ) ) epe_fail( $file->get_error_message() );
 	if ( $file ) {
-		if ( $old ) epe_delete_private_file( $old->file_path );
+		if ( $old ) epe_trash_record_file( 'lessons', $old->id, 'file_path', 'file_name', $old->file_path, $old->file_name, 'Lesson file: ' . $old->title );
 		$data['file_path'] = $file[0];
 		$data['file_name'] = $file[1];
 	} elseif ( $old && epe_post( 'remove_file' ) ) {
-		epe_delete_private_file( $old->file_path );
+		epe_trash_record_file( 'lessons', $old->id, 'file_path', 'file_name', $old->file_path, $old->file_name, 'Lesson file: ' . $old->title );
 		$data['file_path'] = '';
 		$data['file_name'] = '';
 	}
@@ -452,12 +452,18 @@ epe_handler( 'epe_delete_lesson', 'staff', function () {
 	global $wpdb;
 	$l = epe_get_lesson( (int) epe_post( 'lesson_id' ) );
 	if ( ! $l || ( ! epe_is_admin() && (int) $l->created_by !== get_current_user_id() ) ) epe_fail( 'You can only delete lessons you created.' );
-	epe_delete_private_file( $l->file_path );
+	$rows = array(
+		'lessons'  => epe_trash_rows( 'lessons', 'id', $l->id ),
+		'releases' => epe_trash_rows( 'releases', 'lesson_id', $l->id ),
+		'progress' => epe_trash_rows( 'progress', 'lesson_id', $l->id ),
+		'attempts' => epe_trash_rows( 'attempts', 'lesson_id', $l->id ),
+	);
+	if ( ! epe_trash_add( 'lesson', $l->title, $rows, array( $l->file_path ) ) ) epe_fail( 'Could not move the lesson to the Trash, so nothing was deleted.' );
 	$wpdb->delete( epe_table( 'lessons' ), array( 'id' => $l->id ) );
 	$wpdb->delete( epe_table( 'releases' ), array( 'lesson_id' => $l->id ) );
 	$wpdb->delete( epe_table( 'progress' ), array( 'lesson_id' => $l->id ) );
 	$wpdb->delete( epe_table( 'attempts' ), array( 'lesson_id' => $l->id ) );
-	epe_done( 'Lesson deleted.' );
+	epe_done( 'Lesson deleted. ' . epe_trash_moved_note() );
 } );
 
 epe_handler( 'epe_release_lessons', 'staff', function () {
@@ -516,13 +522,13 @@ epe_handler( 'epe_delete_homework', 'staff', function () {
 	global $wpdb;
 	$hw = epe_get_homework( (int) epe_post( 'homework_id' ) );
 	if ( ! epe_can_manage_homework( $hw ) ) epe_fail( 'Homework not found.' );
-	foreach ( $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . epe_table( 'submissions' ) . ' WHERE homework_id = %d', $hw->id ) ) as $s ) {
-		epe_delete_private_file( $s->file_path );
-		epe_delete_private_file( $s->feedback_file_path );
-	}
+	$subs  = epe_trash_rows( 'submissions', 'homework_id', $hw->id );
+	$files = array();
+	foreach ( $subs as $s ) { $files[] = $s['file_path']; $files[] = $s['feedback_file_path']; }
+	if ( ! epe_trash_add( 'homework', $hw->title, array( 'homework' => epe_trash_rows( 'homework', 'id', $hw->id ), 'submissions' => $subs ), $files ) ) epe_fail( 'Could not move the homework to the Trash, so nothing was deleted.' );
 	$wpdb->delete( epe_table( 'submissions' ), array( 'homework_id' => $hw->id ) );
 	$wpdb->delete( epe_table( 'homework' ), array( 'id' => $hw->id ) );
-	epe_done( 'Homework deleted.' );
+	epe_done( 'Homework deleted. ' . epe_trash_moved_note() );
 } );
 
 epe_handler( 'epe_review', 'staff', function () {
@@ -540,7 +546,7 @@ epe_handler( 'epe_review', 'staff', function () {
 	$file = epe_save_upload( 'feedback_file', 'submission' );
 	if ( is_wp_error( $file ) ) epe_fail( $file->get_error_message() );
 	if ( $file ) {
-		epe_delete_private_file( $s->feedback_file_path );
+		epe_trash_record_file( 'submissions', $s->id, 'feedback_file_path', 'feedback_file_name', $s->feedback_file_path, $s->feedback_file_name, 'Old feedback file for ' . epe_name( $s->student_id ) );
 		$data['feedback_file_path'] = $file[0];
 		$data['feedback_file_name'] = $file[1];
 	}

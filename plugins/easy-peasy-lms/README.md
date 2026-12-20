@@ -39,3 +39,6 @@ On Hostinger: hPanel → Advanced → PHP Configuration → raise `upload_max_fi
 
 ## Not in this version (next phases)
 Quizzes, learning games, listening activities as separate modules, attendance, and email/WhatsApp notifications.
+
+## Trash (1.9.2)
+Anything a teacher deletes (homework with submissions, lesson files, feedback files, class recordings, phonics sounds, lessons) goes to the Trash first. Only the admin sees the Trash tab, where items can be restored or deleted forever.

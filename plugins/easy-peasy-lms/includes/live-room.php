@@ -294,9 +294,9 @@ epe_handler( 'epe_room_delete_rec', 'staff', function () {
 	global $wpdb;
 	$r = epe_room_get( (int) epe_post( 'room' ) );
 	if ( ! $r || ! epe_teacher_owns_group( $r->group_id ) ) epe_fail( 'This is not your class.' );
-	epe_delete_private_file( $r->rec_path );
+	if ( $r->rec_path && ! epe_trash_add( 'recording', 'Class recording: ' . epe_group_label( epe_get_group( $r->group_id ) ) . ' (' . mysql2date( 'j M Y', $r->started_at ) . ')', array(), array( $r->rec_path ), array( 'room' => (int) $r->id, 'bytes' => (int) $r->rec_bytes, 'name' => 'class-recording.' . pathinfo( $r->rec_path, PATHINFO_EXTENSION ) ) ) ) epe_fail( 'Could not move the recording to the Trash, so nothing was deleted.' );
 	$wpdb->update( epe_table( 'rooms' ), array( 'rec_path' => '', 'rec_bytes' => 0 ), array( 'id' => $r->id ) );
-	epe_done( 'Recording deleted.' );
+	epe_done( 'Recording deleted. ' . epe_trash_moved_note() );
 } );
 
 epe_handler( 'epe_room_settings', 'admin', function () {

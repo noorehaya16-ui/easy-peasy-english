@@ -211,6 +211,19 @@ function epe_create_tables() {
 		UNIQUE KEY code (code)
 	) $c;";
 
+	$sql[] = 'CREATE TABLE ' . epe_table( 'trash' ) . " (
+		id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+		item_type varchar(20) NOT NULL DEFAULT '',
+		title varchar(255) NOT NULL DEFAULT '',
+		rows_json longtext NULL,
+		files_json longtext NULL,
+		extra_json longtext NULL,
+		deleted_by bigint(20) unsigned NOT NULL DEFAULT 0,
+		deleted_at datetime NOT NULL,
+		PRIMARY KEY  (id),
+		KEY deleted_at (deleted_at)
+	) $c;";
+
 	foreach ( $sql as $q ) {
 		dbDelta( $q );
 	}

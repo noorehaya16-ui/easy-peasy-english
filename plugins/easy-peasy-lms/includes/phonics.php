@@ -239,7 +239,7 @@ add_action( 'wp_ajax_epe_phonics_sound', function () {
 	if ( ! isset( epe_phonics_sounds()[ $key ] ) ) wp_send_json_error( 'Unknown sound.', 400 );
 	$a = epe_phonics_audio();
 	if ( ! empty( $_POST['remove'] ) ) {
-		if ( ! empty( $a[ $key ] ) ) epe_delete_private_file( $a[ $key ] );
+		if ( ! empty( $a[ $key ] ) ) epe_trash_add( 'phonics', 'Phonics sound: ' . $key, array(), array( $a[ $key ] ), array( 'key' => $key, 'name' => $key . '.' . pathinfo( $a[ $key ], PATHINFO_EXTENSION ) ) );
 		unset( $a[ $key ] );
 		update_option( 'epe_phonics_audio', $a, false );
 		wp_send_json_success( array( 'url' => '' ) );
@@ -247,7 +247,7 @@ add_action( 'wp_ajax_epe_phonics_sound', function () {
 	if ( ! empty( $_FILES['audio']['size'] ) && $_FILES['audio']['size'] > 5 * MB_IN_BYTES ) wp_send_json_error( 'Please keep the sound short (under 5 MB).', 400 );
 	$file = epe_save_upload( 'audio', 'recording' );
 	if ( ! $file || is_wp_error( $file ) ) wp_send_json_error( $file ? $file->get_error_message() : 'No sound received.', 400 );
-	if ( ! empty( $a[ $key ] ) ) epe_delete_private_file( $a[ $key ] );
+	if ( ! empty( $a[ $key ] ) ) epe_trash_add( 'phonics', 'Phonics sound: ' . $key . ' (old recording)', array(), array( $a[ $key ] ), array( 'key' => $key, 'name' => $key . '.' . pathinfo( $a[ $key ], PATHINFO_EXTENSION ) ) );
 	$a[ $key ] = $file[0];
 	update_option( 'epe_phonics_audio', $a, false );
 	$urls = epe_phonics_recorded_urls();

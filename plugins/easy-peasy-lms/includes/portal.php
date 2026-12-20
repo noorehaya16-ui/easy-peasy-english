@@ -29,6 +29,7 @@ function epe_portal_tabs() {
 			'invites'  => array( '🔗 Registration links', 'epe_view_admin_invites' ),
 			'reports'  => array( '📊 Reports', 'epe_view_admin_reports' ),
 			'blogs'    => array( '📝 Blogs', 'epe_view_admin_blogs' ),
+			'trash'    => array( '🗑️ Trash', 'epe_view_trash' ),
 		);
 	}
 	if ( epe_is_teacher() && ! epe_teacher_active() ) {

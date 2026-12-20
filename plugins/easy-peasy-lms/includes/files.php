@@ -74,6 +74,8 @@ add_action( 'template_redirect', function () {
 	} elseif ( 'fee' === $type ) { // fee screenshot: the school's admin only
 		$sg = epe_is_admin() ? get_user_meta( $id, 'epe_signup', true ) : null;
 		if ( is_array( $sg ) && ! empty( $sg['file'] ) ) { $rel = $sg['file']; $name = $sg['file_name']; }
+	} elseif ( 'trash' === $type ) { // admin only
+		list( $rel, $name ) = epe_trash_file_for( $id, isset( $_GET['n'] ) ? (int) $_GET['n'] : 0 );
 	} elseif ( 'phon' === $type ) {
 		$rel = epe_phonics_file_for( $id ); $name = 'sound.' . pathinfo( $rel, PATHINFO_EXTENSION );
 	} elseif ( 'submission' === $type || 'feedback' === $type ) {
