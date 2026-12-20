@@ -159,6 +159,50 @@ ol.talk{padding-left:22px}ol.talk li{margin:8px 0}
 .rrow span:last-child{text-align:right;font-weight:800}
 .rtot{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:14px;font-size:20px;font-weight:800;color:var(--pi)}
 .kmatch button{font-size:19px;min-height:64px}.mp{display:block;width:72px}.mp svg{width:100%;height:auto;display:block}
+.pr .prhead{background:var(--pur);color:#fff}
+.prtop{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.pr h1{font-size:clamp(34px,5vw,50px);color:#fff}
+.eyebrow{font-weight:800;color:#ffd75e;margin-bottom:6px}
+.sub{font-size:17px;opacity:.92}.samp{font-size:13px;color:#f3dbe6;margin:0}
+.overall{display:flex;gap:16px;align-items:center;background:#ffffff14;padding:14px 20px;border-radius:22px}
+.overall strong{display:block;font-size:24px}.overall span{color:#ffd75e;font-weight:700}
+.ring{--p:0;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ffd75e calc(var(--p)*1%),#ffffff30 0)}
+.ring b{display:grid;place-items:center;width:80px;height:80px;border-radius:50%;background:var(--pur);font-size:24px}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.gl{background:var(--soft);border-radius:20px;padding:16px 18px}
+.gl b{display:block;font-size:34px;line-height:1.1;color:var(--pi)}
+.gl span{font-weight:700}.gl small{display:block;color:var(--mute);font-size:13px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.sk{border:2px solid var(--line);border-radius:22px;padding:18px}
+.sk h3{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.sk h3 b{font-size:34px;color:var(--pi)}
+.sk .gr{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.sbar{position:relative;height:14px;background:var(--soft);border-radius:9px;margin:6px 0 14px}
+.sbar i{position:absolute;inset:0 auto 0 0;background:var(--pur);border-radius:9px}
+.sbar u{position:absolute;top:-4px;bottom:-4px;width:3px;background:#ffb21e;border-radius:2px}
+.sk p{font-size:15px;margin:0 0 6px}.sk .from{font-size:13px;color:var(--mute)}
+.mini{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mini b{color:var(--pi)}
+.big-n{font-size:20px}.big-n b{font-size:44px;color:var(--pi);margin-right:6px}
+.vbars .rrow{grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 4em}
+.vchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.vchips span{background:var(--okb);color:var(--ok);font-weight:700;padding:4px 12px;border-radius:999px;font-size:15px}
+.vchips.weak span{background:var(--badb);color:var(--bad)}
+.rub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rub small{display:block;color:var(--mute);font-size:13px}
+.dots{display:flex;gap:4px}.dots i{width:16px;height:16px;border-radius:50%;background:var(--soft);border:2px solid var(--pur)}.dots i.on{background:var(--pur)}
+.kidwrite{margin:16px 0 8px;padding:14px 18px;background:#fff8dc;color:#3b2a00;border-radius:16px;font-family:"Baloo 2",cursive;font-size:19px;line-height:1.5}
+.tnote{font-size:15px}
+.months{display:flex;gap:18px;align-items:flex-end;height:200px;max-width:520px;border-bottom:2px solid var(--line);padding-top:24px}
+.mo{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-weight:700}
+.mo i{display:block;width:100%;max-width:90px;background:var(--pink);border-radius:12px 12px 0 0}
+.mo.cur i{background:var(--pur)}
+.mo b{color:var(--pi)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.three ul{padding-left:20px;margin:0}.three li{margin:6px 0}
+.prfoot{background:var(--pink);color:#fff}.prfoot h2{color:#fff}
+.msgp{font-size:19px;max-width:70ch}
+.how summary{font-weight:800;color:var(--pi);cursor:pointer;min-height:44px;display:flex;align-items:center}
 </style>
 </head>
 <body>
@@ -171,6 +215,7 @@ ol.talk{padding-left:22px}ol.talk li{margin:8px 0}
       <button role="tab" id="t-kids-games" aria-selected="false" data-go="kids-games">Kids Games</button>
       <button role="tab" id="t-adults" aria-selected="false" data-go="adults">Adults Lesson</button>
       <button role="tab" id="t-adults-games" aria-selected="false" data-go="adults-games">Adults Games</button>
+      <button role="tab" id="t-report" aria-selected="false" data-go="report">Parent Report</button>
     </div>
     <div class="row" style="flex:1 1 200px;justify-content:flex-end"><span class="note" style="color:#fff">Lesson Progress</span><div class="bar"><i id="prog"></i></div></div>
   </div>
@@ -440,6 +485,105 @@ ol.talk{padding-left:22px}ol.talk li{margin:8px 0}
   </section>
 </main>
 
+<!-- ================= PARENT REPORT ================= -->
+<main id="report" class="pr" hidden>
+  <section class="band prhead">
+    <div class="in prtop">
+      <div>
+        <p class="eyebrow">Monthly Progress Report · December 2026</p>
+        <h1>Sample Student</h1>
+        <p class="sub">Kids English A1 (6 To 9 Years) · Unit 2 Of 10: My Daily Routine · Teacher: Class Teacher</p>
+        <p class="samp">Sample report with example marks. It is not a real student.</p>
+      </div>
+      <div class="overall"><span class="ring" style="--p:78"><b>78%</b></span><div><strong>Very Good</strong><span>Up 6% from November</span></div></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <div class="glance" id="glance"></div>
+    </div>
+  </section>
+
+  <section class="band sec">
+    <div class="in">
+      <h2>The 4 Skills</h2>
+      <p class="lead">Marks out of 100 for this month. The small line under each bar shows last month.</p>
+      <div class="skills" id="skills"></div>
+      <div class="two" style="margin-top:18px" id="skills2"></div>
+    </div>
+  </section>
+
+  <section class="band sec">
+    <div class="in two">
+      <div>
+        <h2>Vocabulary</h2>
+        <p class="big-n"><b>34</b> words learned so far</p>
+        <div class="vbars" id="vbars"></div>
+        <h3 style="margin-top:18px">Knows Well</h3>
+        <div class="vchips" id="vgood"></div>
+        <h3>Needs More Practice</h3>
+        <div class="vchips weak" id="vweak"></div>
+        <p class="note">A word counts as learned when your child gets it right in 3 different games.</p>
+      </div>
+      <div>
+        <h2>Creative Writing</h2>
+        <p class="lead" style="margin-bottom:10px">From the homework "Draw and write about your morning". Marked by the teacher.</p>
+        <div id="rubric"></div>
+        <div class="rtot"><span>Writing Total: 19 Of 25</span></div>
+        <blockquote class="kidwrite">"I wake up at 6 o'clock. I brush my teeth. My mama makes paratha. I like paratha very much. Then I go to school in a blue van."</blockquote>
+        <p class="tnote"><b>Teacher:</b> Lovely ideas and she added her own details (the blue van, paratha). Next step: start sentences in different ways, not always with "I".</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec">
+    <div class="in two">
+      <div>
+        <h2>Speaking In Class</h2>
+        <div id="speak"></div>
+      </div>
+      <div>
+        <h2>Class Habits</h2>
+        <div id="habits"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec">
+    <div class="in">
+      <h2>Progress Over 3 Months</h2>
+      <div class="months" id="months"></div>
+    </div>
+  </section>
+
+  <section class="band sec">
+    <div class="in three">
+      <div class="box"><h3>Strengths</h3><ul id="str"></ul></div>
+      <div class="box"><h3>Practise At Home (10 Minutes A Day)</h3><ul id="home"></ul></div>
+      <div class="box"><h3>Coming Next Month</h3><ul id="nextm"></ul></div>
+    </div>
+  </section>
+
+  <section class="band prfoot">
+    <div class="in">
+      <h2>Teacher's Message</h2>
+      <p class="msgp">She is a happy and active learner. She answers questions in full sentences now and her listening is very good. Please help her read the story from Unit 2 aloud at home, and ask her "What time do you…?" questions at dinner.</p>
+      <p class="note" style="color:#f3dbe6">Parents can see this report any time in the Parent Portal. A short copy comes by email at the end of each month.</p>
+    </div>
+  </section>
+
+  <section class="band sec">
+    <div class="in">
+      <details class="how"><summary>Where Do These Marks Come From? (For The School)</summary>
+      <div class="scroll"><table>
+        <thead><tr><th>Part Of Report</th><th>Comes From</th><th>Who</th></tr></thead>
+        <tbody id="howt"></tbody>
+      </table></div></details>
+    </div>
+  </section>
+</main>
+
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -455,13 +599,13 @@ function sayAll(list){try{speechSynthesis.cancel();list.forEach(t=>{const u=new 
 $('kslow').onchange=e=>slow=e.target.checked;$('aslow').onchange=e=>slow=e.target.checked;
 
 /* progress */
-const done={kids:new Set(),adults:new Set(),'kids-games':new Set(),'adults-games':new Set()},need={kids:2,adults:2,'kids-games':7,'adults-games':7};
+const done={kids:new Set(),adults:new Set(),'kids-games':new Set(),'adults-games':new Set(),report:new Set()},need={report:1,kids:2,adults:2,'kids-games':7,'adults-games':7};
 let cur='kids';
 function mark(k){done[cur].add(k);prog()}
 function prog(){$('prog').style.width=Math.round(done[cur].size/need[cur]*100)+'%'}
 
 /* tabs */
-const VIEWS=['kids','kids-games','adults','adults-games'];
+const VIEWS=['kids','kids-games','adults','adults-games','report'];
 function show(v){if(!VIEWS.includes(v))v='kids';cur=v;VIEWS.forEach(x=>{$(x).hidden=x!==v;$('t-'+x).setAttribute('aria-selected',x===v)});prog()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;location.hash=b.dataset.go;show(b.dataset.go);scrollTo(0,0)});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
@@ -593,6 +737,35 @@ function setup(pre,list,kid){
  drawTiles();report();open(0);
 }
 setup('k',KG,true);setup('a',AG,false);
+
+
+/* ===== PARENT REPORT (sample data) ===== */
+{
+const G=[[ '7 Of 8','Classes Attended','1 missed (14 Dec)'],['5 Of 6','Homework Done','All on time'],['34','Words Learned','12 new this month'],['21','Games Played','Average score 81%'],['Unit 2 Of 10','Course Progress','A1 Kids']];
+$('glance').innerHTML=G.map(g=>`<div class="gl"><b>${esc(g[0])}</b><span>${esc(g[1])}</span><small>${esc(g[2])}</small></div>`).join('');
+const grade=p=>p>=85?'Excellent':p>=70?'Very Good':p>=50?'Good':'Keep Practising';
+const SK=[['Listening',86,80,'Understands short stories and instructions. Hears the right word almost every time.','Listening games + teacher'],['Reading',74,70,'Reads the Unit 2 story with a little help. Sometimes guesses long words.','Reading games + reading in class'],['Writing',76,68,'Writes 4 to 5 short sentences on her own. Uses new words well.','Writing homework, marked by teacher'],['Speaking',72,66,'Answers in full sentences. Needs more confidence to speak first.','Teacher marks in every class']];
+$('skills').innerHTML=SK.map(k=>`<div class="sk"><h3>${k[0]} <b>${k[1]}</b></h3><span class="gr">${grade(k[1])}</span><div class="sbar" aria-label="${k[1]} this month, ${k[2]} last month"><i style="width:${k[1]}%"></i><u style="left:${k[2]}%"></u></div><p>${esc(k[3])}</p><p class="from">From: ${esc(k[4])} · Last month ${k[2]}</p></div>`).join('');
+$('skills2').innerHTML=`<div class="box"><div class="mini"><span>Vocabulary</span><b>84 · Very Good</b></div><div class="mini"><span>Grammar</span><b>70 · Very Good</b></div></div><div class="box"><p style="margin:0">Overall mark = the 4 skills plus vocabulary and grammar. Marks are out of 100: 85 and above Excellent, 70 Very Good, 50 Good, below 50 Keep Practising.</p></div>`;
+const VB=[['Unit 1 · All About Me',22,22],['Unit 2 · My Daily Routine',12,14]];
+$('vbars').innerHTML=VB.map(v=>`<div class="rrow"><span>${esc(v[0])}</span><div class="rbar"><i style="width:${Math.round(v[1]/v[2]*100)}%"></i></div><span>${v[1]} / ${v[2]}</span></div>`).join('');
+$('vgood').innerHTML=['wake up','brush','breakfast','school','lunch','sleep','family','friend'].map(w=>`<span>${w}</span>`).join('');
+$('vweak').innerHTML=['homework','afternoon'].map(w=>`<span>${w}</span>`).join('');
+const RB=[['Ideas And Imagination','Adds her own ideas and details',5],['Using New Words','Uses words from the lesson',4],['Sentences','Full sentences that make sense',4],['Spelling And Full Stops','Capital letters, spelling, full stops',3],['Neat And In Order','Easy to read, right order',3]];
+const dots=n=>`<span class="dots" aria-label="${n} of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
+$('rubric').innerHTML=RB.map(r=>`<div class="rub"><span><b>${r[0]}</b><small>${r[1]}</small></span>${dots(r[2])}</div>`).join('');
+$('speak').innerHTML=[['Confidence','Speaks when asked; starting to speak first',3],['Pronunciation','Clear words; practising "th" and "v"',4],['Full Sentences','Uses the unit sentence pattern',4],['Listening And Answering','Understands and answers quickly',5]].map(r=>`<div class="rub"><span><b>${r[0]}</b><small>${r[1]}</small></span>${dots(r[2])}</div>`).join('');
+$('habits').innerHTML=[['Takes Part In Class','Raises hand and joins games',4],['Homework On Time','5 of 6 on time',5],['Focus','Sometimes needs a reminder',3],['Camera And Mic Ready','Ready on time',4]].map(r=>`<div class="rub"><span><b>${r[0]}</b><small>${r[1]}</small></span>${dots(r[2])}</div>`).join('');
+const MO=[['October',64],['November',72],['December',78]];
+$('months').innerHTML=MO.map((m,i)=>`<div class="mo ${i===2?'cur':''}"><b>${m[1]}%</b><i style="height:${m[1]*1.5}px"></i><span>${m[0]}</span></div>`).join('');
+const li=(id,a)=>$(id).innerHTML=a.map(x=>`<li>${esc(x)}</li>`).join('');
+li('str',['Very good listener','Learns new words quickly','Creative ideas in writing']);
+li('home',['Read the Unit 2 story aloud together','Play "What time do you…?" at dinner','Replay the Missing Letter game for "homework" and "afternoon"']);
+li('nextm',['Unit 3: Telling Time','Writing: "My Best Day" (5 to 6 sentences)','Speaking: a 1-minute talk about her day']);
+const HW=[['Listening, Reading','Lesson games (best score of each)','Automatic'],['Speaking','Marks in every class out of 10','Teacher'],['Writing and Creative Writing','Homework checked with the 5-point list','Teacher'],['Words Learned','Word right in 3 different games','Automatic'],['Attendance, Homework Done','Class register and homework','Automatic'],['Class Habits, Message, Tips','Filled once a month','Teacher']];
+$('howt').innerHTML=HW.map(h=>`<tr><td>${esc(h[0])}</td><td>${esc(h[1])}</td><td>${esc(h[2])}</td></tr>`).join('');
+document.querySelector('#report').addEventListener('click',()=>{done.report.add('seen');if(cur==='report')prog()},{once:true});
+}
 
 /* any data-say button */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
