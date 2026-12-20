@@ -20,7 +20,7 @@ Last updated: 20 December 2026. Claude updates this file after every piece of wo
 
 ## LMS Lessons (Owner Ki Nayi Request, 20 Dec)
 - [ ] Lessons abhi teacher instructions jaise hain (physical class ke hisaab se). Owner chahti hain student ke liye proper, achi formatting wale lessons (apna original design) aur un se related games. Sab levels + Business English.
-- [ ] Pehle ek sample lesson bana kar owner ko dikhana, approval ke baad baqi convert karna
+- [ ] 20 Dec: 2 sample lessons banaye (`lesson-samples/index.html`, artifact "Sample lessons"): Kids A1 "My Daily Routine" aur Basic "Ordering Tea And Snacks At A Dhaba". Owner ki approval ka intezar, phir LMS plugin mein ye format banana aur baqi lessons convert karna
 - [ ] Live class room (1.9.0 se live): asli teacher, phones aur mobile data par test
 
 ## Mascot (Peasy)
