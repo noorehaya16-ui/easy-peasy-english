@@ -48,3 +48,9 @@ Anything a teacher deletes (homework with submissions, lesson files, feedback fi
 - Screen share with sound: Chrome asks which tab, window or screen; turn on "Also share tab audio" (or system audio) and the sound goes to every student and into the recording.
 - Board: white board or drawing on top of a shared screen, with pen, highlighter, text, 5 colours, undo and clear. The teacher can let one student draw ("Let draw" on the student's picture).
 - Timer (1 to 10 minutes) shown to everyone, Quick Question (Yes/No, True/False, A B C D or own answers, results with names for the teacher), stars for students, remove a student, full screen.
+
+## Lesson And Games Pages, Monthly Report (1.10.0)
+- A lesson now has two pages: **Lesson** (the lesson with its own small practice and the words of the unit) and **Games** (all the games of that lesson, plus the other games of the same unit). A "Play The Games" box closes every lesson.
+- **Monthly Report** on every student page (staff, parent, student), with a month picker:
+  skills this month with the change from last month, vocabulary (new words this month, words known well, words still practising, sounds), creative writing rubric (5 criteria out of 5 + longest writing in words), speaking and class habits (5 out of 5), classes attended, homework done and on time, games played, progress over 3 months, strengths, practise at home, next month, teacher's message, "Where Do These Marks Come From", and Print Or Save As PDF.
+- The teacher fills the human part and ticks "Share" (parents see the report only after that) and can email the parents. Stored in user meta `epe_mr_YYYY-MM`.

@@ -394,7 +394,7 @@ function epe_view_student_detail( $sid, $editable = false ) {
 
 	if ( $editable ) $h .= epe_admin_student_edit_form( $sid );
 
-	$h .= epe_skills_report_html( $sid ) . epe_learning_report_html( $sid ) . ( empty( $GLOBALS['epe_sc_shown'] ) ? epe_scorecard_html( $sid, true ) : '' ) . epe_class_report_html( $sid );
+	$h .= epe_mr_block( $sid ) . epe_skills_report_html( $sid ) . epe_learning_report_html( $sid ) . ( empty( $GLOBALS['epe_sc_shown'] ) ? epe_scorecard_html( $sid, true ) : '' ) . epe_class_report_html( $sid );
 
 	// Lessons.
 	$done = epe_completed_lesson_ids( $sid );

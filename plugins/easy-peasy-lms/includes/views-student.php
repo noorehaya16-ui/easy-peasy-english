@@ -52,9 +52,37 @@ function epe_view_student_lessons() {
 		$lid = (int) $_GET['lesson'];
 		if ( ! epe_lesson_released_to( $lid, $sid ) ) return epe_card( '', '<p>🔒 This lesson is locked. Your teacher will open it soon.</p>' );
 		$l  = epe_get_lesson( $lid );
-		$h  = '<p><a href="' . esc_url( epe_tab_url( 'lessons' ) ) . '">← My lessons</a></p>' . epe_render_lesson( $l );
-		if ( epe_is_activity( $l ) ) return $h . epe_activity_student( $l, $sid );
-		$h .= epe_lesson_pack_view( $l, true );
+		$back = '<p><a href="' . esc_url( epe_tab_url( 'lessons' ) ) . '">← My lessons</a></p>';
+		if ( epe_is_activity( $l ) ) return $back . epe_render_lesson( $l ) . epe_activity_student( $l, $sid );
+		// 1.10.0: the lesson and its games are two pages. The lesson has its own small practice; the games page has many games.
+		$serials = epe_student_serials( $sid );
+		$unit    = isset( $serials[ $lid ] ) ? $serials[ $lid ]['unit'] : null;
+		$more    = array();
+		if ( null !== $unit ) {
+			$all = epe_student_games( $sid );
+			foreach ( isset( $all[ $unit ] ) ? $all[ $unit ] : array() as $g ) if ( (int) $g['lid'] !== $lid ) $more[] = $g;
+		}
+		$own   = count( array_filter( epe_lesson_games( $l ), function ( $g ) { return ! empty( $g['game_type'] ); } ) );
+		$total = $own + count( $more );
+		$games_view = isset( $_GET['view'] ) && 'games' === $_GET['view'];
+		$tabs  = '<nav class="epe-lesson-tabs" aria-label="Lesson and games">'
+			. '<a class="' . ( $games_view ? '' : 'is-on' ) . '" href="' . esc_url( epe_tab_url( 'lessons', array( 'lesson' => $lid ) ) ) . '"' . ( $games_view ? '' : ' aria-current="page"' ) . '>' . epe_icon( 'lesson', 17 ) . ' Lesson</a>'
+			. '<a class="' . ( $games_view ? 'is-on' : '' ) . '" href="' . esc_url( epe_tab_url( 'lessons', array( 'lesson' => $lid, 'view' => 'games' ) ) ) . '"' . ( $games_view ? ' aria-current="page"' : '' ) . '>' . epe_icon( 'game', 17 ) . ' Games <span class="epe-tab-n">' . (int) $total . '</span></a></nav>';
+		if ( $games_view ) {
+			$h  = $back . $tabs . '<div class="epe-games-page"><p class="epe-kicker">Games For This Lesson</p><h2>' . esc_html( epe_lesson_short_title( $l ) ) . '</h2>'
+				. '<p class="epe-muted">Play every game. Your best mark in each game goes to your skills report, and your parents can see it.</p></div>';
+			$h .= epe_lesson_pack_view( $l, true, 'games' );
+			if ( $more ) {
+				$gh = '';
+				foreach ( $more as $g ) $gh .= epe_game_card_html( $g );
+				$h .= epe_card( 'More Games From This Unit', '<div class="epe-gcards">' . $gh . '</div>' );
+			}
+			if ( ! $total ) $h .= epe_card( '', '<p class="epe-muted">Games for this lesson are coming soon.</p>' );
+			return $h;
+		}
+		$h  = $back . $tabs . epe_render_lesson( $l ) . epe_lesson_pack_view( $l, false, 'words' );
+		if ( $total ) $h .= '<div class="epe-play-cta"><div><strong>Now Play The Games</strong><span>' . (int) $total . ' game' . ( 1 === $total ? '' : 's' ) . ' to practise this lesson. Your marks go to your report.</span></div>'
+			. '<a class="epe-btn epe-btn-big" href="' . esc_url( epe_tab_url( 'lessons', array( 'lesson' => $lid, 'view' => 'games' ) ) ) . '">' . epe_icon( 'play', 18 ) . ' Play The Games</a></div>';
 		$h .= in_array( $lid, $done, true )
 			? '<p class="epe-done">✅ You completed this lesson.</p>'
 			: epe_button_form( 'epe_complete_lesson', array( 'lesson_id' => $lid ), '✅ I finished this lesson', '', 'epe-btn epe-btn-big' );

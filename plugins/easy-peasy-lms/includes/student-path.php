@@ -85,7 +85,7 @@ function epe_student_games( $sid ) {
 function epe_game_card_html( $g ) {
 	$names = epe_skill_names();
 	$sk    = isset( $names[ $g['skill'] ] ) ? $names[ $g['skill'] ] : array( ucfirst( $g['skill'] ), 'game' );
-	$url   = epe_tab_url( 'lessons', array( 'lesson' => $g['lid'] ) ) . ( $g['idx'] >= 0 ? '#game-' . ( $g['idx'] + 1 ) : '' );
+	$url   = $g['idx'] >= 0 ? epe_tab_url( 'lessons', array( 'lesson' => $g['lid'], 'view' => 'games' ) ) . '#game-' . ( $g['idx'] + 1 ) : epe_tab_url( 'lessons', array( 'lesson' => $g['lid'] ) );
 	$state = null === $g['best'] ? '<span class="epe-gc-play">' . epe_icon( 'play', 14 ) . ' Play</span>' : epe_stars_html( epe_stars_n( $g['best'] ), 14 ) . '<span class="epe-gc-pct">' . (int) round( 100 * $g['best'] ) . '%</span>';
 	$inner = '<span class="epe-gc-skill epe-sk-' . esc_attr( $g['skill'] ) . '">' . epe_icon( $sk[1], 15 ) . esc_html( $sk[0] ) . '</span>'
 		. '<strong>' . esc_html( epe_strip_emoji( $g['title'] ) ) . '</strong>'

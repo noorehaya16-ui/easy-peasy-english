@@ -113,8 +113,9 @@ function epe_grade_to_pct( $g ) {
 }
 
 /** All evidence for a student: [skill => list of [pct, source, label, date]]. */
-function epe_skill_evidence( $sid ) {
+function epe_skill_evidence( $sid, $from = '', $to = '' ) {
 	global $wpdb;
+	$in = function ( $d ) use ( $from, $to ) { if ( ! $from ) return true; $d = substr( (string) $d, 0, 10 ); return $d >= $from && $d <= $to; };
 	$ev = array();
 	$add = function ( $skill, $pct, $src, $label, $date ) use ( &$ev ) { $ev[ $skill ][] = array( 'pct' => (int) $pct, 'src' => $src, 'label' => $label, 'date' => $date ); };
 
@@ -123,6 +124,7 @@ function epe_skill_evidence( $sid ) {
 	$rows = $wpdb->get_results( $wpdb->prepare(
 		'SELECT a.lesson_id, a.score, a.total, a.answers, a.created_at, l.title, l.kind, l.level, l.topic, l.games FROM ' . epe_table( 'attempts' ) . ' a JOIN ' . epe_table( 'lessons' ) . ' l ON l.id = a.lesson_id WHERE a.student_id = %d AND a.total > 0', $sid ) );
 	foreach ( $rows as $r ) {
+		if ( ! $in( $r->created_at ) ) continue;
 		if ( preg_match( '/^game:(\d+):?(\w*)/', (string) $r->answers, $m ) ) { $type = $m[2]; $key = $r->lesson_id . ':' . $m[1]; }
 		elseif ( 'game' === $r->kind ) { $type = 'spell' === $r->answers ? 'spell' : 'match'; $key = $r->lesson_id . ':' . $type; }
 		else { $type = 'listening' === $r->kind ? 'listening' : 'quiz'; $key = $r->lesson_id . ':q'; }
@@ -133,12 +135,13 @@ function epe_skill_evidence( $sid ) {
 
 	// 2. Teacher marks from the class report (out of 10, stored as %).
 	foreach ( $wpdb->get_results( $wpdb->prepare( 'SELECT skill, score, class_date FROM ' . epe_table( 'marks' ) . ' WHERE student_id = %d', $sid ) ) as $r ) {
+		if ( ! $in( $r->class_date ) ) continue;
 		$add( $r->skill, $r->score, 'teacher', 'Class ' . epe_fmt_date( $r->class_date ), $r->class_date );
 	}
 
 	// 3. Homework grades.
 	foreach ( epe_student_homework( $sid ) as $hw ) {
-		if ( ! $hw->sub_id || 'reviewed' !== $hw->sub_status ) continue;
+		if ( ! $hw->sub_id || 'reviewed' !== $hw->sub_status || ! $in( $hw->reviewed_at ) ) continue;
 		$p = epe_grade_to_pct( $hw->grade );
 		if ( null === $p ) continue;
 		$add( 'video' === $hw->hw_type ? 'speaking' : 'writing', $p, 'homework', $hw->title, $hw->reviewed_at );
@@ -196,10 +199,12 @@ function epe_skills_report_html( $sid ) {
  * Learning report: reads the games a student played and pulls out WHAT they learned —
  * the words, sounds and sentences inside those games — with "learned" (60%+) or "still practising".
  */
-function epe_learning_extract( $sid ) {
+function epe_learning_extract( $sid, $from = '', $to = '' ) {
 	global $wpdb;
+	$range = '';
+	if ( $from && $to ) $range = $wpdb->prepare( ' AND a.created_at >= %s AND a.created_at <= %s', $from . ' 00:00:00', $to . ' 23:59:59' );
 	$rows = $wpdb->get_results( $wpdb->prepare(
-		'SELECT a.lesson_id, MAX(a.score/a.total) best, MAX(a.created_at) last, COUNT(*) tries FROM ' . epe_table( 'attempts' ) . ' a WHERE a.student_id = %d AND a.total > 0 GROUP BY a.lesson_id', $sid ) );
+		'SELECT a.lesson_id, MAX(a.score/a.total) best, MAX(a.created_at) last, COUNT(*) tries FROM ' . epe_table( 'attempts' ) . ' a WHERE a.student_id = %d AND a.total > 0' . $range . ' GROUP BY a.lesson_id', $sid ) );
 	$out = array( 'words' => array(), 'practise_words' => array(), 'sounds' => array(), 'sentences' => array(), 'lessons' => array(), 'practise' => array(), 'week_games' => 0, 'week_words' => 0, 'units' => array() );
 	$week = gmdate( 'Y-m-d H:i:s', strtotime( epe_now() . ' -7 days' ) );
 	$out['week_games'] = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . epe_table( 'attempts' ) . ' WHERE student_id = %d AND total > 0 AND created_at >= %s', $sid, $week ) );

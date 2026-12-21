@@ -217,9 +217,10 @@ function epe_enqueue_games() {
 }
 
 /** Words, speaking pattern and games — shown to students and staff. */
-function epe_lesson_pack_view( $l, $save = false ) {
-	$words = ! empty( $l->words ) ? json_decode( $l->words, true ) : array();
-	$games = epe_lesson_games( $l );
+function epe_lesson_pack_view( $l, $save = false, $part = 'all' ) {
+	$words = 'games' === $part ? array() : ( ! empty( $l->words ) ? json_decode( $l->words, true ) : array() );
+	$games = 'words' === $part ? array() : epe_lesson_games( $l );
+	if ( 'games' === $part ) { $l = clone $l; $l->pattern = ''; }
 	if ( ! $words && ! $games && empty( $l->pattern ) ) return '';
 	epe_enqueue_games();
 	$h = '';
