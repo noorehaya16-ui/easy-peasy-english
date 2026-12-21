@@ -86,7 +86,9 @@ function epg_types() {
  * One side of an item:
  * "img:https://…" → a picture from a link.
  * "pic:ship"      → a built-in 3D picture with the word under it (assets/pics).
+ * "pico:ship"     → the same picture without the word (for spelling and listening games).
  * "snd:sh"        → a phonics sound button that plays a real recording (assets/phonics).
+ * "sndo:sh"       → the same sound button without the letters (so the player must listen).
  * Anything else   → plain text.
  */
 function epg_side( $s ) {
@@ -95,15 +97,23 @@ function epg_side( $s ) {
 		$u = esc_url_raw( $m[1], array( 'http', 'https' ) );
 		return $u ? array( 'img' => $u ) : '';
 	}
-	if ( preg_match( '#^pic:\s*([a-z][a-z \-]*)$#i', $s, $m ) ) {
-		$w = strtolower( trim( $m[1] ) );
+	if ( preg_match( '#^pic(o?):\s*([a-z][a-z \-]*)$#i', $s, $m ) ) {
+		$w = strtolower( trim( $m[2] ) );
 		$f = str_replace( ' ', '-', $w );
-		if ( file_exists( EPG_DIR . 'assets/pics/' . $f . '.webp' ) ) return array( 'img' => EPG_URL . 'assets/pics/' . $f . '.webp', 't' => $w );
+		if ( file_exists( EPG_DIR . 'assets/pics/' . $f . '.webp' ) ) {
+			$o = array( 'img' => EPG_URL . 'assets/pics/' . $f . '.webp', 't' => $w );
+			if ( 'o' === strtolower( $m[1] ) ) $o['nw'] = 1; // "pico:" = picture only, no word under it
+			return $o;
+		}
 		return sanitize_text_field( $w );
 	}
-	if ( preg_match( '#^snd:\s*([a-z]{1,3}2?)$#i', $s, $m ) ) {
-		$k = strtolower( $m[1] );
-		if ( file_exists( EPG_DIR . 'assets/phonics/' . $k . '.mp3' ) ) return array( 'snd' => EPG_URL . 'assets/phonics/' . $k . '.mp3', 't' => rtrim( $k, '2' ) );
+	if ( preg_match( '#^snd(o?):\s*([a-z]{1,3}2?)$#i', $s, $m ) ) {
+		$k = strtolower( $m[2] );
+		if ( file_exists( EPG_DIR . 'assets/phonics/' . $k . '.mp3' ) ) {
+			$o = array( 'snd' => EPG_URL . 'assets/phonics/' . $k . '.mp3', 't' => rtrim( $k, '2' ) );
+			if ( 'o' === strtolower( $m[1] ) ) $o['nw'] = 1; // "sndo:" = the sound button only, no letters shown
+			return $o;
+		}
 		return sanitize_text_field( rtrim( $k, '2' ) );
 	}
 	return sanitize_text_field( $s );
@@ -178,9 +188,9 @@ function epg_parse( $type, $text ) {
 				foreach ( epg_lines( $b ) as $l ) {
 					if ( preg_match( '/^([*\-])\s*(.+)$/u', $l, $m ) ) {
 						$opts[] = array( 't' => epg_side( $m[2] ), 'ok' => '*' === $m[1] );
-					} elseif ( preg_match( '#^(img:\s*https?://|pic:)#i', $l ) ) {
+					} elseif ( preg_match( '#^(img:\s*https?://|pico?:)#i', $l ) ) {
 						$s = epg_side( $l ); if ( is_array( $s ) && ! empty( $s['img'] ) ) $img = $s['img'];
-					} elseif ( preg_match( '#^snd:#i', $l ) ) {
+					} elseif ( preg_match( '#^sndo?:#i', $l ) ) {
 						$s = epg_side( $l ); if ( is_array( $s ) && ! empty( $s['snd'] ) ) $snd = $s['snd'];
 					} else {
 						$q = trim( $q . ' ' . sanitize_text_field( $l ) );
@@ -232,7 +242,7 @@ function epg_parse( $type, $text ) {
 		case 'groups':
 			foreach ( $lines as $i => $l ) {
 				$p = strpos( $l, ':' );
-				if ( false !== $p && preg_match( '#^\s*(snd|pic):#i', $l ) ) $p = strpos( $l, ':', $p + 1 ); // "snd:sh: ship, shoe"
+				if ( false !== $p && preg_match( '#^\s*(sndo?|pico?):#i', $l ) ) $p = strpos( $l, ':', $p + 1 ); // "snd:sh: ship, shoe"
 				if ( false === $p ) { $errors[] = 'Line ' . ( $i + 1 ) . ' needs "Group: item, item".'; continue; }
 				$name = epg_side( substr( $l, 0, $p ) );
 				$its  = array_values( array_filter( array_map( 'epg_side', explode( ',', substr( $l, $p + 1 ) ) ), function ( $x ) { return is_array( $x ) || '' !== $x; } ) );

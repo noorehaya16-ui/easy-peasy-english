@@ -273,7 +273,7 @@
 			});
 			grid.appendChild(b); return b;
 		});
-		function show() { g.progress(i + 1, order.length); prompt.innerHTML = ''; prompt.appendChild(side(order[i].b)); }
+		function show() { g.progress(i + 1, order.length); prompt.innerHTML = ''; prompt.appendChild(EPG.sideAuto(order[i].b)); }
 		g.stage.appendChild(prompt); g.stage.appendChild(grid);
 		show();
 	};
@@ -323,7 +323,7 @@
 			if (i >= rounds.length) return g.finish({ correct: correct, total: rounds.length });
 			g.progress(i + 1, rounds.length); g.track(correct, rounds.length);
 			var cur = rounds[i], first = true, over = false;
-			prompt.innerHTML = ''; prompt.appendChild(side(cur.b));
+			prompt.innerHTML = ''; prompt.appendChild(EPG.sideAuto(cur.b));
 			var others = EPG.shuffle(items.filter(function (x) { return EPG.key(x.a) !== EPG.key(cur.a); })).slice(0, 3);
 			var opts = EPG.shuffle([cur].concat(others));
 			var lanes = EPG.shuffle([0, 1, 2, 3]);
@@ -374,7 +374,7 @@
 			holes.push({ h: h, m: m, it: null, t: null });
 		}
 		g.stage.appendChild(prompt); g.stage.appendChild(field);
-		function newTarget() { cur = items[Math.floor(Math.random() * items.length)]; prompt.innerHTML = ''; prompt.appendChild(side(cur.b)); }
+		function newTarget() { cur = items[Math.floor(Math.random() * items.length)]; prompt.innerHTML = ''; prompt.appendChild(EPG.sideAuto(cur.b)); }
 		function res() { return { correct: hits, total: hits + wrong, points: Math.max(0, hits * 10 - wrong * 5) }; }
 		holes.forEach(function (o) {
 			o.m.addEventListener('click', function () {

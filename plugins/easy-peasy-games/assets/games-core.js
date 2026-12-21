@@ -89,14 +89,21 @@
 			sb.addEventListener('click', go);
 			sb.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') go(e); });
 			w.appendChild(sb);
-			if (s.t) w.appendChild(el('span', 'ezg-snd-t', s.t));
+			if (s.t && !s.nw) w.appendChild(el('span', 'ezg-snd-t', s.t));
 		} else if (s && typeof s === 'object' && s.img) {
 			var i = el('img'); i.src = s.img; i.alt = s.t || ''; i.loading = 'lazy'; i.draggable = false;
 			w.appendChild(i); w.classList.add('ezg-has-img');
-			if (s.t) { w.classList.add('ezg-has-word'); w.appendChild(el('span', 'ezg-word', s.t)); }
+			if (s.t && !s.nw) { w.classList.add('ezg-has-word'); w.appendChild(el('span', 'ezg-word', s.t)); }
+			else if (s.t) w.classList.add('ezg-pic-only');
 		} else {
 			w.textContent = s == null ? '' : String(s);
 		}
+		return w;
+	};
+	/* A prompt side: a sound plays by itself when it is shown. */
+	EPG.sideAuto = function (s, cls) {
+		var w = EPG.side(s, cls);
+		if (s && typeof s === 'object' && s.snd) setTimeout(function () { if (document.body.contains(w)) EPG.play(s.snd); }, 300);
 		return w;
 	};
 	EPG.key = function (s) { return s && typeof s === 'object' ? (s.t ? String(s.t).toLowerCase() : 'img:' + s.img) : String(s).trim().toLowerCase(); };

@@ -24,7 +24,7 @@ Last updated: 20 December 2026. Claude updates this file after every piece of wo
 - [x] 21 Dec: LMS 1.10.0 mein lesson aur games alag pages (Lesson | Games tabs, "Play The Games" box). Lessons ka content naye format mein batches mein badalna abhi baqi (Kids pehle, phir Basic, Spoken, Business)
 - [x] 21 Dec: Monthly Report For Parents LMS 1.10.0 mein bana (skills + pichla mahina, vocabulary, writing rubric, class habits, attendance, homework, 3 mahine, teacher notes, share + email, print/PDF)
 - [ ] Owner upload kare: easy-peasy-lms-v1.10.0.zip (1.9.1, 1.9.2, 1.9.3 sab is mein shamil) aur easy-peasy-games-v1.3.0.zip, phir LiteSpeed Purge All
-- [ ] Games 1.3.0 sample owner ko dikhaya (Sound Sort + Listen And Pick, premium look). Approval ke baad live phonics games (4192-4199, 4211, 4072, 4073) aur Pre A1 games (4212, 4168, 4167, 4071, 4069, 4067) mein snd: aur pic: lagana (REST se content update)
+- [ ] 21 Dec owner ne games sample approve kiya. 17 live Pre A1 games (phonics + vocabulary) ka naya content tayyar aur local test pass: content/games-v13/phonics-and-vocab-update.json. Owner games 1.3.0 upload kare, phir `python3 -I tools/push-games-v13.py` chalana (1.2.0 par khud ruk jata hai). Phir live check
 - [ ] Live class room (1.9.0 se live): asli teacher, phones aur mobile data par test (checklist artifact "Live class test checklist", file `live-room-test/index.html`; owner results paste karegi)
 - [x] Live class room: guest link (1.9.3)
 - [x] Live class room: screen share ke saath awaz (1.9.3)

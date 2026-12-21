@@ -12,3 +12,7 @@
   - pic:chair
   - pic:thumb
   ```
+- `pico:ship` = the picture without the word (spelling and listening games). `sndo:sh` = the sound button without the letters (the player must listen).
+- A sound in the clue (Balloon Pop, Pop-Up Moles, Find The Match) plays by itself when it appears.
+- New calm look for Match Up rows and Pop-Up Moles.
+- `content/games-v13/phonics-and-vocab-update.json` holds the new content for the 17 live Pre A1 phonics and vocabulary games; `tools/push-games-v13.py` puts it live (it stops if the live plugin is older than 1.3.0).
