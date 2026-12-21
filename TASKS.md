@@ -67,7 +67,9 @@ Last updated: 20 December 2026. Claude updates this file after every piece of wo
 - [ ] Adults ke 249 words ki real photos (CC0 / Public Domain, koi insaan nahi). Pehle 10 ka sample owner ko dikhana hai. Openverse aur Wikimedia ne 15 Dec ko kuch ghanton ke liye rok laga di thi
 - [ ] guava (kids) ki cartoon picture abhi nahi hai
 - [ ] v0.3.0 upload ke baad phone par dobara check karna
-- [ ] Upload ke baad check karna ke rozana ke word batches theek se add ho rahe hain
+- [x] 21 Dec (owner ke kehne par): website par naye words dale: adult batches 3, 4, 5 (300 words), packs Home And Family, Food And Cooking, Shopping And Money (15 har ek), kids stations School Things, Clothes, Toys, My House (10 har ek). Ab 593 adult + 90 kids words. Copy: wordpower-data/
+- [ ] Rozana wala WordPower scheduled task 14 Dec se band hai. Owner se poochna: dobara chalayein? (naye words + photos)
+- [ ] Baqi packs khaali: interview, business, phone, travel, health, bank, weather, feelings, opinions, phrasal, mistakes, ielts. Kids stations khaali: family, food, drinks, vegetables, shapes, actions, weather, transport, jobs, places, feelings
 
 ## Blogs
 - Rozana ek storytelling draft khud banta hai. Owner parh kar khud Publish karti hain.
