@@ -292,11 +292,11 @@
 
 /* 0.3.0: pictures, the live "My Words" box, word steps, how words become mastered */
 .epw-pic { margin: 0 auto 12px; width: 100%; max-width: 260px; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: var(--soft); box-shadow: 0 4px 14px rgba(104,40,114,.12); }
-.epw-pic img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; border: 0; border-radius: 0; }
+.epw-pic img { display: block; width: 100%; height: 100%; object-fit: contain; margin: 0; border: 0; border-radius: 0; }
 .epw-pic.is-big { max-width: 340px; }
 .epw-pic.is-q { max-width: 220px; margin-bottom: 10px; }
 .epw-kcard .epw-pic { max-width: 360px; border: 4px solid #fff; }
-.epw .epw-thumb { width: 52px; height: 52px; flex: none; object-fit: cover; border-radius: 10px; margin: 0; }
+.epw .epw-thumb { width: 52px; height: 52px; flex: none; object-fit: contain; border-radius: 10px; margin: 0; }
 .epw-step { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; margin: 12px auto 0; padding: 8px 14px; border-radius: 14px; background: var(--soft); font-size: 14px; }
 .epw-step b { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
 .epw-step small { color: #6b6480; font-size: 12px; }

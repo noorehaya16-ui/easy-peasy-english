@@ -1,5 +1,12 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.11.0
+- Theme: baby pink page, white glass cards, royal purple buttons and header, gold lines (solid colours, no gradients).
+- Theme guard: the Elementor theme painted lesson-game buttons purple on hover/focus, hiding the words. Our button colours now always win.
+- Lesson photos show in full (no crop, no zoom): photo on top, title below. Blog thumbnails not cropped.
+- Teacher Library: Lesson and Games tabs (games of the lesson plus the game lessons of the same unit).
+- Live room: fills the whole window like a video call; everyone in square tiles; a shared screen or the board gets the big space with people on the side; camera and mic buttons before joining; option (on by default) to hide the teacher's camera in the recording (a name card instead; a shared screen is still recorded).
+
 ## Install
 1. WordPress admin → Plugins → Add New → Upload Plugin → choose `easy-peasy-lms.zip` → Install → Activate.
 2. Two pages are created automatically:

@@ -1,9 +1,9 @@
-/* Easy Peasy Live Class Room (logo colours: #16213e purple, #a86b12 pink) */
-.epe-room { --rp: #16213e; --rk: #a86b12; --rd: #1c1124; }
+/* Easy Peasy Live Class Room (logo colours: #5b2a86 purple, #b8355f pink) */
+.epe-room { --rp: #5b2a86; --rk: #b8355f; --rd: #1c1124; }
 .epe-room svg { width: 22px; height: 22px; display: block; }
 .epe-room-title { font-size: 22px; margin: 0 0 12px; color: var(--rp); }
-.epe-room video { background: #141b30; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
-.epe-room-lobby { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; background: #fff; border: 2px solid #e6e2d8; border-radius: 20px; padding: 18px; }
+.epe-room video { background: #120a1a; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+.epe-room-lobby { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; background: #fff; border: 2px solid #efd6e1; border-radius: 20px; padding: 18px; }
 .epe-room-preview { position: relative; aspect-ratio: 4 / 3; }
 .epe-room-nocam { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; }
 .epe-room-lobby-side h3 { margin: 0 0 6px; color: var(--rp); }
@@ -47,8 +47,8 @@
 
 /* buttons */
 .epe-room-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
-.epe-room-b { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 70px; padding: 8px 10px; border: 0; border-radius: 14px; background: #1f2a47; color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; position: relative; }
-.epe-room-b:hover { background: #2b3858; }
+.epe-room-b { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 70px; padding: 8px 10px; border: 0; border-radius: 14px; background: #2d1b45; color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; position: relative; }
+.epe-room-b:hover { background: #3d2660; }
 .epe-room-b.is-off { background: #7f1d1d; }
 .epe-room-b.is-on { background: var(--rk); }
 .epe-room-b.is-rec { background: #b91c1c; animation: epeRecBlink 1.6s infinite; }
@@ -62,8 +62,8 @@
 .epe-room-msgs { max-height: 260px; overflow: auto; font-size: 14px; }
 .epe-room-msgs p { margin: 0 0 6px; word-wrap: break-word; }
 .epe-room-chat form { display: flex; gap: 6px; }
-.epe-room-chat input { flex: 1; min-width: 0; padding: 8px; border: 2px solid #e6e2d8; border-radius: 10px; }
-.epe-room-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--rp); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; z-index: 99999; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+.epe-room-chat input { flex: 1; min-width: 0; padding: 8px; border: 2px solid #efd6e1; border-radius: 10px; }
+.epe-room-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--rp); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; z-index: 100010; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
 .epe-room-end { background: #fff; color: #1f1534; border-radius: 16px; padding: 30px; text-align: center; }
 .epe-room-end h3 { color: var(--rp); }
 
@@ -77,64 +77,124 @@
 
 /* keep theme / Elementor button styles out of the room */
 .epe-room.epe-room button { text-transform: none; letter-spacing: normal; box-shadow: none; line-height: 1.2; min-height: 0; width: auto; }
-.epe-room.epe-room button.epe-room-b { padding: 8px 10px; border-radius: 14px; background: #1f2a47; color: #fff; font-size: 12px; font-weight: 700; border: 0; min-width: 70px; }
-.epe-room.epe-room button.epe-room-b:hover, .epe-room.epe-room button.epe-room-b:focus { background: #2b3858; color: #fff; }
+.epe-room.epe-room button.epe-room-b { padding: 8px 10px; border-radius: 14px; background: #2d1b45; color: #fff; font-size: 12px; font-weight: 700; border: 0; min-width: 70px; }
+.epe-room.epe-room button.epe-room-b:hover, .epe-room.epe-room button.epe-room-b:focus { background: #3d2660; color: #fff; }
 .epe-room.epe-room button.epe-room-b.is-off { background: #7f1d1d; }
-.epe-room.epe-room button.epe-room-b.is-on, .epe-room.epe-room button.epe-room-b.is-end { background: #a86b12; }
+.epe-room.epe-room button.epe-room-b.is-on, .epe-room.epe-room button.epe-room-b.is-end { background: #b8355f; }
 .epe-room.epe-room button.epe-room-b.is-rec { background: #b91c1c; }
-.epe-room.epe-room .epe-room-tools button { background: rgba(255,255,255,.92); color: #16213e; padding: 3px 9px 3px 5px; border-radius: 99px; font-size: 12px; border: 0; }
-.epe-room.epe-room .epe-room-chat button { padding: 8px 12px; border-radius: 10px; background: #16213e; color: #fff; border: 0; }
+.epe-room.epe-room .epe-room-tools button { background: rgba(255,255,255,.92); color: #5b2a86; padding: 3px 9px 3px 5px; border-radius: 99px; font-size: 12px; border: 0; }
+.epe-room.epe-room .epe-room-chat button { padding: 8px 12px; border-radius: 10px; background: #5b2a86; color: #fff; border: 0; }
 @media (max-width: 760px) { .epe-room.epe-room button.epe-room-b { min-width: 56px; padding: 7px 6px; font-size: 11px; } }
 .epe-room-gname { display: block; font-weight: 700; margin: 10px 0 4px; color: inherit !important; }
-.epe-room-gname input { display: block; width: 100%; font-size: 16px; padding: 10px 12px; border: 2px solid #e6e2d8; border-radius: 12px; margin-top: 4px; }
+.epe-room-gname input { display: block; width: 100%; font-size: 16px; padding: 10px 12px; border: 2px solid #efd6e1; border-radius: 12px; margin-top: 4px; }
 .epe-room-gnote { font-size: 13px; }
-.epe-guest-link { display: grid; gap: 6px; padding: 10px 0; border-bottom: 1px solid #e6e2d8; }
-.epe-guest-link input { width: 100%; font-size: 14px; padding: 6px 10px; border: 1px solid #e6e2d8; border-radius: 8px; }
+.epe-guest-link { display: grid; gap: 6px; padding: 10px 0; border-bottom: 1px solid #efd6e1; }
+.epe-guest-link input { width: 100%; font-size: 14px; padding: 6px 10px; border: 1px solid #efd6e1; border-radius: 8px; }
 
 /* board, highlighter, timer, quick question, stars (1.9.3) */
 .epe-room-boardwrap { margin-bottom: 10px; }
 .epe-room-boardwrap[hidden], .epe-room-btools[hidden], .epe-room-timer[hidden], .epe-room-pop[hidden], .epe-room-qcard[hidden], .epe-room-mystars[hidden], .epe-room-sw[hidden], .epe-room-board video[hidden] { display: none; }
-.epe-room-board { position: relative; aspect-ratio: 16 / 9; background: #141b30; border-radius: 14px; overflow: hidden; }
+.epe-room-board { position: relative; aspect-ratio: 16 / 9; background: #120a1a; border-radius: 14px; overflow: hidden; }
 .epe-room-board video { position: absolute; inset: 0; object-fit: contain; background: #000; }
 .epe-room-bcanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; border-radius: 14px; }
 .epe-room-bcanvas.is-draw { pointer-events: auto; cursor: crosshair; touch-action: none; }
 .epe-room-main .epe-room-spot, .epe-room-main .epe-room-self, .epe-room-main .epe-room-onstage { z-index: 2; }
 .epe-room-btools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: #fff; color: #1f1534; border-radius: 14px; padding: 6px; margin-bottom: 8px; }
 .epe-room-main .epe-room-btools { position: absolute; left: 8px; top: 8px; z-index: 3; margin: 0; max-width: calc(100% - 16px); box-shadow: 0 4px 14px rgba(0,0,0,.3); }
-.epe-room.epe-room .epe-room-btools button { display: inline-flex; align-items: center; gap: 4px; background: #f4ecf6; color: #16213e; border: 2px solid transparent; border-radius: 10px; padding: 5px 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
-.epe-room.epe-room .epe-room-btools button.is-on { border-color: #16213e; background: #fff; }
+.epe-room.epe-room .epe-room-btools button { display: inline-flex; align-items: center; gap: 4px; background: #f4ecf6; color: #5b2a86; border: 2px solid transparent; border-radius: 10px; padding: 5px 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+.epe-room.epe-room .epe-room-btools button.is-on { border-color: #5b2a86; background: #fff; }
 .epe-room-btools svg { width: 18px; height: 18px; }
 .epe-room-sw { display: inline-flex; gap: 4px; padding: 0 4px; }
 .epe-room.epe-room .epe-room-sw button { width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #c9d1e0; }
-.epe-room.epe-room .epe-room-sw button.is-on { box-shadow: 0 0 0 3px #16213e; border-color: #fff; }
-.epe-room-btext { position: absolute; z-index: 4; font: 700 18px Arial, sans-serif; padding: 4px 8px; border: 2px dashed #16213e; border-radius: 8px; background: rgba(255,255,255,.95); min-width: 160px; }
-.epe-room-timer { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 4; background: #16213e; color: #fff; font-weight: 800; font-size: 18px; padding: 6px 16px; border-radius: 99px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.epe-room.epe-room .epe-room-sw button.is-on { box-shadow: 0 0 0 3px #5b2a86; border-color: #fff; }
+.epe-room-btext { position: absolute; z-index: 4; font: 700 18px Arial, sans-serif; padding: 4px 8px; border: 2px dashed #5b2a86; border-radius: 8px; background: rgba(255,255,255,.95); min-width: 160px; }
+.epe-room-timer { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 4; background: #5b2a86; color: #fff; font-weight: 800; font-size: 18px; padding: 6px 16px; border-radius: 99px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
 .epe-room-t > .epe-room-timer { top: 18px; }
-.epe-room-timer.is-up { background: #a86b12; animation: epeRecBlink 1s 4; }
+.epe-room-timer.is-up { background: #b8355f; animation: epeRecBlink 1s 4; }
 .epe-room-pop { position: absolute; right: 10px; bottom: 84px; width: min(360px, calc(100% - 20px)); background: #fff; color: #1f1534; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.35); padding: 14px; z-index: 6; }
-.epe-room-pop h4, .epe-room-qcard h4 { margin: 0 0 10px; color: #16213e; font-size: 17px; }
-.epe-room-pop input { display: block; width: 100%; font-size: 15px; padding: 8px 10px; border: 2px solid #e6e2d8; border-radius: 10px; margin-bottom: 6px; }
+.epe-room-pop h4, .epe-room-qcard h4 { margin: 0 0 10px; color: #5b2a86; font-size: 17px; }
+.epe-room-pop input { display: block; width: 100%; font-size: 15px; padding: 8px 10px; border: 2px solid #efd6e1; border-radius: 10px; margin-bottom: 6px; }
 .epe-room-pre { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .epe-room-poprow { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-.epe-room.epe-room .epe-room-pop button { background: #f4ecf6; color: #16213e; border: 0; border-radius: 10px; padding: 7px 12px; font-size: 13px; font-weight: 800; cursor: pointer; }
-.epe-room.epe-room .epe-room-pop button.epe-room-go { background: #16213e; color: #fff; }
+.epe-room.epe-room .epe-room-pop button { background: #f4ecf6; color: #5b2a86; border: 0; border-radius: 10px; padding: 7px 12px; font-size: 13px; font-weight: 800; cursor: pointer; }
+.epe-room.epe-room .epe-room-pop button.epe-room-go { background: #5b2a86; color: #fff; }
 .epe-room-pres { position: relative; padding: 6px 8px; margin-bottom: 6px; border-radius: 10px; background: #f8f1f9; overflow: hidden; }
 .epe-room-pres i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(188,50,101,.18); }
 .epe-room-pres b, .epe-room-pres span, .epe-room-pres small { position: relative; }
-.epe-room-pres span { float: right; font-weight: 800; color: #a86b12; }
+.epe-room-pres span { float: right; font-weight: 800; color: #b8355f; }
 .epe-room-pres small { display: block; color: #6b5a72; font-size: 12px; }
 .epe-room-pnote { font-size: 13px; color: #6b5a72; margin: 4px 0 0; }
 .epe-room-qcard { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(420px, calc(100% - 20px)); z-index: 4; background: #fff; color: #1f1534; border-radius: 16px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
 .epe-room-qopts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .epe-room.epe-room .epe-room-qopts button { position: relative; overflow: hidden; background: #f4ecf6; color: #1f1534; border: 3px solid transparent; border-radius: 12px; padding: 12px 8px; font-size: 16px; font-weight: 800; cursor: pointer; }
-.epe-room.epe-room .epe-room-qopts button.is-mine { border-color: #16213e; }
+.epe-room.epe-room .epe-room-qopts button.is-mine { border-color: #5b2a86; }
 .epe-room-qopts button.has-res::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); background: rgba(188,50,101,.2); }
-.epe-room-qopts button.has-res::after { content: attr(data-n); position: relative; margin-left: 8px; color: #a86b12; }
+.epe-room-qopts button.has-res::after { content: attr(data-n); position: relative; margin-left: 8px; color: #b8355f; }
 .epe-room-qnote { font-size: 13px; color: #6b5a72; margin: 8px 0 0; }
 .epe-room-mystars { position: absolute; left: 10px; bottom: 10px; z-index: 3; display: flex; align-items: center; gap: 4px; background: #facc15; color: #1f1534; font-weight: 800; padding: 4px 10px; border-radius: 99px; }
 .epe-room-flags b.is-star { background: #facc15; color: #1f1534; display: flex; align-items: center; gap: 2px; font-size: 12px; padding: 2px 6px; }
 .epe-room-tools { flex-direction: row; flex-wrap: wrap; max-width: calc(100% - 12px); }
 .epe-room-t:fullscreen, .epe-room:fullscreen { background: #1c1124; overflow: auto; padding: 10px; }
 .epe-room:fullscreen .epe-room-main { max-height: 84vh; }
-.epe-room.epe-room .epe-room-qhide { position: absolute; top: 8px; right: 8px; background: #f4ecf6; color: #16213e; border: 0; border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+.epe-room.epe-room .epe-room-qhide { position: absolute; top: 8px; right: 8px; background: #f4ecf6; color: #5b2a86; border: 0; border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
 .epe-room-t > .epe-room-timer { left: auto; right: 18px; transform: none; }
+
+/* ===== 1.11.0: camera and mic buttons before joining ===== */
+.epe-room-ptools { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 12px; z-index: 2; }
+.epe-room-ptools button[hidden] { display: none !important; }
+.epe-room.epe-room button.epe-room-pt, .epe-room.epe-room button.epe-room-pt:hover, .epe-room.epe-room button.epe-room-pt:focus {
+	width: 52px; height: 52px; min-width: 0; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+	background: rgba(255,255,255,.92); color: #5b2a86; border: 0; box-shadow: 0 6px 16px rgba(0,0,0,.35); cursor: pointer; }
+.epe-room.epe-room button.epe-room-pt.is-off, .epe-room.epe-room button.epe-room-pt.is-off:hover, .epe-room.epe-room button.epe-room-pt.is-off:focus { background: #b91c1c; color: #fff; }
+.epe-room-nocam { background: #2d1b45; border-radius: 14px; }
+
+/* ===== 1.11.0: the class fills the window, like a video call ===== */
+html.epe-room-open, html.epe-room-open body { overflow: hidden; }
+.epe-room.is-live { position: fixed; inset: 0; z-index: 100000; margin: 0; padding: 0; max-width: none; width: auto; background: #1a1024; overflow: hidden; }
+.epe-room.is-live .epe-room-title { display: none; }
+.epe-room.is-live .epe-room-body { height: 100%; }
+.epe-room.is-live .epe-room-t, .epe-room.is-live .epe-room-s { box-sizing: border-box; height: 100%; border-radius: 0; padding: 12px 12px 8px; background: #1a1024; display: flex; flex-direction: column; gap: 8px; }
+.epe-room.is-live .epe-room-bar { margin-top: 0; flex: none; }
+.epe-room.is-live .epe-room-wait { margin: 0 4px; flex: none; }
+.epe-room.is-live video { border-radius: 16px; }
+.epe-room.is-live .epe-room-name { left: 10px; bottom: 10px; font-size: 13px; padding: 3px 10px; }
+
+/* teacher: everyone in equal square tiles */
+.epe-room.is-live .epe-room-stage { flex: 1; min-height: 0; display: grid; gap: 10px; grid-template-columns: repeat(var(--cols, 2), var(--sq, 260px)); justify-content: center; align-content: center; }
+.epe-room.is-live:not(.is-present) .epe-room-grid { display: contents; }
+.epe-room.is-live:not(.is-present) .epe-room-me, .epe-room.is-live:not(.is-present) .epe-room-tile { width: var(--sq, 260px); height: var(--sq, 260px); aspect-ratio: auto; }
+.epe-room.is-live .epe-room-me video { transform: scaleX(-1); }
+/* teacher: sharing the screen (no board): the screen is big, people on the right */
+.epe-room.is-live.is-present:not(.is-board) .epe-room-stage { grid-template-columns: minmax(0, 1fr) 190px; justify-content: stretch; align-content: stretch; }
+.epe-room.is-live.is-present:not(.is-board) .epe-room-me { aspect-ratio: auto; height: 100%; min-height: 0; }
+.epe-room.is-live.is-present:not(.is-board) .epe-room-me video { object-fit: contain; background: #000; transform: none; }
+.epe-room.is-live.is-present .epe-room-grid { display: flex; flex-direction: column; gap: 8px; overflow: auto; min-height: 0; }
+.epe-room.is-live.is-present .epe-room-tile { flex: none; width: 100%; aspect-ratio: 1 / 1; }
+/* teacher: board open: board big, people (and you) on the right */
+.epe-room.is-live.is-board .epe-room-t { display: grid; grid-template-columns: minmax(0, 1fr) 190px; grid-template-rows: minmax(0, 1fr) auto auto; }
+.epe-room.is-live.is-board .epe-room-boardwrap { grid-column: 1; grid-row: 1; margin: 0; min-height: 0; display: flex; flex-direction: column; }
+.epe-room.is-live.is-board .epe-room-board { flex: 1; min-height: 0; aspect-ratio: auto; }
+.epe-room.is-live.is-board .epe-room-stage { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 8px; overflow: auto; min-height: 0; }
+.epe-room.is-live.is-board .epe-room-me { flex: none; width: 100%; aspect-ratio: 1 / 1; }
+.epe-room.is-live.is-board .epe-room-wait, .epe-room.is-live.is-board .epe-room-bar { grid-column: 1 / -1; }
+
+/* student */
+.epe-room.is-live .epe-room-main { flex: 1; min-height: 0; width: 100%; max-height: none; aspect-ratio: auto; margin: 0; }
+.epe-room.is-live .epe-room-main > video { border-radius: 16px; }
+.epe-room-tname { display: none; }
+/* nobody sharing: teacher, you (and the student on stage) in equal squares */
+.epe-room.is-live .epe-room-main.is-grid { display: grid; gap: 10px; grid-template-columns: repeat(var(--cols, 2), var(--sq, 260px)); grid-auto-rows: var(--sq, 260px); justify-content: center; align-content: center; }
+.epe-room.is-live .epe-room-main.is-grid > video { position: relative; width: var(--sq); height: var(--sq); object-fit: cover; grid-column: 1; grid-row: 1; }
+.epe-room.is-live .epe-room-main.is-grid > .epe-room-tname { display: block; grid-column: 1; grid-row: 1; align-self: end; justify-self: start; position: relative; margin: 0 0 10px 10px; left: auto; bottom: auto; z-index: 2; }
+.epe-room.is-live .epe-room-main.is-grid .epe-room-self, .epe-room.is-live .epe-room-main.is-grid .epe-room-spot { position: relative; inset: auto; width: var(--sq); height: var(--sq); min-width: 0; aspect-ratio: auto; border: 0; }
+.epe-room.is-live .epe-room-main.is-grid .epe-room-spot[hidden] { display: none; }
+.epe-room.is-live .epe-room-main.is-grid .epe-room-bcanvas { pointer-events: none; }
+.epe-room.is-live .epe-room-main.is-grid .epe-room-connect { border-radius: 16px; }
+/* screen or board: the big picture fills the space, you in a small window */
+.epe-room.is-live .epe-room-main:not(.is-grid) .epe-room-self { width: 15%; min-width: 110px; }
+.epe-room.is-live .epe-room-main:not(.is-grid) .epe-room-spot { width: 20%; min-width: 130px; }
+
+@media (max-width: 760px) {
+	.epe-room.is-live .epe-room-t, .epe-room.is-live .epe-room-s { padding: 8px 8px 6px; }
+	.epe-room.is-live.is-present:not(.is-board) .epe-room-stage, .epe-room.is-live.is-board .epe-room-t { grid-template-columns: minmax(0, 1fr) 96px; }
+}

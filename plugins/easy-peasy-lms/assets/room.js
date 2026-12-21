@@ -70,18 +70,24 @@
 	/* ---------- first screen: camera check, then start / join ---------- */
 	function lobby() {
 		if (!supported()) { body.innerHTML = '<div class="epe-notice epe-notice-error">This browser cannot open the class. Please use Google Chrome (computer or Android) or Safari (iPhone).</div>' + meetBackup(); return; }
-		body.innerHTML = '<div class="epe-room-lobby"><div class="epe-room-preview"><video muted playsinline autoplay></video><span class="epe-room-nocam" hidden>Camera is off</span></div>' +
+		body.innerHTML = '<div class="epe-room-lobby"><div class="epe-room-preview"><video muted playsinline autoplay></video><span class="epe-room-nocam" hidden>Camera is off</span><div class="epe-room-ptools"><button type="button" class="epe-room-pt" data-pt="mic" aria-label="Microphone on or off">' + I.mic + '</button><button type="button" class="epe-room-pt" data-pt="cam" aria-label="Camera on or off">' + I.cam + '</button></div></div>' +
 			'<div class="epe-room-lobby-side"><h3>' + (IS_T ? 'Ready to teach?' : 'Ready to join?') + '</h3>' +
 			'<p class="epe-room-status">Allow the camera and microphone when the browser asks.</p>' +
 			(IS_T ? '<p class="epe-muted">Use a computer with Chrome, good internet (5 Mbps upload or more) and headphones if you can. Keep this tab open during the class.</p>' +
-				'<label class="epe-room-check"><input type="checkbox" id="epe-room-rec" checked> Record this class</label>'
+				'<label class="epe-room-check"><input type="checkbox" id="epe-room-rec" checked> Record this class</label>' +
+				'<label class="epe-room-check"><input type="checkbox" id="epe-room-noface" checked> Hide my camera in the recording</label>'
 				: '<p class="epe-muted">Use headphones if you can. Your teacher will see and hear you.</p>' +
 					(IS_G ? '<label class="epe-room-gname">Your name<input type="text" id="epe-room-gname" maxlength="40" autocomplete="name"></label><p class="epe-muted epe-room-gnote">This class may be recorded. Only the teacher and the students and parents of this class can watch the recording.</p>' : '')) +
 			'<button type="button" class="epe-btn epe-btn-big" id="epe-room-go" disabled>' + (IS_T ? 'Start class' : 'Join class') + '</button>' + meetBackup() + '</div></div>';
 		var go = $('#epe-room-go'), st = $('.epe-room-status'), gn = $('#epe-room-gname');
 		if (gn) { try { gn.value = C.guestName || localStorage.getItem('epeGuestName') || ''; } catch (e) { gn.value = C.guestName || ''; } }
+		$('.epe-room-ptools').addEventListener('click', function (e) {
+			var b = e.target.closest('[data-pt]'); if (!b) return;
+			var k = b.getAttribute('data-pt'), tr = k === 'mic' ? micTrack : camTrack; if (!tr) return;
+			tr.enabled = !tr.enabled; ptState();
+		});
 		getMedia().then(function (s) {
-			$('.epe-room-preview video').srcObject = s;
+			$('.epe-room-preview video').srcObject = s; ptState();
 			if (!camTrack) $('.epe-room-nocam').hidden = false;
 			st.textContent = camTrack ? 'Camera and microphone are working.' : 'No camera found. You can still join with your voice.';
 			if (IS_T || roomId) go.disabled = false; else waitTeacher(go, st);
@@ -89,6 +95,18 @@
 		go.addEventListener('click', function () {
 			if (gn) { var nm = gn.value.trim(); if (!nm) { st.textContent = 'Please write your name first.'; st.classList.add('is-bad'); gn.focus(); return; } C.myName = nm; try { localStorage.setItem('epeGuestName', nm); } catch (e) {} }
 			go.disabled = true; go.textContent = 'Connecting...'; (IS_T ? startTeacher() : startStudent()).catch(function (e) { go.disabled = false; go.textContent = 'Try again'; st.textContent = e.message; st.classList.add('is-bad'); }); });
+	}
+	/* 1.11.0: camera and mic can be turned off before joining */
+	function ptState() {
+		var m = $('[data-pt="mic"]'), c = $('[data-pt="cam"]'), on;
+		if (m) { on = !!(micTrack && micTrack.enabled); m.classList.toggle('is-off', !on); m.innerHTML = on ? I.mic : I.micOff; m.hidden = !micTrack; }
+		if (c) { on = !!(camTrack && camTrack.enabled); c.classList.toggle('is-off', !on); c.innerHTML = on ? I.cam : I.camOff; c.hidden = !camTrack; }
+		var nc = $('.epe-room-nocam'); if (nc) nc.hidden = !!(camTrack && camTrack.enabled);
+	}
+	function barState() {
+		var m = $('[data-b="mic"]'), c = $('[data-b="cam"]');
+		if (m && micTrack) { m.classList.toggle('is-off', !micTrack.enabled); m.innerHTML = (micTrack.enabled ? I.mic : I.micOff) + '<span>Mic</span>'; }
+		if (c && camTrack) { c.classList.toggle('is-off', !camTrack.enabled); c.innerHTML = (camTrack.enabled ? I.cam : I.camOff) + '<span>Camera</span>'; }
 	}
 	function meetBackup() { return C.meet ? '<p class="epe-room-backup">Problem with the class here? <a href="' + esc(C.meet) + '" target="_blank" rel="noopener">Join on Google Meet instead</a></p>' : ''; }
 	function waitTeacher(go, st) {
@@ -138,6 +156,7 @@
 	}
 	function teacherUI() {
 		T.wantRec = $('#epe-room-rec') && $('#epe-room-rec').checked;
+		T.hideFace = !$('#epe-room-noface') || $('#epe-room-noface').checked;
 		body.innerHTML = '<div class="epe-room-t"><div class="epe-room-boardwrap" hidden><div class="epe-room-board"><video muted playsinline autoplay hidden></video></div></div><div class="epe-room-timer" hidden></div><div class="epe-room-pop" hidden></div><div class="epe-room-stage"><div class="epe-room-me"><video muted playsinline autoplay></video><span class="epe-room-name">You (teacher)</span></div>' +
 			'<div class="epe-room-grid"></div></div>' +
 			'<div class="epe-room-wait"></div>' +
@@ -148,7 +167,7 @@
 		bar(onTeacherButton);
 		boardSetup($('.epe-room-board'), $('.epe-room-board video'));
 		$('.epe-room-pop').addEventListener('click', pollPop);
-		setRecBtn(); updateWait();
+		setRecBtn(); updateWait(); barState(); liveOn();
 	}
 	function btn(k, icon, label) { return '<button type="button" class="epe-room-b" data-b="' + k + '">' + icon + '<span>' + label + '</span></button>'; }
 	function bar(fn) { $('.epe-room-bar').addEventListener('click', function (e) { var b = e.target.closest('[data-b]'); if (b) fn(b.getAttribute('data-b'), b); }); }
@@ -177,7 +196,7 @@
 			if (!p.s) return;
 			p.s.main.replaceTrack(mainTrack()).catch(function () {});
 			p.s.spot.replaceTrack(spotTrackFor(uid)).catch(function () {});
-			dcSend(p, { t: 'spot', name: T.spot ? (T.peers[T.spot] ? T.peers[T.spot].name : '') : (T.screen ? C.myName : ''), me: T.spot === uid });
+			dcSend(p, { t: 'spot', share: !!T.screen, name: T.spot ? (T.peers[T.spot] ? T.peers[T.spot].name : '') : (T.screen ? C.myName : ''), me: T.spot === uid });
 		});
 	}
 
@@ -244,6 +263,7 @@
 		delete T.peers[uid];
 		var el = $('[data-u="' + uid + '"]'); if (el) el.remove();
 		if (T.spot === uid) { T.spot = 0; refreshSends(); }
+		layout();
 		if (left) toast(p.name + ' left');
 		updateWait();
 	}
@@ -261,7 +281,7 @@
 			else { dcSend(p, { t: 'mute' }); }
 			if (p.hand) { p.hand = false; flags(uid); dcSend(p, { t: 'hand', up: false }); }
 		});
-		$('.epe-room-grid').appendChild(el); flags(uid);
+		$('.epe-room-grid').appendChild(el); flags(uid); layout();
 	}
 	function flags(uid) {
 		var p = T.peers[uid], el = $('[data-u="' + uid + '"]'); if (!el || !p) return;
@@ -304,7 +324,7 @@
 			} else toast('Only the picture is shared. For sound, share again and turn on "Also share tab audio" (or "system audio").');
 			$('.epe-room-me video').srcObject = s;
 			$('[data-b="screen"]').classList.add('is-on');
-			refreshSends();
+			refreshSends(); layout();
 			if (B.open) setBoard(true, 'screen'); else toolsState();
 		}).catch(function () {});
 	}
@@ -313,7 +333,7 @@
 		if (T.screenSrc) try { T.screenSrc.disconnect(); } catch (e) {}
 		if (T.screenAudio) T.screenAudio.stop();
 		T.screen = null; T.screenSrc = null; T.screenAudio = null;
-		if (B.open && B.mode === 'screen') setBoard(true, 'board'); else toolsState(); $('.epe-room-me video').srcObject = local; $('[data-b="screen"]').classList.remove('is-on'); refreshSends();
+		if (B.open && B.mode === 'screen') setBoard(true, 'board'); else toolsState(); $('.epe-room-me video').srcObject = local; $('[data-b="screen"]').classList.remove('is-on'); refreshSends(); layout();
 	}
 
 	/* ----- recording: drawn on a canvas in the teacher's browser, uploaded every 10 seconds ----- */
@@ -325,12 +345,12 @@
 		function draw() {
 			g.fillStyle = '#1c1124'; g.fillRect(0, 0, 960, 540);
 			var big = T.spot && T.peers[T.spot] ? $('[data-u="' + T.spot + '"] video') : me;
-			if (B.open) { recBoard(g, 0, 0, 660, 540); big = null; } else fit(g, big, 0, 0, 660, 540);
+			if (B.open) { recBoard(g, 0, 0, 660, 540); big = null; } else if (big === me && noFace()) faceCard(g, 0, 0, 660, 540, C.myName); else fit(g, big, 0, 0, 660, 540);
 			var list = Object.keys(T.peers).map(function (k) { return [$('[data-u="' + k + '"] video'), T.peers[k].name]; });
 			if (big !== me) list.unshift([B.open && T.screen ? $('.epe-room-board video') : me, C.myName]);
 			list.slice(0, 10).forEach(function (it, i) {
 				var x = 664 + (i % 2) * 148, y = 4 + Math.floor(i / 2) * 107;
-				fit(g, it[0], x, y, 144, 103);
+				if (it[0] === me && noFace()) faceCard(g, x, y, 144, 103, it[1]); else fit(g, it[0], x, y, 144, 103);
 				g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(x, y + 85, 144, 18); g.fillStyle = '#fff'; g.font = '12px sans-serif'; g.fillText(String(it[1]).slice(0, 20), x + 4, y + 98);
 			});
 			g.fillStyle = '#e0457b'; g.beginPath(); g.arc(18, 18, 7, 0, 7); g.fill();
@@ -344,6 +364,17 @@
 		r.start(10000);
 		T.rec = r; T.recWorker = worker; if (!T.recStart) T.recStart = Date.now();
 		setRecBtn(); toast('Recording started');
+	}
+	/* 1.11.0: the teacher's camera can be left out of the recording (a name card instead); a shared screen is still recorded */
+	function noFace() { return T.hideFace && !T.screen; }
+	function faceCard(g, x, y, w, h, name) {
+		g.fillStyle = '#1f2a47'; g.fillRect(x, y, w, h);
+		var r = Math.min(w, h) * .2, cx = x + w / 2, cy = y + h / 2 - r * .25;
+		g.fillStyle = '#5b2a86'; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+		g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold ' + Math.round(r) + 'px sans-serif';
+		g.fillText(String(name || 'T').trim().charAt(0).toUpperCase(), cx, cy);
+		if (h > 200) { g.font = 'bold 20px sans-serif'; g.fillText(String(name || '') + ' (teacher)', cx, cy + r + 30); }
+		g.textAlign = 'start'; g.textBaseline = 'alphabetic';
 	}
 	/* draw a video into a box, filling it (cropped), or a name card if no picture yet */
 	function fit(g, v, x, y, w, h) {
@@ -382,6 +413,7 @@
 	function endClass() {
 		ended = true;
 		each(function (p) { dcSend(p, { t: 'end' }); });
+		liveOff();
 		body.innerHTML = '<div class="epe-room-end"><h3>Ending the class...</h3><p class="epe-room-up"></p></div>';
 		stopRecording().then(function () {
 			return new Promise(function (res) {
@@ -413,12 +445,12 @@
 		});
 	}
 	function studentUI() {
-		body.innerHTML = '<div class="epe-room-s"><div class="epe-room-main"><video playsinline autoplay></video><div class="epe-room-connect">Connecting to your teacher...</div>' +
+		body.innerHTML = '<div class="epe-room-s"><div class="epe-room-main"><video playsinline autoplay></video><span class="epe-room-name epe-room-tname">Teacher</span><div class="epe-room-connect">Connecting to your teacher...</div>' +
 			'<div class="epe-room-spot" hidden><video playsinline autoplay muted></video><span class="epe-room-name"></span></div>' +
-			'<div class="epe-room-self"><video playsinline autoplay muted></video></div><div class="epe-room-onstage" hidden>You are on stage. Everyone can see you.</div><div class="epe-room-timer" hidden></div><div class="epe-room-qcard" hidden></div><div class="epe-room-mystars" hidden></div></div>' +
+			'<div class="epe-room-self"><video playsinline autoplay muted></video><span class="epe-room-name">You</span></div><div class="epe-room-onstage" hidden>You are on stage. Everyone can see you.</div><div class="epe-room-timer" hidden></div><div class="epe-room-qcard" hidden></div><div class="epe-room-mystars" hidden></div></div>' +
 			'<div class="epe-room-bar">' + btn('mic', I.mic, 'Mic') + btn('cam', I.cam, 'Camera') + btn('hand', I.hand, 'Raise hand') + btn('chat', I.chat, 'Chat') + btn('full', I.full, 'Full screen') +
 			'<button type="button" class="epe-room-b is-end" data-b="leave">' + I.leave + '<span>Leave</span></button></div>' + chatHTML() + '</div>';
-		$('.epe-room-self video').srcObject = local;
+		$('.epe-room-self video').srcObject = local; barState(); liveOn();
 		B.draw = false; boardSetup($('.epe-room-main'), $('.epe-room-main > video'));
 		$('.epe-room-qcard').addEventListener('click', function (e) {
 			if (e.target.closest('[data-hide]')) { this.hidden = true; return; }
@@ -486,6 +518,7 @@
 		if (d.t === 'spot') {
 			var box = $('.epe-room-spot'); box.hidden = !d.name || d.me; $('.epe-room-name', box).textContent = d.name || '';
 			$('.epe-room-onstage').hidden = !d.me;
+			S.share = !!d.share; layout();
 		}
 		if (d.t === 'end') { ended = true; classOver('Your teacher has ended the class. Thank you!'); }
 		if (bApply(d)) return;
@@ -499,6 +532,7 @@
 		ended = true;
 		if (S.pc) try { S.pc.close(); } catch (e) {}
 		if (local) local.getTracks().forEach(function (t) { t.stop(); });
+		liveOff();
 		body.innerHTML = IS_G ? '<div class="epe-room-end"><h3>' + esc(msg) + '</h3><p>Thank you for joining Easy Peasy English. To join our classes, please contact us on WhatsApp.</p><a class="epe-btn" href="' + esc(C.portal) + '">Visit Our Website</a></div>'
 			: '<div class="epe-room-end"><h3>' + esc(msg) + '</h3><p>If the class was recorded, you can watch it in your portal soon.</p><a class="epe-btn" href="' + esc(C.portal) + '">Back to my portal</a></div>';
 	}
@@ -651,7 +685,7 @@
 		} else {
 			var main = $('.epe-room-main'); if (main) main.classList.toggle('has-board', B.open && B.mode === 'board');
 		}
-		toolsState(); bDirty();
+		toolsState(); bDirty(); layout();
 	}
 	function setBoard(open, mode) {
 		B.open = open; B.mode = mode || (T.screen ? 'screen' : 'board');
@@ -731,6 +765,34 @@
 			card.querySelectorAll('[data-v]').forEach(function (b, i) { b.setAttribute('data-n', (d.n[i] || 0)); b.style.setProperty('--w', Math.round((d.n[i] || 0) / tot * 100) + '%'); b.classList.add('has-res'); });
 			$('.epe-room-qnote', card).textContent = 'Results from the class.'; card.hidden = false;
 		}
+	}
+
+	/* ----- 1.11.0: Meet-style layout. The room fills the window; people sit in square tiles; a shared screen or the board gets the big space ----- */
+	var home = null;
+	function liveOn() {
+		if (root.classList.contains('is-live')) return;
+		home = document.createComment('epe-room'); root.parentNode.insertBefore(home, root); document.body.appendChild(root); // out of any box that could clip it
+		root.classList.add('is-live'); document.documentElement.classList.add('epe-room-open');
+		window.addEventListener('resize', layout); setTimeout(layout, 60);
+	}
+	function liveOff() {
+		root.classList.remove('is-live', 'is-present', 'is-board'); document.documentElement.classList.remove('epe-room-open');
+		window.removeEventListener('resize', layout);
+		if (home && home.parentNode) { home.parentNode.insertBefore(root, home); home.remove(); home = null; }
+	}
+	function fitSquares(box, n) {
+		var W = box.clientWidth, H = box.clientHeight, gap = 10, best = { c: 1, s: 0 };
+		for (var c = 1; c <= Math.max(1, n); c++) { var r = Math.ceil(n / c), sq = Math.min((W - gap * (c - 1)) / c, (H - gap * (r - 1)) / r); if (sq > best.s) best = { c: c, s: sq }; }
+		best.s = Math.max(90, Math.floor(best.s)); return best;
+	}
+	function layout() {
+		if (!root.classList.contains('is-live')) return;
+		var present = IS_T ? !!(T.screen || B.open) : !!(S.share || B.open), box, n, f;
+		root.classList.toggle('is-present', present); root.classList.toggle('is-board', !!B.open);
+		if (IS_T) { box = $('.epe-room-stage'); n = 1 + root.querySelectorAll('.epe-room-tile').length; }
+		else { box = $('.epe-room-main'); if (box) box.classList.toggle('is-grid', !present); var sp = $('.epe-room-spot'); n = 2 + (sp && !sp.hidden ? 1 : 0); }
+		if (!box || present) return;
+		f = fitSquares(box, n); box.style.setProperty('--sq', f.s + 'px'); box.style.setProperty('--cols', f.c);
 	}
 
 	/* ----- full screen ----- */

@@ -82,3 +82,10 @@ Last updated: 20 December 2026. Claude updates this file after every piece of wo
 - [x] 21 Dec owner: pink/purple gradient kahin nahi. Games, LMS (portal, report, live room, blogs list) aur WordPower ke saare pink/purple gradients hata diye; games aur LMS ab Midnight navy (#16213e) + gold (#c9a24a), solid rang. WordPower solid plum (0.3.1). Upload: games 1.3.0, lms 1.10.0, wordpower 0.3.1
 - [x] 21 Dec owner ne kaha "emojis ki jagah icons jahan ho sakein". Website ke apne UI mein emoji nahi (sirf students ke asli reviews mein, wo nahi chhedne). Games ki 3D pictures vs line icons ka muqabla owner ko bheja (pictures-vs-icons.png); owner ka faisla: 3D pictures hi rakhni hain (line icons nahi). Tabler Icons (MIT) mein 223 mein se sirf 80 words milte hain
 - [x] 21 Dec owner: page baby pink, glass effect, royal purple aur white. Games 1.4.0 banaya (solid rang, koi gradient nahi); preview games-pink-purple.png bheja. Upload pending (1.3.0 ki jagah 1.4.0)
+- [x] 21 Dec owner ki 5 baatein (LMS 1.11.0, Games 1.4.0, WordPower 0.3.2):
+  - Library mein bhi Lesson | Games tabs (live par 1.10.0 sirf student view mein tha)
+  - Lesson games mein hover/tap par word gayab: Elementor theme button ko purple kar deta tha; theme guard lagaya, live theme CSS ke saath check kiya
+  - Photos crop: lesson photo poori (contain), games cards, blogs, WordPower pics contain
+  - Live room: poori window, square tiles, share/board badi jagah, join se pehle camera/mic buttons, recording mein teacher camera chhupane ka option (default on)
+  - Owner: "premium" theme: baby pink + white glass + royal purple poore LMS mein
+  - Pending: owner upload karein; live room real devices par test; 17 games push (games 1.3.0 live hai, 1.4.0 ke baad push)
