@@ -72,18 +72,34 @@
 		return s;
 	};
 	EPG.pick = function (a, n) { return EPG.shuffle(a).slice(0, n); };
-	/* A side of a pair: text, or { img: url } */
+	/* A side of a pair: text, { img: url }, { img, t } (picture with its word) or { snd, t } (a phonics sound). */
+	var audioEl = null;
+	EPG.play = function (url) {
+		if (!url) return;
+		try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+		try { if (audioEl) audioEl.pause(); audioEl = new Audio(url); var pr = audioEl.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) { /* ignore */ }
+	};
 	EPG.side = function (s, cls) {
 		var w = el('span', 'ezg-side' + (cls ? ' ' + cls : ''));
-		if (s && typeof s === 'object' && s.img) {
-			var i = el('img'); i.src = s.img; i.alt = ''; i.loading = 'lazy'; i.draggable = false;
+		if (s && typeof s === 'object' && s.snd) {
+			w.classList.add('ezg-has-snd');
+			var sb = el('span', 'ezg-snd'); sb.setAttribute('role', 'button'); sb.tabIndex = 0; sb.setAttribute('aria-label', 'Listen to the sound ' + (s.t || ''));
+			sb.appendChild(svg('sound', 20));
+			var go = function (e) { e.preventDefault(); e.stopPropagation(); EPG.play(s.snd); sb.classList.remove('ezg-playing'); void sb.offsetWidth; sb.classList.add('ezg-playing'); };
+			sb.addEventListener('click', go);
+			sb.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') go(e); });
+			w.appendChild(sb);
+			if (s.t) w.appendChild(el('span', 'ezg-snd-t', s.t));
+		} else if (s && typeof s === 'object' && s.img) {
+			var i = el('img'); i.src = s.img; i.alt = s.t || ''; i.loading = 'lazy'; i.draggable = false;
 			w.appendChild(i); w.classList.add('ezg-has-img');
+			if (s.t) { w.classList.add('ezg-has-word'); w.appendChild(el('span', 'ezg-word', s.t)); }
 		} else {
 			w.textContent = s == null ? '' : String(s);
 		}
 		return w;
 	};
-	EPG.key = function (s) { return s && typeof s === 'object' ? 'img:' + s.img : String(s).trim().toLowerCase(); };
+	EPG.key = function (s) { return s && typeof s === 'object' ? (s.t ? String(s.t).toLowerCase() : 'img:' + s.img) : String(s).trim().toLowerCase(); };
 	EPG.isImg = function (s) { return !!(s && typeof s === 'object' && s.img); };
 	EPG.norm = function (s) { return String(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').trim(); };
 

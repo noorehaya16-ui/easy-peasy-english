@@ -28,6 +28,13 @@
 				}, 100);
 			}
 			if (q.img) { var im = el('img', 'ezg-q-img'); im.src = q.img; im.alt = ''; wrap.appendChild(im); }
+			if (q.snd) {
+				var lb = btn('ezg-listen', '', function () { EPG.play(q.snd); lb.classList.remove('ezg-playing'); void lb.offsetWidth; lb.classList.add('ezg-playing'); });
+				lb.appendChild(EPG.svg('sound', 34)); lb.appendChild(el('span', 'ezg-listen-t', 'Listen'));
+				lb.setAttribute('aria-label', 'Listen to the sound');
+				wrap.appendChild(lb);
+				setTimeout(function () { if (wrap.contains(lb)) lb.click(); }, 350);
+			}
 			if (q.q) wrap.appendChild(el('div', 'ezg-q', q.q));
 			var opts = el('div', 'ezg-opts');
 			var list = EPG.shuffle(q.opts);
@@ -408,7 +415,7 @@
 		var boxes = el('div', 'ezg-groups ezg-groups-' + groups.length);
 		var counts = groups.map(function (gr, gi) {
 			var b = btn('ezg-group ezg-c' + gi);
-			b.appendChild(el('strong', '', gr.g));
+			var hd = el('strong', 'ezg-group-h'); hd.appendChild(side(gr.g)); b.appendChild(hd);
 			var list = el('span', 'ezg-group-list');
 			b.appendChild(list);
 			b.addEventListener('click', function () { drop(gi, b, list); });
@@ -419,7 +426,7 @@
 		function show() {
 			if (i >= queue.length) return g.finish(res(), speed ? 'All sorted!' : '');
 			if (!speed) g.progress(i + 1, queue.length);
-			card.textContent = queue[i].t;
+			card.innerHTML = ''; card.appendChild(side(queue[i].t));
 			card.classList.remove('ezg-in'); void card.offsetWidth; card.classList.add('ezg-in');
 		}
 		function drop(gi, b, list) {
@@ -428,12 +435,12 @@
 			if (it.gi === gi) {
 				EPG.sound.ok();
 				if (first || speed) { correct++; g.addScore(speed ? 10 : 1); }
-				list.appendChild(el('span', 'ezg-group-item', it.t));
+				var gi2 = el('span', 'ezg-group-item'); gi2.appendChild(side(it.t)); list.appendChild(gi2);
 				EPG.flash(b, 'ezg-right');
 				i++; first = true;
 			} else {
 				EPG.sound.bad(); EPG.shake(card); EPG.flash(b, 'ezg-wrong');
-				if (speed) { wrong++; g.addScore(-5); var lst = counts[it.gi]; lst.appendChild(el('span', 'ezg-group-item ezg-late', it.t)); i++; }
+				if (speed) { wrong++; g.addScore(-5); var lst = counts[it.gi]; var gl = el('span', 'ezg-group-item ezg-late'); gl.appendChild(side(it.t)); lst.appendChild(gl); i++; }
 				else first = false;
 			}
 			g.track(res().correct, res().total, res().points);

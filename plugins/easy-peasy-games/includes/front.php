@@ -10,7 +10,10 @@ function epg_enqueue() {
 	wp_enqueue_script( 'ezg-engines', EPG_URL . 'assets/games-engines.js', array( 'ezg-core' ), EPG_VERSION, true );
 	wp_enqueue_script( 'ezg-engines2', EPG_URL . 'assets/games-words.js', array( 'ezg-core' ), EPG_VERSION, true );
 	$s = epg_settings();
-	wp_add_inline_style( 'ezg-games', '.ezg-wrap{--ezg-c1:' . sanitize_hex_color( $s['color'] ) . ';--ezg-c2:' . sanitize_hex_color( $s['color2'] ) . '}' );
+	// The old default violet and pink become the brand plum and rose (1.3.0).
+	$c1 = strtolower( (string) sanitize_hex_color( $s['color'] ) );  if ( '' === $c1 || '#6c2bd9' === $c1 ) $c1 = '#682872';
+	$c2 = strtolower( (string) sanitize_hex_color( $s['color2'] ) ); if ( '' === $c2 || '#ec4899' === $c2 ) $c2 = '#bc3265';
+	wp_add_inline_style( 'ezg-games', '.ezg-wrap{--ezg-c1:' . $c1 . ';--ezg-c2:' . $c2 . '}' );
 }
 
 function epg_render_player( $id ) {
