@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const path = require('path');
 (async () => {
   const b = await chromium.launch();
-  const jobs = [['pre', 'COURSE_OUTLINE_PRE_A1_3-5_YEARS_NEW.pdf'], ['a1', 'COURSE_OUTLINE_A1_6-9_YEARS_NEW.pdf'], ['a2', 'COURSE_OUTLINE_A2_10-13_YEARS_NEW.pdf']];
+  const jobs = [['a1', 'COURSE_OUTLINE_A1_6-9_YEARS_NEW.pdf'], ['a2', 'COURSE_OUTLINE_A2_10-13_YEARS_NEW.pdf']];
   for (const [k, out] of jobs) {
     const p = await b.newPage({ viewport: { width: 952, height: 1232 }, deviceScaleFactor: 1 });
     await p.goto('file://' + path.resolve(k + '.html'));
