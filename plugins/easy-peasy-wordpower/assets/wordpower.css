@@ -30,7 +30,7 @@
 .epw-chip.is-fire { background: #fff1e6; color: #ea580c; } .epw-chip.is-xp { background: #fef9c3; color: #a16207; }
 
 /* home */
-.epw-hero { background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; border-radius: 22px; padding: 24px; margin-bottom: 16px; }
+.epw-hero { background: var(--c1); color: #fff; border-radius: 22px; padding: 24px; margin-bottom: 16px; }
 .epw-hero h3 { color: #fff; margin: 0 0 6px; font-size: 24px; }
 .epw-hero p { margin: 0 0 4px; }
 .epw-goal { display: grid; grid-template-columns: 1fr; gap: 10px; background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 16px; }
@@ -43,8 +43,8 @@
 .epw .epw-door strong { font-size: 24px; } .epw .epw-door span { opacity: .95; }
 .epw .epw-door .epw-ur { margin-top: auto; }
 .epw-door-k { text-transform: uppercase; font-size: 13px; letter-spacing: 1.5px; font-weight: 800; }
-.epw .epw-door.is-kids { background: linear-gradient(135deg, var(--c2), #d9557f); }
-.epw .epw-door.is-adults { background: linear-gradient(135deg, var(--c1d), var(--c1)); }
+.epw .epw-door.is-kids { background: var(--c1); }
+.epw .epw-door.is-adults { background: var(--c1); }
 .epw-mini { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 16px; color: #6b6480; align-items: center; }
 .epw-mini b { color: var(--ink); font-size: 18px; }
 
@@ -169,7 +169,7 @@
 .epw-world.is-w2 { background: linear-gradient(180deg, #dbeafe, #bfdbfe); }
 .epw-world.is-w3 { background: linear-gradient(180deg, #dcfce7, #a7f3d0); }
 .epw-world.is-w4 { background: linear-gradient(180deg, #e0f2fe, #a5f3fc); }
-.epw-world.is-w5 { background: linear-gradient(180deg, #ede9fe, #ddd6fe); }
+.epw-world.is-w5 { background: #ffffff; }
 .epw-world h3 { display: flex; justify-content: space-between; align-items: center; margin: 0 0 10px; font-size: 20px; }
 .epw-world h3 em { font-style: normal; background: #fff; border-radius: 999px; padding: 2px 10px; font-size: 13px; }
 .epw-path { display: flex; flex-direction: column; gap: 6px; position: relative; }
@@ -232,8 +232,8 @@
 .epw.epw button.epw-sound.is-slow:is(:hover, :focus, :active) { background: #fde68a; color: #b45309; }
 .epw.epw button.epw-link:is(:hover, :focus, :active), .epw.epw button.epw-x:is(:hover, :focus, :active) { background: none; color: var(--c1); border: 0; }
 .epw.epw button.epw-door:is(:hover, :focus, :active) { color: #fff; border: 0; border-radius: 22px; filter: brightness(1.06); }
-.epw.epw button.epw-door.is-kids:is(:hover, :focus, :active) { background: linear-gradient(135deg, var(--c2), #d9557f); }
-.epw.epw button.epw-door.is-adults:is(:hover, :focus, :active) { background: linear-gradient(135deg, var(--c1d), var(--c1)); }
+.epw.epw button.epw-door.is-kids:is(:hover, :focus, :active) { background: var(--c1); }
+.epw.epw button.epw-door.is-adults:is(:hover, :focus, :active) { background: var(--c1); }
 .epw.epw .epw-tabs button:is(:hover, :focus, :active) { background: #fff; color: var(--ink); border: 2px solid var(--c1); border-radius: 12px; }
 .epw.epw .epw-tabs button.is-on:is(:hover, :focus, :active) { background: var(--c1); color: #fff; }
 .epw.epw button.epw-tile-l:is(:hover, :focus, :active) { background: var(--c2); color: #fff; border: 0; border-radius: 12px; }
@@ -280,7 +280,7 @@
 @keyframes epw-flap { to { transform: scaleX(.3); } }
 @keyframes epw-flyby { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(40px, -24px); } 50% { transform: translate(80px, 6px); } 75% { transform: translate(30px, 20px); } }
 @media (prefers-reduced-motion: reduce) { .epw-here, .epw-spot.is-next .epw-plant, .epw-bloom, .epw-flag, .epw-cloud, .epw-fly, .epw-fly::before, .epw-fly::after { animation: none; } }
-.epw-soonworld { display: flex; align-items: center; gap: 14px; background: linear-gradient(135deg, #f5f3ff, #ede9fe); border: 2px dashed #c4b5fd; border-radius: 22px; padding: 12px 16px; }
+.epw-soonworld { display: flex; align-items: center; gap: 14px; background: #ffffff; border: 2px dashed #c4b5fd; border-radius: 22px; padding: 12px 16px; }
 .epw-soonworld.is-city { background: linear-gradient(135deg, #eff6ff, #dbeafe); border-color: #93c5fd; }
 .epw-soonworld.is-hills { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-color: #86efac; }
 .epw-soonworld.is-island { background: linear-gradient(135deg, #ecfeff, #cffafe); border-color: #67e8f9; }

@@ -317,7 +317,7 @@
 		var prompt = el('div', 'ezg-prompt');
 		var sky = el('div', 'ezg-sky');
 		g.stage.appendChild(prompt); g.stage.appendChild(sky);
-		var colors = ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#a855f7', '#ec4899'];
+		var colors = ['#16213e', '#0f766e', '#a86b12', '#3d5a80', '#9b3b32', '#55606e'];
 		function next() {
 			sky.innerHTML = '';
 			if (i >= rounds.length) return g.finish({ correct: correct, total: rounds.length });
@@ -496,7 +496,7 @@
 	E.wheel = function (g, items) {
 		g.timeEl.hidden = true;
 		var list = items.slice(0, 24), rot = 0, spinning = false;
-		var colors = ['#6c2bd9', '#ec4899', '#f59e0b', '#10b981', '#3b82f6', '#ef4444', '#8b5cf6', '#14b8a6'];
+		var colors = ['#16213e', '#c9a24a', '#0f766e', '#3d5a80', '#a86b12', '#9b3b32', '#55606e', '#2f4858'];
 		var wrap = el('div', 'ezg-wheel-wrap');
 		var pointer = el('div', 'ezg-wheel-pointer', '▼');
 		var holder = el('div', 'ezg-wheel');

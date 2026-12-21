@@ -490,7 +490,7 @@ Player.prototype.trace = function (g, idx) {
     paintGuide();
     var down = false, last = null, pos = function (e) { var r = c.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return [(t.clientX - r.left) * (size * 2 / r.width), (t.clientY - r.top) * (size * 2 / r.height)]; };
     var start = function (e) { e.preventDefault(); down = true; last = pos(e); }, move = function (e) { if (!down) return; e.preventDefault(); var q = pos(e);
-      x.strokeStyle = '#7C3AED'; x.lineWidth = 34; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(last[0], last[1]); x.lineTo(q[0], q[1]); x.stroke(); last = q; }, end = function () { down = false; };
+      x.strokeStyle = '#16213e'; x.lineWidth = 34; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(last[0], last[1]); x.lineTo(q[0], q[1]); x.stroke(); last = q; }, end = function () { down = false; };
     c.addEventListener('pointerdown', start); c.addEventListener('pointermove', move); window.addEventListener('pointerup', end); c.style.touchAction = 'none';
     var check = function () {
       var d = x.getImageData(0, 0, size * 2, size * 2).data, hit = 0, out = 0;

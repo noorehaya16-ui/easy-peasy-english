@@ -15,18 +15,18 @@ function epe_blogs_css() {
 @media(max-width:640px){.epb-grid{gap:20px}}
 .epb-card{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(76,29,149,.10);border:1px solid #efe8fb;transition:transform .2s,box-shadow .2s}
 .epb-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(76,29,149,.18)}
-.epb-img{display:block;aspect-ratio:16/9;background:linear-gradient(135deg,#6c2bd9,#ec4899);overflow:hidden}
+.epb-img{display:block;aspect-ratio:16/9;background:#16213e;overflow:hidden}
 .epb-img img{width:100%!important;height:100%!important;object-fit:cover;display:block;transition:transform .4s;max-width:none!important;border-radius:0!important}
 .epb-card:hover .epb-img img{transform:scale(1.05)}
 .epb-noimg{display:grid;place-items:center;height:100%;color:#fff;font-size:48px}
 .epb-body{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
 .epb-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:#6b6480}
-.epb-cat{background:#f3ecff;color:#6c2bd9;border-radius:999px;padding:3px 10px;font-weight:600;font-size:12px}
+.epb-cat{background:#eef1f6;color:#16213e;border-radius:999px;padding:3px 10px;font-weight:600;font-size:12px}
 .epb-title{margin:0!important;font-size:20px!important;line-height:1.35!important;font-weight:700!important}
 .epb-title a{color:#1f1534!important;text-decoration:none!important}
-.epb-title a:hover{color:#6c2bd9!important}
+.epb-title a:hover{color:#16213e!important}
 .epb-excerpt{margin:0!important;color:#4b4560;font-size:15px;line-height:1.6}
-.epb-more{margin-top:auto;align-self:flex-start;display:inline-block;background:linear-gradient(120deg,#6c2bd9,#ec4899);color:#fff!important;text-decoration:none!important;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px}
+.epb-more{margin-top:auto;align-self:flex-start;display:inline-block;background:#16213e;color:#fff!important;text-decoration:none!important;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px}
 .epb-more:hover{filter:brightness(1.08)}
 .epb-rtl .epb-body{direction:rtl;text-align:right}
 .epb-rtl .epb-title,.epb-rtl .epb-title a,.epb-rtl .epb-excerpt,.epb-rtl .epb-more{font-family:"EPE Blog Urdu","Jameel Noori Nastaleeq","Plus Jakarta Sans",sans-serif!important;letter-spacing:0!important}
@@ -34,8 +34,8 @@ function epe_blogs_css() {
 .epb-rtl .epb-excerpt{font-size:18px;line-height:2}
 .epb-rtl .epb-more{align-self:flex-start;font-weight:400;font-size:17px;padding:6px 18px 10px}
 .epb-pages{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 30px}
-.epb-pages a,.epb-pages span{min-width:42px;text-align:center;padding:9px 14px;border-radius:999px;border:1px solid #e9e3f5;color:#6c2bd9;text-decoration:none;font-weight:700;background:#fff}
-.epb-pages .current{background:#6c2bd9;color:#fff;border-color:#6c2bd9}
+.epb-pages a,.epb-pages span{min-width:42px;text-align:center;padding:9px 14px;border-radius:999px;border:1px solid #e6e2d8;color:#16213e;text-decoration:none;font-weight:700;background:#fff}
+.epb-pages .current{background:#16213e;color:#fff;border-color:#16213e}
 .epb-empty{text-align:center;color:#6b6480;padding:30px}
 @media (max-width:767px){.epb-card.epb-rtl .epb-title{font-size:21px!important;line-height:1.75!important}.epb-card.epb-rtl .epb-excerpt{font-size:17px!important;line-height:1.9!important}}
 ';
