@@ -80,4 +80,4 @@ Last updated: 20 December 2026. Claude updates this file after every piece of wo
 - Rozana ek storytelling draft khud banta hai. Owner parh kar khud Publish karti hain.
 
 - [x] 21 Dec owner: pink/purple gradient kahin nahi. Games, LMS (portal, report, live room, blogs list) aur WordPower ke saare pink/purple gradients hata diye; games aur LMS ab Midnight navy (#16213e) + gold (#c9a24a), solid rang. WordPower solid plum (0.3.1). Upload: games 1.3.0, lms 1.10.0, wordpower 0.3.1
-- [ ] 21 Dec owner ne kaha "emojis ki jagah icons jahan ho sakein". Website ke apne UI mein emoji nahi (sirf students ke asli reviews mein, wo nahi chhedne). Games ki 3D pictures vs line icons ka muqabla owner ko bheja (pictures-vs-icons.png); jawab ka intezar. Tabler Icons (MIT) mein 223 mein se sirf 80 words milte hain
+- [x] 21 Dec owner ne kaha "emojis ki jagah icons jahan ho sakein". Website ke apne UI mein emoji nahi (sirf students ke asli reviews mein, wo nahi chhedne). Games ki 3D pictures vs line icons ka muqabla owner ko bheja (pictures-vs-icons.png); owner ka faisla: 3D pictures hi rakhni hain (line icons nahi). Tabler Icons (MIT) mein 223 mein se sirf 80 words milte hain
