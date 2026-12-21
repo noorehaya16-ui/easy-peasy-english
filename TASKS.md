@@ -7,7 +7,7 @@ Last updated: 20 December 2026. Claude updates this file after every piece of wo
 - [ ] Peasy: test page par `[easy_peasy_mascot]`, phir homepage hero mein
 - [ ] **Plugins upload karein** (Plugins → Add New → Upload Plugin). Upload ke baad Claude live site par check karega.
   - [x] easy-peasy-lms **v1.9.0** (15 Dec live) (live: 1.8.2). Is mein 1.8.3 aur 1.8.4 ki sab cheezein (live class room, recordings, library numbering fix) + audit ki theek ki hui cheezein hain. Upload ke baad: LMS > Lessons > Course Updates mein Kids aur Phonics dono ka "Update" dabana hai (kids 9 lessons, phonics 26 lessons badlenge, baqi nahi)
-  - [ ] easy-peasy-lms **v1.9.2** (20 Dec, 1.9.1 ki jagah seedha ye): (1) lesson Edit mein "Unit" dropdown + "New unit name" (quiz aur game bhi saath move), library mein har unit ke neeche "Rename Unit". (2) Trash: teacher jo bhi delete kare (homework, lesson file, feedback file, class recording, phonics sound, lesson) wo Trash mein jata hai. Trash tab sirf admin ko dikhta hai: Restore, Delete Forever, Empty Trash
+  - [ ] easy-peasy-lms **v1.9.3** (21 Dec, 1.9.1 aur 1.9.2 ki jagah seedha ye). 1.9.3 mein naya: live class mein Guest Link (trial class), screen share ke saath awaz, Board (white board + screen par drawing, pen, highlighter, text), Timer, Quick Question, Star, Remove, Full Screen. Pehle ki cheezein: (1) lesson Edit mein "Unit" dropdown + "New unit name" (quiz aur game bhi saath move), library mein har unit ke neeche "Rename Unit". (2) Trash: teacher jo bhi delete kare (homework, lesson file, feedback file, class recording, phonics sound, lesson) wo Trash mein jata hai. Trash tab sirf admin ko dikhta hai: Restore, Delete Forever, Empty Trash
   - [x] easy-peasy-games **v1.2.0** (15 Dec live) (live: 1.1.0)
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
   - [ ] easy-peasy-wordpower **v0.3.0** (0.1.1 aur 0.2.0 ki jagah seedha ye): "My Words" box, Mastered ki wazahat. Real photos wala v0.3.1 aa raha hai
@@ -24,8 +24,9 @@ Last updated: 20 December 2026. Claude updates this file after every piece of wo
 - [ ] 20 Dec owner ka faisla: lesson proper aur bhar poor ho (andar thodi practice), lekin har lesson ke saath alag Games page jis mein usi lesson ke bohat se games (sample mein 7). Bachon ke marks parents ko jayen. Sample artifact update kiya (Kids Games / Adults Games tabs + Report For Parents). Parent Portal mein scorecard pehle se hai; weekly marks email naya kaam hai (owner se poochna)
 - [ ] 20 Dec: Parent Report sample bana (artifact ka "Parent Report" tab): 4 skills (Listening, Reading, Writing, Speaking) marks + pichla mahina, vocabulary (words learned, kaun se kamzor), creative writing (teacher ka 5-point list), speaking aur class habits (teacher), attendance, homework, 3 mahine ki progress, strengths, ghar par practice, agle mahine, teacher ka message. Owner ki approval ke baad LMS mein banana (skills.php par)
 - [ ] Live class room (1.9.0 se live): asli teacher, phones aur mobile data par test (checklist artifact "Live class test checklist", file `live-room-test/index.html`; owner results paste karegi)
-- [ ] Live class room: trial class ke bachay ke liye "guest link" nahi hai (sirf group ke active students join kar sakte hain). Owner se poochna: guest link banayen?
-- [ ] Live class room: screen share mein awaz nahi jati (audio: false). Zaroorat ho to add karna
+- [x] Live class room: guest link (1.9.3)
+- [x] Live class room: screen share ke saath awaz (1.9.3)
+- [ ] Public games (easy-peasy-games): phonics aur chhote bachon ke games mein sounds (sh waghera) aur pictures nahi. 21 Dec owner ne bataya. Audit aur fix karna
 
 ## Mascot (Peasy)
 - [x] 3D Peasy, welcome awaz (Urdu aur English), guided tour, tap karne par bolna, link dabane par chup hona

@@ -42,3 +42,9 @@ Quizzes, learning games, listening activities as separate modules, attendance, a
 
 ## Trash (1.9.2)
 Anything a teacher deletes (homework with submissions, lesson files, feedback files, class recordings, phonics sounds, lessons) goes to the Trash first. Only the admin sees the Trash tab, where items can be restored or deleted forever.
+
+## Live Class Room Additions (1.9.3)
+- Guest links for trial classes: the teacher makes a link for a class date on the class card (Guest Links). The guest opens it, writes a name and joins without an account. It works only on that date and stops when that class ends. Guests get no attendance, no recordings and no portal.
+- Screen share with sound: Chrome asks which tab, window or screen; turn on "Also share tab audio" (or system audio) and the sound goes to every student and into the recording.
+- Board: white board or drawing on top of a shared screen, with pen, highlighter, text, 5 colours, undo and clear. The teacher can let one student draw ("Let draw" on the student's picture).
+- Timer (1 to 10 minutes) shown to everyone, Quick Question (Yes/No, True/False, A B C D or own answers, results with names for the teacher), stars for students, remove a student, full screen.

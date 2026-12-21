@@ -73,6 +73,7 @@ function epe_role_label() {
 
 add_shortcode( 'epe_portal', function () {
 	epe_enqueue();
+	if ( isset( $_GET['epe_guest'] ) ) return '<div class="epe-app alignwide">' . epe_room_guest_page( sanitize_text_field( wp_unslash( $_GET['epe_guest'] ) ) ) . '</div>';
 	if ( ! is_user_logged_in() ) {
 		return '<div class="epe-app alignwide epe-login-wrap">' . epe_login_box() . '</div>';
 	}

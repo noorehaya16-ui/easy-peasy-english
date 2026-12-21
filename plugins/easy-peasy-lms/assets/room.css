@@ -85,3 +85,56 @@
 .epe-room.epe-room .epe-room-tools button { background: rgba(255,255,255,.92); color: #682872; padding: 3px 9px 3px 5px; border-radius: 99px; font-size: 12px; border: 0; }
 .epe-room.epe-room .epe-room-chat button { padding: 8px 12px; border-radius: 10px; background: #682872; color: #fff; border: 0; }
 @media (max-width: 760px) { .epe-room.epe-room button.epe-room-b { min-width: 56px; padding: 7px 6px; font-size: 11px; } }
+.epe-room-gname { display: block; font-weight: 700; margin: 10px 0 4px; color: inherit !important; }
+.epe-room-gname input { display: block; width: 100%; font-size: 16px; padding: 10px 12px; border: 2px solid #eadcec; border-radius: 12px; margin-top: 4px; }
+.epe-room-gnote { font-size: 13px; }
+.epe-guest-link { display: grid; gap: 6px; padding: 10px 0; border-bottom: 1px solid #eadcec; }
+.epe-guest-link input { width: 100%; font-size: 14px; padding: 6px 10px; border: 1px solid #eadcec; border-radius: 8px; }
+
+/* board, highlighter, timer, quick question, stars (1.9.3) */
+.epe-room-boardwrap { margin-bottom: 10px; }
+.epe-room-boardwrap[hidden], .epe-room-btools[hidden], .epe-room-timer[hidden], .epe-room-pop[hidden], .epe-room-qcard[hidden], .epe-room-mystars[hidden], .epe-room-sw[hidden], .epe-room-board video[hidden] { display: none; }
+.epe-room-board { position: relative; aspect-ratio: 16 / 9; background: #2a1a33; border-radius: 14px; overflow: hidden; }
+.epe-room-board video { position: absolute; inset: 0; object-fit: contain; background: #000; }
+.epe-room-bcanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; border-radius: 14px; }
+.epe-room-bcanvas.is-draw { pointer-events: auto; cursor: crosshair; touch-action: none; }
+.epe-room-main .epe-room-spot, .epe-room-main .epe-room-self, .epe-room-main .epe-room-onstage { z-index: 2; }
+.epe-room-btools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: #fff; color: #1f1534; border-radius: 14px; padding: 6px; margin-bottom: 8px; }
+.epe-room-main .epe-room-btools { position: absolute; left: 8px; top: 8px; z-index: 3; margin: 0; max-width: calc(100% - 16px); box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+.epe-room.epe-room .epe-room-btools button { display: inline-flex; align-items: center; gap: 4px; background: #f4ecf6; color: #682872; border: 2px solid transparent; border-radius: 10px; padding: 5px 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+.epe-room.epe-room .epe-room-btools button.is-on { border-color: #682872; background: #fff; }
+.epe-room-btools svg { width: 18px; height: 18px; }
+.epe-room-sw { display: inline-flex; gap: 4px; padding: 0 4px; }
+.epe-room.epe-room .epe-room-sw button { width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #d9c6de; }
+.epe-room.epe-room .epe-room-sw button.is-on { box-shadow: 0 0 0 3px #682872; border-color: #fff; }
+.epe-room-btext { position: absolute; z-index: 4; font: 700 18px Arial, sans-serif; padding: 4px 8px; border: 2px dashed #682872; border-radius: 8px; background: rgba(255,255,255,.95); min-width: 160px; }
+.epe-room-timer { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 4; background: #682872; color: #fff; font-weight: 800; font-size: 18px; padding: 6px 16px; border-radius: 99px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.epe-room-t > .epe-room-timer { top: 18px; }
+.epe-room-timer.is-up { background: #bc3265; animation: epeRecBlink 1s 4; }
+.epe-room-pop { position: absolute; right: 10px; bottom: 84px; width: min(360px, calc(100% - 20px)); background: #fff; color: #1f1534; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.35); padding: 14px; z-index: 6; }
+.epe-room-pop h4, .epe-room-qcard h4 { margin: 0 0 10px; color: #682872; font-size: 17px; }
+.epe-room-pop input { display: block; width: 100%; font-size: 15px; padding: 8px 10px; border: 2px solid #eadcec; border-radius: 10px; margin-bottom: 6px; }
+.epe-room-pre { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.epe-room-poprow { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.epe-room.epe-room .epe-room-pop button { background: #f4ecf6; color: #682872; border: 0; border-radius: 10px; padding: 7px 12px; font-size: 13px; font-weight: 800; cursor: pointer; }
+.epe-room.epe-room .epe-room-pop button.epe-room-go { background: #682872; color: #fff; }
+.epe-room-pres { position: relative; padding: 6px 8px; margin-bottom: 6px; border-radius: 10px; background: #f8f1f9; overflow: hidden; }
+.epe-room-pres i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(188,50,101,.18); }
+.epe-room-pres b, .epe-room-pres span, .epe-room-pres small { position: relative; }
+.epe-room-pres span { float: right; font-weight: 800; color: #bc3265; }
+.epe-room-pres small { display: block; color: #6b5a72; font-size: 12px; }
+.epe-room-pnote { font-size: 13px; color: #6b5a72; margin: 4px 0 0; }
+.epe-room-qcard { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(420px, calc(100% - 20px)); z-index: 4; background: #fff; color: #1f1534; border-radius: 16px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+.epe-room-qopts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.epe-room.epe-room .epe-room-qopts button { position: relative; overflow: hidden; background: #f4ecf6; color: #1f1534; border: 3px solid transparent; border-radius: 12px; padding: 12px 8px; font-size: 16px; font-weight: 800; cursor: pointer; }
+.epe-room.epe-room .epe-room-qopts button.is-mine { border-color: #682872; }
+.epe-room-qopts button.has-res::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); background: rgba(188,50,101,.2); }
+.epe-room-qopts button.has-res::after { content: attr(data-n); position: relative; margin-left: 8px; color: #bc3265; }
+.epe-room-qnote { font-size: 13px; color: #6b5a72; margin: 8px 0 0; }
+.epe-room-mystars { position: absolute; left: 10px; bottom: 10px; z-index: 3; display: flex; align-items: center; gap: 4px; background: #facc15; color: #1f1534; font-weight: 800; padding: 4px 10px; border-radius: 99px; }
+.epe-room-flags b.is-star { background: #facc15; color: #1f1534; display: flex; align-items: center; gap: 2px; font-size: 12px; padding: 2px 6px; }
+.epe-room-tools { flex-direction: row; flex-wrap: wrap; max-width: calc(100% - 12px); }
+.epe-room-t:fullscreen, .epe-room:fullscreen { background: #1c1124; overflow: auto; padding: 10px; }
+.epe-room:fullscreen .epe-room-main { max-height: 84vh; }
+.epe-room.epe-room .epe-room-qhide { position: absolute; top: 8px; right: 8px; background: #f4ecf6; color: #682872; border: 0; border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+.epe-room-t > .epe-room-timer { left: auto; right: 18px; transform: none; }
