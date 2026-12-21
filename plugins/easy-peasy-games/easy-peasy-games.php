@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Easy Peasy Games
  * Description: Public English learning games (quiz, match up, word search, crossword, spin the wheel and more). Add new games from the admin or through the REST API without updating the plugin. Use [epg_game id="123"] or [epg_games].
- * Version:     1.3.0
+ * Version:     1.4.0
  * Author:      Easy Peasy English
  * Text Domain: easy-peasy-games
  * License:     GPLv2 or later
@@ -11,7 +11,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'EPG_VERSION', '1.3.0' );
+define( 'EPG_VERSION', '1.4.0' );
 define( 'EPG_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EPG_URL', plugin_dir_url( __FILE__ ) );
 

@@ -1,4 +1,7 @@
 
+## 1.4.0
+- Colours: baby pink page, royal purple (#5b2a86) buttons and head, white glass cards (backdrop blur), gold and rose accents. Solid colours only, no gradients.
+
 ## 1.3.0: Premium Look, Real Phonics Sounds And 3D Pictures
 - New calm, premium design for every game (brand plum and rose, soft cards, A/B/C/D answer badges, big picture answer cards).
 - The old default violet/pink colours now show as the brand colours.
