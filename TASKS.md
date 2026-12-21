@@ -10,7 +10,7 @@ Last updated: 20 December 2026. Claude updates this file after every piece of wo
   - [ ] easy-peasy-lms **v1.9.3** (21 Dec, 1.9.1 aur 1.9.2 ki jagah seedha ye). 1.9.3 mein naya: live class mein Guest Link (trial class), screen share ke saath awaz, Board (white board + screen par drawing, pen, highlighter, text), Timer, Quick Question, Star, Remove, Full Screen. Pehle ki cheezein: (1) lesson Edit mein "Unit" dropdown + "New unit name" (quiz aur game bhi saath move), library mein har unit ke neeche "Rename Unit". (2) Trash: teacher jo bhi delete kare (homework, lesson file, feedback file, class recording, phonics sound, lesson) wo Trash mein jata hai. Trash tab sirf admin ko dikhta hai: Restore, Delete Forever, Empty Trash
   - [x] easy-peasy-games **v1.2.0** (15 Dec live) (live: 1.1.0)
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
-  - [ ] easy-peasy-wordpower **v0.3.0** (0.1.1 aur 0.2.0 ki jagah seedha ye): "My Words" box, Mastered ki wazahat. Real photos wala v0.3.1 aa raha hai
+  - [ ] easy-peasy-wordpower **v0.3.1** (0.1.1, 0.2.0 aur 0.3.0 ki jagah seedha ye): bachon ke words par real photos, "My Words" box, Mastered ki wazahat
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [ ] Games → Drafts: "Idioms In Pictures 1, 2, 3" trash karein (owner ko tasveerein pasand nahi aayin; media delete ho chuka)
@@ -68,7 +68,10 @@ Last updated: 20 December 2026. Claude updates this file after every piece of wo
 - [ ] 15 Dec: owner ko 3D cartoon pictures bhi pasand nahi aayin. Ab bachon aur baron dono ke liye REAL photos (sirf CC0 / Public Domain; Shutterstock/Pinterest nahi, copyright). Koi aurat/larki nahi. Search background mein dheere chal rahi hai (Openverse rate limit). Photos chun kar v0.3.1 mein lagani hain
 - [ ] Adults ke 249 words ki real photos (CC0 / Public Domain, koi insaan nahi). Pehle 10 ka sample owner ko dikhana hai. Openverse aur Wikimedia ne 15 Dec ko kuch ghanton ke liye rok laga di thi
 - [ ] guava (kids) ki cartoon picture abhi nahi hai
-- [ ] v0.3.0 upload ke baad phone par dobara check karna
+- [x] 21 Dec: v0.3.1 banaya: 3D pictures hata di; bachon ke 30 words par real photos (Wikimedia Commons, CC0/Public Domain, list assets/pics/CREDITS.txt), 1 se 10 numbers ke counting cards, colours ke rang wahi. Jin words ki photo abhi nahi, un par koi picture nahi dikhti
+- [ ] Baqi bachon ke words (body, mango, orange, lemon, guava, kite, teddy, shoes, sweater, cap, house ki cheezen aur 110 naye words) ki photos: Wikimedia rate limit ki wajah se dheere. v0.3.1 live hone ke baad ye Media Library mein upload karke import "img" se lag sakti hain (plugin dobara upload ki zaroorat nahi)
+- [ ] Baron ke words ki photos baad mein (isi Media Library tareeqe se)
+- [ ] v0.3.1 upload ke baad phone par dobara check karna
 - [x] 21 Dec (owner ke kehne par): website par naye words dale: adult batches 3 se 10 (800 words), sab 18 topic packs bhar diye (15 har ek), bachon ke sab 20 stations bhar diye (10 har ek). Ab 1272 adult + 200 kids words. Copy: wordpower-data/
 - [x] 21 Dec: rozana wala WordPower task dobara chala diya (14:13 PKT, 3 batches roz). Kids words ko dobara bhejne se wo station badal leta hai, ye hifazati rule task mein dal diya
 - [ ] Kids map ke baqi worlds (Story City, Explorer Hills, Thinker Island, Master Mountain) mein abhi koi station nahi; naye stations ke liye plugin mein naam dalne honge

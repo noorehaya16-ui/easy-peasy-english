@@ -1,5 +1,5 @@
 === Easy Peasy WordPower ===
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -17,6 +17,9 @@ Word order uses wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq), da
 Meanings, Urdu and examples are written by Easy Peasy English.
 
 == Changelog ==
+= 0.3.1 =
+* Kids pictures are now real photos (Wikimedia Commons, CC0 or Public Domain, see assets/pics/CREDITS.txt) instead of 3D cartoon pictures. Numbers 1 to 10 have new counting cards. Words without a photo yet show no picture.
+
 = 0.3.0 =
 * Pictures: every word can have a picture (word cards, questions, word list). Kids words ship with cartoon pictures (Fluent Emoji 3D, MIT licence, see assets/pics/LICENSE-fluentui-emoji.txt; colour pictures are our own). Other words get a picture with "img" in /epw/v1/import (an https Media Library URL).
 * "My Words" box under every game: Learning, Known and Mastered totals that change and light up after each answer.
