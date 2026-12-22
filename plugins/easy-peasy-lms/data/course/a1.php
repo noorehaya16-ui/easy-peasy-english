@@ -75,6 +75,7 @@ dialog{border:0;padding:8px;background:none;max-width:min(96vw,760px);max-height
 .pan.on{animation:pn .45s cubic-bezier(.3,1.4,.5,1)}@keyframes pn{from{transform:scale(.95)}}.pan.on .sk div,.pan.on .po,.pp.on .ft div{animation:rv .5s cubic-bezier(.3,1.4,.5,1) both}.sk div:nth-child(2),.ft div:nth-child(2n){animation-delay:.07s!important}.sk div:nth-child(3){animation-delay:.14s!important}.sk div:nth-child(4){animation-delay:.21s!important}
 .op .bad{animation:sk .4s}@keyframes sk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}.op .ok{animation:jp .6s}@keyframes jp{40%{transform:translateY(-16px) scale(1.06)}}
 .op .pic{transition:transform .2s}.op .pic:hover img{transform:scale(1.1) rotate(-4deg)}.op .pic img{transition:transform .2s}
+#sp.snd svg{animation:sp .5s ease-in-out infinite alternate}@keyframes sp{to{transform:scale(1.35)}}
 #cf i{animation:cf var(--t) cubic-bezier(.2,.6,.6,1) forwards}@keyframes cf{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
 .ft div,.can div{transition:transform .2s}.ft div:hover,.can div:hover{transform:translateY(-5px)}.pg>img,.eg img{animation:f 5s ease-in-out infinite}.eg img{animation-name:br}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}#cf{display:none}}
@@ -97,7 +98,7 @@ dialog{border:0;padding:8px;background:none;max-width:min(96vw,760px);max-height
 <div class="band facts"><div class="in" id="facts"></div></div>
 <main>
 <section class="band" id="weeks"><div class="in"><h2>What Your Child Learns</h2><p style="margin-top:8px">Tap a week to see its words, skills and poster.</p><div id="wk"></div></div></section>
-<section class="band play" id="try"><div class="in"><h2>Build A Sentence</h2><p style="margin-top:8px">Tap the words in the right order. Remember the capital letter and the full stop.</p><div class="game pg"><div id="game" aria-live="polite"></div><img src="%%A%%art/write.webp" alt=""></div></div></section>
+<section class="band play" id="try"><div class="in"><h2>Build A Sentence</h2><p style="margin-top:8px">Listen, then tap the words in the right order. Remember the capital letter and the full stop.</p><div class="game pg"><div id="game" aria-live="polite"></div><img src="%%A%%art/write.webp" alt=""></div></div></section>
 <section class="band"><div class="in"><h2>By The End Of The Course</h2><div class="can" id="can"></div></div></section>
 <section class="band por" id="portal"><div class="in"><h2>Your Learning Portal</h2><p style="margin-top:8px">Lessons, homework and progress in one place. Parents and students each have their own login.</p>
 <div class="sw" role="tablist"><button role="tab" id="t0" aria-controls="p0" aria-selected="true">For Parents</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false">For Students</button></div>
@@ -164,20 +165,21 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)
 $('pv').onclick=()=>{at--;paint()};$('nx').onclick=()=>{at++;paint()};$('cl').onclick=()=>$('dlg').close();
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};$('dlg').onkeydown=e=>{if(e.key==='ArrowLeft'){at--;paint()}if(e.key==='ArrowRight'){at++;paint()}};
 // mini game
-const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.8;speechSynthesis.speak(u)}catch(e){}};
-const Q=[{"q": "Talk about your family.", "s": "This is my brother.", "y": "Perfect sentence!"}, {"q": "Describe her clothes.", "s": "She has a red cap.", "y": "Well done! Red is an adjective."}, {"q": "Tell us about your day.", "s": "I wake up at seven.", "y": "Great! Now your child can start a journal."}],g=$('game');let n=0,ok=0,first=1,put=[];
+const SND={"brother": "%%A%%game/brother.mp3", "cap": "%%A%%game/cap.mp3", "seven": "%%A%%game/seven.mp3"},gs=new Audio(),say=k=>{if(!SND[k])return;const b=$('sp');gs.pause();gs.src=SND[k];gs.play().then(()=>b&&b.classList.add('snd')).catch(e=>{if(e.name!=='AbortError'){const f=document.querySelector('#game .fb');if(f&&!f.textContent)f.textContent='Sound could not play. Please check your volume and tap Listen again.'}})};
+gs.onended=gs.onpause=()=>{const b=$('sp');if(b)b.classList.remove('snd')};
+const Q=[{"q": "Talk about your family.", "s": "This is my brother.", "l": "brother", "v": "brother", "y": "Perfect sentence!"}, {"q": "Describe her clothes.", "s": "She has a red cap.", "l": "cap", "v": "cap", "y": "Well done! Red is an adjective."}, {"q": "Tell us about your day.", "s": "I wake up at seven.", "l": "seven", "v": "seven", "y": "Great! Now your child can start a journal."}],g=$('game');let n=0,ok=0,first=1,put=[];
 const mix=a=>a.map((x,i)=>[(i*7+3)%a.length,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const stars=()=>`<div class="stars" role="img" aria-label="${ok} of ${Q.length} stars">${map(Q,(_,i)=>star(i<ok?'#ffcf24':'#eee6f2'))}</div>`;
 const party=c=>{const cf=$('cf');cf.innerHTML=map([...Array(c)],(_,i)=>`<i style="left:${(i*37)%100}%;top:-${20+(i*53)%160}px;background:${['#d81e63','#ffcf24','#1677d2','#1f8a3b','#8a3ab9','#ff7a1a'][i%6]};--t:${1.6+(i%7)*.25}s;--x:${(i%9-4)*22}px;--r:${(i%5+2)*190}deg"></i>`);clearTimeout(party.t);party.t=setTimeout(()=>cf.innerHTML='',3600)};
 const done=t=>{if(first)ok++;party(28);document.dispatchEvent(new CustomEvent('peasy',{detail:1}));g.querySelector('.fb').textContent=t;g.querySelector('.stars').outerHTML=stars();g.querySelectorAll('.op button').forEach(b=>b.disabled=1);const b=g.querySelector('.nxt');b.hidden=false;b.focus({preventScroll:true})};
 const no=(b,t)=>{first=0;document.dispatchEvent(new CustomEvent('peasy',{detail:0}));b.classList.add('bad');b.disabled=1;const f=g.querySelector('.fb');f.textContent=t||'Good try. Choose again.'};
 function draw(){first=1;put=[];if(n>=Q.length){party(90);g.innerHTML=`<p class="q">Well Done! You Got ${ok} Of ${Q.length} Stars.</p>${stars()}<div class="row" style="margin-top:20px"><button class="btn b" id="re">Play Again</button><a class="btn" href="%%ENROLL%%">Enroll Now</a></div>`;$('re').onclick=()=>{n=ok=0;draw()};return}
-const q=Q[n];g.innerHTML=`<p class="q">${q.q}</p>${K==='pre'?`<button class="btn b" id="sp" style="margin-bottom:18px">${ic(D.Listening)}Listen</button>`:''}${q.s?'<div class="line" id="ln"></div>':''}<div class="op">${q.pic?map(q.pic,p=>`<button class="pic" data-a="${p}" aria-label="${p}"><img src="${PIC[p]}" alt=""></button>`):map(q.s?mix(q.s.split(' ')):q.o,w=>`<button class="btn ${K==='a1'?'p':'b'}" data-a="${w}">${w}</button>`)}</div><p class="fb"></p>${stars()}<button class="btn g nxt" hidden style="margin-top:18px">${n<Q.length-1?'Next Question':'See My Stars'}</button>`;
-if($('sp'))$('sp').onclick=()=>say(q.q);
+const q=Q[n];g.innerHTML=`<p class="q">${q.q}</p>${q.l?`<button class="btn b" id="sp" style="margin-bottom:18px">${ic(D.Listening)}Listen</button>`:''}${q.s?'<div class="line" id="ln"></div>':''}<div class="op">${q.pic?map(q.pic,p=>`<button class="pic" data-a="${p}" aria-label="${p}"><img src="${PIC[p]}" alt=""></button>`):map(q.s?mix(q.s.split(' ')):q.o,w=>`<button class="btn ${K==='a1'?'p':'b'}" data-a="${w}">${w}</button>`)}</div><p class="fb"></p>${stars()}<button class="btn g nxt" hidden style="margin-top:18px">${n<Q.length-1?'Next Question':'See My Stars'}</button>`;
+if($('sp'))$('sp').onclick=()=>say(q.l);
 g.querySelector('.nxt').onclick=()=>{n++;draw()};
 g.querySelectorAll('.op button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
-if(q.s){const w=q.s.split(' ');if(a===w[put.length]){put.push(a);b.style.visibility='hidden';b.disabled=1;$('ln').innerHTML=map(put,x=>`<span>${x}</span>`);if(put.length===w.length){say(q.s);done(q.y)}}else{first=0;g.querySelector('.fb').textContent='Good try. Which word comes next?'}}
-else if(a===q.a){b.classList.add('ok');if(q.pic)say(a);done(q.y)}else no(b,q.n)})}
+if(q.s){const w=q.s.split(' ');if(a===w[put.length]){put.push(a);b.style.visibility='hidden';b.disabled=1;$('ln').innerHTML=map(put,x=>`<span>${x}</span>`);if(put.length===w.length){done(q.y);say(q.v)}}else{first=0;g.querySelector('.fb').textContent='Good try. Which word comes next?'}}
+else if(a===q.a){b.classList.add('ok');done(q.y);say(q.v)}else{no(b,q.n);if(q.pic)say(a)}})}
 draw();
 // Peasy's script for the course pages, in Roman Urdu. Change the words here, then run build.py.
 // [id, what to point at (CSS selector), words, element to press first]
@@ -200,7 +202,7 @@ a1:{hero:'Assalam o Alaikum! Main Peasy hoon. Chaliye, main aap ko A1 course dik
   'Hafta 3 aur 4: nouns, verbs aur adjectives, games ke saath. Body parts, kapray aur opposites bhi. Hafta 4 ke aakhir mein mid-term assessment hoti hai.',
   'Hafta 5 aur 6: mera din, hafte ke din aur waqt. Bacha What, Where aur Who se sawal poochta hai, aur apna journal likhna shuru karta hai.',
   'Hafta 7 aur 8: jaghon ke naam aur mausam. Bacha apni poori kahani likhta hai aur sab ke saamne sunata hai. Phir final assessment.'],
- game:'Yahan lafzon ko sahi order mein tap karein, aur jumla banayen. Capital letter se shuru, full stop par khatam.',
+ game:'Listen dabayen, phir lafzon ko sahi order mein tap karein, aur jumla banayen. Capital letter se shuru, full stop par khatam.',
  can:['Listening: bacha ghar, family aur rozana ki aasaan baatein samajhta hai.','Speaking: bacha apni family ka taaruf karwata hai, aur aasaan sawal poochta aur jawab deta hai.','Reading: bacha chhote jumle aur aasaan kahaniyan parhta hai, tasveeron ki madad se.','Writing: bacha chhote jumle aur ek aasaan kahani likhta hai.'],
  upd:'Parents ko har hafte bachay ki feedback milti hai.',s4:'Learning Through Play: class mein games, activities aur asal practice hoti hai.'},
 a2:{hero:'Assalam o Alaikum! Main Peasy hoon. Chaliye, main aap ko A2 course dikhati hoon. Ye 10 se 13 saal ke bachon ke liye hai.',

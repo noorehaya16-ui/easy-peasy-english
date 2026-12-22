@@ -18,21 +18,21 @@ P={
  scene=lambda:im('pre-hero','width:60%;left:16%;bottom:0','k')+im('lion','width:23%;right:0;bottom:4%','wg')+im('kite','width:15%;right:7%;top:3%','f')+im('ball','width:16%;left:-2%;bottom:5%','bo')+'<div class="bub" style="left:2%;top:0">Hello! Let&rsquo;s play.</div>',
  gt='Try A Mini Game',gp='Let your child listen, look and tap the right picture.',gimg='jump',simg='girl',eimg='pre-hero',
  cols=[['#c9184a','#7f0c2c'],['#1f8a3b','#125a25'],['#6a35c9','#40198a'],['#1677d2','#0b4a8a'],['#d24a00','#8a3000'],['#8a2a9b','#561362']],
- game=[dict(q='Where is the cat?',a='cat',pic=['dog','cat','ball','lion'],y='Yes! This is a cat.'),dict(q='Find the ball.',a='ball',pic=['kite','lion','ball','dog'],y='Yes! It is a ball.'),dict(q='Which one is the lion?',a='lion',pic=['cat','dog','kite','lion'],y='Great! That is the lion.')],
+ game=[dict(q='Where is the cat?',l='where-cat',v='yes-cat',a='cat',pic=['dog','cat','ball','lion'],y='Yes! This is a cat.'),dict(q='Find the ball.',l='find-ball',v='yes-ball',a='ball',pic=['kite','lion','ball','dog'],y='Yes! It is a ball.'),dict(q='Which one is the lion?',l='which-lion',v='yes-lion',a='lion',pic=['cat','dog','kite','lion'],y='Great! That is the lion.')],
  faq=[['Is Phonics A Separate Course?','No. Phonics is taught inside Pre A1: letter sounds first, then blends and digraphs.'],['What Happens At The End?','Your child gives a 30-second Show And Tell: name, age and something they like.']]),
 'a1':dict(pdf='A1_6-9',name='A1',age='Ages 6 To 9',title='A1 course outline',h1='From Words To Whole Sentences',
  lead='A 2-month course that builds speaking, reading, writing and grammar through stories, games and projects.',
  scene=lambda:im('a1-hero','width:92%;left:4%;bottom:0','k')+im('abc','width:21%;right:3%;top:2%','f')+'<div class="bub" style="left:6%;top:4%">This is my story!</div>',
- gt='Build A Sentence',gp='Tap the words in the right order. Remember the capital letter and the full stop.',gimg='write',simg='girl',eimg='party',
+ gt='Build A Sentence',gp='Listen, then tap the words in the right order. Remember the capital letter and the full stop.',gimg='write',simg='girl',eimg='party',
  cols=[['#1677d2','#0b4a8a'],['#6a35c9','#40198a'],['#1f8a3b','#125a25'],['#d81e63','#96103f']],
- game=[dict(q='Talk about your family.',s='This is my brother.',y='Perfect sentence!'),dict(q='Describe her clothes.',s='She has a red cap.',y='Well done! Red is an adjective.'),dict(q='Tell us about your day.',s='I wake up at seven.',y='Great! Now your child can start a journal.')],
+ game=[dict(q='Talk about your family.',s='This is my brother.',l='brother',v='brother',y='Perfect sentence!'),dict(q='Describe her clothes.',s='She has a red cap.',l='cap',v='cap',y='Well done! Red is an adjective.'),dict(q='Tell us about your day.',s='I wake up at seven.',l='seven',v='seven',y='Great! Now your child can start a journal.')],
  faq=[['How Long Is Each Class?','60 minutes, 4 days a week, Monday to Thursday, for 2 months.'],['How Is Progress Checked?','There is a mid-term assessment at the end of Week 4 and a final assessment at the end of Week 8.']]),
 'a2':dict(pdf='A2_10-13',name='A2',age='Ages 10 To 13',title='A2 course outline',h1='Speak Up, Write Well, Shine',
  lead='An 8-week fluency course with tenses, idioms, debates, essays and a one-minute speech on camera.',
  scene=lambda:im('star','left:12%;bottom:12%;object-position:50% 12%;'+frame,'k')+im('rocket','width:31%;right:-2%;top:0','rk')+'<div class="bub" style="left:-2%;top:3%">I can do it!</div>',
  gt='Take The Tense Challenge',gp='Choose the verb that fits the time in each sentence.',gimg='rocket',simg='desk',eimg='cert',
  cols=[['#0f5a3a','#07341f'],['#6a35c9','#40198a'],['#1677d2','#0b4a8a'],['#d24a00','#8a3000']],
- game=[dict(q='Yesterday, we ____ to the park.',o=['go','went','will go'],a='went',y='Correct! Yesterday needs the past tense.',n='Look at the word yesterday, then try again.'),dict(q='Look! She ____ a story now.',o=['is writing','wrote','writes'],a='is writing',y='Correct! Now needs the present continuous.',n='Look at the word now, then try again.'),dict(q='Tomorrow, they ____ a speech.',o=['gave','give','will give'],a='will give',y='Correct! Tomorrow talks about the future.',n='Look at the word tomorrow, then try again.')],
+ game=[dict(q='Yesterday, we ____ to the park.',o=['go','went','will go'],a='went',v='went',y='Correct! Yesterday needs the past tense.',n='Look at the word yesterday, then try again.'),dict(q='Look! She ____ a story now.',o=['is writing','wrote','writes'],a='is writing',v='writing',y='Correct! Now needs the present continuous.',n='Look at the word now, then try again.'),dict(q='Tomorrow, they ____ a speech.',o=['gave','give','will give'],a='will give',v='give',y='Correct! Tomorrow talks about the future.',n='Look at the word tomorrow, then try again.')],
  faq=[['How Is Progress Checked?','Speaking and writing are reviewed in Week 4 and Week 8, with 1-to-1 written feedback.'],['What Is The Final Project?','A 1-minute video speech and a mini class newsletter with short articles.']])}
 CL='<svg class="cl" style="--y:%s;--w:%dpx;--t:%ds;--d:-%ds" viewBox="0 0 100 50" aria-hidden="true"><path fill="currentColor" d="M22 48a17 17 0 0 1 0-33 24 24 0 0 1 45-3 18 18 0 0 1 12 36z"/></svg>'
 TW='<svg class="tw" style="left:%d%%;top:%d%%;width:%dpx;--d:-%.1fs" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.6 7.400L22 12l-7.400 2.600L12 22l-2.600-7.400L2 12l7.400-2.600z"/></svg>'
@@ -63,8 +63,10 @@ for k,p in P.items():
     for n,f in enumerate(sorted(glob.glob(f'{d}/{k}-*.png')),1):
         i=Image.open(f).convert('RGB');imgs.append(emit(f'posters/{k}-{n:02d}.webp',webp(i.crop(tuple(int(v*i.width/952) for v in (131,131,R,1137))),74),'image/webp'))
     voice={os.path.basename(f)[:-4]:emit(f'voice/{k}/{os.path.basename(f)}',rd(f),'audio/mpeg') for f in glob.glob(f'{H}/voice/{k}/*.mp3')}
+    keys={q.get(x) for q in p['game'] for x in ('l','v')}|{x for q in p['game'] for x in q.get('pic',[])}
+    sounds={x:emit(f'game/{x}.mp3',rd(f'{H}/game-audio/{x}.mp3'),'audio/mpeg') for x in sorted(filter(None,keys))}
     v={x:p[x] for x in ('name','age','title','h1','lead','gt','gp')}
-    v.update(lv=k,tb='p' if k=='a1' else 'y',sky=SKY(k),logo=logo,head=HEAD,script=SCRIPT,guide=f'window.EPE_VOICE={json.dumps(voice)};\n'+GUIDE,peasy=art('peasy'),
+    v.update(lv=k,sounds=json.dumps(sounds),tb='p' if k=='a1' else 'y',sky=SKY(k),logo=logo,head=HEAD,script=SCRIPT,guide=f'window.EPE_VOICE={json.dumps(voice)};\n'+GUIDE,peasy=art('peasy'),
      three='%%A%%three.min.js' if PL else 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
      home='%%HOME%%' if PL else 'https://easypeasyeng.net/',enroll='%%ENROLL%%' if PL else 'https://easypeasyeng.net/enroll/',login='%%LOGIN%%' if PL else 'https://easypeasyeng.net/lms-login/',
      levels=LV,scene=p['scene'](),mum=art('mum'),simg=art(p['simg']),eimg=art(p['eimg']),gimg=art(p['gimg']),imgs=json.dumps(imgs),cols=json.dumps(p['cols']),game=json.dumps(p['game']),faq=json.dumps(p['faq']),

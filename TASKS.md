@@ -17,10 +17,10 @@ Last updated: 22 December 2026. Claude updates this file after every piece of wo
 ## Course Outlines (Kids)
 - [x] 22 Dec: Pre A1, A1, A2 ki PDFs (content/course-outlines/*_INTERNATIONAL.pdf): content alag alag, har ek mein International Level Guide page, artwork owner ka apna
 - [x] 22 Dec: Har level ka alag parents page (content/course-page/pre-a1.html, a1.html, a2.html; claude.ai artifacts bhi): glass buttons, animations, mini game, LMS ke faide. Banane ka tareeqa: python3 content/course-page/build.py
-- [x] 22 Dec: LMS **v1.10.0**: /pre-a1-course/, /a1-course/, /a2-course/ pages plugin ke andar. Peasy side par khari ho kar har cheez samjhati hai (Roman Urdu captions), kisi cheez par tap karo to usi ke baare mein. Script: content/course-page/script.js
+- [x] 22 Dec: LMS **v1.10.1** (game ki awaz asli MP3, Kokoro): /pre-a1-course/, /a1-course/, /a2-course/ pages plugin ke andar. Peasy side par khari ho kar har cheez samjhati hai (Roman Urdu captions), kisi cheez par tap karo to usi ke baare mein. Script: content/course-page/script.js
 - [x] 22 Dec: Mascot **v0.3.1**: Take a Tour par Pre A1, A1, A2 ke "View Course" naye pages kholte hain
 - [x] 22 Dec: "online or in-person" teeno PDFs mein "live and online" kiya (classes sirf online hain)
-- [ ] Owner: easy-peasy-lms v1.10.0 aur easy-peasy-mascot v0.3.1 upload karein (pehle LMS). Phir Claude live check karega
+- [ ] Owner: easy-peasy-lms v1.10.1 aur easy-peasy-mascot v0.3.1 upload karein (pehle LMS). Phir Claude live check karega
 - [ ] 11 January ke baad: owner script manzoor karein, phir Monika ki awaz mein lines banani hain (content/course-page/voice/<pre|a1|a2>/<line id>.mp3, phir build.py aur build.py plugin). Jo lines teeno pages mein same hain wo ek hi dafa banayen, phir copy; is tarah free 10,000 credits mein aa sakta hai (pehle estimate_only)
 
 ## Mascot (Peasy)

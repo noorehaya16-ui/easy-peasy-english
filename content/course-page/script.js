@@ -19,7 +19,7 @@ a1:{hero:'Assalam o Alaikum! Main Peasy hoon. Chaliye, main aap ko A1 course dik
   'Hafta 3 aur 4: nouns, verbs aur adjectives, games ke saath. Body parts, kapray aur opposites bhi. Hafta 4 ke aakhir mein mid-term assessment hoti hai.',
   'Hafta 5 aur 6: mera din, hafte ke din aur waqt. Bacha What, Where aur Who se sawal poochta hai, aur apna journal likhna shuru karta hai.',
   'Hafta 7 aur 8: jaghon ke naam aur mausam. Bacha apni poori kahani likhta hai aur sab ke saamne sunata hai. Phir final assessment.'],
- game:'Yahan lafzon ko sahi order mein tap karein, aur jumla banayen. Capital letter se shuru, full stop par khatam.',
+ game:'Listen dabayen, phir lafzon ko sahi order mein tap karein, aur jumla banayen. Capital letter se shuru, full stop par khatam.',
  can:['Listening: bacha ghar, family aur rozana ki aasaan baatein samajhta hai.','Speaking: bacha apni family ka taaruf karwata hai, aur aasaan sawal poochta aur jawab deta hai.','Reading: bacha chhote jumle aur aasaan kahaniyan parhta hai, tasveeron ki madad se.','Writing: bacha chhote jumle aur ek aasaan kahani likhta hai.'],
  upd:'Parents ko har hafte bachay ki feedback milti hai.',s4:'Learning Through Play: class mein games, activities aur asal practice hoti hai.'},
 a2:{hero:'Assalam o Alaikum! Main Peasy hoon. Chaliye, main aap ko A2 course dikhati hoon. Ye 10 se 13 saal ke bachon ke liye hai.',
