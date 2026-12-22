@@ -3,6 +3,14 @@
 Last updated: 20 December 2026. Claude updates this file after every piece of work.
 
 
+
+## 22 Dec (Evening)
+- Live now: LMS 1.11.0, Games 1.4.0, WordPower 0.3.2, Mascot 0.3.0.
+- LMS 1.11.1 zip sent (phone layout fixes in lesson games and word cards). Not uploaded yet.
+- `docs/portal-manual/Portal-Benefits-Guide.pdf`: 15 features with benefits for students and parents.
+- Can be done now that 1.11 is live: push the 3 sample lessons (`--dry` first), `tools/push-games-v13.py`, then lesson batches.
+- One teacher saw ERR_SSL_PROTOCOL_ERROR on a Windows PC; the site answered normally from here. Waiting to hear if mobile data works for that teacher.
+
 ## 22 Dec: Clay Design, Fonts And Guides
 - LMS 1.11.0 (not uploaded yet, live is 1.10.0): baby pink clay design, portal font switch (6 fonts, default Nunito; owner still has to choose), phone scorecard fix. New zip sent.
 - Roman Urdu guides for WhatsApp: `docs/portal-manual/Student-Portal-Guide.pdf` and `Parent-Portal-Guide.pdf` (builder `build.py`, sample accounts only). Send to families only after 1.11.0 is live. If the owner picks another font, retake the screenshots.

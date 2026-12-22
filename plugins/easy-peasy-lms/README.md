@@ -1,5 +1,8 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.11.1
+- Phones: picture buttons, story lines, the microphone button and word cards in lessons no longer get cut or squashed. Tracing letters are pink.
+
 ## 1.11.0
 - **Baby pink clay design (claymorphism):** soft puffy cards, buttons and tiles in solid baby pink, white and royal purple for every role. No yellow or violet left in the games.
 - **Learning Portal font:** WordPress admin → Easy Peasy LMS → Website font. Six fonts to choose from (Nunito, Quicksand, Fredoka, Baloo 2, Poppins, Lexend); files are inside the plugin.

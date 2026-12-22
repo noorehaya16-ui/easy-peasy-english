@@ -1221,6 +1221,17 @@ body .epe-app .epe-sc-score { flex-wrap: nowrap; min-width: 0; }
 body .epe-app .epe-pq.is-right .epe-pq-opt.is-sel, body .epe-app .epe-pq .epe-pq-opt.is-answer { color: #14653a !important; border: 2px solid #2f9e5f !important; }
 body .epe-app .epe-pq.is-wrong .epe-pq-opt.is-sel { color: #a3281c !important; border: 2px solid #d9584a !important; }
 
+/* 1.11.1: the site theme gives every button "display: inline-block; white-space: nowrap", which broke picture buttons, story lines and word cards on phones */
+body .epe-app button.epg-pic, body .epe-app button.epg-story, body .epe-app button.epg-opt, body .epe-app button.epg-tile, body .epe-app button.epg-mem, body .epe-app button.epe-wordcard { white-space: normal !important; min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+body .epe-app button.epg-pic { display: flex !important; flex-direction: column; align-items: center; justify-content: center; }
+body .epe-app .epg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body .epe-app .epg-grid.epg-grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body .epe-app button.epg-story { display: block !important; width: 100%; text-align: left; line-height: 1.4 !important; }
+body .epe-app button.epg-mem { padding: 6px !important; }
+body .epe-app button.epg-mic, body .epe-app button.epg-mic:hover, body .epe-app button.epg-mic:focus { display: grid !important; place-items: center; width: 96px !important; height: 96px !important; min-width: 96px; padding: 0 !important; border-radius: 50% !important; }
+body .epe-app button.epe-wordcard { display: flex !important; flex-direction: column; align-items: center; justify-content: center; padding: 14px 8px !important; }
+body .epe-app button.epe-wordcard .epe-urdu { display: block; line-height: 1.9; text-align: center; }
+
 /* ==== Theme Guard (generated): the Elementor theme paints every button purple on hover and focus; these keep our own button colours ==== */
 body .epe-app .epe-tile,
 body .epe-app .epe-tile:hover,

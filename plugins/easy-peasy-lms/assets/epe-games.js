@@ -484,7 +484,7 @@ Player.prototype.trace = function (g, idx) {
     var mask = document.createElement('canvas'); mask.width = mask.height = size * 2; var m = mask.getContext('2d');
     var font = (L.length > 1 ? Math.min(300, Math.floor(900 / L.length)) : 400) + 'px "Baloo 2", "Comic Sans MS", system-ui, sans-serif';
     var paintGuide = function () { x.clearRect(0, 0, size * 2, size * 2); x.font = font; x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.fillStyle = '#FFF1B8'; x.fillText(L, size, size * 1.05); x.setLineDash([14, 14]); x.lineWidth = 6; x.strokeStyle = '#E0A800'; x.strokeText(L, size, size * 1.05); x.setLineDash([]); };
+      x.fillStyle = '#FBDCE7'; x.fillText(L, size, size * 1.05); x.setLineDash([14, 14]); x.lineWidth = 6; x.strokeStyle = '#B8355F'; x.strokeText(L, size, size * 1.05); x.setLineDash([]); };
     m.font = font; m.textAlign = 'center'; m.textBaseline = 'middle'; m.fillStyle = '#000'; m.fillText(L, size, size * 1.05);
     var md = m.getImageData(0, 0, size * 2, size * 2).data, inside = 0; for (var p = 3; p < md.length; p += 16) if (md[p] > 100) inside++;
     paintGuide();
