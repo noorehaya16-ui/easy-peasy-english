@@ -55,6 +55,7 @@ function fill(t, b) {
 	var m = b.meta, p = m.plan || {}, pro = PRO[p.pro] ? p.pro : 'he', P = PRO[pro], me = pro === 'I' || pro === 'we', gap = '____';
 	var name = me ? pro : p.hero || gap, place = (p.place || '').trim(), many = /[^su]s$/i.test((p.topic || '').trim());
 	var one = { him: P[1], his: P[2], himself: P[3], kind: article(p.kind) || gap, 'in place': place ? (PREP.test(place) ? place : 'in ' + place) : 'in ' + gap, place: place.replace(/^(in|on|at|under|inside|near|behind|by|beside)\s+/i, '') || gap, object: article(p.object) || gap, want: p.want || gap, problem: p.problem || gap, lesson: p.lesson || gap, topic: p.topic || m.topic || gap, reader: p.reader || gap, goal: p.goal || gap };
+	if (me) t = t.replace(/((?:want|about|This is) )\{hero\}/g, '$1' + P[1]).replace(/, \{hero\}(?=[,!])/g, ', ' + (p.hero || 'my friend'));
 	return t.replace(/\{([A-Za-z]+)(?: ([a-z]+|_+))?\}/g, function (a, k, v) {
 		var c = /^[A-Z]/.test(k) && k !== 'I', q = k.toLowerCase(), r;
 		if (q === 'in' && v === 'place') r = one['in place']; else if (one[q] != null) r = one[q] + (v ? ' ' + (q === 'topic' && v === 'is' && many ? 'are' : v) : '');

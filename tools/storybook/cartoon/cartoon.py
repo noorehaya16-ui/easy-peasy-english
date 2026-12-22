@@ -371,7 +371,7 @@ def build(name, pose):
         cm = cloth('#c9322f')
         def cape(p):
             z = p[..., 2]; t = np.clip((.86 - z) / .7, 0, 1); w = .1 + t * .17; yy = .075 + t * .13 + .016 * t * np.sin(p[..., 0] * 42) + t * t * (.12 if pose == 'run' else 0)
-            return smax(smax(np.abs(p[..., 1] - yy) - .007, np.abs(p[..., 0]) - w, .01), np.maximum(z - .865, .14 - z), .01)
+            d = smax(smax(np.abs(p[..., 1] - yy) - .007, np.abs(p[..., 0]) - w, .01), np.maximum(z - .865, .14 - z), .01); return smax(d, .4 - z, .01) if sit else d
         mesh('cape', cape, (-.34, 0, .1), (.34, .4, .92), .005, cm, Bd)
         wire([(-.1, .07, .86), (-.085, -.04, .865), (0, -.075, .84), (.085, -.04, .865), (.1, .07, .86)], .014, cm, Bd)
         def star(p):
