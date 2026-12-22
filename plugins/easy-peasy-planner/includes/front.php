@@ -18,7 +18,7 @@ add_shortcode( 'easy_peasy_planner', function ( $atts ) {
 	wp_register_script( 'epp-chars', EPP_URL . 'assets/characters.js', array(), EPP_VERSION, true );
 	wp_enqueue_script( 'epp', EPP_URL . 'assets/planner.js', array( 'epp-chars' ), EPP_VERSION, true );
 	wp_add_inline_script( 'epp', 'window.EPP_CFG=' . wp_json_encode( $cfg ) . ';', 'before' );
-	return '<div id="epp-app" class="epp epp-' . esc_attr( $t ) . ' epp-glass' . '" data-type="' . esc_attr( $t ) . '"><noscript>Please turn on JavaScript to use the planner.</noscript></div>';
+	return '<div id="epp-app" class="epp epp-' . esc_attr( $t ) . ' epp-glass' . '" data-theme="babypink" data-tone="light" data-type="' . esc_attr( $t ) . '"><noscript>Please turn on JavaScript to use the planner.</noscript></div>';
 } );
 
 /** Urdu text uses the website's own Jameel Noori Nastaleeq file (Media Library, Elementor custom font), found once and remembered. */
@@ -52,7 +52,7 @@ add_action( 'wp_head', function () {
 	if ( ! is_singular() ) return;
 	global $post; if ( ! $post || ! has_shortcode( $post->post_content, 'easy_peasy_planner' ) ) return;
 	$t = preg_match( '/type="kids"/', $post->post_content ) ? 'kids' : 'adults';
-	echo '<link rel="manifest" href="' . esc_url( home_url( '/?epp_manifest=' . $t ) ) . '">' . "\n" . '<meta name="theme-color" content="#682872">' . "\n" . '<meta name="apple-mobile-web-app-capable" content="yes">' . "\n" . '<meta name="apple-mobile-web-app-title" content="' . ( $t === 'kids' ? 'EP Kids Planner' : 'EP Planner' ) . '">' . "\n" . '<link rel="apple-touch-icon" href="' . esc_url( EPP_URL . 'assets/icon-192.png' ) . '">' . "\n";
+	echo '<link rel="manifest" href="' . esc_url( home_url( '/?epp_manifest=' . $t ) ) . '">' . "\n" . '<meta name="theme-color" content="#ffd3e4">' . "\n" . '<meta name="apple-mobile-web-app-capable" content="yes">' . "\n" . '<meta name="apple-mobile-web-app-title" content="' . ( $t === 'kids' ? 'EP Kids Planner' : 'EP Planner' ) . '">' . "\n" . '<link rel="apple-touch-icon" href="' . esc_url( EPP_URL . 'assets/icon-192.png' ) . '">' . "\n";
 } );
 
 add_action( 'template_redirect', function () {
@@ -63,7 +63,7 @@ add_action( 'template_redirect', function () {
 		echo wp_json_encode( array(
 			'name' => $t === 'kids' ? 'Easy Peasy English Planner For Kids' : 'Easy Peasy English Planner', 'short_name' => $t === 'kids' ? 'EP Kids' : 'EP Planner',
 			'start_url' => add_query_arg( 'pwa', '1', $url ), 'scope' => $scope, 'display' => 'standalone', 'orientation' => 'portrait',
-			'background_color' => '#fbf7fc', 'theme_color' => '#682872', 'description' => 'Your English planner: fill it in daily and watch your progress grow.',
+			'background_color' => '#ffe3ee', 'theme_color' => '#ffd3e4', 'description' => 'Your English planner: fill it in daily and watch your progress grow.',
 			'icons' => array(
 				array( 'src' => EPP_URL . 'assets/icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any' ),
 				array( 'src' => EPP_URL . 'assets/icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any' ),

@@ -1034,7 +1034,7 @@ function countUp() {
   if (animKey() === 'off' || (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) return;
   $$('.dkpi b').forEach(function (el) { var v = el.textContent, n = +v, t0 = 0; if (!/^\d+$/.test(v) || n < 2) return; requestAnimationFrame(function f(ts) { t0 = t0 || ts; var p = Math.min(1, (ts - t0) / 900); el.textContent = p < 1 ? Math.round(n * (1 - Math.pow(1 - p, 3))) : v; if (p < 1) requestAnimationFrame(f); }); });
 }
-function themeKey() { var t = S.profile.theme; return THL().some(function (x) { return x[0] === t; }) ? t : (KIDS ? 'candy' : 'brand'); }
+function themeKey() { var t = S.profile.theme; return THL().some(function (x) { return x[0] === t; }) ? t : 'babypink'; }
 function themeSwatches() {
   function row(l) { return '<div class="epp-colors">' + l.map(function (t) { return '<button type="button" style="background:linear-gradient(145deg,' + t[2][0] + ',' + t[2][1] + ')" class="' + (themeKey() === t[0] ? 'on' : '') + '" data-act="theme" data-v="' + t[0] + '" aria-label="' + t[1] + '" title="' + t[1] + '"></button>'; }).join('') + '</div>'; }
   return '<p class="thg">Soft Pastel Glass</p>' + row(LTHEMES) + '<p class="thg">Bright Glass</p>' + row(KIDS ? KTHEMES : THEMES) + '<p class="epp-muted thn">' + esc(THL().filter(function (t) { return t[0] === themeKey(); })[0][1]) + '</p>';
