@@ -295,7 +295,8 @@ function epe_target_label( $type, $id ) {
 
 /** Progress summary used by teacher, parent and admin views. */
 function epe_student_summary( $sid ) {
-	$released  = epe_student_available_lessons( $sid );
+	// Count real lessons only: quizzes and games that come with a lesson are scored in the scorecard.
+	$released  = array_values( array_filter( epe_student_available_lessons( $sid ), function ( $l ) { return ! epe_is_activity( $l ); } ) );
 	$done      = epe_completed_lesson_ids( $sid );
 	$rel_ids   = array_map( function ( $l ) { return (int) $l->id; }, $released );
 	$completed = count( array_intersect( $rel_ids, $done ) );

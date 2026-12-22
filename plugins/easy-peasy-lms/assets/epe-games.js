@@ -249,7 +249,7 @@ Player.prototype.render = function () {
     card.insertBefore(el('p', { className: 'epg-stepno', textContent: 'Game ' + (i + 1) + ' of ' + n }), card.firstChild);
     var last = i === n - 1;
     card.append(el('div', { className: 'epg-nav' },
-      i > 0 ? el('button', { type: 'button', className: 'epg-btn', textContent: '◀ Back', onclick: function () { show(i - 1, true); } }) : el('span'),
+      i > 0 ? el('button', { type: 'button', className: 'epg-btn', textContent: 'Back', onclick: function () { show(i - 1, true); } }) : el('span'),
       last ? el('p', { className: 'epg-alldone', textContent: '🎉 Last game! When you finish, tap “I finished this lesson”.' })
            : el('button', { type: 'button', className: 'epg-btn epg-next', textContent: 'Next game ▶', onclick: function () { self.markDone(i); show(i + 1, true); } })));
     var chip = el('button', { type: 'button', className: 'epg-chip', textContent: String(i + 1), title: g.title || '', onclick: function () { show(i, true); } });
@@ -269,7 +269,7 @@ Player.prototype.flashcards = function (g) {
       el('div', { className: 'epg-row' }, el('strong', { className: 'epg-word', textContent: c.word })),
       c.urdu ? el('div', { className: 'epg-row' }, el('span', { className: 'epe-urdu', textContent: c.urdu })) : null,
       el('div', { className: 'epg-row' },
-        el('button', { type: 'button', className: 'epg-btn', textContent: '◀', onclick: function () { i = (i - 1 + cards.length) % cards.length; draw(true); } }),
+        el('button', { type: 'button', className: 'epg-btn', textContent: '‹', 'aria-label': 'Previous', onclick: function () { i = (i - 1 + cards.length) % cards.length; draw(true); } }),
         el('button', { type: 'button', className: 'epg-btn', textContent: '🔊 Listen', onclick: function () { say(c.audio_text || c.word); } }),
         el('button', { type: 'button', className: 'epg-btn', textContent: '▶', onclick: function () { i = (i + 1) % cards.length; draw(true); } })),
       el('p', { className: 'epg-hint', textContent: (i + 1) + ' / ' + cards.length }));

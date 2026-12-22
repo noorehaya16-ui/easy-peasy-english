@@ -638,17 +638,17 @@ body .epg-blendrow button.epg-tile.now { transform: scale(1.18); box-shadow: 0 0
 .epe-sec-body strong { color: #1f1534; }
 .epe-sec-intro { padding: 0; } .epe-sec-intro .epe-sec-body { padding: 18px 22px; }
 .epe-sec-goal { --sc: #5b2a86; --sb: #f4effe; } .epe-sec-goal .epe-sec-body { font-size: 18px; font-weight: 600; color: #3b2a63; }
-.epe-sec-warm { --sc: #f97316; --sb: #fff4ec; }
-.epe-sec-words, .epe-sec-phrases { --sc: #0ea5e9; --sb: #ecf8fe; }
-.epe-sec-learn { --sc: #eab308; --sb: #fefae8; }
+.epe-sec-warm { --sc: #c2410c; --sb: #fff4ec; }
+.epe-sec-words, .epe-sec-phrases { --sc: #0369a1; --sb: #ecf8fe; }
+.epe-sec-learn { --sc: #a16207; --sb: #fefae8; }
 .epe-sec-dialogue, .epe-sec-listen { --sc: #b8355f; --sb: #fdf0f7; }
 .epe-sec-story { --sc: #5b2a86; --sb: #f5f1ff; }
-.epe-sec-practice { --sc: #10b981; --sb: #ecfbf5; }
-.epe-sec-speak { --sc: #e11d48; --sb: #fdeef1; }
-.epe-sec-task, .epe-sec-discuss { --sc: #6366f1; --sb: #eff0fe; }
-.epe-sec-mistake { --sc: #ef4444; --sb: #fef0f0; }
-.epe-sec-homework { --sc: #14b8a6; --sb: #ebfaf8; }
-.epe-sec-answers { --sc: #64748b; --sb: #f4f6f8; }
+.epe-sec-practice { --sc: #047857; --sb: #ecfbf5; }
+.epe-sec-speak { --sc: #be123c; --sb: #fdeef1; }
+.epe-sec-task, .epe-sec-discuss { --sc: #4f46e5; --sb: #eff0fe; }
+.epe-sec-mistake { --sc: #b91c1c; --sb: #fef0f0; }
+.epe-sec-homework { --sc: #0f766e; --sb: #ebfaf8; }
+.epe-sec-answers { --sc: #475569; --sb: #f4f6f8; }
 .epe-sec-star { --sc: #3d5a80; --sb: #f8f1fe; }
 details.epe-sec > summary { list-style: none; cursor: pointer; }
 details.epe-sec > summary::-webkit-details-marker { display: none; }
@@ -1026,7 +1026,7 @@ body:has(.epe-app) { background-color: #fbe4ec; }
 .epe-app .epe-top { background: #3f1d5c; border-bottom: 3px solid var(--epe-gold); }
 .epe-app .epe-nav { background: var(--epe-glass); border-color: var(--epe-glass-b); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .epe-app .epe-main { background: rgba(255,255,255,.35); border-color: var(--epe-glass-b); }
-.epe-app .epe-card, .epe-app .epe-lesson-tile, .epe-app .epe-gcard, .epe-app .epe-stat, .epe-app .epe-mr-card {
+.epe-app .epe-card, .epe-app .epe-lesson-tile, .epe-app .epe-gcard, .epe-app .epe-mr-card {
 	background-color: var(--epe-glass); border: 1px solid var(--epe-glass-b); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15);
 	box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 14px 30px -20px rgba(63,29,92,.45); }
 .epe-app .epe-tab.is-active { background: #5b2a86; box-shadow: 0 8px 16px -10px rgba(91,42,134,.9); }
@@ -1052,6 +1052,32 @@ body .epe-app .epe-btn.epe-btn-wa, body .epe-app .epe-btn.epe-btn-wa:hover, body
 .epe-hero.has-img .epe-hero-in { position: relative; z-index: 1; border-top: 3px solid #c9a24a; }
 .epe-blog-img { object-fit: contain; background: #fdf0f4; }
 
+/* 1.11.0 student check: solid stat tiles, white greeting, gold log-out link (the site theme paints h2 navy and links red) */
+body .epe-app .epe-stat { color: #fff !important; border: 0; box-shadow: 0 12px 24px -16px rgba(63,29,92,.6); }
+body .epe-app .epe-stat strong, body .epe-app .epe-stat span { color: #fff !important; }
+body .epe-app .epe-stat-purple, body .epe-app .epe-stat-pink { background: #5b2a86 !important; }
+body .epe-app .epe-stat-orange { background: #b8355f !important; }
+body .epe-app .epe-stat-green { background: #15803d !important; }
+body .epe-app .epe-stat-blue { background: #3d5a80 !important; }
+body .epe-app .epe-hero h1, body .epe-app .epe-hero h2, body .epe-app .epe-hero h3 { color: #fff !important; }
+body .epe-app .epe-user, body .epe-app .epe-user a, body .epe-app .epe-user a:hover { color: #f3d98b !important; }
+/* 1.11.0 student check 2: lesson table headers (the theme greys every th), readable kicker, scorecard head, locked tiles, done text */
+body .epe-app .epe-lesson-body table tr > th, body .epe-app .epe-lesson-body table tbody > tr:nth-child(odd) > th { background-color: var(--sc, #5b2a86) !important; color: #fff !important; }
+body .epe-app .epe-hero .epe-kicker { color: #f3d98b !important; }
+body .epe-app .epe-mr-head h3, body .epe-app .epe-mr-head h2 { color: #fff !important; }
+body .epe-app .epe-lesson-tile.is-locked, body .epe-app .epe-lesson-tile.is-locked strong, body .epe-app .epe-lesson-tile.is-locked .epe-tag { color: #6b6378 !important; }
+body .epe-app .epe-done { color: #15803d !important; }
+.epe-app, .epe-app .epe-main, .epe-app .epe-nav { min-width: 0; max-width: 100%; }
+/* 1.11.0 student check 3: lessons and homework never wider than the phone */
+.epe-app .epe-lesson-body { grid-template-columns: minmax(0, 1fr); }
+.epe-app .epe-practice-lesson, .epe-app .epe-sec, .epe-app .epe-sec-body { min-width: 0; max-width: 100%; }
+.epe-app .epe-sec-body table { max-width: 100%; }
+.epe-app input, .epe-app textarea, .epe-app select { max-width: 100%; box-sizing: border-box; }
+.epe-app .epe-words { grid-template-columns: repeat(auto-fill, minmax(min(110px, 100%), 1fr)); }
+.epe-app .epe-wordcard { min-width: 0; overflow: hidden; position: relative; }
+body .epe-app .epe-tab.is-active, body .epe-app .epe-tab.is-active:hover, body .epe-app .epe-tab.is-active:focus { background: #5b2a86 !important; color: #fff !important; }
+body .epe-app .epe-tab.is-active:hover { background: #47206a !important; }
+@media (max-width: 640px) { .epe-app .epe-lesson-body th { white-space: normal; } .epe-app .epe-sec-body { overflow-x: auto; } }
 /* ==== Theme Guard (generated): the Elementor theme paints every button purple on hover and focus; these keep our own button colours ==== */
 body .epe-app .epe-tile,
 body .epe-app .epe-tile:hover,
