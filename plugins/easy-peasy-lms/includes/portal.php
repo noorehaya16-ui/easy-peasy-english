@@ -24,11 +24,13 @@ function epe_portal_tabs() {
 			'parents'  => array( '👨‍👩‍👧 Parents', 'epe_view_admin_parents' ),
 			'groups'   => array( '🕒 Groups', 'epe_view_admin_groups' ),
 			'library'  => array( '📚 Lessons', 'epe_view_library' ),
+			'assigned' => array( '📋 Assigned Work', 'epe_view_assigned' ),
 			'homework' => array( '✏️ Homework', 'epe_view_homework_staff' ),
 			'review'   => array( '💬 Review', 'epe_view_review' ),
 			'invites'  => array( '🔗 Registration links', 'epe_view_admin_invites' ),
 			'reports'  => array( '📊 Reports', 'epe_view_admin_reports' ),
 			'blogs'    => array( '📝 Blogs', 'epe_view_admin_blogs' ),
+			'guide'    => array( '❓ Guides', 'epe_view_guide' ),
 			'trash'    => array( '🗑️ Trash', 'epe_view_trash' ),
 		);
 	}
@@ -43,8 +45,10 @@ function epe_portal_tabs() {
 			'groups'   => array( '🕒 My Classes', 'epe_view_teacher_groups' ),
 			'students' => array( '🎒 My Students', 'epe_view_teacher_students' ),
 			'library'  => array( '📚 Course Library', 'epe_view_library' ),
+			'assigned' => array( '📋 Assigned Work', 'epe_view_assigned' ),
 			'homework' => array( '✏️ Assign Homework', 'epe_view_homework_staff' ),
 			'review'   => array( '💬 Review & Feedback', 'epe_view_review' ),
+			'guide'    => array( '❓ Guide', 'epe_view_guide' ),
 		);
 	}
 	if ( epe_is_student() ) {
@@ -55,10 +59,11 @@ function epe_portal_tabs() {
 			'homework' => array( '✏️ Homework', 'epe_view_student_homework' ),
 			'feedback' => array( '💬 Feedback', 'epe_view_student_feedback' ),
 			'progress' => array( '⭐ My Scorecard', 'epe_view_student_progress' ),
+			'guide'    => array( '❓ Guide', 'epe_view_guide' ),
 		);
 	}
 	if ( epe_is_parent() ) {
-		return array( 'children' => array( '👨‍👩‍👧 My Children', 'epe_view_parent' ) );
+		return array( 'children' => array( '👨‍👩‍👧 My Children', 'epe_view_parent' ), 'guide' => array( '❓ Guide', 'epe_view_guide' ) );
 	}
 	return array();
 }
@@ -74,6 +79,7 @@ function epe_role_label() {
 add_shortcode( 'epe_portal', function () {
 	epe_enqueue();
 	if ( isset( $_GET['epe_guest'] ) ) return '<div class="epe-app alignwide">' . epe_room_guest_page( sanitize_text_field( wp_unslash( $_GET['epe_guest'] ) ) ) . '</div>';
+	if ( isset( $_GET['epe_guide'] ) ) return '<div class="epe-app alignwide"><main class="epe-main">' . epe_guide_public_page( sanitize_key( $_GET['epe_guide'] ) ) . '</main></div>';
 	if ( ! is_user_logged_in() ) {
 		return '<div class="epe-app alignwide epe-login-wrap">' . epe_login_box() . '</div>';
 	}
@@ -116,7 +122,7 @@ function epe_login_box() {
 	$back = ( isset( $_GET['epe_back'] ) && 'requests' === $_GET['epe_back'] ) ? epe_tab_url( 'overview' ) . '#epe-pw-requests' : epe_portal_url();
 	$h .= 'requests' === ( isset( $_GET['epe_back'] ) ? $_GET['epe_back'] : '' ) ? '<div class="epe-notice">🔑 Log in with the admin account to see the password requests.</div>' : '';
 	$h .= wp_login_form( array( 'echo' => false, 'redirect' => $back, 'label_username' => 'Username', 'remember' => true, 'value_remember' => true ) );
-	$h .= '<p><a href="' . esc_url( add_query_arg( 'epe_login', 'forgot', epe_login_url() ) ) . '">Forgot password?</a></p>';
+	$h .= '<p><a href="' . esc_url( add_query_arg( 'epe_login', 'forgot', epe_login_url() ) ) . '">Forgot password?</a></p><p><a href="' . esc_url( epe_guide_url( 'join' ) ) . '">Portal Guide (Roman Urdu)</a></p>';
 	$h .= '</div>';
 	return $h;
 }

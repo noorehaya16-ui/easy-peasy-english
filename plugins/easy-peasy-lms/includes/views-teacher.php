@@ -22,7 +22,7 @@ function epe_view_teacher_overview() {
 	$cls = '';
 	foreach ( $groups as $g ) $cls .= epe_class_card( $g, true );
 	$h .= epe_card( 'My classes', $cls ? $cls : '<p class="epe-muted">No classes yet. Open My Classes to create a group.</p>' );
-	$h .= epe_card( 'Quick actions', '<div class="epe-quick"><a class="epe-btn" href="' . esc_url( epe_tab_url( 'review' ) ) . '">Review homework (' . $pending . ')</a><a class="epe-btn epe-btn-light" href="' . esc_url( epe_tab_url( 'homework' ) ) . '">Assign homework</a><a class="epe-btn epe-btn-light" href="' . esc_url( epe_tab_url( 'library' ) ) . '">Release lessons</a></div>' );
+	$h .= epe_card( 'Quick actions', '<div class="epe-quick"><a class="epe-btn" href="' . esc_url( epe_tab_url( 'review' ) ) . '">Review homework (' . $pending . ')</a><a class="epe-btn epe-btn-light" href="' . esc_url( epe_tab_url( 'homework' ) ) . '">Assign homework</a><a class="epe-btn epe-btn-light" href="' . esc_url( epe_tab_url( 'library' ) ) . '">Release lessons</a><a class="epe-btn epe-btn-light" href="' . esc_url( epe_tab_url( 'assigned' ) ) . '">Assigned Work</a></div>' );
 	return $h;
 }
 
@@ -49,7 +49,7 @@ function epe_view_teacher_groups() {
 		if ( ! $rec['students'] && ! $rec['homework'] && ! $rec['attendance'] ) {
 			$body .= '<div class="epe-group-del">' . epe_button_form( 'epe_delete_group', array( 'group_id' => $g->id ), 'Delete Group', 'Delete the empty group "' . $g->name . '"?', 'epe-btn epe-btn-small epe-btn-danger' ) . '</div>';
 		}
-		$body .= '<p><a href="' . esc_url( epe_tab_url( 'homework', array( 'target' => 'group:' . $g->id ) ) ) . '">+ Homework for this group</a> · <a href="' . esc_url( epe_tab_url( 'library', array( 'level' => $g->level ) ) ) . '">Release ' . esc_html( epe_level_label( $g->level ) ) . ' lessons</a></p>';
+		$body .= '<p><a href="' . esc_url( epe_tab_url( 'assigned', array( 'for' => 'group:' . $g->id ) ) ) . '">Assigned Work</a> · <a href="' . esc_url( epe_tab_url( 'homework', array( 'target' => 'group:' . $g->id ) ) ) . '">+ Homework for this group</a> · <a href="' . esc_url( epe_tab_url( 'library', array( 'level' => $g->level, 'for' => 'group:' . $g->id ) ) ) . '">Release ' . esc_html( epe_level_label( $g->level ) ) . ' lessons</a></p>';
 		$h .= epe_card( epe_group_label( $g ), $body );
 	}
 	$new = epe_details( '+ Create A Group', '<p class="epe-muted">You will be the teacher of this group. The admin can see and change every group.</p>' . epe_teacher_group_form() );
@@ -59,7 +59,7 @@ function epe_view_teacher_groups() {
 function epe_view_teacher_students() {
 	if ( isset( $_GET['id'] ) ) {
 		return '<p><a href="' . esc_url( epe_tab_url( 'students' ) ) . '">← My students</a></p>' . epe_view_student_detail( (int) $_GET['id'] )
-			. '<p><a class="epe-btn epe-btn-light" href="' . esc_url( epe_tab_url( 'homework', array( 'target' => 'student:' . (int) $_GET['id'] ) ) ) . '">+ Individual homework for this student</a></p>';
+			. '<p><a class="epe-btn epe-btn-light" href="' . esc_url( epe_tab_url( 'homework', array( 'target' => 'student:' . (int) $_GET['id'] ) ) ) . '">+ Individual homework for this student</a> <a class="epe-btn epe-btn-light" href="' . esc_url( epe_tab_url( 'assigned', array( 'for' => 'student:' . (int) $_GET['id'] ) ) ) . '">Assigned Work</a></p>';
 	}
 	$rows = array();
 	foreach ( epe_users( 'epe_student', epe_teacher_student_ids( get_current_user_id() ) ) as $s ) {

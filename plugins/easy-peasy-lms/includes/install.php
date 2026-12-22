@@ -102,6 +102,16 @@ function epe_create_tables() {
 		KEY lesson_id (lesson_id),
 		KEY target (target_type,target_id)
 	) $c;";
+	$sql[] = 'CREATE TABLE ' . epe_table( 'taught' ) . " (
+		id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+		lesson_id bigint(20) unsigned NOT NULL,
+		target_type varchar(10) NOT NULL,
+		target_id bigint(20) unsigned NOT NULL,
+		taught_on date NOT NULL,
+		taught_by bigint(20) unsigned NOT NULL DEFAULT 0,
+		PRIMARY KEY  (id),
+		KEY target (target_type,target_id)
+	) $c;";
 	$sql[] = 'CREATE TABLE ' . epe_table( 'progress' ) . " (
 		student_id bigint(20) unsigned NOT NULL,
 		lesson_id bigint(20) unsigned NOT NULL,

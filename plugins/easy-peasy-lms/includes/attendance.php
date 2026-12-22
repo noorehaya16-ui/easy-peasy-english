@@ -34,6 +34,7 @@ function epe_attendance_panel( $g ) {
 	$skills = epe_level_skills( $g->level )['skills'];
 	$h .= '<div class="epe-grid2">' . epe_field( 'What we learned today (parents see this)', '<textarea name="learned" rows="3" placeholder="e.g. Colours: red, blue, green. We sang the colour song and played I spy.">' . esc_textarea( $log ? $log->learned : '' ) . '</textarea>' )
 		. epe_field( 'New words / sentences', '<textarea name="words" rows="3" placeholder="e.g. red, blue, green · What colour is it? It is red.">' . esc_textarea( $log ? $log->words : '' ) . '</textarea>' ) . '</div>';
+	$h .= epe_taught_field( $g, $date );
 	$h .= '<p class="epe-muted">' . ( $have ? '✔ Saved for ' . esc_html( epe_fmt_date( $date ) ) . ' — you can change it.' : 'Not marked yet for ' . esc_html( epe_fmt_date( $date ) ) . '. Everyone starts as Present.' ) . '</p><div class="epe-att">';
 	foreach ( $ids as $sid ) {
 		if ( ! in_array( epe_student_state( $sid ), array( 'active' ), true ) && ! isset( $have[ $sid ] ) ) continue;
@@ -85,6 +86,8 @@ epe_handler( 'epe_save_attendance', 'staff', function () {
 	if ( '' !== $learned || '' !== $words || epe_classlog_get( $gid, $date ) ) {
 		$wpdb->replace( epe_table( 'classlog' ), array( 'group_id' => $gid, 'class_date' => $date, 'learned' => $learned, 'words' => $words, 'created_by' => get_current_user_id(), 'updated_at' => epe_now() ) );
 	}
+	$tl     = (int) epe_post( 'taught_lesson' );
+	if ( $tl && isset( epe_target_releases( 'group', $gid )[ $tl ] ) ) epe_mark_taught( $tl, 'group', $gid, $date );
 	$g      = epe_get_group( $gid );
 	$skills = epe_level_skills( $g ? $g->level : '' )['skills'];
 	$cw     = (array) epe_post( 'cw', array() );

@@ -207,6 +207,13 @@ function epe_view_library() {
 		$f  .= '<button class="epe-btn">Rename Unit</button> <a href="' . esc_url( epe_tab_url( 'library', array( 'level' => $level ) ) ) . '">Cancel</a></form>';
 		$h  .= epe_card( 'Rename Unit: ' . $cur, $f );
 	}
+	// 1.12.0: choose a class to see what it already has, so nothing is repeated.
+	$for  = epe_chosen_target();
+	$hist = $for ? epe_target_history( $for[0], $for[1] ) : null;
+	$left = $hist && ! empty( $_GET['left'] );
+	$h   .= epe_card( 'Which Class Is This For?', epe_target_picker( 'Class or student', $hist ? ' <label class="epe-check-line"><input type="checkbox" name="left" value="1"' . checked( $left, true, false ) . ' onchange="this.form.submit()"> Show only new lessons</label>' : '', array( 'left' ) )
+		. '<p class="epe-muted">' . ( $hist ? 'Lessons this class already has are marked Taught, Given or Homework Given. <a href="' . esc_url( epe_tab_url( 'assigned', array( 'for' => $for[0] . ':' . $for[1] ) ) ) . '">See all assigned work</a>' : 'Choose a class to see which lessons it already has, so you do not repeat them.' ) . '</p>' );
+
 	$lessons = epe_get_lessons( $level );
 	if ( ! $lessons ) {
 		$h .= epe_card( $levels[ $level ]['label'] . ' library', '<p class="epe-muted">No lessons yet for this level. Suggested topics: ' . esc_html( implode( ', ', $levels[ $level ]['topics'] ) ) . '.</p>' );
@@ -220,6 +227,17 @@ function epe_view_library() {
 	$targets = epe_target_options();
 	$body    = epe_form( 'epe_release_lessons' );
 	$num = epe_lesson_numbers( $level );
+	if ( $left ) { // hide what this class already has (and the games that came with it)
+		foreach ( $by as $topic => $list ) {
+			$by[ $topic ] = array_values( array_filter( $list, function ( $l ) use ( $hist, $num ) {
+				$p = isset( $num[ (int) $l->id ] ) ? (int) $num[ (int) $l->id ]['parent'] : 0;
+				foreach ( array( (int) $l->id, $p ) as $x ) if ( $x && ( isset( $hist['given'][ $x ] ) || isset( $hist['taught'][ $x ] ) ) ) return false;
+				return true;
+			} ) );
+			if ( ! $by[ $topic ] ) unset( $by[ $topic ] );
+		}
+		if ( ! $by ) $body .= '<p class="epe-muted">This class already has every lesson of this level.</p>';
+	}
 	uksort( $by, function ( $a, $b ) use ( $by, $num ) {
 		$ua = isset( $num[ (int) $by[ $a ][0]->id ] ) ? $num[ (int) $by[ $a ][0]->id ]['unit'] : 99;
 		$ub = isset( $num[ (int) $by[ $b ][0]->id ] ) ? $num[ (int) $by[ $b ][0]->id ]['unit'] : 99;
@@ -239,15 +257,17 @@ function epe_view_library() {
 			$kind  = $l->kind ? $l->kind : 'lesson';
 			$body .= '<li class="epe-li-' . esc_attr( $kind ) . '"><label><input type="checkbox" name="lessons[]" value="' . (int) $l->id . '"> <span class="epe-li-ico">' . epe_icon( 'lesson' === $kind ? 'lesson' : ( 'game' === $kind ? 'game' : 'quiz' ), 17 ) . '</span> <span class="epe-li-num">' . esc_html( preg_replace( '/^Unit \d+ · /', '', epe_lesson_label( $l ) ) ) . '</span> <strong>' . esc_html( epe_lesson_short_title( $l ) ) . '</strong>' . ( ! empty( $l->games ) && '[]' !== $l->games ? ' <span class="epe-badge epe-badge-active">🎮 games</span>' : '' ) . '</label>'
 				. ( $l->description ? ' <span class="epe-muted">— ' . esc_html( wp_trim_words( $l->description, 14 ) ) . '</span>' : '' )
+				. epe_history_badges( (int) $l->id, $hist, isset( $num[ (int) $l->id ] ) ? (int) $num[ (int) $l->id ]['parent'] : 0 )
 				. ' <span class="epe-actions"><a href="' . esc_url( epe_tab_url( 'library', array( 'lesson' => $l->id ) ) ) . '">Open</a>'
 				. ( $own ? ' · <a href="' . esc_url( epe_tab_url( 'library', array( 'edit' => $l->id ) ) ) . '">Edit</a>' : '' ) . '</span></li>';
 		}
 		$body .= '</ul>';
 	}
 	if ( $targets ) {
-		$body .= '<div class="epe-release-bar"><strong>Release ticked lessons to</strong> ' . epe_select( 'target', $targets, '', 'Choose group or student', 'required' )
+		$body .= '<div class="epe-release-bar"><strong>Release ticked lessons to</strong> ' . epe_select( 'target', $targets, $for ? $for[0] . ':' . $for[1] : '', 'Choose group or student', 'required' )
 			. ' <label>from ' . epe_input( 'available_from', '', 'date' ) . '</label> <button class="epe-btn">Unlock for students</button>'
-			. '<small>Leave the date empty to unlock today. Students only ever see lessons you release.</small></div>';
+			. '<label class="epe-check-line"><input type="checkbox" name="again" value="1"> Give again (for new students, or to change the date)</label>'
+			. '<small>Leave the date empty to unlock today. Lessons the class already has are skipped, unless you tick Give again.</small></div>';
 	} else {
 		$body .= '<p class="epe-muted">You have no groups or students yet, so lessons cannot be released.</p>';
 	}
@@ -303,17 +323,23 @@ function epe_view_homework_staff() {
 	$targets = epe_target_options();
 
 	$pre   = isset( $_GET['hw_lesson'] ) ? epe_get_lesson( (int) $_GET['hw_lesson'] ) : null;
+	// 1.12.0: homework that was stopped because the class already had it comes back filled in.
+	$dk    = 'epe_hw_draft_' . $uid;
+	$draft = get_transient( $dk );
+	if ( $draft ) delete_transient( $dk );
+	$val   = function ( $k, $d = '' ) use ( $draft ) { return $draft && isset( $draft[ $k ] ) ? $draft[ $k ] : $d; };
 	$pplan = $pre && ! empty( $pre->plan ) ? json_decode( $pre->plan, true ) : array();
 	$form  = epe_form( 'epe_add_homework' ) . '<div class="epe-grid2">';
-	$form .= epe_field( 'Assign to', epe_select( 'target', $targets, isset( $_GET['target'] ) ? sanitize_text_field( wp_unslash( $_GET['target'] ) ) : '', 'Choose group or student', 'required' ), 'A group assignment goes to every student in that group.' );
-	$form .= epe_field( 'Type', epe_select( 'hw_type', array( 'written' => 'Written (text, PDF or photo)', 'video' => 'Video (record or upload)' ) ) );
-	$form .= epe_field( 'Title', epe_input( 'title', $pre ? 'Homework: ' . $pre->title : '', 'text', 'required placeholder="e.g. Say the colours you can see at home"' ) );
-	$form .= epe_field( 'Due date', epe_input( 'due_date', '', 'date' ) );
+	$form .= epe_field( 'Assign to', epe_select( 'target', $targets, $val( 'target', isset( $_GET['target'] ) ? sanitize_text_field( wp_unslash( $_GET['target'] ) ) : '' ), 'Choose group or student', 'required' ), 'A group assignment goes to every student in that group.' );
+	$form .= epe_field( 'Type', epe_select( 'hw_type', array( 'written' => 'Written (text, PDF or photo)', 'video' => 'Video (record or upload)' ), $val( 'hw_type', 'written' ) ) );
+	$form .= epe_field( 'Title', epe_input( 'title', $val( 'title', $pre ? 'Homework: ' . $pre->title : '' ), 'text', 'required placeholder="e.g. Say the colours you can see at home"' ) );
+	$form .= epe_field( 'Due date', epe_input( 'due_date', $val( 'due_date' ), 'date' ) );
 	$lessons = array();
 	foreach ( epe_get_lessons() as $l ) $lessons[ $l->id ] = epe_level_label( $l->level ) . ' — ' . $l->title;
-	$form .= epe_field( 'Related lesson (optional)', epe_select( 'lesson_id', $lessons, $pre ? $pre->id : '', 'None' ) );
-	$form .= '</div>' . epe_field( 'Instructions', '<textarea name="instructions" rows="3">' . esc_textarea( ! empty( $pplan['homework'] ) ? ucfirst( $pplan['homework'] ) : '' ) . '</textarea>' ) . '<button class="epe-btn">Assign homework</button></form>';
-	$h = $targets ? epe_details( '+ Assign new homework', $form, (bool) $pre ) : '<p class="epe-muted">You need a group or student before you can assign homework.</p>';
+	$form .= epe_field( 'Related lesson (optional)', epe_select( 'lesson_id', $lessons, $val( 'lesson_id', $pre ? $pre->id : '' ), 'None' ), 'Choose the lesson, so the LMS can warn you if this class already had homework for it.' );
+	$form .= '</div>' . epe_field( 'Instructions', '<textarea name="instructions" rows="3">' . esc_textarea( $val( 'instructions', ! empty( $pplan['homework'] ) ? ucfirst( $pplan['homework'] ) : '' ) ) . '</textarea>' )
+		. ( $draft ? '<label class="epe-check-line"><input type="checkbox" name="again" value="1"> Give again (this class already had it)</label>' : '' ) . '<button class="epe-btn">Assign homework</button></form>';
+	$h = $targets ? epe_details( '+ Assign new homework', $form, $pre || $draft || isset( $_GET['target'] ) ) : '<p class="epe-muted">You need a group or student before you can assign homework.</p>';
 
 	$t    = epe_table( 'homework' );
 	$list = epe_is_admin() ? $wpdb->get_results( "SELECT * FROM $t ORDER BY created_at DESC LIMIT 200" ) : $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $t WHERE created_by = %d ORDER BY created_at DESC LIMIT 200", $uid ) );
@@ -329,6 +355,7 @@ function epe_view_homework_staff() {
 			epe_button_form( 'epe_delete_homework', array( 'homework_id' => $hw->id ), 'Delete', 'Delete this homework and all its submissions?' ),
 		);
 	}
+	$h .= '<p><a href="' . esc_url( epe_tab_url( 'assigned' ) ) . '">See the homework and lessons of each class in Assigned Work</a></p>';
 	return $h . epe_card( 'Assigned homework', epe_table_html( array( 'Homework', 'Assigned to', 'Due', 'Submissions', '' ), $rows, 'No homework assigned yet.' ) );
 }
 

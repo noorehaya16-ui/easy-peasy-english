@@ -1,5 +1,12 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.12.0
+- **Assigned Work** (teacher and admin menu): choose a class or student and see all lessons given, what was taught, who finished, all homework, and the next lessons not given yet. Remove a lesson or homework from here.
+- **No repeats:** the library marks lessons a class already has (Taught, Given, Homework Given) and can show only new lessons. Lessons already given are skipped, and homework already given is stopped, unless "Give again" is ticked.
+- **Mark Taught:** one button in Assigned Work, or choose the lesson in the class report after class. The mark stays when a lesson is removed.
+- **Guides in the portal:** a Guide page for teachers, students and parents (Roman Urdu, with pictures), a joining guide, and links that open without login (`?epe_guide=join`, `student`, `parent`, `benefits`). Download PDF always gives the newest guide without the removed parts; staff can send the PDF to WhatsApp from a phone. They are updated with every plugin version. Admin → Guides: remove a part or bring it back.
+- Phones: the feedback boxes on the Review page no longer run out of their card.
+
 ## 1.11.1
 - Phones: picture buttons, story lines, the microphone button and word cards in lessons no longer get cut or squashed. Tracing letters are pink.
 

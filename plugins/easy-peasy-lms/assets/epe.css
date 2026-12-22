@@ -1232,6 +1232,47 @@ body .epe-app button.epg-mic, body .epe-app button.epg-mic:hover, body .epe-app 
 body .epe-app button.epe-wordcard { display: flex !important; flex-direction: column; align-items: center; justify-content: center; padding: 14px 8px !important; }
 body .epe-app button.epe-wordcard .epe-urdu { display: block; line-height: 1.9; text-align: center; }
 
+/* 1.12.0 Assigned Work */
+.epe-app .epe-grid2 > *, .epe-app .epe-field { min-width: 0; }
+.epe-app .epe-field > input { max-width: 100%; box-sizing: border-box; }
+.epe-for-form { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.epe-for-form label { min-width: 0; max-width: 100%; }
+.epe-app .epe-for-form select { width: 100%; max-width: 100%; box-sizing: border-box; text-overflow: ellipsis; }
+.epe-for-form .epe-check-line { margin: 0; }
+.epe-app h2.epe-for-title { margin: 18px 0 10px; font-size: 22px; line-height: 1.3; }
+.epe-row-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.epe-row-acts form { margin: 0; }
+.epe-release-bar .epe-check-line { flex-basis: 100%; margin: 0; }
+/* 1.12.0 Guides */
+.epe-guide-top, .epe-guide-step, .epe-guide-admin { background: #fff; border-radius: 26px; padding: 22px; margin: 0 0 18px; box-shadow: 0 10px 22px rgba(190, 120, 150, .22), inset 0 -5px 10px rgba(251, 220, 231, .7); }
+.epe-app .epe-guide-top h2 { margin: 0 0 4px; font-size: 26px; line-height: 1.25; }
+.epe-guide-top p { margin: 0 0 12px; }
+.epe-guide-admin { overflow-wrap: anywhere; }
+.epe-guide-gone { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; }
+.epe-guide-gone form, .epe-guide-del form { margin: 0; }
+.epe-guide-toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 0 0 18px; }
+.epe-guide-toc a { background: #fff; border-radius: 14px; padding: 10px 14px; font-weight: 700; text-decoration: none; color: #3f1d5c; }
+.epe-guide-step { scroll-margin-top: 90px; }
+.epe-guide-head { display: flex; align-items: center; gap: 10px; }
+.epe-guide-del { margin-left: auto; }
+.epe-guide-no { background: #5b2a86; color: #fff; font-weight: 800; font-size: 14px; border-radius: 99px; padding: 5px 14px; }
+.epe-app .epe-guide-step h3 { margin: 12px 0 2px; font-size: 22px; line-height: 1.3; }
+.epe-guide-row { display: flex; gap: 24px; align-items: flex-start; margin-top: 14px; }
+.epe-app .epe-guide-row img { flex: 0 0 280px; width: 280px; max-width: 100%; height: auto; border-radius: 22px; border: 1px solid #f6d3e0; }
+.epe-guide-row ol { flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; counter-reset: g; }
+.epe-guide-row li { counter-increment: g; position: relative; background: #fdf0f5; border-radius: 18px; padding: 12px 14px 12px 52px; margin: 0 0 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.epe-guide-row li::before { content: counter(g); position: absolute; left: 12px; top: 11px; width: 28px; height: 28px; border-radius: 50%; background: #5b2a86; color: #fff; font-weight: 800; text-align: center; line-height: 28px; font-size: 14px; }
+.epe-guide b { color: #8f2347; font-weight: 800; }
+.epe-app .epe-guide-tip { background: #efe2fa; border-radius: 18px; padding: 12px 16px; margin: 14px 0 0; }
+.epe-guide-qa { background: #fdf0f5; border-radius: 18px; padding: 12px 16px; margin-top: 10px; line-height: 1.5; }
+@media (max-width: 700px) {
+	.epe-guide-top, .epe-guide-step, .epe-guide-admin { padding: 16px; }
+	.epe-guide-row { flex-direction: column; }
+	.epe-app .epe-guide-row img { flex: none; margin: 0 auto; }
+	.epe-guide-row ol { width: 100%; }
+}
+.epe-guide-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.epe-guide-acts [hidden] { display: none !important; }
 /* ==== Theme Guard (generated): the Elementor theme paints every button purple on hover and focus; these keep our own button colours ==== */
 body .epe-app .epe-tile,
 body .epe-app .epe-tile:hover,

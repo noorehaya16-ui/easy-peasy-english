@@ -38,7 +38,9 @@ r = call('POST', 'epe/v1/lessons/%d' % lid, upd)
 print('lesson', lid, 'changed:', r.get('changed'), 'dry' if dry else '', r.get('message', ''))
 
 if data.get('games'):
-    titles = {l.get('title') for l in call('GET', 'epe/v1/lessons?level=' + data['level'])} if not dry else set()
+    live = call('GET', 'epe/v1/lessons?level=' + data['level']).get('lessons')
+    if not isinstance(live, list) or not live: sys.exit('Stop: could not read the live lesson list, so no games were added.')
+    titles = {l.get('title') for l in live}
     for i, g in enumerate(data['games']):
         if g['title'] in titles: print('skip (exists):', g['title']); continue
         if dry: print('would add game:', g['title']); continue

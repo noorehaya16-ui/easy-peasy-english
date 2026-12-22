@@ -1,0 +1,1218 @@
+{
+ "join": {
+  "title": "Portal Join Guide",
+  "sub": "Registration se pehli class tak",
+  "items": [
+   {
+    "id": "r-open",
+    "title": "Registration Link Kholein",
+    "sub": "Yeh form fees jama karne ke baad bharein.",
+    "steps": [
+     "School WhatsApp par aap ko <b>registration link</b> bhejta hai. Us par tap karein.",
+     "<b>Portal Registration</b> ka form khul jaye ga.",
+     "Sab bachon ke liye <b>ek hi form</b> bharein.",
+     "Link nahi mila? WhatsApp karein: <b>+92 316 2138218</b>"
+    ],
+    "tip": "Link ke baghair form nahi khulta. Yeh link sirf school bhejta hai.",
+    "since": "",
+    "w": 560,
+    "h": 1091
+   },
+   {
+    "id": "r-parent",
+    "title": "Parent Ki Maloomat",
+    "sub": "Yahan walid, walida ya guardian apni maloomat likhein.",
+    "steps": [
+     "<b>Parent / guardian name</b>: apna poora naam likhein.",
+     "<b>Parent WhatsApp number</b>: woh number likhein jis par WhatsApp chalta ho.",
+     "<b>Email</b>: apna sahi email likhein. Username aur password isi par aate hain."
+    ],
+    "tip": "Email ek dafa dobara parh lein. Ek harf bhi ghalat ho to email nahi mile ga.",
+    "since": "",
+    "w": 560,
+    "h": 804
+   },
+   {
+    "id": "r-kids",
+    "title": "Bachon Ke Naam",
+    "sub": "Ek se zyada bachay hon to sab ke naam yahin likhein.",
+    "steps": [
+     "<b>Child 1 name</b> mein pehle bachay ka naam likhein.",
+     "Bachay ka apna WhatsApp ho to number likhein, warna khali chhor dein.",
+     "Doosra bacha ho to <b>+ Add another child</b> dabayein.",
+     "Ghalti se khul jaye to <b>Remove</b> dabayein."
+    ],
+    "tip": "Har bachay ka alag account banta hai, is liye har bachay ka naam alag likhein.",
+    "since": "",
+    "w": 560,
+    "h": 1063
+   },
+   {
+    "id": "r-fee",
+    "title": "Fees Ki Maloomat Aur Register",
+    "sub": "Fees ki raseed ka screenshot apne mobile mein tayyar rakhein.",
+    "steps": [
+     "<b>Payment mode</b> chunein aur bank ya app ka naam likhein.",
+     "<b>Account holder name</b>: jis ke account se fees gayi, us ka naam likhein.",
+     "<b>Fee paid for</b> mein mahine aur <b>Starting date</b> mein shuru hone ki tareekh chunein.",
+     "<b>Choose File</b> se fees ka screenshot lagayein, phir <b>Register</b> dabayein."
+    ],
+    "tip": "Screenshot 8 MB se chhota ho. Register sirf ek dafa dabayein aur page khulne ka intezar karein.",
+    "since": "",
+    "w": 560,
+    "h": 1149
+   },
+   {
+    "id": "r-done",
+    "title": "Username Aur Password Save Karein",
+    "sub": "Registration mukammal hote hi yeh page khulta hai.",
+    "steps": [
+     "Is page ka foran <b>screenshot</b> le lein.",
+     "<b>Parent</b> ka username walidain ke liye hai.",
+     "<b>Child</b> ka username bachay ke liye hai. Har bachay ka username alag hai.",
+     "Poore ghar ka <b>password ek hi</b> hai."
+    ],
+    "tip": "Yeh maloomat email par bhi aati hai. Email nazar na aaye to Spam folder dekhein.",
+    "since": "",
+    "w": 560,
+    "h": 1068
+   },
+   {
+    "id": "login",
+    "title": "Login Karein",
+    "sub": "Parents aur students dono isi page se login karte hain.",
+    "steps": [
+     "Yeh link kholein: <b>easypeasyeng.net<br>/learning-portal</b>",
+     "Walidain <b>Parent</b> wala username likhein. Student <b>Child</b> wala username likhe.",
+     "<b>Password</b> likhein aur <b>Log In</b> dabayein.",
+     "Password bhool jayein to <b>Forgot password?</b> dabayein."
+    ],
+    "tip": "Ek hi mobile par account badalna ho to pehle upar <b>Log out</b> dabayein, phir doosra username likhein.",
+    "since": "",
+    "w": 560,
+    "h": 1065
+   },
+   {
+    "id": "p-home",
+    "title": "Parents Ko Kya Nazar Aata Hai",
+    "sub": "Parent account mein bachon ki poori parhai dekhein.",
+    "steps": [
+     "<b>My Children</b> mein aap ke sab bachay nazar aate hain.",
+     "Upar <b>class ka waqt</b> hota hai.",
+     "Bachay ke card par <b>View details</b> dabayein.",
+     "Wahan lessons, homework, teacher ka feedback aur <b>Monthly Report</b> dekhein."
+    ],
+    "tip": "Parent account sirf dekhnay ke liye hai. Lesson aur games bacha apne account se kare ga.",
+    "since": "",
+    "w": 560,
+    "h": 1248
+   },
+   {
+    "id": "s-home",
+    "title": "Student Ko Kya Nazar Aata Hai",
+    "sub": "Student apne username se login kare to yeh page khulta hai.",
+    "steps": [
+     "<b>Class Today</b>: aaj ki class ka waqt.",
+     "<b>My Lessons</b>: teacher jo lesson khole, woh yahan aata hai.",
+     "<b>Quizzes &amp; Games</b>, <b>Homework</b>, <b>Feedback</b> aur <b>My Scorecard</b> bhi isi menu mein hain.",
+     "Menu ko <b>ungli se side par</b> khiskayein to baqi buttons nazar aate hain."
+    ],
+    "tip": "Naye account mein lessons khali hon to fikar na karein. Teacher lesson khole ga to nazar aa jaye ga.",
+    "since": "",
+    "w": 560,
+    "h": 1248
+   },
+   {
+    "id": "s-class",
+    "title": "Class Join Karna",
+    "sub": "Class se 5 minute pehle taiyar ho kar baith jayein.",
+    "steps": [
+     "<b>Home</b> page kholein.",
+     "Teacher class shuru kare to <b>Join the class</b> ka button aata hai. Usay dabayein. Kuch classes mein <b>Join class</b> likha hota hai, jo class se 15 minute pehle khulta hai.",
+     "Mobile poochay to camera aur mic ke liye <b>Allow</b> dabayein, phir <b>Join class</b> dabayein.",
+     "Khamosh jagah baithein aur ho sakay to headphones lagayein."
+    ],
+    "tip": "Button nazar na aaye to page ko <b>Refresh</b> karein. Phir bhi na aaye to school ko WhatsApp karein.",
+    "since": "",
+    "w": 560,
+    "h": 452
+   },
+   {
+    "id": "s-lesson",
+    "title": "Lesson, Games Aur Homework",
+    "sub": "Class ke baad student yeh kaam kare.",
+    "steps": [
+     "<b>My Lessons</b> mein apna lesson kholein aur parhein.",
+     "<b>Practice</b> ke jawab de kar <b>Check Answers</b> dabayein.",
+     "Lesson ke upar <b>Games</b> dabayein aur us ki games khelein.",
+     "<b>Homework</b> mein jawab likhein ya photo lagayein, phir <b>Send to teacher</b> dabayein."
+    ],
+    "tip": "Teacher ka jawab <b>Feedback</b> mein aata hai.",
+    "since": "",
+    "w": 560,
+    "h": 1120
+   }
+  ],
+  "qa": [
+   {
+    "q": "Registration link nahi khul raha",
+    "a": "Link purana ho sakta hai. School se WhatsApp par naya link mangein."
+   },
+   {
+    "q": "Username ya password nahi mila",
+    "a": "Email ka Spam folder dekhein. Na mile to login page par Forgot password? dabayein."
+   },
+   {
+    "q": "Awaz nahi aa rahi",
+    "a": "Volume barhayein, silent mode band karein aur headphones nikal kar dekhein."
+   },
+   {
+    "q": "Teacher ko meri awaz nahi ja rahi",
+    "a": "Browser ki settings mein easypeasyeng.net ke liye Microphone ko Allow karein, phir class dobara join karein."
+   },
+   {
+    "q": "Lesson nahi khul raha",
+    "a": "Ho sakta hai teacher ne abhi khola na ho. Teacher se poochein."
+   },
+   {
+    "q": "Portal ko app ki tarah rakhna hai",
+    "a": "Android: Chrome mein Install dabayein. iPhone: Safari mein Share, phir Add to Home Screen dabayein."
+   }
+  ]
+ },
+ "student": {
+  "title": "Student Guide",
+  "sub": "Portal istemal karne ka aasan tareeqa",
+  "items": [
+   {
+    "id": "login",
+    "title": "Portal Kholein Aur Login Karein",
+    "sub": "Mobile, tablet ya laptop: teeno par chalta hai.",
+    "steps": [
+     "Browser (Chrome ya Safari) mein yeh link kholein: <b>easypeasyeng.net<br>/learning-portal</b>",
+     "<b>Username</b> likhein, jo school ne aap ko diya hai.",
+     "<b>Password</b> likhein. Chhote aur bare huroof ka khayal rakhein.",
+     "<b>Log In</b> dabayein. Apna hi mobile ho to <b>Remember Me</b> par tick rehne dein."
+    ],
+    "tip": "Apna username aur password kisi doosray ko na batayein.",
+    "since": "",
+    "w": 560,
+    "h": 1065
+   },
+   {
+    "id": "forgot",
+    "title": "Password Bhool Gaye?",
+    "sub": "Fikar na karein, naya password WhatsApp par mil jata hai.",
+    "steps": [
+     "Login page par <b>Forgot password?</b> dabayein.",
+     "Apna <b>username</b> ya <b>WhatsApp number</b> likhein.",
+     "<b>Send request</b> dabayein.",
+     "Aakhri qadam: green button <b>Send on WhatsApp</b> dabayein aur WhatsApp mein message <b>Send</b> kar dein."
+    ],
+    "tip": "5 dafa ghalat password likhne par 15 minute intezar karna parta hai. Is liye bhool gaye hon to <b>Forgot password?</b> hi dabayein.",
+    "since": "",
+    "w": 560,
+    "h": 962
+   },
+   {
+    "id": "s-home",
+    "title": "Home: Sab Kuch Ek Jagah",
+    "sub": "Login ke baad sab se pehle yeh page khulta hai.",
+    "steps": [
+     "Aaj class ho to sab se upar <b>Class Today</b> nazar aati hai.",
+     "<b>Lessons done</b>: kitne lesson mukammal hue.",
+     "<b>Homework to do</b>: kitna homework baqi hai.",
+     "Upar wale menu ko <b>ungli se side par</b> khiskayein. Wahan My Lessons, Quizzes &amp; Games, Homework, Feedback aur My Scorecard hain."
+    ],
+    "tip": "Lessons ki ginti <b>1/7</b> ka matlab: teacher ne 7 lesson khole hain, 1 mukammal hua hai.",
+    "since": "",
+    "w": 560,
+    "h": 1248
+   },
+   {
+    "id": "s-class",
+    "title": "Class Join Karna",
+    "sub": "Class se 5 minute pehle taiyar ho kar baith jayein.",
+    "steps": [
+     "<b>Home</b> page kholein.",
+     "Teacher class shuru kare to <b>Join the class</b> ka button aata hai. Usay dabayein. Kuch classes mein <b>Join class</b> likha hota hai, jo class se 15 minute pehle khulta hai.",
+     "Mobile poochay to camera aur mic ke liye <b>Allow</b> dabayein, phir <b>Join class</b> dabayein.",
+     "Khamosh jagah baithein aur ho sakay to headphones lagayein."
+    ],
+    "tip": "Button nazar na aaye to page ko <b>Refresh</b> karein. Phir bhi na aaye to school ko WhatsApp karein.",
+    "since": "",
+    "w": 560,
+    "h": 452
+   },
+   {
+    "id": "f-recs",
+    "title": "Recorded Class Dekhein",
+    "sub": "Class miss ho gayi? Recording dekh lein.",
+    "steps": [
+     "<b>Home</b> page par neeche jayein.",
+     "<b>Class recordings</b> mein class ki tareekh par tap karein aur video chala dein.",
+     "Mushkil hissa rok kar dobara dekhein."
+    ],
+    "tip": "Recording kuch din tak rehti hai. Kitne din, yeh list ke upar likha hota hai. Recording sirf portal wali class ki aati hai, jab teacher record kare.",
+    "since": "",
+    "w": 560,
+    "h": 439
+   },
+   {
+    "id": "s-lessons",
+    "title": "Lesson Kholna",
+    "sub": "Teacher jo lesson khole ga, wahi yahan khulay ga.",
+    "steps": [
+     "Menu se <b>My Lessons</b> dabayein.",
+     "Apna lesson chunein aur us par tap karein.",
+     "<b>Vocabulary, Grammar, Speaking</b> waghera dabane se sirf us skill ke lesson nazar aate hain.",
+     "Grey rang wala lesson abhi <b>band</b> hai. Teacher jab khole ga tab khulay ga."
+    ],
+    "tip": "Lessons tarteeb se parhein. Pehle Lesson 1, phir Lesson 2.",
+    "since": "",
+    "w": 560,
+    "h": 1152
+   },
+   {
+    "id": "s-lesson",
+    "title": "Lesson Parhna",
+    "sub": "Har lesson ke do hissay hain: Lesson aur Games.",
+    "steps": [
+     "<b>Lesson</b> tab mein parhai hai, <b>Games</b> tab mein us lesson ki games.",
+     "Pehle <b>Goal</b> parhein: aaj kya seekhna hai.",
+     "Neeche aate jayein aur har hissa tarteeb se karein.",
+     "<b>Practice</b> ki line batati hai ke kitne hissay check ho chukay hain."
+    ],
+    "tip": "Jahan <b>Listen</b> ka button ho, usay dabayein, sunein aur zor se dohrayein.",
+    "since": "",
+    "w": 560,
+    "h": 1120
+   },
+   {
+    "id": "s-practice",
+    "title": "Practice Aur Check Answers",
+    "sub": "Jawab dein aur foran dekhein ke sahi hai ya nahi.",
+    "steps": [
+     "Sahi lafz par <b>tap</b> karein, ya khali jagah mein lafz likhein.",
+     "Sab jawab de kar <b>Check Answers</b> dabayein.",
+     "<b>Hara rang</b>: jawab sahi hai.",
+     "<b>Laal rang</b>: jawab ghalat hai. Dobara koshish karein."
+    ],
+    "tip": "Ghalti se na darein. Ghalti karna seekhnay ka hissa hai.",
+    "since": "",
+    "w": 560,
+    "h": 1113
+   },
+   {
+    "id": "s-games",
+    "title": "Games Khelna",
+    "sub": "Har lesson ke baad us ki games khelein.",
+    "steps": [
+     "Lesson ke upar <b>Games</b> tab dabayein, ya menu se <b>Quizzes &amp; Games</b> kholein.",
+     "Pehle game ki <b>hidayat</b> parhein ya speaker dabayein.",
+     "Game khatam ho to <b>Next game</b> dabayein.",
+     "Ek game jitni dafa chahein khelein. Aap ka <b>sab se acha score</b> save hota hai."
+    ],
+    "tip": "Awaz na aaye to mobile ki <b>volume</b> barhayein aur silent mode band karein. Phir <b>Test sound</b> dabayein.",
+    "since": "",
+    "w": 560,
+    "h": 1322
+   },
+   {
+    "id": "s-homework",
+    "title": "Homework Bhejna",
+    "sub": "Likh kar, photo se ya video bana kar.",
+    "steps": [
+     "Menu se <b>Homework</b> kholein. <b>To do</b> ka matlab homework baqi hai.",
+     "<b>Your answer</b> mein jawab likhein.",
+     "Copy par kiya ho to <b>Choose File</b> se us ki photo lagayein. Video homework mein video banayein ya chunein.",
+     "<b>Send to teacher</b> dabayein aur page band na karein jab tak bheja na jaye."
+    ],
+    "tip": "Video bhejte waqt acha internet ya Wi-Fi istemal karein.",
+    "since": "",
+    "w": 560,
+    "h": 1120
+   },
+   {
+    "id": "s-feedback",
+    "title": "Teacher Ka Feedback",
+    "sub": "Teacher homework check kar ke yahan jawab deta hai.",
+    "steps": [
+     "Menu se <b>Feedback</b> dabayein.",
+     "Teacher ke <b>stars</b> aur comment dekhein.",
+     "Teacher ne jo bataya ho, usay dobara practice karein."
+    ],
+    "tip": "Feedback samajh na aaye to agli class mein teacher se zaroor poochein.",
+    "since": "",
+    "w": 560,
+    "h": 768
+   },
+   {
+    "id": "s-score",
+    "title": "My Scorecard",
+    "sub": "Apni mehnat ka nateeja khud dekhein.",
+    "steps": [
+     "Menu se <b>My Scorecard</b> dabayein.",
+     "Yahan <b>stars</b>, tests, games aur average score nazar aate hain.",
+     "90% ya zyada par <b>3 stars</b>, 60% ya zyada par <b>2 stars</b>, koshish karne par <b>1 star</b>.",
+     "<b>Print / save PDF</b> se scorecard save kar saktay hain."
+    ],
+    "tip": "Score kam ho to wahi game dobara khelein. Behtar score khud save ho jata hai.",
+    "since": "",
+    "w": 560,
+    "h": 1216
+   }
+  ],
+  "qa": [
+   {
+    "q": "Page theek nazar nahi aa raha",
+    "a": "Page refresh karein. Phir bhi masla ho to browser band kar ke dobara kholein."
+   },
+   {
+    "q": "Awaz nahi aa rahi",
+    "a": "Volume barhayein, silent mode band karein aur headphones nikal kar dekhein."
+   },
+   {
+    "q": "Teacher ko meri awaz nahi ja rahi",
+    "a": "Browser ki settings mein easypeasyeng.net ke liye Microphone ko Allow karein, phir class dobara join karein."
+   },
+   {
+    "q": "Lesson nahi khul raha",
+    "a": "Ho sakta hai teacher ne abhi khola na ho. Teacher se poochein."
+   },
+   {
+    "q": "Video homework nahi ja raha",
+    "a": "Wi-Fi istemal karein aur choti video banayein, phir dobara bhejein."
+   },
+   {
+    "q": "Portal ko app ki tarah rakhna hai",
+    "a": "Android: Chrome mein Install dabayein. iPhone: Safari mein Share, phir Add to Home Screen dabayein."
+   },
+   {
+    "q": "Yeh guide dobara chahiye",
+    "a": "Portal mein login kar ke menu mein <b>Guide</b> kholein. Wahan hamesha sab se nayi guide hoti hai."
+   }
+  ]
+ },
+ "parent": {
+  "title": "Parent Guide",
+  "sub": "Apne bachay ki parhai dekhnay ka aasan tareeqa",
+  "items": [
+   {
+    "id": "login",
+    "title": "Portal Kholein Aur Login Karein",
+    "sub": "Mobile, tablet ya laptop: teeno par chalta hai.",
+    "steps": [
+     "Browser (Chrome ya Safari) mein yeh link kholein: <b>easypeasyeng.net<br>/learning-portal</b>",
+     "<b>Username</b> likhein, jo school ne aap ko diya hai.",
+     "<b>Password</b> likhein. Chhote aur bare huroof ka khayal rakhein.",
+     "<b>Log In</b> dabayein. Apna hi mobile ho to <b>Remember Me</b> par tick rehne dein."
+    ],
+    "tip": "Apna username aur password kisi doosray ko na batayein.",
+    "since": "",
+    "w": 560,
+    "h": 1065
+   },
+   {
+    "id": "forgot",
+    "title": "Password Bhool Gaye?",
+    "sub": "Fikar na karein, naya password WhatsApp par mil jata hai.",
+    "steps": [
+     "Login page par <b>Forgot password?</b> dabayein.",
+     "Apna <b>username</b> ya <b>WhatsApp number</b> likhein.",
+     "<b>Send request</b> dabayein.",
+     "Aakhri qadam: green button <b>Send on WhatsApp</b> dabayein aur WhatsApp mein message <b>Send</b> kar dein."
+    ],
+    "tip": "5 dafa ghalat password likhne par 15 minute intezar karna parta hai. Is liye bhool gaye hon to <b>Forgot password?</b> hi dabayein.",
+    "since": "",
+    "w": 560,
+    "h": 962
+   },
+   {
+    "id": "p-home",
+    "title": "My Children: Apne Bachay Dekhein",
+    "sub": "Ek hi login se apne sab bachon ko dekh saktay hain.",
+    "steps": [
+     "Login ke baad <b>My Children</b> page khulta hai.",
+     "Upar aaj ki <b>class ka waqt</b> nazar aata hai.",
+     "Neeche har bachay ka <b>card</b> hai: lessons, homework aur feedback ki ginti ke sath.",
+     "Poori tafseel ke liye bachay ke card par <b>View details</b> dabayein."
+    ],
+    "tip": "Bachay ka naam nazar na aaye to school ko WhatsApp karein. School usay aap ke account se jor dega.",
+    "since": "",
+    "w": 560,
+    "h": 1248
+   },
+   {
+    "id": "p-child",
+    "title": "Bachay Ki Tafseel",
+    "sub": "Parhai ka poora haal ek page par.",
+    "steps": [
+     "<b>Lessons completed</b>: kitne lesson mukammal hue.",
+     "<b>Homework submitted</b> aur <b>pending</b>: kitna bheja aur kitna baqi hai.",
+     "<b>Overall progress</b>: poori parhai kitne feesad hui.",
+     "Neeche homework par tap kar ke bachay ka jawab aur <b>teacher ka feedback</b> parhein."
+    ],
+    "tip": "Doosray bachay ko dekhnay ke liye upar <b>All my children</b> dabayein.",
+    "since": "",
+    "w": 560,
+    "h": 1216
+   },
+   {
+    "id": "f-class",
+    "title": "Har Class Ki Report",
+    "sub": "Class ke baad teacher yahan aaj ka haal likhta hai.",
+    "steps": [
+     "Bachay ka naam kholein aur <b>Class report</b> tak neeche jayein.",
+     "<b>Present, Late ya Absent</b> se haaziri dekhein.",
+     "<b>We learned</b>: aaj kya parha. <b>New words</b>: naye lafz.",
+     "Neeche skill ke number hote hain, jaise Vocabulary 9/10."
+    ],
+    "tip": "Class miss ho to yahan se us din ka sabaq aur naye lafz dekh lein.",
+    "since": "",
+    "w": 560,
+    "h": 1271
+   },
+   {
+    "id": "f-recs",
+    "title": "Recorded Class Dekhein",
+    "sub": "Class miss ho gayi? Recording dekh lein.",
+    "steps": [
+     "Bachay ka naam kholein aur sab se neeche jayein.",
+     "<b>Class recordings</b> mein class ki tareekh par tap karein aur video chala dein.",
+     "Mushkil hissa rok kar dobara dekhein."
+    ],
+    "tip": "Recording kuch din tak rehti hai. Kitne din, yeh list ke upar likha hota hai. Recording sirf portal wali class ki aati hai, jab teacher record kare.",
+    "since": "",
+    "w": 560,
+    "h": 439
+   },
+   {
+    "id": "p-report",
+    "title": "Monthly Report",
+    "sub": "Har mahine ki report, har skill ke hisab se.",
+    "steps": [
+     "Bachay ke page par <b>Monthly Report</b> mein mahina chunein.",
+     "Bara number poore mahine ka <b>average</b> hai.",
+     "Har skill alag hai: Vocabulary, Listening, Speaking, Reading, Writing aur Grammar.",
+     "<b>Not marked this month</b> ka matlab: is mahine us skill ka kaam check nahi hua."
+    ],
+    "tip": "Number kahan se aate hain, yeh <b>Where Do These Marks Come From?</b> dabane se parh saktay hain.",
+    "since": "",
+    "w": 560,
+    "h": 1322
+   },
+   {
+    "id": "s-home",
+    "title": "Ghar Par Bachay Ki Madad",
+    "sub": "Aap ke rozana chand minute bohat farq daltay hain.",
+    "steps": [
+     "Class se pehle bachay ke account mein <b>login</b> karwa dein aur mic, camera check kar lein.",
+     "Bachay se poochein: <b>\"Aaj konsa lesson kiya?\"</b> aur us ki games khelnay dein.",
+     "Haftay mein do dafa <b>Homework to do</b> dekhein.",
+     "<b>Feedback</b> bachay ke sath parhein aur us ki tareef karein."
+    ],
+    "tip": "Jawab bachay ko khud dene dein, taa ke teacher ko asal level maloom rahe.",
+    "since": "",
+    "w": 560,
+    "h": 1248
+   }
+  ],
+  "qa": [
+   {
+    "q": "Page theek nazar nahi aa raha",
+    "a": "Page refresh karein. Phir bhi masla ho to browser band kar ke dobara kholein."
+   },
+   {
+    "q": "Awaz nahi aa rahi",
+    "a": "Volume barhayein, silent mode band karein aur headphones nikal kar dekhein."
+   },
+   {
+    "q": "Teacher ko meri awaz nahi ja rahi",
+    "a": "Browser ki settings mein easypeasyeng.net ke liye Microphone ko Allow karein, phir class dobara join karein."
+   },
+   {
+    "q": "Lesson nahi khul raha",
+    "a": "Ho sakta hai teacher ne abhi khola na ho. Teacher se poochein."
+   },
+   {
+    "q": "Video homework nahi ja raha",
+    "a": "Wi-Fi istemal karein aur choti video banayein, phir dobara bhejein."
+   },
+   {
+    "q": "Portal ko app ki tarah rakhna hai",
+    "a": "Android: Chrome mein Install dabayein. iPhone: Safari mein Share, phir Add to Home Screen dabayein."
+   },
+   {
+    "q": "Yeh guide dobara chahiye",
+    "a": "Portal mein login kar ke menu mein <b>Guide</b> kholein. Wahan hamesha sab se nayi guide hoti hai."
+   }
+  ]
+ },
+ "teacher": {
+  "title": "Teacher Guide",
+  "sub": "Class, lessons, homework aur report ka aasan tareeqa",
+  "items": [
+   {
+    "id": "login",
+    "title": "Login Karein",
+    "sub": "Apna username aur password school se lein.",
+    "steps": [
+     "Yeh link kholein: <b>easypeasyeng.net<br>/learning-portal</b>",
+     "<b>Username</b> aur <b>Password</b> likhein, phir <b>Log In</b> dabayein.",
+     "Class ke liye <b>computer aur Chrome</b> sab se behtar hai.",
+     "Password bhool jayein to <b>Forgot password?</b> dabayein."
+    ],
+    "tip": "Apna password kisi student ya parent ko na dein.",
+    "since": "",
+    "w": 560,
+    "h": 1065
+   },
+   {
+    "id": "t-home",
+    "title": "Home Page",
+    "sub": "Login ke baad sab se pehle yeh page aata hai.",
+    "steps": [
+     "Upar likha hai: kitni classes, kitne students, aur kitna <b>homework check karna baqi</b> hai.",
+     "<b>My Classes</b>: class shuru karna aur haaziri.",
+     "<b>Course Library</b>: lessons dena.",
+     "<b>Assigned Work</b>: jo kuch de chuke hain, sab ek jagah."
+    ],
+    "tip": "Phone par menu ko ungli se side par khiskayein, baqi buttons nazar aa jayein ge.",
+    "since": "",
+    "w": 560,
+    "h": 1202
+   },
+   {
+    "id": "t-class",
+    "title": "Class Shuru Karein",
+    "sub": "Menu mein My Classes kholein.",
+    "steps": [
+     "Apni class ke neeche <b>Start class in the portal</b> dabayein.",
+     "<b>Send reminder</b> se students ko WhatsApp par yaad dila saktay hain.",
+     "Trial class ke mehman ke liye <b>Guest Links</b> se link banayein.",
+     "Google Meet wali class ke liye <b>Join class</b> dabayein."
+    ],
+    "tip": "Class ke waqt se 5 minute pehle yeh page khol lein.",
+    "since": "",
+    "w": 560,
+    "h": 1107
+   },
+   {
+    "id": "t-lobby",
+    "title": "Recording On Rakhein",
+    "sub": "Class khulne se pehle yeh check karein.",
+    "steps": [
+     "Camera aur mic ki ijazat maangay to <b>Allow</b> dabayein.",
+     "<b>Record this class</b> par nishan lagayein. Isi se students ko recorded class milti hai.",
+     "Apna chehra recording mein na chahiye to <b>Hide my camera in the recording</b> on rakhein.",
+     "<b>Start class</b> dabayein."
+    ],
+    "tip": "Google Meet wali class ki recording portal mein nahi aati. Recording ke liye class portal mein lein.",
+    "since": "",
+    "w": 560,
+    "h": 1202
+   },
+   {
+    "id": "t-room",
+    "title": "Class Ke Andar Ke Buttons",
+    "sub": "Neeche wali line mein sab buttons hain.",
+    "steps": [
+     "<b>Share screen</b>: lesson ya video dikhayein. Awaz ke liye <b>Also share tab audio</b> on karein.",
+     "<b>Board</b>: likhein, highlight karein. <b>Let draw</b> se student bhi likh sakta hai.",
+     "<b>Question</b>: sawal poochein. <b>Timer</b>: waqt lagayein. <b>Star</b>: shabash dein.",
+     "Aakhir mein <b>End class</b> dabayein."
+    ],
+    "tip": "End class ke baad recording save hone tak page band na karein.",
+    "since": "",
+    "w": 560,
+    "h": 1341
+   },
+   {
+    "id": "t-att",
+    "title": "Class Ke Baad Haaziri",
+    "sub": "My Classes mein Attendance and class report kholein.",
+    "steps": [
+     "<b>What we learned today</b>: aaj kya parhaya. Yeh parents parhte hain.",
+     "<b>New words</b>: aaj ke naye lafz likhein.",
+     "<b>Lesson you taught</b>: aaj wala lesson chunein. Us par <b>Taught</b> ka nishan lag jaye ga.",
+     "Har student ka <b>Present, Late ya Absent</b> chunein."
+    ],
+    "tip": "Yeh kaam har class ke baad usi din karein. Parents ko report foran nazar aati hai.",
+    "since": "",
+    "w": 560,
+    "h": 1266
+   },
+   {
+    "id": "t-att2",
+    "title": "Har Student Ke Number",
+    "sub": "Usi page par har student ke naam ke neeche.",
+    "steps": [
+     "<b>Classwork</b> mein 1 se 3 stars dein.",
+     "<b>Skill marks and note</b> khol kar 10 mein se number dein, jaise Vocabulary ya Speaking.",
+     "Neeche parents ke liye chota sa <b>note</b> likh saktay hain.",
+     "Aakhir mein <b>Save attendance and class report</b> dabayein."
+    ],
+    "tip": "Yeh number bachay ki report mein game ke number se double gine jate hain.",
+    "since": "",
+    "w": 560,
+    "h": 1107
+   },
+   {
+    "id": "t-new",
+    "title": "Pehle Dekhein, Phir Dein",
+    "sub": "Course Library mein apni class chunein.",
+    "steps": [
+     "Level chunein, phir <b>Which Class Is This For?</b> mein apni class chunein.",
+     "<b>Taught</b> matlab parha chuke. <b>Given</b> matlab de chuke. <b>Homework Given</b> matlab homework bhi de chuke.",
+     "<b>Show only new lessons</b> par nishan lagayein to sirf naye lessons nazar aayein ge."
+    ],
+    "tip": "Lesson dene se pehle hamesha class chunein. Is se koi lesson dobara nahi jaye ga.",
+    "since": "1.12.0",
+    "w": 560,
+    "h": 1139
+   },
+   {
+    "id": "t-lesson",
+    "title": "Lesson Kholein Aur Parhayein",
+    "sub": "Library mein lesson ke samne Open dabayein.",
+    "steps": [
+     "<b>Lesson</b> mein poora sabaq hai. Class mein <b>Share screen</b> se yahi page dikhayein.",
+     "Naye format wale lessons mein sawal bhi hain. Student jawab chun kar <b>Check Answers</b> dabata hai.",
+     "Neeche <b>Answers</b> aur <b>Teacher plan</b> hai. Yeh sirf teacher ko nazar aate hain."
+    ],
+    "tip": "Screen share karte waqt Answers aur Teacher plan wala hissa na dikhayein.",
+    "since": "",
+    "w": 560,
+    "h": 1266
+   },
+   {
+    "id": "t-lgames",
+    "title": "Lesson Ki Games",
+    "sub": "Usi lesson ke upar Games dabayein.",
+    "steps": [
+     "<b>Games</b> par number likha hai ke kitni games hain.",
+     "Class mein pehli games sath khelein, baqi ghar ke liye chhor dein.",
+     "Bachon ki games mein <b>Urdu hidayat</b> bhi hoti hai.",
+     "Number khud bachay ki report mein chale jate hain."
+    ],
+    "tip": "Student ko har lesson ke sath us ki games khud mil jati hain.",
+    "since": "",
+    "w": 560,
+    "h": 1266
+   },
+   {
+    "id": "t-release",
+    "title": "Naya Lesson Dein",
+    "sub": "Library mein lesson ke samne nishan lagayein.",
+    "steps": [
+     "Jo lesson dena hai us par nishan lagayein. Us ki <b>games khud sath chali jati hain</b>.",
+     "Neeche class ya student chunein.",
+     "Aaj kholna hai to date khali rakhein. Baad mein kholna hai to <b>date</b> chunein.",
+     "<b>Unlock for students</b> dabayein."
+    ],
+    "tip": "Jo lesson class ke paas pehle se hai woh khud chhoot jata hai. Dobara dena ho to Give again par nishan lagayein.",
+    "since": "",
+    "w": 560,
+    "h": 569
+   },
+   {
+    "id": "t-assigned",
+    "title": "Assigned Work: Sab Ek Jagah",
+    "sub": "Jo lessons aur homework de chuke hain, sab yahan hain.",
+    "steps": [
+     "Menu mein <b>Assigned Work</b> kholein aur class ya student chunein.",
+     "Upar ginti hai: kitne lessons diye, kitne parhaye, kitne baqi.",
+     "<b>Next Lessons</b> batata hai ke ab agla lesson kaunsa hai.",
+     "<b>Give New Lessons</b> se sirf naye lessons khulte hain."
+    ],
+    "tip": "Har class se pehle yeh page ek dafa dekh lein.",
+    "since": "1.12.0",
+    "w": 560,
+    "h": 1266
+   },
+   {
+    "id": "t-given",
+    "title": "Lesson Hatana Ho To",
+    "sub": "Assigned Work mein Lessons Given dekhein.",
+    "steps": [
+     "<b>Mark Taught</b>: parha liya ho to yeh dabayein. Ghalti ho to <b>Not Taught</b>.",
+     "<b>Give Homework</b>: isi lesson ka homework dein.",
+     "<b>Remove</b>: lesson aur us ki games wapas le lein. Student ko nazar nahi aaye ga.",
+     "<b>Finished By</b> batata hai ke kitne students ne mukammal kiya."
+    ],
+    "tip": "Remove karne se bachay ke number aur Taught ka nishan khatam nahi hotay. Lesson dobara bhi de saktay hain.",
+    "since": "1.12.0",
+    "w": 560,
+    "h": 1202
+   },
+   {
+    "id": "t-hw",
+    "title": "Homework Dein",
+    "sub": "Assign Homework kholein, phir Assign new homework.",
+    "steps": [
+     "<b>Assign to</b> mein class ya ek student chunein.",
+     "<b>Type</b>: Written ya Video.",
+     "<b>Title</b>, <b>Due date</b> aur <b>Instructions</b> likhein.",
+     "<b>Related lesson</b> zaroor chunein, phir <b>Assign homework</b> dabayein."
+    ],
+    "tip": "Related lesson chunein ge to hi LMS bata sake ga ke is lesson ka homework pehle ja chuka hai.",
+    "since": "",
+    "w": 560,
+    "h": 1266
+   },
+   {
+    "id": "t-repeat",
+    "title": "Homework Repeat Ho To",
+    "sub": "LMS khud rok kar bata deta hai.",
+    "steps": [
+     "Wohi homework dobara dein to yeh <b>laal message</b> aata hai aur homework nahi jata.",
+     "Aap ka likha hua form waise hi rehta hai.",
+     "Title ya lesson badal kar naya homework dein.",
+     "Jaan boojh kar dobara dena ho to neeche <b>Give again</b> par nishan lagayein."
+    ],
+    "tip": "LMS do cheezein dekhta hai: wohi lesson, ya wohi title. Dono badal dein to rok nahi aaye gi.",
+    "since": "1.12.0",
+    "w": 560,
+    "h": 1234
+   },
+   {
+    "id": "t-hwgiven",
+    "title": "Homework Hatana Ho To",
+    "sub": "Assigned Work mein Homework Given dekhein.",
+    "steps": [
+     "Yahan har homework ki tareekh aur kitnon ne bheja, sab likha hai.",
+     "Hatane ke liye <b>Remove</b> dabayein.",
+     "Tabdeeli karni ho to purana <b>Remove</b> karein aur naya dein."
+    ],
+    "tip": "Remove karne se students ke bheje hue jawab bhi hat jate hain. Sab Trash mein jata hai aur admin wapas la sakta hai.",
+    "since": "1.12.0",
+    "w": 560,
+    "h": 1012
+   },
+   {
+    "id": "t-review",
+    "title": "Homework Check Karein",
+    "sub": "Review &amp; Feedback kholein.",
+    "steps": [
+     "<b>Waiting for review</b> mein woh homework hai jo check karna baqi hai.",
+     "Jawab parhein, ya video aur awaz sunein.",
+     "<b>Written remarks</b> mein acha comment likhein aur <b>Grade / stars</b> dein.",
+     "<b>Send feedback</b> dabayein."
+    ],
+    "tip": "Pehle ek achi baat likhein, phir ek cheez jo behtar karni hai.",
+    "since": "",
+    "w": 560,
+    "h": 1266
+   },
+   {
+    "id": "t-mr",
+    "title": "Monthly Report Bharein",
+    "sub": "My Students mein student ka naam kholein.",
+    "steps": [
+     "Skills, lafz, haaziri aur games ke number <b>khud aa jate hain</b>.",
+     "Aap sirf <b>Class Habits</b> mein 5 mein se number dein.",
+     "<b>Strengths</b>: bacha kis mein acha hai.",
+     "<b>Practise At Home</b>: ghar par kya kare."
+    ],
+    "tip": "Pre A1 ke ilawa baqi levels mein Creative Writing ke number bhi dene hotay hain.",
+    "since": "",
+    "w": 560,
+    "h": 1266
+   },
+   {
+    "id": "t-mr2",
+    "title": "Report Parents Ko Dikhayein",
+    "sub": "Share kiye baghair parents ko nazar nahi aati.",
+    "steps": [
+     "<b>Next Month We Will</b> aur <b>Message</b> likhein.",
+     "<b>Share this report</b> par nishan zaroor lagayein.",
+     "Email bhejni ho to <b>Email the parents</b> par bhi nishan lagayein.",
+     "<b>Save Report</b> dabayein."
+    ],
+    "tip": "Yeh har mahine ke aakhri hafte mein har student ke liye karein.",
+    "since": "",
+    "w": 560,
+    "h": 1107
+   }
+  ],
+  "qa": [
+   {
+    "q": "Lesson dete waqt likha aata hai \"skipped\".",
+    "a": "Matlab class ke paas yeh lesson pehle se hai. Naya lesson chunein, ya Give again par nishan lagayein."
+   },
+   {
+    "q": "Naya student aaya hai, usay purane lessons nazar nahi aate.",
+    "a": "Naye student ko sirf aaj ke baad wale lessons milte hain. Purana lesson dena ho to us student ko chun kar lesson dein."
+   },
+   {
+    "q": "Ek hi student se lesson hatana hai, poori class se nahi.",
+    "a": "Class ko diya hua lesson poori class se hatta hai. Ek student ko alag se diya ho to sirf us se hatta hai."
+   },
+   {
+    "q": "Student kehta hai lesson nazar nahi aa raha.",
+    "a": "Assigned Work mein dekhein. \"Opens\" likha ho to woh us tareekh ko khule ga."
+   },
+   {
+    "q": "Class mein camera ya mic nahi chal raha.",
+    "a": "Chrome istemal karein, Allow dabayein aur Zoom ya Meet band karein. Phir page dobara kholein."
+   },
+   {
+    "q": "Yeh guide dobara chahiye",
+    "a": "Portal mein login kar ke menu mein <b>Guide</b> kholein. Wahan hamesha sab se nayi guide hoti hai."
+   }
+  ]
+ },
+ "benefits": {
+  "title": "Learning Portal Ke Faiday",
+  "sub": "Students aur parents ko kya kya milta hai",
+  "items": [
+   {
+    "id": "f-live",
+    "label": "Live Class",
+    "title": "Live Class, Portal Ke Andar",
+    "sub": "Teacher class shuru kare to Home par hara button aa jata hai.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Student Home par <b>Join the class</b> dabata hai aur class khul jati hai.",
+     "<b>Student Ko Faida:</b> Link dhoondne ki zaroorat nahi. Ek button dabayein aur class mein pohanch jayein.",
+     "<b>Parents Ko Faida:</b> Bachay ki class ka waqt aap ko apne account mein bhi nazar aata hai."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 681
+   },
+   {
+    "id": "f-room",
+    "label": "Live Class",
+    "title": "Class Se Pehle Camera Aur Mic Check",
+    "sub": "Class mein jane se pehle hi pata chal jata hai ke sab theek hai.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Class khulne se pehle ek page aata hai jahan camera aur mic check hote hain.",
+     "<b>Student Ko Faida:</b> Class ke darmiyan \"awaz nahi aa rahi\" wala masla kam hota hai. Camera band bhi rakh saktay hain.",
+     "<b>Parents Ko Faida:</b> Bachay ko class ke liye tayyar karna aasan ho jata hai."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 787
+   },
+   {
+    "id": "f-board",
+    "label": "Live Class",
+    "title": "Live Board, Sab Ke Samne",
+    "sub": "Teacher likhta hai, student foran dekhta hai.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Teacher class mein <b>white board</b> khol kar pen, highlighter aur text se likhta hai. Teacher apni <b>screen</b> bhi dikha sakta hai.",
+     "<b>Student Ko Faida:</b> Spelling, jumlay aur tasveerein live dekh kar samajhna aasan hota hai. Teacher ijazat de to student khud bhi board par likh sakta hai.",
+     "<b>Parents Ko Faida:</b> Bacha sirf sunta nahi, likha hua bhi sath sath dekhta hai."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 333
+   },
+   {
+    "id": "f-question",
+    "label": "Live Class",
+    "title": "Class Mein Hissa Lena",
+    "sub": "Sawal, chat, hath uthana aur stars.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Teacher class ke darmiyan <b>Quick Question</b> bhejta hai aur student apni screen par jawab chunta hai. <b>Raise hand</b>, <b>Chat</b> aur timer bhi hain.",
+     "<b>Student Ko Faida:</b> Student sirf sunta nahi, khud hissa leta hai. Acha kaam karne par teacher <b>star</b> deta hai.",
+     "<b>Parents Ko Faida:</b> Teacher ko pata chalta hai ke kis bachay ne kya jawab diya, is liye har bachay par nazar rehti hai."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 1149
+   },
+   {
+    "id": "f-recs",
+    "label": "Live Class",
+    "title": "Recorded Class Dobara Dekhein",
+    "sub": "Class miss ho gayi? Recording dekh lein.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Portal ke andar wali class teacher <b>record</b> kare to recording portal mein aa jati hai. Us par tareekh, waqt aur kitne minute ki hai, sab likha hota hai.",
+     "<b>Student Ko Faida:</b> Mushkil hissa rok kar dobara dekh saktay hain. Chutti ho jaye to bhi sabaq reh nahi jata.",
+     "<b>Parents Ko Faida:</b> Aap bhi dekh saktay hain ke class mein kya parhaya gaya. Recording sirf usi class ke students aur un ke parents dekh saktay hain."
+    ],
+    "tip": "Recording kuch din tak rehti hai (kitne din, yeh list ke upar likha hota hai), is liye waqt par dekh lein.",
+    "since": "",
+    "w": 560,
+    "h": 439
+   },
+   {
+    "id": "f-class",
+    "label": "Live Class",
+    "title": "Har Class Ki Report",
+    "sub": "Class ke baad: haaziri, aaj ka sabaq aur number.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Teacher har class ka haal likhta hai: <b>Present, Late ya Absent</b>, aaj kya seekha, naye lafz, skill ke number aur classwork ke stars.",
+     "<b>Student Ko Faida:</b> Jo class miss ho, us ka sabaq aur naye lafz yahan se parh saktay hain.",
+     "<b>Parents Ko Faida:</b> Mahina khatam hone ka intezar nahi. Teacher report save kare to aap foran dekh saktay hain ke aaj class mein kya hua."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 1271
+   },
+   {
+    "id": "s-lessons",
+    "label": "Lessons Aur Games",
+    "title": "Lessons Tarteeb Se, Ek Hi Jagah",
+    "sub": "Har unit aur har lesson apni jagah par.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> <b>My Lessons</b> mein teacher ke khole hue lessons tarteeb se hote hain. Mukammal lesson par <b>Completed</b> likha aata hai.",
+     "<b>Student Ko Faida:</b> Class ke baad bhi lesson dobara parh saktay hain. Copy ya notes gum hone ka masla nahi.",
+     "<b>Parents Ko Faida:</b> Aap dekh saktay hain ke bacha kis lesson tak pohancha hai."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 1152
+   },
+   {
+    "id": "f-words",
+    "label": "Lessons Aur Games",
+    "title": "Lafz Sunein, Urdu Matlab Ke Sath",
+    "sub": "Naye lafz par tap karein aur us ki awaz sunein.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Lesson ke lafzon ke card hain. Card par tap karne se lafz ki <b>awaz</b> aati hai. Bachon ke lessons mein <b>Urdu matlab</b> bhi hota hai.",
+     "<b>Student Ko Faida:</b> Lafz ka matlab aur bolne ka tareeqa dono ek sath seekhte hain.",
+     "<b>Parents Ko Faida:</b> Aap bhi bachay ke sath lafz sun kar practice karwa saktay hain."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 772
+   },
+   {
+    "id": "f-tap",
+    "label": "Lessons Aur Games",
+    "title": "Games Se Seekhna",
+    "sub": "Sunein, tasveer pehchanein aur jawab dein.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Lesson ke sath us ki apni <b>games</b> hoti hain: sun kar tasveer chunna, jore milana, kahani tarteeb dena aur bohat kuch.",
+     "<b>Student Ko Faida:</b> Parhai khel jaisi lagti hai aur wahi lafz baar baar yaad hote hain.",
+     "<b>Parents Ko Faida:</b> Bachay ka screen ka waqt English seekhnay mein lagta hai."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 1150
+   },
+   {
+    "id": "f-sentence",
+    "label": "Lessons Aur Games",
+    "title": "Jumlay Banana Seekhein",
+    "sub": "Lafzon ko sahi tarteeb mein laga kar jumla banayein.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Bacha pehle jumla <b>sunta</b> hai, phir lafzon ko tap kar ke sahi tarteeb mein lagata hai.",
+     "<b>Student Ko Faida:</b> Sirf lafz nahi, poora jumla banana aata hai. Grammar bhi sath sath samajh aati hai.",
+     "<b>Parents Ko Faida:</b> Report mein nazar aata hai ke bachay ne kaunse jumlay banaye."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 1150
+   },
+   {
+    "id": "f-speak",
+    "label": "Lessons Aur Games",
+    "title": "Bol Kar Record Karein",
+    "sub": "Speaking ki practice ghar par bhi.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Bachon ke kai lessons mein bacha mic dabata hai, jumla bolta hai aur recording <b>teacher ko bhejta</b> hai.",
+     "<b>Student Ko Faida:</b> Sharmeelay bachay bhi araam se bol saktay hain. Pasand na aaye to dobara record karein.",
+     "<b>Parents Ko Faida:</b> Teacher bachay ki awaz sun kar us ki speaking check karta hai."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 1150
+   },
+   {
+    "id": "f-urdu",
+    "label": "Lessons Aur Games",
+    "title": "Urdu Mein Hidayat",
+    "sub": "Bachon ki games mein hidayat English aur Urdu dono mein.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Game ke upar likha hota hai ke kya karna hai, <b>Urdu</b> mein bhi. Speaker dabane se hidayat sunai deti hai.",
+     "<b>Student Ko Faida:</b> Bacha khud samajh kar game khel leta hai.",
+     "<b>Parents Ko Faida:</b> English na bhi aati ho to aap bachay ki madad kar saktay hain."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 1150
+   },
+   {
+    "id": "s-homework",
+    "label": "Homework Aur Stars",
+    "title": "Homework Mobile Se Bhejein",
+    "sub": "Likh kar, photo se ya video bana kar.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Homework portal mein hi milta hai aur wahin se <b>teacher ko bheja</b> jata hai.",
+     "<b>Student Ko Faida:</b> Copy ki photo khench kar bhej dein. Kaunsa homework baqi hai, yeh bhi saaf likha hota hai.",
+     "<b>Parents Ko Faida:</b> Aap ko pata hota hai ke homework bheja gaya ya abhi baqi hai."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 1120
+   },
+   {
+    "id": "s-feedback",
+    "label": "Homework Aur Stars",
+    "title": "Teacher Ka Feedback",
+    "sub": "Har check hue homework par stars aur comment.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Teacher homework check kar ke <b>stars</b> aur apna comment likhta hai.",
+     "<b>Student Ko Faida:</b> Pata chalta hai ke kya acha kiya aur kya behtar karna hai.",
+     "<b>Parents Ko Faida:</b> Teacher ki raaye aap khud parh saktay hain, poochnay ki zaroorat nahi."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 768
+   },
+   {
+    "id": "s-score",
+    "label": "Homework Aur Stars",
+    "title": "Scorecard Aur Stars",
+    "sub": "Mehnat ka nateeja foran nazar aata hai.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Tests, games aur lessons ka hisab <b>My Scorecard</b> mein hota hai. Har achi koshish par stars miltay hain.",
+     "<b>Student Ko Faida:</b> Zyada stars lenay ka shauq bachay ko dobara practice karwata hai.",
+     "<b>Parents Ko Faida:</b> Scorecard ko <b>Print / save PDF</b> se save kar saktay hain."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 1216
+   },
+   {
+    "id": "p-report",
+    "label": "Reports",
+    "title": "Report: Har Skill Ka Mahana Number",
+    "sub": "Har mahine ka haal, aur pichle mahine se farq.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Har mahine ki report mein number, average aur <b>pichle mahine se muqabla</b> hota hai.",
+     "<b>Student Ko Faida:</b> Apni taraqqi mahina ba mahina dekh saktay hain.",
+     "<b>Parents Ko Faida:</b> Mahina chunein aur poori report parhein. School se poochnay ka intezar nahi."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 1322
+   },
+   {
+    "id": "f-mwords",
+    "label": "Reports",
+    "title": "Report: Kitne Naye Lafz Seekhay",
+    "sub": "Ginti bhi, aur lafzon ke naam bhi.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Monthly Report mein teen ginti hain: is mahine ke <b>naye lafz</b>, ab tak <b>pakkay yaad</b> lafz, aur woh lafz jin ki <b>practice baqi</b> hai.",
+     "<b>Student Ko Faida:</b> Pata hota hai ke kaunse lafz abhi dohranay hain.",
+     "<b>Parents Ko Faida:</b> Neeche lafzon ke naam bhi likhe hote hain. Khanay ki mez par 5 lafz pooch lein, revision ho jaye gi."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 605
+   },
+   {
+    "id": "f-habits",
+    "label": "Reports",
+    "title": "Report: Class Mein Kaisa Hai",
+    "sub": "Teacher 5 mein se number deta hai.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Teacher in par number deta hai: class mein hissa lena, <b>confidence</b> se bolna, saaf <b>pronunciation</b>, dehan se sunna, waqt par homework. Sath mein <b>haaziri</b>, homework aur games ki ginti.",
+     "<b>Student Ko Faida:</b> Number ke ilawa apni aadatein bhi behtar karne ka mauqa milta hai.",
+     "<b>Parents Ko Faida:</b> Aap ko sirf marks nahi, bachay ka confidence aur rawaiya bhi pata chalta hai."
+    ],
+    "tip": "Jin levels mein Writing hai, un mein ideas, lafz, grammar, spelling aur tarteeb ke number bhi alag hote hain.",
+    "since": "",
+    "w": 560,
+    "h": 821
+   },
+   {
+    "id": "f-progress",
+    "label": "Reports",
+    "title": "Report: 3 Mahine Ki Taraqqi",
+    "sub": "Teen mahine sath sath, ek hi nazar mein.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Report mein chart hota hai jo <b>pichle 3 mahine</b> ke number dikhata hai. Har skill ke sath bhi likha hota hai ke pichle mahine se kitna farq aaya.",
+     "<b>Student Ko Faida:</b> Apni mehnat ka nateeja barhta hua dekh kar aur shauq hota hai.",
+     "<b>Parents Ko Faida:</b> Ek nazar mein pata chal jata hai ke bacha aage barh raha hai ya madad ki zaroorat hai."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 409
+   },
+   {
+    "id": "f-strength",
+    "label": "Reports",
+    "title": "Report: Teacher Ka Paigham",
+    "sub": "Bachay ki khoobiyan, ghar ki practice aur agla mahina.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Teacher khud likhta hai: <b>Strengths</b> (bacha kis mein acha hai), <b>Practise At Home</b> (ghar par kya karein), <b>Next Month We Will</b> (agle mahine kya parhein ge) aur apna paigham.",
+     "<b>Student Ko Faida:</b> Apni khoobi parh kar hausla barhta hai aur agla qadam saaf hota hai.",
+     "<b>Parents Ko Faida:</b> Aap ko andaza nahi lagana parta ke ghar par kya karwana hai. Report ko <b>Print Or Save As PDF</b> se save bhi kar saktay hain."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 1006
+   },
+   {
+    "id": "f-skills",
+    "label": "Reports",
+    "title": "Har Skill Ki Alag Report",
+    "sub": "Bachay ki taqat aur kamzori saaf nazar aati hai.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Vocabulary, Listening, Speaking, Reading, Writing aur Grammar, <b>har skill ke number alag</b> hain.",
+     "<b>Student Ko Faida:</b> Student ko pata hota hai ke kis skill par zyada mehnat karni hai.",
+     "<b>Parents Ko Faida:</b> \"Bacha kaisa chal raha hai?\" ka jawab number ke sath milta hai."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 1150
+   },
+   {
+    "id": "f-learned",
+    "label": "Reports",
+    "title": "Bachay Ne Kya Kya Seekha",
+    "sub": "Seekhay hue lafz aur jumlay, naam ke sath.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Portal khud likhta hai ke bachay ne <b>kaunse lafz</b> seekhay aur <b>kaunse jumlay</b> banaye.",
+     "<b>Student Ko Faida:</b> Apne seekhay hue lafz ek jagah dekh kar dohra saktay hain.",
+     "<b>Parents Ko Faida:</b> Bachay se wahi lafz pooch kar ghar par revision karwa dein."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 1150
+   },
+   {
+    "id": "f-kids",
+    "label": "Parent Account",
+    "title": "Ek Login, Sab Bachay",
+    "sub": "Do ya zyada bachay hon to bhi ek hi parent account.",
+    "steps": [
+     "<b>Yeh Kya Hai:</b> Parent account mein <b>har bachay ka alag card</b> hota hai: lessons, homework aur feedback ke sath.",
+     "<b>Student Ko Faida:</b> Har bachay ka apna account, apne lessons aur apna scorecard hota hai.",
+     "<b>Parents Ko Faida:</b> Alag alag login yaad rakhnay ki zaroorat nahi. Sab bachay ek page par."
+    ],
+    "tip": "",
+    "since": "",
+    "w": 560,
+    "h": 938
+   }
+  ],
+  "qa": []
+ }
+}

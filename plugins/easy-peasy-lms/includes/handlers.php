@@ -254,6 +254,7 @@ epe_handler( 'epe_delete_student', 'admin', function () {
 		$wpdb->delete( epe_table( $t ), array( 'student_id' => $sid ) );
 	}
 	$wpdb->delete( epe_table( 'releases' ), array( 'target_type' => 'student', 'target_id' => $sid ) );
+	$wpdb->delete( epe_table( 'taught' ), array( 'target_type' => 'student', 'target_id' => $sid ) );
 	$wpdb->delete( epe_table( 'homework' ), array( 'target_type' => 'student', 'target_id' => $sid ) );
 	require_once ABSPATH . 'wp-admin/includes/user.php';
 	wp_delete_user( $sid );
@@ -360,6 +361,7 @@ epe_handler( 'epe_delete_group', 'staff', function () {
 	$hw = $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'homework' ) . " WHERE target_type = 'group' AND target_id = %d", $gid ) );
 	foreach ( $hw as $id ) $wpdb->delete( epe_table( 'homework' ), array( 'id' => (int) $id ) );
 	$wpdb->delete( epe_table( 'releases' ), array( 'target_type' => 'group', 'target_id' => $gid ) );
+	$wpdb->delete( epe_table( 'taught' ), array( 'target_type' => 'group', 'target_id' => $gid ) );
 	$wpdb->delete( epe_table( 'group_students' ), array( 'group_id' => $gid ) );
 	$wpdb->update( epe_table( 'invites' ), array( 'group_id' => 0 ), array( 'group_id' => $gid ) );
 	$wpdb->delete( epe_table( 'groups' ), array( 'id' => $gid ) );
@@ -485,9 +487,12 @@ epe_handler( 'epe_release_lessons', 'staff', function () {
 	if ( ! $target || ! epe_can_target( $target[0], $target[1] ) ) epe_fail( 'Choose one of your groups or students.' );
 	$from = epe_clean_date( epe_post( 'available_from' ) );
 	$n    = 0;
+	$skip = 0; // 1.12.0: lessons this class already has are not given twice, unless the teacher ticks the box
+	$hist = '1' === epe_post( 'again' ) ? array() : epe_target_history( $target[0], $target[1] );
 	foreach ( (array) epe_post( 'lessons', array() ) as $lid ) {
 		$lid = (int) $lid;
 		if ( ! epe_get_lesson( $lid ) ) continue;
+		if ( $hist && ( isset( $hist['given'][ $lid ] ) || isset( $hist['taught'][ $lid ] ) ) ) { $skip++; continue; }
 		$exists = $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'releases' ) . ' WHERE lesson_id = %d AND target_type = %s AND target_id = %d', $lid, $target[0], $target[1] ) );
 		$row = array( 'available_from' => $from ? $from : null, 'released_by' => get_current_user_id(), 'released_at' => epe_now() );
 		if ( $exists ) {
@@ -497,8 +502,10 @@ epe_handler( 'epe_release_lessons', 'staff', function () {
 		}
 		$n++;
 	}
-	if ( ! $n ) epe_fail( 'Tick at least one lesson to release.' );
-	epe_done( sprintf( '%d lesson(s) released to %s%s.', $n, epe_target_label( $target[0], $target[1] ), $from ? ' from ' . epe_fmt_date( $from ) : '' ) );
+	$who  = esc_html( epe_target_label( $target[0], $target[1] ) );
+	$note = $skip ? sprintf( '%d lesson(s) were skipped because %s already had them. To give them again, tick "Give again".', $skip, $who ) : '';
+	if ( ! $n ) epe_fail( $note ? $note : 'Tick at least one lesson to release.' );
+	epe_done( trim( sprintf( '%d lesson(s) released to %s%s.', $n, $who, $from ? ' from ' . epe_fmt_date( $from ) : '' ) . ' ' . $note ) );
 } );
 
 epe_handler( 'epe_unrelease', 'staff', function () {
@@ -506,7 +513,13 @@ epe_handler( 'epe_unrelease', 'staff', function () {
 	$r = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . epe_table( 'releases' ) . ' WHERE id = %d', (int) epe_post( 'release_id' ) ) );
 	if ( ! $r || ! epe_can_target( $r->target_type, $r->target_id ) ) epe_fail( 'Release not found.' );
 	$wpdb->delete( epe_table( 'releases' ), array( 'id' => $r->id ) );
-	epe_done( 'Lesson locked again for ' . epe_target_label( $r->target_type, $r->target_id ) . '.' );
+	$l = epe_get_lesson( $r->lesson_id );
+	if ( $l && epe_post( 'with_games' ) ) { // the quizzes and games that were given with this lesson
+		foreach ( epe_lesson_numbers( $l->level ) as $gid => $x ) {
+			if ( ! empty( $x['parent'] ) && (int) $x['parent'] === (int) $l->id ) $wpdb->delete( epe_table( 'releases' ), array( 'lesson_id' => (int) $gid, 'target_type' => $r->target_type, 'target_id' => $r->target_id ) );
+		}
+	}
+	epe_done( 'Lesson removed for ' . esc_html( epe_target_label( $r->target_type, $r->target_id ) ) . '. Their marks are still saved.' );
 } );
 
 /* ---------- Staff: homework & feedback ---------- */
@@ -517,6 +530,15 @@ epe_handler( 'epe_add_homework', 'staff', function () {
 	if ( ! $target || ! epe_can_target( $target[0], $target[1] ) ) epe_fail( 'Choose one of your groups or students.' );
 	$title = epe_post_text( 'title' );
 	if ( ! $title ) epe_fail( 'Homework needs a title.' );
+	// 1.12.0: the same homework is not given twice by mistake. The form comes back filled in, with a "Give again" box.
+	$old = '1' === epe_post( 'again' ) ? null : epe_homework_repeat( $target[0], $target[1], (int) epe_post( 'lesson_id' ), $title );
+	if ( $old ) {
+		$d = array();
+		foreach ( array( 'target', 'hw_type', 'title', 'due_date', 'lesson_id' ) as $k ) $d[ $k ] = epe_post_text( $k );
+		$d['instructions'] = epe_post_textarea( 'instructions' );
+		set_transient( 'epe_hw_draft_' . get_current_user_id(), $d, 10 * MINUTE_IN_SECONDS );
+		epe_fail( 'Not given yet: ' . esc_html( epe_target_label( $target[0], $target[1] ) ) . ' already got "' . esc_html( $old->title ) . '" on ' . esc_html( epe_fmt_date( substr( $old->created_at, 0, 10 ) ) ) . '. Change the homework, or tick "Give again" and press Assign homework.' );
+	}
 	$wpdb->insert( epe_table( 'homework' ), array(
 		'title'        => $title,
 		'instructions' => epe_post_textarea( 'instructions' ),
