@@ -118,6 +118,20 @@ add_action( 'rest_api_init', function () {
 					$new['level'] = $lv;
 				}
 				if ( isset( $p['topic'] ) ) $new['topic'] = substr( sanitize_text_field( (string) $p['topic'] ), 0, 100 );
+				// 1.11.0: kids lesson packs (new words, sentence pattern, games inside the lesson)
+				if ( isset( $p['pattern'] ) ) $new['pattern'] = substr( sanitize_text_field( (string) $p['pattern'] ), 0, 255 );
+				if ( isset( $p['words'] ) ) {
+					if ( ! is_array( $p['words'] ) ) return new WP_Error( 'epe_bad_words', 'words must be a list. Nothing was changed.', array( 'status' => 400 ) );
+					$new['words'] = wp_json_encode( array_values( epe_pack_clean( $p['words'] ) ) );
+				}
+				if ( isset( $p['games'] ) ) {
+					$known = array( 'flashcards', 'listen_and_tap', 'first_sound_match', 'sentence_builder', 'speak_and_record', 'story_order', 'memory_match', 'reading_quiz', 'sound_show', 'trace', 'sound_pick', 'picture_sound', 'blend_it' );
+					if ( ! is_array( $p['games'] ) ) return new WP_Error( 'epe_bad_games', 'games must be a list. Nothing was changed.', array( 'status' => 400 ) );
+					foreach ( $p['games'] as $i => $g ) {
+						if ( ! is_array( $g ) || empty( $g['game_type'] ) || ! in_array( $g['game_type'], $known, true ) ) return new WP_Error( 'epe_bad_games', 'Game ' . ( $i + 1 ) . ' has an unknown game_type. Nothing was changed.', array( 'status' => 400 ) );
+					}
+					$new['games'] = wp_json_encode( array_values( epe_pack_clean( $p['games'] ) ) );
+				}
 				$to_level = isset( $new['level'] ) ? $new['level'] : $l->level;
 				if ( isset( $p['title'] ) || $to_level !== $l->level ) {
 					$t = isset( $p['title'] ) ? sanitize_text_field( (string) $p['title'] ) : $l->title;

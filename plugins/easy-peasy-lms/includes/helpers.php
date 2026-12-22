@@ -208,7 +208,23 @@ function epe_student_releases( $sid ) {
 		 FROM ' . epe_table( 'releases' ) . ' r JOIN ' . epe_table( 'lessons' ) . " l ON l.id = r.lesson_id
 		 WHERE $where GROUP BY l.id ORDER BY l.level, l.sort_order, l.id"
 	);
-	return $rows ? $rows : array();
+	$rows = $rows ? $rows : array();
+	// 1.11.0: a lesson's own quizzes and games come with it (games added later reach students who already have the lesson)
+	if ( $rows && function_exists( 'epe_lesson_numbers' ) ) {
+		$have = array(); $from = array(); $levels = array();
+		foreach ( $rows as $r ) { $have[ (int) $r->id ] = true; $from[ (int) $r->id ] = $r->available_from; $levels[ $r->level ] = true; }
+		$add = array();
+		foreach ( array_keys( $levels ) as $lv ) {
+			foreach ( epe_lesson_numbers( $lv ) as $id => $x ) {
+				if ( ! empty( $x['parent'] ) && isset( $have[ (int) $x['parent'] ] ) && ! isset( $have[ (int) $id ] ) ) $add[ (int) $id ] = $from[ (int) $x['parent'] ];
+			}
+		}
+		if ( $add ) {
+			$extra = $wpdb->get_results( 'SELECT * FROM ' . epe_table( 'lessons' ) . ' WHERE id IN (' . implode( ',', array_map( 'intval', array_keys( $add ) ) ) . ')' );
+			foreach ( (array) $extra as $e ) { $e->available_from = $add[ (int) $e->id ]; $rows[] = $e; }
+		}
+	}
+	return $rows;
 }
 
 /** Lessons the student can open today. */

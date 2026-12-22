@@ -194,7 +194,7 @@ function epe_has_practice( $html ) {
 
 /** Turn [[...]] tokens into practice fields. */
 function epe_practice_fields( $html ) {
-	return preg_replace_callback( '/\[\[([^\]]{1,400})\]\]/u', function ( $m ) {
+	return preg_replace_callback( '/\[\[([^\]]{1,1200})\]\]/u', function ( $m ) {
 		$raw = trim( html_entity_decode( wp_strip_all_tags( $m[1] ), ENT_QUOTES, 'UTF-8' ) );
 		if ( preg_match( '/^write\s*:\s*(.*)$/isu', $raw, $w ) ) {
 			return '<span class="epe-pq epe-pq-write" data-model="' . esc_attr( trim( $w[1] ) ) . '"><textarea rows="3" placeholder="Write your answer here"></textarea></span>';

@@ -308,7 +308,7 @@ Player.prototype.sentenceBuilder = function (g, idx) {
   var draw = function (retry) { box.innerHTML = '';
     if (s >= list.length) { box.append(trophy('You built ' + score + ' of ' + list.length + ' sentences on the first try!')); say('Well done!'); self.save(idx, g, score, list.length); return; }
     var S = list[s], built = [], slot = el('div', { className: 'epg-slot' }), bank = el('div', { className: 'epg-row' });
-    var mixed = (S.shuffled_words || []).slice();
+    var mixed = (S.shuffled_words && S.shuffled_words.length ? S.shuffled_words : shuffle(S.answer_words || [])).slice();
     // Never show the words already in the right order (some pack sentences came unshuffled).
     if (mixed.length !== S.answer_words.length || mixed.join(' ') === S.answer_words.join(' ')) {
       for (var tries = 0; tries < 8 && (tries === 0 || mixed.join(' ') === S.answer_words.join(' ')); tries++) mixed = shuffle(S.answer_words);
@@ -482,7 +482,7 @@ Player.prototype.trace = function (g, idx) {
     if (i >= list.length) { box.append(trophy('You wrote ' + list.length + (list.length > 1 ? ' letters!' : ' letter!'))); self.save(idx, g, score, list.length); return; }
     var L = list[i], size = 280, c = el('canvas', { className: 'epg-trace', width: size * 2, height: size * 2 }), x = c.getContext('2d'), tries = 0;
     var mask = document.createElement('canvas'); mask.width = mask.height = size * 2; var m = mask.getContext('2d');
-    var font = (L.length > 1 ? 300 : 400) + 'px "Baloo 2", "Comic Sans MS", system-ui, sans-serif';
+    var font = (L.length > 1 ? Math.min(300, Math.floor(900 / L.length)) : 400) + 'px "Baloo 2", "Comic Sans MS", system-ui, sans-serif';
     var paintGuide = function () { x.clearRect(0, 0, size * 2, size * 2); x.font = font; x.textAlign = 'center'; x.textBaseline = 'middle';
       x.fillStyle = '#FFF1B8'; x.fillText(L, size, size * 1.05); x.setLineDash([14, 14]); x.lineWidth = 6; x.strokeStyle = '#E0A800'; x.strokeText(L, size, size * 1.05); x.setLineDash([]); };
     m.font = font; m.textAlign = 'center'; m.textBaseline = 'middle'; m.fillStyle = '#000'; m.fillText(L, size, size * 1.05);
