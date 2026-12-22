@@ -1,5 +1,5 @@
 === Easy Peasy WordPower ===
-Stable tag: 0.3.3
+Stable tag: 0.3.4
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -17,6 +17,10 @@ Word order uses wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq), da
 Meanings, Urdu and examples are written by Easy Peasy English.
 
 == Changelog ==
+= 0.3.4 =
+* New accounts get an email with a "Confirm My Email" button. Log in opens after the email is confirmed; the link works for 2 days and can be sent again. Old accounts are not changed.
+* A wrong password now shows a clear message in the form.
+
 = 0.3.3 =
 * Sign up and log in: the titles (Your Name, Email, Password) show again; the website theme was making them see-through. Example text in every box and a neat border.
 

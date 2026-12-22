@@ -137,6 +137,7 @@ add_shortcode( 'epe_login', function () {
 
 /** Failed logins from our form return to the portal instead of wp-login.php. */
 add_action( 'wp_login_failed', function ( $username, $error = null ) {
+	if ( ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || wp_doing_ajax() ) return; // Games and WordPower forms show the message themselves
 	$ref = isset( $_SERVER['HTTP_REFERER'] ) ? wp_unslash( $_SERVER['HTTP_REFERER'] ) : '';
 	if ( $ref && false === strpos( $ref, 'wp-login' ) && false === strpos( $ref, 'wp-admin' ) ) {
 		$code = $error instanceof WP_Error && in_array( $error->get_error_code(), array( 'epe_paused', 'epe_locked' ), true ) ? substr( $error->get_error_code(), 4 ) : 'failed';

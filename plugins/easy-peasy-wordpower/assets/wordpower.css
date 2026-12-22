@@ -343,3 +343,8 @@ body .epw .epw-form input:not(.epw-hp):not([type="submit"]):not([type="button"])
 body .epw .epw-form input:not(.epw-hp):not([type="submit"]):not([type="button"]) { font-size: 16px; margin-top: 6px; }
 body .epw .epw-form input:not(.epw-hp):not([type="submit"]):not([type="button"]):focus, body .epw .epw-spell input:not([type="submit"]):not([type="button"]):focus { border: 2px solid var(--c1); border-radius: 14px; outline: 0; box-shadow: 0 0 0 3px #eadcec; }
 body .epw .epw-form input::placeholder, body .epw .epw-spell input::placeholder { color: #857a96; opacity: 1; font-style: normal; font-weight: 400; }
+.epw-msg.is-info { color: var(--c1); }
+.epw-note { border-radius: 14px; padding: 12px 14px; margin: 0 0 14px; font-weight: 600; }
+.epw-note.is-ok { background: #e7f7ee; color: #166534; } .epw-note.is-bad { background: #fdecef; color: #9f1239; }
+.epw-mailacts { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+.epw-signup p strong { overflow-wrap: anywhere; }

@@ -291,13 +291,24 @@ function epw_rest_signup( WP_REST_Request $req ) {
 	if ( mb_strlen( $name ) < 2 ) return new WP_Error( 'epw_name', 'Please write your name.', array( 'status' => 400 ) );
 	if ( ! is_email( $email ) ) return new WP_Error( 'epw_email', 'Please write a correct email.', array( 'status' => 400 ) );
 	if ( strlen( $pass ) < 6 ) return new WP_Error( 'epw_pass', 'Password must be at least 6 characters.', array( 'status' => 400 ) );
-	if ( email_exists( $email ) ) return new WP_Error( 'epw_exists', 'This email already has an account. Please log in.', array( 'status' => 409 ) );
+	$old = email_exists( $email );
+	if ( $old && epw_unconfirmed( $old ) ) { // signed up before but never confirmed: take the new details and send a new link
+		$c = get_user_meta( $old, 'epw_confirm', true );
+		if ( is_array( $c ) && $c['sent'] > time() - MINUTE_IN_SECONDS ) return new WP_Error( 'epw_wait', 'We just sent a link to this email. Please look in your Inbox and in Spam, or try again after one minute.', array( 'status' => 429 ) );
+		wp_update_user( array( 'ID' => $old, 'user_pass' => $pass, 'display_name' => $name, 'first_name' => $name ) );
+		if ( ! epw_send_confirm( $old ) ) return new WP_Error( 'epw_mail', 'The email could not be sent. Please try again later or message us on WhatsApp.', array( 'status' => 500 ) );
+		return rest_ensure_response( array( 'ok' => true, 'confirm' => true ) );
+	}
+	if ( $old ) return new WP_Error( 'epw_exists', 'This email already has an account. Please log in.', array( 'status' => 409 ) );
 	$base = sanitize_user( strtolower( strtok( $email, '@' ) ), true ); $login = $base ? $base : 'player'; $i = 1;
 	while ( username_exists( $login ) ) $login = $base . ( ++$i );
 	$uid = wp_insert_user( array( 'user_login' => $login, 'user_email' => $email, 'user_pass' => $pass, 'display_name' => $name, 'first_name' => $name, 'role' => 'subscriber' ) );
 	if ( is_wp_error( $uid ) ) return new WP_Error( 'epw_fail', 'Could not make the account. Please try again.', array( 'status' => 500 ) );
-	update_user_meta( $uid, 'epg_player', 1 ); // same list as the games players
+	update_user_meta( $uid, 'epg_player', time() ); // same list as the games players
 	update_user_meta( $uid, 'epw_player', current_time( 'mysql' ) );
+	if ( epw_send_confirm( $uid ) ) return rest_ensure_response( array( 'ok' => true, 'confirm' => true ) );
+	// The website could not send email at all: do not lock the person out, open the account.
+	delete_user_meta( $uid, 'epw_confirm' );
 	wp_set_current_user( $uid );
 	wp_set_auth_cookie( $uid, true );
 	return rest_ensure_response( array( 'ok' => true ) );
@@ -305,7 +316,9 @@ function epw_rest_signup( WP_REST_Request $req ) {
 
 function epw_rest_login( WP_REST_Request $req ) {
 	if ( epw_too_many( 'login', 20 ) ) return new WP_Error( 'epw_slow', 'Too many tries. Please wait an hour.', array( 'status' => 429 ) );
+	unset( $_SERVER['HTTP_REFERER'] ); // the portal sends failed log-ins back to the page they came from; this form needs an answer instead
 	$u = wp_signon( array( 'user_login' => sanitize_text_field( (string) $req['email'] ), 'user_password' => (string) $req['password'], 'remember' => true ), is_ssl() );
+	if ( is_wp_error( $u ) && 'epw_unconfirmed' === $u->get_error_code() ) return new WP_Error( 'epw_unconfirmed', $u->get_error_message(), array( 'status' => 403 ) );
 	if ( is_wp_error( $u ) ) return new WP_Error( 'epw_login', 'Email or password is not correct.', array( 'status' => 401 ) );
 	return rest_ensure_response( array( 'ok' => true ) );
 }

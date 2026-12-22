@@ -118,8 +118,37 @@
 			'<a class="epw-btn is-gold" href="' + esc(C.premium) + '">Join A Course</a></div></div>';
 	}
 	function lockedTap() { modal(premiumBox()); }
-	function signupBox() {
-		return '<div class="epw-signup" id="epw-signup"><h3>Start Free</h3><p>Make a free account to save your words, streak and marks. ' + ur('مفت اکاؤنٹ بنائیں تاکہ آپ کے الفاظ اور نمبر محفوظ رہیں۔') + '</p>' +
+	/* the link in the email comes back to this page with ?epw_mail=done|old|bad */
+	var MAIL = (/[?&]epw_mail=(done|old|bad)/.exec(location.search) || [])[1] || '';
+	function mailNote() {
+		if (MAIL === 'done') return '<p class="epw-note is-ok">Your email is confirmed. Please log in now. ' + ur('آپ کی ای میل کی تصدیق ہو گئی ہے۔ اب لاگ اِن کریں۔') + '</p>';
+		if (MAIL) return '<p class="epw-note is-bad">' + (MAIL === 'old' ? 'This link is too old.' : 'This link does not work.') + ' Log in with your email and password, then press Send The Link Again. ' + ur('یہ لنک کام نہیں کر رہا۔ لاگ اِن کریں اور نیا لنک منگوائیں۔') + '</p>';
+		return '';
+	}
+	function mailBox(email) {
+		return '<h3>Check Your Email</h3><p>We sent a link to <strong>' + esc(email) + '</strong>. Open the email and press <strong>Confirm My Email</strong>. Then log in here. If you do not see it, look in Spam.</p>' +
+			'<p>' + ur('ہم نے آپ کو ای میل بھیجی ہے۔ اسے کھول کر Confirm My Email دبائیں، پھر یہاں لاگ اِن کریں۔ ای میل نظر نہ آئے تو Spam میں دیکھیں۔') + '</p>' +
+			'<p class="epw-mailacts"><button type="button" class="epw-btn is-ghost" data-resend="' + esc(email) + '">Send The Link Again</button><button type="button" class="epw-btn" data-tologin>Log In</button></p><p class="epw-msg is-info" role="status"></p>';
+	}
+	root.addEventListener('click', function (e) {
+		var l = e.target.closest('[data-tologin]');
+		if (l) { l.closest('.epw-signup').outerHTML = signupBox(true); return; }
+		var b = e.target.closest('[data-resend]'); if (!b) return;
+		var box = b.closest('.epw-signup'), msg = b.closest('.epw-msg') || box.querySelector('.epw-msg');
+		b.disabled = true;
+		fetch(C.rest + 'resend', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: b.getAttribute('data-resend') }) })
+			.then(function (r) { return r.json(); })
+			.then(function (j) { msg.classList.add('is-info'); msg.textContent = j.message || 'Please try again.'; setTimeout(function () { b.disabled = false; }, 60000); })
+			.catch(function () { b.disabled = false; msg.textContent = 'Please try again.'; });
+	});
+	function signupBox(login) {
+		login = login === true || !!MAIL;
+		var h = signupHtml();
+		if (login) h = h.replace('class="is-on" data-form="signup"', 'data-form="signup"').replace('type="button" data-form="login"', 'type="button" class="is-on" data-form="login"').replace('data-kind="signup"', 'data-kind="signup" hidden').replace('data-kind="login" hidden', 'data-kind="login"');
+		return h;
+	}
+	function signupHtml() {
+		return '<div class="epw-signup" id="epw-signup">' + mailNote() + '<h3>Start Free</h3><p>Make a free account to save your words, streak and marks. ' + ur('مفت اکاؤنٹ بنائیں تاکہ آپ کے الفاظ اور نمبر محفوظ رہیں۔') + '</p>' +
 			'<div class="epw-tabs" role="tablist"><button type="button" class="is-on" data-form="signup">Sign Up Free</button><button type="button" data-form="login">Log In</button></div>' +
 			'<form class="epw-form" data-kind="signup"><label>Your Name<input name="name" placeholder="Write your name" autocomplete="name" required minlength="2"></label>' +
 			'<label>Email<input name="email" type="email" placeholder="name@gmail.com" autocomplete="email" required></label>' +
@@ -143,9 +172,16 @@
 		var msg = f.querySelector('.epw-msg'), btn = f.querySelector('button[type=submit]');
 		btn.disabled = true; msg.textContent = 'Please wait...';
 		fetch(C.rest + f.getAttribute('data-kind'), { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-			.then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || 'Please try again.'); }); })
-			.then(function () { msg.textContent = 'Done. Opening WordPower...'; location.reload(); })
-			.catch(function (err) { msg.textContent = err.message; btn.disabled = false; });
+			.then(function (r) { return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.message || 'Please try again.'); e.code = j.code; throw e; } return j; }); })
+			.then(function (j) {
+				if (j.confirm) { f.closest('.epw-signup').innerHTML = mailBox(data.email); return; }
+				msg.textContent = 'Done. Opening WordPower...';
+				if (/[?&]epw_mail=/.test(location.search)) location.href = location.pathname; else location.reload();
+			})
+			.catch(function (err) {
+				msg.textContent = err.message; btn.disabled = false;
+				if (err.code === 'epw_unconfirmed') msg.insertAdjacentHTML('beforeend', '<br><button type="button" class="epw-link" data-resend="' + esc(data.email) + '">Send The Link Again</button>');
+			});
 	});
 	function modal(html) {
 		var m = el('<div class="epw-modal" role="dialog" aria-modal="true"><div class="epw-modal-in"><button type="button" class="epw-x" aria-label="Close">&times;</button>' + html + '</div></div>');
@@ -642,6 +678,7 @@
 	window.addEventListener('hashchange', function () { var h = location.hash.replace('#', ''); if (S.st && (h === 'kids' || h === 'adults' || h === 'home')) route(h); });
 	load().then(function () {
 		var start = C.start || (location.hash || '').replace('#', '');
+		if (MAIL && S.st.tier === 'guest') { home(); var mb = root.querySelector('#epw-signup'); if (mb) mb.scrollIntoView({ block: 'center' }); return; }
 		if (start === 'kids') return kids();
 		if (start === 'adults') return adults('adults');
 		home();

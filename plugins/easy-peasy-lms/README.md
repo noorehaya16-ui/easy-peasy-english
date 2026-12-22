@@ -1,5 +1,8 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.12.1
+- A wrong password in the WordPower or Games form now shows the right message (the portal was sending those forms to its own login page).
+
 ## 1.12.0
 - **Assigned Work** (teacher and admin menu): choose a class or student and see all lessons given, what was taught, who finished, all homework, and the next lessons not given yet. Remove a lesson or homework from here.
 - **No repeats:** the library marks lessons a class already has (Taught, Given, Homework Given) and can show only new lessons. Lessons already given are skipped, and homework already given is stopped, unless "Give again" is ticked.
