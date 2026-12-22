@@ -22,6 +22,7 @@ Last updated: 22 December 2026. Claude updates this file after every piece of wo
 - [x] easy-peasy-storybook v0.1.0: student apne naam se story book ya e-book likhe (Pre A1 se C2, 31 qisam ki kitaabein, 200 safhon tak), AI ke baghair. Har safhe par sawal, sentence starters, words (Urdu ke sath), sentence patterns, behtar words, check. 3D pictures, photo, drawing. PDF, EPUB, reading link. Phone par app ki tarah install, internet ke baghair bhi
 - [x] Apna 3D Cartoon Maker (Blender, muft): 16 characters, 8 andaaz
 - [ ] Owner upload kare: easy-peasy-storybook-v0.1.0.zip, phir LiteSpeed Purge All, phir menu mein /story-book/ ka link. Claude live check karega
+- [ ] 22 Dec: owner ko pictures ajeeb lagin, asli illustrated story book jesi chahiyen (poora safha tasveer, kahani us ke andar). 2 namoone bheje: A (3D film) aur B (paint kiya hua), `tools/storybook/cartoon/illustrate.py`. Owner ki pasand ka intezar, phir app ki sab jagahen is andaaz mein
 - [ ] Owner faisla: Full Writer Pass ki price (Story Books > Settings > Price Text; abhi khali, app "Ask On WhatsApp" kehti hai)
 - [ ] Owner faisla: course students ko full books bina code ke? (Settings mein tick; abhi band)
 - [ ] Asli Android aur iPhone par test: install, likhna, photo, awaz
