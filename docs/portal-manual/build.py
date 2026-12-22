@@ -16,7 +16,7 @@ b{color:#8f2347;font-weight:800}.tip{background:#5b2a86;color:#fff;border-radius
 .qa{background:#fff;border-radius:26px;padding:15px 26px;margin-top:14px;font-size:24px;line-height:1.35}.qa b{display:block;font-size:27px;margin-bottom:4px}"""%F
 WA='+92 316 2138218'; URL='easypeasyeng.net/learning-portal'
 LOGIN=[('Portal Kholein Aur Login Karein','Mobile, tablet ya laptop: teeno par chalta hai.','login',[
- f'Browser (Chrome ya Safari) mein yeh link kholein: <b style="white-space:nowrap;font-size:21px">{URL}</b>','<b>Username</b> likhein, jo school ne aap ko diya hai.','<b>Password</b> likhein. Chhote aur bare huroof ka khayal rakhein.','<b>Log In</b> dabayein. Apna hi mobile ho to <b>Remember Me</b> par tick rehne dein.'],
+ f'Browser (Chrome ya Safari) mein yeh link kholein: <b>easypeasyeng.net<br>/learning-portal</b>','<b>Username</b> likhein, jo school ne aap ko diya hai.','<b>Password</b> likhein. Chhote aur bare huroof ka khayal rakhein.','<b>Log In</b> dabayein. Apna hi mobile ho to <b>Remember Me</b> par tick rehne dein.'],
  'Apna username aur password kisi doosray ko na batayein.'),
 ('Password Bhool Gaye?','Fikar na karein, naya password WhatsApp par mil jata hai.','forgot',[
  'Login page par <b>Forgot password?</b> dabayein.','Apna <b>username</b> ya <b>WhatsApp number</b> likhein.','<b>Send request</b> dabayein.','Aakhri qadam: green button <b>Send on WhatsApp</b> dabayein aur WhatsApp mein message <b>Send</b> kar dein.'],
@@ -96,7 +96,7 @@ J=[
  'Is page ka foran <b>screenshot</b> le lein.','<b>Parent</b> ka username walidain ke liye hai.','<b>Child</b> ka username bachay ke liye hai. Har bachay ka username alag hai.','Poore ghar ka <b>password ek hi</b> hai.'],
  'Yeh maloomat email par bhi aati hai. Email nazar na aaye to Spam folder dekhein.'),
 ('Login Karein','Parents aur students dono isi page se login karte hain.','login',[
- f'Yeh link kholein: <b style="white-space:nowrap;font-size:21px">{URL}</b>','Walidain <b>Parent</b> wala username likhein. Student <b>Child</b> wala username likhe.','<b>Password</b> likhein aur <b>Log In</b> dabayein.','Password bhool jayein to <b>Forgot password?</b> dabayein.'],
+ f'Yeh link kholein: <b>easypeasyeng.net<br>/learning-portal</b>','Walidain <b>Parent</b> wala username likhein. Student <b>Child</b> wala username likhe.','<b>Password</b> likhein aur <b>Log In</b> dabayein.','Password bhool jayein to <b>Forgot password?</b> dabayein.'],
  'Ek hi mobile par account badalna ho to pehle upar <b>Log out</b> dabayein, phir doosra username likhein.'),
 ('Parents Ko Kya Nazar Aata Hai','Parent account mein bachon ki poori parhai dekhein.','p-home',[
  '<b>My Children</b> mein aap ke sab bachay nazar aate hain.','Upar <b>class ka waqt</b> hota hai.','Bachay ke card par <b>View details</b> dabayein.','Wahan lessons, homework, teacher ka feedback aur <b>Monthly Report</b> dekhein.'],
