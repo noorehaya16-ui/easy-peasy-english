@@ -5,6 +5,7 @@
 - Assigned Work page, no-repeat protection, Mark Taught, Guides in the portal (`docs/portal-manual/build.py` then `node pdf.js` builds the PDFs and `assets/guide`). **Whenever a portal feature changes: update build.py, retake the picture, run both, raise the plugin version.** Owner removes guide parts herself (Admin → Guides).
 - Live 22 Dec: 3 upgraded lessons (400, 406, 156) and 11 games (1159-1169). Next: `tools/push-games-v13.py`, then lesson batches.
 - Owner still has to upload LMS 1.12.0 (replaces 1.11.1).
+- WordPower 0.3.3 (sign up titles were see-through from the theme): owner has to upload it.
 
 Last updated: 20 December 2026. Claude updates this file after every piece of work.
 

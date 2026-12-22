@@ -121,13 +121,13 @@
 	function signupBox() {
 		return '<div class="epw-signup" id="epw-signup"><h3>Start Free</h3><p>Make a free account to save your words, streak and marks. ' + ur('مفت اکاؤنٹ بنائیں تاکہ آپ کے الفاظ اور نمبر محفوظ رہیں۔') + '</p>' +
 			'<div class="epw-tabs" role="tablist"><button type="button" class="is-on" data-form="signup">Sign Up Free</button><button type="button" data-form="login">Log In</button></div>' +
-			'<form class="epw-form" data-kind="signup"><label>Your name<input name="name" autocomplete="name" required minlength="2"></label>' +
-			'<label>Email<input name="email" type="email" autocomplete="email" required></label>' +
-			'<label>Password<input name="password" type="password" autocomplete="new-password" required minlength="6"></label>' +
+			'<form class="epw-form" data-kind="signup"><label>Your Name<input name="name" placeholder="Write your name" autocomplete="name" required minlength="2"></label>' +
+			'<label>Email<input name="email" type="email" placeholder="name@gmail.com" autocomplete="email" required></label>' +
+			'<label>Password<input name="password" type="password" placeholder="At least 6 letters or numbers" autocomplete="new-password" required minlength="6"></label>' +
 			'<input class="epw-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
 			'<button class="epw-btn" type="submit">Sign Up Free</button><p class="epw-msg" role="alert"></p></form>' +
-			'<form class="epw-form" data-kind="login" hidden><label>Email<input name="email" type="email" autocomplete="email" required></label>' +
-			'<label>Password<input name="password" type="password" autocomplete="current-password" required></label>' +
+			'<form class="epw-form" data-kind="login" hidden><label>Email<input name="email" type="email" placeholder="name@gmail.com" autocomplete="email" required></label>' +
+			'<label>Password<input name="password" type="password" placeholder="Write your password" autocomplete="current-password" required></label>' +
 			'<button class="epw-btn" type="submit">Log In</button><a class="epw-link" href="' + esc(C.lost) + '">Forgot Password?</a><p class="epw-msg" role="alert"></p></form></div>';
 	}
 	root.addEventListener('click', function (e) {

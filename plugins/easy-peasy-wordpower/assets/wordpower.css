@@ -336,3 +336,10 @@
 	.epw-live-b b { font-size: 22px; }
 	.epw-pic.is-q { max-width: 180px; }
 }
+
+/* 0.3.3: the website theme makes every form title see-through and gives boxes a thick yellow border; our forms keep their own look */
+body .epw .epw-form label { display: block; color: var(--ink) !important; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.4; margin: 0 0 14px; }
+body .epw .epw-form input:not(.epw-hp):not([type="submit"]):not([type="button"]), body .epw .epw-spell input:not([type="submit"]):not([type="button"]) { font-family: inherit; font-style: normal; font-weight: 500; line-height: 1.4; color: var(--ink); background: #fff; border: 2px solid #d9bfdd; border-radius: 14px; padding: 13px 14px; }
+body .epw .epw-form input:not(.epw-hp):not([type="submit"]):not([type="button"]) { font-size: 16px; margin-top: 6px; }
+body .epw .epw-form input:not(.epw-hp):not([type="submit"]):not([type="button"]):focus, body .epw .epw-spell input:not([type="submit"]):not([type="button"]):focus { border: 2px solid var(--c1); border-radius: 14px; outline: 0; box-shadow: 0 0 0 3px #eadcec; }
+body .epw .epw-form input::placeholder, body .epw .epw-spell input::placeholder { color: #857a96; opacity: 1; font-style: normal; font-weight: 400; }

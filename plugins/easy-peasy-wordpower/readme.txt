@@ -1,5 +1,5 @@
 === Easy Peasy WordPower ===
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -17,6 +17,9 @@ Word order uses wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq), da
 Meanings, Urdu and examples are written by Easy Peasy English.
 
 == Changelog ==
+= 0.3.3 =
+* Sign up and log in: the titles (Your Name, Email, Password) show again; the website theme was making them see-through. Example text in every box and a neat border.
+
 = 0.3.2 =
 * 115 kids words now have a picture: real photos for animals, fruit, food, drinks, vegetables, weather, transport, places, school, clothes, toys and house words; drawn cards for colours, numbers and shapes. Job words show the tool of the job (for example a stethoscope for doctor).
 
