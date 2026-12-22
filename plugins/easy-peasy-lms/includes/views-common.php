@@ -166,8 +166,13 @@ function epe_view_library() {
 			// 1.11.0: the lesson and its games are two tabs here too (as students see them)
 			$back  = '<p><a href="' . esc_url( epe_tab_url( 'library', array( 'level' => $l->level ) ) ) . '">← Back to library</a></p>';
 			$own   = count( array_filter( epe_lesson_games( $l ), function ( $g ) { return ! empty( $g['game_type'] ); } ) );
-			global $wpdb;
-			$sib   = epe_is_activity( $l ) ? array() : $wpdb->get_results( $wpdb->prepare( 'SELECT id, title FROM ' . epe_table( 'lessons' ) . " WHERE kind = 'game' AND level = %s AND topic = %s AND topic <> '' AND id <> %d ORDER BY sort_order, id", $l->level, $l->topic, $l->id ) );
+			$sib   = array(); // the quizzes and games joined to this lesson (same rule as the lesson numbers)
+			if ( ! epe_is_activity( $l ) ) {
+				foreach ( epe_lesson_numbers( $l->level ) as $xid => $x ) {
+					if ( (int) $x['parent'] !== (int) $l->id ) continue;
+					$xl = epe_get_lesson( $xid ); if ( $xl && in_array( $xl->kind, array( 'game', 'quiz' ), true ) ) $sib[] = $xl;
+				}
+			}
 			$ng    = $own + count( $sib );
 			if ( epe_is_activity( $l ) || ! $ng ) return $back . epe_render_lesson( $l ) . epe_lesson_plan_view( $l ) . epe_lesson_pack_view( $l, false ) . epe_activity_preview( $l ) . ( epe_lesson_games( $l ) ? epe_activity_results( $l ) : '' ) . epe_recordings_card( $l->id ) . epe_lesson_release_list( $l );
 			$gv    = isset( $_GET['view'] ) && 'games' === $_GET['view'];
@@ -176,10 +181,10 @@ function epe_view_library() {
 				. '<a class="' . ( $gv ? 'is-on' : '' ) . '" href="' . esc_url( epe_tab_url( 'library', array( 'lesson' => $l->id, 'view' => 'games' ) ) ) . '"' . ( $gv ? ' aria-current="page"' : '' ) . '>' . epe_icon( 'game', 17 ) . ' Games <span class="epe-tab-n">' . (int) $ng . '</span></a></nav>';
 			if ( $gv ) {
 				$gh = '';
-				foreach ( $sib as $x ) $gh .= '<a class="epe-gcard" href="' . esc_url( epe_tab_url( 'library', array( 'lesson' => $x->id ) ) ) . '"><span class="epe-gc-skill">' . epe_icon( 'game', 15 ) . 'Game</span><strong>' . esc_html( epe_strip_emoji( $x->title ) ) . '</strong><span class="epe-gc-foot"><span class="epe-gc-state">' . epe_icon( 'play', 14 ) . ' Open</span></span></a>';
+				foreach ( $sib as $x ) $gh .= '<a class="epe-gcard" href="' . esc_url( epe_tab_url( 'library', array( 'lesson' => $x->id ) ) ) . '"><span class="epe-gc-skill">' . epe_icon( 'quiz' === $x->kind ? 'quiz' : 'game', 15 ) . ( 'quiz' === $x->kind ? 'Quiz' : 'Game' ) . '</span><strong>' . esc_html( trim( preg_replace( '/^' . preg_quote( epe_strip_emoji( $l->title ), '/' ) . '\s*[–:\-]\s*/u', '', epe_strip_emoji( $x->title ) ) ) ) . '</strong><span class="epe-gc-foot"><span class="epe-gc-state">' . epe_icon( 'play', 14 ) . ' Open</span></span></a>';
 				return $back . $tabs . '<div class="epe-games-page"><p class="epe-kicker">Games For This Lesson</p><h2>' . esc_html( epe_lesson_short_title( $l ) ) . '</h2></div>'
 					. ( $own ? epe_lesson_pack_view( $l, false, 'games' ) . epe_activity_results( $l ) : '' )
-					. ( $gh ? epe_card( 'Games In This Unit', '<div class="epe-gcards">' . $gh . '</div>' ) : '' );
+					. ( $gh ? epe_card( 'Quizzes And Games', '<div class="epe-gcards">' . $gh . '</div>' ) : '' );
 			}
 			return $back . $tabs . epe_render_lesson( $l ) . epe_lesson_plan_view( $l ) . epe_lesson_pack_view( $l, false, 'words' )
 				. '<div class="epe-play-cta"><div><strong>Games For This Lesson</strong><span>' . (int) $ng . ' game' . ( 1 === $ng ? '' : 's' ) . ' to practise this lesson.</span></div><a class="epe-btn epe-btn-big" href="' . esc_url( epe_tab_url( 'library', array( 'lesson' => $l->id, 'view' => 'games' ) ) ) . '">' . epe_icon( 'play', 18 ) . ' Open The Games</a></div>'

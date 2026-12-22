@@ -24,12 +24,12 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 function epe_game_types() {
 	return array(
-		'roleplay' => 'Meeting Role-Play',
-		'order'    => 'Email Builder',
+		'roleplay' => 'Role-Play',
+		'order'    => 'Put It In Order',
 		'mistake'  => 'Find The Mistake',
 		'race'     => 'Word Race',
 		'sort'     => 'Sort It',
-		'gaps'     => 'Fill The Email',
+		'gaps'     => 'Fill The Gaps',
 	);
 }
 
@@ -204,6 +204,8 @@ function epe_practice_fields( $html ) {
 		if ( count( $parts ) >= 2 && 1 === count( $stars ) ) {
 			$opts = array(); $ok = '';
 			foreach ( $parts as $p ) { $t = ltrim( $p, '* ' ); $opts[] = $t; if ( 0 === strpos( $p, '*' ) ) $ok = $t; }
+			// 1.11.0: mixed order (the same every time), so the right answer is not always first
+			usort( $opts, function ( $x, $y ) use ( $raw ) { return crc32( $raw . '|' . $x ) <=> crc32( $raw . '|' . $y ); } );
 			$h = '<span class="epe-pq epe-pq-choice" data-a="' . esc_attr( wp_json_encode( array( $ok ) ) ) . '">';
 			foreach ( $opts as $o ) $h .= '<button type="button" class="epe-pq-opt">' . esc_html( $o ) . '</button>';
 			return $h . '</span>';
