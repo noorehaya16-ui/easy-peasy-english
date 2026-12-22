@@ -1,20 +1,52 @@
-"""Builds index.html (one self-contained file) from template.html and the outline PDFs.  python3 build.py"""
-import base64,glob,io,json,os,subprocess,tempfile,urllib.parse
+"""Builds one self-contained page per level: pre-a1.html, a1.html, a2.html.
+python3 build.py            links between the pages are relative (for the website)
+LINKS='{"pre":"https://...",...}' python3 build.py <outdir>   absolute links"""
+import base64,glob,io,json,os,re,subprocess,sys,tempfile,urllib.parse
 from PIL import Image
-H=os.path.dirname(os.path.abspath(__file__));O=os.path.join(H,'..','course-outlines')
-def uri(im,q=76):
+H=os.path.dirname(os.path.abspath(__file__));O=H+'/../course-outlines';OUT=sys.argv[1] if len(sys.argv)>1 else H
+FILE={'pre':'pre-a1.html','a1':'a1.html','a2':'a2.html'};LINK=json.loads(os.environ.get('LINKS','null')) or FILE
+def uri(im,q=74):
     b=io.BytesIO();im.save(b,'WEBP',quality=q,method=5);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
-SRC={'pre':'PRE_A1_3-5','a1':'A1_6-9','a2':'A2_10-13'};t=open(H+'/template.html').read();imgs={};raw={}
-d=tempfile.mkdtemp()
-ps=[subprocess.Popen(['pdftoppm','-r','130','-png',f'{O}/COURSE_OUTLINE_{n}_YEARS_INTERNATIONAL.pdf',f'{d}/{k}']) for k,n in SRC.items()]
-[p.wait() for p in ps]
-for k in SRC:
-    raw[k]=[Image.open(f).convert('RGB') for f in sorted(glob.glob(f'{d}/{k}-*.png'))]
-    c=lambda im,k=k:im.crop(tuple(int(v*im.width/952) for v in (131,131,{'pre':842,'a1':842,'a2':867}[k],1137)))
-    imgs[k]=[uri(c(i)) for i in raw[k]]
-sub=lambda im,b:im.crop(tuple(int(v*im.width/952) for v in b))
-v={'mum':uri(sub(raw['a2'][1],(486,962,852,1136)),84),'boy':uri(sub(raw['a2'][1],(530,462,790,716)),84),'logo':uri(Image.open(O+'/src/logo.png').convert('RGBA').resize((360,110)),90),
- 'wa':'https://wa.me/923162138218?text='+urllib.parse.quote('Assalam o Alaikum! I want to book a trial class for my child.'),'imgs':json.dumps(imgs)}
-for k in SRC: v[k+'-1']=imgs[k][0]
-for a,b in v.items(): t=t.replace('{{'+a+'}}',b)
-open(H+'/index.html','w').write(t);print(len(t)//1024,'KB')
+art=lambda n:'data:image/webp;base64,'+base64.b64encode(open(f'{H}/art/{n}.webp','rb').read()).decode()
+im=lambda n,css,f='':f'<img class="{f}" src="{art(n)}" alt="" style="{css}">'
+frame='width:78%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:10px solid #ffcf24;'
+P={
+'pre':dict(pdf='PRE_A1_3-5',name='Pre A1',age='Ages 3 To 5',title='Pre A1 course outline',h1='First Words, First Sounds, Big Smiles',
+ lead='A 12-week English and phonics course where little ones talk, sing, play and learn their letter sounds.',
+ scene=lambda:im('pre-hero','width:60%;left:16%;bottom:0','k')+im('lion','width:23%;right:0;bottom:4%','wg')+im('kite','width:15%;right:7%;top:3%','f')+im('ball','width:16%;left:-2%;bottom:5%','bo')+'<div class="bub" style="left:2%;top:0">Hello! Let&rsquo;s play.</div>',
+ gt='Try A Mini Game',gp='Let your child listen, look and tap the right picture.',gimg='jump',simg='girl',eimg='pre-hero',
+ cols=[['#c9184a','#7f0c2c'],['#1f8a3b','#125a25'],['#6a35c9','#40198a'],['#1677d2','#0b4a8a'],['#d24a00','#8a3000'],['#8a2a9b','#561362']],
+ game=[dict(q='Where is the cat?',a='cat',pic=['dog','cat','ball','lion'],y='Yes! This is a cat.'),dict(q='Find the ball.',a='ball',pic=['kite','lion','ball','dog'],y='Yes! It is a ball.'),dict(q='Which one is the lion?',a='lion',pic=['cat','dog','kite','lion'],y='Great! That is the lion.')],
+ faq=[['Is Phonics A Separate Course?','No. Phonics is taught inside Pre A1: letter sounds first, then blends and digraphs.'],['What Happens At The End?','Your child gives a 30-second Show And Tell: name, age and something they like.']]),
+'a1':dict(pdf='A1_6-9',name='A1',age='Ages 6 To 9',title='A1 course outline',h1='From Words To Whole Sentences',
+ lead='A 2-month course that builds speaking, reading, writing and grammar through stories, games and projects.',
+ scene=lambda:im('a1-hero','width:92%;left:4%;bottom:0','k')+im('abc','width:21%;right:3%;top:2%','f')+'<div class="bub" style="left:6%;top:4%">This is my story!</div>',
+ gt='Build A Sentence',gp='Tap the words in the right order. Remember the capital letter and the full stop.',gimg='write',simg='girl',eimg='party',
+ cols=[['#1677d2','#0b4a8a'],['#6a35c9','#40198a'],['#1f8a3b','#125a25'],['#d81e63','#96103f']],
+ game=[dict(q='Talk about your family.',s='This is my brother.',y='Perfect sentence!'),dict(q='Describe her clothes.',s='She has a red cap.',y='Well done! Red is an adjective.'),dict(q='Tell us about your day.',s='I wake up at seven.',y='Great! Now your child can start a journal.')],
+ faq=[['How Long Is Each Class?','60 minutes, 4 days a week, Monday to Thursday, for 2 months.'],['How Is Progress Checked?','There is a mid-term assessment at the end of Week 4 and a final assessment at the end of Week 8.']]),
+'a2':dict(pdf='A2_10-13',name='A2',age='Ages 10 To 13',title='A2 course outline',h1='Speak Up, Write Well, Shine',
+ lead='An 8-week fluency course with tenses, idioms, debates, essays and a one-minute speech on camera.',
+ scene=lambda:im('star','left:12%;bottom:12%;object-position:50% 12%;'+frame,'k')+im('rocket','width:31%;right:-2%;top:0','rk')+'<div class="bub" style="left:-2%;top:3%">I can do it!</div>',
+ gt='Take The Tense Challenge',gp='Choose the verb that fits the time in each sentence.',gimg='rocket',simg='desk',eimg='cert',
+ cols=[['#0f5a3a','#07341f'],['#6a35c9','#40198a'],['#1677d2','#0b4a8a'],['#d24a00','#8a3000']],
+ game=[dict(q='Yesterday, we ____ to the park.',o=['go','went','will go'],a='went',y='Correct! Yesterday needs the past tense.',n='Look at the word yesterday, then try again.'),dict(q='Look! She ____ a story now.',o=['is writing','wrote','writes'],a='is writing',y='Correct! Now needs the present continuous.',n='Look at the word now, then try again.'),dict(q='Tomorrow, they ____ a speech.',o=['gave','give','will give'],a='will give',y='Correct! Tomorrow talks about the future.',n='Look at the word tomorrow, then try again.')],
+ faq=[['How Is Progress Checked?','Speaking and writing are reviewed in Week 4 and Week 8, with 1-to-1 written feedback.'],['What Is The Final Project?','A 1-minute video speech and a mini class newsletter with short articles.']])}
+CL='<svg class="cl" style="--y:%s;--w:%dpx;--t:%ds;--d:-%ds" viewBox="0 0 100 50" aria-hidden="true"><path fill="currentColor" d="M22 48a17 17 0 0 1 0-33 24 24 0 0 1 45-3 18 18 0 0 1 12 36z"/></svg>'
+TW='<svg class="tw" style="left:%d%%;top:%d%%;width:%dpx;--d:-%.1fs" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.6 7.400L22 12l-7.400 2.600L12 22l-2.600-7.400L2 12l7.400-2.600z"/></svg>'
+SKY=lambda k:''.join(CL%x for x in [('12%',150,60,8),('30%',100,80,50),('52%',120,70,30)]) if k!='a2' else ''.join(TW%x for x in [(46,16,30,0),(94,58,34,.8),(3,20,20,1.4),(40,66,24,.4),(60,10,18,1.9)])
+T=open(H+'/level.html').read();LV=open(H+'/levels.js').read();d=tempfile.mkdtemp()
+ps=[subprocess.Popen(['pdftoppm','-r','130','-png',f'{O}/COURSE_OUTLINE_{p["pdf"]}_YEARS_INTERNATIONAL.pdf',f'{d}/{k}']) for k,p in P.items()];[p.wait() for p in ps]
+logo=uri(Image.open(O+'/src/logo.png').convert('RGBA').resize((360,110)),90)
+for k,p in P.items():
+    R={'pre':842,'a1':842,'a2':867}[k];imgs=[]
+    for f in sorted(glob.glob(f'{d}/{k}-*.png')):
+        i=Image.open(f).convert('RGB');imgs.append(uri(i.crop(tuple(int(v*i.width/952) for v in (131,131,R,1137)))))
+    v={x:p[x] for x in ('name','age','title','h1','lead','gt','gp')}
+    v.update(lv=k,sky=SKY(k),tb='p' if k=='a1' else 'y',logo=logo,levels=LV,scene=p['scene'](),mum=art('mum'),simg=art(p['simg']),eimg=art(p['eimg']),gimg=art(p['gimg']),imgs=json.dumps(imgs),cols=json.dumps(p['cols']),game=json.dumps(p['game']),faq=json.dumps(p['faq']),
+     pics=json.dumps({n:art(n) for n in ('cat','dog','ball','lion','kite')} if k=='pre' else {}),wa='https://wa.me/923162138218?text='+urllib.parse.quote(f'Assalam o Alaikum! I want to book a trial class for the {p["name"]} course ({p["age"]}).'),
+     nav=''.join(f'<a href="{LINK[x]}"{" aria-current=page" if x==k else ""}>{P[x]["name"]}</a>' for x in P),
+     desc=f'{p["title"]} page for parents of an online English school. Tap a week to see words, skills and the illustrated poster, let the child play a three-question mini game, and see what the learning portal gives parents and students. Bright, chunky, cartoon style. Also called syllabus, curriculum or course content page.')
+    t=T
+    for a,b in v.items(): t=t.replace('{{'+a+'}}',b)
+    assert not re.search(r'\{\{\w+\}\}',t);open(f'{OUT}/{FILE[k]}','w').write(t);print(k,len(t)//1024,'KB')

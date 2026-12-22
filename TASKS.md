@@ -16,7 +16,7 @@ Last updated: 22 December 2026. Claude updates this file after every piece of wo
 
 ## Course Outlines (Kids)
 - [x] 22 Dec: Pre A1, A1, A2 ki PDFs (content/course-outlines/*_INTERNATIONAL.pdf): content alag alag, har ek mein International Level Guide page, artwork owner ka apna
-- [x] 22 Dec: Parents ke liye course content page (content/course-page/index.html, claude.ai artifact bhi)
+- [x] 22 Dec: Har level ka alag parents page (content/course-page/pre-a1.html, a1.html, a2.html; claude.ai artifacts bhi): glass buttons, animations, mini game, LMS ke faide. Banane ka tareeqa: python3 content/course-page/build.py
 - [ ] Owner: page dekh kar batana, phir website par lagana
 - [ ] "Why Kids Love" page par "online or in-person" likha hai, classes sirf online hain: owner se pooch kar theek karna
 
