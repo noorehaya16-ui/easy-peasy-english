@@ -10,7 +10,7 @@ Last updated: 20 December 2026. Claude updates this file after every piece of wo
   - [ ] easy-peasy-lms **v1.9.3** (21 Dec, 1.9.1 aur 1.9.2 ki jagah seedha ye). 1.9.3 mein naya: live class mein Guest Link (trial class), screen share ke saath awaz, Board (white board + screen par drawing, pen, highlighter, text), Timer, Quick Question, Star, Remove, Full Screen. Pehle ki cheezein: (1) lesson Edit mein "Unit" dropdown + "New unit name" (quiz aur game bhi saath move), library mein har unit ke neeche "Rename Unit". (2) Trash: teacher jo bhi delete kare (homework, lesson file, feedback file, class recording, phonics sound, lesson) wo Trash mein jata hai. Trash tab sirf admin ko dikhta hai: Restore, Delete Forever, Empty Trash
   - [x] easy-peasy-games **v1.2.0** (15 Dec live) (live: 1.1.0)
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
-  - [ ] easy-peasy-wordpower **v0.3.1** (0.1.1, 0.2.0 aur 0.3.0 ki jagah seedha ye): bachon ke words par real photos, "My Words" box, Mastered ki wazahat
+  - [ ] easy-peasy-wordpower **v0.3.2** (0.1.1, 0.2.0, 0.3.0 aur 0.3.1 ki jagah seedha ye): bachon ke words par real photos, "My Words" box, Mastered ki wazahat
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [ ] Games → Drafts: "Idioms In Pictures 1, 2, 3" trash karein (owner ko tasveerein pasand nahi aayin; media delete ho chuka)
@@ -70,6 +70,7 @@ Last updated: 20 December 2026. Claude updates this file after every piece of wo
 - [ ] guava (kids) ki cartoon picture abhi nahi hai
 - [x] 21 Dec: v0.3.1 banaya: 3D pictures hata di; bachon ke 30 words par real photos (Wikimedia Commons, CC0/Public Domain, list assets/pics/CREDITS.txt), 1 se 10 numbers ke counting cards, colours ke rang wahi. Jin words ki photo abhi nahi, un par koi picture nahi dikhti
 - [x] 22 Dec: ghar ki 5 photos (table, lamp, clock, cup, spoon) aur 10 shapes ke cards add kiye (v0.3.2 mein jayenge, abhi release nahi)
+- [x] 22 Dec: v0.3.2 banaya: bachon ke 115 words par pictures (85 real photos + colours/numbers/shapes ke cards). Abhi bina picture: family, feelings, actions, body, aur kuch words (milk, yogurt, sandwich, chicken, cloud, wind, rainbow, park, shop, market, zoo, pilot, baker, motorbike, kite, cap, blocks, robot, mango, lemon, guava, fan, mirror waghera)
 - [ ] Baqi bachon ke words (body, mango, orange, lemon, guava, kite, teddy, shoes, sweater, cap, house ki cheezen aur 110 naye words) ki photos: Wikimedia rate limit ki wajah se dheere. v0.3.1 live hone ke baad ye Media Library mein upload karke import "img" se lag sakti hain (plugin dobara upload ki zaroorat nahi)
 - [ ] Baron ke words ki photos baad mein (isi Media Library tareeqe se)
 - [ ] v0.3.1 upload ke baad phone par dobara check karna

@@ -1,5 +1,5 @@
 === Easy Peasy WordPower ===
-Stable tag: 0.3.1
+Stable tag: 0.3.2
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -17,6 +17,9 @@ Word order uses wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq), da
 Meanings, Urdu and examples are written by Easy Peasy English.
 
 == Changelog ==
+= 0.3.2 =
+* 115 kids words now have a picture: real photos for animals, fruit, food, drinks, vegetables, weather, transport, places, school, clothes, toys and house words; drawn cards for colours, numbers and shapes. Job words show the tool of the job (for example a stethoscope for doctor).
+
 = 0.3.1 =
 * Kids pictures are now real photos (Wikimedia Commons, CC0 or Public Domain, see assets/pics/CREDITS.txt) instead of 3D cartoon pictures. Numbers 1 to 10 have new counting cards. Words without a photo yet show no picture.
 
