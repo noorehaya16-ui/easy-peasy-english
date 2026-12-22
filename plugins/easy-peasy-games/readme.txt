@@ -3,7 +3,7 @@ Contributors: easypeasyenglish
 Tags: games, quiz, education, english, esl
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 
 22 kinds of learning games for any WordPress site: Quiz, Quiz Show, True or False, Match Up, Memory Cards, Find the Match, Flash Cards, Balloon Pop, Pop-Up Moles, Anagram, Save the Balloons, Type the Answer, Word Search, Crossword, Make the Sentence, Missing Word, Group Sort, Speed Sort, Put in Order, Spin the Wheel, Open the Box and Speaking Cards.

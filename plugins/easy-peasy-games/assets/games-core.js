@@ -343,6 +343,38 @@
 		/* Free sign-up (or log in) so the school has the player's email. */
 		signupBox: function () {
 			var d = this.d, box = el('div', 'ezg-signup');
+			/* the link in the email comes back to the game with ?epg_mail=done|old|bad */
+			var mail = (/[?&]epg_mail=(done|old|bad)/.exec(location.search) || [])[1] || '';
+			function urdu(t) { var p = el('p', 'ezg-how-ur', t); p.setAttribute('dir', 'rtl'); p.setAttribute('lang', 'ur'); return p; }
+			function again(email, msg) {
+				var b = el('button', 'ezg-link', 'Send the link again'); b.type = 'button';
+				b.addEventListener('click', function () {
+					b.disabled = true;
+					fetch(d.rest + 'resend', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
+						.then(function (r) { return r.json(); })
+						.then(function (j) { msg.classList.add('is-info'); msg.textContent = j.message || 'Please try again.'; setTimeout(function () { b.disabled = false; }, 60000); })
+						.catch(function () { msg.textContent = 'No internet connection. Please try again.'; b.disabled = false; });
+				});
+				return b;
+			}
+			function mailBox(email) {
+				var n = el('div', 'ezg-mailbox'), p = el('p', ''), m = el('p', 'ezg-form-msg'); m.setAttribute('role', 'status');
+				n.appendChild(el('div', 'ezg-premium-h', 'Check Your Email'));
+				p.appendChild(document.createTextNode('We sent a link to ')); p.appendChild(el('strong', '', email));
+				p.appendChild(document.createTextNode('. Open the email and press Confirm My Email. Then log in here and play. If you do not see it, look in Spam.'));
+				n.appendChild(p);
+				n.appendChild(urdu('ہم نے آپ کو ای میل بھیجی ہے۔ اسے کھول کر Confirm My Email دبائیں، پھر یہاں لاگ اِن کریں۔ ای میل نظر نہ آئے تو Spam میں دیکھیں۔'));
+				n.appendChild(btn('ezg-btn-main ezg-btn-big', 'Log In', function () { box.removeChild(n); parts.forEach(function (x) { x.style.display = ''; }); if (lf.hidden) a.click(); }));
+				n.appendChild(again(email, m)); n.appendChild(m);
+				var parts = Array.prototype.slice.call(box.children);
+				parts.forEach(function (x) { x.style.display = 'none'; });
+				box.appendChild(n);
+			}
+			if (mail) {
+				var note = el('div', 'ezg-note ' + (mail === 'done' ? 'is-ok' : 'is-bad'), mail === 'done' ? 'Your email is confirmed. Please log in now and play.' : (mail === 'old' ? 'This link is too old.' : 'This link does not work.') + ' Log in with your email and password, then press Send the link again.');
+				note.appendChild(urdu(mail === 'done' ? 'آپ کی ای میل کی تصدیق ہو گئی ہے۔ اب لاگ اِن کریں۔' : 'یہ لنک کام نہیں کر رہا۔ لاگ اِن کریں اور نیا لنک منگوائیں۔'));
+				box.appendChild(note);
+			}
 			box.appendChild(el('div', 'ezg-premium-h', 'Sign up free to play'));
 			var ur = el('p', 'ezg-how-ur', 'گیم کھیلنے کے لیے مفت سائن اپ کریں۔'); ur.setAttribute('dir', 'rtl'); ur.setAttribute('lang', 'ur'); box.appendChild(ur);
 			function field(name, type, text, req) {
@@ -355,10 +387,10 @@
 			function form(kind) {
 				var f = el('form', 'ezg-form'); f.noValidate = false;
 				if (kind === 'signup') {
-					f.appendChild(field('name', 'text', 'Your name', true));
+					f.appendChild(field('name', 'text', 'Your Name', true));
 					f.appendChild(field('email', 'email', 'Email', true));
-					f.appendChild(field('phone', 'tel', 'WhatsApp number (optional)', false));
-					f.appendChild(field('password', 'password', 'Choose a password (6+ letters)', true));
+					f.appendChild(field('phone', 'tel', 'WhatsApp Number (Optional)', false));
+					f.appendChild(field('password', 'password', 'Choose A Password (6+ Letters)', true));
 					var hp = field('website', 'text', 'Website', false); hp.className = 'ezg-hp'; hp.setAttribute('aria-hidden', 'true'); hp.querySelector('input').tabIndex = -1; f.appendChild(hp);
 				} else {
 					f.appendChild(field('email', 'text', 'Email', true));
@@ -375,8 +407,9 @@
 					fetch(d.rest + kind, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 						.then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
 						.then(function (r) {
-							if (r.ok) { msg.textContent = 'Done! Opening the game…'; var u = location.href.split('#')[0]; location.href = u + (u.indexOf('?') < 0 ? '?' : '&') + 'play=' + Date.now(); }
-							else { msg.textContent = (r.j && r.j.message) || 'Something went wrong. Please try again.'; go.disabled = false; }
+							if (r.ok && r.j && r.j.confirm) { go.disabled = false; msg.textContent = ''; mailBox(body.email); return; }
+							if (r.ok) { msg.textContent = 'Done! Opening the game…'; var u = location.href.split('#')[0].replace(/([?&])epg_mail=\w+&?/, '$1').replace(/[?&]$/, ''); location.href = u + (u.indexOf('?') < 0 ? '?' : '&') + 'play=' + Date.now(); }
+							else { msg.textContent = (r.j && r.j.message) || 'Something went wrong. Please try again.'; go.disabled = false; msg.classList.remove('is-info'); if (r.j && r.j.code === 'epw_unconfirmed') { msg.appendChild(document.createElement('br')); msg.appendChild(again(body.email, msg)); } }
 						})
 						.catch(function () { msg.textContent = 'No internet connection. Please try again.'; go.disabled = false; });
 				});
@@ -388,6 +421,7 @@
 			a.addEventListener('click', function () { var toLogin = lf.hidden; lf.hidden = !toLogin; sf.hidden = toLogin; a.textContent = toLogin ? 'New here? Sign up free' : 'Already have an account? Log in'; });
 			sw.appendChild(a);
 			box.appendChild(sf); box.appendChild(lf); box.appendChild(sw);
+			if (mail) { a.click(); setTimeout(function () { box.scrollIntoView({ block: 'center' }); }, 300); }
 			return box;
 		},
 		start: function (level) {

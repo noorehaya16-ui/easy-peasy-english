@@ -120,7 +120,18 @@ function epg_rest_signup( WP_REST_Request $r ) {
 	if ( strlen( $name ) < 2 ) return new WP_Error( 'epg_name', 'Please write your name.', array( 'status' => 400 ) );
 	if ( ! is_email( $email ) ) return new WP_Error( 'epg_email', 'Please write a correct email address.', array( 'status' => 400 ) );
 	if ( strlen( $pass ) < 6 ) return new WP_Error( 'epg_pass', 'The password needs at least 6 letters or numbers.', array( 'status' => 400 ) );
-	if ( email_exists( $email ) ) return new WP_Error( 'epg_exists', 'This email already has an account. Please log in.', array( 'status' => 409 ) );
+	$old = email_exists( $email );
+	if ( $old && epg_unconfirmed( $old ) ) { // signed up before but never confirmed: take the new details and send a new link
+		$c = get_user_meta( $old, 'epw_confirm', true );
+		if ( is_array( $c ) && $c['sent'] > time() - MINUTE_IN_SECONDS ) return new WP_Error( 'epg_wait', 'We just sent a link to this email. Please look in your Inbox and in Spam, or try again after one minute.', array( 'status' => 429 ) );
+		wp_update_user( array( 'ID' => $old, 'user_pass' => $pass, 'display_name' => $name, 'first_name' => $name ) );
+		if ( ! get_user_meta( $old, 'epg_player', true ) ) update_user_meta( $old, 'epg_player', time() );
+		if ( $phone ) update_user_meta( $old, 'epg_phone', substr( $phone, 0, 20 ) );
+		if ( $game ) update_user_meta( $old, 'epg_from_game', $game );
+		if ( ! epg_send_confirm( $old ) ) return new WP_Error( 'epg_mail', 'The email could not be sent. Please try again later or message us on WhatsApp.', array( 'status' => 500 ) );
+		return array( 'ok' => true, 'confirm' => true );
+	}
+	if ( $old ) return new WP_Error( 'epg_exists', 'This email already has an account. Please log in.', array( 'status' => 409 ) );
 	if ( epg_too_many( 'signup', 6, HOUR_IN_SECONDS ) ) return new WP_Error( 'epg_slow', 'Too many sign-ups from here. Please try again later.', array( 'status' => 429 ) );
 	$base = sanitize_user( strtolower( strtok( $email, '@' ) ), true );
 	if ( strlen( $base ) < 3 ) $base = 'player';
@@ -138,9 +149,12 @@ function epg_rest_signup( WP_REST_Request $r ) {
 	update_user_meta( $uid, 'epg_player', time() );
 	if ( $phone ) update_user_meta( $uid, 'epg_phone', substr( $phone, 0, 20 ) );
 	if ( $game ) update_user_meta( $uid, 'epg_from_game', $game );
+	do_action( 'epg_player_signup', $uid, $game );
+	if ( epg_send_confirm( $uid ) ) return array( 'ok' => true, 'confirm' => true );
+	// The website could not send email at all: do not lock the person out, open the account.
+	delete_user_meta( $uid, 'epw_confirm' );
 	wp_set_current_user( $uid );
 	wp_set_auth_cookie( $uid, true, is_ssl() );
-	do_action( 'epg_player_signup', $uid, $game );
 	return array( 'ok' => true );
 }
 
@@ -150,7 +164,9 @@ function epg_rest_login( WP_REST_Request $r ) {
 	$who  = sanitize_text_field( (string) $r->get_param( 'email' ) );
 	$pass = (string) $r->get_param( 'password' );
 	if ( is_email( $who ) ) { $u = get_user_by( 'email', $who ); if ( $u ) $who = $u->user_login; }
+	unset( $_SERVER['HTTP_REFERER'] ); // the portal sends failed log-ins back to the page they came from; this form needs an answer instead
 	$u = wp_signon( array( 'user_login' => $who, 'user_password' => $pass, 'remember' => true ), is_ssl() );
+	if ( is_wp_error( $u ) && 'epw_unconfirmed' === $u->get_error_code() ) return new WP_Error( 'epw_unconfirmed', $u->get_error_message(), array( 'status' => 403 ) );
 	if ( is_wp_error( $u ) ) return new WP_Error( 'epg_login', 'The email or password is not right.', array( 'status' => 403 ) );
 	return array( 'ok' => true );
 }
@@ -189,7 +205,7 @@ function epg_players_page() {
 	echo '<table class="widefat striped"><thead><tr><th>Name</th><th>Email</th><th>WhatsApp</th><th>Signed up</th><th>Games played</th><th>Last game</th></tr></thead><tbody>';
 	foreach ( $q->get_results() as $u ) {
 		$last = (int) get_user_meta( $u->ID, 'epg_last_game', true );
-		echo '<tr><td>' . esc_html( $u->display_name ) . '</td><td><a href="mailto:' . esc_attr( $u->user_email ) . '">' . esc_html( $u->user_email ) . '</a></td>'
+		echo '<tr><td>' . esc_html( $u->display_name ) . '</td><td><a href="mailto:' . esc_attr( $u->user_email ) . '">' . esc_html( $u->user_email ) . '</a>' . ( epg_unconfirmed( $u->ID ) ? '<br><em>Email not confirmed yet</em>' : '' ) . '</td>'
 			. '<td>' . esc_html( (string) get_user_meta( $u->ID, 'epg_phone', true ) ) . '</td>'
 			. '<td>' . esc_html( wp_date( 'j M Y', (int) get_user_meta( $u->ID, 'epg_player', true ) ) ) . '</td>'
 			. '<td>' . (int) get_user_meta( $u->ID, 'epg_plays', true ) . '</td>'

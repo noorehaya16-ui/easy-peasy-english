@@ -110,6 +110,17 @@ function epg_card_html( $p ) {
 		. $lock . '</span></a>';
 }
 
+/** The flashcards page (its own page outside the game list) shown like a game. */
+function epg_flashcards_url() { return (string) apply_filters( 'epg_flashcards_url', home_url( '/flashcards/' ) ); }
+
+function epg_flashcards_card() {
+	$pics = '';
+	foreach ( array( 'dog', 'apple', 'cat' ) as $p ) $pics .= '<img src="' . esc_url( EPG_URL . 'assets/pics/' . $p . '.webp' ) . '" alt="" loading="lazy">';
+	return '<a class="ezg-card" href="' . esc_url( epg_flashcards_url() ) . '"><span class="ezg-card-media ezg-card-pics" aria-hidden="true">' . $pics . '</span>'
+		. '<span class="ezg-card-body"><span class="ezg-card-type">' . epg_icon( 'flashcards', 16 ) . 'Flash Cards</span><strong class="ezg-card-title">Picture Flashcards For Kids</strong>'
+		. '<span class="ezg-card-cat">Animals, Fruits, Colors, Body</span></span></a>';
+}
+
 add_shortcode( 'epg_games', function ( $atts ) {
 	$atts = shortcode_atts( array( 'category' => '', 'type' => '', 'per_page' => 12, 'filters' => 'yes' ), $atts, 'epg_games' );
 	epg_enqueue();
@@ -119,15 +130,34 @@ add_shortcode( 'epg_games', function ( $atts ) {
 	$fs    = isset( $_GET['epg_s'] ) ? sanitize_text_field( wp_unslash( $_GET['epg_s'] ) ) : '';
 	$page  = isset( $_GET['epg_p'] ) ? max( 1, (int) $_GET['epg_p'] ) : 1;
 	$per   = max( 1, min( 48, (int) $atts['per_page'] ) );
+	$for   = isset( $_GET['epg_for'] ) && in_array( $_GET['epg_for'], array( 'kids', 'adults' ), true ) ? $_GET['epg_for'] : '';
+	$terms = get_terms( array( 'taxonomy' => 'epg_cat', 'hide_empty' => false, 'orderby' => 'name' ) );
+	$kids  = $terms && ! is_wp_error( $terms ) ? epg_cat_tree( $terms ) : array();
+	/* A chosen level also says whether we are in Kids or Adults. */
+	$group = function ( $t ) { return array( 'kids', 'adults', '' )[ (int) epg_cat_rank( $t->name )[0] ]; };
+	$tops  = isset( $kids[0] ) ? $kids[0] : array();
+	if ( $fcat ) {
+		$ft = get_term_by( 'slug', $fcat, 'epg_cat' );
+		while ( $ft && $ft->parent ) $ft = get_term( $ft->parent, 'epg_cat' );
+		$for = $ft && ! is_wp_error( $ft ) ? $group( $ft ) : '';
+	}
+	if ( $for ) $tops = array_values( array_filter( $tops, function ( $t ) use ( $group, $for ) { return $group( $t ) === $for; } ) );
 
 	$q = array( 'post_type' => 'epg_game', 'post_status' => 'publish', 'posts_per_page' => $per, 'paged' => $page, 'orderby' => 'date', 'order' => 'DESC' );
 	if ( $fs ) $q['s'] = $fs;
 	if ( $ftype && isset( $types[ $ftype ] ) ) $q['meta_query'] = array( array( 'key' => '_epg_type', 'value' => $ftype ) );
 	if ( $fcat ) $q['tax_query'] = array( array( 'taxonomy' => 'epg_cat', 'field' => 'slug', 'terms' => $fcat ) );
+	elseif ( $for ) $q['tax_query'] = array( array( 'taxonomy' => 'epg_cat', 'field' => 'term_id', 'terms' => $tops ? wp_list_pluck( $tops, 'term_id' ) : array( 0 ) ) );
 	$query = new WP_Query( $q );
 
 	$h = '<div class="ezg-wrap ezg-gallery">';
 	if ( 'no' !== $atts['filters'] ) {
+		$clean = remove_query_arg( array( 'epg_p', 'epg_cat', 'epg_for', 'epg_type', 'epg_s', 'play', 'epg_mail' ) );
+		$h .= '<nav class="ezg-tabs" aria-label="Kinds of games">';
+		foreach ( array( '' => 'All Games', 'kids' => 'Kids Games', 'adults' => 'Adults Games' ) as $k => $l ) {
+			$h .= '<a class="ezg-tab' . ( $for === $k ? ' is-on' : '' ) . '" href="' . esc_url( $k ? add_query_arg( 'epg_for', $k, $clean ) : $clean ) . '"' . ( $for === $k ? ' aria-current="true"' : '' ) . '>' . $l . '</a>';
+		}
+		$h .= '<a class="ezg-tab" href="' . esc_url( epg_flashcards_url() ) . '">Flashcards</a></nav>';
 		$h .= '<form class="ezg-filters" method="get">';
 		foreach ( $_GET as $k => $v ) {
 			if ( in_array( $k, array( 'epg_cat', 'epg_type', 'epg_s', 'epg_p' ), true ) || ! is_string( $v ) ) continue;
@@ -137,22 +167,20 @@ add_shortcode( 'epg_games', function ( $atts ) {
 		$h .= '<select name="epg_type" aria-label="Game type"><option value="">All game types</option>';
 		foreach ( $types as $k => $t ) $h .= '<option value="' . esc_attr( $k ) . '"' . selected( $ftype, $k, false ) . '>' . esc_html( $t['label'] ) . '</option>';
 		$h .= '</select>';
-		$terms = get_terms( array( 'taxonomy' => 'epg_cat', 'hide_empty' => false, 'orderby' => 'name' ) );
-		$kids  = array();
-		if ( $terms && ! is_wp_error( $terms ) ) {
-			$kids = epg_cat_tree( $terms );
+		if ( $tops ) {
+			$show = $kids; $show[0] = $tops;
 			$h .= '<select name="epg_cat" aria-label="Category"><option value="">All categories</option>';
-			$h .= epg_cat_options( $kids, 0, $fcat, 0 );
+			$h .= epg_cat_options( $show, 0, $fcat, 0 );
 			$h .= '</select>';
 		}
 		$h .= '<button type="submit" class="ezg-btn ezg-btn-main">Find</button></form>';
 		/* Quick groups: main categories, then the sub-categories of the chosen one. */
-		if ( ! empty( $kids[0] ) ) {
+		if ( $tops ) {
 			$cur    = $fcat ? get_term_by( 'slug', $fcat, 'epg_cat' ) : null;
 			$top    = $cur ? ( $cur->parent ? (int) $cur->parent : (int) $cur->term_id ) : 0;
-			$link   = function ( $slug ) { return esc_url( remove_query_arg( 'epg_p', $slug ? add_query_arg( 'epg_cat', $slug ) : remove_query_arg( 'epg_cat' ) ) ); };
-			$h .= '<nav class="ezg-chips" aria-label="Game groups"><a class="ezg-chip' . ( $fcat ? '' : ' is-on' ) . '" href="' . $link( '' ) . '">All games</a>';
-			foreach ( $kids[0] as $t ) {
+			$link   = function ( $slug ) { return esc_url( remove_query_arg( 'epg_p', $slug ? add_query_arg( 'epg_cat', $slug ) : ( $for ? add_query_arg( 'epg_for', $for, remove_query_arg( 'epg_cat' ) ) : remove_query_arg( 'epg_cat' ) ) ) ); };
+			$h .= '<nav class="ezg-chips" aria-label="Game groups"><a class="ezg-chip' . ( $fcat ? '' : ' is-on' ) . '" href="' . $link( '' ) . '">All Levels</a>';
+			foreach ( $tops as $t ) {
 				if ( ! $t->count && empty( $kids[ $t->term_id ] ) ) continue;
 				$h .= '<a class="ezg-chip' . ( $top === (int) $t->term_id ? ' is-on' : '' ) . '" href="' . $link( $t->slug ) . '">' . esc_html( $t->name ) . '</a>';
 			}
@@ -164,8 +192,10 @@ add_shortcode( 'epg_games', function ( $atts ) {
 			}
 		}
 	}
-	if ( $query->have_posts() ) {
-		$h .= '<div class="ezg-grid">';
+	$fc = 1 === $page && ! $fcat && 'adults' !== $for && ( ! $ftype || 'flashcards' === $ftype ) && ( ! $fs || false !== stripos( 'picture flashcards flash cards for kids', trim( $fs ) ) )
+		&& ! $atts['category'] && ( ! $atts['type'] || 'flashcards' === $atts['type'] ) && 'no' !== $atts['filters'];
+	if ( $query->have_posts() || $fc ) {
+		$h .= '<div class="ezg-grid">' . ( $fc ? epg_flashcards_card() : '' );
 		foreach ( $query->posts as $p ) $h .= epg_card_html( $p );
 		$h .= '</div>';
 	} else {

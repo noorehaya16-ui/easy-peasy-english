@@ -1,4 +1,9 @@
 
+## 1.5.0
+- New players get an email with a "Confirm My Email" button; log in opens after the email is confirmed (link works for 2 days, can be sent again). Shared with WordPower: one confirmed email works for both. Old players are not changed.
+- A wrong password shows a clear message. Sign-up titles show again.
+- Games page: tabs All Games, Kids Games (`?epg_for=kids`), Adults Games (`?epg_for=adults`) and Flashcards, with a card for the /flashcards/ page.
+
 ## 1.4.0
 - Colours: baby pink page, royal purple (#5b2a86) buttons and head, white glass cards (backdrop blur), gold and rose accents. Solid colours only, no gradients.
 

@@ -625,3 +625,26 @@ body:has(.ezg-wrap) { background-color: #fbe4ec; }
 .ezg-wrap.ezg-wrap .ezg-group strong, .ezg-wrap.ezg-wrap .ezg-group .ezg-group-h { background: color-mix(in srgb, var(--tc) 12%, #fff); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ezg-wrap { --ezg-glass: rgba(255,255,255,.88); } }
 .ezg-wrap.ezg-wrap .ezg-how-h { color: #8a6a1f; } .ezg-wrap.ezg-wrap .ezg-credit { color: #7d6f85; }
+
+/* 1.5.0: email confirmation */
+.ezg-form-msg.is-info { color: var(--ezg-c1); }
+.ezg-note { border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; font-weight: 700; text-align: left; }
+.ezg-note.is-ok { background: #e7f7ee; color: #166534; } .ezg-note.is-bad { background: #fdecef; color: #9f1239; }
+.ezg-mailbox { display: grid; gap: 12px; justify-items: center; } .ezg-mailbox p { margin: 0; } .ezg-mailbox strong { overflow-wrap: anywhere; }
+/* the website theme makes form titles see-through and gives boxes a thick yellow border */
+body .ezg-wrap.ezg-wrap .ezg-f { color: var(--ezg-ink) !important; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.4; margin: 0; }
+body .ezg-wrap.ezg-wrap .ezg-f input:not([type="button"]):not([type="submit"]) { font-family: inherit; font-size: 16px; font-style: normal; font-weight: 500; line-height: 1.4; color: var(--ezg-ink); background: #fff; border: 2px solid #d9bfdd; border-radius: 14px; padding: 13px 14px; }
+body .ezg-wrap.ezg-wrap .ezg-f input:not([type="button"]):not([type="submit"]):focus { border: 2px solid var(--ezg-c1); border-radius: 14px; box-shadow: 0 0 0 3px #eadcec; }
+.ezg-wrap.ezg-wrap .ezg-link { white-space: normal; max-width: 100%; }
+
+/* 1.5.0: games page - Kids, Adults and Flashcards tabs */
+.ezg-wrap.ezg-wrap .ezg-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 16px; }
+.ezg-wrap.ezg-wrap .ezg-tab { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 12px; border-radius: 16px; background: #fff; border: 2px solid #ead3e6; color: var(--ezg-c1); font-weight: 800; font-size: 17px; line-height: 1.25; text-align: center; text-decoration: none; }
+.ezg-wrap.ezg-wrap .ezg-tab:hover { border-color: var(--ezg-c1); }
+.ezg-wrap.ezg-wrap .ezg-tab.is-on { background: var(--ezg-c1); border-color: var(--ezg-c1); color: #fff; }
+.ezg-wrap.ezg-wrap .ezg-card-pics { display: flex; align-items: center; justify-content: center; gap: 6%; aspect-ratio: 16 / 9; background: #f3ecfa; }
+.ezg-wrap.ezg-wrap .ezg-card-pics img { width: 25%; height: auto; margin: 0; border-radius: 0; box-shadow: none; }
+@media (max-width: 600px) { .ezg-wrap.ezg-wrap .ezg-tabs { grid-template-columns: 1fr 1fr; } .ezg-wrap.ezg-wrap .ezg-tab { font-size: 16px; } }
+/* title and text of the games page line up with the games */
+main.site-main:has(> .page-content > .ezg-gallery) > .page-header, main.site-main > .page-content:has(> .ezg-gallery) > p { width: 100%; max-width: 980px; margin-left: auto; margin-right: auto; padding-left: 12px; padding-right: 12px; box-sizing: border-box; }
+body .ezg-wrap.ezg-wrap .ezg-filters input[type="search"]:not([type="button"]):not([type="submit"]) { font-family: inherit; font-size: 16px; font-style: normal; font-weight: 500; line-height: 1.4; color: var(--ezg-ink); background: #fff; border: 2px solid #ead3e6; border-radius: 14px; padding: 10px 14px; }
