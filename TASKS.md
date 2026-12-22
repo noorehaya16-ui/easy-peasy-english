@@ -7,6 +7,7 @@ Last updated: 20 December 2026. Claude updates this file after every piece of wo
 - LMS 1.11.0 (not uploaded yet, live is 1.10.0): baby pink clay design, portal font switch (6 fonts, default Nunito; owner still has to choose), phone scorecard fix. New zip sent.
 - Roman Urdu guides for WhatsApp: `docs/portal-manual/Student-Portal-Guide.pdf` and `Parent-Portal-Guide.pdf` (builder `build.py`, sample accounts only). Send to families only after 1.11.0 is live. If the owner picks another font, retake the screenshots.
 - `docs/portal-manual/Portal-Join-Guide.pdf`: parents and students together, registration form to first class (the main one to send, with the registration link).
+- Zips to upload (live versions in brackets, checked 22 Dec): LMS 1.11.0 (1.10.0), Games 1.4.0 (1.3.0), WordPower 0.3.2 (0.3.1, rebuilt with 115 kids pictures). Mascot 0.3.0 is already live.
 - Lessons: 3 samples ready (Spoken, Business, Kids), about 700 left; push needs live LMS 1.11.0.
 
 ## Aap Ke Zimme (Owner)

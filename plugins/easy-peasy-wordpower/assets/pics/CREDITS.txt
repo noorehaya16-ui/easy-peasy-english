@@ -68,7 +68,7 @@ kids-scarf.webp: https://commons.wikimedia.org/wiki/File:2016-366-334_Always_Cou
 kids-sharbat.webp: https://commons.wikimedia.org/wiki/File:Afza_Syrup_(Lal_sharbat).JPG (CC0)
 kids-ship.webp: https://commons.wikimedia.org/wiki/File:Golden_Iris_Rhodes_1.jpg (CC0)
 kids-shirt.webp: https://commons.wikimedia.org/wiki/File:Manshemd,_handwerk,_BK-1975-137-A-9.jpg (CC0)
-kids-smoothie.webp: https://commons.wikimedia.org/wiki/File:Pixella15702_(23958688099).jpg (CC0)
+kids-smoothie.webp: https://commons.wikimedia.org/wiki/File:Pixella15702_(23958688099).jpg (CC0) (cropped)
 kids-snow.webp: https://commons.wikimedia.org/wiki/File:Aiguille_du_Fruit_and_C%C3%B4te_Brune_chairlift.jpg (CC0)
 kids-socks.webp: https://commons.wikimedia.org/wiki/File:Custom_Socks.png (CC0)
 kids-soup.webp: https://commons.wikimedia.org/wiki/File:Zupa_nylonowa_-_2023.11.07.jpg (CC0)
