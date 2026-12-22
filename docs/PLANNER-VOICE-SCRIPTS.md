@@ -1,6 +1,8 @@
-# Planner Voice Scripts: For Owner Approval
+# Planner Voice Scripts: Approved
 
-Nothing has been generated yet. Please read these lines, change anything you like, and say yes. Only then will the audio be made (rule: show every voice script first).
+**APPROVED by the owner on 22 Dec 2026 (all lines). Generate on 11 Jan 2027, after the ElevenLabs credits reset. One take per line, never retry.**
+
+Any new or changed line must be shown to the owner first.
 
 - Voice: Monika Sogam - Lively E-Com Support (`ohvvU75FpBEB8fdaLOMh`), model `eleven_v4`, `generations_count: 1`.
 - Urdu lines are written in Devanagari for a natural sound (as in the owner's rules). English lines are plain English.

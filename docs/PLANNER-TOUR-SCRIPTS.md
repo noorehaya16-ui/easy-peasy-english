@@ -1,6 +1,8 @@
-# Peasy Tour Scripts (Urdu): For Owner Approval
+# Peasy Tour Scripts (Urdu): Approved
 
-Nothing has been generated yet. Please read, change anything, and say yes. Then the audio is made (rule: show every voice script first).
+**APPROVED by the owner on 22 Dec 2026 (all lines). Generate on 11 Jan 2027, after the ElevenLabs credits reset. One take per line, never retry.**
+
+Any new or changed line must be shown to the owner first.
 
 - Voice: Monika Sogam - Lively E-Com Support (`ohvvU75FpBEB8fdaLOMh`), model `eleven_v4`, `generations_count: 1`. Urdu written in Devanagari for a natural sound.
 - File names the planner looks for: `tour-adults-1-ur.mp3` to `tour-adults-13-ur.mp3`, `tour-kids-1-ur.mp3` to `tour-kids-8-ur.mp3`, plus `tour-adults-offer-ur.mp3`, `tour-adults-done-ur.mp3`, `tour-kids-offer-ur.mp3`, `tour-kids-done-ur.mp3`.
