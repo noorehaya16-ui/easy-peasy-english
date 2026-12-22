@@ -7,7 +7,7 @@ Last updated: 20 December 2026. Claude updates this file after every piece of wo
 ## 22 Dec (Evening)
 - Live now: LMS 1.11.0, Games 1.4.0, WordPower 0.3.2, Mascot 0.3.0.
 - LMS 1.11.1 zip sent (phone layout fixes in lesson games and word cards). Not uploaded yet.
-- `docs/portal-manual/Portal-Benefits-Guide.pdf`: 15 features with benefits for students and parents.
+- `docs/portal-manual/Portal-Benefits-Guide.pdf`: 23 benefits for students and parents, 26 pages (class recording, every part of the monthly report).
 - Can be done now that 1.11 is live: push the 3 sample lessons (`--dry` first), `tools/push-games-v13.py`, then lesson batches.
 - One teacher saw ERR_SSL_PROTOCOL_ERROR on a Windows PC; the site answered normally from here. Waiting to hear if mobile data works for that teacher.
 
