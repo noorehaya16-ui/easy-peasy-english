@@ -13,6 +13,7 @@ add_shortcode( 'easy_peasy_planner', function ( $atts ) {
 	);
 	wp_enqueue_style( 'epp', EPP_URL . 'assets/planner.css', array(), EPP_VERSION );
 	wp_enqueue_style( 'epp-glass', EPP_URL . 'assets/planner-glass.css', array( 'epp' ), EPP_VERSION );
+	wp_enqueue_style( 'epp-light', EPP_URL . 'assets/planner-light.css', array( 'epp-glass' ), EPP_VERSION );
 	wp_add_inline_style( 'epp', epp_urdu_font_face() );
 	wp_register_script( 'epp-chars', EPP_URL . 'assets/characters.js', array(), EPP_VERSION, true );
 	wp_enqueue_script( 'epp', EPP_URL . 'assets/planner.js', array( 'epp-chars' ), EPP_VERSION, true );

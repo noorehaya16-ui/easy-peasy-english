@@ -1,0 +1,275 @@
+/* Built by tools/planner-build/build_light.py from planner-glass.css. Do not edit by hand. */
+.epp-glass[data-tone=light]:before{background-image:radial-gradient(rgba(var(--ln),0.042) 1px,transparent 1.3px)}
+.epp-glass[data-tone=light] h1,.epp-glass[data-tone=light] h2,.epp-glass[data-tone=light] h3{color:var(--tx)}
+.epp-glass[data-tone=light] .epp-tag,.epp-glass[data-tone=light] .epp-mono{color:var(--mag)}
+.epp-glass[data-tone=light] .epp-ur{color:var(--mag)}
+.epp-glass[data-tone=light] .epp-err{color:#a3261e}
+.epp-glass[data-tone=light] .epp-big{color:var(--tx)}
+@media(min-width:900px){.epp-glass[data-tone=light] .epp-side{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 20px 36px -24px rgba(var(--ln),.55)}}
+.epp-glass[data-tone=light] .epp-side .sb span{color:rgba(var(--txr),0.78)}
+.epp-glass[data-tone=light] .epp-side button{color:var(--tx)}
+.epp-glass[data-tone=light] .epp-side button i{background:rgba(var(--ln),0.096);border:1px solid rgba(var(--ln),0.225)}
+.epp-glass[data-tone=light] .epp-side button i svg{stroke:var(--mag)}
+.epp-glass[data-tone=light] .epp-side button:hover{background:rgba(var(--ln),0.06)}
+.epp-glass[data-tone=light] .epp-side button.on{background:var(--mag);color:#fff;box-shadow:0 10px 24px -8px rgba(var(--ln),0.25),0 0 0 1px rgba(var(--ln),0.35)}
+.epp-glass[data-tone=light] .epp-side .sbg{border:1px dashed rgba(var(--ln),0.375)}
+.epp-glass[data-tone=light] .epp-mark{background:rgba(var(--ln),0.12);border:1px solid rgba(var(--ln),0.338);color:var(--tx)}
+.epp-glass[data-tone=light] .epp-brand b{color:var(--tx)}
+.epp-glass[data-tone=light] .epp-brand span{color:rgba(var(--txr),0.78)}
+.epp-glass[data-tone=light] .epp-chipbtn{background:rgba(var(--ln),0.096);border:1px solid rgba(var(--ln),0.255);color:var(--tx)}
+.epp-glass[data-tone=light] .epp-dock{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 20px 36px -24px rgba(var(--ln),.55)}
+.epp-glass[data-tone=light] .epp-dock button{color:rgba(var(--txr),0.82)}
+.epp-glass[data-tone=light] .epp-dock button.on{background:var(--mag);color:#fff;box-shadow:0 10px 22px -8px rgba(var(--ln),0.275)}
+.epp-glass[data-tone=light] .epp-fab{border-color:rgba(var(--ln),0.675)}
+.epp-glass[data-tone=light] .epp-card,.epp-glass[data-tone=light] .epp-glasscard{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 20px 36px -24px rgba(var(--ln),.55);color:var(--tx)}
+.epp-glass[data-tone=light] .epp-hero{background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.5));border-color:rgba(255,255,255,.95)}
+.epp-glass[data-tone=light] .epp-hero h1,.epp-glass[data-tone=light] .epp-hero p{color:var(--tx)}
+.epp-glass[data-tone=light] .epp-logo{background:var(--mag);color:#fff;box-shadow:0 12px 24px -10px rgba(var(--ln),0.25)}
+.epp-glass[data-tone=light] .epp-today,.epp-glass[data-tone=light] .epp-coach,.epp-glass[data-tone=light] .epp-lock{background:rgba(255,255,255,.62)}
+.epp-glass[data-tone=light] .epp-back{background:rgba(var(--ln),0.096);border:1px solid rgba(var(--ln),0.255);color:var(--tx)}
+.epp-glass[data-tone=light] .epp-btn{background:linear-gradient(180deg,var(--m1),var(--mag));color:#fff;box-shadow:inset 0 1px 0 #fff,0 10px 26px -8px rgba(var(--ln),0.2),0 12px 22px -10px rgba(var(--ln),0.35)}
+.epp-glass[data-tone=light] .epp-btn:active{box-shadow:inset 0 1px 0 #fff,0 4px 10px -6px rgba(var(--ln),0.35)}
+.epp-glass[data-tone=light] .epp-btn.alt,.epp-glass[data-tone=light] .pill{background:rgba(var(--ln),0.084);color:var(--tx);border:1px solid rgba(var(--ln),0.315)}
+.epp-glass[data-tone=light] .wchip{background:rgba(var(--ln),0.084);border:1px solid rgba(var(--ln),0.24)}
+.epp-glass[data-tone=light] label{color:rgba(var(--txr),0.94)}
+.epp-glass[data-tone=light] input:not([type=checkbox]):not([type=file]),.epp-glass[data-tone=light] textarea,.epp-glass[data-tone=light] select{background:rgba(255,255,255,.8);border:1px solid rgba(var(--ln),0.24);color:var(--tx);box-shadow:inset 0 2px 6px rgba(var(--ln),0.125)}
+.epp-glass[data-tone=light] input::placeholder,.epp-glass[data-tone=light] textarea::placeholder{color:rgba(var(--txr),0.78)}
+.epp-glass[data-tone=light] input:focus,.epp-glass[data-tone=light] textarea:focus,.epp-glass[data-tone=light] select:focus{border-color:var(--mag);box-shadow:inset 0 2px 6px rgba(var(--ln),0.1),0 0 0 3px rgba(var(--ln),0.14)}
+.epp-glass[data-tone=light] input[type=date],.epp-glass[data-tone=light] input[type=time]{color-scheme:light}
+.epp-glass[data-tone=light] .epp-chk input{accent-color:var(--mag)}
+.epp-glass[data-tone=light] .epp-seg{background:rgba(var(--ln),.14);box-shadow:inset 0 2px 6px rgba(var(--ln),0.125)}
+.epp-glass[data-tone=light] .epp-seg button{color:var(--tx)}
+.epp-glass[data-tone=light] .epp-seg button span,.epp-glass[data-tone=light] .epp-seg button em{color:rgba(var(--txr),0.78)}
+.epp-glass[data-tone=light] .epp-seg button.on{background:var(--mag);color:#fff;box-shadow:0 8px 18px -8px rgba(var(--ln),0.25)}
+.epp-glass[data-tone=light] .epp-seg button.on span,.epp-glass[data-tone=light] .epp-seg button.on em{color:#fff}
+.epp-glass[data-tone=light] .epp-scale button{background:rgba(var(--ln),0.072);border:1px solid rgba(var(--ln),0.255);color:var(--tx)}
+.epp-glass[data-tone=light] .epp-scale button.on{background:var(--mag);color:#fff;border-color:var(--mag)}
+.epp-glass[data-tone=light] .epp-colors button{box-shadow:0 0 0 1px rgba(var(--ln),0.25)}
+.epp-glass[data-tone=light] .epp-boxes i{background:rgba(var(--ln),0.06);border-color:rgba(var(--ln),0.225);color:rgba(var(--txr),0.8)}
+.epp-glass[data-tone=light] .epp-boxes input:checked+i{background:var(--mag);color:#fff;border-color:var(--mag)}
+.epp-glass[data-tone=light] .epp-ticks i{background:rgba(var(--ln),0.06);border-color:var(--mag);box-shadow:inset 0 2px 4px rgba(var(--ln),0.1)}
+.epp-glass[data-tone=light] .epp-ticks input:checked+i{background:var(--mag);box-shadow:0 0 14px rgba(var(--ln),0.35)}
+.epp-glass[data-tone=light] .epp-ico{background:rgba(var(--ln),0.084);border:1px solid rgba(var(--ln),0.27);color:var(--tx)}
+.epp-glass[data-tone=light] .epp-ring .bg{stroke:rgba(var(--ln),0.16)}
+.epp-glass[data-tone=light] .epp-ring .fg{stroke:var(--fl);filter:drop-shadow(0 0 6px rgba(var(--ln),0.3))}
+.epp-glass[data-tone=light] .epp-ring .tk{stroke:rgba(var(--ln),0.28)}
+.epp-glass[data-tone=light] .epp-ring-t b{color:var(--tx)}
+.epp-glass[data-tone=light] .epp-ring-t span{color:rgba(var(--txr),0.78)}
+.epp-glass[data-tone=light] .epp-stats div{background:rgba(var(--ln),0.072);border:1px solid rgba(var(--ln),0.225)}
+.epp-glass[data-tone=light] .epp-stats b{color:var(--tx)}
+.epp-glass[data-tone=light] .epp-stats span{color:rgba(var(--txr),0.78)}
+.epp-glass[data-tone=light] .epp-heat i{background:rgba(var(--ln),0.108)}
+.epp-glass[data-tone=light] .epp-heat i.d{background:var(--fl)}
+.epp-glass[data-tone=light] .epp-days .epp-daybtn,.epp-glass[data-tone=light] .epp-daybtn{background:rgba(var(--ln),0.072);border:1px solid rgba(var(--ln),0.225);color:var(--tx)}
+.epp-glass[data-tone=light] .epp-daybtn span{color:rgba(var(--txr),0.78)}
+.epp-glass[data-tone=light] .epp-daybtn.done{background:var(--mag);border-color:var(--mag)}
+.epp-glass[data-tone=light] .epp-daybtn.done *{color:#fff}
+.epp-glass[data-tone=light] .epp-task{border-left:4px solid var(--gC)}
+.epp-glass[data-tone=light] .epp-link,.epp-glass[data-tone=light] .epp-links .epp-link{background:rgba(var(--ln),0.072);border-color:rgba(var(--ln),0.225);color:var(--tx)}
+.epp-glass[data-tone=light] .epp-link b{color:var(--tx)}
+.epp-glass[data-tone=light] .epp-link small{background:rgba(var(--ln),0.15);color:var(--tx)}
+.epp-glass[data-tone=light] .epp-rule{background:rgba(var(--ln),0.06);border-color:rgba(var(--ln),0.195)}
+.epp-glass[data-tone=light] .epp-mistake .x{color:#a3261e}
+.epp-glass[data-tone=light] .epp-read{background:rgba(var(--ln),0.072)}
+.epp-glass[data-tone=light] .epp-rec{background:rgba(var(--ln),0.06);border-color:rgba(var(--ln),0.45)}
+.epp-glass[data-tone=light] .epp-rec-h{color:var(--tx)}
+.epp-glass[data-tone=light] .epp-card details,.epp-glass[data-tone=light] .epp-q,.epp-glass[data-tone=light] .epp-bw,.epp-glass[data-tone=light] .epp-wl,.epp-glass[data-tone=light] .epp-recall{border-color:rgba(var(--ln),0.165)}
+.epp-glass[data-tone=light] .epp-card details summary{color:var(--tx)}
+.epp-glass[data-tone=light] .epp-table td,.epp-glass[data-tone=light] .epp-table th{border-color:rgba(var(--ln),0.195)}
+.epp-glass[data-tone=light] .epp-table th{color:rgba(var(--txr),0.78)}
+.epp-glass[data-tone=light] .epp-wl p,.epp-glass[data-tone=light] .epp-wl .epp-muted{color:rgba(var(--txr),0.78)}
+.epp-glass[data-tone=light] .epp-chip{background:rgba(var(--ln),0.084)}
+.epp-glass[data-tone=light] .epp-chip button{background:var(--mag);color:#fff}
+.epp-glass[data-tone=light] .epp-ws button{background:rgba(var(--ln),0.072);border-color:rgba(var(--ln),0.225);color:var(--tx)}
+.epp-glass[data-tone=light] .epp-ws button.sel{border-color:#b87800}
+.epp-glass[data-tone=light] .epp-ws button.on{background:var(--mag);color:#fff}
+.epp-glass[data-tone=light] .epp-words span{border-color:rgba(var(--ln),0.3)}
+.epp-glass[data-tone=light] .epp-timer .bg{stroke:rgba(var(--ln),0.16)}
+.epp-glass[data-tone=light] .epp-timer .fg{stroke:var(--fl)}
+.epp-glass[data-tone=light] .epp-timer .td{color:var(--tx)}
+.epp-glass[data-tone=light] .epp-radar .gr,.epp-glass[data-tone=light] .epp-radar .ax{stroke:rgba(var(--ln),0.224)}
+.epp-glass[data-tone=light] .epp-radar .pa{fill:rgba(var(--ln),0.24);stroke:var(--fl)}
+.epp-glass[data-tone=light] .epp-radar .pb{stroke:var(--gC)}
+.epp-glass[data-tone=light] .epp-radar text{fill:rgba(var(--ln),0.892)}
+.epp-glass[data-tone=light] .epp-bars i{background:linear-gradient(var(--m1),var(--fl))}
+.epp-glass[data-tone=light] .epp-bars span{color:rgba(var(--txr),0.78)}
+.epp-glass[data-tone=light] .epp-lvl .xp{background:rgba(var(--ln),0.12)}
+.epp-glass[data-tone=light] .epp-lvl .xp i{background:linear-gradient(90deg,var(--gA),var(--m1))}
+.epp-glass[data-tone=light] .epp-medal{background:rgba(var(--ln),0.06);border-color:rgba(var(--ln),0.225);color:var(--tx)}
+.epp-glass[data-tone=light] .epp-medal b{color:var(--tx)}
+.epp-glass[data-tone=light] .epp-fc .fa,.epp-glass[data-tone=light] .epp-fc .fb{background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.5));border-color:rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 20px 36px -24px rgba(var(--ln),.55)}
+.epp-glass[data-tone=light] .epp-fc .fa b{color:var(--tx)}
+.epp-glass[data-tone=light] .epp-feat i{background:rgba(var(--ln),0.12);border:1px solid rgba(var(--ln),0.3)}
+.epp-glass[data-tone=light] .epp-sticky{background:linear-gradient(transparent,var(--g3) 45%)}
+.epp-glass[data-tone=light] .epp-printable{color:var(--tx)}
+.epp-glass[data-tone=light] .gh i{background:rgba(var(--ln),0.108);border:1px solid rgba(var(--ln),0.255)}
+.epp-glass[data-tone=light] .gh i svg{stroke:var(--mag)}
+.epp-glass[data-tone=light] .chip{background:rgba(var(--ln),0.096);border:1px solid rgba(var(--ln),0.255)}
+.epp-glass[data-tone=light] .epp-dot{color:var(--tx);text-shadow:none}
+.epp-glass[data-tone=light] .epp-dotu{color:rgba(var(--txr),0.8)}
+.epp-glass[data-tone=light] .pill2{background:rgba(var(--ln),0.108);border:1px solid rgba(var(--ln),0.285)}
+.epp-glass[data-tone=light] .pill2 svg{stroke:var(--mag)}
+.epp-glass[data-tone=light] .epp-coach2{background:rgba(var(--ln),0.06);border:1px solid rgba(var(--ln),0.195)}
+.epp-glass[data-tone=light] .epp-ck{border-top:1px solid rgba(var(--ln),0.15);color:var(--tx)}
+.epp-glass[data-tone=light] .epp-ck i{border:2px solid rgba(var(--ln),0.637)}
+.epp-glass[data-tone=light] .epp-ck i svg{stroke:#fff}
+.epp-glass[data-tone=light] .epp-ck.on i{background:var(--mag);box-shadow:0 0 14px rgba(var(--ln),0.3)}
+.epp-glass[data-tone=light] .epp-ck small{color:rgba(var(--txr),0.78)}
+.epp-glass[data-tone=light] .epp-dial .tk line{stroke:rgba(var(--ln),0.208)}
+.epp-glass[data-tone=light] .epp-dial .tk line.on{stroke:var(--fl);filter:drop-shadow(0 0 3px rgba(var(--ln),0.35))}
+.epp-glass[data-tone=light] .epp-dial text{fill:rgba(var(--ln),0.84)}
+.epp-glass[data-tone=light] .epp-dial .nd{stroke:rgba(var(--ln),0.68)}
+.epp-glass[data-tone=light] .epp-dial .hd{fill:var(--fl);filter:drop-shadow(0 0 10px rgba(var(--ln),0.45))}
+.epp-glass[data-tone=light] .epp-jar .gl{fill:rgba(var(--ln),0.08);stroke:rgba(var(--ln),0.48)}
+.epp-glass[data-tone=light] .epp-jar .gs{stroke:var(--fl)}
+.epp-glass[data-tone=light] .gr .of{color:rgba(var(--txr),0.8)}
+.epp-glass[data-tone=light] .gr .bars i{background:rgba(var(--ln),0.132)}
+.epp-glass[data-tone=light] .gr .bars i.on{background:var(--fl);box-shadow:0 0 8px rgba(var(--ln),0.35)}
+.epp-glass[data-tone=light] .rb{border:1px solid rgba(var(--ln),0.375);background:rgba(var(--ln),0.084);color:var(--tx)}
+.epp-glass[data-tone=light] .rb.big{background:var(--mag);color:#fff;box-shadow:0 10px 24px -6px rgba(var(--ln),0.275)}
+.epp-glass[data-tone=light] .cnum small{color:rgba(var(--txr),0.78)}
+.epp-glass[data-tone=light] .cbar{background:rgba(var(--ln),0.132)}
+.epp-glass[data-tone=light] .cbar i{background:var(--fl);box-shadow:0 0 10px rgba(var(--ln),0.4)}
+.epp-glass[data-tone=light] .md i{background:rgba(var(--ln),0.072);border:1.5px solid rgba(var(--ln),0.3)}
+.epp-glass[data-tone=light] .md.on i{background:var(--mag);box-shadow:0 0 14px rgba(var(--ln),0.325)}
+.epp-glass[data-tone=light] .md i svg{stroke:#fff}
+.epp-glass[data-tone=light] .md.now i{border:2px solid var(--mag);box-shadow:0 0 0 3px rgba(var(--ln),0.125)}
+.epp-glass[data-tone=light] .md span{color:rgba(var(--txr),0.8)}
+.epp-glass[data-tone=light] .lnk{color:var(--tx)}
+.epp-glass[data-tone=light] .t-goals .gl{border-top:1px solid rgba(var(--ln),0.15)}
+.epp-glass[data-tone=light] .t-goals .gl small{color:rgba(var(--txr),0.78)}
+.epp-glass[data-tone=light] .epp-cal .hrs span{color:rgba(var(--txr),0.78)}
+.epp-glass[data-tone=light] .epp-cal .dh{border-bottom:1px solid rgba(var(--ln),0.15)}
+.epp-glass[data-tone=light] .dh small{color:rgba(var(--txr),0.78)}
+.epp-glass[data-tone=light] .dc.now .dh b{background:var(--mag);color:#fff}
+.epp-glass[data-tone=light] .epp-cal .db{border-left:1px solid rgba(var(--ln),0.12);background:repeating-linear-gradient(transparent 0,transparent calc(100%/18 - 1px),rgba(var(--ln),0.06) calc(100%/18 - 1px),rgba(var(--ln),0.06) calc(100%/18))}
+.epp-glass[data-tone=light] .epp-cal .ev{border:1px solid rgba(var(--ln),0.375);background:rgba(var(--ln),0.132);color:var(--tx)}
+.epp-glass[data-tone=light] .ev.done{background:var(--mag);color:#fff}
+.epp-glass[data-tone=light] .lg1{color:var(--tx)}
+.epp-glass[data-tone=light] .lg2{color:var(--mag)}
+.epp-glass[data-tone=light] .epp-colors button{border:3px solid rgba(var(--ln),0.45)}
+.epp-glass[data-tone=light] .epp-themepop{background:rgba(255,255,255,.96);border:1px solid rgba(var(--ln),0.255);box-shadow:0 26px 44px -16px rgba(var(--ln),0.35);color:var(--tx)}
+.epp-glass[data-tone=light] .st svg{stroke:var(--mag)}
+.epp-glass[data-tone=light] .chipset button{border:1px solid rgba(var(--ln),0.3);background:rgba(var(--ln),0.072);color:var(--tx)}
+.epp-glass[data-tone=light] .chipset button.on{background:var(--mag);color:#fff;border-color:var(--mag)}
+.epp-glass[data-tone=light] .pace{background:rgba(var(--ln),0.084);border:1px solid rgba(var(--ln),0.225)}
+.epp-glass[data-tone=light] .bksess{background:rgba(var(--ln),0.06);border:1px solid rgba(var(--ln),0.195)}
+.epp-glass[data-tone=light] .bkli{border-top:1px solid rgba(var(--ln),0.15)}
+.epp-glass[data-tone=light] .bkq{border-top:1px solid rgba(var(--ln),0.15)}
+.epp-glass[data-tone=light] .x{background:rgba(var(--ln),0.084);color:var(--tx)}
+.epp-glass[data-tone=light].epp-kids h2,.epp-glass[data-tone=light].epp-kids h3{text-shadow:none}
+.epp-glass[data-tone=light].epp-kids .epp-card{border:1px solid rgba(255,255,255,.95) !important;background:rgba(255,255,255,.62) !important}
+.epp-glass[data-tone=light].epp-kids .epp-hero{background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.5)) !important;border:1px solid rgba(255,255,255,.95) !important;color:var(--tx) !important}
+.epp-glass[data-tone=light].epp-kids .epp-hero h1,.epp-glass[data-tone=light].epp-kids .epp-hero p{color:var(--tx) !important}
+.epp-glass[data-tone=light].epp-kids .epp-logo{background:var(--mag) !important;color:#fff !important}
+.epp-glass[data-tone=light].epp-kids .epp-mark{background:rgba(var(--ln),0.168) !important;color:var(--tx) !important}
+.epp-glass[data-tone=light].epp-kids .epp-btn{background:linear-gradient(180deg,var(--m1),var(--mag)) !important;color:#fff !important;box-shadow:inset 0 1px 0 #fff,0 10px 26px -8px rgba(var(--ln),0.2),0 12px 22px -10px rgba(var(--ln),0.275) !important}
+.epp-glass[data-tone=light].epp-kids .epp-btn.alt{background:rgba(var(--ln),0.108) !important;color:var(--tx) !important;border:1px solid rgba(var(--ln),0.375) !important}
+.epp-glass[data-tone=light].epp-kids .epp-dock button.on,.epp-glass[data-tone=light].epp-kids .epp-dock button:nth-child(n).on{background:var(--mag) !important;color:#fff !important;box-shadow:0 10px 22px -8px rgba(var(--ln),0.275) !important}
+.epp-glass[data-tone=light].epp-kids .epp-stats div{background:rgba(var(--ln),0.096) !important;border:1px solid rgba(var(--ln),0.24) !important}
+.epp-glass[data-tone=light].epp-kids .epp-stats b{color:var(--tx) !important}
+.epp-glass[data-tone=light].epp-kids .epp-task,.epp-glass[data-tone=light].epp-kids .epp-task[data-t]{background:rgba(255,255,255,.62) !important;border:1px solid rgba(255,255,255,.95) !important;border-left:7px solid var(--tc,var(--mag)) !important}
+.epp-glass[data-tone=light].epp-kids .epp-task .epp-tag{background:rgba(var(--ln),0.132) !important;color:var(--tx) !important}
+.epp-glass[data-tone=light].epp-kids .epp-daybtn{background:rgba(var(--ln),0.096) !important;border:1px solid rgba(var(--ln),0.255) !important;color:var(--tx) !important;box-shadow:inset 0 -5px 0 var(--tc,rgba(var(--ln),0.2)),0 3px 0 rgba(var(--ln),0.05) !important}
+.epp-glass[data-tone=light].epp-kids .epp-daybtn.done{background:var(--mag) !important}
+.epp-glass[data-tone=light].epp-kids .epp-daybtn.done *{color:#fff !important}
+.epp-glass[data-tone=light].epp-kids .epp-tipbox{background:rgba(var(--ln),0.12) !important}
+.epp-glass[data-tone=light].epp-kids .epp-scale.faces button{background:rgba(var(--ln),0.096) !important;color:var(--tx) !important}
+.epp-glass[data-tone=light].epp-kids .epp-scale button.on{background:var(--mag) !important;color:#fff !important;border-color:var(--mag) !important}
+.epp-glass[data-tone=light].epp-kids .epp-seg button.on{background:var(--mag) !important;color:#fff !important}
+.epp-glass[data-tone=light].epp-kids .epp-lock,.epp-glass[data-tone=light].epp-kids .epp-rec{background:rgba(255,255,255,.62) !important}
+.epp-glass[data-tone=light].epp-kids .epp-heat i.d{background:var(--fl) !important}
+.epp-glass[data-tone=light].epp-kids .epp-stk .s{border-color:rgba(var(--ln),0.413);color:rgba(var(--txr),0.8)}
+.epp-glass[data-tone=light] .epp-bubble{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 20px 36px -24px rgba(var(--ln),.55)}
+.epp-glass[data-tone=light] .epp-bubble:before{background:rgba(255,255,255,.62);border-left:1px solid rgba(255,255,255,.95);border-bottom:1px solid rgba(255,255,255,.95)}
+.epp-glass[data-tone=light] .epp-bubble b{color:var(--tx)}
+.epp-glass[data-tone=light].epp-kids .epp-badges .b span{color:var(--tx)}
+.epp-glass[data-tone=light] .wslot{border:1.5px dashed rgba(var(--ln),0.375);background:rgba(var(--ln),0.048);color:var(--tx)}
+.epp-glass[data-tone=light] .wslot.on{border-color:var(--mag);background:rgba(var(--ln),0.144);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 14px rgba(var(--ln),0.125)}
+.epp-glass[data-tone=light] .stslot i{border:2px dashed rgba(var(--ln),0.413);background:rgba(var(--ln),0.048)}
+.epp-glass[data-tone=light] .stslot span{color:rgba(var(--txr),0.85)}
+.epp-glass[data-tone=light] .stslot.now i{border-color:var(--mag)}
+.epp-glass[data-tone=light] .dtop .lv span{color:rgba(var(--txr),0.8)}
+.epp-glass[data-tone=light] .dkpi i svg{stroke:var(--mag)}
+.epp-glass[data-tone=light] .dkpi span{color:rgba(var(--txr),0.85)}
+.epp-glass[data-tone=light] .dchart text{fill:rgba(var(--ln),0.892)}
+.epp-glass[data-tone=light] .dchart text.now{fill:var(--mag)}
+.epp-glass[data-tone=light] .dchart .gl{stroke:rgba(var(--ln),0.144)}
+.epp-glass[data-tone=light] .dchart .br{fill:rgba(var(--ln),0.496)}
+.epp-glass[data-tone=light] .dchart .br.hit{fill:var(--fl)}
+.epp-glass[data-tone=light] .dchart .goal{stroke:#b87800}
+.epp-glass[data-tone=light] .dchart .gt2{fill:#b87800}
+.epp-glass[data-tone=light] .dchart .ht:hover{fill:rgba(var(--ln),0.064)}
+.epp-glass[data-tone=light] .dmon>*{border-top:1px solid rgba(var(--ln),0.135);color:var(--tx)}
+.epp-glass[data-tone=light] .dmon .a small{color:rgba(var(--txr),0.8)}
+.epp-glass[data-tone=light] .dmon .b{background:rgba(var(--ln),0.12)}
+.epp-glass[data-tone=light] .dmon .b i{background:var(--fl)}
+.epp-glass[data-tone=light] .dcal small{color:rgba(var(--txr),0.8)}
+.epp-glass[data-tone=light] .dcal button{background:rgba(var(--ln),0.06);color:rgba(var(--txr),0.85)}
+.epp-glass[data-tone=light] .dcal button.on{background:var(--mag);color:#fff}
+.epp-glass[data-tone=light] .dcal button.now{border:2px solid #b87800}
+.epp-glass[data-tone=light].epp-kids .dash .epp-medal.on{background:rgba(var(--ln),0.144)}
+.epp-glass[data-tone=light] .dgl i{border-top:2px dashed #b87800}
+.epp-glass[data-tone=light] .epp-dock button.on .epp-ur{color:#fff !important}
+
+/* ---- pastel glass colours (Adults and Kids) ---- */
+.epp-glass[data-tone=light]{--a:var(--mag);--a-d:var(--mag);--a-l:var(--mag);--b:var(--mag);--ink:var(--tx);--mute:rgba(var(--txr),.8);--line:rgba(var(--ln),.25);--ok:#12644a;color:var(--tx)}
+.epp-glass[data-theme=babypink]{--gA:#ffc4dc;--gB:#ffd9ec;--gC:#ffb3d0;--g1:#ffe3ee;--g2:#ffd3e4;--g3:#ffc3da;--m1:#dd6299;--mag:#bb3a79;--fl:#ee7bb0;--ln:187,58,121;--tx:#5c1f40;--txr:92,31,64}
+.epp-glass[data-theme=lavender]{--gA:#dccbff;--gB:#f0dcff;--gC:#cdb8ff;--g1:#f1eaff;--g2:#e4d8ff;--g3:#d6c6fb;--m1:#8a63d2;--fl:#a284e6;--mag:#6a42b5;--ln:106,66,181;--tx:#3b2468;--txr:59,36,104}
+.epp-glass[data-theme=babyblue]{--gA:#bfe0ff;--gB:#d6ecff;--gC:#a9d3fb;--g1:#e6f4ff;--g2:#d2e9ff;--g3:#bddcfa;--m1:#3f86cf;--fl:#66abe9;--mag:#2364a8;--ln:35,100,168;--tx:#173d66;--txr:23,61,102}
+.epp-glass[data-theme=softmint]{--gA:#bff0dc;--gB:#d9f6e8;--gC:#a4e3ca;--g1:#e6f9f1;--g2:#d0f2e4;--g3:#b8e8d5;--m1:#2f9a78;--fl:#4dbd98;--mag:#17705a;--ln:23,112,90;--tx:#123f34;--txr:18,63,52}
+.epp-glass[data-theme=peachcream]{--gA:#ffd6b8;--gB:#ffe6cf;--gC:#ffc6a3;--g1:#fff1e4;--g2:#ffe2cc;--g3:#ffd0b2;--m1:#d9713a;--fl:#f0925c;--mag:#a94a17;--ln:169,74,23;--tx:#5a2a10;--txr:90,42,16}
+.epp-glass[data-tone=light]:before{background-image:radial-gradient(rgba(var(--ln),.09) 1px,transparent 1.3px)}
+.epp-glass[data-tone=light] .t-scene :is(h2,p){color:#fff}
+.epp-glass[data-tone=light] .epp-kids h2,.epp-glass[data-tone=light] h2,.epp-glass[data-tone=light] h3{text-shadow:none}
+.epp-glass[data-tone=light] .t-scene h2{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.epp-glass[data-tone=light]:not([data-shelf=oak]):not([data-shelf=ivory]) .epp-cabinet :is(h3,.chip,.pill){color:#fff7ea}
+.epp-glass[data-tone=light]:not([data-shelf=oak]):not([data-shelf=ivory]) .epp-cabinet :is(.chip,.pill){background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4)}
+.epp-glass[data-tone=light]:not([data-shelf=oak]):not([data-shelf=ivory]) .epp-cabinet .cbar{background:rgba(255,255,255,.22)}
+.epp-glass[data-tone=light]:not([data-shelf=oak]):not([data-shelf=ivory]) .epp-cabinet .cbar i{background:#fff}
+
+.epp-glass[data-tone=light] .epp-side button.on i{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.5)}
+.epp-glass[data-tone=light] .epp-side button.on i svg{stroke:#fff}
+
+/* ---- theme menu ---- */
+.epp-glass .epp-colors{display:flex;flex-wrap:wrap;gap:8px}
+.epp-glass .thg{margin:10px 0 6px;font:500 .88rem var(--f-body);opacity:.9}
+.epp-themepop{max-height:78vh;overflow:auto;width:344px;max-width:calc(100vw - 48px)}
+.epp-glass .lookseg{margin:4px 0 8px}.epp-glass .lookseg button{flex:1;text-align:center}
+
+/* ---- card styles ---- */
+.epp-glass[data-look=crystal] :is(.epp-card,.epp-glasscard,.epp-side){background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.03) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.16))!important;border:1.5px solid rgba(255,255,255,.6)!important;backdrop-filter:blur(5px) saturate(1.7);-webkit-backdrop-filter:blur(5px) saturate(1.7);box-shadow:inset 0 0 22px rgba(255,255,255,.16),inset 0 1.5px 0 rgba(255,255,255,.75),0 22px 40px -26px rgba(30,0,40,.8)!important}
+.epp-glass[data-look=crystal][data-tone=light] :is(.epp-card,.epp-glasscard,.epp-side){background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.3) 40%,rgba(255,255,255,.25) 62%,rgba(255,255,255,.7))!important;border-color:#fff!important;box-shadow:inset 0 0 22px rgba(255,255,255,.7),0 20px 36px -22px rgba(var(--ln),.6)!important}
+.epp-glass[data-look=soft] :is(.epp-card,.epp-glasscard,.epp-side){background:color-mix(in srgb,var(--mag) 62%,var(--g1))!important;border:0!important;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 8px 0 -1px rgba(20,0,30,.22),0 20px 30px -18px rgba(20,0,30,.6)!important}
+.epp-glass[data-look=soft][data-tone=light] :is(.epp-card,.epp-glasscard,.epp-side){background:#fff!important;box-shadow:0 7px 0 -1px rgba(var(--ln),.16),0 18px 28px -18px rgba(var(--ln),.5)!important}
+
+/* ---- animations ---- */
+.epp-fx{position:absolute!important;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.epp-shell{z-index:1}
+.epp-fx i{position:absolute;display:block;opacity:.4;color:#fff;animation:epp-drift 14s ease-in-out infinite}.epp-fx svg{display:block;width:100%;height:100%;fill:currentColor}
+.epp-glass[data-tone=light] .epp-fx i{color:var(--gC);opacity:.75}
+@keyframes epp-drift{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(14px,-46px) rotate(12deg)}}
+@keyframes epp-rise{from{opacity:0;transform:translateY(26px) scale(.98)}}
+@keyframes epp-growx{from{transform:scaleX(0)}}@keyframes epp-growy{from{transform:scaleY(0)}}
+@keyframes epp-draw{from{stroke-dashoffset:327}}@keyframes epp-popin{from{opacity:0;transform:scale(.3)}}
+@keyframes epp-bloom{from{transform:scale(0)}}@keyframes epp-sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes epp-shine{0%,70%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(420%) skewX(-18deg)}}
+@keyframes epp-glow{50%{filter:drop-shadow(0 0 7px #ffd970)}}
+.epp-enter :is(.epp-bento>*,.epp-main>.epp-card,.epp-main>.epp-glasscard){animation:epp-rise .6s cubic-bezier(.2,.8,.2,1) backwards}
+.epp-enter .epp-bento>*:nth-child(2){animation-delay:.07s}.epp-enter .epp-bento>*:nth-child(3){animation-delay:.14s}.epp-enter .epp-bento>*:nth-child(4){animation-delay:.21s}.epp-enter .epp-bento>*:nth-child(5){animation-delay:.28s}.epp-enter .epp-bento>*:nth-child(n+6){animation-delay:.35s}
+.epp-enter :is(.dmon .b i,.cbar i,.xp i){transform-origin:left;animation:epp-growx 1s .3s cubic-bezier(.2,.8,.2,1) backwards}
+.epp-enter .dchart .br{transform-box:fill-box;transform-origin:bottom;animation:epp-growy .8s .2s cubic-bezier(.2,.9,.3,1.15) backwards}
+.epp-enter .epp-bars i{transform-origin:bottom;animation:epp-growy .8s .2s backwards}
+.epp-enter .epp-ring .fg{animation:epp-draw 1.3s .2s cubic-bezier(.3,.7,.2,1) backwards}
+.epp-enter .epp-radar .pa{transform-origin:150px 140px;animation:epp-bloom .9s .4s cubic-bezier(.2,.9,.3,1.2) backwards}
+.epp-enter .dcal button.on{animation:epp-popin .45s .35s cubic-bezier(.2,.9,.3,1.4) backwards}
+.epp-glass[data-anim=on] .epp-tree{transform-origin:50% 90%;animation:epp-sway 5s ease-in-out infinite}
+.epp-glass[data-anim=on] .epp-medal.on svg{animation:epp-glow 3s ease-in-out infinite}
+.epp-glass[data-anim=on] :is(.dtop,.t-hero){overflow:hidden}
+.epp-glass[data-anim=on] :is(.dtop,.t-hero):after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:22%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);animation:epp-shine 7s ease-in-out infinite;pointer-events:none}
+@media(hover:hover){.epp-glass:not([data-anim=off]) .epp-glasscard{transition:transform .25s}.epp-glass:not([data-anim=off]) .epp-bento .epp-glasscard:hover{transform:translateY(-4px)}}
+.epp-glass:not([data-anim=on]) .epp-fx{display:none}
+.epp-glass[data-anim=off],.epp-glass[data-anim=off] *,.epp-glass[data-anim=off] :before,.epp-glass[data-anim=off] :after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.epp-glass *,.epp-glass :after{animation:none!important;transition:none!important}.epp-fx{display:none}}
+@media print{.epp-fx{display:none}}
+.epp-glass[data-tone=light] .dchart .br{fill:var(--fl);opacity:.5}.epp-glass[data-tone=light] .dchart .br.hit{opacity:1}

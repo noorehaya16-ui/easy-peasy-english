@@ -1,0 +1,62 @@
+
+/* ---- pastel glass colours (Adults and Kids) ---- */
+.epp-glass[data-tone=light]{--a:var(--mag);--a-d:var(--mag);--a-l:var(--mag);--b:var(--mag);--ink:var(--tx);--mute:rgba(var(--txr),.8);--line:rgba(var(--ln),.25);--ok:#12644a;color:var(--tx)}
+.epp-glass[data-theme=babypink]{--gA:#ffc4dc;--gB:#ffd9ec;--gC:#ffb3d0;--g1:#ffe3ee;--g2:#ffd3e4;--g3:#ffc3da;--m1:#dd6299;--mag:#bb3a79;--fl:#ee7bb0;--ln:187,58,121;--tx:#5c1f40;--txr:92,31,64}
+.epp-glass[data-theme=lavender]{--gA:#dccbff;--gB:#f0dcff;--gC:#cdb8ff;--g1:#f1eaff;--g2:#e4d8ff;--g3:#d6c6fb;--m1:#8a63d2;--fl:#a284e6;--mag:#6a42b5;--ln:106,66,181;--tx:#3b2468;--txr:59,36,104}
+.epp-glass[data-theme=babyblue]{--gA:#bfe0ff;--gB:#d6ecff;--gC:#a9d3fb;--g1:#e6f4ff;--g2:#d2e9ff;--g3:#bddcfa;--m1:#3f86cf;--fl:#66abe9;--mag:#2364a8;--ln:35,100,168;--tx:#173d66;--txr:23,61,102}
+.epp-glass[data-theme=softmint]{--gA:#bff0dc;--gB:#d9f6e8;--gC:#a4e3ca;--g1:#e6f9f1;--g2:#d0f2e4;--g3:#b8e8d5;--m1:#2f9a78;--fl:#4dbd98;--mag:#17705a;--ln:23,112,90;--tx:#123f34;--txr:18,63,52}
+.epp-glass[data-theme=peachcream]{--gA:#ffd6b8;--gB:#ffe6cf;--gC:#ffc6a3;--g1:#fff1e4;--g2:#ffe2cc;--g3:#ffd0b2;--m1:#d9713a;--fl:#f0925c;--mag:#a94a17;--ln:169,74,23;--tx:#5a2a10;--txr:90,42,16}
+.epp-glass[data-tone=light]:before{background-image:radial-gradient(rgba(var(--ln),.09) 1px,transparent 1.3px)}
+.epp-glass[data-tone=light] .t-scene :is(h2,p){color:#fff}
+.epp-glass[data-tone=light] .epp-kids h2,.epp-glass[data-tone=light] h2,.epp-glass[data-tone=light] h3{text-shadow:none}
+.epp-glass[data-tone=light] .t-scene h2{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.epp-glass[data-tone=light]:not([data-shelf=oak]):not([data-shelf=ivory]) .epp-cabinet :is(h3,.chip,.pill){color:#fff7ea}
+.epp-glass[data-tone=light]:not([data-shelf=oak]):not([data-shelf=ivory]) .epp-cabinet :is(.chip,.pill){background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4)}
+.epp-glass[data-tone=light]:not([data-shelf=oak]):not([data-shelf=ivory]) .epp-cabinet .cbar{background:rgba(255,255,255,.22)}
+.epp-glass[data-tone=light]:not([data-shelf=oak]):not([data-shelf=ivory]) .epp-cabinet .cbar i{background:#fff}
+
+.epp-glass[data-tone=light] .epp-side button.on i{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.5)}
+.epp-glass[data-tone=light] .epp-side button.on i svg{stroke:#fff}
+
+/* ---- theme menu ---- */
+.epp-glass .epp-colors{display:flex;flex-wrap:wrap;gap:8px}
+.epp-glass .thg{margin:10px 0 6px;font:500 .88rem var(--f-body);opacity:.9}
+.epp-themepop{max-height:78vh;overflow:auto;width:344px;max-width:calc(100vw - 48px)}
+.epp-glass .lookseg{margin:4px 0 8px}.epp-glass .lookseg button{flex:1;text-align:center}
+
+/* ---- card styles ---- */
+.epp-glass[data-look=crystal] :is(.epp-card,.epp-glasscard,.epp-side){background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.03) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.16))!important;border:1.5px solid rgba(255,255,255,.6)!important;backdrop-filter:blur(5px) saturate(1.7);-webkit-backdrop-filter:blur(5px) saturate(1.7);box-shadow:inset 0 0 22px rgba(255,255,255,.16),inset 0 1.5px 0 rgba(255,255,255,.75),0 22px 40px -26px rgba(30,0,40,.8)!important}
+.epp-glass[data-look=crystal][data-tone=light] :is(.epp-card,.epp-glasscard,.epp-side){background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.3) 40%,rgba(255,255,255,.25) 62%,rgba(255,255,255,.7))!important;border-color:#fff!important;box-shadow:inset 0 0 22px rgba(255,255,255,.7),0 20px 36px -22px rgba(var(--ln),.6)!important}
+.epp-glass[data-look=soft] :is(.epp-card,.epp-glasscard,.epp-side){background:color-mix(in srgb,var(--mag) 62%,var(--g1))!important;border:0!important;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 8px 0 -1px rgba(20,0,30,.22),0 20px 30px -18px rgba(20,0,30,.6)!important}
+.epp-glass[data-look=soft][data-tone=light] :is(.epp-card,.epp-glasscard,.epp-side){background:#fff!important;box-shadow:0 7px 0 -1px rgba(var(--ln),.16),0 18px 28px -18px rgba(var(--ln),.5)!important}
+
+/* ---- animations ---- */
+.epp-fx{position:absolute!important;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.epp-shell{z-index:1}
+.epp-fx i{position:absolute;display:block;opacity:.4;color:#fff;animation:epp-drift 14s ease-in-out infinite}.epp-fx svg{display:block;width:100%;height:100%;fill:currentColor}
+.epp-glass[data-tone=light] .epp-fx i{color:var(--gC);opacity:.75}
+@keyframes epp-drift{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(14px,-46px) rotate(12deg)}}
+@keyframes epp-rise{from{opacity:0;transform:translateY(26px) scale(.98)}}
+@keyframes epp-growx{from{transform:scaleX(0)}}@keyframes epp-growy{from{transform:scaleY(0)}}
+@keyframes epp-draw{from{stroke-dashoffset:327}}@keyframes epp-popin{from{opacity:0;transform:scale(.3)}}
+@keyframes epp-bloom{from{transform:scale(0)}}@keyframes epp-sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes epp-shine{0%,70%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(420%) skewX(-18deg)}}
+@keyframes epp-glow{50%{filter:drop-shadow(0 0 7px #ffd970)}}
+.epp-enter :is(.epp-bento>*,.epp-main>.epp-card,.epp-main>.epp-glasscard){animation:epp-rise .6s cubic-bezier(.2,.8,.2,1) backwards}
+.epp-enter .epp-bento>*:nth-child(2){animation-delay:.07s}.epp-enter .epp-bento>*:nth-child(3){animation-delay:.14s}.epp-enter .epp-bento>*:nth-child(4){animation-delay:.21s}.epp-enter .epp-bento>*:nth-child(5){animation-delay:.28s}.epp-enter .epp-bento>*:nth-child(n+6){animation-delay:.35s}
+.epp-enter :is(.dmon .b i,.cbar i,.xp i){transform-origin:left;animation:epp-growx 1s .3s cubic-bezier(.2,.8,.2,1) backwards}
+.epp-enter .dchart .br{transform-box:fill-box;transform-origin:bottom;animation:epp-growy .8s .2s cubic-bezier(.2,.9,.3,1.15) backwards}
+.epp-enter .epp-bars i{transform-origin:bottom;animation:epp-growy .8s .2s backwards}
+.epp-enter .epp-ring .fg{animation:epp-draw 1.3s .2s cubic-bezier(.3,.7,.2,1) backwards}
+.epp-enter .epp-radar .pa{transform-origin:150px 140px;animation:epp-bloom .9s .4s cubic-bezier(.2,.9,.3,1.2) backwards}
+.epp-enter .dcal button.on{animation:epp-popin .45s .35s cubic-bezier(.2,.9,.3,1.4) backwards}
+.epp-glass[data-anim=on] .epp-tree{transform-origin:50% 90%;animation:epp-sway 5s ease-in-out infinite}
+.epp-glass[data-anim=on] .epp-medal.on svg{animation:epp-glow 3s ease-in-out infinite}
+.epp-glass[data-anim=on] :is(.dtop,.t-hero){overflow:hidden}
+.epp-glass[data-anim=on] :is(.dtop,.t-hero):after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:22%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);animation:epp-shine 7s ease-in-out infinite;pointer-events:none}
+@media(hover:hover){.epp-glass:not([data-anim=off]) .epp-glasscard{transition:transform .25s}.epp-glass:not([data-anim=off]) .epp-bento .epp-glasscard:hover{transform:translateY(-4px)}}
+.epp-glass:not([data-anim=on]) .epp-fx{display:none}
+.epp-glass[data-anim=off],.epp-glass[data-anim=off] *,.epp-glass[data-anim=off] :before,.epp-glass[data-anim=off] :after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.epp-glass *,.epp-glass :after{animation:none!important;transition:none!important}.epp-fx{display:none}}
+@media print{.epp-fx{display:none}}
+.epp-glass[data-tone=light] .dchart .br{fill:var(--fl);opacity:.5}.epp-glass[data-tone=light] .dchart .br.hit{opacity:1}

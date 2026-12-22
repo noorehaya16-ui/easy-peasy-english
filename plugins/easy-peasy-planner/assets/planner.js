@@ -511,7 +511,7 @@ V.cert = function () {
 V.more = function () {
   var h = head(KIDS ? 'For Parents' : 'More', 'home'), pr = S.profile;
   h += resourcesHtml();
-  h += '<div class="epp-card"><h3>Colour Theme</h3>' + themeSwatches() + '<label>Home Page Style</label><div class="epp-seg"><button type="button" class="' + (S.profile.home !== 'classic' ? 'on' : '') + '" data-act="homestyle" data-v="dash"><b>Dashboard</b></button><button type="button" class="' + (S.profile.home === 'classic' ? 'on' : '') + '" data-act="homestyle" data-v="classic"><b>Classic</b></button></div></div>';
+  h += '<div class="epp-card"><h3>Colour Theme</h3>' + themeSwatches() + styleOpts() + '<label>Home Page Style</label><div class="epp-seg"><button type="button" class="' + (S.profile.home !== 'classic' ? 'on' : '') + '" data-act="homestyle" data-v="dash"><b>Dashboard</b></button><button type="button" class="' + (S.profile.home === 'classic' ? 'on' : '') + '" data-act="homestyle" data-v="classic"><b>Classic</b></button></div></div>';
   h += '<div class="epp-card"><h3>Daily Reminder</h3><p class="epp-muted">Add a daily reminder to your phone calendar, at the time you choose.</p><label>Reminder Time</label><input type="time" id="rm-time" value="' + esc((S.profile.remind) || (KIDS ? '17:00' : '20:00')) + '"><button class="epp-btn alt" data-act="remind">Add Daily Reminder</button></div><div class="epp-card"><h3>Peasy Guide</h3><p class="epp-muted">Peasy explains everything in Urdu.</p><button class="epp-btn gold" data-act="gtour">Take The Tour Again</button><button class="epp-btn alt" data-act="gopen">Ask Peasy A Question</button></div>';
   h += '<div class="epp-card"><h3>My Details</h3><label>Name</label><input data-bind="profile.name" value="' + esc(pr.name || '') + '"><label>Start Date</label><input type="date" data-bind="profile.start" value="' + esc(pr.start || '') + '">' + (KIDS ? '<label>Level</label><div class="epp-seg">' + M.tracks.map(function (t) { return '<button type="button" class="' + ((pr.track || 'a1') === t.k ? 'on' : '') + '" data-act="track2" data-v="' + t.k + '"><b>' + t.name + '</b><span>' + t.ages + '</span></button>'; }).join('') + '</div>' : '<label>Daily Minutes</label><input type="number" data-bind="profile.mins" value="' + esc(pr.mins || 20) + '">') + '</div>';
   if (KIDS) h += '<div class="epp-card"><h3>Voice Helper</h3><p class="epp-muted">Children can tap a character, a word, or the Listen button to hear the task. No grown-up needed.</p><label class="epp-chk"><input type="checkbox" data-bind="profile.autoread"' + (pr.autoread ? ' checked' : '') + '> <span>Read each day\'s task aloud automatically</span></label><button class="epp-btn alt" data-act="testvoice">Test The Voice</button><p class="epp-muted">Urdu is spoken when this phone has an Urdu voice, or when a recorded Urdu voice has been added to the planner.</p></div>';
@@ -764,7 +764,7 @@ V.progress = function () {
 
 /* ---------- my dashboard: every graph on one page ---------- */
 var DASH = { cal: 0, rng: 'days' };
-var DUR = { 'Whole Journey': 'پورا سفر', 'Practice Graph': 'مشق کا گراف', 'Month By Month': 'ہر مہینے کی پیش رفت', 'Practice Calendar': 'مشق کا کیلنڈر', 'Skill Balance': 'مہارتوں کا توازن', 'My Skills': 'میری مہارتیں', 'How I Felt': 'مجھے کیسا لگا', 'Word Strength': 'الفاظ کتنے پکے ہیں', 'My Books': 'میری کتابیں', 'My Medals': 'میرے تمغے', 'Journey Map': 'سفر کا نقشہ', 'My Growth Tree': 'میرا درخت' };
+var DUR = { 'Whole Journey': 'پورا سفر', 'Practice Graph': 'مشق کا گراف', 'Month By Month': 'ہر مہینے کی پیش رفت', 'Practice Calendar': 'مشق کا کیلنڈر', 'Skill Balance': 'مہارتوں کا توازن', 'My Skills': 'میری مہارتیں', 'How I Felt': 'مجھے کیسا لگا', 'Word Strength': 'الفاظ کتنے پکے ہیں', 'My Books': 'میری کتابیں', 'My Medals': 'میرے تمغے', 'Journey Map': 'سفر کا نقشہ', 'My Growth Tree': 'میرا درخت', 'Colours And Style': 'رنگ اور انداز' };
 function dTile(cls, ic, title, chip, body) { return '<div class="epp-glasscard ' + cls + '"><div class="gh"><i>' + icon(ic) + '</i><b>' + esc(title) + (DUR[title] ? '<span class="epp-ur">' + DUR[title] + '</span>' : '') + '</b>' + (chip ? '<span class="chip">' + chip + '</span>' : '') + '</div>' + body + '</div>'; }
 function byDate() { var o = {}; Object.keys(S.days).forEach(function (k) { var d = S.days[k]; if (d.done && d.dt) { var x = o[d.dt] = o[d.dt] || { m: 0, n: 0, day: +k }; x.m += +d.mins || 0; x.n++; } }); return o; }
 function hm(m) { return m < 60 ? m + ' min' : Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + (m % 60) + 'm' : ''); }
@@ -817,7 +817,7 @@ V.dash = function () {
   if (!KIDS) { var rd = bk.filter(function (b) { return b.status === 'reading'; }).slice(0, 4); h += dTile('d6', 'lib', 'My Books', bd + ' Of ' + goalBooks(), (rd.length ? '<div class="dmon">' + rd.map(function (b) { var p = b.pages ? Math.min(1, (+b.page || 0) / b.pages) : 0; return '<div><span class="a">' + esc(b.title) + '</span><span class="b"><i style="width:' + p * 100 + '%"></i></span><span class="c">' + Math.round(p * 100) + '%</span></div>'; }).join('') + '</div>' : '<p class="epp-muted">No book on the go right now.</p>') + '<button class="pill" data-act="go" data-to="shelf">My Bookshelf</button>'); }
   h += dTile(KIDS ? 'd12' : 'd6', 'stickers', 'My Growth Tree', TREE_NAMES[stg], '<div class="epp-treecard">' + treeSvg(stg) + '<p class="epp-muted">' + (stg < 6 ? Math.max(1, Math.ceil((stg + 1) * TOTAL / 7) - st.done) + ' more finished days and it grows again.' : 'Your tree is fully grown. What a journey!') + '</p></div>');
   var hm2 = heat().replace('<div class="epp-card"><h3>Journey Map</h3>', '').replace(/<\/div>$/, '');
-  h += dTile('d12', 'units', 'Journey Map', st.done + ' Of ' + TOTAL, hm2) + '</div>';
+  h += dTile('d12', 'units', 'Journey Map', st.done + ' Of ' + TOTAL, hm2) + dTile('d12', 'palette', 'Colours And Style', '', themeSwatches() + styleOpts()) + '</div>';
   return h + '<div class="epp-row"><button class="epp-btn" data-act="go" data-to="progress">Share Or Email My Report</button><button class="epp-btn alt" data-act="print">Print Dashboard</button></div>';
 };
 
@@ -1015,10 +1015,31 @@ function sidebar(v) {
 /* ---------- themes (colour sets for the glass look) ---------- */
 var THEMES = [['brand', 'My Brand', ['#bc3265', '#682872']], ['magenta', 'Magenta', ['#ff4fa0', '#8a0f55']], ['sunset', 'Sunset', ['#ff8a4c', '#a02357']], ['ocean', 'Ocean', ['#2bb5c4', '#1b4f9e']], ['forest', 'Forest', ['#45b884', '#14594a']], ['night', 'Midnight', ['#6a6af0', '#2b2480']]];
 var KTHEMES = [['candy', 'Candy', ['#5db6f2', '#e85a9a']], ['mint', 'Mint', ['#3fcfae', '#2a5fa8']], ['peach', 'Peach', ['#ffa66b', '#a45ad0']], ['berry', 'Berry', ['#ff6fa5', '#5a3fb5']], ['sky', 'Sky', ['#4aaef5', '#5a4fd0']], ['sunny', 'Sunny', ['#f5a623', '#e85a8a']]];
-function THL() { return KIDS ? KTHEMES : THEMES; }
+/* pastel glass: light background, dark text. Same set for adults and kids. */
+var LTHEMES = [['babypink', 'Baby Pink', ['#ffe3ee', '#ff9cc4']], ['lavender', 'Lavender', ['#f1eaff', '#bda2f5']], ['babyblue', 'Baby Blue', ['#e6f4ff', '#8fc4f7']], ['softmint', 'Soft Mint', ['#e6f9f1', '#86d8b8']], ['peachcream', 'Peach Cream', ['#fff1e4', '#ffb68a']]];
+function THL() { return (KIDS ? KTHEMES : THEMES).concat(LTHEMES); }
+function isLight() { var k = themeKey(); return LTHEMES.some(function (x) { return x[0] === k; }); }
+var FXS = { heart: 'M12 21C5 15 2 11.500 2 7.500A5 5 0 0 1 12 5a5 5 0 0 1 10 2.500C22 11.500 19 15 12 21z', star: 'M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700 5.700 21.300l1.500-7.100L1.800 9.400 9 8.600z', dot: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z' };
+function fxHtml() {
+  var k = themeKey(), sh = k === 'babypink' || k === 'berry' || k === 'magenta' ? 'heart' : (KIDS || k === 'night' || k === 'lavender' ? 'star' : 'dot'), h = '';
+  for (var i = 0; i < 12; i++) { var z = 12 + (i * 7) % 18; h += '<i style="left:' + ((i * 37 + 5) % 96) + '%;top:' + (i * 8 + 3) + '%;width:' + z + 'px;height:' + z + 'px;animation-delay:-' + (i * 1.7).toFixed(1) + 's"><svg viewBox="0 0 24 24"><path d="' + FXS[sh] + '"/></svg></i>'; }
+  return '<div class="epp-fx" aria-hidden="true">' + h + '</div>';
+}
+function optSeg(act, cur, list) { return '<div class="epp-seg lookseg">' + list.map(function (o) { return '<button type="button" class="' + (cur === o[0] ? 'on' : '') + '" data-act="' + act + '" data-v="' + o[0] + '"><b>' + o[1] + '</b></button>'; }).join('') + '</div>'; }
+function lookKey() { return S.profile.look || 'glass'; }
+function animKey() { return S.profile.anim || 'on'; }
+function styleOpts() { return '<p class="thg">Card Style</p>' + optSeg('look', lookKey(), [['glass', 'Glass'], ['crystal', 'Crystal'], ['soft', 'Soft']]) + '<p class="thg">Animation</p>' + optSeg('anim', animKey(), [['on', 'Full'], ['calm', 'Calm'], ['off', 'Off']]); }
+function enterFx() { root.classList.remove('epp-enter'); void root.offsetWidth; root.classList.add('epp-enter'); clearTimeout(enterFx.t); enterFx.t = setTimeout(function () { root.classList.remove('epp-enter'); }, 2200); }
+function countUp() {
+  if (animKey() === 'off' || (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) return;
+  $$('.dkpi b').forEach(function (el) { var v = el.textContent, n = +v, t0 = 0; if (!/^\d+$/.test(v) || n < 2) return; requestAnimationFrame(function f(ts) { t0 = t0 || ts; var p = Math.min(1, (ts - t0) / 900); el.textContent = p < 1 ? Math.round(n * (1 - Math.pow(1 - p, 3))) : v; if (p < 1) requestAnimationFrame(f); }); });
+}
 function themeKey() { var t = S.profile.theme; return THL().some(function (x) { return x[0] === t; }) ? t : (KIDS ? 'candy' : 'brand'); }
-function themeSwatches() { return '<div class="epp-colors">' + THL().map(function (t) { return '<button type="button" style="background:linear-gradient(145deg,' + t[2][0] + ',' + t[2][1] + ')" class="' + (themeKey() === t[0] ? 'on' : '') + '" data-act="theme" data-v="' + t[0] + '" aria-label="' + t[1] + '" title="' + t[1] + '"></button>'; }).join('') + '</div><p class="epp-muted">' + esc((THL().filter(function (t) { return t[0] === themeKey(); })[0] || THL()[0])[1]) + '</p>'; }
-function applyTheme() { root.setAttribute('data-theme', themeKey()); if (!KIDS) root.setAttribute('data-shelf', S.profile.shelf || 'walnut'); }
+function themeSwatches() {
+  function row(l) { return '<div class="epp-colors">' + l.map(function (t) { return '<button type="button" style="background:linear-gradient(145deg,' + t[2][0] + ',' + t[2][1] + ')" class="' + (themeKey() === t[0] ? 'on' : '') + '" data-act="theme" data-v="' + t[0] + '" aria-label="' + t[1] + '" title="' + t[1] + '"></button>'; }).join('') + '</div>'; }
+  return '<p class="thg">Soft Pastel Glass</p>' + row(LTHEMES) + '<p class="thg">Bright Glass</p>' + row(KIDS ? KTHEMES : THEMES) + '<p class="epp-muted thn">' + esc(THL().filter(function (t) { return t[0] === themeKey(); })[0][1]) + '</p>';
+}
+function applyTheme() { root.setAttribute('data-theme', themeKey()); root.setAttribute('data-tone', isLight() ? 'light' : 'deep'); root.setAttribute('data-look', lookKey()); root.setAttribute('data-anim', animKey()); var fx = $('.epp-fx'); if (fx) fx.outerHTML = fxHtml(); if (!KIDS) root.setAttribute('data-shelf', S.profile.shelf || 'walnut'); }
 
 /* ---------- growth tree (grows with finished days) ---------- */
 var TREE_NAMES = ['Seed', 'Sprout', 'Seedling', 'Sapling', 'Young Tree', 'Blossom Tree', 'Grand Tree'];
@@ -1176,13 +1197,15 @@ function homeGlass() {
   return h;
 }
 
+var LASTV = '';
 function route() {
   stopVoice(); applyTheme();
   var hs = (location.hash || '').replace(/^#/, '') || 'home', p = hs.split('/'), v = p[0];
   if (!S.profile.name && v !== 'setup') { v = 'setup'; }
   var f = V[v] || V.home, html = f(p[1]);
   if (v === 'setup') root.innerHTML = (v === 'setup' ? '' : topbar()) + '<div class="epp-main">' + html + '</div>' + (v === 'setup' ? '' : dock(v) + fab());
-  else root.innerHTML = '<div class="epp-shell">' + sidebar(v) + '<div class="epp-col">' + topbar() + '<div class="epp-main">' + html + '</div>' + dock(v) + '</div></div>' + fab();
+  else root.innerHTML = fxHtml() + '<div class="epp-shell">' + sidebar(v) + '<div class="epp-col">' + topbar() + '<div class="epp-main">' + html + '</div>' + dock(v) + '</div></div>' + fab();
+  if (LASTV !== hs) { LASTV = hs; enterFx(); countUp(); }
   recInit(); if (!GUIDE || GUIDE.mode !== 'tour') window.scrollTo(0, 0);
   var sw = $('#wsearch'); if (sw) sw.addEventListener('input', function () { var q = sw.value.toLowerCase(); $$('.epp-wl').forEach(function (r) { r.style.display = r.dataset.t.indexOf(q) < 0 ? 'none' : ''; }); });
   if (S.profile.color) root.style.setProperty(KIDS ? '--epp-me' : '--a', S.profile.color);
@@ -1222,12 +1245,13 @@ root.addEventListener('click', function (e) {
     wsSel = null; return route();
   }
   if (a === 'wsreset') { S.puzzle = { found: {} }; wsSel = null; save(); return route(); }
-  if (a === 'theme') { S.profile.theme = b.dataset.v; save(); applyTheme(); $$('[data-act=theme]').forEach(function (x) { x.classList.toggle('on', x === b); }); var tn = THL().filter(function (t) { return t[0] === b.dataset.v; })[0]; var pm = b.parentNode.nextElementSibling; if (pm && tn) pm.textContent = tn[1]; return; }
+  if (a === 'theme') { S.profile.theme = b.dataset.v; save(); applyTheme(); $$('[data-act=theme]').forEach(function (x) { x.classList.toggle('on', x.dataset.v === b.dataset.v); }); var tn = THL().filter(function (t) { return t[0] === b.dataset.v; })[0]; if (tn) $$('.thn').forEach(function (x) { x.textContent = tn[1]; }); return; }
+  if (a === 'look' || a === 'anim') { S.profile[a] = b.dataset.v; save(); applyTheme(); $$('[data-act=' + a + ']').forEach(function (x) { x.classList.toggle('on', x.dataset.v === b.dataset.v); }); if (a === 'anim' && b.dataset.v !== 'off') { enterFx(); countUp(); } return; }
   if (a === 'homestyle') { S.profile.home = b.dataset.v; save(); return route(); }
   if (a.indexOf('bk') === 0) return bkAct(a, b, e);
   if (a === 'shelfwood') { S.profile.shelf = b.dataset.v; save(); applyTheme(); $$('[data-act=shelfwood]').forEach(function (x) { x.classList.toggle('on', x === b); }); return; }
-  if (a === 'thememenu') { var op = $('.epp-themepop'); if (op) return op.remove(); var pd = document.createElement('div'); pd.className = 'epp-themepop'; pd.innerHTML = '<p class="epp-mono">Colour Theme</p>' + themeSwatches() + (KIDS ? '' : '<p class="epp-mono" style="margin-top:10px">Shelf Wood</p>' + shelfChips()); b.closest('.epp-bar').appendChild(pd); return; }
-  if (a === 'dashrng') { DASH.rng = b.dataset.v; $('#dash-ch').innerHTML = dashChart(); return; }
+  if (a === 'thememenu') { var op = $('.epp-themepop'); if (op) return op.remove(); var pd = document.createElement('div'); pd.className = 'epp-themepop'; pd.innerHTML = '<p class="epp-mono">Colour Theme</p>' + themeSwatches() + styleOpts() + (KIDS ? '' : '<p class="epp-mono" style="margin-top:10px">Shelf Wood</p>' + shelfChips()); b.closest('.epp-bar').appendChild(pd); return; }
+  if (a === 'dashrng') { DASH.rng = b.dataset.v; var dc = $('#dash-ch'); dc.innerHTML = dashChart(); dc.classList.add('epp-enter'); return; }
   if (a === 'dashpt') { $('#dash-pt').textContent = b.dataset.v; return; }
   if (a === 'dashcal') { DASH.cal = Math.min(0, DASH.cal + (+b.dataset.v)); return reroute(); }
   if (a === 'wkprev') { WEEKOFF--; return route(); }
