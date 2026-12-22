@@ -5,6 +5,7 @@
 - Theme guard: the Elementor theme painted lesson-game buttons purple on hover/focus, hiding the words. Our button colours now always win.
 - Lesson photos show in full (no crop, no zoom): photo on top, title below. Blog thumbnails not cropped.
 - Teacher Library: Lesson and Games tabs (games of the lesson plus the game lessons of the same unit).
+- Teachers can create their own groups (My Classes → Create A Group), edit them, add and remove students, and delete an empty group. The admin still sees and changes every group.
 - Quizzes and games follow their lesson: when a lesson is released, its own quizzes and games open for the student too (also games added later).
 - REST: kids lessons can now be updated (words, pattern, games inside the lesson) for the lesson upgrade.
 - Kids games: Trace fits whole words; Build The Sentence mixes the words itself.

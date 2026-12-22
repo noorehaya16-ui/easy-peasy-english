@@ -225,6 +225,7 @@ function epe_view_admin_parents() {
 }
 
 function epe_group_form( $g = null ) {
+	if ( ! epe_is_admin() ) return epe_teacher_group_form( $g );
 	$teachers = array();
 	foreach ( epe_users( 'epe_teacher' ) as $t ) $teachers[ $t->ID ] = $t->display_name . ' (' . $t->user_login . ')' . ( 'active' !== epe_teacher_status( $t->ID ) ? ' — paused' : '' );
 	foreach ( get_users( array( 'role' => 'administrator' ) ) as $a ) $teachers[ $a->ID ] = $a->display_name . ' (admin)';
@@ -238,7 +239,21 @@ function epe_group_form( $g = null ) {
 	$f .= epe_field( 'Days', epe_input( 'days', $g ? $g->days : 'Monday to Thursday', 'text' ) );
 	$f .= epe_field( 'Google Meet link', epe_input( 'meet_link', $g ? $g->meet_link : '', 'url', 'placeholder="https://meet.google.com/…"' ) );
 	if ( $g ) $f .= epe_field( 'Status', epe_select( 'status', array( 'active' => 'Active', 'archived' => 'Archived' ), $g->status ) );
-	return $f . '</div><button class="epe-btn">' . ( $g ? 'Save group' : 'Create group' ) . '</button></form>';
+	return $f . '</div><button class="epe-btn">' . ( $g ? 'Save Group' : 'Create Group' ) . '</button></form>';
+}
+
+/** 1.11.0: the same form for a teacher (the teacher is always themselves). */
+function epe_teacher_group_form( $g = null ) {
+	$f  = epe_form( 'epe_save_group' );
+	if ( $g ) $f .= '<input type="hidden" name="group_id" value="' . (int) $g->id . '">';
+	$f .= '<div class="epe-grid2">';
+	$f .= epe_field( 'Group name', epe_input( 'name', $g ? $g->name : '', 'text', 'required placeholder="e.g. Pre A1 – 3 PM"' ) );
+	$f .= epe_field( 'Level', epe_select( 'level', epe_level_options(), $g ? $g->level : '', 'Choose level', 'required' ) );
+	$f .= epe_field( 'Class time', epe_input( 'class_time', $g ? $g->class_time : '', 'text', 'placeholder="3:00 PM"' ) );
+	$f .= epe_field( 'Days', epe_input( 'days', $g ? $g->days : 'Monday to Thursday', 'text' ) );
+	$f .= epe_field( 'Google Meet link', epe_input( 'meet_link', $g ? $g->meet_link : '', 'url', 'placeholder="https://meet.google.com/…"' ) );
+	if ( $g ) $f .= epe_field( 'Status', epe_select( 'status', array( 'active' => 'Active', 'archived' => 'Archived' ), $g->status ) );
+	return $f . '</div><button class="epe-btn">' . ( $g ? 'Save Group' : 'Create Group' ) . '</button></form>';
 }
 
 function epe_view_admin_groups() {

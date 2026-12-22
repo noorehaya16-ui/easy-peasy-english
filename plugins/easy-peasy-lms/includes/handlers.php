@@ -297,14 +297,20 @@ epe_handler( 'epe_delete_teacher', 'admin', function () {
 
 /* ---------- Admin: groups ---------- */
 
-epe_handler( 'epe_save_group', 'admin', function () {
+epe_handler( 'epe_save_group', 'staff', function () {
 	global $wpdb;
 	$id   = (int) epe_post( 'group_id' );
 	$tid  = (int) epe_post( 'teacher_id' );
+	// 1.11.0: teachers create and edit their own groups; the teacher is always themselves.
+	$admin = epe_is_admin();
+	if ( ! $admin ) {
+		if ( $id && ! epe_teacher_owns_group( $id ) ) epe_fail( 'This is not your group.' );
+		$tid = get_current_user_id();
+	}
 	$data = array(
 		'name'       => epe_post_text( 'name' ),
 		'level'      => epe_valid_level( epe_post_text( 'level' ) ),
-		'teacher_id' => epe_is_teacher( $tid ) ? $tid : 0,
+		'teacher_id' => ( epe_is_teacher( $tid ) || ( $tid && user_can( $tid, 'administrator' ) ) ) ? $tid : 0,
 		'class_time' => epe_post_text( 'class_time' ),
 		'days'       => epe_post_text( 'days' ),
 		'meet_link'  => esc_url_raw( epe_post( 'meet_link' ) ),
@@ -336,12 +342,17 @@ function epe_group_records( $gid ) {
 	);
 }
 
-epe_handler( 'epe_delete_group', 'admin', function () {
+epe_handler( 'epe_delete_group', 'staff', function () {
 	global $wpdb;
 	$gid = (int) epe_post( 'group_id' );
 	$g   = $gid ? $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . epe_table( 'groups' ) . ' WHERE id = %d', $gid ) ) : null;
 	if ( ! $g ) epe_fail( 'Group not found. It may already be deleted.' );
 	$r = epe_group_records( $gid );
+	// Teachers may only delete their own empty groups (no students, homework or attendance).
+	if ( ! epe_is_admin() ) {
+		if ( ! epe_teacher_owns_group( $gid ) ) epe_fail( 'This is not your group.' );
+		if ( $r['students'] || $r['homework'] || $r['attendance'] ) epe_fail( 'Only an empty group can be deleted. Remove the students first, or set the Status to Archived in Edit Group.' );
+	}
 	// Never lose children's work: groups with homework answers or attendance can only be archived.
 	if ( $r['submissions'] || $r['attendance'] ) {
 		epe_fail( 'This group has ' . $r['submissions'] . ' homework answers and ' . $r['attendance'] . ' attendance records, so it cannot be deleted. Open ✏️ Edit group and set Status to Archived to hide it — the records stay safe.' );
@@ -355,10 +366,11 @@ epe_handler( 'epe_delete_group', 'admin', function () {
 	epe_done( 'Group "' . esc_html( $g->name ) . '" deleted. Its students are still in the LMS (and in their other groups).' );
 } );
 
-epe_handler( 'epe_group_add_students', 'admin', function () {
+epe_handler( 'epe_group_add_students', 'staff', function () {
 	global $wpdb;
 	$gid = (int) epe_post( 'group_id' );
 	if ( ! epe_get_group( $gid ) ) epe_fail( 'Group not found.' );
+	if ( ! epe_is_admin() && ! epe_teacher_owns_group( $gid ) ) epe_fail( 'This is not your group.' );
 	$n = 0;
 	foreach ( (array) epe_post( 'students', array() ) as $sid ) {
 		if ( epe_is_student( (int) $sid ) && epe_add_to_group( $gid, (int) $sid ) ) $n++;
@@ -366,8 +378,9 @@ epe_handler( 'epe_group_add_students', 'admin', function () {
 	epe_done( $n . ' student(s) added to the group.' );
 } );
 
-epe_handler( 'epe_group_remove_student', 'admin', function () {
+epe_handler( 'epe_group_remove_student', 'staff', function () {
 	global $wpdb;
+	if ( ! epe_is_admin() && ! epe_teacher_owns_group( (int) epe_post( 'group_id' ) ) ) epe_fail( 'This is not your group.' );
 	$wpdb->delete( epe_table( 'group_students' ), array( 'group_id' => (int) epe_post( 'group_id' ), 'student_id' => (int) epe_post( 'student_id' ) ) );
 	epe_done( 'Student removed from the group.' );
 } );
