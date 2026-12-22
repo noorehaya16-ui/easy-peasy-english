@@ -2,6 +2,12 @@
 
 Last updated: 20 December 2026. Claude updates this file after every piece of work.
 
+
+## 22 Dec: Clay Design, Fonts And Guides
+- LMS 1.11.0 (not uploaded yet, live is 1.10.0): baby pink clay design, portal font switch (6 fonts, default Nunito; owner still has to choose), phone scorecard fix. New zip sent.
+- Roman Urdu guides for WhatsApp: `docs/portal-manual/Student-Portal-Guide.pdf` and `Parent-Portal-Guide.pdf` (builder `build.py`, sample accounts only). Send to families only after 1.11.0 is live. If the owner picks another font, retake the screenshots.
+- Lessons: 3 samples ready (Spoken, Business, Kids), about 700 left; push needs live LMS 1.11.0.
+
 ## Aap Ke Zimme (Owner)
 - [ ] LMS → Lessons → Course Updates: Kids aur Phonics ka "Update" dabana (15 Dec tak nahi dabaya)
 - [ ] Peasy: test page par `[easy_peasy_mascot]`, phir homepage hero mein

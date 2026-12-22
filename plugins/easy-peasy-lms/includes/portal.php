@@ -141,6 +141,7 @@ add_action( 'wp_login_failed', function ( $username, $error = null ) {
 
 function epe_enqueue() {
 	wp_enqueue_style( 'epe-lms', EPE_URL . 'assets/epe.css', array(), EPE_VERSION );
+	wp_add_inline_style( 'epe-lms', epe_portal_font_css() );
 	wp_enqueue_script( 'epe-pics', EPE_URL . 'assets/epe-pics.js', array(), EPE_VERSION, true );
 	wp_add_inline_script( 'epe-pics', 'window.EPE_PICS_BASE=' . wp_json_encode( EPE_URL . 'assets/pics/' ) . ';', 'before' );
 }

@@ -408,6 +408,7 @@ function epe_room_page( $gid ) {
 	$back = '<p><a href="' . esc_url( epe_portal_url() ) . '">&larr; Back to my portal</a></p>';
 	if ( ! $role ) return $back . '<div class="epe-notice epe-notice-error">You are not in this class.</div>';
 	wp_enqueue_style( 'epe-room', EPE_URL . 'assets/room.css', array(), EPE_VERSION );
+	wp_add_inline_style( 'epe-room', epe_portal_font_css() );
 	wp_enqueue_script( 'epe-room', EPE_URL . 'assets/room.js', array(), EPE_VERSION, true );
 	$students = array();
 	foreach ( epe_group_student_ids( $g->id ) as $sid ) $students[ $sid ] = epe_name( $sid );
@@ -463,6 +464,7 @@ function epe_room_guest_page( $token ) {
 	if ( ! $x ) return '<div class="epe-notice epe-notice-error">This class link is not active. It works only on the class date and stops when the class ends. Please contact Easy Peasy English on WhatsApp for a new link.</div>';
 	$g = epe_get_group( $x->group_id );
 	wp_enqueue_style( 'epe-room', EPE_URL . 'assets/room.css', array(), EPE_VERSION );
+	wp_add_inline_style( 'epe-room', epe_portal_font_css() );
 	wp_enqueue_script( 'epe-room', EPE_URL . 'assets/room.js', array(), EPE_VERSION, true );
 	$live = epe_room_live( $g->id );
 	wp_localize_script( 'epe-room', 'EPE_ROOM', array(
