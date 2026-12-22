@@ -1,6 +1,6 @@
 # Kaam Ki List
 
-Last updated: 20 December 2026. Claude updates this file after every piece of work.
+Last updated: 22 December 2026. Claude updates this file after every piece of work.
 
 ## Aap Ke Zimme (Owner)
 - [ ] LMS → Lessons → Course Updates: Kids aur Phonics ka "Update" dabana (15 Dec tak nahi dabaya)
@@ -17,6 +17,14 @@ Last updated: 20 December 2026. Claude updates this file after every piece of wo
 - [x] 19 Dec: Enroll form emails theek (WP Mail SMTP Gmail token dobara allow kiya). 7-10 din baad dobara check karna
 - [ ] Idiom cartoons: website par lagane se pehle owner ko sample dikhana (19 Dec: random lagane par owner naraz, sab hata diya)
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
+
+## Story Book Maker (Naya Plugin, 22 Dec)
+- [x] easy-peasy-storybook v0.1.0: student apne naam se story book ya e-book likhe (Pre A1 se C2, 31 qisam ki kitaabein, 200 safhon tak), AI ke baghair. Har safhe par sawal, sentence starters, words (Urdu ke sath), sentence patterns, behtar words, check. 3D pictures, photo, drawing. PDF, EPUB, reading link. Phone par app ki tarah install, internet ke baghair bhi
+- [x] Apna 3D Cartoon Maker (Blender, muft): 16 characters, 8 andaaz
+- [ ] Owner upload kare: easy-peasy-storybook-v0.1.0.zip, phir LiteSpeed Purge All, phir menu mein /story-book/ ka link. Claude live check karega
+- [ ] Owner faisla: Full Writer Pass ki price (Story Books > Settings > Price Text; abhi khali, app "Ask On WhatsApp" kehti hai)
+- [ ] Owner faisla: course students ko full books bina code ke? (Settings mein tick; abhi band)
+- [ ] Asli Android aur iPhone par test: install, likhna, photo, awaz
 
 ## LMS Lessons (Owner Ki Nayi Request, 20 Dec)
 - [ ] Lessons abhi teacher instructions jaise hain (physical class ke hisaab se). Owner chahti hain student ke liye proper, achi formatting wale lessons (apna original design) aur un se related games. Sab levels + Business English.

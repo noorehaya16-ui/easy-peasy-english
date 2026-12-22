@@ -1,0 +1,545 @@
+/* Easy Peasy Story Book: the app. The writer does the writing; the app only asks questions and offers words, sentences and pictures. */
+(function () {
+'use strict';
+var A = window.EPSB_ART, X = window.EPSB_STORE, B = window.EPSB_BOOK, G = window.EPSB_GUIDE, T = window.EPSB_TOOLS, W = window.EPSB_WORDS;
+var app = document.getElementById('app'), ACT = {}, INP = {}, E = B.esc, ic = A.icon, S = { tab: 'idea' }, LV = G.levels.map(function (l) { return l.id; });
+var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+function $(q, r) { return (r || document).querySelector(q); }
+function $$(q, r) { return [].slice.call((r || document).querySelectorAll(q)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function btn(label, act, v, cls, icon, attr) { return '<button type="button" class="btn ' + (cls || '') + '" data-a="' + act + '"' + (v != null ? ' data-v="' + E(v) + '"' : '') + ' ' + (attr || '') + '>' + (icon ? ic(icon) : '') + (label ? '<span>' + label + '</span>' : '') + '</button>'; }
+function ibtn(label, act, v, icon, cls) { return '<button type="button" class="ib ' + (cls || '') + '" data-a="' + act + '"' + (v != null ? ' data-v="' + E(v) + '"' : '') + ' aria-label="' + E(label) + '" title="' + E(label) + '">' + ic(icon) + '</button>'; }
+function ur(t) { return t ? '<p class="ur" lang="ur" dir="rtl">' + E(t) + '</p>' : ''; }
+function lvl(id) { return Math.max(0, LV.indexOf(id)); }
+function genre(id) { return G.genres.filter(function (g) { return g.id === id; })[0] || G.genres.filter(function (g) { return g.id === 'own'; })[0]; }
+function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+
+/* ---------- small windows ---------- */
+var last = null;
+function sheet(title, body, cls) {
+	close(1); last = document.activeElement;
+	var d = document.createElement('div'); d.className = 'veil ' + (cls || ''); d.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + E(title) + '"><div class="shh"><h2>' + E(title) + '</h2>' + ibtn('Close', 'close', null, 'x') + '</div><div class="shb">' + body + '</div></div>';
+	document.body.appendChild(d); document.body.classList.add('lock');
+	d.addEventListener('mousedown', function (e) { if (e.target === d && !/hard/.test(cls || '')) close(); });
+	var f = !touch && $('input,textarea', d) || $('.ib', d); if (f) f.focus();
+	return d;
+}
+function close(quiet) { var v = $('.veil'); if (v) { if (v._end) v._end(); v.remove(); } document.body.classList.remove('lock'); if (!quiet && last && last.isConnected) last.focus(); }
+ACT.close = function () { close(); };
+var tt = null;
+function toast(m, bad) { var t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.textContent = m; t.classList.toggle('bad', !!bad); t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('on'); }, 3600); }
+function ask(title, msg, yes, danger) {
+	return new Promise(function (ok) { var d = sheet(title, '<p>' + msg + '</p><div class="acts">' + btn('Cancel', 'close', null, 'line') + btn(yes, 'yes', null, danger ? 'red' : 'main') + '</div>', 'small'), done = 0; d._end = function () { if (!done) ok(false); }; ACT.yes = function () { done = 1; close(); ok(true); }; });
+}
+
+/* ---------- voice of the phone ---------- */
+var voice = null;
+function findVoice() { if (!window.speechSynthesis) return; var v = speechSynthesis.getVoices().filter(function (x) { return /^en[-_]/i.test(x.lang); }); voice = v.filter(function (x) { return /en[-_](GB|US)/i.test(x.lang) && /female|samantha|google|natural/i.test(x.name); })[0] || v[0] || null; }
+if (window.speechSynthesis) { findVoice(); speechSynthesis.onvoiceschanged = findVoice; }
+function say(t, end, rate) { if (!window.speechSynthesis) { toast('This phone cannot read aloud.'); return; } speechSynthesis.cancel(); if (!t) { if (end) end(); return; } var u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : 'en-GB'; if (voice) u.voice = voice; u.rate = rate || .9; u.onend = function () { if (end) end(); }; speechSynthesis.speak(u); }
+ACT.say = function (v) { say(v); };
+
+/* ---------- the story helper: fills names into questions and sentence beginnings ---------- */
+var PRO = { he: ['he', 'him', 'his', 'himself'], she: ['she', 'her', 'her', 'herself'], it: ['it', 'it', 'its', 'itself'], they: ['they', 'them', 'their', 'themselves'], I: ['I', 'me', 'my', 'myself'], we: ['we', 'us', 'our', 'ourselves'] };
+var BASE = ' like play eat go get want think say cry feel meet ask run jump try push pull fall sit remember take shout learn find ';
+function third(v) { return v === 'go' ? 'goes' : /[^aeiou]y$/.test(v) ? v.slice(0, -1) + 'ies' : /(s|sh|ch|x|o)$/.test(v) ? v + 'es' : v + 's'; }
+function conj(v, p) {
+	var many = p === 'they' || p === 'we', I = p === 'I';
+	if (v === 'is') return I ? 'am' : many ? 'are' : 'is'; if (v === 'was') return many ? 'were' : 'was'; if (v === 'has') return I || many ? 'have' : 'has'; if (v === 'do') return I || many ? 'do' : 'does';
+	return BASE.indexOf(' ' + v + ' ') >= 0 && !I && !many ? third(v) : v;
+}
+function article(t) { return t && !/^(a|an|the|my|our|his|her|their|two|three|some|many)\b/i.test(t) && !/^[A-Z]/.test(t) ? (/^[aeiou]/i.test(t) ? 'an ' : 'a ') + t : t; }
+var PREP = /^(in|on|at|under|inside|near|behind|between|over|by|beside|above|below|outside|around|deep|high|far)\b/i;
+function fill(t, b) {
+	var m = b.meta, p = m.plan || {}, pro = PRO[p.pro] ? p.pro : 'he', P = PRO[pro], me = pro === 'I' || pro === 'we', gap = '____';
+	var name = me ? pro : p.hero || gap, place = (p.place || '').trim(), many = /[^su]s$/i.test((p.topic || '').trim());
+	var one = { him: P[1], his: P[2], himself: P[3], kind: article(p.kind) || gap, 'in place': place ? (PREP.test(place) ? place : 'in ' + place) : 'in ' + gap, place: place.replace(/^(in|on|at|under|inside|near|behind|by|beside)\s+/i, '') || gap, object: article(p.object) || gap, want: p.want || gap, problem: p.problem || gap, lesson: p.lesson || gap, topic: p.topic || m.topic || gap, reader: p.reader || gap, goal: p.goal || gap };
+	return t.replace(/\{([A-Za-z]+)(?: ([a-z]+|_+))?\}/g, function (a, k, v) {
+		var c = /^[A-Z]/.test(k) && k !== 'I', q = k.toLowerCase(), r;
+		if (q === 'in' && v === 'place') r = one['in place']; else if (one[q] != null) r = one[q] + (v ? ' ' + (q === 'topic' && v === 'is' && many ? 'are' : v) : '');
+		else if (q === 'he') r = P[0] + (v ? ' ' + conj(v, pro) : ''); else if (q === 'hero') r = name + (v ? ' ' + conj(v, pro) : ''); else if (q === 'friend') r = (article(p.friend) || gap) + (v ? ' ' + v : ''); else r = a;
+		return c ? r.charAt(0).toUpperCase() + r.slice(1) : r;
+	}).replace(/(^["“]?|[.!?] )([a-z])/g, function (a, x, y) { return x + y.toUpperCase(); });
+}
+var BEAT = {}; Object.keys(G.shapes).forEach(function (k) { G.shapes[k].beats.concat(G.shapes[k].inner || []).forEach(function (b) { BEAT[b.id] = b; }); });
+function beatOf(d) { var k = String(d.beat || '').split('/'); return { big: BEAT[k[0]], b: BEAT[k[1]] || BEAT[k[0]], inner: !!BEAT[k[1]] }; }
+var FLOW = 'open hero place day want trouble feel friend plan journey try secret worse past enemy think big win after end'.split(' ');
+function best(list, n) { return list.slice().sort(function (a, b) { return a.rank - b.rank; }).slice(0, n).sort(function (a, b) { return list.indexOf(a) - list.indexOf(b); }); }
+/* A task for every page. Short books get the main moments, long books get chapters. */
+function planPages(g, n) {
+	var sh = G.shapes[g.shape] || G.shapes.story, bs = sh.beats, o = [], i;
+	if (g.shape === 'story') bs = FLOW.map(function (k) { return BEAT[k]; });
+	if (sh.loop) { var r = bs.slice().sort(function (a, b) { return a.rank - b.rank; }), rest = g.shape === 'cook' ? r.slice(1) : r; for (i = 0; i < n; i++) o.push({ beat: (i < r.length ? r[i] : rest[(i - r.length) % rest.length]).id }); return o; }
+	if (n <= Math.min(16, bs.length)) return best(bs, n).map(function (b) { return { beat: b.id }; });
+	var info = g.shape === 'info', c = Math.max(3, Math.min(20, Math.round(n / 9))), heads, inner = info ? ['iIdea', 'iStep', 'iExample', 'iMistake', 'iTip', 'iTry', 'iSum'].map(function (k) { return BEAT[k]; }) : G.shapes.story.inner, more = info ? ['iExample', 'iFacts', 'iStep'] : ['cScene', 'cAct', 'cTalk', 'cDetail', 'cFeel'];
+	if (info) { heads = []; for (i = 0; i < c; i++) heads.push(i ? i === c - 1 ? 'iEnd' : 'iIdea' : 'iHook'); }
+	else { heads = best(bs, Math.min(c, bs.length)).map(function (b) { return b.id; }); while (heads.length < c) heads.splice(Math.floor(heads.length / 2), 0, 'try'); }
+	for (i = 0; i < c; i++) {
+		var size = Math.floor(n * (i + 1) / c) - Math.floor(n * i / c), list = best(inner, size).map(function (b) { return b.id; }), k = 0;
+		while (list.length < size) list.splice(list.length - 1, 0, more[k++ % more.length]);
+		list.forEach(function (id, j) { o.push({ beat: heads[i] + '/' + id, lay: j ? '' : 'chapter' }); });
+	}
+	return o;
+}
+function newPage(b, q) { var kid = b.who === 'child' || b.level === 'PreA1' || b.level === 'A1'; return { lay: q.lay || (genre(b.genre).shape === 'poem' ? 'poem' : kid ? 'top' : 'text'), head: '', text: '', cap: '', beat: q.beat || '', pic: null, pic2: null }; }
+
+/* ---------- top bar ---------- */
+function bar(title, back, right) {
+	return '<header class="bar">' + (back != null ? '<a class="ib" href="' + back + '" aria-label="Back">' + ic('back') + '</a>' : '<img src="' + X.cfg.assets + 'icons/icon-192.png" alt="" width="38" height="38">') + '<h1 class="bt">' + title + '</h1>' + (right || '') + '</header>';
+}
+function stateText() { return X.state === 'saving' ? 'Saving' : X.state === 'saved' ? 'Saved' : X.state === 'error' ? 'Not Saved Online' : X.user ? 'Saved On This Device' : 'Saved On This Device'; }
+function stateHtml() { return '<span class="st s-' + X.state + '" title="' + E(X.state === 'error' ? X.error || '' : stateText()) + '">' + ic(X.state === 'saved' ? 'check' : X.state === 'error' ? 'off' : X.state === 'saving' ? 'cloud' : 'phone') + '<span>' + stateText() + '</span></span>'; }
+
+/* ---------- my books ---------- */
+function shelf() {
+	stop(); S.book = null; X.setCurrent(null);
+	return X.books().then(function (l) {
+		var on = l.filter(function (b) { return !b.deleted; }), del = l.length - on.length, words = 0, pages = 0, fin = 0;
+		on.forEach(function (b) { var n = b.stub ? b.wordsWeb || 0 : X.words(b); words += n; pages += b.stub ? b.count || 0 : b.order.filter(function (i) { return b.pages[i] && b.pages[i].d.text; }).length; if (b.meta.done) fin++; });
+		app.innerHTML = bar('Story Book Maker', null, (S.install && !standalone() ? btn('Install App', 'install', null, 'line hide-s', 'download') : '') + (X.user ? btn(E(X.user.name.split(' ')[0]), 'me', null, 'line', 'user') : btn('Log In', 'login', null, 'line', 'user'))) +
+		'<main class="wrap"><section class="hello card' + (on.length ? ' has' : '') + '"><div><h2>' + (X.user ? 'Welcome, ' + E(X.user.name.split(' ')[0]) : 'Write Your Own Story Book') + '</h2><p>Choose your level, plan your story and write it in your own words. Questions, words and sentences are beside you on every page.</p><div class="acts">' + btn('New Book', 'go', '#/new', 'main big', 'plus') + (on.length ? '' : btn('How It Works', 'how', null, 'line big', 'help')) + '</div></div><div class="hero">' + A.scene(heroScene()) + '</div></section>' +
+		(on.length ? '<section class="stats"><div class="card"><b>' + words + '</b><span>Words Written</span></div><div class="card"><b>' + pages + '</b><span>Pages Written</span></div><div class="card"><b>' + fin + '</b><span>Books Finished</span></div></section><h2 class="sec">My Books</h2><section class="shelf">' + on.map(card).join('') + '<button type="button" class="nb" data-a="go" data-v="#/new">' + ic('plus') + '<span>New Book</span></button></section>' : '') +
+		(!X.user && on.length ? '<section class="card note">' + ic('cloud') + '<div><h3>Keep Your Books Safe</h3><p>Your books are only on this device now. Make an account and they stay safe on the website too.</p></div>' + btn('Make My Account', 'signup', null, 'main') + '</section>' : '') +
+		(X.user && !X.full() ? passCard() : '') +
+		(del ? '<p class="mid">' + btn('Deleted Books (' + del + ')', 'go', '#/deleted', 'text', 'trash') + '</p>' : '') + '<p class="foot">' + (standalone() ? '' : btn('Put This App On My Phone Or Computer', 'install', null, 'text', 'phone')) + '<a class="btn text" href="' + E(X.cfg.site) + '">' + ic('home') + '<span>Easy Peasy English</span></a></p></main>';
+		B.hydrate(app);
+	});
+}
+/* A character standing on the ground of a wide scene; h = part of the picture height. */
+function castItem(id, x, h) { var z = null; (window.EPSB_CAST || []).forEach(function (c) { c.p.forEach(function (p) { if (c.id + '-' + p[0] === id) z = p; }); }); return z ? { t: 'c', id: id, x: x, y: 95 - h * 50, w: Math.round(h * 450 / z[2] * z[1] / 6 * 10) / 10, r: 0, f: 0 } : null; }
+function heroScene() { return { bg: 'park', ar: 'wide', items: [castItem('grandma-happy', 20, .68), castItem('boy-wave', 74, .6), castItem('girl-read', 47, .5), { t: 's', id: 'butterfly', x: 52, y: 26, w: 8 }].filter(Boolean) }; }
+function card(b) { var n = b.stub ? b.count || 0 : b.order.length, w = b.stub ? b.wordsWeb || 0 : X.words(b); return '<article class="bk"><a href="#/b/' + b.uid + '" aria-label="' + E(b.meta.title || 'My Story Book') + '">' + B.cover(b) + '</a><h3 dir="auto">' + E(b.meta.title || 'My Story Book') + '</h3><p>' + E((G.levels[lvl(b.meta.level)] || {}).name) + ' &middot; ' + plural(n, 'Page') + ' &middot; ' + plural(w, 'Word') + '</p><div class="ba">' + (b.meta.done ? '<span class="tag">Finished</span>' : '') + ibtn('Read This Book', 'read', b.uid, 'eye') + ibtn('More', 'more', b.uid, 'gear') + '</div></article>'; }
+function passCard() { return '<section class="card note">' + ic('book') + '<div><h3>Write Bigger Books</h3><p>Every book can have ' + X.free + ' pages. The Full Writer Pass opens up to ' + X.max + ' pages in every book.</p></div>' + btn('See The Full Writer Pass', 'go', '#/pass', 'main') + '</section>'; }
+ACT.go = function (v) { close(1); if (location.hash === v) route(); else location.hash = v; };
+ACT.how = function () { sheet('How It Works', '<ol class="steps"><li><b>Choose Your Level.</b> From Pre A1 to C2. The help changes with your level.</li><li><b>Pick An Idea.</b> Choose a hero, a place and a problem, or bring your own idea.</li><li><b>Write Page By Page.</b> Each page has one question. You answer it in your own words.</li><li><b>Add Pictures.</b> Make a 3D scene, draw, or use your own photo.</li><li><b>Read And Share.</b> Read it like a real book, print it, or save it as an e-book.</li></ol><p>There is no robot writer here. Every sentence is yours.</p><div class="acts">' + btn('Start My Book', 'go', '#/new', 'main', 'pencil') + '</div>'); };
+ACT.more = function (uid) { X.open(uid).then(function (b) { if (!b) return; sheet(b.meta.title || 'My Story Book', '<div class="list">' + btn('Write', 'go', '#/b/' + uid, '', 'pencil') + btn('Read', 'read', uid, '', 'eye') + btn('Cover And Book Details', 'go', '#/b/' + uid + '/cover', '', 'book') + btn('Print, Download Or Share', 'finish', uid, '', 'share') + btn('Make A Copy', 'copybook', uid, '', 'copy') + btn('Delete This Book', 'delbook', uid, 'warn', 'trash') + '</div>', 'small'); }, netErr); };
+ACT.copybook = function (uid) { X.open(uid).then(function (b) { var m = JSON.parse(JSON.stringify(b.meta)), lim = X.limit(); m.title = ((m.title || 'My Story Book') + ' (Copy)').slice(0, 160); m.done = false; if (b.order.length > lim) { needPass(); return; } return X.create(m, b.order.map(function (i) { return JSON.parse(JSON.stringify(b.pages[i].d)); })).then(function () { close(); toast('Copy made.'); route(); }); }, netErr); };
+ACT.delbook = function (uid) { ask('Delete This Book?', X.user ? 'It goes to Deleted Books and stays there for 30 days.' : 'This book is only on this device. You cannot get it back.', 'Delete', 1).then(function (y) { if (!y) return; X.open(uid).then(function (b) { return X.remove(b); }).then(function () { toast('Book deleted.'); location.hash = '#/'; route(); }, netErr); }); };
+function deleted() { return X.books().then(function (l) { l = l.filter(function (b) { return b.deleted; }); app.innerHTML = bar('Deleted Books', '#/') + '<main class="wrap"><p>Deleted books stay here for 30 days.</p><section class="shelf">' + (l.map(function (b) { return '<article class="bk"><div>' + B.cover(b) + '</div><h3>' + E(b.meta.title || 'My Story Book') + '</h3>' + btn('Bring It Back', 'restore', b.uid, 'main', 'undo') + '</article>'; }).join('') || '<p>Nothing here.</p>') + '</section></main>'; B.hydrate(app); }); }
+ACT.restore = function (uid) { X.books().then(function (l) { return X.restore(l.filter(function (b) { return b.uid === uid; })[0]); }).then(function () { toast('Your book is back.'); location.hash = '#/'; }, netErr); };
+function netErr(e) { toast(e && e.net ? 'Please connect to the internet and try again.' : (e && e.message) || 'Something went wrong. Please try again.', 1); }
+
+/* ---------- account ---------- */
+function authForm(up) { return '<form data-f="' + (up ? 'signup' : 'login') + '">' + (up ? '<label>Your Name<input name="name" autocomplete="name" required minlength="2" maxlength="60"></label>' : '') + '<label>Email' + (up ? '' : ' Or Username') + '<input name="email" type="' + (up ? 'email' : 'text') + '" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="' + (up ? 'new' : 'current') + '-password" required' + (up ? ' minlength="8"' : '') + '></label>' + (up ? '<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><p class="hint">Children: please ask a parent to help you.</p>' : '') + '<p class="err" role="alert"></p><button class="btn main wide">' + (up ? 'Make My Account' : 'Log In') + '</button></form><p class="mid">' + (up ? 'Already have an account? ' + btn('Log In', 'login', null, 'text') : 'New here? ' + btn('Make An Account', 'signup', null, 'text') + ' <a class="btn text" href="' + E(X.cfg.lost) + '">Forgot Password</a>') + '</p>'; }
+ACT.login = function () { sheet('Log In', authForm(0), 'small'); }; ACT.signup = function () { sheet('Make My Account', authForm(1), 'small'); };
+function auth(kind, f) {
+	var o = {}, b = $('button.main', f), er = $('.err', f); $$('input', f).forEach(function (i) { o[i.name] = i.value; }); b.disabled = true; er.textContent = '';
+	X.api(kind, 'POST', o).then(function () { return X.session(); }).then(function () { return X.adopt(); }).then(function (n) { close(); toast(n ? 'Welcome! Your ' + (n === 1 ? 'book is' : 'books are') + ' safe in your account now.' : 'Welcome!'); if (S.after) { var a = S.after; S.after = null; a(); } else route(); return X.pull().then(function () { if (!S.book) route(); }); }).catch(function (e) { b.disabled = false; er.textContent = e.net ? 'Please connect to the internet.' : e.message; });
+}
+ACT.me = function () { sheet(X.user.name, '<p>Writer ID: <b>' + X.user.id + '</b></p><p>' + (X.full() ? 'Full Writer Pass: up to ' + X.max + ' pages in every book' + (X.user.until ? ', until ' + E(X.user.until) : '') + '.' : 'Every book can have ' + X.free + ' pages.') + '</p><div class="list">' + (X.full() ? '' : btn('Full Writer Pass', 'go', '#/pass', '', 'book')) + btn('Log Out', 'logout', null, 'warn', 'off') + '</div>', 'small'); };
+ACT.logout = function () { X.logout().then(function () { return X.session(); }).then(function () { close(); toast('You are logged out.'); location.hash = '#/'; route(); }, netErr); };
+function pass() {
+	var u = X.user, wa = 'https://wa.me/' + String(X.whatsapp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent('Assalam o Alaikum! I want the Full Writer Pass for Story Book Maker.' + (u ? ' My Writer ID is ' + u.id + '.' : ''));
+	app.innerHTML = bar('Full Writer Pass', '#/') + '<main class="wrap narrow"><section class="card"><h2>Write Up To ' + X.max + ' Pages</h2><ul class="ticks"><li>Up to ' + X.max + ' pages in every book</li><li>Chapters and a plan for long stories and e-books</li><li>More room for your own photos and drawings</li></ul>' + (X.price ? '<p class="price">' + E(X.price) + '</p>' : '') +
+	(X.full() ? '<p class="ok">' + ic('check') + ' Your Full Writer Pass is open.</p>' : (u ? '<p>Your Writer ID: <b>' + u.id + '</b></p>' : '<p>Please log in first, so the pass goes to your account.</p>') + '<div class="acts">' + (u ? '' : btn('Log In', 'login', null, 'main', 'user')) + '<a class="btn ' + (u ? 'main' : 'line') + '" target="_blank" rel="noopener" href="' + E(wa) + '">' + ic('wa') + '<span>Ask On WhatsApp</span></a></div>' + (u ? '<form data-f="redeem"><label>I Have A Code<input name="code" autocomplete="off" autocapitalize="characters" required></label><p class="err" role="alert"></p><button class="btn main">Open My Pass</button></form>' : '')) + '</section></main>';
+	return Promise.resolve();
+}
+function redeem(f) { X.api('redeem', 'POST', { code: $('input', f).value }).then(function () { return X.session(); }).then(function () { toast('Your Full Writer Pass is open. Happy writing!'); route(); }, function (e) { $('.err', f).textContent = e.net ? 'Please connect to the internet.' : e.message; }); }
+function needPass() { if (X.full()) { toast('This book has ' + X.max + ' pages. That is the most a book can have.'); return; } sheet('This Book Has ' + X.free + ' Pages', '<p>Every book can have ' + X.free + ' pages. With the Full Writer Pass you can write up to ' + X.max + ' pages in every book.</p><p>Everything you wrote is safe.</p><div class="acts">' + btn('Not Now', 'close', null, 'line') + btn('See The Full Writer Pass', 'go', '#/pass', 'main', 'book') + '</div>', 'small'); }
+
+/* ---------- a new book, step by step ---------- */
+var N = null, NAMES = { he: ['Ali', 'Bilal', 'Hamza', 'Omar', 'Zain', 'Adam', 'Leo', 'Yusuf'], she: ['Sara', 'Ayesha', 'Hania', 'Zara', 'Maryam', 'Lina', 'Noor', 'Emily'], it: ['Momo', 'Chunni', 'Tara', 'Buddy', 'Pepper', 'Moti'], they: ['Ali and Sara', 'The twins', 'Zara and her brother'] };
+var FIELDS = { story: [['kind', 'Who Is Your Hero?', 'k', 'کہانی کا مرکزی کردار کون ہے؟'], ['hero', 'What Is The Name?', 0, 'نام کیا ہے؟'], ['place', 'Where Does It Happen?', 'p', 'کہانی کہاں ہوتی ہے؟'], ['want', 'What Does The Hero Want?', 'w', 'وہ کیا چاہتا ہے؟'], ['problem', 'What Goes Wrong?', 'x', 'کیا مسئلہ پیش آتا ہے؟'], ['friend', 'Who Helps?', 'f', 'کون مدد کرتا ہے؟'], ['object', 'An Important Thing', 'o', 'کوئی اہم چیز'], ['lesson', 'What Do We Learn?', 'l', 'ہم کیا سیکھتے ہیں؟']], info: [['topic', 'What Is Your Book About?', 'topic', 'کتاب کس بارے میں ہے؟'], ['reader', 'Who Is It For?', 'reader', 'یہ کس کے لیے ہے؟'], ['goal', 'What Does The Reader Want?', 'goal', 'پڑھنے والا کیا چاہتا ہے؟']], life: [['place', 'Where Does It Begin?', 0, 'آغاز کہاں سے ہوتا ہے؟'], ['lesson', 'What Did Life Teach You?', 0, 'زندگی نے کیا سکھایا؟']] };
+var SPARE = { place: ['in a small village', 'in a busy city', 'in my grandmother\'s house', 'near the sea'], lesson: ['patience wins in the end', 'family comes first', 'it is never too late to begin'], k: ['a brave girl', 'a kind boy', 'a clever cat', 'an old teacher', 'a young doctor'], p: ['in a small village', 'in a big city', 'in a dark forest', 'by the sea'], w: ['to go home', 'to help a friend', 'to win the prize', 'to learn the truth'], x: ['everything goes wrong', 'somebody tells a lie', 'the road is closed', 'an important thing is lost'], f: ['a funny neighbour', 'a wise grandmother', 'a small bird', 'an old friend'], o: ['an old key', 'a letter', 'a red umbrella', 'a broken watch'], l: ['kindness is strong', 'the truth is always better', 'friends make hard things easy'] };
+function wizard() {
+	stop(); if (!N) N = { step: 1, who: '', level: '', genre: '', plan: { pro: 'he' }, n: X.full() ? 12 : X.free, title: '', author: X.user ? X.user.name : (localStorage.getItem('epsb-author') || ''), c1: pick(B.colors.slice(0, 10)), cover: 'poster' };
+	var g = N.genre && genre(N.genre), i = lvl(N.level), body = '', names = ['Who Is Writing?', 'Choose Your Level', 'What Kind Of Book?', 'Your Idea', 'How Many Pages?', 'Title And Cover'], ok = true;
+	if (N.step === 1) body = '<div class="opts three">' + [['child', 'A Child', 'Big letters and simple steps.', 'smile'], ['teen', 'A Teenager', 'Stories, poems and more.', 'users'], ['adult', 'An Adult', 'Novels, guides and e-books.', 'feather']].map(function (w) { return opt('who', w[0], w[1], w[2], w[3]); }).join('') + '</div>';
+	if (N.step === 2) body = '<div class="opts lv">' + G.levels.map(function (l) { return '<button type="button" class="opt' + (N.level === l.id ? ' on' : '') + '" data-a="nset" data-v="level:' + l.id + '"><b class="lb">' + E(l.name) + '</b><span><strong>' + E(l.title) + '</strong><small>' + E(l.can) + '</small><small>' + l.words[0] + ' to ' + l.words[1] + ' words on a page</small></span></button>'; }).join('') + '</div><p class="hint">Not sure? Choose the level that feels a little easy. You can change it later.</p>';
+	if (N.step === 3) { var gs = G.genres.filter(function (q) { return !(q.adult && N.who !== 'adult') && (q.min || 0) <= i; }); if (N.who === 'adult') gs = gs.filter(function (q) { return q.adult || q.shape !== 'story'; }).concat(gs.filter(function (q) { return !q.adult && q.shape === 'story'; })); body = '<div class="opts gen">' + gs.map(function (q) { return opt('genre', q.id, q.name, q.line, q.icon); }).join('') + '</div>'; }
+	if (N.step === 4) {
+		var fs = FIELDS[g.shape] || [];
+		body = fs.length ? '<div class="acts">' + btn('Surprise Me', 'surprise', null, 'main', 'dice') + '<span class="hint">Choose an idea, change it, or write your own. You can leave boxes empty.</span></div>' + fs.map(function (f) { return field(f, g); }).join('') : '<p>Good choice! This book needs no plan. Every page gives you a new idea.</p><label class="fld">What Is It About?<input data-i="np" data-v="topic" value="' + E(N.plan.topic || '') + '" maxlength="120" placeholder="my days, my city, my family..."></label>';
+	}
+	if (N.step === 5) {
+		var lim = X.limit(), ch = [3, 5, 8, 12, 16, 24, 48, 100, 200].filter(function (n) { return n <= X.max; }); if (ch.indexOf(X.free) < 0) ch.unshift(X.free);
+		body = '<div class="opts num">' + ch.map(function (n) { return '<button type="button" class="opt' + (N.n === n ? ' on' : '') + '" data-a="nset" data-v="n:' + n + '"><b>' + n + '</b><small>' + (n <= 5 ? 'Short Story' : n <= 16 ? 'Story Book' : n <= 48 ? 'Chapter Book' : 'Long Book') + '</small></button>'; }).join('') + '</div><label class="fld small">Another Number<input type="number" min="1" max="' + X.max + '" data-i="nn" value="' + N.n + '"></label>' + (N.n > lim ? '<p class="hint box">' + ic('lock') + ' Your book starts with ' + plural(lim, 'page') + '. The other pages of your plan open with the <a href="#/pass">Full Writer Pass</a>.</p>' : '') + '<p class="hint">You can add or delete pages at any time.</p>';
+	}
+	if (N.step === 6) body = '<div class="two"><div><label class="fld">Book Title<input data-i="nt" data-v="title" maxlength="160" value="' + E(N.title) + '" placeholder="The name of your book"></label><div class="chips">' + (g.t || []).map(function (t) { return '<button type="button" class="chip" data-a="ntitle" data-v="' + E(t) + '">' + E(t) + '</button>'; }).join('') + '</div><label class="fld">Your Name (The Writer)<input data-i="nt" data-v="author" maxlength="80" value="' + E(N.author) + '" placeholder="Your name on the cover"></label><p class="lab2">Cover Colour</p><div class="cols">' + B.colors.map(function (c) { return '<button type="button" class="col' + (N.c1 === c ? ' on' : '') + '" style="background:' + c + '" data-a="nset" data-v="c1:' + c + '" aria-label="Colour ' + c + '"></button>'; }).join('') + '</div></div><div class="cvp" id="ncv">' + B.cover({ meta: draftMeta() }) + '</div></div>';
+	if (N.step === 1) ok = N.who; if (N.step === 2) ok = N.level; if (N.step === 3) ok = N.genre;
+	app.innerHTML = bar('New Book', '#/') + '<main class="wrap wiz"><div class="prog" role="img" aria-label="Step ' + N.step + ' of 6">' + names.map(function (x, k) { return '<i class="' + (k < N.step ? 'on' : '') + '"></i>'; }).join('') + '</div><h2>' + names[N.step - 1] + '</h2>' + body + '<div class="nav">' + (N.step > 1 ? btn('Back', 'nstep', -1, 'line', 'back') : '<span></span>') + (N.step < 6 ? btn('Next', 'nstep', 1, 'main', 'next', ok ? '' : 'disabled') : btn('Start Writing', 'ncreate', null, 'main big', 'pencil')) + '</div></main>';
+	return Promise.resolve();
+}
+function opt(k, v, name, line, icon) { return '<button type="button" class="opt' + (N[k] === v ? ' on' : '') + '" data-a="nset" data-v="' + k + ':' + v + '">' + ic(icon) + '<span><strong>' + E(name) + '</strong><small>' + E(line) + '</small></span></button>'; }
+function ideas(f, g) { return f[0] === 'hero' ? NAMES[N.plan.pro] || NAMES.he : (f[2] && g[f[2]]) || SPARE[f[2] || f[0]] || []; }
+function field(f, g) {
+	var l = ideas(f, g), sh = (N.show = N.show || {})[f[0]] || (N.show[f[0]] = shuffle(l).slice(0, 5));
+	if (f[0] === 'hero') sh = NAMES[N.plan.pro] ? NAMES[N.plan.pro].slice(0, 6) : [];
+	return '<div class="fld idea"><label>' + f[1] + (f[0] === 'hero' && N.plan.pro === 'I' ? ' (You)' : '') + '<input data-i="np" data-v="' + f[0] + '" maxlength="120" value="' + E(N.plan[f[0]] || '') + '" placeholder="Write your own idea"></label>' + (N.level && lvl(N.level) < 4 ? ur(f[3]) : '') + (f[0] === 'kind' ? '<div class="chips pro" role="group" aria-label="He, she or I">' + [['he', 'He'], ['she', 'She'], ['it', 'It (An Animal Or A Thing)'], ['they', 'They (More Than One)'], ['I', 'I (My Own Voice)']].map(function (p) { return '<button type="button" class="chip' + (N.plan.pro === p[0] ? ' on' : '') + '" data-a="npro" data-v="' + p[0] + '">' + p[1] + '</button>'; }).join('') + '</div>' : '') + '<div class="chips">' + sh.map(function (t) { return '<button type="button" class="chip' + (N.plan[f[0]] === t ? ' on' : '') + '" data-a="nidea" data-v="' + f[0] + ':' + E(t) + '">' + E(t) + '</button>'; }).join('') + (l.length > sh.length ? '<button type="button" class="chip more" data-a="nmore" data-v="' + f[0] + '">' + ic('dice') + 'More Ideas</button>' : '') + '</div></div>';
+}
+function keepScroll(f) { var y = window.scrollY; f(); window.scrollTo(0, y); }
+ACT.nset = function (v) { var k = v.split(':')[0], x = v.slice(k.length + 1); N[k] = k === 'n' ? +x : x; if (k === 'genre') { N.show = {}; N.plan = { pro: G.genres && genre(x).shape === 'life' ? 'I' : N.plan.pro }; } if (k === 'who' || k === 'level' || k === 'genre') { N.step++; wizard(); window.scrollTo(0, 0); } else keepScroll(wizard); };
+ACT.nstep = function (v) { N.step = Math.max(1, Math.min(6, N.step + +v)); wizard(); window.scrollTo(0, 0); };
+ACT.npro = function (v) { if ((NAMES[N.plan.pro] || []).indexOf(N.plan.hero) >= 0) N.plan.hero = ''; N.plan.pro = v; keepScroll(wizard); };
+ACT.nidea = function (v) { var k = v.split(':')[0], x = v.slice(k.length + 1); N.plan[k] = x; if (k === 'kind' && N.plan.pro !== 'I') { var p = /girl|woman|princess|queen|mother|aunt|grandmother|sister|lady/.test(x) ? 'she' : /boy|man|prince|king|father|uncle|grandfather|brother/.test(x) ? 'he' : /cat|dog|bird|goat|rabbit|lion|elephant|mouse|fox|bear|horse|parrot|robot|tree|cloud|star|dragon|monkey|turtle|duck|fish|camel/.test(x) ? 'it' : /two|twins|friends|children|brothers|sisters/.test(x) ? 'they' : N.plan.pro; if (p !== N.plan.pro) { N.plan.pro = p; N.plan.hero = ''; } } keepScroll(wizard); };
+ACT.nmore = function (k) { var g = genre(N.genre), f = FIELDS[g.shape].filter(function (q) { return q[0] === k; })[0], l = ideas(f, g), old = N.show[k]; N.show[k] = shuffle(l.filter(function (t) { return old.indexOf(t) < 0; })).concat(shuffle(old)).slice(0, 5); keepScroll(wizard); };
+ACT.surprise = function () { var g = genre(N.genre); FIELDS[g.shape].forEach(function (f) { if (f[0] === 'hero') return; var l = ideas(f, g); if (l.length) { if (f[0] === 'kind') { var keep = N.step; ACT.nidea('kind:' + pick(l)); N.step = keep; } else N.plan[f[0]] = pick(l); } }); if (g.shape === 'story' && N.plan.pro !== 'I') N.plan.hero = pick(NAMES[N.plan.pro]); keepScroll(wizard); };
+ACT.ntitle = function (v) { N.title = v; keepScroll(wizard); };
+INP.np = function (v, el) { N.plan[el.dataset.v] = v; }; INP.nt = function (v, el) { N[el.dataset.v] = v; var c = $('#ncv'); if (c) c.innerHTML = B.cover({ meta: draftMeta() }); };
+INP.nn = function (v) { N.n = Math.max(1, Math.min(X.max, parseInt(v, 10) || 1)); };
+function draftMeta() {
+	var l = G.levels[lvl(N.level)] || G.levels[0], g = genre(N.genre), kid = N.who === 'child', bg = (g.bg || ['park'])[0], p = N.plan, who = p.pro === 'she' ? 'girl-happy' : 'boy-happy', it = g.shape === 'story' && N.who !== 'adult' && p.pro !== 'it' && p.pro !== 'they' ? [castItem(who, 50, .66)].filter(Boolean) : [];
+	return { title: N.title, author: N.author, level: N.level, genre: N.genre, who: N.who, size: kid ? 'square' : 'book', font: kid ? 'nunito' : 'lora', text: l.text, cover: N.cover, c1: N.c1, c2: '#fdf3dc', target: String(N.n), created: String(Date.now()), pic: { bg: bg, ar: 'wide', col: '', items: it }, toc: N.n > 16, nums: true, done: false, plan: Object.assign({}, p), topic: p.topic || '', cast: p.hero && p.pro !== 'I' ? [{ name: p.hero, who: p.kind || '', look: '', want: p.want || '' }] : [], words: [], notes: '' };
+}
+ACT.ncreate = function () {
+	var m = draftMeta(), pl = planPages(genre(N.genre), N.n).slice(0, X.limit()); m.title = m.title.trim() || 'My Story Book'; m.author = m.author.trim();
+	try { localStorage.setItem('epsb-author', m.author); } catch (e) {}
+	X.create(m, pl.map(function (q) { return newPage(m, q); })).then(function (b) { N = null; location.hash = '#/b/' + b.uid; }, netErr);
+};
+
+/* ---------- the writing desk ---------- */
+function P() { return S.book.pages[S.pid]; }
+function touchPage() { X.changed(S.book, S.pid); lazyThumb(); }
+function touchBook() { S.book.dirty = 1; X.changed(S.book); }
+function desk(uid, pid) {
+	stop();
+	return (S.book && S.book.uid === uid ? Promise.resolve(S.book) : X.open(uid)).then(function (b) {
+		if (!b) { toast('This book was not found.', 1); location.hash = '#/'; return; }
+		S.book = b; X.setCurrent(b); if (pid === 'cover') return details();
+		if (!b.order.length) { addPage(0, 1); }
+		S.pid = b.pages[pid] ? pid : b.pages[b.last] && b.order.indexOf(b.last) >= 0 ? b.last : b.order.filter(function (i) { return b.pages[i] && !b.pages[i].d.text; })[0] || b.order[0]; b.last = S.pid;
+		drawDesk();
+	}, function (e) { netErr(e); location.hash = '#/'; });
+}
+function drawDesk() {
+	if (!X.user && X.state === 'saved') X.state = 'device';
+	var b = S.book;
+	app.innerHTML = bar('<button type="button" class="tb" data-a="go" data-v="#/b/' + b.uid + '/cover" title="Cover And Book Details"><span dir="auto">' + E(b.meta.title || 'My Story Book') + '</span>' + ic('pencil') + '</button>', '#/', '<span id="st">' + stateHtml() + '</span>' + btn('Read', 'read', b.uid, 'line', 'eye') + btn('Finish', 'finish', b.uid, 'main', 'check')) +
+	'<div class="desk"><nav class="strip" aria-label="Pages"></nav><main class="work" id="work"></main><aside class="help" id="help"></aside></div><nav class="tabs" aria-label="Writing Help">' + TABS.map(function (t) { return '<button type="button" data-a="tab" data-v="' + t[0] + '">' + ic(t[2]) + '<span>' + t[1] + '</span></button>'; }).join('') + '</nav>';
+	drawStrip(); drawWork(); if (!small()) drawHelp();
+}
+function small() { return window.innerWidth < 980; }
+function drawStrip() {
+	var b = S.book, s = $('.strip'); if (!s) return;
+	s.innerHTML = b.order.map(function (id, n) { return '<a class="th' + (id === S.pid ? ' on' : '') + (b.pages[id].wait ? ' wait' : '') + '" href="#/b/' + b.uid + '/' + id + '" data-p="' + id + '" aria-label="Page ' + (n + 1) + '"' + (id === S.pid ? ' aria-current="page"' : '') + '><div class="tp" style="aspect-ratio:' + B.size(b.meta)[2] + '/' + B.size(b.meta)[3] + '"></div><b>' + (n + 1) + '</b></a>'; }).join('') + '<button type="button" class="th add" data-a="addpage" aria-label="Add A Page">' + ic('plus') + '<b>Add</b></button>';
+	if (S.io) S.io.disconnect();
+	S.io = new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) { thumb(x.target.dataset.p); S.io.unobserve(x.target); } }); }, { root: s, rootMargin: '300px' });
+	$$('.th[data-p]', s).forEach(function (t) { S.io.observe(t); }); var on = $('.on', s); if (on) { if (small()) s.scrollLeft = on.offsetLeft - s.clientWidth / 2 + 30; else s.scrollTop = on.offsetTop - s.clientHeight / 2 + 50; }
+}
+function thumb(id) { var t = $('.th[data-p="' + id + '"] .tp'), p = S.book && S.book.pages[id]; if (!t || !p) return; t.innerHTML = B.page(S.book, p.d, S.book.order.indexOf(id) + 1); B.hydrate(t); }
+var lt = null; function lazyThumb() { clearTimeout(lt); var id = S.pid; lt = setTimeout(function () { thumb(id); if (S.see) see(); }, 450); }
+function drawWork() {
+	var b = S.book, p = P(), d = p.d, q = beatOf(d), n = b.order.indexOf(S.pid), i = lvl(b.meta.level), l = G.levels[i], band = i < 2 ? 0 : i < 4 ? 1 : 2, w = $('#work'), urdu = i < 4;
+	var title = q.b ? (q.inner && q.big ? E(q.big.name) + ': ' : '') + E(q.b.name) : 'Your Own Page', askT = q.b ? fill(q.b.ask[band], b) : 'Write the next part of your book. What does the reader want to know now?';
+	w.innerHTML = '<div class="wk">' +
+	(p.wait ? '<div class="alert">' + ic('lock') + '<span>This page is safe on this device. It goes to your account when your Full Writer Pass is open.</span>' + btn('See The Pass', 'go', '#/pass', 'line') + '</div>' : '') +
+	(d.other ? '<div class="alert">' + ic('merge') + '<span>This page was also changed on another device. Choose the text you want.</span>' + btn('Look At Both', 'both', null, 'line') + '</div>' : '') +
+	'<section class="task"><div class="tk"><span class="pgn">Page ' + (n + 1) + ' Of ' + b.order.length + '</span><h2>' + title + '</h2></div><p>' + E(askT) + '</p>' + (urdu && q.b ? ur(q.b.ur) : '') + '<div class="acts">' + ibtn('Hear The Question', 'say', askT, 'speak') + btn('Help Me Start', 'tab', 'idea', 'line', 'bulb') + btn('See An Example', 'example', null, 'line', 'eye') + '</div></section>' +
+	'<div class="seg" role="tablist"><button type="button" role="tab" class="' + (S.see ? '' : 'on') + '" data-a="see" data-v="0">' + ic('pencil') + 'Write</button><button type="button" role="tab" class="' + (S.see ? 'on' : '') + '" data-a="see" data-v="1">' + ic('book') + 'See The Page</button></div>' +
+	'<section class="paper" id="write"' + (S.see ? ' hidden' : '') + '><div class="picrow" id="picrow">' + picRow(d) + '</div><input class="ph" data-i="head" maxlength="120" value="' + E(d.head) + '" placeholder="' + (d.lay === 'chapter' ? 'Name Of The Chapter' : 'Page Heading (If You Want One)') + '" aria-label="Page Heading" dir="auto"><div class="fmt">' + ibtn('Bold', 'fmt', '**', 'bold') + ibtn('Italic', 'fmt', '*', 'italic') + ibtn('Small Heading', 'line', '# ', 'head') + ibtn('List', 'line', '- ', 'list') + '<span class="grow"></span>' + ibtn('Hear My Page', 'hear', null, 'speak') + ibtn('Delete This Page', 'delpage', null, 'trash') + '</div><textarea id="tx" class="f-' + E(b.meta.font || 'lora') + '" data-i="text" maxlength="6000" dir="auto" spellcheck="true" autocapitalize="sentences" placeholder="Write here in your own words..." aria-label="Page Text">' + E(d.text) + '</textarea><div id="gap"></div><div class="meter" id="meter"></div></section>' +
+	'<section class="look" id="look"' + (S.see ? '' : ' hidden') + '></section>' +
+	'<div class="nav">' + (n ? btn('Page ' + n, 'turn', -1, 'line', 'back') : '<span></span>') + ibtn('Page Tools', 'pagetools', null, 'gear') + (n < b.order.length - 1 ? btn('Page ' + (n + 2), 'turn', 1, 'main', 'next') : btn('Add A Page', 'addpage', null, 'main', 'plus')) + '</div></div>';
+	B.hydrate(w); grow(); meter(); if (S.see) see();
+	w.scrollTop = 0; if (small()) window.scrollTo(0, 0);
+	void l;
+}
+function picRow(d) {
+	var L = B.layouts.filter(function (x) { return x[0] === d.lay; })[0] || B.layouts[6], p = d.lay !== 'text' && d.pic, two = d.lay === 'two' && d.pic2;
+	return (p ? '<button type="button" class="tpic" data-a="pic" data-v="pic" aria-label="Change The Picture">' + B.pic(d.pic) + '</button>' : '') + (two ? '<button type="button" class="tpic" data-a="pic" data-v="pic2" aria-label="Change The Second Picture">' + B.pic(d.pic2) + '</button>' : '') + '<div class="pr">' + btn(p ? 'Change Picture' : 'Add A Picture', 'pic', 'pic', p ? 'line' : 'soft', 'image') + (d.lay === 'two' && !two ? btn('Add The Second Picture', 'pic', 'pic2', 'soft', 'image') : '') + btn(L[1], 'layout', null, 'line', 'grid') + '</div>' + (p ? '<input class="pcap" data-i="cap" maxlength="200" value="' + E(d.cap) + '" placeholder="Words Under The Picture (If You Want)" aria-label="Words Under The Picture" dir="auto">' : '');
+}
+function grow() { var t = $('#tx'); if (!t) return; var y = window.scrollY, w = $('#work'), z = w && w.scrollTop; t.style.height = 'auto'; t.style.height = Math.max(small() ? 170 : 230, t.scrollHeight + 4) + 'px'; window.scrollTo(0, y); if (w) w.scrollTop = z; }
+var mt = null;
+function meter() {
+	clearTimeout(mt); mt = setTimeout(function () {
+		var el = $('#meter'), d = S.book && P() && P().d; if (!el || !d) return;
+		var n = X.count(d.text), l = G.levels[lvl(S.book.meta.level)], f = B.fill(S.book, d), full = f > 1, gaps = d.text.split('____').length - 1;
+		el.innerHTML = '<div class="mb"><i style="width:' + Math.min(100, f * 100) + '%" class="' + (full ? 'full' : '') + '"></i></div><p><b>' + plural(n, 'Word') + '</b> <span>' + (n < l.words[0] ? 'Your level: ' + l.words[0] + ' to ' + l.words[1] + ' words' : n > l.words[1] ? 'More than enough for this level' : 'Great length for ' + l.name) + '</span></p>' + (full ? '<div class="alert">' + ic('book') + '<span>' + (d.lay === 'pic' ? 'This page shows only a picture. Choose another page style to show your words.' : 'This page is full.') + '</span>' + (d.lay === 'pic' ? btn('Page Style', 'layout', null, 'line') : btn('Move The Rest To A New Page', 'overflow', null, 'main')) + '</div>' : '');
+		$('#gap').innerHTML = gaps ? btn(gaps === 1 ? 'Fill The Gap' : 'Fill The Next Gap (' + gaps + ')', 'gap', null, 'soft', 'pencil') : '';
+	}, 260);
+}
+function see() { var l = $('#look'), d = P().d; if (!l) return; l.innerHTML = B.page(S.book, d, S.book.order.indexOf(S.pid) + 1); B.hydrate(l); }
+ACT.see = function (v) { S.see = +v; $('#write').hidden = !!S.see; $('#look').hidden = !S.see; $$('.seg button').forEach(function (b, i) { b.classList.toggle('on', i === S.see); }); if (S.see) see(); else grow(); };
+INP.text = function (v) { P().d.text = v; grow(); meter(); touchPage(); if (S.tab === 'check' || S.tab === 'better') lazyHelp(); };
+INP.head = function (v) { P().d.head = v; meter(); touchPage(); }; INP.cap = function (v) { P().d.cap = v; meter(); touchPage(); };
+ACT.turn = function (v) { var b = S.book, i = b.order[b.order.indexOf(S.pid) + +v]; if (i) location.hash = '#/b/' + b.uid + '/' + i; };
+function addPage(at, quiet, data) {
+	var b = S.book, id = X.id(10);
+	if (b.order.length >= X.limit()) { needPass(); return null; }
+	b.order.splice(at, 0, id); b.pages[id] = { rev: 0, dirty: 1, d: data || newPage(b.meta, { beat: '' }) }; b.dirty = 1;
+	if (!quiet) X.changed(b, id); return id;
+}
+ACT.addpage = function () {
+	var b = S.book, plan = planPages(genre(b.meta.genre), Math.max(b.order.length + 1, parseInt(b.meta.target, 10) || 0)), have = b.order.map(function (i) { return b.pages[i].d.beat; }), next = plan.filter(function (q) { return have.indexOf(q.beat) < 0; })[0];
+	var id = addPage(b.order.indexOf(S.pid) + 1, 0, newPage(b.meta, next && b.order.indexOf(S.pid) === b.order.length - 1 ? next : { beat: '' })); if (id) { location.hash = '#/b/' + b.uid + '/' + id; }
+};
+ACT.delpage = function () { var b = S.book; if (b.order.length < 2) { toast('A book needs one page.'); return; } ask('Delete This Page?', 'The words and the picture place on this page go away.', 'Delete', 1).then(function (y) { if (!y) return; var n = b.order.indexOf(S.pid), id = S.pid; S.undo = { id: id, n: n, d: b.pages[id].d }; b.order.splice(n, 1); delete b.pages[id]; b.gone.push(id); b.dirty = 1; X.changed(b); location.hash = '#/b/' + b.uid + '/' + b.order[Math.max(0, n - 1)]; }); };
+ACT.pagetools = function () {
+	var b = S.book, n = b.order.indexOf(S.pid), miss = (parseInt(b.meta.target, 10) || 0) - b.order.length;
+	sheet('Page Tools', '<div class="list">' + btn('Page Style', 'layout', null, '', 'grid') + (n ? btn('Move This Page Up', 'move', -1, '', 'up') : '') + (n < b.order.length - 1 ? btn('Move This Page Down', 'move', 1, '', 'down') : '') + btn('Copy This Page', 'duppage', null, '', 'copy') + btn('Change The Task', 'chtask', null, '', 'compass') + (S.undo ? btn('Bring Back The Deleted Page', 'undel', null, '', 'undo') : '') + (miss > 0 ? btn('Add The Other ' + miss + ' Pages Of My Plan', 'restplan', null, '', 'plus') : '') + btn('Delete This Page', 'delpage', null, 'warn', 'trash') + '</div>', 'small');
+};
+ACT.move = function (v) { var o = S.book.order, n = o.indexOf(S.pid); o.splice(n, 1); o.splice(n + +v, 0, S.pid); touchBook(); close(); drawStrip(); drawWork(); };
+ACT.duppage = function () { var id = addPage(S.book.order.indexOf(S.pid) + 1, 0, JSON.parse(JSON.stringify(P().d))); if (id) { close(); location.hash = '#/b/' + S.book.uid + '/' + id; } };
+ACT.undel = function () { var u = S.undo, id = addPage(Math.min(u.n, S.book.order.length), 0, u.d); if (id) { S.undo = null; close(); location.hash = '#/b/' + S.book.uid + '/' + id; } };
+ACT.restplan = function () {
+	var b = S.book, t = Math.min(X.max, parseInt(b.meta.target, 10) || 0), plan = planPages(genre(b.meta.genre), t), room = X.limit() - b.order.length; if (room < 1) { needPass(); return; }
+	var have = {}; b.order.forEach(function (i) { var k = b.pages[i].d.beat; have[k] = (have[k] || 0) + 1; });
+	plan.filter(function (q) { if (have[q.beat]) { have[q.beat]--; return false; } return true; }).slice(0, Math.min(room, t - b.order.length)).forEach(function (q) { addPage(b.order.length, 1, newPage(b.meta, q)); }); X.changed(b); close(); drawStrip(); drawWork(); toast('Your plan is ready.');
+};
+ACT.chtask = function () { var g = genre(S.book.meta.genre), sh = G.shapes[g.shape] || G.shapes.story; sheet('Change The Task', '<div class="list">' + btn('My Own Page (No Task)', 'settask', '', '', 'feather') + sh.beats.concat(sh.inner || []).map(function (b) { return btn(E(b.name), 'settask', b.id, ''); }).join('') + '</div>'); };
+ACT.settask = function (v) { P().d.beat = v; touchPage(); close(); drawWork(); if (!small()) drawHelp(); };
+ACT.layout = function () { var b = S.book, d = P().d, demo = d.pic || { bg: (genre(b.meta.genre).bg || ['park'])[0], ar: 'wide', items: [] }; sheet('Page Style', '<div class="lays">' + B.layouts.map(function (l) { return '<button type="button" class="lay' + (d.lay === l[0] ? ' on' : '') + '" data-a="setlay" data-v="' + l[0] + '">' + B.page(b, { lay: l[0], head: d.head || 'A Heading', text: d.text || 'Your words go here.\nThey look like this on the page.', pic: demo, pic2: d.pic2 || demo, cap: '' }, 1) + '<span>' + l[1] + '</span></button>'; }).join('') + '</div>'); B.hydrate($('.veil')); };
+ACT.setlay = function (v) { P().d.lay = v; touchPage(); close(); drawWork(); };
+/* Long text flows on to new pages. */
+ACT.overflow = function () {
+	var b = S.book, id = S.pid, n = 0, first = null;
+	while (n < 40) { var d = b.pages[id].d; if (!d.text || B.fill(b, d) <= 1) break; var s = B.split(b, d); if (!s || !s[1]) { if (!n) { toast('The picture takes all the space. Please choose another page style.'); return; } break; } var nx = addPage(b.order.indexOf(id) + 1, 1, { lay: d.lay === 'poem' ? 'poem' : 'text', head: '', text: s[1], cap: '', beat: '', pic: null, pic2: null }); if (!nx) break; d.text = s[0]; b.pages[id].dirty = (b.pages[id].dirty || 0) + 1; first = first || nx; id = nx; n++; }
+	if (first) { X.changed(b, id); toast(plural(n, 'new page') + ' made.'); location.hash = '#/b/' + b.uid + '/' + first; }
+};
+ACT.both = function () { var d = P().d; sheet('Choose Your Text', '<div class="two"><div><h3>This Device</h3><div class="txb" dir="auto">' + E(d.text).replace(/\n/g, '<br>') + '</div>' + btn('Keep This One', 'keep', 1, 'main') + '</div><div><h3>The Other Device</h3><div class="txb" dir="auto">' + E(d.other).replace(/\n/g, '<br>') + '</div>' + btn('Keep This One', 'keep', 2, 'main') + '</div></div><p class="mid">' + btn('Keep Both On This Page', 'keep', 3, 'line') + '</p>'); };
+ACT.keep = function (v) { var d = P().d; if (v === '2') d.text = d.other; if (v === '3') d.text = (d.text + '\n\n' + d.other).slice(0, 6000); delete d.other; touchPage(); close(); drawWork(); };
+
+/* text tools */
+function insert(t, sel) {
+	var x = $('#tx'); if (!x) return; if (S.see) ACT.see(0);
+	var a = S.caret == null ? x.value.length : S.caret[0], z = S.caret == null ? a : S.caret[1], before = x.value.slice(0, a), v = t;
+	if (!sel) { if (before && !/\s$/.test(before) && !/^[.,!?;:]/.test(v)) v = ' ' + v; if (/^\s*$/.test(before) || /[.!?…]["'”]?\s*$|\n\s*$/.test(before)) v = v.replace(/^(\s*["“]?)([a-z])/, function (m, s, c) { return s + c.toUpperCase(); }); if (x.value.slice(z) && !/^[\s.,!?;:]/.test(x.value.slice(z))) v += ' '; }
+	if (x.value.length - (z - a) + v.length > 6000) { toast('This page has no more room.'); return; }
+	x.setSelectionRange(a, z); var done = false;
+	if (!touch) { x.focus(); try { done = document.execCommand('insertText', false, v); } catch (e) {} }
+	if (!done) { x.setRangeText(v, a, z, 'end'); INP.text(x.value); }
+	S.caret = [a + v.length, a + v.length]; var g = v.indexOf('____'); if (g >= 0) gapAt(a + g);
+}
+function gapAt(i) { var x = $('#tx'); S.caret = [i, i + 4]; if (small() && $('.veil')) close(1); x.focus(); x.setSelectionRange(i, i + 4); }
+ACT.gap = function () { var x = $('#tx'), i = x.value.indexOf('____', S.caret ? S.caret[1] : 0); if (i < 0) i = x.value.indexOf('____'); if (i >= 0) gapAt(i); };
+ACT.ins = function (v) { insert(v); if (small()) toast('Added to your page.'); };
+ACT.fmt = function (m) { var x = $('#tx'), c = S.caret || [x.value.length, x.value.length], s = x.value.slice(c[0], c[1]); if (!s) { toast('First choose some words, then tap this button.'); return; } insert(m + s.trim() + m + (/\s$/.test(s) ? ' ' : ''), 1); };
+ACT.line = function (m) { var x = $('#tx'), c = S.caret || [x.value.length, x.value.length], a = x.value.lastIndexOf('\n', c[0] - 1) + 1; x.setRangeText(x.value.substr(a, m.length) === m ? '' : m, a, x.value.substr(a, m.length) === m ? a + m.length : a, 'preserve'); INP.text(x.value); S.caret = [x.selectionStart, x.selectionEnd]; };
+ACT.hear = function () { say(B.plain(P().d.text)); };
+document.addEventListener('selectionchange', function () { var x = document.activeElement; if (x && x.id === 'tx') S.caret = [x.selectionStart, x.selectionEnd]; });
+
+/* ---------- help beside the page ---------- */
+var TABS = [['idea', 'Ideas', 'bulb'], ['words', 'Words', 'words'], ['sent', 'Sentences', 'text'], ['better', 'Better', 'star'], ['check', 'Check', 'check'], ['plan', 'My Plan', 'map']];
+ACT.tab = function (v) { S.tab = v; if (small()) { sheet(TABS.filter(function (t) { return t[0] === v; })[0][1], '<div id="help2"></div>', 'low'); } drawHelp(); };
+var lh = null; function lazyHelp() { clearTimeout(lh); lh = setTimeout(drawHelp, 700); }
+function drawHelp() {
+	var h = $('#help2') || (!small() && $('#help')); if (!h || !S.book) return;
+	var act = document.activeElement; if (act && h.contains(act) && /INPUT|SELECT/.test(act.tagName) && act.id !== 'x') { if (S.tab === S.drawn) return; }
+	S.drawn = S.tab;
+	h.innerHTML = (h.id === 'help' ? '<div class="ht" role="tablist">' + TABS.map(function (t) { return '<button type="button" role="tab" aria-selected="' + (t[0] === S.tab) + '" class="' + (t[0] === S.tab ? 'on' : '') + '" data-a="tab" data-v="' + t[0] + '">' + ic(t[2]) + '<span>' + t[1] + '</span></button>'; }).join('') + '</div>' : '') + '<div class="hb">' + HELP[S.tab]() + '</div>';
+}
+var HELP = {};
+HELP.idea = function () {
+	var b = S.book, i = lvl(b.meta.level), q = beatOf(P().d), s = q.b ? q.b.s[i] : [], easy = i && q.b ? q.b.s[i - 1] : [], g = genre(b.meta.genre);
+	return (s.length ? '<h3>Ways To Start</h3><p class="hint">Tap one, then finish it in your own words.</p>' + s.map(starter).join('') + (easy.length && easy[0] !== s[0] ? '<details><summary>Easier Sentences</summary>' + easy.map(starter).join('') + '</details>' : '') : '') +
+	'<h3>I Am Stuck</h3><div class="chips">' + [['next', 'What Happens Next?'], ['twist', 'A Surprise'], ['look', 'Look Closer'], ['feel', 'Feelings'], ['fix', 'Get Moving Again']].map(function (k) { return '<button type="button" class="chip" data-a="stuck" data-v="' + k[0] + '">' + k[1] + '</button>'; }).join('') + '</div><div id="stuck"></div>' + (g.x && g.x.length ? '<details><summary>More Ideas For This Kind Of Story</summary>' + [['Problems', g.x], ['Helpers', g.f], ['Things', g.o]].map(function (r) { return r[1] ? '<p class="lab2">' + r[0] + '</p><div class="chips">' + r[1].map(function (t) { return '<button type="button" class="chip" data-a="ins" data-v="' + E(t) + '">' + E(t) + '</button>'; }).join('') + '</div>' : ''; }).join('') + '</details>' : '');
+};
+function starter(t) { t = fill(t, S.book); return '<div class="row2"><button type="button" class="ins" data-a="ins" data-v="' + E(t) + '">' + E(t).replace(/____/g, '<u></u>').replace(/\n/g, '<br>') + '</button>' + ibtn('Hear', 'say', t.replace(/_+/g, '...'), 'speak') + '</div>'; }
+ACT.stuck = function (k) { var l = T.stuck[k], t; do t = pick(l); while (l.length > 1 && t === S.lastStuck); S.lastStuck = t; $('#stuck').innerHTML = '<div class="idea-card"><p>' + E(t) + '</p>' + btn('Another One', 'stuck', k, 'line', 'dice') + '</div>'; };
+ACT.example = function () { var i = S.book.meta.level, l = T.models[i] || []; sheet('Example Pages: ' + G.levels[lvl(i)].name, '<p class="hint">Read them for ideas. Then write your own page.</p>' + l.map(function (m) { return '<div class="ex"><h3>' + E(m[0]) + '</h3><p>' + E(m[1]).replace(/\n/g, '<br>') + '</p>' + btn('Hear', 'say', m[1], 'text', 'speak') + '</div>'; }).join('')); };
+
+/* words */
+var WG = W.map(function (g) { return { id: g.id, n: g.n, ur: g.ur, use: g.use || [], w: g.w.split('\n').map(function (l) { return l.split('|'); }) }; });
+HELP.words = function () {
+	var b = S.book, q = beatOf(P().d), rec = ((q.b && q.b.w) || []).concat(genre(b.meta.genre).g || []).filter(function (x, i, a) { return a.indexOf(x) === i; }), cur = S.wg || rec[0] || 'feelings';
+	return '<div class="find">' + ic('search') + '<input data-i="find" type="search" placeholder="Search In English, Urdu Or Roman Urdu" aria-label="Search Words" value="' + E(S.find || '') + '"></div><div id="wl">' + (S.find ? found(S.find) : wordList(cur, rec)) + '</div>';
+};
+function wordList(cur, rec) {
+	var g = WG.filter(function (x) { return x.id === cur; })[0] || WG[0], i = lvl(S.book.meta.level), top = S.hard ? 9 : i + 1, l = g.w.filter(function (w) { return lvl(w[1]) <= top; }), my = S.book.meta.words || [];
+	return '<label class="fld">Word Group<select data-i="wg">' + '<optgroup label="Good For This Page">' + WG.filter(function (x) { return rec.indexOf(x.id) >= 0; }).map(op).join('') + '</optgroup><optgroup label="All Groups">' + WG.filter(function (x) { return rec.indexOf(x.id) < 0; }).map(op).join('') + '</optgroup></select></label>' + (g.use.length ? '<p class="hint">Use it like this: ' + E(g.use[0]).replace('~', '<b>...</b>') + '</p>' : '') + l.map(wordRow).join('') + (l.length < g.w.length ? '<p class="mid">' + btn('Show Harder Words Too', 'hard', null, 'text') + '</p>' : '') + (my.length ? '<h3>My Words</h3><div class="chips">' + my.map(function (w) { return '<button type="button" class="chip" data-a="ins" data-v="' + E(w) + '">' + E(w) + '</button>'; }).join('') + '</div>' : '');
+	function op(x) { return '<option value="' + x.id + '"' + (x.id === g.id ? ' selected' : '') + '>' + E(x.n) + '</option>'; }
+}
+function wordRow(w) { var on = (S.book.meta.words || []).indexOf(w[0]) >= 0; return '<div class="wr"><button type="button" class="wi" data-a="ins" data-v="' + E(w[0]) + '"><b>' + E(w[0]) + '</b><i class="lv">' + E(G.levels[lvl(w[1])].name) + '</i><em lang="ur" dir="rtl">' + E(w[3]) + '</em><span>' + E(w[2]) + '</span></button>' + ibtn('Hear ' + w[0], 'say', w[0], 'speak') + ibtn(on ? 'Remove From My Words' : 'Keep In My Words', 'keepword', w[0], 'star', on ? 'on' : '') + '</div>'; }
+INP.wg = function (v) { S.wg = v; $('#wl').innerHTML = wordList(v, recNow()); };
+function recNow() { var q = beatOf(P().d); return ((q.b && q.b.w) || []).concat(genre(S.book.meta.genre).g || []); }
+ACT.hard = function () { S.hard = 1; $('#wl').innerHTML = wordList(S.wg || recNow()[0] || 'feelings', recNow()); };
+ACT.keepword = function (w, el) { var l = S.book.meta.words = S.book.meta.words || [], i = l.indexOf(w); if (i < 0) l.push(w); else l.splice(i, 1); el.classList.toggle('on', i < 0); touchBook(); toast(i < 0 ? 'Kept in My Words.' : 'Removed.'); };
+var dict = null, ALLW = null;
+function loadDict() { if (dict) return dict; return (dict = new Promise(function (ok) { var s = document.createElement('script'); s.src = X.cfg.assets + 'dictionary.js?v=' + X.cfg.v; s.onload = s.onerror = function () { ALLW = []; var seen = {}; WG.forEach(function (g) { g.w.forEach(function (w) { if (!seen[w[0]]) { seen[w[0]] = 1; ALLW.push(w); } }); }); String(window.EPSB_DICT || '').split('\n').forEach(function (l) { var w = l.split('|'); if (w.length > 3 && !seen[w[0]]) { seen[w[0]] = 1; ALLW.push([w[0], w[1], w[2], w[3], '']); } }); ok(); }; document.head.appendChild(s); })); }
+function rom(s) { return s.toLowerCase().replace(/aa/g, 'a').replace(/ee|ii/g, 'i').replace(/oo|uu/g, 'u').replace(/kh/g, 'k').replace(/gh/g, 'g').replace(/[^a-z ]/g, ''); }
+function found(v) {
+	if (!ALLW) { loadDict().then(function () { var w = $('#wl'); if (w && S.find) w.innerHTML = found(S.find); }); return '<p>Looking...</p>'; }
+	var q = v.trim().toLowerCase(), r = rom(q), sc = ALLW.map(function (w) { var a = w[0].toLowerCase(), s = a === q ? 0 : a.indexOf(q) === 0 ? 1 : (w[4] && rom(w[4]).split(/[ ,]+/).some(function (x) { return x && r && x === r; })) || w[3].split(/[،,]\s*/).indexOf(q) >= 0 ? 1 : w[3].indexOf(q) >= 0 ? 2 : (w[4] && r.length > 2 && rom(w[4]).indexOf(r) >= 0) ? 3 : a.indexOf(q) > 0 ? 4 : q.length > 2 && new RegExp('\\b' + q.replace(/[^a-z ]/g, '')).test(w[2].toLowerCase()) ? 5 : 9; return [s, w]; }).filter(function (x) { return x[0] < 9; }).sort(function (a, b) { return a[0] - b[0] || a[1][0].length - b[1][0].length; }).slice(0, 24);
+	return sc.length ? sc.map(function (x) { return wordRow(x[1]); }).join('') : '<p>No word found. Try a shorter word, or another spelling.</p>';
+}
+INP.find = function (v) { S.find = v.trim(); $('#wl').innerHTML = S.find ? found(S.find) : wordList(S.wg || recNow()[0] || 'feelings', recNow()); };
+
+/* sentences */
+HELP.sent = function () {
+	var i = lvl(S.book.meta.level), at = S.sl == null ? i : S.sl, l = T.patterns.filter(function (p) { return lvl(p.l) === at; });
+	return '<h3>Build A Sentence</h3><p class="hint">Choose the words, or type your own.</p><div class="chips">' + G.levels.map(function (x, k) { return '<button type="button" class="chip' + (k === at ? ' on' : '') + '" data-a="slv" data-v="' + k + '">' + x.name + '</button>'; }).join('') + '</div>' + l.map(function (p) { return '<div class="pat" data-t="' + E(p.t) + '"><b>' + E(p.n) + '</b><small>' + E(p.h) + '</small><p>' + patHtml(p.t) + '</p>' + btn('Add To My Page', 'addpat', null, 'soft', 'plus') + '</div>'; }).join('') +
+	'<h3>Joining Words</h3>' + T.links.map(function (g) { var w = []; LV.forEach(function (k, n) { if (n <= i + 1 && g.w[k]) w = w.concat(g.w[k]); }); return w.length ? '<details><summary>' + E(g.n) + '</summary>' + (i < 4 ? ur(g.ur) : '') + '<div class="chips">' + w.map(function (t) { return '<button type="button" class="chip" data-a="ins" data-v="' + E(t) + '">' + E(t) + '</button>'; }).join('') + '</div></details>' : ''; }).join('') +
+	'<h3>Punctuation</h3>' + T.marks.map(function (m) { return '<details><summary><b class="mk">' + E(m[0]) + '</b> ' + E(m[1]) + '</summary><p>' + E(m[2]) + '</p><p class="ex1">' + E(m[3]) + '</p></details>'; }).join('');
+};
+function patHtml(t) { return E(t).replace(/\[\[a\]\]/g, '<span class="an">a</span>').replace(/\{([^}]*)\}/g, function (a, c) { return c ? '<select data-i="slot" aria-label="Choose A Word">' + c.split('|').map(function (o) { return '<option>' + o + '</option>'; }).join('') + '<option value="~">My Own Word...</option></select>' : '<input class="sl" size="12" placeholder="your words" aria-label="Your Words">'; }); }
+INP.slot = function (v, el) { if (v !== '~') return; var i = document.createElement('input'); i.className = 'sl'; i.size = 12; i.placeholder = 'your word'; i.setAttribute('aria-label', 'Your Word'); el.replaceWith(i); i.focus(); };
+ACT.slv = function (v) { S.sl = +v; S.drawn = ''; drawHelp(); };
+ACT.addpat = function (v, el) { var o = ''; [].forEach.call($('p', el.closest('.pat')).childNodes, function (n) { o += n.nodeType === 3 ? n.textContent : n.className === 'an' ? '[[a]]' : n.value || '____'; }); insert(o.replace(/\[\[a\]\] (\S)/g, function (a, c) { return (/[aeiou]/i.test(c) ? 'an ' : 'a ') + c; }).replace(/ \b(He|She|They|We|It|His|Her|Their)\b/g, function (a, w, at, all) { return /[.!?"]$/.test(all.slice(0, at)) ? a : ' ' + w.toLowerCase(); })); if (small()) toast('Added to your page.'); };
+
+/* better words */
+HELP.better = function () {
+	var i = lvl(S.book.meta.level), t = P().d.text, seen = {}, m, re = /[A-Za-z']+/g, hits = [];
+	while ((m = re.exec(t))) { var w = m[0].toLowerCase(); if (!seen[w] && Object.prototype.hasOwnProperty.call(T.better, w)) { seen[w] = 1; hits.push(w); } }
+	return '<h3>Stronger Words For Your Page</h3>' + (hits.length ? hits.slice(0, 14).map(function (w) { var l = T.better[w].filter(function (x) { return lvl(x.l) <= i + 1; }); if (!l.length) l = T.better[w].slice(0, 3); return '<div class="bw"><b>' + E(w) + '</b><div class="chips">' + l.map(function (x) { return '<button type="button" class="chip" data-a="swap" data-v="' + E(w + '|' + x.w) + '">' + E(x.w) + '</button>'; }).join('') + '</div></div>'; }).join('') + '<p class="hint">Tap a word to change it on your page. Read the sentence again: does it still sound right?</p>' : '<p class="hint">Write some sentences. When you use simple words like good, big or said, stronger words appear here.</p>') +
+	'<h3>Words For Speaking</h3>' + T.say.map(function (g) { var w = []; LV.forEach(function (k, n) { if (n <= i + 1 && g.w[k]) w = w.concat(g.w[k]); }); return w.length ? '<p class="lab2">' + E(g.n) + '</p><div class="chips">' + w.map(function (x) { return '<button type="button" class="chip" data-a="ins" data-v="' + E(x) + '">' + E(x) + '</button>'; }).join('') + '</div>' : ''; }).join('') + '<p class="lab2">How They Said It</p><div class="chips">' + T.how.map(function (x) { return '<button type="button" class="chip" data-a="ins" data-v="' + E(x) + '">' + E(x) + '</button>'; }).join('') + '</div><button type="button" class="ins" data-a="ins" data-v="&quot;____,&quot; said ____.">"<u></u>," said <u></u>.</button>' +
+	'<h3>Rhymes</h3><div class="find">' + ic('search') + '<input data-i="rhy" placeholder="A Word, For Example: Day" aria-label="Find A Rhyme"></div><div id="rh"></div>';
+};
+ACT.swap = function (v) { var w = v.split('|'), x = $('#tx'), m = new RegExp('\\b' + w[0] + '\\b', 'i').exec(x.value); if (!m) return; var r = /^[A-Z]/.test(m[0]) ? w[1].charAt(0).toUpperCase() + w[1].slice(1) : w[1], a = m.index, pre = x.value.slice(Math.max(0, a - 3), a), an = /(^|\s)(an?) $/i.exec(x.value.slice(Math.max(0, a - 4), a)); void pre; if (an) { var want = /^[aeiou]/i.test(r) ? 'an' : 'a'; if (an[2].toLowerCase() !== want) { a -= an[2].length + 1; r = (an[2].charAt(0) === 'A' ? want.charAt(0).toUpperCase() + want.slice(1) : want) + ' ' + r; } } S.caret = [a, m.index + m[0].length]; insert(r, 1); S.drawn = ''; drawHelp(); };
+INP.rhy = function (v) { v = v.trim().toLowerCase(); var l = v.length > 1 ? T.rhymes.filter(function (r) { return r.indexOf(v) >= 0; }) : [], end = v.slice(-3); if (!l.length && v.length > 2) l = T.rhymes.filter(function (r) { return r.some(function (w) { return w.slice(-3) === end; }); }).slice(0, 2); $('#rh').innerHTML = l.map(function (r) { return '<div class="chips">' + r.filter(function (w) { return w !== v; }).map(function (w) { return '<button type="button" class="chip" data-a="ins" data-v="' + E(w) + '">' + E(w) + '</button>'; }).join('') + '</div>'; }).join('') || (v.length > 2 ? '<p class="hint">No rhyme found. Try another word.</p>' : ''); };
+
+/* check: rules only, no robot */
+function sentences(t) { return (B.plain(t).replace(/\n+/g, '\n').match(/[^.!?…\n]+[.!?…]*["'”’]*/g) || []).map(function (s) { return s.trim(); }).filter(function (s) { return /[A-Za-z\u0600-\u06ff]/.test(s); }); }
+var ADJ = null;
+var GOAL = {
+	cap: function (t, s) { return s.length && s.every(function (x) { return !/^["'“]?[a-z]/.test(x); }); }, stop: function (t, s) { return s.length && t.split('\n').every(function (l) { l = l.trim(); return !l || /^[#-]/.test(l) || /[.!?…:]["'”’*)]*$/.test(l); }); },
+	s1: function (t, s) { return s.length >= 1; }, s3: function (t, s) { return s.length >= 3; }, s4: function (t, s) { return s.length >= 4; }, s5: function (t, s) { return s.length >= 5; },
+	join: function (t) { return /\b(and|but|because|so)\b/i.test(t); }, past: function (t) { return (t.match(/\b([a-z]{3,}ed|went|saw|was|were|had|said|came|took|gave|found|knew|ate|ran|got|made|told|felt|thought|left|heard|began|stood|sat|flew|fell|brought|kept|held|met|lost|won|sang|wrote|read|slept|spoke|woke)\b/gi) || []).length >= 2; },
+	time: function (t) { return /\b(first|then|next|after|before|later|soon|suddenly|meanwhile|finally|when|while|once|one (day|morning|night|evening)|the next|at last|in the end|eventually|yesterday|that (day|night|morning))\b/i.test(t); },
+	adj: function (t) { if (!ADJ) { ADJ = {}; WG.forEach(function (g) { if (/^(feelings|character|looks|size|light|weather)$/.test(g.id)) g.w.forEach(function (w) { ADJ[w[0].toLowerCase()] = 1; }); }); 'big small old new good bad nice long short tall little red blue green black white yellow brown pink dark bright hot cold warm beautiful loud quiet fast slow hard soft clean dirty rich poor empty full'.split(' ').forEach(function (w) { ADJ[w] = 1; }); } return (t.toLowerCase().match(/[a-z]+/g) || []).filter(function (w) { return ADJ[w]; }).length >= 2; },
+	rel: function (t) { return /[a-z] (who|which|where|that|whose) [a-z]/i.test(t); }, talk: function (t) { return /["“”]/.test(t) || /\?/.test(t); }, feel: function (t) { var l = t.toLowerCase(); return WG[0].w.some(function (w) { return new RegExp('\\b' + w[0].toLowerCase() + '\\b').test(l); }) || /\b(cried|smiled|laughed|afraid|fear|joy|tears|heart|love|hated|hoped|felt)\b/.test(l); },
+	vary: function (t, s) { var f = s.map(function (x) { return (x.toLowerCase().match(/[a-z']+/) || [''])[0]; }); return s.length > 2 && f.every(function (w, i) { return !i || w !== f[i - 1]; }); }, link: function (t) { return /\b(although|though|however|despite|in spite of|therefore|whereas|nevertheless|unless|as a result|even though|instead|meanwhile|yet)\b/i.test(t); },
+	sense: function (t) { return /\b(smell\w*|scent|taste\w*|touch\w*|sound\w*|heard|hear|whisper\w*|loud|silence|silent|cold|warm|rough|smooth|soft|sticky|bitter|sweet|sour|salty|echo\w*|crack\w*|hum\w*|rustl\w*|scratch\w*)\b/i.test(t); }, perf: function (t) { return /\bhad (?:(?:never|already|just|always|not|once|finally|ever)\s+)?([a-z]+ed|been|gone|seen|taken|given|known|come|made|left|lost|found|told|said|heard|done|written|spoken|broken|forgotten|chosen|begun|felt|thought|brought|kept|fallen|grown|become|met|won|read)\b/i.test(t); },
+	rhythm: function (t, s) { var n = s.map(X.count); return n.some(function (x) { return x <= 5; }) && n.some(function (x) { return x >= 15; }); }, part: function (t, s) { return s.some(function (x) { return /^["“]?[A-Z][a-z]+(ing|ed)\b[^.!?]{3,},/.test(x); }); }, very: function (t) { return t && !/\b(very|really)\b/i.test(t); }, image: function (t) { return /\b(like (a|an|the|some)|as if|as though|as [a-z]+ as)\b/i.test(t); },
+	inv: function (t) { return /\b(never|rarely|seldom|hardly|scarcely|no sooner|not only|only (then|when|after|later)|little|not until [a-z ]+|under no circumstances) (had|did|was|were|have|has|do|does|could|would|can|will|should) /i.test(t); }, rep: function (t) { var c = {}, l = t.toLowerCase().match(/[a-z]{6,}/g) || []; l.forEach(function (w) { c[w] = (c[w] || 0) + 1; }); return l.length && !Object.keys(c).some(function (w) { return c[w] > 2; }); }
+};
+function check(t) {
+	var o = [], names = T.capNames.concat((S.book.meta.cast || []).map(function (c) { return String(c.name || '').toLowerCase(); })).filter(function (n) { return /^[a-z]{3,}$/.test(n) && n !== 'may' && n !== 'march'; }), m, L = lvl(S.book.meta.level);
+	T.fixes.forEach(function (f) { var re = new RegExp(f[0].source, f[3] === 'case' ? 'g' : f[0].flags), n = 0; while ((m = re.exec(t)) && n++ < 4) { if (!m[0]) { re.lastIndex++; continue; } var was = m[0], to = f[1] == null ? null : f[1].replace(/\$(\d)/g, function (a, d) { return m[d] || ''; }), nx = /[a-z] $/i.test(was) && t.slice(m.index + was.length).match(/^[A-Za-z'’]+/); if (nx) { was += nx[0]; if (to != null) to += nx[0]; } if (to != null && /^[A-Z]/.test(was)) to = to.charAt(0).toUpperCase() + to.slice(1); if (to !== was) o.push({ at: m.index, was: was, to: to, why: f[2] }); } });
+	names.forEach(function (n) { var re = new RegExp('\\b' + n + '\\b', 'g'); m = re.exec(t); if (m) o.push({ at: m.index, was: m[0], to: n.charAt(0).toUpperCase() + n.slice(1), why: 'Names, days, months and languages start with a capital letter.' }); });
+	var re = /(^|[.!?]["”']?\s+|\n\s*["“]?)([a-z])([a-z']*)/g; while ((m = re.exec(t))) { var at = m.index + m[1].length; if (/\.\.\.\s*$/.test(t.slice(0, at)) || /[!?]["”]\s+$/.test(t.slice(0, at))) continue; o.push({ at: at, was: m[2] + m[3], to: m[2].toUpperCase() + m[3], why: 'A sentence starts with a capital letter.' }); }
+	var end = t.trim(); if (end && !/[.!?…:]["'”’*)]*$/.test(end)) o.push({ at: end.length - (end.match(/\S+$/) || [''])[0].length, was: (end.match(/\S+$/) || [''])[0], to: (end.match(/\S+$/) || [''])[0] + '.', why: 'End your sentence with a full stop, a question mark or an exclamation mark.' });
+	sentences(t).forEach(function (s) { var n = X.count(s); if (n > (L < 2 ? 18 : L < 4 ? 32 : 55)) o.push({ at: t.indexOf(s), was: s.slice(0, 40) + '...', to: null, why: 'This sentence has ' + n + ' words. Can you make two sentences?' }); });
+	var seen = {}; return o.filter(function (x) { var k = x.at + '|' + x.was; if (seen[k] || x.at < 0) return false; seen[k] = 1; return true; }).sort(function (a, b) { return a.at - b.at; }).slice(0, 12);
+}
+HELP.check = function () {
+	var t = P().d.text, l = G.levels[lvl(S.book.meta.level)], s = sentences(t); if (!t.trim()) return '<p class="hint">Write something first. Then this list checks your page.</p>' + goals(); var c = check(t); S.fix = c;
+	return goals() + '<h3>' + (c.length ? 'Look At These Again' : 'No Mistakes Found') + '</h3>' + (c.length ? c.map(function (x, i) { return '<div class="fx"><p><s>' + E(x.was) + '</s>' + (x.to != null ? ' ' + ic('next') + ' <b>' + E(x.to) + '</b>' : '') + '</p><small>' + E(x.why) + '</small><div class="acts">' + (x.to != null ? btn('Change It', 'fixit', i, 'soft', 'check') : '') + btn('Show Me', 'showit', i, 'text', 'eye') + '</div></div>'; }).join('') : '<p class="hint">Now read your page aloud. Your ears find things that a list cannot find.</p>' + btn('Hear My Page', 'hear', null, 'line', 'speak')) + '<p class="hint">This check knows common mistakes only. A teacher or a friend can tell you more.</p>';
+	function goals() { return '<h3>Goals For ' + E(l.name) + '</h3><ul class="goals">' + l.goals.map(function (g) { var ok = t.trim() && GOAL[g[0]] && GOAL[g[0]](t, s); return '<li class="' + (ok ? 'ok' : '') + '">' + ic(ok ? 'check' : 'pencil') + '<span>' + E(g[1]) + '</span></li>'; }).join('') + '</ul><p class="tip">' + E(l.tip) + '</p>'; }
+};
+ACT.fixit = function (i) { var f = S.fix[i], x = $('#tx'); if (x.value.substr(f.at, f.was.length) !== f.was) { S.drawn = ''; drawHelp(); return; } S.caret = [f.at, f.at + f.was.length]; insert(f.to, 1); S.drawn = ''; drawHelp(); };
+ACT.showit = function (i) { var f = S.fix[i], x = $('#tx'), n = f.was.replace(/\.\.\.$/, '').length; if (small()) close(1); x.focus(); x.setSelectionRange(f.at, f.at + n); };
+
+/* plan */
+var PF = [['hero', 'Hero'], ['kind', 'Who Is It?'], ['place', 'Place'], ['want', 'The Hero Wants'], ['problem', 'The Problem'], ['friend', 'Helper'], ['object', 'Important Thing'], ['lesson', 'The Lesson'], ['topic', 'Topic'], ['reader', 'Reader'], ['goal', 'The Reader Wants']];
+HELP.plan = function () {
+	var m = S.book.meta, sh = genre(m.genre).shape, pf = PF.filter(function (f, i) { return sh === 'info' ? i > 7 : sh === 'story' ? i < 8 : f[0] === 'topic' || (sh === 'life' && (f[0] === 'place' || f[0] === 'lesson')); });
+	return '<h3>My Plan</h3>' + pf.map(function (f) { return '<label class="fld">' + f[1] + '<input data-i="plan" data-v="' + f[0] + '" maxlength="200" value="' + E(m.plan[f[0]] || '') + '"></label>'; }).join('') + '<h3>My Characters</h3>' + (m.cast || []).map(function (c, i) { return '<details class="cast"><summary>' + E(c.name || 'New Character') + '</summary>' + [['name', 'Name'], ['who', 'Who Is It?'], ['look', 'What Do We See?'], ['want', 'What Does This Person Want?']].map(function (k) { return '<label class="fld">' + k[1] + '<input data-i="cast" data-v="' + i + ':' + k[0] + '" value="' + E(c[k[0]] || '') + '" maxlength="' + (k[0] === 'name' ? 60 : 200) + '"></label>'; }).join('') + btn('Remove', 'delcast', i, 'text warn', 'trash') + '</details>'; }).join('') + btn('Add A Character', 'addcast', null, 'soft', 'plus') + '<h3>My Notes</h3><textarea class="notes" data-i="notes" maxlength="6000" placeholder="Ideas for later. Only you can see them.">' + E(m.notes || '') + '</textarea><h3>My Level</h3><select data-i="level">' + G.levels.map(function (l) { return '<option value="' + l.id + '"' + (l.id === m.level ? ' selected' : '') + '>' + l.name + ': ' + E(l.title) + '</option>'; }).join('') + '</select>';
+};
+INP.plan = function (v, el) { S.book.meta.plan[el.dataset.v] = v; touchBook(); }; INP.notes = function (v) { S.book.meta.notes = v; touchBook(); };
+INP.cast = function (v, el) { var k = el.dataset.v.split(':'); S.book.meta.cast[k[0]][k[1]] = v; if (k[1] === 'name') $('summary', el.closest('details')).textContent = v || 'New Character'; touchBook(); };
+INP.level = function (v) { S.book.meta.level = v; S.sl = null; touchBook(); drawWork(); };
+ACT.addcast = function () { if (S.book.meta.cast.length >= 30) return; S.book.meta.cast.push({ name: '', who: '', look: '', want: '' }); touchBook(); S.drawn = ''; drawHelp(); var d = $$('.cast').pop(); d.open = true; $('input', d).focus(); };
+ACT.delcast = function (i) { S.book.meta.cast.splice(+i, 1); touchBook(); S.drawn = ''; drawHelp(); };
+
+/* ---------- cover and details ---------- */
+function details() {
+	var b = S.book, m = b.meta, g = genre(m.genre), sel = function (k, l) { return '<div class="chips">' + l.map(function (x) { return '<button type="button" class="chip' + (m[k] === x[0] ? ' on' : '') + '" data-a="mset" data-v="' + k + ':' + x[0] + '">' + E(x[1]) + '</button>'; }).join('') + '</div>'; }, col = function (k, n) { return '<p class="lab2">' + n + '</p><div class="cols">' + B.colors.map(function (c) { return '<button type="button" class="col' + (m[k] === c ? ' on' : '') + '" style="background:' + c + '" data-a="mset" data-v="' + k + ':' + c + '" aria-label="' + n + ' ' + c + '"></button>'; }).join('') + '</div>'; }, inp = function (k, n, max, area, ph) { return '<label class="fld">' + n + (area ? '<textarea data-i="meta" data-v="' + k + '" maxlength="' + max + '" placeholder="' + (ph || '') + '" dir="auto">' + E(m[k] || '') + '</textarea>' : '<input data-i="meta" data-v="' + k + '" maxlength="' + max + '" value="' + E(m[k] || '') + '" placeholder="' + (ph || '') + '" dir="auto">') + '</label>'; };
+	app.innerHTML = bar('Cover And Book Details', '#/b/' + b.uid, '<span id="st">' + stateHtml() + '</span>') + '<main class="wrap two dt"><div class="cvp" id="cvp">' + B.cover(b) + '<div class="acts">' + btn(m.pic ? 'Change The Picture' : 'Add A Picture', 'pic', 'cover', 'main', 'image') + (m.pic ? btn('No Picture', 'nopic', 'cover', 'text') : '') + '</div></div><div class="card">' +
+	inp('title', 'Book Title', 160) + (g.t ? '<div class="chips">' + g.t.map(function (t) { return '<button type="button" class="chip" data-a="mset" data-v="title:' + E(t) + '">' + E(t) + '</button>'; }).join('') + '</div>' : '') + inp('subtitle', 'Smaller Title', 160, 0, 'If you want one') + inp('author', 'Written By', 80) +
+	'<h3>Cover</h3>' + sel('cover', B.covers) + col('c1', 'Main Colour') + col('c2', 'Second Colour') + '<h3>Inside The Book</h3><p class="lab2">Shape</p>' + sel('size', B.sizes) + '<p class="lab2">Letters</p>' + sel('font', B.fonts) + '<p class="lab2">Letter Size</p>' + sel('text', [['s', 'Small'], ['m', 'Medium'], ['l', 'Big']]) +
+	'<label class="ck"><input type="checkbox" data-i="flag" data-v="toc"' + (m.toc ? ' checked' : '') + '> Show A Contents Page</label><label class="ck"><input type="checkbox" data-i="flag" data-v="nums"' + (m.nums !== false ? ' checked' : '') + '> Show Page Numbers</label>' + '<h3>Extra Pages</h3>' + inp('dedication', 'This Book Is For', 300, 1, 'For my mother, who tells the best stories.') + inp('about', 'About The Writer', 800, 1, 'My name is ... I live in ... I like ...') + inp('blurb', 'Words On The Back Cover', 800, 1, 'Tell the reader a little about the story. Do not tell the ending.') + '</div></main>';
+	B.hydrate(app); return Promise.resolve();
+}
+function redrawCover() { var c = $('#cvp .pg'); if (!c) return; c.outerHTML = B.cover(S.book); B.hydrate($('#cvp')); }
+INP.meta = function (v, el) { S.book.meta[el.dataset.v] = v; touchBook(); redrawCover(); }; INP.flag = function (v, el) { S.book.meta[el.dataset.v] = el.checked; touchBook(); };
+ACT.mset = function (v) { var k = v.split(':')[0]; S.book.meta[k] = v.slice(k.length + 1); touchBook(); keepScroll(details); };
+ACT.nopic = function () { S.book.meta.pic = null; touchBook(); details(); };
+
+/* ---------- finish: read, print, download, share ---------- */
+function withBook(uid, f) { return (S.book && S.book.uid === uid ? Promise.resolve(S.book) : X.open(uid)).then(function (b) { if (b) f(b); }, netErr); }
+ACT.finish = function (uid) {
+	withBook(uid, function (b) {
+		var m = b.meta, empty = b.order.filter(function (i) { var d = b.pages[i].d; return !d.text && !d.pic; }).length, gaps = b.order.filter(function (i) { return /____/.test(b.pages[i].d.text); }).length, w = X.words(b);
+		S.fin = b; sheet('Finish My Book', '<p class="big">' + plural(b.order.length, 'Page') + ' &middot; ' + plural(w, 'Word') + '</p><ul class="goals">' + [[m.title && m.title !== 'My Story Book', 'Your book has a title'], [m.author, 'Your name is on the cover'], [!empty, empty ? plural(empty, 'page') + ' still empty' : 'Every page is ready'], [!gaps, gaps ? 'Gaps to fill on ' + plural(gaps, 'page') : 'No gaps left']].map(function (x) { return '<li class="' + (x[0] ? 'ok' : '') + '">' + ic(x[0] ? 'check' : 'pencil') + '<span>' + x[1] + '</span></li>'; }).join('') + '</ul><div class="list">' + btn('Read My Book', 'read', uid, '', 'eye') + btn('Print Or Save As PDF', 'print', null, '', 'print') + btn('Download As E-Book (EPUB)', 'epub', null, '', 'download') + btn('Download The Cover', 'coverpng', null, '', 'image') + btn(b.share ? 'Reading Link Is On' : 'Share With A Reading Link', 'share', null, '', 'link') + btn(m.done ? 'Finished! Open It Again' : 'Mark As Finished', 'done', null, m.done ? '' : 'main', 'check') + '</div>');
+	});
+};
+ACT.done = function () { var b = S.fin; b.meta.done = !b.meta.done; b.dirty = 1; X.flush(b); close(); if (b.meta.done) sheet('Well Done, ' + E((b.meta.author || 'Writer').split(' ')[0]) + '!', '<div class="fincv">' + B.cover(b) + '</div><p class="mid">You wrote a book with ' + plural(X.words(b), 'word') + '. Every one of them is yours.</p><div class="acts">' + btn('Read My Book', 'read', b.uid, 'main', 'eye') + '</div>', 'small'); B.hydrate(document.body); };
+ACT.print = function () { toast('Making the pages ready...'); B.print(S.fin).catch(netErr); };
+function save(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000); }
+ACT.epub = function (v, el) { var b = S.fin, s = $('span', el); el.disabled = true; B.epub(b, null, function (n, all) { s.textContent = 'Making Page ' + n + ' Of ' + all; }).then(function (z) { save(z, B.fileName(b, 'epub')); toast('Your e-book is ready. Open it in any e-book reader.'); }, netErr).then(function () { el.disabled = false; s.textContent = 'Download As E-Book (EPUB)'; }); };
+ACT.coverpng = function () { var b = S.fin; B.coverCanvas(b, 1200).then(function (c) { c.toBlob(function (z) { save(z, B.fileName(b, 'png')); }); }); };
+ACT.share = function () {
+	var b = S.fin; if (!X.user) { S.after = function () { ACT.finish(b.uid); }; toast('Please make an account first. Then your book gets a link.'); ACT.signup(); return; }
+	if (!b.share) { ask('Make A Reading Link?', 'Everybody who has the link can read this book, your name and your pictures. You can stop it at any time. Children: please ask a parent first.', 'Make The Link').then(function (y) { if (y) setShare(b, true); }); return; } linkSheet(b);
+};
+function setShare(b, on) { return X.sync(b).then(function () { return X.api('book/' + b.uid + '/share', 'POST', { on: on }); }).then(function (r) { b.share = r.share; X.saveLocal(b); if (on) linkSheet(b); else { close(); toast('The link does not work any more.'); } }, netErr); }
+function linkSheet(b) { var u = X.cfg.home + '?read=' + b.share; sheet('Reading Link', '<p>Send this link to your family, friends or teacher.</p><input readonly value="' + E(u) + '" id="lk" aria-label="Reading Link"><div class="acts">' + btn('Copy The Link', 'copylink', u, 'main', 'copy') + '<a class="btn line" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent('Read my story book "' + (b.meta.title || '') + '": ' + u) + '">' + ic('wa') + '<span>WhatsApp</span></a>' + btn('Stop Sharing', 'unshare', null, 'text warn') + '</div>', 'small'); }
+ACT.copylink = function (u) { (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).catch(function () { var l = $('#lk'); l.select(); document.execCommand('copy'); }).then(function () { toast('Link copied.'); }); };
+ACT.unshare = function () { setShare(S.fin, false); };
+
+/* ---------- reader ---------- */
+var R = null;
+ACT.read = function (uid) { withBook(uid, function (b) { close(1); var n = S.book && location.hash.indexOf('#/b/') === 0 && S.pid ? B.all(b).map(function (p) { return p.id; }).indexOf(S.pid) : 0; reader(b, null, Math.max(0, n)); }); };
+function reader(b, token, at) {
+	var d = document.createElement('div'); d.className = 'reader'; d.tabIndex = -1; d.innerHTML = '<div class="rt">' + (token ? '<a class="ib" href="' + E(X.cfg.home) + '" aria-label="Story Book Maker">' + ic('home') + '</a>' : ibtn('Close The Book', 'rclose', null, 'x')) + '<b dir="auto">' + E(b.meta.title || 'My Story Book') + '</b>' + ibtn('Read Aloud', 'raloud', null, 'speak', 'ral') + '</div><div class="stage"></div><div class="rb">' + ibtn('Page Back', 'rturn', -1, 'back') + '<input type="range" min="0" value="0" data-i="rgo" aria-label="Go To Page"><span class="rn"></span>' + ibtn('Next Page', 'rturn', 1, 'next') + '</div>';
+	document.body.appendChild(d); document.body.classList.add('lock'); R = { el: d, b: b, token: token, all: B.all(b), at: at || 0, busy: 0 }; rlay(); d.focus();
+	var x0 = null; d.querySelector('.stage').addEventListener('pointerdown', function (e) { x0 = [e.clientX, e.clientY]; });
+	d.querySelector('.stage').addEventListener('pointerup', function (e) { if (!x0) return; var dx = e.clientX - x0[0], dy = e.clientY - x0[1]; x0 = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) rturn(dx < 0 ? 1 : -1); else if (Math.abs(dx) < 8 && Math.abs(dy) < 8) rturn(e.clientX > window.innerWidth / 2 ? 1 : -1); });
+}
+function rlay() {
+	if (!R) return; var st = $('.stage', R.el), z = B.size(R.b.meta), H = st.clientHeight - 24, Wd = st.clientWidth - 24, r = z[2] / z[3];
+	R.two = Wd / 2 > Math.min(H * r, 300) && window.innerWidth >= 860 && r < 1.3; if (R.two && Math.min(Wd / 2, H * r) < Math.min(Wd, H * r) * .62) R.two = false;
+	R.w = Math.floor(Math.min(R.two ? Wd / 2 : Wd, H * r)); if (R.two && R.at) R.at = R.at % 2 ? R.at : R.at - 1; rdraw();
+}
+function rp(i, cls) { var p = R.all[i]; return '<div class="lf ' + (cls || '') + '">' + (p ? p.html() : '') + '</div>'; }
+function rdraw() {
+	var st = $('.stage', R.el), i = R.at, a = R.all.length;
+	st.innerHTML = '<div class="open ' + (R.two ? 'spread' : 'one') + '" style="--w:' + R.w + 'px">' + (R.two ? (i ? rp(i, 'l') + rp(i + 1, 'r') : rp(-1, 'l') + rp(0, 'r')) : rp(i, 'r')) + '</div>'; B.hydrate(st, R.token);
+	var g = $('input', R.el); g.max = a - 1; g.value = i; $('.rn', R.el).textContent = R.all[i].name;
+}
+function rturn(v) {
+	if (!R || R.busy) return false; var step = R.two && !(R.at === 0) ? 2 : 1, to = v > 0 ? R.at + step : R.two && R.at === 1 ? 0 : R.at - step; if (to < 0 || to >= R.all.length) return false;
+	var o = $('.open', R.el), calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (calm || !o.animate) { R.at = to; rdraw(); return true; }
+	R.busy = 1; var leaf = document.createElement('div'), two = R.two, old = R.at; leaf.className = 'leaf ' + (two ? (v > 0 ? 'fr' : 'fl') : 'fo');
+	var L = function (k) { return k ? k : -1; }, Rr = function (k) { return k ? k + 1 : 0; };
+	if (two) leaf.innerHTML = '<div class="fa">' + rp(v > 0 ? Rr(old) : L(old)) + '</div><div class="bk2">' + rp(v > 0 ? L(to) : Rr(to)) + '</div>'; else leaf.innerHTML = '<div class="fa">' + rp(v > 0 ? old : to) + '</div>';
+	B.hydrate(leaf, R.token);
+	if (two) { var side = $(v > 0 ? '.r' : '.l', o); side.outerHTML = v > 0 ? rp(Rr(to), 'r') : rp(L(to), 'l'); } else $('.r', o).outerHTML = rp(v > 0 ? to : old, 'r');
+	B.hydrate(o, R.token); o.appendChild(leaf); if (window.speechSynthesis && !R.aloud) speechSynthesis.cancel();
+	var end = two ? (v > 0 ? -180 : 180) : -100, kf = two || v > 0 ? [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(' + end + 'deg)' }] : [{ transform: 'rotateY(' + end + 'deg)' }, { transform: 'rotateY(0deg)' }];
+	leaf.animate(kf, { duration: two ? 720 : 460, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'forwards' }).onfinish = function () { if (!R) return; R.busy = 0; R.at = to; rdraw(); }; return true;
+}
+ACT.rturn = function (v) { if (R) { R.aloud = 0; mark(); if (window.speechSynthesis) speechSynthesis.cancel(); } rturn(+v); };
+ACT.rclose = function () { stop(); }; INP.rgo = function (v) { if (R.busy) return; R.at = +v; if (R.two && R.at) R.at = R.at % 2 ? R.at : R.at - 1; rdraw(); };
+function mark() { var a = R && $('.ral', R.el); if (a) { a.innerHTML = ic(R.aloud ? 'stop' : 'speak'); a.setAttribute('aria-label', R.aloud ? 'Stop Reading' : 'Read Aloud'); } }
+function pageText(p) { var m = R.b.meta; if (!p) return ''; if (p.k === 'cover') return (m.title || '') + '. ' + (m.author ? 'Written by ' + m.author + '.' : ''); if (p.k === 'page') { var d = R.b.pages[p.id].d; return (d.head ? d.head + '. ' : '') + B.plain(d.text); } if (p.k === 'ded') return m.dedication; if (p.k === 'about') return m.about; return ''; }
+ACT.raloud = function () { if (!window.speechSynthesis) { toast('This phone cannot read aloud.'); return; } R.aloud = R.aloud ? 0 : 1; mark(); if (!R.aloud) { speechSynthesis.cancel(); return; } go(); function go() { if (!R || !R.aloud) return; var t = [R.all[R.at], R.two && R.at ? R.all[R.at + 1] : null].map(pageText).join(' ').trim(), parts = t.match(/[^.!?\n]+[.!?\n]*/g) || [], i = 0; (function next() { if (!R || !R.aloud) return; if (i < parts.length) { say(parts[i++], next); return; } setTimeout(function () { if (R && R.aloud) { if (rturn(1)) setTimeout(go, 900); else { R.aloud = 0; mark(); } } }, t ? 500 : 1100); })(); } };
+function stop() { if (R && !R.token) { R.el.remove(); R = null; document.body.classList.remove('lock'); } if (window.speechSynthesis) speechSynthesis.cancel(); }
+function shared(token) { app.innerHTML = '<div class="boot"><p>Opening The Book</p></div>'; return X.api('shared/' + encodeURIComponent(token)).then(function (s) { var b = { uid: s.uid, meta: s.meta, order: s.order, pages: {} }; s.list.forEach(function (p) { b.pages[p.id] = { d: p.data }; }); b.order = b.order.filter(function (i) { return b.pages[i]; }); document.title = (b.meta.title || 'Story Book') + ' | Easy Peasy Story Book'; app.innerHTML = ''; reader(b, token, 0); }, function (e) { app.innerHTML = '<main class="wrap narrow"><section class="card"><h2>We Cannot Open This Book</h2><p>' + E(e.net ? 'Please connect to the internet and try again.' : e.message) + '</p><a class="btn main" href="' + E(X.cfg.home) + '"><span>Write Your Own Book</span></a></section></main>'; }); }
+
+/* ---------- install ---------- */
+function standalone() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone; }
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); S.install = e; if (!S.book && app.querySelector('.hello')) shelf(); });
+ACT.install = function () { if (S.install) { S.install.prompt(); S.install = null; return; } var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/mac/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1); sheet('Put The App On Your Device', ios ? '<ol class="steps"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button.</li><li>Tap <b>Add To Home Screen</b>, then <b>Add</b>.</li></ol>' : '<ol class="steps"><li>Open this page in <b>Chrome</b>.</li><li>Phone: tap the three dots, then <b>Install App</b> or <b>Add To Home Screen</b>.</li><li>Computer: click the install icon at the end of the address bar.</li></ol>', 'small'); };
+
+/* ---------- picture studio (studio.js) ---------- */
+ACT.pic = function (v) {
+	var b = S.book, cover = v === 'cover', d = cover ? null : P().d, now = cover ? b.meta.pic : d[v], pid = S.pid, people = {}, list = [];
+	b.order.forEach(function (i) { var q = b.pages[i].d; [q.pic, q.pic2].forEach(function (p) { if (p && p.items) p.items.forEach(function (t) { if (t.t === 'c') { var k = String(t.id).split('-')[0]; if (!people[k]) { people[k] = 1; list.push(k); } } }); }); });
+	close(1); window.EPSB_STUDIO({ pic: now, bg: (genre(b.meta.genre).bg || ['park'])[0], book: b, cast: list, toast: toast, done: function (p) { if (cover) { b.meta.pic = p; touchBook(); details(); return; } var t = b.pages[pid]; if (!t) return; t.d[v] = p; if (p && t.d.lay === 'text') t.d.lay = 'top'; X.changed(b, pid); drawWork(); thumb(pid); } });
+};
+
+/* ---------- start ---------- */
+var FORMS = { login: function (f) { auth('login', f); }, signup: function (f) { auth('signup', f); }, redeem: redeem };
+document.addEventListener('click', function (e) { var t = e.target.closest('[data-a]'); if (!t || t.disabled || t.closest('.studio')) return; var f = ACT[t.dataset.a]; if (f) { e.preventDefault(); f(t.dataset.v, t, e); } });
+document.addEventListener('input', function (e) { var t = e.target; if (t.closest('.studio')) return; if (t.dataset && INP[t.dataset.i]) INP[t.dataset.i](t.value, t); });
+document.addEventListener('change', function (e) { var t = e.target; if (t.dataset && t.dataset.i === 'nn') wizard(); });
+document.addEventListener('submit', function (e) { var f = FORMS[e.target.dataset.f]; e.preventDefault(); if (f) f(e.target); });
+document.addEventListener('keydown', function (e) {
+	if ($('.studio')) return;
+	if (e.key === 'Escape') { if ($('.veil')) close(); else if (R && !R.token) stop(); return; }
+	if (R && !$('.veil') && e.target.tagName !== 'INPUT') { if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); rturn(1); } if (e.key === 'ArrowLeft') rturn(-1); }
+	var v = $('.veil'); if (e.key === 'Tab' && v) { var f = $$('button,input,select,textarea,a[href],summary', v).filter(function (x) { return !x.disabled && x.offsetParent; }); if (!f.length) return; if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } }
+});
+var rz = null; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (R) rlay(); if ($('.desk')) { if (small()) $('#help').innerHTML = ''; else { S.drawn = ''; drawHelp(); } if (!(document.activeElement && document.activeElement.id === 'tx')) grow(); } }, 160); });
+X.on(function (k) {
+	if (k === 'state') { var s = $('#st'); if (s) s.innerHTML = stateHtml(); }
+	if (k === 'full') toast('This device has no more space. Please make some room.', 1);
+	if (k === 'refused' && !$('.veil')) needPass(); if (k === 'imgerror') toast(X.error, 1);
+	if (k === 'merged' && $('.desk')) { drawStrip(); if (!(document.activeElement && document.activeElement.id === 'tx')) drawWork(); }
+});
+function route() {
+	close(1); var h = location.hash.replace(/^#\/?/, '').split('/'), p; S.caret = null;
+	if (h[0] === 'b' && h[1]) { var same = S.book && S.book.uid === h[1] && $('.desk') && h[2] && S.book.pages[h[2]]; if (same) { stop(); S.pid = h[2]; S.book.last = S.pid; $$('.strip .on').forEach(function (x) { x.classList.remove('on'); }); if (!$('.th[data-p="' + S.pid + '"]') || $$('.th[data-p]').length !== S.book.order.length) drawStrip(); else { var t = $('.th[data-p="' + S.pid + '"]'); t.classList.add('on'); t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } S.wg = null; S.find = ''; drawWork(); S.drawn = ''; if (!small()) drawHelp(); return; } p = desk(h[1], h[2]); }
+	else if (h[0] === 'new') p = wizard(); else if (h[0] === 'pass') p = pass(); else if (h[0] === 'deleted') p = deleted(); else p = shelf();
+	p.then(function () { if (h[0] !== 'b') window.scrollTo(0, 0); });
+}
+if (!window.CSS || !CSS.supports('width', '1cqw')) { document.documentElement.classList.add('nocq'); if (window.ResizeObserver) { var ro = new ResizeObserver(function (l) { l.forEach(function (x) { x.target.style.setProperty('--u', x.contentRect.width / 100 + 'px'); }); }); new MutationObserver(function () { $$('.pg:not([data-ro])').forEach(function (p) { p.setAttribute('data-ro', 1); ro.observe(p); p.style.setProperty('--u', p.clientWidth / 100 + 'px'); }); }).observe(document.body, { childList: true, subtree: true }); } }
+X.start().then(function () {
+	var tk = new URLSearchParams(location.search).get('read'); if (tk) return shared(tk);
+	window.addEventListener('hashchange', route); route();
+	if (X.user) return X.adopt().then(X.pull).then(function () { if (!S.book && $('.hello')) shelf(); }, function () {});
+});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register(X.cfg.home + '?epsb=sw', { scope: new URL(X.cfg.home).pathname }).catch(function () {});
+window.EPSB_APP = { planPages: planPages, fill: fill, check: check, S: S };
+})();
