@@ -23,6 +23,7 @@ Last updated: 22 December 2026. Claude updates this file after every piece of wo
 - [x] Apna 3D Cartoon Maker (Blender, muft): 16 characters, 8 andaaz
 - [ ] Owner upload kare: easy-peasy-storybook-v0.1.0.zip, phir LiteSpeed Purge All, phir menu mein /story-book/ ka link. Claude live check karega
 - [ ] 22 Dec: owner ko pictures ajeeb lagin, asli illustrated story book jesi chahiyen (poora safha tasveer, kahani us ke andar). 2 namoone bheje: A (3D film) aur B (paint kiya hua), `tools/storybook/cartoon/illustrate.py`. Owner ki pasand ka intezar, phir app ki sab jagahen is andaaz mein
+- [ ] 22 Dec: owner ko hamare 3D characters pasand nahi, **idiom posters wale characters** chahiyen (`content/idioms/cartoons`). Namoona C: 085 + 108, `illustrate.py` (CARDS) + `compose.py`. Kai tasveeron par "pngtree" watermark hai (059, 064, 065, 118, 153 ...): wo app mein nahi lag saktin. Owner ka jawab chahiye: tasveerein kahan se aayin
 - [ ] Owner faisla: Full Writer Pass ki price (Story Books > Settings > Price Text; abhi khali, app "Ask On WhatsApp" kehti hai)
 - [ ] Owner faisla: course students ko full books bina code ke? (Settings mein tick; abhi band)
 - [ ] Asli Android aur iPhone par test: install, likhna, photo, awaz

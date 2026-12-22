@@ -46,6 +46,12 @@ def person(who, pose, x, y, turn=0, sc=1, lift=0):
     root = [o for o in new if o.name.startswith('root')][0]; root.location.x = x; root.location.y = y; root.location.z = root.location.z * sc + float(H(x, y)) + lift; root.rotation_euler.z += turn; root.scale = (sc,) * 3
     for o in new: o.pass_index = 1
     return root
+CARDS = [] # drawn characters (PNG with alpha): they throw real shadows here, compose.py paints them in
+def card(png, x, y, h, turn=0):
+    im = bpy.data.images.load(png); w = h * im.size[0] / im.size[1]; z = float(H(x, y)) - .02; m, N, L, b = K.nodes('card'); t = N.new('ShaderNodeTexImage'); t.image = im; L.new(t.outputs[1], b.inputs['Alpha'])
+    me = raw('card', [(-w / 2, 0, 0), (w / 2, 0, 0), (w / 2, 0, h), (-w / 2, 0, h)], [(0, 1, 2, 3)], m, False); u = me.uv_layers.new(name='u')
+    for i, q in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))): u.data[i].uv = q
+    o = put(me, (x, y, z)); o.pass_index = 1; o.visible_camera = False; CARDS.append((o, png, x, y, z, w, h))
 def path(y): return -.75 - 1.5 * math.sin((y + .5) * .42) * min(1, max(0, (y + 2) / 6)) - .06 * max(0, y)
 
 def world(top, low, sun, power):
@@ -60,7 +66,10 @@ def meadow():
     sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 7.5; sun.angle = .06; sun.color = (1, .72, .38); o = bpy.data.objects.new('sun', sun); bpy.context.collection.objects.link(o); o.rotation_euler = V((4.6, -4.2, -3.3)).to_track_quat('-Z', 'Y').to_euler()
     d = bpy.data.lights.new('f', 'AREA'); d.energy = 330; d.size = 4; d.color = (1, .86, .72); o = bpy.data.objects.new('f', d); bpy.context.collection.objects.link(o); o.location = (-1.4, -5, 3); o.rotation_euler = (V((1.3, 0, .7)) - o.location).to_track_quat('-Z', 'Y').to_euler()
     # people first: Blender's own tools get slow when thousands of leaves are there
-    person('girl', 'read', 1.12, -.5, -.3, 1.3, .03); person('toddler', 'wow', 2.22, -.2, -.45, 1.3, .03)
+    C = os.environ.get('CARDS')
+    if C:
+        for q in C.split(';'): f, x, y, h = q.split(','); card(f, float(x), float(y), float(h))
+    else: person('girl', 'read', 1.12, -.5, -.3, 1.3, .03); person('toddler', 'wow', 2.22, -.2, -.45, 1.3, .03)
     # ground with a path
     g = grain('#5c8f3a', '#9dbb4c', .9); N = g.node_tree.nodes; L = g.node_tree.links; b = N['Principled BSDF']; ramp = [n for n in N if n.type == 'VALTORGB'][0]
     at = N.new('ShaderNodeVertexColor'); at.layer_name = 'p'; mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs[7].default_value = lin('#d9b27c'); L.new(at.outputs[0], mx.inputs[0]); L.new(ramp.outputs[0], mx.inputs[6]); L.new(mx.outputs[2], b.inputs['Base Color'])
@@ -125,9 +134,9 @@ def meadow():
     rug = grain('#c9486a', '#d96b84', 5); mesh('rug', lambda p: ell(p, (1.6, -.42, .03), (1.22, .74, .045)), (.2, -1.3, -.06), (3, .5, .12), .02, rug); mesh('rim', lambda p: ell(p, (1.6, -.42, .022), (1.3, .8, .04)), (.2, -1.3, -.06), (3, .5, .12), .02, plain('#f7dfa8', .9))
     st = [glow('#ffb81f', 2.6), glow('#ffd65a', 2.6), glow('#ff8fb0', 1.7)]
     sv = [((.5 if k % 2 else 1) * math.cos(k * math.pi / 5 + math.pi / 2), 0, (.5 if k % 2 else 1) * math.sin(k * math.pi / 5 + math.pi / 2)) for k in range(10)] + [(0, -.22, 0), (0, .22, 0)]; sf = [(k, (k + 1) % 10, 10) for k in range(10)] + [((k + 1) % 10, k, 11) for k in range(10)]; sms = [raw('star', sv, sf, m, False) for m in st]
-    bx, by, bz = .95, -1.0, .72
+    bx, by, bz = .72 if CARDS else .95, -1.0, .72
     for i in range(120):
-        t = R.random() ** .8; a = 2.2 * math.pi * t; x = bx - 1.75 * t + .3 * math.sin(a) * t ** .5 + R.gauss(0, .05 + .1 * t); z = bz + 2.0 * t ** .85 + .25 * math.cos(a) * t + R.gauss(0, .04 + .08 * t); s = R.choice([.008, .01, .014, .02, .03 if t > .15 else .015, .045 if t > .4 else .012])
+        t = R.random() ** .8; a = 2.2 * math.pi * t; x = bx - 1.75 * t + .3 * math.sin(a) * t ** .5 + R.gauss(0, .05 + .1 * t); x = min(x, bx + .08) if CARDS else x; z = bz + 2.0 * t ** .85 + .25 * math.cos(a) * t + R.gauss(0, .04 + .08 * t); s = R.choice([.008, .01, .014, .02, .03 if t > .15 else .015, .045 if t > .4 else .012])
         put(R.choice(sms), (x, by + R.gauss(0, .08), z), (R.uniform(-.3, .3), R.uniform(-.6, .6), R.uniform(-.4, .4)), s)
     p = bpy.data.lights.new('book', 'POINT'); p.energy = 9; p.color = (1, .8, .42); p.shadow_soft_size = .12; o = bpy.data.objects.new('book', p); o.location = (bx - .05, by + .1, .8); bpy.context.collection.objects.link(o)
     def bird(x, y, z, s, c): # paper birds made of story pages
@@ -149,6 +158,11 @@ def shoot(out, scene):
     cam.data.dof.use_dof = True; cam.data.dof.focus_distance = (V(focus) - V(loc)).length; cam.data.dof.aperture_fstop = 1.1
     s.render.engine = 'CYCLES'; s.cycles.samples = int(os.environ.get('SAMPLES', 40)); s.cycles.use_denoising = True; s.cycles.max_bounces = 5; s.cycles.transparent_max_bounces = 4; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Punchy'; s.view_settings.exposure = .85
     s.render.resolution_x = W; s.render.resolution_y = int(W * 210 / 297); s.render.image_settings.file_format = 'PNG'; s.render.filepath = os.path.abspath(out); bpy.ops.render.render(write_still=True)
+    if CARDS: # where each drawn character stands in the picture
+        import json; from bpy_extras.object_utils import world_to_camera_view as wc
+        def px(*q): v = wc(s, cam, V(q)); return v.x, 1 - v.y
+        json.dump([(png, px(x - w / 2, y, z + h), px(x + w / 2, y, z)) for _, png, x, y, z, w, h in CARDS], open(os.path.abspath(out)[:-4] + '.json', 'w'))
+        for q in CARDS: q[0].visible_camera = True
     # depth in red, people in green
     m = bpy.data.materials.new('z'); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links; N.clear(); cd = N.new('ShaderNodeCameraData'); r = N.new('ShaderNodeMapRange'); r.inputs[1].default_value = 5; r.inputs[2].default_value = 40; oi = N.new('ShaderNodeObjectInfo'); c = N.new('ShaderNodeCombineXYZ'); e = N.new('ShaderNodeEmission'); o = N.new('ShaderNodeOutputMaterial')
     L.new(cd.outputs['View Z Depth'], r.inputs[0]); L.new(r.outputs[0], c.inputs[0]); L.new(oi.outputs['Object Index'], c.inputs[1]); L.new(c.outputs[0], e.inputs[0]); L.new(e.outputs[0], o.inputs[0]); s.view_layers[0].material_override = m
