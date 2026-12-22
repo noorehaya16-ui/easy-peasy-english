@@ -3,6 +3,7 @@
 ## 1.11.0
 - **Baby pink clay design (claymorphism):** soft puffy cards, buttons and tiles in solid baby pink, white and royal purple for every role. No yellow or violet left in the games.
 - **Learning Portal font:** WordPress admin → Easy Peasy LMS → Website font. Six fonts to choose from (Nunito, Quicksand, Fredoka, Baloo 2, Poppins, Lexend); files are inside the plugin.
+- **Registration complete page on phones:** Account, Name, Username and Password are now labelled.
 - **Scorecard on phones:** the list of games is now one tidy block per game.
 - Theme: baby pink page, white glass cards, royal purple buttons and header, gold lines (solid colours, no gradients).
 - Theme guard: the Elementor theme painted lesson-game buttons purple on hover/focus, hiding the words. Our button colours now always win.

@@ -16,7 +16,7 @@ b{color:#8f2347;font-weight:800}.tip{background:#5b2a86;color:#fff;border-radius
 .qa{background:#fff;border-radius:26px;padding:15px 26px;margin-top:14px;font-size:24px;line-height:1.35}.qa b{display:block;font-size:27px;margin-bottom:4px}"""%F
 WA='+92 316 2138218'; URL='easypeasyeng.net/learning-portal'
 LOGIN=[('Portal Kholein Aur Login Karein','Mobile, tablet ya laptop: teeno par chalta hai.','login',[
- f'Browser (Chrome ya Safari) mein yeh link kholein: <b>{URL}</b>','<b>Username</b> likhein, jo school ne aap ko diya hai.','<b>Password</b> likhein. Chhote aur bare huroof ka khayal rakhein.','<b>Log In</b> dabayein. Apna hi mobile ho to <b>Remember Me</b> par tick rehne dein.'],
+ f'Browser (Chrome ya Safari) mein yeh link kholein: <b style="white-space:nowrap;font-size:21px">{URL}</b>','<b>Username</b> likhein, jo school ne aap ko diya hai.','<b>Password</b> likhein. Chhote aur bare huroof ka khayal rakhein.','<b>Log In</b> dabayein. Apna hi mobile ho to <b>Remember Me</b> par tick rehne dein.'],
  'Apna username aur password kisi doosray ko na batayein.'),
 ('Password Bhool Gaye?','Fikar na karein, naya password WhatsApp par mil jata hai.','forgot',[
  'Login page par <b>Forgot password?</b> dabayein.','Apna <b>username</b> ya <b>WhatsApp number</b> likhein.','<b>Send request</b> dabayein.','Aakhri qadam: green button <b>Send on WhatsApp</b> dabayein aur WhatsApp mein message <b>Send</b> kar dein.'],
@@ -78,3 +78,36 @@ def build(name,title,sub,steps):
     open(f'{D}/{name}.html','w').write(o)
 build('student-guide','Student Portal Guide','Portal istemal karne ka aasan tareeqa, step by step',S)
 build('parent-guide','Parent Portal Guide','Apne bachay ki parhai dekhnay ka aasan tareeqa',P)
+
+J=[
+('Registration Link Kholein','Yeh form fees jama karne ke baad bharein.','r-open',[
+ 'School WhatsApp par aap ko <b>registration link</b> bhejta hai. Us par tap karein.','<b>Portal Registration</b> ka form khul jaye ga.','Sab bachon ke liye <b>ek hi form</b> bharein.','Link nahi mila? WhatsApp karein: <b>'+WA+'</b>'],
+ 'Link ke baghair form nahi khulta. Yeh link sirf school bhejta hai.'),
+('Parent Ki Maloomat','Yahan walid, walida ya guardian apni maloomat likhein.','r-parent',[
+ '<b>Parent / guardian name</b>: apna poora naam likhein.','<b>Parent WhatsApp number</b>: woh number likhein jis par WhatsApp chalta ho.','<b>Email</b>: apna sahi email likhein. Username aur password isi par aate hain.'],
+ 'Email ek dafa dobara parh lein. Ek harf bhi ghalat ho to email nahi mile ga.'),
+('Bachon Ke Naam','Ek se zyada bachay hon to sab ke naam yahin likhein.','r-kids',[
+ '<b>Child 1 name</b> mein pehle bachay ka naam likhein.','Bachay ka apna WhatsApp ho to number likhein, warna khali chhor dein.','Doosra bacha ho to <b>+ Add another child</b> dabayein.','Ghalti se khul jaye to <b>Remove</b> dabayein.'],
+ 'Har bachay ka alag account banta hai, is liye har bachay ka naam alag likhein.'),
+('Fees Ki Maloomat Aur Register','Fees ki raseed ka screenshot apne mobile mein tayyar rakhein.','r-fee',[
+ '<b>Payment mode</b> chunein aur bank ya app ka naam likhein.','<b>Account holder name</b>: jis ke account se fees gayi, us ka naam likhein.','<b>Fee paid for</b> mein mahine aur <b>Starting date</b> mein shuru hone ki tareekh chunein.','<b>Choose File</b> se fees ka screenshot lagayein, phir <b>Register</b> dabayein.'],
+ 'Screenshot 8 MB se chhota ho. Register sirf ek dafa dabayein aur page khulne ka intezar karein.'),
+('Username Aur Password Save Karein','Registration mukammal hote hi yeh page khulta hai.','r-done',[
+ 'Is page ka foran <b>screenshot</b> le lein.','<b>Parent</b> ka username walidain ke liye hai.','<b>Child</b> ka username bachay ke liye hai. Har bachay ka username alag hai.','Poore ghar ka <b>password ek hi</b> hai.'],
+ 'Yeh maloomat email par bhi aati hai. Email nazar na aaye to Spam folder dekhein.'),
+('Login Karein','Parents aur students dono isi page se login karte hain.','login',[
+ f'Yeh link kholein: <b style="white-space:nowrap;font-size:21px">{URL}</b>','Walidain <b>Parent</b> wala username likhein. Student <b>Child</b> wala username likhe.','<b>Password</b> likhein aur <b>Log In</b> dabayein.','Password bhool jayein to <b>Forgot password?</b> dabayein.'],
+ 'Ek hi mobile par account badalna ho to pehle upar <b>Log out</b> dabayein, phir doosra username likhein.'),
+('Parents Ko Kya Nazar Aata Hai','Parent account mein bachon ki poori parhai dekhein.','p-home',[
+ '<b>My Children</b> mein aap ke sab bachay nazar aate hain.','Upar <b>class ka waqt</b> hota hai.','Bachay ke card par <b>View details</b> dabayein.','Wahan lessons, homework, teacher ka feedback aur <b>Monthly Report</b> dekhein.'],
+ 'Parent account sirf dekhnay ke liye hai. Lesson aur games bacha apne account se kare ga.'),
+('Student Ko Kya Nazar Aata Hai','Student apne username se login kare to yeh page khulta hai.','s-home',[
+ '<b>Class Today</b>: aaj ki class ka waqt.','<b>My Lessons</b>: teacher jo lesson khole, woh yahan aata hai.','<b>Quizzes &amp; Games</b>, <b>Homework</b>, <b>Feedback</b> aur <b>My Scorecard</b> bhi isi menu mein hain.','Menu ko <b>ungli se side par</b> khiskayein to baqi buttons nazar aate hain.'],
+ 'Naye account mein lessons khali hon to fikar na karein. Teacher lesson khole ga to nazar aa jaye ga.'),
+S[3],
+('Lesson, Games Aur Homework','Class ke baad student yeh kaam kare.','s-lesson',[
+ '<b>My Lessons</b> mein apna lesson kholein aur parhein.','<b>Practice</b> ke jawab de kar <b>Check Answers</b> dabayein.','Lesson ke upar <b>Games</b> dabayein aur us ki games khelein.','<b>Homework</b> mein jawab likhein ya photo lagayein, phir <b>Send to teacher</b> dabayein.'],
+ 'Teacher ka jawab <b>Feedback</b> mein aata hai.')]
+QA=[('Registration link nahi khul raha','Link purana ho sakta hai. School se WhatsApp par naya link mangein.'),
+('Username ya password nahi mila','Email ka Spam folder dekhein. Na mile to login page par Forgot password? dabayein.')]+QA[1:4]+QA[5:]
+build('join-guide','Portal Join Guide','Parents aur students ke liye: registration se pehli class tak',J)

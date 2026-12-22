@@ -460,7 +460,7 @@ add_shortcode( 'epe_register', function () {
 		if ( ! $d ) return $wrap( '<h2>You are registered 🎉</h2><p><a class="epe-btn epe-btn-big" href="' . esc_url( epe_portal_url() ) . '">Open my portal</a></p>' );
 		$rows = '';
 		foreach ( $d['created'] as $c ) {
-			$rows .= '<tr><td>' . esc_html( $c['role'] ) . '</td><td>' . esc_html( $c['name'] ) . '</td><td><strong>' . esc_html( $c['username'] ) . '</strong></td><td>'
+			$rows .= '<tr><td data-label="Account">' . esc_html( $c['role'] ) . '</td><td data-label="Name">' . esc_html( $c['name'] ) . '</td><td data-label="Username"><strong>' . esc_html( $c['username'] ) . '</strong></td><td data-label="Password">'
 				. ( ! empty( $c['password'] ) ? '<strong>' . esc_html( $c['password'] ) . '</strong>' : 'the password you chose' ) . '</td></tr>';
 		}
 		$h  = '<h2>Registration complete! 🎉</h2>';
