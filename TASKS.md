@@ -71,6 +71,7 @@ Last updated: 20 December 2026. Claude updates this file after every piece of wo
 - [x] 21 Dec: v0.3.1 banaya: 3D pictures hata di; bachon ke 30 words par real photos (Wikimedia Commons, CC0/Public Domain, list assets/pics/CREDITS.txt), 1 se 10 numbers ke counting cards, colours ke rang wahi. Jin words ki photo abhi nahi, un par koi picture nahi dikhti
 - [x] 22 Dec: ghar ki 5 photos (table, lamp, clock, cup, spoon) aur 10 shapes ke cards add kiye (v0.3.2 mein jayenge, abhi release nahi)
 - [x] 22 Dec: v0.3.2 banaya: bachon ke 115 words par pictures (85 real photos + colours/numbers/shapes ke cards). Abhi bina picture: family, feelings, actions, body, aur kuch words (milk, yogurt, sandwich, chicken, cloud, wind, rainbow, park, shop, market, zoo, pilot, baker, motorbike, kite, cap, blocks, robot, mango, lemon, guava, fan, mirror waghera)
+- [ ] Agli baar lagani hain: door, window, bed ki photos (wordpower-data/photos-pending/)
 - [ ] Baqi bachon ke words (body, mango, orange, lemon, guava, kite, teddy, shoes, sweater, cap, house ki cheezen aur 110 naye words) ki photos: Wikimedia rate limit ki wajah se dheere. v0.3.1 live hone ke baad ye Media Library mein upload karke import "img" se lag sakti hain (plugin dobara upload ki zaroorat nahi)
 - [ ] Baron ke words ki photos baad mein (isi Media Library tareeqe se)
 - [ ] v0.3.1 upload ke baad phone par dobara check karna
