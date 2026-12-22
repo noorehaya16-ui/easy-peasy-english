@@ -339,3 +339,32 @@
 .stslot .stc{display:block;width:100%;max-width:50px;aspect-ratio:1;border-radius:50%;background:#fff;padding:3px;box-shadow:0 0 14px rgba(255,255,255,.55);overflow:hidden}.stslot .stc .stk-ch{width:100%;height:100%}
 .stk-big{width:150px;height:150px;margin:0 auto 6px}
 .epp-pop .stk-big{filter:drop-shadow(0 8px 12px rgba(90,40,110,.35))}
+
+/* my dashboard */
+.epp-glass .epp-chipbtn svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:720px){.epp-bento .d6{grid-column:span 6}}
+.dash .gh b .epp-ur{display:block;font-size:.95rem;line-height:1.7;font-weight:400;direction:rtl;text-align:left}
+.dash .epp-glasscard{min-width:0}
+.dtop{display:flex;gap:26px;align-items:center}.dtop .epp-ring{flex:none}.dtop .dt{flex:1;min-width:0}.dtop h2{font-size:2rem;margin:2px 0}.dtop .lv{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin:14px 0 6px}.dtop .lv span{color:rgba(255,255,255,.8);font-size:.88rem}
+.dkpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.dkpi .epp-glasscard{padding:16px 8px;text-align:center;border-radius:22px}.dkpi i svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.dkpi b{display:block;font:600 1.5rem/1.25 var(--f-head);white-space:nowrap}.dkpi span{font-size:.82rem;color:rgba(255,255,255,.85)}
+.dstack{display:grid;gap:16px;align-content:start}.dstack{grid-auto-rows:auto}
+.epp-glass .dseg{display:inline-flex;margin:0 0 10px}.epp-glass .dseg button{padding:8px 16px}
+.dchart{display:block;width:100%;height:auto}.dchart text{fill:rgba(255,255,255,.85);font:500 12px var(--f-body)}.dchart text.now{font-weight:700;fill:#fff}.dchart .gl{stroke:rgba(255,255,255,.18)}.dchart .br{fill:rgba(255,255,255,.62)}.dchart .br.hit{fill:#fff}.dchart .goal{stroke:#ffe38a;stroke-width:2;stroke-dasharray:6 5}.dchart .gt2{fill:#ffe38a;font-weight:600}.dchart .ht{fill:transparent;cursor:pointer}.dchart .ht:hover{fill:rgba(255,255,255,.08)}
+.dmon>*{display:grid;grid-template-columns:minmax(0,1.15fr) 1fr 48px;gap:12px;align-items:center;width:100%;padding:9px 0;border:0;border-top:1px solid rgba(255,255,255,.18);background:none;color:#fff;font:500 .95rem var(--f-body);text-align:left}.dmon>*:first-child{border-top:0}.dmon button{cursor:pointer}
+.dmon.slim>*{grid-template-columns:84px 1fr 34px;padding:5px 0;border:0}
+.dmon .a small{display:block;font-size:.8rem;font-weight:400;color:rgba(255,255,255,.8)}.dmon .b{height:12px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}.dmon .b i{display:block;height:100%;border-radius:99px;background:#fff}.dmon .c{text-align:right;font-variant-numeric:tabular-nums}.dmon .now .a{font-weight:700}
+.dcal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.dcal small{font-size:.78rem;color:rgba(255,255,255,.8)}.dcal button{aspect-ratio:1;max-height:46px;width:100%;border-radius:12px;border:1px solid transparent;background:rgba(255,255,255,.1);color:rgba(255,255,255,.85);font:500 .9rem var(--f-body);padding:0}.dcal button.on{background:#fff;color:var(--mag);font-weight:700;cursor:pointer}.dcal button.now{border:2px solid #ffe38a}
+.dash .wk .rb:disabled{opacity:.35;cursor:default}
+.dash .dmed{grid-template-columns:repeat(9,minmax(0,1fr))}
+.dash .epp-treecard .epp-tree{width:110px}
+@media(max-width:900px){.dash .dmed{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:719px){.dkpi{grid-template-columns:repeat(3,minmax(0,1fr))}.dkpi b{font-size:1.2rem}.dtop{flex-direction:column;text-align:center;gap:12px}.dtop .dt{width:100%}.dtop h2{font-size:1.6rem}.dash .epp-glasscard{padding:16px}.dkpi .epp-glasscard{padding:12px 4px}}
+.dchart text,.dchart .goal{pointer-events:none}
+.epp-glass .dseg{display:flex;max-width:340px}.epp-glass .dseg button{flex:1;white-space:nowrap;text-align:center;padding:9px 10px;font-size:.92rem}
+.epp-glass.epp-kids .dash .epp-medal.on{background:rgba(255,255,255,.24)}
+.dash .epp-radar{max-width:380px;width:100%}
+.dash .epp-treecard{justify-content:flex-start}.dash .epp-treecard p{margin:0}
+.dash .epp-heat{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px}.dash .epp-heat br{display:none}.dash .epp-heat i{width:auto;min-width:0;margin:0}
+@media(max-width:719px){.dash .epp-heat{grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}}
+.dgl{display:flex;align-items:center;gap:8px;margin:4px 0 0}.dgl i{width:26px;border-top:2px dashed #ffe38a}
+.epp-glass .epp-dock button.on .epp-ur{color:var(--mag)!important}

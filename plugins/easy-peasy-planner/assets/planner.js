@@ -147,7 +147,7 @@ function lockCard(what) {
   var wa = 'https://wa.me/' + C.wa + '?text=' + encodeURIComponent('Assalam o Alaikum, I would like the access code for the ' + (KIDS ? 'Kids' : 'Adults') + ' English Planner.');
   return slot('lock') + '<div class="epp-card epp-lock"><h3>This Part Is Locked</h3><p>' + esc(what || 'The rest of the planner') + ' opens with your access code. The first week is free to try, so you can see how the planner works.</p><div class="epp-row"><a class="epp-btn" href="' + wa + '" target="_blank" rel="noopener">Get Access Code On WhatsApp</a><button class="epp-btn alt" data-act="go" data-to="code">I Have A Code</button></div></div>';
 }
-var UIUR = { 'Review': 'دہرائی', 'Cards': 'کارڈ', 'Progress': 'پیش رفت', 'My Progress': 'میری پیش رفت', 'Smart Review': 'اسمارٹ دہرائی', 'Word Cards': 'لفظوں کے کارڈ', 'Home': 'ہوم', 'Today': 'آج', 'Words': 'الفاظ', 'Months': 'مہینے', 'More': 'مزید', 'My Words': 'میرے الفاظ', 'Goals': 'اہداف', 'My Goals': 'میرے اہداف', 'Library': 'لائبریری', 'My Voice': 'میری آواز', 'Where I Am Now': 'میں اس وقت کہاں ہوں', 'Word Baseline': 'الفاظ کا ابتدائی جائزہ', 'Vocabulary Baseline': 'الفاظ کا ابتدائی جائزہ', 'My Commitment': 'میرا عہد', 'My Promise': 'میرا وعدہ', 'Sticker Book': 'اسٹیکر بک', 'Parent Guide': 'والدین کے لیے رہنمائی', 'For Parents': 'والدین کے لیے', 'Access Code': 'رسائی کوڈ', 'My Certificate': 'میری سند', 'Certificate': 'سند', 'Adventures': 'مہینے', 'Journey Map': 'سفر کا نقشہ', 'My Details': 'میری معلومات', 'Help': 'مدد' };
+var UIUR = { 'Review': 'دہرائی', 'Cards': 'کارڈ', 'Progress': 'پیش رفت', 'Dashboard': 'ڈیش بورڈ', 'My Dashboard': 'میرا ڈیش بورڈ', 'My Progress': 'میری پیش رفت', 'Smart Review': 'اسمارٹ دہرائی', 'Word Cards': 'لفظوں کے کارڈ', 'Home': 'ہوم', 'Today': 'آج', 'Words': 'الفاظ', 'Months': 'مہینے', 'More': 'مزید', 'My Words': 'میرے الفاظ', 'Goals': 'اہداف', 'My Goals': 'میرے اہداف', 'Library': 'لائبریری', 'My Voice': 'میری آواز', 'Where I Am Now': 'میں اس وقت کہاں ہوں', 'Word Baseline': 'الفاظ کا ابتدائی جائزہ', 'Vocabulary Baseline': 'الفاظ کا ابتدائی جائزہ', 'My Commitment': 'میرا عہد', 'My Promise': 'میرا وعدہ', 'Sticker Book': 'اسٹیکر بک', 'Parent Guide': 'والدین کے لیے رہنمائی', 'For Parents': 'والدین کے لیے', 'Access Code': 'رسائی کوڈ', 'My Certificate': 'میری سند', 'Certificate': 'سند', 'Adventures': 'مہینے', 'Journey Map': 'سفر کا نقشہ', 'My Details': 'میری معلومات', 'Help': 'مدد' };
 function uiur(t) { return UIUR[t] ? '<span class="epp-ur epp-uiur">' + UIUR[t] + '</span>' : ''; }
 var COLW = { red: ['#ff6b6b', '#fff'], blue: ['#5aa9ff', '#fff'], green: ['#4cc38a', '#fff'], yellow: ['#ffd84d', '#4a3b00'], orange: ['#ffa54d', '#fff'], pink: ['#ff9ec4', '#fff'], black: ['#3a3a3a', '#fff'], white: ['#ffffff', '#4a2f55'], brown: ['#a9744f', '#fff'], purple: ['#a77bf0', '#fff'] };
 function wstyle(w) { var c = COLW[String(w).toLowerCase()]; return c ? ' style="background:' + c[0] + ';color:' + c[1] + (c[0] === '#ffffff' ? ';box-shadow:inset 0 0 0 2px #e6dcea' : '') + '"' : ''; }
@@ -544,11 +544,11 @@ function icon(n) { if (n === 'more') return '<svg viewBox="0 0 24 24"><circle cx
 function topbar() {
   var st = stats();
   return '<div class="epp-bar"><div class="epp-mark">EP</div><div class="epp-brand"><b>' + (KIDS ? 'Adventure Planner' : 'Easy Peasy Planner') + '</b><span>' + (KIDS ? 'Learn &amp; Have Fun' : 'Six Months To Fluency') + '</span></div>'
-    + '<button class="epp-chipbtn" data-act="go" data-to="progress" aria-label="Streak">' + icon('flame') + '<span>' + st.streak + '</span></button><button class="epp-chipbtn" data-act="gopen" aria-label="Guide">' + icon('guide') + '<span>Guide</span></button>' + ('' + '<button class="epp-chipbtn" data-act="thememenu" aria-label="Colour theme">' + icon('palette') + '<span>Theme</span></button>') + '</div>';
+    + '<button class="epp-chipbtn" data-act="go" data-to="dash" aria-label="Streak">' + icon('flame') + '<span>' + st.streak + '</span></button><button class="epp-chipbtn" data-act="gopen" aria-label="Guide">' + icon('guide') + '<span>Guide</span></button>' + ('' + '<button class="epp-chipbtn" data-act="thememenu" aria-label="Colour theme">' + icon('palette') + '<span>Theme</span></button>') + '</div>';
 }
 function dock(v) {
-  var items = [['home', 'Home', 'home'], ['day/' + stats().cur, 'Today', 'today'], ['review', KIDS ? 'Cards' : 'Review', 'review'], ['progress', 'Progress', 'progress'], ['more', 'More', 'more']];
-  return '<nav class="epp-dock" aria-label="Menu">' + items.map(function (i) { var on = i[0].split('/')[0] === v; var ur = UIUR[i[1]] || ''; return '<button class="' + (on ? 'on' : '') + '" data-act="go" data-to="' + i[0] + '">' + icon(i[2]) + '<span>' + i[1] + '</span>' + (ur ? '<small class="epp-ur">' + ur + '</small>' : '') + '</button>'; }).join('') + '</nav>';
+  var items = [['home', 'Home', 'home'], ['day/' + stats().cur, 'Today', 'today'], ['review', KIDS ? 'Cards' : 'Review', 'review'], ['dash', 'Dashboard', 'progress'], ['more', 'More', 'more']];
+  return '<nav class="epp-dock" aria-label="Menu">' + items.map(function (i) { var on = i[0].split('/')[0] === v || (i[0] === 'dash' && v === 'progress'); var ur = UIUR[i[1]] || ''; return '<button class="' + (on ? 'on' : '') + '" data-act="go" data-to="' + i[0] + '">' + icon(i[2]) + '<span>' + i[1] + '</span>' + (ur ? '<small class="epp-ur">' + ur + '</small>' : '') + '</button>'; }).join('') + '</nav>';
 }
 function fab() { return '<button class="epp-fab' + (S.tour && S.tour.seen ? '' : ' pulse') + '" data-act="gopen" aria-label="Ask Peasy">' + (window.EPPChars ? window.EPPChars.svg('peasy', 'happy') : '') + '</button>'; }
 
@@ -762,6 +762,65 @@ V.progress = function () {
   return h;
 };
 
+/* ---------- my dashboard: every graph on one page ---------- */
+var DASH = { cal: 0, rng: 'days' };
+var DUR = { 'Whole Journey': 'پورا سفر', 'Practice Graph': 'مشق کا گراف', 'Month By Month': 'ہر مہینے کی پیش رفت', 'Practice Calendar': 'مشق کا کیلنڈر', 'Skill Balance': 'مہارتوں کا توازن', 'My Skills': 'میری مہارتیں', 'How I Felt': 'مجھے کیسا لگا', 'Word Strength': 'الفاظ کتنے پکے ہیں', 'My Books': 'میری کتابیں', 'My Medals': 'میرے تمغے', 'Journey Map': 'سفر کا نقشہ', 'My Growth Tree': 'میرا درخت' };
+function dTile(cls, ic, title, chip, body) { return '<div class="epp-glasscard ' + cls + '"><div class="gh"><i>' + icon(ic) + '</i><b>' + esc(title) + (DUR[title] ? '<span class="epp-ur">' + DUR[title] + '</span>' : '') + '</b>' + (chip ? '<span class="chip">' + chip + '</span>' : '') + '</div>' + body + '</div>'; }
+function byDate() { var o = {}; Object.keys(S.days).forEach(function (k) { var d = S.days[k]; if (d.done && d.dt) { var x = o[d.dt] = o[d.dt] || { m: 0, n: 0, day: +k }; x.m += +d.mins || 0; x.n++; } }); return o; }
+function hm(m) { return m < 60 ? m + ' min' : Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + (m % 60) + 'm' : ''); }
+function dashSeries() {
+  var o = byDate(), out = [], i, j, t = today();
+  if (DASH.rng === 'days') { for (i = 13; i >= 0; i--) { var iso = addDays(t, -i), x = new Date(iso + 'T00:00:00'); out.push({ l: String(x.getDate()), full: fmt(iso), m: o[iso] ? o[iso].m : 0 }); } }
+  else for (i = 7; i >= 0; i--) { var end = addDays(t, -i * 7), sum = 0; for (j = 0; j < 7; j++) { var q = o[addDays(end, -j)]; if (q) sum += q.m; } out.push({ l: i ? '-' + i : 'Now', full: fmt(addDays(end, -6)) + ' to ' + fmt(end), m: sum }); }
+  return out;
+}
+function dashChart() {
+  var s = dashSeries(), wk = DASH.rng === 'weeks', goal = goalMins() * (wk ? 7 : 1), W = window.innerWidth < 720 ? 360 : 640, H = 230, L = W < 400 ? 30 : 40, R = W < 400 ? 4 : 14, T = 16, B = 30, top = Math.max.apply(null, s.map(function (p) { return p.m; }).concat([goal])) * 1.15, stepv = top > 400 ? 120 : top > 160 ? 60 : top > 80 ? 30 : top > 40 ? 15 : 5, mx = Math.ceil(top / stepv) * stepv, bw = (W - L - R) / s.length, g = '', i, tot = 0, act = 0;
+  function y(v) { return T + (H - T - B) * (1 - v / mx); }
+  for (i = 0; i <= mx; i += stepv) g += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(i) + '" y2="' + y(i) + '"/><text x="' + (L - 8) + '" y="' + (y(i) + 4) + '" text-anchor="end">' + i + '</text>';
+  s.forEach(function (p, k) { tot += p.m; if (p.m) act++; var x = L + k * bw, w = Math.min(34, bw * 0.62), h = p.m ? Math.max(3, y(0) - y(p.m)) : 0;
+    g += (h ? '<rect class="br' + (p.m >= goal ? ' hit' : '') + '" x="' + (x + (bw - w) / 2) + '" y="' + (y(0) - h) + '" width="' + w + '" height="' + h + '" rx="' + Math.min(6, h / 2) + '"/>' : '') + '<text x="' + (x + bw / 2) + '" y="' + (H - 9) + '" text-anchor="middle"' + (k === s.length - 1 ? ' class="now"' : '') + '>' + p.l + '</text><rect class="ht" data-act="dashpt" data-v="' + esc(p.full + ': ' + hm(p.m)) + '" x="' + x + '" y="' + T + '" width="' + bw + '" height="' + (H - T) + '"><title>' + esc(p.full + ': ' + hm(p.m)) + '</title></rect>'; });
+  g += '<line class="goal" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(goal) + '" y2="' + y(goal) + '"/>';
+  return '<div class="epp-seg dseg"><button type="button" class="' + (wk ? '' : 'on') + '" data-act="dashrng" data-v="days">Last 14 Days</button><button type="button" class="' + (wk ? 'on' : '') + '" data-act="dashrng" data-v="weeks">Last 8 Weeks</button></div><svg class="dchart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Minutes practised">' + g + '</svg><p class="epp-muted" id="dash-pt">' + (tot ? hm(tot) + ' on ' + act + (wk ? ' active weeks' : ' active days') + '. Tap a bar to see it.' : 'Finish a day and its minutes appear here.') + '</p><p class="epp-muted dgl"><i></i>Goal: ' + hm(goal) + (wk ? ' a week' : ' a day') + '</p>';
+}
+function dashMonths() {
+  var h = '<div class="dmon">', u, i, c, cur = unitOf(stats().cur);
+  for (u = 1; u <= NU; u++) { c = 0; for (i = 1; i <= UD; i++) if (S.days[gnum(u, i)] && S.days[gnum(u, i)].done) c++; h += '<button data-act="go" data-to="unit/' + u + '"' + (u === cur ? ' class="now"' : '') + '><span class="a">' + esc(M.unit_word) + ' ' + u + '<small>' + esc(M.unit_names[u - 1]) + '</small></span><span class="b"><i style="width:' + (c / UD * 100) + '%"></i></span><span class="c">' + c + '/' + UD + '</span></button>'; }
+  return h + '</div>';
+}
+function dashCal() {
+  var t = new Date(today() + 'T00:00:00'), f = new Date(t.getFullYear(), t.getMonth() + DASH.cal, 1), o = byDate(), n = new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate(), pad = (f.getDay() + 6) % 7, h = '', i, cnt = 0;
+  for (i = 0; i < 7; i++) h += '<small>' + DOW[i].charAt(0) + '</small>'; for (i = 0; i < pad; i++) h += '<span></span>';
+  for (i = 1; i <= n; i++) { var iso = isoDate(new Date(f.getFullYear(), f.getMonth(), i)), d = o[iso]; if (d) cnt++; h += '<button class="' + (d ? 'on' : '') + (iso === today() ? ' now' : '') + '" ' + (d ? 'data-act="go" data-to="day/' + d.day + '" title="' + hm(d.m) + '"' : 'disabled') + '>' + i + '</button>'; }
+  return { n: cnt, h: '<div class="wk"><button class="rb" data-act="dashcal" data-v="-1" aria-label="Previous month">&lsaquo;</button><b>' + f.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) + '</b><button class="rb" data-act="dashcal" data-v="1" aria-label="Next month"' + (DASH.cal >= 0 ? ' disabled' : '') + '>&rsaquo;</button></div><div class="dcal">' + h + '</div>' };
+}
+function dashRows(rows) { var mx = Math.max.apply(null, rows.map(function (r) { return r[1]; }).concat([1])); return '<div class="dmon slim">' + rows.map(function (r) { return '<div><span class="a">' + r[0] + '</span><span class="b"><i style="width:' + (r[1] / mx * 100) + '%"></i></span><span class="c">' + r[1] + '</span></div>'; }).join('') + '</div>'; }
+function dashPace(st) {
+  if (st.complete) return 'You finished every day. Well done!'; var o = byDate(), c = 0, i; for (i = 0; i < 14; i++) { var d = o[addDays(today(), -i)]; if (d) c += d.n; }
+  if (c < 3) return 'Finish a few more days to see your finish date.'; return 'If you keep your pace of the last 14 days, you finish around ' + fmt(addDays(today(), Math.ceil((TOTAL - st.done) / (c / 14)))) + '.';
+}
+V.dash = function () {
+  var st = stats(), x = xpInfo(), ms = medals(), got = ms.filter(function (m) { return m[2]; }).length, bk = KIDS ? [] : books(), bd = bk.filter(function (b) { return b.status === 'done'; }).length, rv = 0, k, h, cal = dashCal(), stg = treeStage();
+  for (k in S.revlog || {}) rv += S.revlog[k];
+  h = head('My Dashboard', 'home', 'All your progress on one page') + '<div class="epp-bento dash">';
+  h += '<div class="epp-glasscard d12 dtop">' + ring(st.done / TOTAL, Math.round(st.done / TOTAL * 100) + '%', 'Complete') + '<div class="dt"><p class="epp-mono">Whole Journey</p><h2>' + st.done + ' Of ' + TOTAL + ' Days</h2><p class="epp-muted">' + dashPace(st) + '</p><p class="lv"><b>Level ' + x.L + ' &middot; ' + esc(x.name) + '</b><span>' + x.to + ' XP to the next level</span></p><div class="cbar"><i style="width:' + Math.round(x.pct * 100) + '%"></i></div></div></div>';
+  var kp = [['flame', st.streak, 'Day Streak'], ['goals', bestStreak(), 'Best Streak'], ['timer', hm(st.mins), 'Practised']].concat(KIDS ? [['stickers', st.done, 'Stickers']] : [['words', st.words, 'Words Saved']]).concat([['review', rv, 'Cards Reviewed']]).concat(KIDS ? [['cert', got, 'Medals']] : [['lib', bd, 'Books Finished']]);
+  h += '<div class="d12 dkpi">' + kp.map(function (q) { return '<div class="epp-glasscard"><i>' + icon(q[0]) + '</i><b>' + q[1] + '</b><span>' + q[2] + '</span></div>'; }).join('') + '</div>';
+  h += dTile('d12', 'progress', 'Practice Graph', 'Minutes', '<div id="dash-ch">' + dashChart() + '</div>');
+  h += dTile('d6', 'units', 'Month By Month', '', dashMonths()) + dTile('d6', 'today', 'Practice Calendar', cal.n + (cal.n === 1 ? ' Day' : ' Days'), cal.h);
+  h += dTile('d6', 'assess', KIDS ? 'My Skills' : 'Skill Balance', '', radar());
+  var md = [0, 0, 0, 0, 0], mc = 0; doneList().forEach(function (n) { var v = +S.days[n].mood; if (v >= 1 && v <= 5) { md[v - 1]++; mc++; } });
+  var bx = [0, 0, 0, 0, 0], rc = 0; for (k in S.rev || {}) { bx[Math.min(4, S.rev[k].box || 0)]++; rc++; }
+  h += '<div class="d6 dstack">' + dTile('', 'words', 'Word Strength', rc + ' Cards', rc ? dashRows([['New', bx[0]], ['Learning', bx[1]], ['Growing', bx[2]], ['Strong', bx[3]], ['Mastered', bx[4]]]) : '<p class="epp-muted">Play your word cards. The words you remember move from New to Mastered.</p><button class="pill" data-act="go" data-to="review">' + (KIDS ? 'Word Cards' : 'Smart Review') + '</button>');
+  h += dTile('', 'pledge', 'How I Felt', mc ? 'Average ' + st.mood : '', mc ? dashRows([['Great', md[4]], ['Good', md[3]], ['Okay', md[2]], ['Tricky', md[1]], ['Hard', md[0]]]) : '<p class="epp-muted">Mark how you felt on each day page and it shows here.</p>') + '</div>';
+  h += dTile('d12', 'cert', 'My Medals', got + ' Of ' + ms.length, '<div class="epp-medals dmed">' + ms.map(function (m) { return '<div class="epp-medal ' + (m[2] ? 'on' : '') + '">' + medalSvg(m[2]) + '<b>' + esc(m[0]) + '</b>' + esc(m[1]) + '</div>'; }).join('') + '</div>');
+  if (!KIDS) { var rd = bk.filter(function (b) { return b.status === 'reading'; }).slice(0, 4); h += dTile('d6', 'lib', 'My Books', bd + ' Of ' + goalBooks(), (rd.length ? '<div class="dmon">' + rd.map(function (b) { var p = b.pages ? Math.min(1, (+b.page || 0) / b.pages) : 0; return '<div><span class="a">' + esc(b.title) + '</span><span class="b"><i style="width:' + p * 100 + '%"></i></span><span class="c">' + Math.round(p * 100) + '%</span></div>'; }).join('') + '</div>' : '<p class="epp-muted">No book on the go right now.</p>') + '<button class="pill" data-act="go" data-to="shelf">My Bookshelf</button>'); }
+  h += dTile(KIDS ? 'd12' : 'd6', 'stickers', 'My Growth Tree', TREE_NAMES[stg], '<div class="epp-treecard">' + treeSvg(stg) + '<p class="epp-muted">' + (stg < 6 ? Math.max(1, Math.ceil((stg + 1) * TOTAL / 7) - st.done) + ' more finished days and it grows again.' : 'Your tree is fully grown. What a journey!') + '</p></div>');
+  var hm2 = heat().replace('<div class="epp-card"><h3>Journey Map</h3>', '').replace(/<\/div>$/, '');
+  h += dTile('d12', 'units', 'Journey Map', st.done + ' Of ' + TOTAL, hm2) + '</div>';
+  return h + '<div class="epp-row"><button class="epp-btn" data-act="go" data-to="progress">Share Or Email My Report</button><button class="epp-btn alt" data-act="print">Print Dashboard</button></div>';
+};
+
 /* ---------- share card ---------- */
 function shDraw(cv, k, cb) {
   if (!cv) return; var ctx = cv.getContext('2d'), W = 1080 * k, H = 1350 * k, st = stats(), x = xpInfo();
@@ -886,7 +945,7 @@ function medalWeek() {
   var ws = weekStart(0), have = {}; Object.keys(S.days).forEach(function (k) { var d = S.days[k]; if (d.done && d.dt) have[d.dt] = 1; });
   var cells = '', cnt = 0, i; for (i = 0; i < 7; i++) { var x = new Date(ws); x.setDate(ws.getDate() + i); var iso = isoDate(x), on = !!have[iso]; if (on) cnt++; cells += '<div class="md ' + (on ? 'on' : '') + (iso === today() ? ' now' : '') + '"><i>' + (on ? '<svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>' : '') + '</i><span>' + DOW[i].charAt(0) + '</span></div>'; }
   var ts = todayState();
-  return '<div class="epp-glasscard t-medals"><div class="gh"><i>' + icon('flame') + '</i><b>Medals This Week</b><span class="chip">' + cnt + ' Of 7</span></div><div class="mds">' + cells + '</div><p class="epp-muted">Next up: ' + (ts.done ? 'Come back tomorrow for another medal' : 'Finish today\'s page') + '</p><button class="lnk" data-act="go" data-to="progress">My Medals &rsaquo;</button></div>';
+  return '<div class="epp-glasscard t-medals"><div class="gh"><i>' + icon('flame') + '</i><b>Medals This Week</b><span class="chip">' + cnt + ' Of 7</span></div><div class="mds">' + cells + '</div><p class="epp-muted">Next up: ' + (ts.done ? 'Come back tomorrow for another medal' : 'Finish today\'s page') + '</p><button class="lnk" data-act="go" data-to="dash">My Medals &rsaquo;</button></div>';
 }
 
 function skillTile() { return '<div class="epp-glasscard t-wheel"><div class="gh"><i>' + icon('progress') + '</i><b>Skill Wheel</b><span class="chip">Open</span></div><div data-act="go" data-to="progress" style="cursor:pointer">' + radar() + '</div></div>'; }
@@ -907,7 +966,7 @@ function sceneTile(st) {
 }
 function heroTile(st) {
   var x = xpInfo(), c = KIDS ? SAY.home : coach();
-  return '<div class="epp-glasscard t-hero"><div class="hl"><p class="epp-mono">Your Journey</p><h2>' + (st.complete ? 'All Done' : (TOTAL - st.done) + ' Days To Go') + '</h2><p class="epp-muted">' + st.done + ' of ' + TOTAL + ' days finished</p><div class="pills"><span class="pill2">' + icon('flame') + ' ' + st.streak + ' Day Streak</span><span class="pill2">Level ' + x.L + ' &middot; ' + esc(x.name) + '</span></div></div>' + ring(st.done / TOTAL, st.done + '/' + TOTAL, 'Days Done')
+  return '<div class="epp-glasscard t-hero"><div class="hl"><p class="epp-mono">Your Journey</p><h2>' + (st.complete ? 'All Done' : (TOTAL - st.done) + ' Days To Go') + '</h2><p class="epp-muted">' + st.done + ' of ' + TOTAL + ' days finished</p><div class="pills"><span class="pill2">' + icon('flame') + ' ' + st.streak + ' Day Streak</span><span class="pill2">Level ' + x.L + ' &middot; ' + esc(x.name) + '</span></div><button class="pill" data-act="go" data-to="dash">Open My Dashboard</button></div>' + ring(st.done / TOTAL, st.done + '/' + TOTAL, 'Days Done')
     + '<div class="epp-coach2" data-act="coachsay"><div class="cc">' + (window.EPPChars ? window.EPPChars.svg('peasy', c[2]) : '') + '</div><div><b>' + esc(c[0]) + '</b><span class="epp-ur">' + esc(c[1]) + '</span></div></div></div>';
 }
 function kidsCheck(ts) {
@@ -949,7 +1008,7 @@ V.week = function () {
 };
 
 function sidebar(v) {
-  var it = KIDS ? [['home', 'Today', 'today'], ['units', M.unit_word + 's', 'units'], ['review', 'Word Cards', 'review'], ['progress', 'Progress', 'progress'], ['words', 'My Words', 'words'], ['stickers', 'Sticker Book', 'stickers'], ['pledge', 'My Promise', 'pledge'], ['voice', 'My Voice', 'voice']].concat(S.profile.track === 'pre' ? [['pguide', 'Parent Guide', 'guide']] : []).concat([['more', 'For Parents', 'assess']]) : [['home', 'Today', 'today'], ['week', 'My Week', 'units'], ['review', 'Review', 'review'], ['progress', 'Progress', 'progress'], ['units', M.unit_word + 's', 'units'], ['words', 'Words', 'words'], ['goals', 'Goals', 'goals'], ['notes', 'Notes', 'notes'], ['lib', 'Library', 'lib'], ['shelf', 'Bookshelf', 'words'], ['reset', 'Sunday Reset', 'goals'], ['more', 'Me', 'assess']];
+  var it = KIDS ? [['home', 'Today', 'today'], ['dash', 'Dashboard', 'units'], ['units', M.unit_word + 's', 'units'], ['review', 'Word Cards', 'review'], ['progress', 'Progress', 'progress'], ['words', 'My Words', 'words'], ['stickers', 'Sticker Book', 'stickers'], ['pledge', 'My Promise', 'pledge'], ['voice', 'My Voice', 'voice']].concat(S.profile.track === 'pre' ? [['pguide', 'Parent Guide', 'guide']] : []).concat([['more', 'For Parents', 'assess']]) : [['home', 'Today', 'today'], ['dash', 'Dashboard', 'units'], ['week', 'My Week', 'units'], ['review', 'Review', 'review'], ['progress', 'Progress', 'progress'], ['units', M.unit_word + 's', 'units'], ['words', 'Words', 'words'], ['goals', 'Goals', 'goals'], ['notes', 'Notes', 'notes'], ['lib', 'Library', 'lib'], ['shelf', 'Bookshelf', 'words'], ['reset', 'Sunday Reset', 'goals'], ['more', 'Me', 'assess']];
   return '<aside class="epp-side"><div class="sb"><div class="epp-mark">EP</div><div><b>' + (KIDS ? 'Adventure' : 'Easy Peasy') + '</b><span>Planner</span></div></div>' + it.map(function (i) { return '<button class="' + (i[0] === v ? 'on' : '') + '" data-act="go" data-to="' + i[0] + '"><i>' + icon(i[2]) + '</i>' + esc(i[1]) + '</button>'; }).join('') + '<button class="sbg" data-act="gopen"><i>' + icon('guide') + '</i>Ask Peasy</button></aside>';
 }
 
@@ -1168,6 +1227,9 @@ root.addEventListener('click', function (e) {
   if (a.indexOf('bk') === 0) return bkAct(a, b, e);
   if (a === 'shelfwood') { S.profile.shelf = b.dataset.v; save(); applyTheme(); $$('[data-act=shelfwood]').forEach(function (x) { x.classList.toggle('on', x === b); }); return; }
   if (a === 'thememenu') { var op = $('.epp-themepop'); if (op) return op.remove(); var pd = document.createElement('div'); pd.className = 'epp-themepop'; pd.innerHTML = '<p class="epp-mono">Colour Theme</p>' + themeSwatches() + (KIDS ? '' : '<p class="epp-mono" style="margin-top:10px">Shelf Wood</p>' + shelfChips()); b.closest('.epp-bar').appendChild(pd); return; }
+  if (a === 'dashrng') { DASH.rng = b.dataset.v; $('#dash-ch').innerHTML = dashChart(); return; }
+  if (a === 'dashpt') { $('#dash-pt').textContent = b.dataset.v; return; }
+  if (a === 'dashcal') { DASH.cal = Math.min(0, DASH.cal + (+b.dataset.v)); return reroute(); }
   if (a === 'wkprev') { WEEKOFF--; return route(); }
   if (a === 'wknext') { WEEKOFF++; return route(); }
   if (a === 'gopen') return guideOpen();
