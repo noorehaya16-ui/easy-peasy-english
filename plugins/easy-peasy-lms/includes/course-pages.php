@@ -1,0 +1,95 @@
+<?php
+/**
+ * Course content pages for parents: Pre A1, A1 and A2, each with its own address.
+ * Peasy (the 3D guide) stands at the side and explains every part, with Roman Urdu captions.
+ *
+ * The pages are normal WordPress pages (so they can go in the menu, or be set to draft to hide them),
+ * but they are shown full screen with their own design, without the theme.
+ * The HTML in data/course/ and the files in assets/course/ are made by content/course-page/build.py.
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+function epe_course_page_list() {
+	return array(
+		'pre-a1' => array( 'Pre A1 Course', 'pre-a1-course', 'Pre A1 English And Phonics Course For Ages 3 To 5', 'See the full 12-week Pre A1 course content for ages 3 to 5: phonics, first words and speaking, week by week, in live online classes.' ),
+		'a1'     => array( 'A1 Course', 'a1-course', 'A1 English Course For Ages 6 To 9', 'See the full 2-month A1 course content for ages 6 to 9: speaking, reading, writing and grammar, week by week, in live online classes.' ),
+		'a2'     => array( 'A2 Course', 'a2-course', 'A2 English Fluency Course For Ages 10 To 13', 'See the full 8-week A2 course content for ages 10 to 13: fluency, tenses, creative writing and speeches, week by week, in live online classes.' ),
+	);
+}
+
+/** Makes the three pages once. A page the owner deletes for good is not made again. */
+function epe_create_course_pages() {
+	$ids = (array) get_option( 'epe_course_pages', array() );
+	foreach ( epe_course_page_list() as $key => $p ) {
+		if ( ! empty( $ids[ $key ] ) ) continue;
+		$code = '[epe_course level="' . $key . '"]';
+		$old  = get_page_by_path( $p[1] );
+		if ( $old && false !== strpos( $old->post_content, $code ) ) {
+			$ids[ $key ] = (int) $old->ID;
+			continue;
+		}
+		$id = wp_insert_post( array( 'post_title' => $p[0], 'post_name' => $p[1], 'post_content' => $code, 'post_status' => 'publish', 'post_type' => 'page', 'comment_status' => 'closed' ) );
+		if ( $id && ! is_wp_error( $id ) ) $ids[ $key ] = (int) $id;
+	}
+	update_option( 'epe_course_pages', $ids );
+}
+
+/** Address of a course page, or '' when it is not published. */
+function epe_course_url( $key ) {
+	$ids = (array) get_option( 'epe_course_pages', array() );
+	$id  = isset( $ids[ $key ] ) ? (int) $ids[ $key ] : 0;
+	return $id && 'publish' === get_post_status( $id ) ? (string) get_permalink( $id ) : '';
+}
+
+/** The whole page as HTML, or '' for an unknown level. */
+function epe_course_html( $key ) {
+	$list = epe_course_page_list();
+	$file = EPE_DIR . 'data/course/' . $key . '.php';
+	if ( ! isset( $list[ $key ] ) || ! is_readable( $file ) ) return '';
+	ob_start();
+	include $file;
+	$html  = (string) ob_get_clean();
+	$login = (int) get_option( 'epe_page_login' );
+	$home  = home_url( '/' );
+	$other = function ( $k ) use ( $home ) { $u = epe_course_url( $k ); return esc_url( $u ? $u : $home ); };
+	$title = $list[ $key ][2] . ' | Easy Peasy English';
+	$self  = epe_course_url( $key );
+	$pic   = EPE_URL . 'assets/course/posters/' . ( 'pre-a1' === $key ? 'pre' : $key ) . '-01.webp';
+	$meta  = '<title>' . esc_html( $title ) . '</title>' . "\n"
+		. '<meta name="description" content="' . esc_attr( $list[ $key ][3] ) . '">' . "\n"
+		. ( $self ? '<link rel="canonical" href="' . esc_url( $self ) . '">' . "\n" : '' )
+		. '<meta property="og:title" content="' . esc_attr( $title ) . '"><meta property="og:description" content="' . esc_attr( $list[ $key ][3] ) . '"><meta property="og:type" content="website"><meta property="og:image" content="' . esc_url( $pic ) . '">' . "\n"
+		. ( function_exists( 'get_site_icon_url' ) && get_site_icon_url( 192 ) ? '<link rel="icon" href="' . esc_url( get_site_icon_url( 192 ) ) . '">' . "\n" : '' );
+	return ltrim( strtr( $html, array(
+		'%%META%%'   => $meta,
+		'%%A%%'      => esc_url( EPE_URL . 'assets/course/' ),
+		'%%HOME%%'   => esc_url( $home ),
+		'%%ENROLL%%' => esc_url( home_url( '/enroll/' ) ),
+		'%%LOGIN%%'  => esc_url( $login ? get_permalink( $login ) : home_url( '/lms-login/' ) ),
+		'%%PRE%%'    => $other( 'pre-a1' ),
+		'%%A1%%'     => $other( 'a1' ),
+		'%%A2%%'     => $other( 'a2' ),
+	) ) );
+}
+
+/** Show a course page full screen, without the theme. */
+add_action( 'template_redirect', function () {
+	if ( ! is_page() || is_feed() || post_password_required() ) return;
+	$key = array_search( (int) get_queried_object_id(), array_map( 'intval', (array) get_option( 'epe_course_pages', array() ) ), true );
+	if ( false === $key ) return;
+	if ( isset( $_GET['elementor-preview'] ) ) return;
+	$html = epe_course_html( $key );
+	if ( '' === $html ) return;
+	epe_no_optimise_now(); // optimisers would delay the script that draws the page
+	header( 'Content-Type: text/html; charset=utf-8' );
+	echo $html; // phpcs:ignore -- our own template, tokens escaped above
+	exit;
+}, 5 );
+
+/** If the shortcode is put inside another page: a button that opens the course page. */
+add_shortcode( 'epe_course', function ( $atts ) {
+	$key  = is_array( $atts ) && isset( $atts['level'] ) ? sanitize_key( $atts['level'] ) : '';
+	$list = epe_course_page_list();
+	$url  = isset( $list[ $key ] ) ? epe_course_url( $key ) : '';
+	return $url ? '<p><a href="' . esc_url( $url ) . '">' . esc_html( 'See The ' . $list[ $key ][0] ) . '</a></p>' : '';
+} );

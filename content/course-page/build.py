@@ -1,6 +1,8 @@
-"""Builds one self-contained page per level: pre-a1.html, a1.html, a2.html.
-python3 build.py            links between the pages are relative (for the website)
-LINKS='{"pre":"https://...",...}' python3 build.py <outdir>   absolute links"""
+"""Builds the course page of each level from level.html + levels.js + script.js (Peasy's words) + guide.js.
+python3 build.py            pre-a1.html, a1.html, a2.html: one self-contained file each
+python3 build.py plugin     the same pages for the LMS plugin (data/course/*.php, assets/course/*)
+LINKS='{"pre":"https://...",...}' python3 build.py <outdir>   self-contained, links to other addresses
+Voice: put voice/<pre|a1|a2>/<line id>.mp3 here (line ids: script.js) and Peasy speaks that line."""
 import base64,glob,io,json,os,re,subprocess,sys,tempfile,urllib.parse
 from PIL import Image
 H=os.path.dirname(os.path.abspath(__file__));O=H+'/../course-outlines';OUT=sys.argv[1] if len(sys.argv)>1 else H
@@ -35,18 +37,46 @@ P={
 CL='<svg class="cl" style="--y:%s;--w:%dpx;--t:%ds;--d:-%ds" viewBox="0 0 100 50" aria-hidden="true"><path fill="currentColor" d="M22 48a17 17 0 0 1 0-33 24 24 0 0 1 45-3 18 18 0 0 1 12 36z"/></svg>'
 TW='<svg class="tw" style="left:%d%%;top:%d%%;width:%dpx;--d:-%.1fs" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.6 7.400L22 12l-7.400 2.600L12 22l-2.600-7.400L2 12l7.400-2.600z"/></svg>'
 SKY=lambda k:''.join(CL%x for x in [('12%',150,60,8),('30%',100,80,50),('52%',120,70,30)]) if k!='a2' else ''.join(TW%x for x in [(46,16,30,0),(94,58,34,.8),(3,20,20,1.4),(40,66,24,.4),(60,10,18,1.9)])
+PL=len(sys.argv)>1 and sys.argv[1]=='plugin';LMS=H+'/../../plugins/easy-peasy-lms';AS=LMS+'/assets/course'
+mz=open(H+'/../../plugins/easy-peasy-mascot/assets/peasy.js').read()
+MODEL=mz[mz.index('const peasy=new THREE.Group()'):mz.index('// letter blocks around the stage')]
+GUIDE=open(H+'/guide.js').read().replace('/*MODEL*/',MODEL);SCRIPT=open(H+'/script.js').read()
 T=open(H+'/level.html').read();LV=open(H+'/levels.js').read();d=tempfile.mkdtemp()
 ps=[subprocess.Popen(['pdftoppm','-r','130','-png',f'{O}/COURSE_OUTLINE_{p["pdf"]}_YEARS_INTERNATIONAL.pdf',f'{d}/{k}']) for k,p in P.items()];[p.wait() for p in ps]
-logo=uri(Image.open(O+'/src/logo.png').convert('RGBA').resize((360,110)),90)
+def save(name,b):
+    os.makedirs(os.path.dirname(f'{AS}/{name}'),exist_ok=True);open(f'{AS}/{name}','wb').write(b);return '%%A%%'+name
+def emit(name,b,mime): return save(name,b) if PL else f'data:{mime};base64,'+base64.b64encode(b).decode()
+def webp(im,q):
+    b=io.BytesIO();im.save(b,'WEBP',quality=q,method=5);return b.getvalue()
+rd=lambda f:open(f,'rb').read()
+art=lambda n:emit(f'art/{n}.webp',rd(f'{H}/art/{n}.webp'),'image/webp')
+logo=emit('logo.webp',webp(Image.open(O+'/src/logo.png').convert('RGBA').resize((360,110)),90),'image/webp')
+FT=H+'/fonts/baloo-2-latin-%d.woff2'
+if PL:
+    for w in (500,600,700,800): save(f'baloo-{w}.woff2',rd(FT%w))
+    save('three.min.js',rd(H+'/../../plugins/easy-peasy-mascot/assets/three.min.js'));save('three-LICENSE.txt',rd(H+'/../../plugins/easy-peasy-mascot/assets/three-LICENSE.txt'))
+    HEAD='%%META%%<style>'+''.join(f'@font-face{{font-family:"Baloo 2";font-weight:{w};font-display:swap;src:url(%%A%%baloo-{w}.woff2)}}' for w in (500,600,700,800))+'</style>'
+    LINK={'pre':'%%PRE%%','a1':'%%A1%%','a2':'%%A2%%'}
+else: HEAD='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">'
 for k,p in P.items():
     R={'pre':842,'a1':842,'a2':867}[k];imgs=[]
-    for f in sorted(glob.glob(f'{d}/{k}-*.png')):
-        i=Image.open(f).convert('RGB');imgs.append(uri(i.crop(tuple(int(v*i.width/952) for v in (131,131,R,1137)))))
+    for n,f in enumerate(sorted(glob.glob(f'{d}/{k}-*.png')),1):
+        i=Image.open(f).convert('RGB');imgs.append(emit(f'posters/{k}-{n:02d}.webp',webp(i.crop(tuple(int(v*i.width/952) for v in (131,131,R,1137))),74),'image/webp'))
+    voice={os.path.basename(f)[:-4]:emit(f'voice/{k}/{os.path.basename(f)}',rd(f),'audio/mpeg') for f in glob.glob(f'{H}/voice/{k}/*.mp3')}
     v={x:p[x] for x in ('name','age','title','h1','lead','gt','gp')}
-    v.update(lv=k,sky=SKY(k),tb='p' if k=='a1' else 'y',logo=logo,levels=LV,scene=p['scene'](),mum=art('mum'),simg=art(p['simg']),eimg=art(p['eimg']),gimg=art(p['gimg']),imgs=json.dumps(imgs),cols=json.dumps(p['cols']),game=json.dumps(p['game']),faq=json.dumps(p['faq']),
+    v.update(lv=k,tb='p' if k=='a1' else 'y',sky=SKY(k),logo=logo,head=HEAD,script=SCRIPT,guide=f'window.EPE_VOICE={json.dumps(voice)};\n'+GUIDE,peasy=art('peasy'),
+     three='%%A%%three.min.js' if PL else 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+     home='%%HOME%%' if PL else 'https://easypeasyeng.net/',enroll='%%ENROLL%%' if PL else 'https://easypeasyeng.net/enroll/',login='%%LOGIN%%' if PL else 'https://easypeasyeng.net/lms-login/',
+     levels=LV,scene=p['scene'](),mum=art('mum'),simg=art(p['simg']),eimg=art(p['eimg']),gimg=art(p['gimg']),imgs=json.dumps(imgs),cols=json.dumps(p['cols']),game=json.dumps(p['game']),faq=json.dumps(p['faq']),
      pics=json.dumps({n:art(n) for n in ('cat','dog','ball','lion','kite')} if k=='pre' else {}),wa='https://wa.me/923162138218?text='+urllib.parse.quote(f'Assalam o Alaikum! I want to book a trial class for the {p["name"]} course ({p["age"]}).'),
      nav=''.join(f'<a href="{LINK[x]}"{" aria-current=page" if x==k else ""}>{P[x]["name"]}</a>' for x in P),
-     desc=f'{p["title"]} page for parents of an online English school. Tap a week to see words, skills and the illustrated poster, let the child play a three-question mini game, and see what the learning portal gives parents and students. Bright, chunky, cartoon style. Also called syllabus, curriculum or course content page.')
+     desc=f'{p["title"]} page for parents of an online English school. Tap a week to see words, skills and the illustrated poster, play a three-question mini game, and see what the learning portal gives parents and students. A pink 3D guide called Peasy stands at the side and explains each part with Roman Urdu captions. Bright glass buttons, cartoon style. Also called syllabus or curriculum page.')
     t=T
     for a,b in v.items(): t=t.replace('{{'+a+'}}',b)
-    assert not re.search(r'\{\{\w+\}\}',t);open(f'{OUT}/{FILE[k]}','w').write(t);print(k,len(t)//1024,'KB')
+    assert not re.search(r'\{\{\w+\}\}',t)
+    if PL:
+        t=re.sub(r'<title>.*?</title>\n<meta name="claude:search"[^>]*>\n','',t).replace('<script>{','<script data-no-optimize="1" data-no-defer="1" data-cfasync="false">{')
+        assert '<?' not in t and '<title>' not in t
+        os.makedirs(LMS+'/data/course',exist_ok=True);open(f'{LMS}/data/course/{FILE[k][:-5]}.php','w').write("<?php if ( ! defined( 'ABSPATH' ) ) exit; // Made by content/course-page/build.py ?>\n"+t)
+    else: open(f'{OUT}/{FILE[k]}','w').write(t)
+    print(k,len(t)//1024,'KB')

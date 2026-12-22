@@ -9,6 +9,10 @@
 4. Open **/learning-portal/** while logged in as the WordPress admin to reach the Admin Dashboard
    (or WordPress admin → "Easy Peasy LMS" → Open the LMS Admin Dashboard).
 
+## Course pages for parents
+**/pre-a1-course/**, **/a1-course/** and **/a2-course/** are made automatically (Pages > set one to Draft to hide it).
+They are built from `content/course-page/` (`python3 build.py plugin`); do not edit `data/course/` or `assets/course/` by hand.
+
 ## First setup (in this order)
 1. Teachers tab → add teachers.
 2. Groups tab → create class groups (name, level, teacher, time, days, Google Meet link).

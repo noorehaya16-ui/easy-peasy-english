@@ -120,6 +120,12 @@ def i_a2(im):
         o+=f'<div style="position:absolute;left:{x}px;top:{1098-h}px;width:70px;height:{h}px;border-radius:9px 9px 3px 3px;background:{"#ffd21a" if cur else "#2f6bb5"};color:{"#0c2d5e" if cur else "#fff"};text-align:center;font:700 19px/1.1 Mukta;display:flex;flex-direction:column;justify-content:center">{a}<span style="font-size:13px;font-weight:600">{b}</span></div>'
     return o+tx(510,1104,310,NOTE,11,'#c9d9ef','center')
 
-JOBS={'a1-2':('a1-2.png',a1_2),'a1-3':('a1-3.png',a1_3),'a1-4':('a1-4.png',a1_4),'a1-5':('a1-5.png',a1_5),'a2-2':('a2-2.png',a2_2),'a2-3':('a2-3.png',a2_3),'a2-4':('a2-4.png',a2_4),'a2-6':('a2-6.png',a2_6),
+# "Why Kids Love": classes are online only (FACTS.md), so "online or in-person." became "live and online."
+def why(x,y,w,size):
+    def f(im):
+        lift(im,x,y,w,size+4,grow=2); return tx(x-10,y-1,w+20,'live and online.',size,'#1c2340','center',500,1.2)
+    return f
+
+JOBS={'why-pre':('pre-10.png',why(401,707,120,14)),'why-a1':('a1-6.png',why(404,619,130,14)),'why-a2':('a2-7.png',why(436,626,130,14)),'a1-2':('a1-2.png',a1_2),'a1-3':('a1-3.png',a1_3),'a1-4':('a1-4.png',a1_4),'a1-5':('a1-5.png',a1_5),'a2-2':('a2-2.png',a2_2),'a2-3':('a2-3.png',a2_3),'a2-4':('a2-4.png',a2_4),'a2-6':('a2-6.png',a2_6),
 'intl-pre':('pre-03.png',i_pre),'intl-a1':('a1-5.png',i_a1),'intl-a2':('a2-6.png',i_a2)}
 for k in (sys.argv[1:] or JOBS): make(k,*JOBS[k])

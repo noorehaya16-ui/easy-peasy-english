@@ -1,5 +1,5 @@
 === Easy Peasy Mascot ===
-Version: 0.3.0
+Version: 0.3.1
 
 Peasy, the talking 3D guide for the Easy Peasy English homepage.
 
@@ -18,6 +18,8 @@ Peasy, the talking 3D guide for the Easy Peasy English homepage.
 3D library: three.js r128 (MIT licence, see assets/three-LICENSE.txt). Voice: ElevenLabs (Urdu, English welcome). English tour voice: Kokoro 82M (Apache 2.0 licence).
 
 == Changelog ==
+= 0.3.1 =
+* Pre A1, A1 and A2: "View Course" opens the new course content pages of the LMS (1.10.0), where Peasy starts explaining by herself. Without that LMS version the old Courses page opens as before.
 = 0.3.0 =
 * Tap a course card (or its Suniye / Listen button) and Peasy talks about that course only, then stops.
 * If a visitor just watches for 12 seconds, Peasy starts the tour by herself (at most twice a visit). If the browser blocks sound, the tour runs silently with captions and an "Awaz Chalayen" (Sound On) button. Scrolling, tapping or a key stops a self-started tour.

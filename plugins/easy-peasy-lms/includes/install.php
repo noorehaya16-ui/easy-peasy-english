@@ -10,6 +10,7 @@ function epe_activate() {
 	epe_create_tables();
 	epe_create_roles();
 	epe_create_pages();
+	epe_create_course_pages();
 	epe_protect_upload_dir();
 	update_option( 'epe_db_version', EPE_VERSION );
 }
@@ -19,6 +20,7 @@ function epe_maybe_upgrade() {
 		epe_create_tables();
 		epe_create_roles();
 		epe_create_pages(); // replacing the plugin by upload does not re-run activation
+		epe_create_course_pages();
 		epe_rename_b1_unit();
 		update_option( 'epe_db_version', EPE_VERSION );
 	}

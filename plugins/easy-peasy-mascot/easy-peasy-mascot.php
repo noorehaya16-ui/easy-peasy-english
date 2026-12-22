@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Easy Peasy Mascot
  * Description: Peasy, the talking 3D guide for the homepage. Add the shortcode [easy_peasy_mascot] to a page. Peasy welcomes visitors in Urdu or English and gives a guided tour of the courses.
- * Version: 0.3.0
+ * Version: 0.3.1
  * Author: Easy Peasy English
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EPE_PZ_VERSION', '0.3.0' );
+define( 'EPE_PZ_VERSION', '0.3.1' );
 define( 'EPE_PZ_URL', plugin_dir_url( __FILE__ ) );
 
 /** Link settings, with defaults taken from the current website. */
@@ -39,6 +39,13 @@ function epe_pz_links() {
 	$out   = array();
 	foreach ( epe_pz_link_fields() as $key => $f ) {
 		$v = isset( $saved[ $key ] ) && '' !== $saved[ $key ] ? $saved[ $key ] : $f[1];
+		// Kids levels: open the course content page made by the LMS (1.10.0 or newer), with Peasy ready to explain it.
+		if ( '/courses/' === $v && in_array( $key, array( 'prea1', 'a1', 'a2' ), true ) && function_exists( 'epe_course_url' ) ) {
+			$page = epe_course_url( 'prea1' === $key ? 'pre-a1' : $key );
+			if ( $page ) {
+				$v = $page . '#peasy';
+			}
+		}
 		if ( 'whatsapp' === $key ) {
 			$out[ $key ] = preg_replace( '/\D/', '', $v );
 		} else {

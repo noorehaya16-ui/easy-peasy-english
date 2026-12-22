@@ -17,8 +17,11 @@ Last updated: 22 December 2026. Claude updates this file after every piece of wo
 ## Course Outlines (Kids)
 - [x] 22 Dec: Pre A1, A1, A2 ki PDFs (content/course-outlines/*_INTERNATIONAL.pdf): content alag alag, har ek mein International Level Guide page, artwork owner ka apna
 - [x] 22 Dec: Har level ka alag parents page (content/course-page/pre-a1.html, a1.html, a2.html; claude.ai artifacts bhi): glass buttons, animations, mini game, LMS ke faide. Banane ka tareeqa: python3 content/course-page/build.py
-- [ ] Owner: page dekh kar batana, phir website par lagana
-- [ ] "Why Kids Love" page par "online or in-person" likha hai, classes sirf online hain: owner se pooch kar theek karna
+- [x] 22 Dec: LMS **v1.10.0**: /pre-a1-course/, /a1-course/, /a2-course/ pages plugin ke andar. Peasy side par khari ho kar har cheez samjhati hai (Roman Urdu captions), kisi cheez par tap karo to usi ke baare mein. Script: content/course-page/script.js
+- [x] 22 Dec: Mascot **v0.3.1**: Take a Tour par Pre A1, A1, A2 ke "View Course" naye pages kholte hain
+- [x] 22 Dec: "online or in-person" teeno PDFs mein "live and online" kiya (classes sirf online hain)
+- [ ] Owner: easy-peasy-lms v1.10.0 aur easy-peasy-mascot v0.3.1 upload karein (pehle LMS). Phir Claude live check karega
+- [ ] 11 January ke baad: owner script manzoor karein, phir Monika ki awaz mein lines banani hain (content/course-page/voice/<pre|a1|a2>/<line id>.mp3, phir build.py aur build.py plugin). Free credits ek mahine mein teeno levels ke liye kafi nahi, common lines ek hi dafa banayen
 
 ## Mascot (Peasy)
 - [x] 3D Peasy, welcome awaz (Urdu aur English), guided tour, tap karne par bolna, link dabane par chup hona
