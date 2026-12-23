@@ -348,3 +348,83 @@ body .epw .epw-form input::placeholder, body .epw .epw-spell input::placeholder 
 .epw-note.is-ok { background: #e7f7ee; color: #166534; } .epw-note.is-bad { background: #fdecef; color: #9f1239; }
 .epw-mailacts { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
 .epw-signup p strong { overflow-wrap: anywhere; }
+
+/* ---------- 0.4.0 Clay theme, same as the LMS and the games: baby pink page, white clay, royal purple. Solid colours; the shape comes from inner light and shade ---------- */
+body:has(#epw-app) { background-color: #fbe4ec; }
+.epw { --c1: #5b2a86; --c1d: #3f1d5c; --c2: #b8355f; --c2d: #8a2244; --ink: #2b1a3d; --soft: #fdeaf1; --line: #f3cfdc; --mute: #655675; --ok: #15803d; --bad: #b91c1c;
+	--panel: #fff6fa; --lav: #efe2fa; --rose: #ffdce8; --mint: #dff5e6;
+	--clay: 0 22px 34px -18px rgba(150,62,104,.38), 0 4px 10px rgba(150,62,104,.08), inset 0 -8px 14px rgba(226,150,182,.28), inset 0 6px 10px rgba(255,255,255,.95);
+	--clay-s: 0 10px 18px -8px rgba(150,62,104,.36), inset 0 -5px 8px rgba(226,150,182,.32), inset 0 4px 6px rgba(255,255,255,.95);
+	--clay-p: 0 12px 20px -8px rgba(63,29,92,.55), inset 0 -6px 10px rgba(35,12,58,.45), inset 0 5px 8px rgba(255,255,255,.32);
+	--clay-r: 0 12px 20px -8px rgba(138,34,68,.5), inset 0 -6px 10px rgba(94,14,42,.42), inset 0 5px 8px rgba(255,255,255,.34);
+	--clay-in: inset 0 4px 8px rgba(190,96,138,.28), inset 0 -3px 5px rgba(255,255,255,.95);
+	-webkit-tap-highlight-color: transparent; }
+.epw ::selection { background: #e3cff5; color: #2b1a3d; }
+.epw button, .epw a.epw-btn { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+
+/* panels */
+body .epw .epw-signup, body .epw .epw-goal, body .epw .epw-card, body .epw .epw-kcard, body .epw .epw-teach, body .epw .epw-result, body .epw .epw-live, body .epw .epw-how, body .epw .epw-premium, body .epw .epw-stats3 > div, body .epw .epw-row {
+	background: var(--panel); border: 0; border-radius: 28px; box-shadow: var(--clay); }
+body .epw .epw-stats3 > div, body .epw .epw-row { border-radius: 22px; box-shadow: var(--clay-s); }
+body .epw .epw-modal-in { background: var(--panel); border-radius: 28px; }
+body .epw .epw-modal-in .epw-how, body .epw .epw-modal-in .epw-premium, body .epw .epw-modal-in .epw-signup { background: none; box-shadow: none; padding-left: 0; padding-right: 0; }
+body .epw .epw-hero { background: var(--c1); border-radius: 30px; box-shadow: var(--clay-p); }
+body .epw .epw-teach.is-ok { background: var(--mint); } body .epw .epw-teach.is-bad { background: #fff0e0; }
+body .epw .epw-premium > svg { color: var(--c1); }
+body .epw .epw-garden-sum { background: var(--panel); border: 0; color: var(--ink); box-shadow: var(--clay-s); }
+body .epw .epw-soonworld { background: var(--panel); border: 0; border-radius: 28px; box-shadow: var(--clay); }
+body .epw .epw-table { background: var(--panel); border-radius: 22px; box-shadow: var(--clay-s); } body .epw .epw-table th { background: var(--rose); }
+body .epw .epw-pic { background: #fff; border-radius: 24px; box-shadow: var(--clay-s); }
+body .epw .epw-ex, body .epw .epw-q-fill, body .epw .epw-step { background: var(--rose); border-radius: 20px; }
+body .epw .epw-teach .epw-ex { background: #fff; }
+body .epw .epw-live-b { border-radius: 20px; box-shadow: var(--clay-s); }
+body .epw .epw-live-b.is-pop { box-shadow: 0 0 0 4px #c9a24a; }
+body .epw .epw-live-b.is-mastered, body .epw .epw-how b.is-s3 { background: var(--lav); }
+body .epw .epw-chip { box-shadow: var(--clay-s); padding: 6px 12px; } body .epw .epw-chip.is-fire { background: #fff0e0; color: #b03a08; } body .epw .epw-chip.is-xp { background: #fff; color: var(--c1); }
+body .epw .epw-gatesign { border-radius: 18px; box-shadow: var(--clay-s); }
+.epw .epw-stats3 .is-l b, .epw .epw-row.is-learning small, .epw .epw-step.is-s1 b { color: #b03a08; }
+.epw .epw-goal span, .epw .epw-mini, .epw .epw-tip, .epw .epw-count, .epw .epw-card-pos, .epw .epw-q-title, .epw .epw-q-sub, .epw .epw-q-listen, .epw .epw-row em, .epw .epw-row small, .epw .epw-stats3 > div, .epw .epw-step small, .epw .epw-soonworld span, .epw-loading, .epw-err, .epw-credit { color: var(--mute); }
+.epw .epw-row.is-known small { color: var(--ok); } .epw .epw-row.is-mastered small { color: var(--c1); }
+
+/* progress bars and stars are pressed into the clay */
+body .epw .epw-bar { height: 14px; background: #f8d3e0; box-shadow: var(--clay-in); } body .epw .epw-bar i { background: var(--c1); box-shadow: inset 0 3px 4px rgba(255,255,255,.35); }
+.epw .epw-stars span:not(.is-on) { color: #ecc6d5; }
+
+/* Buttons. The theme repaints every button on hover, focus and tap, so each kind has ONE look here for every state; only its position moves. */
+body .epw.epw .epw-btn, body .epw.epw .epw-btn:is(:hover, :focus, :active, :visited) { background: var(--c1) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; box-shadow: var(--clay-p) !important; filter: none; text-decoration: none; transition: transform .12s; }
+body .epw.epw .epw-choice .epw-btn, body .epw.epw .epw-choice .epw-btn:is(:hover, :focus, :active) { border-radius: 26px !important; }
+body .epw.epw .epw-btn:is(.is-gold, .is-teach), body .epw.epw .epw-btn:is(.is-gold, .is-teach):is(:hover, :focus, :active, :visited) { background: var(--c2) !important; box-shadow: var(--clay-r) !important; }
+body .epw.epw .epw-btn.is-ghost, body .epw.epw .epw-btn.is-ghost:is(:hover, :focus, :active, :visited) { background: #fff !important; color: var(--c1) !important; box-shadow: var(--clay-s) !important; }
+body .epw.epw .epw-tabs button, body .epw.epw .epw-tabs button:is(:hover, :focus, :active) { background: #fff !important; color: var(--c1) !important; border: 0 !important; border-radius: 999px !important; box-shadow: var(--clay-s) !important; }
+body .epw.epw .epw-tabs button.is-on, body .epw.epw .epw-tabs button.is-on:is(:hover, :focus, :active) { background: var(--c1) !important; color: #fff !important; box-shadow: var(--clay-p) !important; }
+body .epw.epw button.epw-door, body .epw.epw button.epw-door:is(:hover, :focus, :active) { background: var(--c1) !important; color: #fff !important; border: 0 !important; border-radius: 30px !important; box-shadow: var(--clay-p) !important; filter: none; }
+body .epw.epw button.epw-door.is-kids, body .epw.epw button.epw-door.is-kids:is(:hover, :focus, :active) { background: var(--rose) !important; color: #3f1d5c !important; box-shadow: var(--clay) !important; }
+body .epw.epw button:is(.epw-tile, .epw-act), body .epw.epw button:is(.epw-tile, .epw-act):is(:hover, :focus, :active), body .epw.epw .epw-tile { background: var(--panel) !important; color: var(--ink) !important; border: 0 !important; border-radius: 26px !important; box-shadow: var(--clay) !important; }
+body .epw.epw .epw-tile.is-done, body .epw.epw button.epw-tile.is-done:is(:hover, :focus, :active) { background: var(--mint) !important; }
+body .epw.epw :is(.epw-tile, .epw-act) :is(span, small):not(.epw-ur) { color: var(--mute); } body .epw.epw .epw-tile .epw-lock, body .epw.epw .epw-tile .epw-lock span { color: var(--c1); }
+body .epw.epw .epw-lock { background: rgba(255,246,250,.55); }
+body .epw.epw button.epw-opt, body .epw.epw button.epw-opt:is(:hover, :focus, :active) { background: #fff !important; color: var(--ink) !important; border: 0 !important; border-radius: 22px !important; box-shadow: var(--clay-s) !important; }
+body .epw.epw button.epw-opt.is-ok, body .epw.epw button.epw-opt.is-ok:is(:hover, :focus, :active) { background: #d5f3df !important; box-shadow: var(--clay-s), 0 0 0 3px var(--ok) !important; }
+body .epw.epw button.epw-opt.is-bad, body .epw.epw button.epw-opt.is-bad:is(:hover, :focus, :active) { background: #fde2e2 !important; box-shadow: var(--clay-s), 0 0 0 3px var(--bad) !important; }
+body .epw.epw button:is(.epw-back, .epw-sound), body .epw.epw button:is(.epw-back, .epw-sound):is(:hover, :focus, :active) { background: #fff !important; color: var(--c1) !important; border: 0 !important; border-radius: 999px !important; box-shadow: var(--clay-s) !important; }
+body .epw.epw button.epw-sound.is-slow, body .epw.epw button.epw-sound.is-slow:is(:hover, :focus, :active) { background: #fff0d9 !important; color: #8a4508 !important; }
+body .epw.epw button.epw-tile-l, body .epw.epw button.epw-tile-l:is(:hover, :focus, :active) { background: var(--c2) !important; color: #fff !important; border: 0 !important; border-radius: 16px !important; box-shadow: var(--clay-r) !important; }
+body .epw.epw :is(.epw-link, .epw-x), body .epw.epw :is(.epw-link, .epw-x):is(:hover, :focus, :active, :visited) { background: none !important; color: var(--c1) !important; border: 0 !important; box-shadow: none !important; }
+body .epw.epw button.epw-spot, body .epw.epw button.epw-spot:is(:hover, :focus, :active) { background: none !important; color: var(--ink) !important; border: 0 !important; box-shadow: none !important; }
+body .epw.epw button[disabled] { cursor: default; }
+body .epw.epw :is(button, a):focus-visible { outline: 3px solid #5b2a86 !important; outline-offset: 3px; }
+body .epw.epw .epw-sign, body .epw.epw .epw-spot.is-done .epw-sign { background: #fffaf0; } body .epw.epw .epw-spot.is-done .epw-sign { background: #e9f9ee; }
+@media (hover: hover) { .epw button:is(.epw-btn, .epw-door, .epw-tile, .epw-act, .epw-opt):not([disabled]):hover, .epw a.epw-btn:hover { transform: translateY(-2px); } }
+.epw.epw button:is(.epw-btn, .epw-door, .epw-tile, .epw-act, .epw-opt, .epw-sound, .epw-back):not([disabled]):active, .epw.epw a.epw-btn:active { transform: scale(.97); }
+
+/* boxes to write in */
+body .epw .epw-form input:not(.epw-hp):not([type="submit"]):not([type="button"]), body .epw .epw-spell input:not([type="submit"]):not([type="button"]) { border: 2px solid #f0c3d3; border-radius: 20px; box-shadow: var(--clay-in); }
+body .epw .epw-form input:not(.epw-hp):not([type="submit"]):not([type="button"]):focus, body .epw .epw-spell input:not([type="submit"]):not([type="button"]):focus { border: 2px solid var(--c1); border-radius: 20px; box-shadow: var(--clay-in), 0 0 0 3px #e3cff5; }
+body .epw .epw-slot { border: 2px dashed #cfa6c0; border-radius: 14px; background: #fff; box-shadow: var(--clay-in); }
+.epw .epw-note { border-radius: 20px; }
+@media (max-width: 600px) { body .epw :is(.epw-signup, .epw-card, .epw-kcard, .epw-teach, .epw-result, .epw-live, .epw-how) { border-radius: 24px; } }
+/* headings: the theme gives every heading its own dark blue, also on the purple box */
+body .epw.epw :is(h3, h4, .epw-title) { color: var(--c1d); } body .epw.epw .epw-hero :is(h3, p, span) { color: #fff !important; }
+body .epw.epw .epw-tile.is-soon { opacity: .85; } body .epw.epw .epw-tile.is-soon em { color: var(--mute); }
+body .epw.epw .epw-spot.is-soon { opacity: 1; } body .epw.epw .epw-spot.is-soon .epw-plant { opacity: .75; } body .epw.epw .epw-spot.is-soon .epw-sign b { background: #6b5f78; } body .epw.epw .epw-spot.is-soon small { color: var(--mute); }
+body .epw.epw .epw-here { background: var(--c2); box-shadow: var(--clay-r); } body .epw.epw .epw-here::after { border-top-color: var(--c2); }

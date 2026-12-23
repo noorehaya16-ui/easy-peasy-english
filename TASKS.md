@@ -4,8 +4,7 @@
 ### 22 Dec (Night): LMS 1.12.0
 - Assigned Work page, no-repeat protection, Mark Taught, Guides in the portal (`docs/portal-manual/build.py` then `node pdf.js` builds the PDFs and `assets/guide`). **Whenever a portal feature changes: update build.py, retake the picture, run both, raise the plugin version.** Owner removes guide parts herself (Admin → Guides).
 - Live 22 Dec: 3 upgraded lessons (400, 406, 156) and 11 games (1159-1169). Next: `tools/push-games-v13.py`, then lesson batches.
-- Owner still has to upload LMS **1.14.0** (sab purane 1.10 se 1.13 zips ki jagah: course pages + fee proof optional). 23 Dec: do chats ne alag alag 1.13.0 banaya tha, dono mat upload karein.
-- WordPower 0.3.4 (sign up titles visible, email confirmation "Confirm My Email", clear wrong-password message) and LMS 1.13.0 (registration form: fee proof optional, photo or PDF): owner has to upload both, then test one sign up with a real email. Games 1.5.0: same email confirmation (shared user meta epw_confirm), titles visible, games page tabs All/Kids/Adults/Flashcards: owner has to upload it.
+- 23 Dec: Games 1.5.0 is live (checked). Owner still has to upload LMS **1.14.0** (replaces every 1.10 to 1.13 zip: course pages + optional fee proof) and WordPower **0.4.0** (baby pink clay theme, sign up titles, email confirmation). Two chats each made a different 1.13.0: do not upload either. After the upload: test one sign up with a real email.
 - Live main menu changed 22 Dec: Blogs > English Blogs, Urdu Blogs; English Games > All English Games, Kids Games, Adults Games, Flashcards. Old copy: audits/backups/main-menu-22dec.json.
 
 Last updated: 23 December 2026. Claude updates this file after every piece of work.

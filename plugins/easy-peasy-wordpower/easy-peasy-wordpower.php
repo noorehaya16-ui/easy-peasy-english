@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Easy Peasy WordPower
  * Description: Learn English words in batches of 100 (adults) or play the word map (kids). "I Know It" or "Teach Me" on every word, practice, tests with marks, spaced review and a report. Free sign-up opens the first batches; course students open everything.
- * Version:     0.3.4
+ * Version:     0.4.0
  * Author:      Easy Peasy English
  * Text Domain: easy-peasy-wordpower
  * Requires PHP: 7.4
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'EPW_VERSION', '0.3.4' );
+define( 'EPW_VERSION', '0.4.0' );
 define( 'EPW_FILE', __FILE__ );
 define( 'EPW_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EPW_URL', plugin_dir_url( __FILE__ ) );
