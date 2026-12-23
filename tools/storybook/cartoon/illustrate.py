@@ -131,7 +131,7 @@ def meadow():
             return K.smax(d, -.3 * s - p[..., 2], .2 * s)
         co = mesh('cloud', cloud, (-3.2 * s, -1.1 * s, -.4 * s), (3.2 * s, 1.1 * s, 1.7 * s), .09 * s, cm); co.location = (x, y, z)
     # the children, a rug, and the story flying out of the book
-    rug = grain('#c9486a', '#d96b84', 5); mesh('rug', lambda p: ell(p, (1.6, -.42, .03), (1.22, .74, .045)), (.2, -1.3, -.06), (3, .5, .12), .02, rug); mesh('rim', lambda p: ell(p, (1.6, -.42, .022), (1.3, .8, .04)), (.2, -1.3, -.06), (3, .5, .12), .02, plain('#f7dfa8', .9))
+    if not os.environ.get('NORUG'): rug = grain('#c9486a', '#d96b84', 5); mesh('rug', lambda p: ell(p, (1.6, -.42, .03), (1.22, .74, .045)), (.2, -1.3, -.06), (3, .5, .12), .02, rug); mesh('rim', lambda p: ell(p, (1.6, -.42, .022), (1.3, .8, .04)), (.2, -1.3, -.06), (3, .5, .12), .02, plain('#f7dfa8', .9))
     st = [glow('#ffb81f', 2.6), glow('#ffd65a', 2.6), glow('#ff8fb0', 1.7)]
     sv = [((.5 if k % 2 else 1) * math.cos(k * math.pi / 5 + math.pi / 2), 0, (.5 if k % 2 else 1) * math.sin(k * math.pi / 5 + math.pi / 2)) for k in range(10)] + [(0, -.22, 0), (0, .22, 0)]; sf = [(k, (k + 1) % 10, 10) for k in range(10)] + [((k + 1) % 10, k, 11) for k in range(10)]; sms = [raw('star', sv, sf, m, False) for m in st]
     bx, by, bz = .72 if CARDS else .95, -1.0, .72
