@@ -4,7 +4,7 @@
 ### 22 Dec (Night): LMS 1.12.0
 - Assigned Work page, no-repeat protection, Mark Taught, Guides in the portal (`docs/portal-manual/build.py` then `node pdf.js` builds the PDFs and `assets/guide`). **Whenever a portal feature changes: update build.py, retake the picture, run both, raise the plugin version.** Owner removes guide parts herself (Admin → Guides).
 - Live 22 Dec: 3 upgraded lessons (400, 406, 156) and 11 games (1159-1169). Next: `tools/push-games-v13.py`, then lesson batches.
-- Owner still has to upload LMS **1.14.0** (sab purane 1.10 se 1.13 zips ki jagah: course pages + fee proof optional). 23 Dec: do chats ne alag alag 1.13.0 banaya tha, dono mat upload karein.
+- LMS 1.14.0, Mascot 0.3.1, Games 1.5.0 live (23 Dec). WordPower abhi 0.3.2 live hai, 0.3.4 upload baqi.
 - WordPower 0.3.4 (sign up titles visible, email confirmation "Confirm My Email", clear wrong-password message) and LMS 1.13.0 (registration form: fee proof optional, photo or PDF): owner has to upload both, then test one sign up with a real email. Games 1.5.0: same email confirmation (shared user meta epw_confirm), titles visible, games page tabs All/Kids/Adults/Flashcards: owner has to upload it.
 - Live main menu changed 22 Dec: Blogs > English Blogs, Urdu Blogs; English Games > All English Games, Kids Games, Adults Games, Flashcards. Old copy: audits/backups/main-menu-22dec.json.
 
@@ -48,7 +48,7 @@ Last updated: 23 December 2026. Claude updates this file after every piece of wo
 - [x] 22 Dec: LMS **v1.14.0** ( game ki awaz asli MP3, Kokoro): /pre-a1-course/, /a1-course/, /a2-course/ pages plugin ke andar. Peasy side par khari ho kar har cheez samjhati hai (Roman Urdu captions), kisi cheez par tap karo to usi ke baare mein. Script: content/course-page/script.js
 - [x] 22 Dec: Mascot **v0.3.1**: Take a Tour par Pre A1, A1, A2 ke "View Course" naye pages kholte hain
 - [x] 22 Dec: "online or in-person" teeno PDFs mein "live and online" kiya (classes sirf online hain)
-- [ ] Owner: easy-peasy-lms v1.14.0 aur easy-peasy-mascot v0.3.1 upload karein (pehle LMS). Phir Claude live check karega
+- [x] 23 Dec: LMS 1.14.0 aur Mascot 0.3.1 live, Claude ne live check kiya (teeno pages, Peasy tour, tap, game ki awaz, Take a Tour links): sab theek
 - [ ] 11 January ke baad: owner script manzoor karein, phir Monika ki awaz mein lines banani hain (content/course-page/voice/<pre|a1|a2>/<line id>.mp3, phir build.py aur build.py plugin). Jo lines teeno pages mein same hain wo ek hi dafa banayen, phir copy; is tarah free 10,000 credits mein aa sakta hai (pehle estimate_only)
 
 ## LMS Lessons (Owner Ki Nayi Request, 20 Dec)
