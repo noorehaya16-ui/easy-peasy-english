@@ -1,5 +1,5 @@
 === Easy Peasy WordPower ===
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -17,6 +17,9 @@ Word order uses wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq), da
 Meanings, Urdu and examples are written by Easy Peasy English.
 
 == Changelog ==
+= 0.4.1 =
+* The page title and the app no longer touch the edge of a phone screen.
+
 = 0.4.0 =
 * New look: soft clay on baby pink with royal purple, the same as the LMS and the games. Every button keeps one colour on hover, tap and click.
 

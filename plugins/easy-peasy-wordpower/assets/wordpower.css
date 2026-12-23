@@ -428,3 +428,6 @@ body .epw.epw :is(h3, h4, .epw-title) { color: var(--c1d); } body .epw.epw .epw-
 body .epw.epw .epw-tile.is-soon { opacity: .85; } body .epw.epw .epw-tile.is-soon em { color: var(--mute); }
 body .epw.epw .epw-spot.is-soon { opacity: 1; } body .epw.epw .epw-spot.is-soon .epw-plant { opacity: .75; } body .epw.epw .epw-spot.is-soon .epw-sign b { background: #6b5f78; } body .epw.epw .epw-spot.is-soon small { color: var(--mute); }
 body .epw.epw .epw-here { background: var(--c2); box-shadow: var(--clay-r); } body .epw.epw .epw-here::after { border-top-color: var(--c2); }
+/* 0.4.1: on the live theme the page title and the app touched the edge of the screen */
+main.site-main:has(#epw-app) > .page-header { width: 100%; max-width: 980px; margin-left: auto; margin-right: auto; padding-left: 14px; padding-right: 14px; box-sizing: border-box; }
+@media (max-width: 1010px) { main.site-main > .page-content > .epw { padding-left: 14px; padding-right: 14px; } }
