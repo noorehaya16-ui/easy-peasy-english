@@ -5,12 +5,16 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 add_shortcode( 'easy_peasy_planner', function ( $atts ) {
 	$a = shortcode_atts( array( 'type' => 'adults' ), $atts ); $t = isset( epp_types()[ $a['type'] ] ) ? $a['type'] : 'adults';
 	$s = epp_settings(); $m = epp_rest_meta( $t, "" ); if ( $m ) $m['resources'] = epp_extras_resources( $t ); if ( 'kids' === $t ) { $m['pics'] = epp_pics(); $m['chars'] = epp_char_slots(); $m['audio'] = epp_audio(); $m['stickers'] = epp_stickers(); }
+	if ( ! epp_can_see() ) return '';
+	if ( 'adults' === $t ) $m['audio'] = array_filter( epp_audio(), function ( $k ) { return 0 === strpos( $k, 'tour-' ) || 0 === strpos( $k, 'faq-' ); }, ARRAY_FILTER_USE_KEY );
 	$cfg = array(
 		'type' => $t, 'rest' => esc_url_raw( rest_url( 'epp/v1/' ) ), 'meta' => $m, 'home' => get_permalink(),
 		'wa' => preg_replace( '/\D/', '', $s['whatsapp'] ), 'sw' => esc_url_raw( home_url( '/?epp_sw=1' ) ),
 		'manifest' => esc_url_raw( home_url( '/?epp_manifest=' . $t ) ), 'swscope' => trailingslashit( wp_parse_url( get_permalink(), PHP_URL_PATH ) ),
 		'v' => EPP_VERSION,
 	);
+	if ( ! epp_public() ) $cfg['key'] = epp_private_key();
+	if ( current_user_can( 'manage_options' ) ) { epp_no_cache(); $cfg['owner'] = epp_owner_code(); }
 	wp_enqueue_style( 'epp', EPP_URL . 'assets/planner.css', array(), EPP_VERSION );
 	wp_enqueue_style( 'epp-glass', EPP_URL . 'assets/planner-glass.css', array( 'epp' ), EPP_VERSION );
 	wp_enqueue_style( 'epp-light', EPP_URL . 'assets/planner-light.css', array( 'epp-glass' ), EPP_VERSION );

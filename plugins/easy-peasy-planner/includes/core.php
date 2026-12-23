@@ -15,7 +15,7 @@ function epp_data( $name ) {
 function epp_settings() {
 	return wp_parse_args( get_option( 'epp_settings', array() ), array(
 		'whatsapp' => '923162138218',
-		'adults_page' => 0, 'kids_page' => 0,
+		'adults_page' => 0, 'kids_page' => 0, 'public' => 0,
 	) );
 }
 
@@ -47,8 +47,8 @@ function epp_check_code( $code, $type, $dev = false ) {
 function epp_activate() {
 	foreach ( array( 'adults' => 'English Planner For Adults', 'kids' => 'English Planner For Kids' ) as $t => $title ) {
 		$slug = 'planner-' . $t;
-		if ( get_page_by_path( $slug ) ) continue;
-		$id = wp_insert_post( array( 'post_title' => $title, 'post_name' => $slug, 'post_status' => 'draft', 'post_type' => 'page', 'post_content' => '[easy_peasy_planner type="' . $t . '"]' ) );
+		$old = get_page_by_path( $slug ); if ( $old ) { $s = epp_settings(); if ( ! $s[ $t . '_page' ] ) { $s[ $t . '_page' ] = $old->ID; update_option( 'epp_settings', $s ); } continue; }
+		$id = wp_insert_post( array( 'post_title' => $title, 'post_name' => $slug, 'post_status' => 'private', 'post_type' => 'page', 'post_content' => '[easy_peasy_planner type="' . $t . '"]' ) );
 		if ( $id && ! is_wp_error( $id ) ) { $s = epp_settings(); $s[ $t . '_page' ] = $id; update_option( 'epp_settings', $s ); }
 	}
 }
@@ -113,7 +113,7 @@ function epp_char_set( $slot, $value ) {
 }
 
 /** Voice: recorded audio (mp3) for characters and words. Key examples: say-home-en, say-home-ur, word-mango. Missing audio falls back to the phone's own voice. */
-function epp_audio_key_ok( $k ) { return (bool) preg_match( '/^(say-[a-z]+-(en|ur)|word-[a-z0-9-]+|task-[a-z]+-(en|ur)|tour-[a-z]+-[0-9]+-(en|ur)|faq-[0-9]+-ur)$/', $k ); }
+function epp_audio_key_ok( $k ) { return (bool) preg_match( '/^(say-[a-z]+-(en|ur)|word-[a-z0-9-]+|task-[a-z]+-(en|ur)|tour-[a-z]+-([0-9]+|offer|done)-(en|ur)|faq-[0-9]+-ur)$/', $k ); }
 function epp_audio() {
 	$out = array();
 	foreach ( (array) glob( EPP_DIR . 'assets/audio/*.mp3' ) as $f ) $out[ pathinfo( $f, PATHINFO_FILENAME ) ] = EPP_URL . 'assets/audio/' . basename( $f );

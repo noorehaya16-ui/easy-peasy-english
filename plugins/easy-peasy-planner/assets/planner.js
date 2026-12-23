@@ -34,7 +34,7 @@ function save() {
   clearTimeout(syncT); if (S.code) syncT = setTimeout(push, 4000);
 }
 function api(path, opt) {
-  opt = opt || {}; var h = { 'Content-Type': 'application/json' }; if (S.code) h['X-EPP-Code'] = S.code; h['X-EPP-Dev'] = DEV;
+  opt = opt || {}; var h = { 'Content-Type': 'application/json' }; if (S.code) h['X-EPP-Code'] = S.code; h['X-EPP-Dev'] = DEV; if (C.key) h['X-EPP-Key'] = C.key;
   return fetch(C.rest + path, { method: opt.method || 'GET', headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined, credentials: 'omit' }).then(function (r) { return r.json().then(function (j) { j._s = r.status; return j; }); });
 }
 function push() { return api('state?type=' + C.type, { method: 'POST', body: { state: S } }).catch(function () {}); }
@@ -1284,7 +1284,7 @@ root.addEventListener('click', function (e) {
   if (a === 'rec-start') return recStart(b.closest('.epp-rec'));
   if (a === 'rec-stop') return recStop(b.closest('.epp-rec'));
   if (a === 'install' && installEv) { installEv.prompt(); installEv = null; return; }
-  if (a === 'verify') { var c = ($('#codein').value || '').trim().toUpperCase(); b.disabled = true; fetch(C.rest + 'verify', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-EPP-Dev': DEV }, body: JSON.stringify({ type: C.type, code: c }) }).then(function (r) { return r.json(); }).then(function (j) { b.disabled = false; if (j.ok) { S.code = j.code; U = {}; LIB = null; save(); pull(function () { go('home'); }); } else { lockMsg = j.msg || 'This code is not valid.'; $('#codemsg').textContent = lockMsg; } }).catch(function () { b.disabled = false; $('#codemsg').textContent = 'Could not reach the server. Please check your internet.'; }); return; }
+  if (a === 'verify') { var c = ($('#codein').value || '').trim().toUpperCase(); b.disabled = true; fetch(C.rest + 'verify', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-EPP-Dev': DEV, 'X-EPP-Key': C.key || '' }, body: JSON.stringify({ type: C.type, code: c }) }).then(function (r) { return r.json(); }).then(function (j) { b.disabled = false; if (j.ok) { S.code = j.code; U = {}; LIB = null; save(); pull(function () { go('home'); }); } else { lockMsg = j.msg || 'This code is not valid.'; $('#codemsg').textContent = lockMsg; } }).catch(function () { b.disabled = false; $('#codemsg').textContent = 'Could not reach the server. Please check your internet.'; }); return; }
   if (a === 'backup') { push(); alert('Backed up.'); return; }
   if (a === 'restore') { pull(function () { alert('Restored the latest online backup, if one was newer.'); route(); }); return; }
   if (a === 'export') { var bl = new Blob([JSON.stringify(S)], { type: 'application/json' }), l = document.createElement('a'); l.href = URL.createObjectURL(bl); l.download = 'english-planner-' + C.type + '-' + today() + '.json'; l.click(); return; }
@@ -1302,5 +1302,6 @@ load();
 root.classList.add('epp-glass'); applyTheme();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register(C.sw, { scope: C.swscope }).catch(function () {});
 if (S.code) pull(route);
+else if (C.owner) api('verify', { method: 'POST', body: { type: C.type, code: C.owner } }).then(function (j) { if (j.ok) { S.code = C.owner; localStorage.setItem(KEY, JSON.stringify(S)); pull(route); } }).catch(function () {}); /* site owner: everything open */
 if (!location.hash) location.hash = S.profile.name ? 'home' : 'setup'; else route();
 })();

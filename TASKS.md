@@ -11,7 +11,7 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
   - [ ] easy-peasy-wordpower **v0.3.0** (0.1.1 aur 0.2.0 ki jagah seedha ye): "My Words" box, Mastered ki wazahat. Real photos wala v0.3.1 aa raha hai
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
-- [ ] **Planner plugin**: easy-peasy-planner v1.6.1 upload karein (Plugins > Add New > Upload). Phir "English Planner" menu mein code banayen, aur draft pages planner-adults aur planner-kids dekh kar Publish karein
+- [ ] **Planner plugin**: easy-peasy-planner v1.7.0 upload aur activate karein (Plugins > Add New > Upload). "Planner" menu mein khud aa jata hai, sirf owner ko nazar aata hai. Sab ke liye kholna ho to English Planner > Open It For Everyone
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
 
@@ -110,4 +110,5 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
 - [x] v1.5.0: My Dashboard page (adults aur kids): poore safar ka ring, streak, minutes, 14 din / 8 haftay ka graph goal line ke saath, mahina-wari bars, practice calendar, skill radar, word strength, mood, medals, books (adults), tree, 180 din ka map. Side menu aur mobile neeche wali patti mein
 - [x] v1.6.0: Soft Pastel Glass themes (Baby Pink, Lavender, Baby Blue, Soft Mint, Peach Cream) adults aur kids dono mein, Card Style (Glass, Crystal, Soft), Animation (Full, Calm, Off). Theme button, More page aur Dashboard ke neeche se badalta hai. planner-glass.css badle to tools/planner-build/build_light.py dobara chalayen
 - [x] v1.6.1: Shuru ka theme ab Baby Pink (adults aur kids). Jis ne khud theme chuna hai us ka wahi rehta hai
+- [x] v1.7.0: Private mode (shuru mein on): pages, menu item aur data sirf admin ko. Header/footer menu mein Planner (Adults, Kids). Owner ka apna code khud lagta hai. Planner ka data LiteSpeed cache se bahar. Tour ki offer/done awaz aur adults tour ki awaz ka rasta theek
 - [ ] Kids ki glass planner ka Pre A1 level mobile par jaanch live site par
