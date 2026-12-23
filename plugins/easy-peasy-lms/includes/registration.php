@@ -171,14 +171,14 @@ function epe_view_admin_invites() {
 	$f .= '</div><button class="epe-btn">Create registration link</button></form>';
 
 	$fu  = epe_family_form_url();
-	$msg = "Assalam o Alaikum! 🌟 Please register on the Easy Peasy English learning portal with this form (one form for all your children). Add the fee screenshot at the end:\n" . $fu . "\n\nYour login ID and password will come to your email.";
-	$fc  = '<p class="epe-muted">Send this link only to families who are joining. It is <strong>not</strong> on the website menu or the login page. One form for up to 10 children, with the fee screenshot (kept for your record). Their login comes by email and the lessons open straight away. New families show on the Dashboard so you can choose their level and class.</p>'
+	$msg = "Assalam o Alaikum! 🌟 Please register on the Easy Peasy English learning portal with this form (one form for all your children). You can add the fee screenshot or PDF at the end:\n" . $fu . "\n\nYour login ID and password will come to your email.";
+	$fc  = '<p class="epe-muted">Send this link only to families who are joining. It is <strong>not</strong> on the website menu or the login page. One form for up to 10 children, with the fee screenshot or PDF if they have it (optional, kept for your record). Their login comes by email and the lessons open straight away. New families show on the Dashboard so you can choose their level and class.</p>'
 		. '<p><code class="epe-code">' . esc_html( $fu ) . '</code></p><p>'
 		. '<a class="epe-btn epe-btn-small epe-btn-wa" target="_blank" rel="noopener" href="' . esc_attr( epe_whatsapp_url( '', $msg ) ) . '">💬 Send on WhatsApp</a> '
 		. '<button type="button" class="epe-btn epe-btn-small epe-btn-light epe-copy" data-copy="' . esc_attr( $fu ) . '">Copy link</button> '
 		. '<a class="epe-btn epe-btn-small epe-btn-light" target="_blank" href="' . esc_url( $fu ) . '">👀 Open the form</a> '
 		. epe_button_form( 'epe_form_key_new', array(), '🔄 Make a new link', 'The old link will stop working. Continue?', 'epe-btn epe-btn-small epe-btn-light' ) . '</p>';
-	$top = epe_card( '📝 Family registration form (with fee screenshot)', $fc );
+	$top = epe_card( '📝 Family Registration Form', $fc );
 	$h  = '<p class="epe-muted">Or, after a family sends the fee screenshot on WhatsApp, create a private one-time link here and send it to them. The link works <strong>once</strong>. When they fill the form, their accounts are created with the level, group and access dates you chose, and they are logged in straight away.</p>';
 	$h .= epe_details( '+ New registration link', $f, true );
 
@@ -253,6 +253,20 @@ function epe_signups_pending() {
 	return is_array( $l ) ? array_values( array_filter( array_map( 'intval', $l ) ) ) : array();
 }
 
+/** Fee proof on the form: one button for a photo, one for a PDF. Some phones only open the gallery when both share a button. */
+function epe_fee_picker( $again = false ) {
+	$h = '<div class="epe-feepick"><p class="epe-feepick-t"><strong>Fee Screenshot Or PDF (Optional)</strong></p><div class="epe-feepick-b">';
+	foreach ( array( 'fee_shot' => array( '📸 Photo / Screenshot', 'image/*' ), 'fee_pdf' => array( '📄 PDF File', '.pdf,application/pdf' ) ) as $n => $b ) {
+		$h .= '<label class="epe-btn epe-btn-light">' . $b[0] . '<input type="file" name="' . $n . '" accept="' . $b[1] . '"></label>';
+	}
+	$h .= '</div><p class="epe-feepick-n" role="status" data-none="No file chosen. You can also register without it.">' . ( $again ? 'Please choose the file again, or register without it.' : 'No file chosen. You can also register without it.' ) . '</p>'
+		. '<button type="button" class="epe-btn epe-btn-small epe-btn-light epe-feepick-x" hidden>✕ Remove File</button></div>';
+	return $h . '<script>(function(){var w=document.querySelector(".epe-feepick");if(!w)return;var i=w.querySelectorAll("input"),n=w.querySelector(".epe-feepick-n"),x=w.querySelector(".epe-feepick-x");'
+		. 'function none(t){i.forEach(function(a){a.value=""});n.textContent=t||n.getAttribute("data-none");n.className="epe-feepick-n"+(t?" is-bad":"");x.hidden=true}'
+		. 'i.forEach(function(a){a.addEventListener("change",function(){var f=a.files&&a.files[0];if(!f)return none();if(f.size>8388608)return none("This file is too big. Please choose one up to 8 MB, or register without it.");'
+		. 'i.forEach(function(b){if(b!==a)b.value=""});n.textContent="Chosen: "+f.name;n.className="epe-feepick-n is-ok";x.hidden=false})});x.addEventListener("click",function(){none()})})();</script>';
+}
+
 function epe_handle_registration() {
 	global $wpdb;
 	$code = preg_replace( '/[^A-Za-z0-9]/', '', (string) epe_post( 'code' ) );
@@ -319,14 +333,18 @@ function epe_handle_registration() {
 		if ( ! $holder ) epe_register_fail( $code, 'Please write the name of the account holder who paid the fee.' );
 		if ( ! in_array( $months, array( 1, 2, 3 ), true ) ) epe_register_fail( $code, 'Please choose how many months the fee is for.' );
 		if ( ! $start ) epe_register_fail( $code, 'Please choose the starting date.' );
-		if ( empty( $_FILES['fee_shot']['name'] ) ) epe_register_fail( $code, 'Please add the screenshot of the fee payment.' );
-		if ( ! empty( $_FILES['fee_shot']['size'] ) && $_FILES['fee_shot']['size'] > 8 * MB_IN_BYTES ) epe_register_fail( $code, 'The screenshot is too big. Please send a smaller picture (up to 8 MB).' );
-		$up = epe_save_upload( 'fee_shot', 'fee' );
-		if ( ! $up ) epe_register_fail( $code, 'Please add the screenshot of the fee payment.' );
-		if ( is_wp_error( $up ) ) epe_register_fail( $code, 'Fee screenshot: ' . $up->get_error_message() . ' Please send a photo (JPG / PNG) or PDF.' );
+		// The fee proof is optional: a photo / screenshot (fee_shot) or a PDF (fee_pdf).
+		$up = null;
+		foreach ( array( 'fee_shot', 'fee_pdf' ) as $ff ) {
+			if ( $up || empty( $_FILES[ $ff ]['name'] ) ) continue;
+			$tip = ' You can choose another photo (JPG / PNG) or PDF up to 8 MB, or register without it and send it on WhatsApp later.';
+			if ( ! empty( $_FILES[ $ff ]['size'] ) && $_FILES[ $ff ]['size'] > 8 * MB_IN_BYTES ) epe_register_fail( $code, 'The fee file is too big.' . $tip );
+			$up = epe_save_upload( $ff, 'fee' );
+			if ( is_wp_error( $up ) ) epe_register_fail( $code, 'Fee file: ' . $up->get_error_message() . $tip );
+		}
 		$fee = array( 'mode' => $mode, 'bank' => substr( epe_post_text( 'pay_bank' ), 0, 60 ), 'holder' => $holder, 'months' => $months,
 			'start' => $start, 'expiry' => gmdate( 'Y-m-d', strtotime( $start . ' +' . $months . ' months -1 day' ) ),
-			'file' => $up[0], 'file_name' => $up[1], 'time' => epe_now(), 'status' => 'pending' );
+			'file' => $up ? $up[0] : '', 'file_name' => $up ? $up[1] : '', 'time' => epe_now(), 'status' => 'pending' );
 	}
 
 	// Claim a private link (works only once, even if the form is sent twice).
@@ -343,7 +361,7 @@ function epe_handle_registration() {
 		update_user_meta( $sid, 'epe_start', $inv ? ( $inv->start_date ? $inv->start_date : epe_today() ) : $fee['start'] );
 		update_user_meta( $sid, 'epe_expiry', $inv ? (string) $inv->expiry : $fee['expiry'] );
 		update_user_meta( $sid, 'epe_status', 'active' ); // lessons open straight away; the fee screenshot is kept for the record
-		update_user_meta( $sid, 'epe_source', $fee ? 'registration form (fee screenshot)' : ( $as_admin ? 'registration link (filled by admin)' : 'registration link' ) );
+		update_user_meta( $sid, 'epe_source', $fee ? ( $fee['file'] ? 'registration form (fee proof sent)' : 'registration form (no fee proof yet)' ) : ( $as_admin ? 'registration link (filled by admin)' : 'registration link' ) );
 		update_user_meta( $sid, 'epe_phone', $kphone ? $kphone : $phone );
 		if ( $inv && $inv->group_id ) epe_add_to_group( $inv->group_id, $sid );
 	};
@@ -372,7 +390,7 @@ function epe_handle_registration() {
 			if ( is_wp_error( $r ) ) $undo( $r->get_error_message() );
 			$main = $r[0];
 			update_user_meta( $main, 'epe_phone', $phone );
-			update_user_meta( $main, 'epe_source', $fee ? 'registration form (fee screenshot)' : 'registration link' );
+			update_user_meta( $main, 'epe_source', $fee ? ( $fee['file'] ? 'registration form (fee proof sent)' : 'registration form (no fee proof yet)' ) : 'registration link' );
 			update_user_meta( $main, 'epe_details', array_filter( array( 'Email' => $email, 'WhatsApp' => $phone ) ) );
 			$created[] = array( 'role' => 'Parent', 'name' => $name, 'username' => $username );
 		}
@@ -413,7 +431,8 @@ function epe_handle_registration() {
 			. 'Parent / student: ' . $name . "\nWhatsApp: " . $phone . "\n" . ( $email ? 'Email: ' . $email . "\n" : '' );
 		foreach ( $kids as $i => $k ) $txt .= 'Child ' . ( $i + 1 ) . ': ' . $k['name'] . ( $k['phone'] ? ' · WhatsApp ' . $k['phone'] : '' ) . "\n";
 		if ( $fee ) $txt .= "\nFee: " . $fee['mode'] . ( $fee['bank'] ? ' (' . $fee['bank'] . ')' : '' ) . ' · paid by ' . $fee['holder'] . ' · ' . $fee['months'] . ' month' . ( $fee['months'] > 1 ? 's' : '' ) . ' from ' . epe_fmt_date( $fee['start'] ) . "\n"
-			. "\nSee the fee screenshot and choose the level / class (log in first): " . add_query_arg( 'epe_back', 'requests', epe_login_url() ) . "\n";
+			. "Fee proof: " . ( $fee['file'] ? 'sent (' . ( preg_match( '/\.pdf$/i', $fee['file'] ) ? 'PDF' : 'photo' ) . ')' : 'NOT sent yet. Please ask for it on WhatsApp' ) . "\n"
+			. "\nSee the registration and choose the level / class (log in first): " . add_query_arg( 'epe_back', 'requests', epe_login_url() ) . "\n";
 		$txt .= "\nAccounts: " . implode( ', ', wp_list_pluck( $created, 'username' ) ) . "\nLogin email to the family: " . array( 'sent' => 'sent', 'failed' => 'NOT delivered — send the login on WhatsApp from the portal', 'none' => 'no email' )[ $email_status ] . "\n";
 		wp_mail( $admin_mail, '🎉 New registration: ' . $name, "A family has registered on the portal.\n\n" . $txt );
 	}
@@ -569,8 +588,7 @@ add_shortcode( 'epe_register', function () {
 		$h .= epe_field( 'Account holder name (who paid the fee)', epe_input( 'pay_holder', $o( 'pay_holder' ), 'text', 'required' ) );
 		$h .= epe_field( 'Fee paid for', $sel( 'months', $months, $o( 'months' ) ) );
 		$h .= epe_field( 'Starting date', epe_input( 'start', $o( 'start' ) ? $o( 'start' ) : epe_today(), 'date', 'required' ) );
-		$h .= epe_field( 'Fee screenshot', '<input type="file" name="fee_shot" accept="image/*,application/pdf" required>', '📸 A photo or screenshot of the payment.' . ( $err ? ' Please add it again.' : '' ) );
-		$h .= '</div>';
+		$h .= '</div>' . epe_fee_picker( $err );
 	}
 	$h .= '<p class="epe-muted">🔐 You do not need to make a username or password. We make them for you and ' . ( $as_admin ? 'show them to you' : 'send them to your email' ) . ' right away' . ( 'family' === $kind ? ' (one password for the whole family)' : '' ) . '.</p>';
 	$h .= '<button type="submit" class="epe-btn epe-btn-big">' . ( $as_admin ? 'Create the accounts' : 'Register' ) . '</button></form>';
@@ -586,7 +604,7 @@ function epe_signups_card() {
 	if ( ! $ids ) return '';
 	$groups = array();
 	foreach ( epe_get_groups() as $g ) if ( 'active' === $g->status ) $groups[ $g->id ] = epe_group_label( $g ) . ' (' . epe_level_label( $g->level ) . ')';
-	$h = '<p class="epe-muted">Families who filled the registration form. Their accounts are already open. The fee screenshot is here for your record — choose the level and class, then tap <strong>Save</strong>.</p>';
+	$h = '<p class="epe-muted">Families who filled the registration form. Their accounts are already open. The fee screenshot or PDF is here for your record (if they sent one) — choose the level and class, then tap <strong>Save</strong>.</p>';
 	foreach ( $ids as $pid ) {
 		$u  = get_userdata( $pid );
 		$sg = get_user_meta( $pid, 'epe_signup', true );
@@ -596,8 +614,8 @@ function epe_signups_card() {
 		foreach ( $kids as $k ) { $kp = get_user_meta( $k->ID, 'epe_phone', true ); $kl[] = esc_html( $k->display_name ) . ' <small>(' . esc_html( $k->user_login ) . ( $kp && $kp !== get_user_meta( $pid, 'epe_phone', true ) ? ' · 📱 ' . esc_html( $kp ) : '' ) . ')</small>'; }
 		$phone = get_user_meta( $pid, 'epe_phone', true );
 		$url   = epe_file_url( 'fee', $pid );
-		$img   = preg_match( '/\.pdf$/i', $sg['file'] ) ? '<a class="epe-btn epe-btn-small epe-btn-light" target="_blank" href="' . esc_url( $url ) . '">📄 Open fee PDF</a>'
-			: '<a target="_blank" href="' . esc_url( $url ) . '" title="Open full size"><img class="epe-feeshot" src="' . esc_url( $url ) . '" alt="Fee screenshot"></a>';
+		$img   = empty( $sg['file'] ) ? '<div class="epe-nofee">No Fee Proof Yet<small>Please ask for it on WhatsApp</small></div>' : ( preg_match( '/\.pdf$/i', $sg['file'] ) ? '<a class="epe-btn epe-btn-small epe-btn-light" target="_blank" href="' . esc_url( $url ) . '">📄 Open fee PDF</a>'
+			: '<a target="_blank" href="' . esc_url( $url ) . '" title="Open full size"><img class="epe-feeshot" src="' . esc_url( $url ) . '" alt="Fee screenshot"></a>' );
 		$info  = '<p><strong>' . esc_html( $u->display_name ) . '</strong> · 📱 ' . esc_html( $phone ) . ( $u->user_email ? ' · ' . esc_html( $u->user_email ) : '' ) . ' · ' . esc_html( epe_fmt_date( $sg['time'] ) ) . '</p>'
 			. '<p>🧒 ' . ( $kl ? implode( ', ', $kl ) : '—' ) . '</p>'
 			. '<p>💳 ' . esc_html( $sg['mode'] . ( $sg['bank'] ? ' · ' . $sg['bank'] : '' ) ) . ' · paid by <strong>' . esc_html( $sg['holder'] ) . '</strong> · <strong>' . (int) $sg['months'] . ' month' . ( $sg['months'] > 1 ? 's' : '' ) . '</strong></p>'
@@ -647,7 +665,7 @@ epe_handler( 'epe_signup_seen', 'admin', function () {
 	$sg  = get_user_meta( $pid, 'epe_signup', true );
 	if ( is_array( $sg ) ) { $sg['status'] = 'seen'; update_user_meta( $pid, 'epe_signup', $sg ); }
 	epe_signup_remove( $pid );
-	epe_done( 'Removed from the list. The fee screenshot stays on the student page.' );
+	epe_done( 'Removed from the list. A fee screenshot or PDF stays on the student page.' );
 } );
 
 epe_handler( 'epe_form_key_new', 'admin', function () {

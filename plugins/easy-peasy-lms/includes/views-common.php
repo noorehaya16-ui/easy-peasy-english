@@ -437,7 +437,7 @@ function epe_view_student_detail( $sid, $editable = false ) {
 	if ( epe_is_admin() ) {
 		foreach ( epe_student_parent_ids( $sid ) as $pid ) {
 			$sg = get_user_meta( $pid, 'epe_signup', true );
-			if ( is_array( $sg ) && ! empty( $sg['file'] ) ) { $h .= '<p class="epe-muted">💳 Fee: ' . esc_html( $sg['mode'] . ( $sg['bank'] ? ' · ' . $sg['bank'] : '' ) . ' · paid by ' . $sg['holder'] . ' · ' . $sg['months'] . ' month' . ( $sg['months'] > 1 ? 's' : '' ) . ' · ' . epe_fmt_date( $sg['time'] ) ) . ' · <a target="_blank" href="' . esc_url( epe_file_url( 'fee', $pid ) ) . '">📸 Fee screenshot</a></p>'; break; }
+			if ( is_array( $sg ) ) { $h .= '<p class="epe-muted">💳 Fee: ' . esc_html( $sg['mode'] . ( $sg['bank'] ? ' · ' . $sg['bank'] : '' ) . ' · paid by ' . $sg['holder'] . ' · ' . $sg['months'] . ' month' . ( $sg['months'] > 1 ? 's' : '' ) . ' · ' . epe_fmt_date( $sg['time'] ) ) . ( empty( $sg['file'] ) ? ' · No fee proof yet' : ' · <a target="_blank" href="' . esc_url( epe_file_url( 'fee', $pid ) ) . '">' . ( preg_match( '/\.pdf$/i', $sg['file'] ) ? '📄 Fee PDF' : '📸 Fee screenshot' ) . '</a>' ) . '</p>'; break; }
 		}
 	}
 	$h .= '</div></div>';

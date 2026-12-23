@@ -50,17 +50,17 @@
    {
     "id": "r-fee",
     "title": "Fees Ki Maloomat Aur Register",
-    "sub": "Fees ki raseed ka screenshot apne mobile mein tayyar rakhein.",
+    "sub": "Fees ki raseed ka screenshot ya PDF ho to sath laga dein. Yeh lazmi nahi.",
     "steps": [
      "<b>Payment mode</b> chunein aur bank ya app ka naam likhein.",
      "<b>Account holder name</b>: jis ke account se fees gayi, us ka naam likhein.",
      "<b>Fee paid for</b> mein mahine aur <b>Starting date</b> mein shuru hone ki tareekh chunein.",
-     "<b>Choose File</b> se fees ka screenshot lagayein, phir <b>Register</b> dabayein."
+     "Tasveer ke liye <b>Photo / Screenshot</b> ya PDF ke liye <b>PDF File</b> dabayein (optional), phir <b>Register</b> dabayein."
     ],
-    "tip": "Screenshot 8 MB se chhota ho. Register sirf ek dafa dabayein aur page khulne ka intezar karein.",
-    "since": "",
+    "tip": "Raseed na ho to us ke baghair bhi Register karein aur baad mein WhatsApp par bhej dein. Register sirf ek dafa dabayein.",
+    "since": "1.13.0",
     "w": 560,
-    "h": 1149
+    "h": 1052
    },
    {
     "id": "r-done",
@@ -75,7 +75,7 @@
     "tip": "Yeh maloomat email par bhi aati hai. Email nazar na aaye to Spam folder dekhein.",
     "since": "",
     "w": 560,
-    "h": 1068
+    "h": 1055
    },
    {
     "id": "login",

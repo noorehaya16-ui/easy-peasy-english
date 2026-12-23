@@ -101,9 +101,9 @@ J=[
 ('Bachon Ke Naam','Ek se zyada bachay hon to sab ke naam yahin likhein.','r-kids',[
  '<b>Child 1 name</b> mein pehle bachay ka naam likhein.','Bachay ka apna WhatsApp ho to number likhein, warna khali chhor dein.','Doosra bacha ho to <b>+ Add another child</b> dabayein.','Ghalti se khul jaye to <b>Remove</b> dabayein.'],
  'Har bachay ka alag account banta hai, is liye har bachay ka naam alag likhein.'),
-('Fees Ki Maloomat Aur Register','Fees ki raseed ka screenshot apne mobile mein tayyar rakhein.','r-fee',[
- '<b>Payment mode</b> chunein aur bank ya app ka naam likhein.','<b>Account holder name</b>: jis ke account se fees gayi, us ka naam likhein.','<b>Fee paid for</b> mein mahine aur <b>Starting date</b> mein shuru hone ki tareekh chunein.','<b>Choose File</b> se fees ka screenshot lagayein, phir <b>Register</b> dabayein.'],
- 'Screenshot 8 MB se chhota ho. Register sirf ek dafa dabayein aur page khulne ka intezar karein.'),
+('Fees Ki Maloomat Aur Register','Fees ki raseed ka screenshot ya PDF ho to sath laga dein. Yeh lazmi nahi.','r-fee',[
+ '<b>Payment mode</b> chunein aur bank ya app ka naam likhein.','<b>Account holder name</b>: jis ke account se fees gayi, us ka naam likhein.','<b>Fee paid for</b> mein mahine aur <b>Starting date</b> mein shuru hone ki tareekh chunein.','Tasveer ke liye <b>Photo / Screenshot</b> ya PDF ke liye <b>PDF File</b> dabayein (optional), phir <b>Register</b> dabayein.'],
+ 'Raseed na ho to us ke baghair bhi Register karein aur baad mein WhatsApp par bhej dein. Register sirf ek dafa dabayein.'),
 ('Username Aur Password Save Karein','Registration mukammal hote hi yeh page khulta hai.','r-done',[
  'Is page ka foran <b>screenshot</b> le lein.','<b>Parent</b> ka username walidain ke liye hai.','<b>Child</b> ka username bachay ke liye hai. Har bachay ka username alag hai.','Poore ghar ka <b>password ek hi</b> hai.'],
  'Yeh maloomat email par bhi aati hai. Email nazar na aaye to Spam folder dekhein.'),
@@ -216,7 +216,7 @@ build('teacher-guide','Teacher Portal Guide','Class, lessons, homework aur repor
 import json
 from PIL import Image
 OUT=os.path.join(D,'../../plugins/easy-peasy-lms/assets/guide'); os.makedirs(OUT,exist_ok=True)
-SINCE={'t-new':'1.12.0','t-assigned':'1.12.0','t-given':'1.12.0','t-repeat':'1.12.0','t-hwgiven':'1.12.0'}  # shows a "New" tag while that version is current
+SINCE={'r-fee':'1.13.0','t-new':'1.12.0','t-assigned':'1.12.0','t-given':'1.12.0','t-repeat':'1.12.0','t-hwgiven':'1.12.0'}  # shows a "New" tag while that version is current
 G={}; used=set()
 for role,title,sub,steps,qa in [('join','Portal Join Guide','Registration se pehli class tak',J,QA),('student','Student Guide','Portal istemal karne ka aasan tareeqa',S,QA1),('parent','Parent Guide','Apne bachay ki parhai dekhnay ka aasan tareeqa',P,QA1),('teacher','Teacher Guide','Class, lessons, homework aur report ka aasan tareeqa',TS,TQ)]:
     L2=[]

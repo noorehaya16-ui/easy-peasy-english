@@ -1,5 +1,8 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.13.0
+- Registration form: the fee proof is optional, with two buttons: Photo / Screenshot and PDF File. The school sees "No Fee Proof Yet" when nothing was sent.
+
 ## 1.12.1
 - A wrong password in the WordPower or Games form now shows the right message (the portal was sending those forms to its own login page).
 

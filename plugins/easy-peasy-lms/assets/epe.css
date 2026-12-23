@@ -1273,6 +1273,19 @@ body .epe-app button.epe-wordcard .epe-urdu { display: block; line-height: 1.9; 
 }
 .epe-guide-acts { display: flex; flex-wrap: wrap; gap: 10px; }
 .epe-guide-acts [hidden] { display: none !important; }
+/* 1.13.0: fee screenshot or PDF on the registration form (optional) */
+.epe-app .epe-feepick { margin: 6px 0 18px; }
+.epe-app .epe-feepick-t { margin: 0 0 8px; }
+.epe-app .epe-feepick-b { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.epe-app.epe-app .epe-feepick-b label.epe-btn { position: relative !important; display: flex !important; align-items: center; justify-content: center; gap: 6px; min-height: 54px; margin: 0; overflow: hidden; text-align: center; cursor: pointer; }
+.epe-app .epe-feepick-b label.epe-btn:focus-within { outline: 3px solid #5b2a86; outline-offset: 2px; }
+.epe-app.epe-app .epe-feepick-b input[type="file"] { position: absolute !important; left: 50%; bottom: 0; width: 1px !important; height: 1px !important; min-height: 0 !important; margin: 0; padding: 0 !important; border: 0 !important; opacity: 0; pointer-events: none; }
+.epe-app .epe-feepick-n { margin: 8px 0 6px; overflow-wrap: anywhere; }
+.epe-app .epe-feepick-n.is-ok { color: #166534; font-weight: 700; } .epe-app .epe-feepick-n.is-bad { color: #9f1239; font-weight: 700; }
+.epe-app .epe-nofee { width: 150px; box-sizing: border-box; padding: 18px 10px; border-radius: 12px; border: 2px dashed #d9bfdd; background: #fff; text-align: center; font-weight: 700; }
+.epe-app .epe-nofee small { display: block; margin-top: 4px; font-weight: 400; }
+@media (max-width: 420px) { .epe-app .epe-feepick-b { grid-template-columns: 1fr; } }
+
 /* ==== Theme Guard (generated): the Elementor theme paints every button purple on hover and focus; these keep our own button colours ==== */
 body .epe-app .epe-tile,
 body .epe-app .epe-tile:hover,
