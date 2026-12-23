@@ -28,6 +28,13 @@
 				}, 100);
 			}
 			if (q.img) { var im = el('img', 'ezg-q-img'); im.src = q.img; im.alt = ''; wrap.appendChild(im); }
+			if (q.snd) {
+				var lb = btn('ezg-listen', '', function () { EPG.play(q.snd); lb.classList.remove('ezg-playing'); void lb.offsetWidth; lb.classList.add('ezg-playing'); });
+				lb.appendChild(EPG.svg('sound', 34)); lb.appendChild(el('span', 'ezg-listen-t', 'Listen'));
+				lb.setAttribute('aria-label', 'Listen to the sound');
+				wrap.appendChild(lb);
+				setTimeout(function () { if (wrap.contains(lb)) lb.click(); }, 350);
+			}
 			if (q.q) wrap.appendChild(el('div', 'ezg-q', q.q));
 			var opts = el('div', 'ezg-opts');
 			var list = EPG.shuffle(q.opts);
@@ -266,7 +273,7 @@
 			});
 			grid.appendChild(b); return b;
 		});
-		function show() { g.progress(i + 1, order.length); prompt.innerHTML = ''; prompt.appendChild(side(order[i].b)); }
+		function show() { g.progress(i + 1, order.length); prompt.innerHTML = ''; prompt.appendChild(EPG.sideAuto(order[i].b)); }
 		g.stage.appendChild(prompt); g.stage.appendChild(grid);
 		show();
 	};
@@ -310,13 +317,13 @@
 		var prompt = el('div', 'ezg-prompt');
 		var sky = el('div', 'ezg-sky');
 		g.stage.appendChild(prompt); g.stage.appendChild(sky);
-		var colors = ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#a855f7', '#ec4899'];
+		var colors = ['#5b2a86', '#0f766e', '#a86b12', '#3d5a80', '#9b3b32', '#b8355f'];
 		function next() {
 			sky.innerHTML = '';
 			if (i >= rounds.length) return g.finish({ correct: correct, total: rounds.length });
 			g.progress(i + 1, rounds.length); g.track(correct, rounds.length);
 			var cur = rounds[i], first = true, over = false;
-			prompt.innerHTML = ''; prompt.appendChild(side(cur.b));
+			prompt.innerHTML = ''; prompt.appendChild(EPG.sideAuto(cur.b));
 			var others = EPG.shuffle(items.filter(function (x) { return EPG.key(x.a) !== EPG.key(cur.a); })).slice(0, 3);
 			var opts = EPG.shuffle([cur].concat(others));
 			var lanes = EPG.shuffle([0, 1, 2, 3]);
@@ -367,7 +374,7 @@
 			holes.push({ h: h, m: m, it: null, t: null });
 		}
 		g.stage.appendChild(prompt); g.stage.appendChild(field);
-		function newTarget() { cur = items[Math.floor(Math.random() * items.length)]; prompt.innerHTML = ''; prompt.appendChild(side(cur.b)); }
+		function newTarget() { cur = items[Math.floor(Math.random() * items.length)]; prompt.innerHTML = ''; prompt.appendChild(EPG.sideAuto(cur.b)); }
 		function res() { return { correct: hits, total: hits + wrong, points: Math.max(0, hits * 10 - wrong * 5) }; }
 		holes.forEach(function (o) {
 			o.m.addEventListener('click', function () {
@@ -408,7 +415,7 @@
 		var boxes = el('div', 'ezg-groups ezg-groups-' + groups.length);
 		var counts = groups.map(function (gr, gi) {
 			var b = btn('ezg-group ezg-c' + gi);
-			b.appendChild(el('strong', '', gr.g));
+			var hd = el('strong', 'ezg-group-h'); hd.appendChild(side(gr.g)); b.appendChild(hd);
 			var list = el('span', 'ezg-group-list');
 			b.appendChild(list);
 			b.addEventListener('click', function () { drop(gi, b, list); });
@@ -419,7 +426,7 @@
 		function show() {
 			if (i >= queue.length) return g.finish(res(), speed ? 'All sorted!' : '');
 			if (!speed) g.progress(i + 1, queue.length);
-			card.textContent = queue[i].t;
+			card.innerHTML = ''; card.appendChild(side(queue[i].t));
 			card.classList.remove('ezg-in'); void card.offsetWidth; card.classList.add('ezg-in');
 		}
 		function drop(gi, b, list) {
@@ -428,12 +435,12 @@
 			if (it.gi === gi) {
 				EPG.sound.ok();
 				if (first || speed) { correct++; g.addScore(speed ? 10 : 1); }
-				list.appendChild(el('span', 'ezg-group-item', it.t));
+				var gi2 = el('span', 'ezg-group-item'); gi2.appendChild(side(it.t)); list.appendChild(gi2);
 				EPG.flash(b, 'ezg-right');
 				i++; first = true;
 			} else {
 				EPG.sound.bad(); EPG.shake(card); EPG.flash(b, 'ezg-wrong');
-				if (speed) { wrong++; g.addScore(-5); var lst = counts[it.gi]; lst.appendChild(el('span', 'ezg-group-item ezg-late', it.t)); i++; }
+				if (speed) { wrong++; g.addScore(-5); var lst = counts[it.gi]; var gl = el('span', 'ezg-group-item ezg-late'); gl.appendChild(side(it.t)); lst.appendChild(gl); i++; }
 				else first = false;
 			}
 			g.track(res().correct, res().total, res().points);
@@ -489,7 +496,7 @@
 	E.wheel = function (g, items) {
 		g.timeEl.hidden = true;
 		var list = items.slice(0, 24), rot = 0, spinning = false;
-		var colors = ['#6c2bd9', '#ec4899', '#f59e0b', '#10b981', '#3b82f6', '#ef4444', '#8b5cf6', '#14b8a6'];
+		var colors = ['#5b2a86', '#c9a24a', '#0f766e', '#3d5a80', '#a86b12', '#9b3b32', '#55606e', '#b8355f'];
 		var wrap = el('div', 'ezg-wheel-wrap');
 		var pointer = el('div', 'ezg-wheel-pointer', '▼');
 		var holder = el('div', 'ezg-wheel');

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Easy Peasy English LMS
  * Description: Custom learning management system for Easy Peasy English: Admin, Teacher, Student and Parent portals, groups, gradual lesson release, homework, feedback, progress and access expiry.
- * Version:     1.10.1
+ * Version:     1.13.0
  * Author:      Easy Peasy English
  * Text Domain: epe-lms
  * Requires PHP: 7.4
@@ -10,7 +10,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'EPE_VERSION', '1.10.1' );
+define( 'EPE_VERSION', '1.13.0' );
 define( 'EPE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EPE_URL', plugin_dir_url( __FILE__ ) );
 
@@ -44,8 +44,12 @@ require_once EPE_DIR . 'includes/lesson-design.php';
 require_once EPE_DIR . 'includes/deemoji.php';
 require_once EPE_DIR . 'includes/scorecard.php';
 require_once EPE_DIR . 'includes/skills.php';
+require_once EPE_DIR . 'includes/monthly-report.php';
 require_once EPE_DIR . 'includes/student-path.php';
 require_once EPE_DIR . 'includes/live-room.php';
+require_once EPE_DIR . 'includes/assigned.php';
+require_once EPE_DIR . 'includes/guide.php';
+require_once EPE_DIR . 'includes/trash.php';
 require_once EPE_DIR . 'includes/course-pages.php';
 
 register_activation_hook( __FILE__, 'epe_activate' );

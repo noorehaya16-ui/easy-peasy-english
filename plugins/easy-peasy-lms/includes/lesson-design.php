@@ -73,6 +73,7 @@ function epe_icon( $name, $size = 22 ) {
 		'stop'     => '<rect x="6" y="6" width="12" height="12" rx="2"/>',
 		'puzzle'   => '<path d="M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4v-4a2 2 0 1 0 0-4z"/>',
 		'blend'    => '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+		'help'     => '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.8"/><path d="M12 16.8v.1"/>',
 		'eraser'   => '<path d="M7 21h13M5 15l9-9 5 5-9 9H7z"/>',
 	);
 	$d = isset( $p[ $name ] ) ? $p[ $name ] : $p['star'];

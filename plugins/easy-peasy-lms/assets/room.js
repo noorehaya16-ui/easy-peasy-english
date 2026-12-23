@@ -6,6 +6,9 @@
 	if (!C || !root) return;
 	var body = root.querySelector('.epe-room-body');
 	var IS_T = C.role === 'teacher';
+	var IS_G = !!C.guest; // a guest from a trial-class link (no account)
+	function gq(path) { return IS_G ? path + (path.indexOf('?') < 0 ? '?' : '&') + 'g=' + encodeURIComponent(C.guest) : path; }
+	function hdr(h) { h = h || {}; if (C.nonce) h['X-WP-Nonce'] = C.nonce; return h; }
 
 	var I = {
 		mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
@@ -17,14 +20,25 @@
 		hand: '<svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5a1.5 1.5 0 0 1 3 0V11m0-5a1.5 1.5 0 0 1 3 0v8c0 4-2.5 7-6.5 7-3 0-4.5-1.5-6-4L3 13.5a1.5 1.5 0 0 1 2.5-1.6L8 15" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 		chat: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>',
 		leave: '<svg viewBox="0 0 24 24"><path d="M3 15c5-5 13-5 18 0l-3 3-3-2v-3c-2-.7-4-.7-6 0v3l-3 2z" fill="currentColor"/></svg>',
-		star: '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1-4.5-4.2 6.1-.8z" fill="currentColor"/></svg>'
+		star: '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1-4.5-4.2 6.1-.8z" fill="currentColor"/></svg>',
+		board: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 20l4-4 4 4M7 12l3-3 2 2 4-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+		pen: '<svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>',
+		hl: '<svg viewBox="0 0 24 24"><path d="M9 15l-3 5h6l1-2M9 15l7-11 4 3-7 11z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M3 21h18" stroke="#facc15" stroke-width="3"/></svg>',
+		text: '<svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+		undo: '<svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 0 1 0 10h-3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+		trash: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>',
+		x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+		timer: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 9v4l3 2M9 2h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+		poll: '<svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+		full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+		out: '<svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M3 20c1-4 4-6 7-6s4 1 5 2M16 17h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
 	};
 	function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 	function $(s, n) { return (n || root).querySelector(s); }
 	function api(path, data, method) {
-		var o = { method: method || (data ? 'POST' : 'GET'), credentials: 'same-origin', headers: { 'X-WP-Nonce': C.nonce } };
+		var o = { method: method || (data ? 'POST' : 'GET'), credentials: 'same-origin', headers: hdr() };
 		if (data) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(data); }
-		return fetch(C.rest + path, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.message || 'Network problem'); e.status = r.status; e.data = j.data; throw e; } return j; }); });
+		return fetch(C.rest + gq(path), o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.message || 'Network problem'); e.status = r.status; e.data = j.data; throw e; } return j; }); });
 	}
 	function waitIce(pc) {
 		return new Promise(function (res) {
@@ -56,21 +70,43 @@
 	/* ---------- first screen: camera check, then start / join ---------- */
 	function lobby() {
 		if (!supported()) { body.innerHTML = '<div class="epe-notice epe-notice-error">This browser cannot open the class. Please use Google Chrome (computer or Android) or Safari (iPhone).</div>' + meetBackup(); return; }
-		body.innerHTML = '<div class="epe-room-lobby"><div class="epe-room-preview"><video muted playsinline autoplay></video><span class="epe-room-nocam" hidden>Camera is off</span></div>' +
+		body.innerHTML = '<div class="epe-room-lobby"><div class="epe-room-preview"><video muted playsinline autoplay></video><span class="epe-room-nocam" hidden>Camera is off</span><div class="epe-room-ptools"><button type="button" class="epe-room-pt" data-pt="mic" aria-label="Microphone on or off">' + I.mic + '</button><button type="button" class="epe-room-pt" data-pt="cam" aria-label="Camera on or off">' + I.cam + '</button></div></div>' +
 			'<div class="epe-room-lobby-side"><h3>' + (IS_T ? 'Ready to teach?' : 'Ready to join?') + '</h3>' +
 			'<p class="epe-room-status">Allow the camera and microphone when the browser asks.</p>' +
 			(IS_T ? '<p class="epe-muted">Use a computer with Chrome, good internet (5 Mbps upload or more) and headphones if you can. Keep this tab open during the class.</p>' +
-				'<label class="epe-room-check"><input type="checkbox" id="epe-room-rec" checked> Record this class</label>'
-				: '<p class="epe-muted">Use headphones if you can. Your teacher will see and hear you.</p>') +
+				'<label class="epe-room-check"><input type="checkbox" id="epe-room-rec" checked> Record this class</label>' +
+				'<label class="epe-room-check"><input type="checkbox" id="epe-room-noface" checked> Hide my camera in the recording</label>'
+				: '<p class="epe-muted">Use headphones if you can. Your teacher will see and hear you.</p>' +
+					(IS_G ? '<label class="epe-room-gname">Your name<input type="text" id="epe-room-gname" maxlength="40" autocomplete="name"></label><p class="epe-muted epe-room-gnote">This class may be recorded. Only the teacher and the students and parents of this class can watch the recording.</p>' : '')) +
 			'<button type="button" class="epe-btn epe-btn-big" id="epe-room-go" disabled>' + (IS_T ? 'Start class' : 'Join class') + '</button>' + meetBackup() + '</div></div>';
-		var go = $('#epe-room-go'), st = $('.epe-room-status');
+		var go = $('#epe-room-go'), st = $('.epe-room-status'), gn = $('#epe-room-gname');
+		if (gn) { try { gn.value = C.guestName || localStorage.getItem('epeGuestName') || ''; } catch (e) { gn.value = C.guestName || ''; } }
+		$('.epe-room-ptools').addEventListener('click', function (e) {
+			var b = e.target.closest('[data-pt]'); if (!b) return;
+			var k = b.getAttribute('data-pt'), tr = k === 'mic' ? micTrack : camTrack; if (!tr) return;
+			tr.enabled = !tr.enabled; ptState();
+		});
 		getMedia().then(function (s) {
-			$('.epe-room-preview video').srcObject = s;
+			$('.epe-room-preview video').srcObject = s; ptState();
 			if (!camTrack) $('.epe-room-nocam').hidden = false;
 			st.textContent = camTrack ? 'Camera and microphone are working.' : 'No camera found. You can still join with your voice.';
 			if (IS_T || roomId) go.disabled = false; else waitTeacher(go, st);
 		}).catch(function () { st.textContent = 'The browser did not allow the microphone. Please allow it (lock icon near the address bar) and reload the page.'; st.classList.add('is-bad'); });
-		go.addEventListener('click', function () { go.disabled = true; go.textContent = 'Connecting...'; (IS_T ? startTeacher() : startStudent()).catch(function (e) { go.disabled = false; go.textContent = 'Try again'; st.textContent = e.message; st.classList.add('is-bad'); }); });
+		go.addEventListener('click', function () {
+			if (gn) { var nm = gn.value.trim(); if (!nm) { st.textContent = 'Please write your name first.'; st.classList.add('is-bad'); gn.focus(); return; } C.myName = nm; try { localStorage.setItem('epeGuestName', nm); } catch (e) {} }
+			go.disabled = true; go.textContent = 'Connecting...'; (IS_T ? startTeacher() : startStudent()).catch(function (e) { go.disabled = false; go.textContent = 'Try again'; st.textContent = e.message; st.classList.add('is-bad'); }); });
+	}
+	/* 1.11.0: camera and mic can be turned off before joining */
+	function ptState() {
+		var m = $('[data-pt="mic"]'), c = $('[data-pt="cam"]'), on;
+		if (m) { on = !!(micTrack && micTrack.enabled); m.classList.toggle('is-off', !on); m.innerHTML = on ? I.mic : I.micOff; m.hidden = !micTrack; }
+		if (c) { on = !!(camTrack && camTrack.enabled); c.classList.toggle('is-off', !on); c.innerHTML = on ? I.cam : I.camOff; c.hidden = !camTrack; }
+		var nc = $('.epe-room-nocam'); if (nc) nc.hidden = !!(camTrack && camTrack.enabled);
+	}
+	function barState() {
+		var m = $('[data-b="mic"]'), c = $('[data-b="cam"]');
+		if (m && micTrack) { m.classList.toggle('is-off', !micTrack.enabled); m.innerHTML = (micTrack.enabled ? I.mic : I.micOff) + '<span>Mic</span>'; }
+		if (c && camTrack) { c.classList.toggle('is-off', !camTrack.enabled); c.innerHTML = (camTrack.enabled ? I.cam : I.camOff) + '<span>Camera</span>'; }
 	}
 	function meetBackup() { return C.meet ? '<p class="epe-room-backup">Problem with the class here? <a href="' + esc(C.meet) + '" target="_blank" rel="noopener">Join on Google Meet instead</a></p>' : ''; }
 	function waitTeacher(go, st) {
@@ -78,7 +114,7 @@
 		var t = setInterval(function () {
 			api('state?group=' + C.group).then(function (j) {
 				if (j.room) { clearInterval(t); roomId = j.room; C.teacher = j.teacher; go.disabled = false; st.textContent = 'Your teacher is here. Tap "Join class".'; go.classList.add('epe-btn-live'); }
-			}).catch(function () {});
+			}).catch(function (e) { if (IS_G && e.status === 403) { clearInterval(t); st.textContent = 'This class link is not active any more.'; st.classList.add('is-bad'); } });
 		}, 5000);
 	}
 
@@ -92,7 +128,7 @@
 			setTimeout(poll, pollWait);
 		}).catch(function (e) {
 			polling = false;
-			if (e.status === 403 || e.status === 404) return classOver('You are not in this class any more.');
+			if (e.status === 403 || e.status === 404) return classOver(IS_G ? 'The class has ended. Thank you!' : 'You are not in this class any more.');
 			setTimeout(poll, 4000);
 		});
 	}
@@ -103,7 +139,7 @@
 	function fast() { pollWait = 700; clearTimeout(fast.t); fast.t = setTimeout(function () { pollWait = baseWait(); }, 20000); }
 
 	/* ================= TEACHER ================= */
-	var T = { peers: {}, ac: null, micSrc: null, recDest: null, screen: null, spot: 0, rec: null, recQ: [], recSeq: 0, recSending: false, recStart: 0, pid: 0 };
+	var T = { peers: {}, ac: null, micSrc: null, recDest: null, screen: null, screenAudio: null, screenSrc: null, spot: 0, rec: null, recQ: [], recSeq: 0, recSending: false, recStart: 0, pid: 0 };
 
 	function startTeacher() {
 		return api('start', { group: C.group }).then(function (j) {
@@ -120,15 +156,18 @@
 	}
 	function teacherUI() {
 		T.wantRec = $('#epe-room-rec') && $('#epe-room-rec').checked;
-		body.innerHTML = '<div class="epe-room-t"><div class="epe-room-stage"><div class="epe-room-me"><video muted playsinline autoplay></video><span class="epe-room-name">You (teacher)</span></div>' +
+		T.hideFace = !$('#epe-room-noface') || $('#epe-room-noface').checked;
+		body.innerHTML = '<div class="epe-room-t"><div class="epe-room-boardwrap" hidden><div class="epe-room-board"><video muted playsinline autoplay hidden></video></div></div><div class="epe-room-timer" hidden></div><div class="epe-room-pop" hidden></div><div class="epe-room-stage"><div class="epe-room-me"><video muted playsinline autoplay></video><span class="epe-room-name">You (teacher)</span></div>' +
 			'<div class="epe-room-grid"></div></div>' +
 			'<div class="epe-room-wait"></div>' +
-			'<div class="epe-room-bar">' + btn('mic', I.mic, 'Mic') + btn('cam', I.cam, 'Camera') + btn('screen', I.screen, 'Share screen') + btn('muteall', I.micOff, 'Mute all') + btn('rec', I.rec, 'Record') + btn('chat', I.chat, 'Chat') +
+			'<div class="epe-room-bar">' + btn('mic', I.mic, 'Mic') + btn('cam', I.cam, 'Camera') + btn('screen', I.screen, 'Share screen') + btn('board', I.board, 'Board') + btn('timer', I.timer, 'Timer') + btn('poll', I.poll, 'Question') + btn('muteall', I.micOff, 'Mute all') + btn('rec', I.rec, 'Record') + btn('chat', I.chat, 'Chat') + btn('full', I.full, 'Full screen') +
 			'<button type="button" class="epe-room-b is-end" data-b="end">' + I.leave + '<span>End class</span></button></div>' +
 			chatHTML() + '</div>';
 		$('.epe-room-me video').srcObject = local;
 		bar(onTeacherButton);
-		setRecBtn(); updateWait();
+		boardSetup($('.epe-room-board'), $('.epe-room-board video'));
+		$('.epe-room-pop').addEventListener('click', pollPop);
+		setRecBtn(); updateWait(); barState(); liveOn();
 	}
 	function btn(k, icon, label) { return '<button type="button" class="epe-room-b" data-b="' + k + '">' + icon + '<span>' + label + '</span></button>'; }
 	function bar(fn) { $('.epe-room-bar').addEventListener('click', function (e) { var b = e.target.closest('[data-b]'); if (b) fn(b.getAttribute('data-b'), b); }); }
@@ -139,6 +178,10 @@
 		if (k === 'muteall') { each(function (p) { dcSend(p, { t: 'mute' }); }); toast('Everyone is muted. Students can unmute to speak.'); }
 		if (k === 'rec') T.rec ? stopRecording() : startRecording();
 		if (k === 'chat') toggleChat();
+		if (k === 'board') setBoard(!B.open);
+		if (k === 'full') fullScreen();
+		if (k === 'poll') { var pp = $('.epe-room-pop'); if (!pp.hidden && !Q) pp.hidden = true; else if (Q) pollResults(); else pollForm(); }
+		if (k === 'timer') { var tp = $('.epe-room-pop'); tp.innerHTML = '<h4>Timer</h4><div class="epe-room-pre">' + [1, 2, 3, 5, 10].map(function (m) { return '<button type="button" data-p="timer" data-s="' + m * 60 + '">' + m + ' min</button>'; }).join('') + '<button type="button" data-p="timer" data-s="0">Stop</button></div><div class="epe-room-poprow"><button type="button" data-p="x">Close</button></div>'; tp.hidden = false; }
 		if (k === 'end' && confirm('End the class for everyone?')) endClass();
 	}
 	function each(fn) { Object.keys(T.peers).forEach(function (k) { fn(T.peers[k], +k); }); }
@@ -153,7 +196,7 @@
 			if (!p.s) return;
 			p.s.main.replaceTrack(mainTrack()).catch(function () {});
 			p.s.spot.replaceTrack(spotTrackFor(uid)).catch(function () {});
-			dcSend(p, { t: 'spot', name: T.spot ? (T.peers[T.spot] ? T.peers[T.spot].name : '') : (T.screen ? C.myName : ''), me: T.spot === uid });
+			dcSend(p, { t: 'spot', share: !!T.screen, name: T.spot ? (T.peers[T.spot] ? T.peers[T.spot].name : '') : (T.screen ? C.myName : ''), me: T.spot === uid });
 		});
 	}
 
@@ -165,7 +208,7 @@
 			else if (m.kind === 'bye') dropPeer(m.from, true);
 		} else {
 			if (m.kind === 'offer') { fast(); acceptOffer(b); }
-			else if (m.kind === 'hello') api('join', { room: roomId }).catch(function () {}); // the teacher (re)started: say we are here
+			else if (m.kind === 'hello') api('join', { room: roomId, name: C.myName }).catch(function () {}); // the teacher (re)started: say we are here
 		}
 	}
 
@@ -176,6 +219,7 @@
 		T.peers[uid] = p;
 		// what this student hears: teacher + every other student
 		if (T.micSrc) T.micSrc.connect(p.dest);
+		if (T.screenSrc) T.screenSrc.connect(p.dest); // the sound of a shared tab or screen
 		each(function (o, id) { if (id !== uid && o.src) o.src.connect(p.dest); });
 		p.s = {
 			main: pc.addTransceiver(mainTrack() || 'video', { direction: 'sendrecv' }).sender,
@@ -183,7 +227,12 @@
 			audio: pc.addTransceiver(p.dest.stream.getAudioTracks()[0], { direction: 'sendrecv' }).sender
 		};
 		p.dc = pc.createDataChannel('ctl');
-		p.dc.onopen = function () { refreshSends(); dcSend(p, { t: 'hi', teacher: C.myName }); sendHistory(p); };
+		p.dc.onopen = function () {
+			refreshSends(); dcSend(p, { t: 'hi', teacher: C.myName }); sendHistory(p);
+			dcSend(p, { t: 'bsync', open: B.open, mode: B.mode, items: B.items.slice(-400) });
+			if (timerLeft()) dcSend(p, { t: 'timer', s: timerLeft() });
+			if (Q) dcSend(p, { t: 'poll', id: Q.id, q: Q.q, o: Q.o });
+		};
 		p.dc.onmessage = function (e) { var d; try { d = JSON.parse(e.data); } catch (x) { return; } teacherData(uid, d); };
 		tile(uid);
 		pc.ontrack = function (e) {
@@ -214,6 +263,7 @@
 		delete T.peers[uid];
 		var el = $('[data-u="' + uid + '"]'); if (el) el.remove();
 		if (T.spot === uid) { T.spot = 0; refreshSends(); }
+		layout();
 		if (left) toast(p.name + ' left');
 		updateWait();
 	}
@@ -221,19 +271,22 @@
 		var p = T.peers[uid], old = $('[data-u="' + uid + '"]'); if (old) old.remove();
 		var el = document.createElement('div'); el.className = 'epe-room-tile'; el.setAttribute('data-u', uid);
 		el.innerHTML = '<video playsinline autoplay muted></video><span class="epe-room-name">' + esc(p.name) + '</span><span class="epe-room-flags"></span>' +
-			'<div class="epe-room-tools"><button type="button" data-a="spot">' + I.star + 'On stage</button><button type="button" data-a="mute">' + I.micOff + 'Mute</button></div>';
+			'<div class="epe-room-tools"><button type="button" data-a="spot">' + I.board + 'On stage</button><button type="button" data-a="mute">' + I.micOff + 'Mute</button><button type="button" data-a="star">' + I.star + 'Star</button><button type="button" data-a="draw">' + I.pen + 'Let draw</button><button type="button" data-a="kick">' + I.out + 'Remove</button></div>';
 		el.addEventListener('click', function (e) {
 			var b = e.target.closest('[data-a]'); if (!b) return;
 			if (b.getAttribute('data-a') === 'spot') { T.spot = T.spot === uid ? 0 : uid; root.querySelectorAll('.epe-room-tile').forEach(function (t) { t.classList.toggle('is-spot', +t.getAttribute('data-u') === T.spot); }); refreshSends(); }
+			else if (b.getAttribute('data-a') === 'star') { p.stars = (p.stars || 0) + 1; dcSend(p, { t: 'star', n: p.stars }); var sm = { t: 'chat', from: C.myName + ' (teacher)', text: p.name + ' got a star!' }; addChat(sm); each(function (o, id) { if (id !== uid) dcSend(o, sm); }); toast(p.name + ' got a star'); flags(uid); }
+			else if (b.getAttribute('data-a') === 'draw') { p.draw = !p.draw; dcSend(p, { t: 'drawok', on: p.draw }); b.lastChild.textContent = p.draw ? 'Stop draw' : 'Let draw'; flags(uid); if (p.draw && !B.open) setBoard(true); }
+			else if (b.getAttribute('data-a') === 'kick') { if (confirm('Remove ' + p.name + ' from the class?')) { dcSend(p, { t: 'kick' }); setTimeout(function () { dropPeer(uid, false); }, 800); } return; }
 			else { dcSend(p, { t: 'mute' }); }
 			if (p.hand) { p.hand = false; flags(uid); dcSend(p, { t: 'hand', up: false }); }
 		});
-		$('.epe-room-grid').appendChild(el); flags(uid);
+		$('.epe-room-grid').appendChild(el); flags(uid); layout();
 	}
 	function flags(uid) {
 		var p = T.peers[uid], el = $('[data-u="' + uid + '"]'); if (!el || !p) return;
 		el.classList.toggle('has-hand', p.hand);
-		$('.epe-room-flags', el).innerHTML = (p.hand ? '<b class="is-hand">' + I.hand + '</b>' : '') + (!p.mic ? '<b>' + I.micOff + '</b>' : '');
+		$('.epe-room-flags', el).innerHTML = (p.hand ? '<b class="is-hand">' + I.hand + '</b>' : '') + (!p.mic ? '<b>' + I.micOff + '</b>' : '') + (p.draw ? '<b>' + I.pen + '</b>' : '') + (p.stars ? '<b class="is-star">' + I.star + p.stars + '</b>' : '');
 	}
 	function updateWait() {
 		var w = $('.epe-room-wait'); if (!w) return;
@@ -247,22 +300,40 @@
 		if (d.t === 'chat') { var m = { t: 'chat', from: p.name, text: String(d.text || '').slice(0, 500) }; addChat(m); each(function (o) { dcSend(o, m); }); }
 		if (d.t === 'hand') { p.hand = !!d.up; flags(uid); if (p.hand) toast(p.name + ' raised a hand'); }
 		if (d.t === 'state') { p.mic = !!d.mic; p.cam = !!d.cam; flags(uid); }
+		if (d.t === 'vote' && Q && d.id === Q.id && +d.i >= 0 && +d.i < Q.o.length) { Q.votes[uid] = +d.i; if (!$('.epe-room-pop').hidden) pollResults(); }
+		if (/^b(new|pts|undo)$/.test(d.t) && p.draw && bApply(d, uid)) bSend(d, uid); // a student allowed to draw: pass it on to the others
 	}
 
 	function startScreen() {
 		if (!navigator.mediaDevices.getDisplayMedia) return toast('Screen sharing needs Chrome on a computer.');
-		navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: 10, max: 15 } }, audio: false }).then(function (s) {
+		var opts = { video: { frameRate: { ideal: 10, max: 15 } }, audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, systemAudio: 'include' };
+		navigator.mediaDevices.getDisplayMedia(opts).catch(function (e) {
+			if (e && e.name === 'NotAllowedError') throw e;
+			return navigator.mediaDevices.getDisplayMedia({ video: opts.video, audio: true }); // older browsers
+		}).then(function (s) {
 			T.screen = s.getVideoTracks()[0];
 			T.screen.contentHint = 'detail';
 			T.screen.onended = stopScreen;
+			T.screenAudio = s.getAudioTracks()[0] || null;
+			if (T.screenAudio) {
+				// the sound goes to every student and into the recording, mixed with the voices
+				T.screenSrc = T.ac.createMediaStreamSource(new MediaStream([T.screenAudio]));
+				T.screenSrc.connect(T.recDest);
+				each(function (p) { T.screenSrc.connect(p.dest); });
+				toast('Screen and sound are shared.');
+			} else toast('Only the picture is shared. For sound, share again and turn on "Also share tab audio" (or "system audio").');
 			$('.epe-room-me video').srcObject = s;
 			$('[data-b="screen"]').classList.add('is-on');
-			refreshSends();
+			refreshSends(); layout();
+			if (B.open) setBoard(true, 'screen'); else toolsState();
 		}).catch(function () {});
 	}
 	function stopScreen() {
 		if (T.screen) T.screen.stop();
-		T.screen = null; $('.epe-room-me video').srcObject = local; $('[data-b="screen"]').classList.remove('is-on'); refreshSends();
+		if (T.screenSrc) try { T.screenSrc.disconnect(); } catch (e) {}
+		if (T.screenAudio) T.screenAudio.stop();
+		T.screen = null; T.screenSrc = null; T.screenAudio = null;
+		if (B.open && B.mode === 'screen') setBoard(true, 'board'); else toolsState(); $('.epe-room-me video').srcObject = local; $('[data-b="screen"]').classList.remove('is-on'); refreshSends(); layout();
 	}
 
 	/* ----- recording: drawn on a canvas in the teacher's browser, uploaded every 10 seconds ----- */
@@ -274,12 +345,12 @@
 		function draw() {
 			g.fillStyle = '#1c1124'; g.fillRect(0, 0, 960, 540);
 			var big = T.spot && T.peers[T.spot] ? $('[data-u="' + T.spot + '"] video') : me;
-			fit(g, big, 0, 0, 660, 540);
+			if (B.open) { recBoard(g, 0, 0, 660, 540); big = null; } else if (big === me && noFace()) faceCard(g, 0, 0, 660, 540, C.myName); else fit(g, big, 0, 0, 660, 540);
 			var list = Object.keys(T.peers).map(function (k) { return [$('[data-u="' + k + '"] video'), T.peers[k].name]; });
-			if (big !== me) list.unshift([me, C.myName]);
+			if (big !== me) list.unshift([B.open && T.screen ? $('.epe-room-board video') : me, C.myName]);
 			list.slice(0, 10).forEach(function (it, i) {
 				var x = 664 + (i % 2) * 148, y = 4 + Math.floor(i / 2) * 107;
-				fit(g, it[0], x, y, 144, 103);
+				if (it[0] === me && noFace()) faceCard(g, x, y, 144, 103, it[1]); else fit(g, it[0], x, y, 144, 103);
 				g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(x, y + 85, 144, 18); g.fillStyle = '#fff'; g.font = '12px sans-serif'; g.fillText(String(it[1]).slice(0, 20), x + 4, y + 98);
 			});
 			g.fillStyle = '#e0457b'; g.beginPath(); g.arc(18, 18, 7, 0, 7); g.fill();
@@ -293,6 +364,17 @@
 		r.start(10000);
 		T.rec = r; T.recWorker = worker; if (!T.recStart) T.recStart = Date.now();
 		setRecBtn(); toast('Recording started');
+	}
+	/* 1.11.0: the teacher's camera can be left out of the recording (a name card instead); a shared screen is still recorded */
+	function noFace() { return T.hideFace && !T.screen; }
+	function faceCard(g, x, y, w, h, name) {
+		g.fillStyle = '#1f2a47'; g.fillRect(x, y, w, h);
+		var r = Math.min(w, h) * .2, cx = x + w / 2, cy = y + h / 2 - r * .25;
+		g.fillStyle = '#5b2a86'; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+		g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold ' + Math.round(r) + 'px sans-serif';
+		g.fillText(String(name || 'T').trim().charAt(0).toUpperCase(), cx, cy);
+		if (h > 200) { g.font = 'bold 20px sans-serif'; g.fillText(String(name || '') + ' (teacher)', cx, cy + r + 30); }
+		g.textAlign = 'start'; g.textBaseline = 'alphabetic';
 	}
 	/* draw a video into a box, filling it (cropped), or a name card if no picture yet */
 	function fit(g, v, x, y, w, h) {
@@ -331,6 +413,7 @@
 	function endClass() {
 		ended = true;
 		each(function (p) { dcSend(p, { t: 'end' }); });
+		liveOff();
 		body.innerHTML = '<div class="epe-room-end"><h3>Ending the class...</h3><p class="epe-room-up"></p></div>';
 		stopRecording().then(function () {
 			return new Promise(function (res) {
@@ -353,27 +436,35 @@
 	/* ================= STUDENT ================= */
 	var S = { pc: null, dc: null, tries: 0, hand: false };
 	function startStudent() {
-		return api('join', { room: roomId }).then(function (j) {
+		return api('join', { room: roomId, name: C.myName }).then(function (j) {
 			C.teacher = j.teacher;
 			studentUI();
 			fast(); poll();
 			S.timer = setTimeout(function () { if (!S.pc || S.pc.connectionState !== 'connected') retryJoin(); }, 25000);
-			window.addEventListener('pagehide', function () { if (!ended) navigator.sendBeacon && fetch(C.rest + 'send', { method: 'POST', keepalive: true, credentials: 'same-origin', headers: { 'X-WP-Nonce': C.nonce, 'Content-Type': 'application/json' }, body: JSON.stringify({ room: roomId, to: C.teacher, kind: 'bye', body: '' }) }); });
+			window.addEventListener('pagehide', function () { if (!ended) navigator.sendBeacon && fetch(C.rest + gq('send'), { method: 'POST', keepalive: true, credentials: 'same-origin', headers: hdr({ 'Content-Type': 'application/json' }), body: JSON.stringify({ room: roomId, to: C.teacher, kind: 'bye', body: '' }) }); });
 		});
 	}
 	function studentUI() {
-		body.innerHTML = '<div class="epe-room-s"><div class="epe-room-main"><video playsinline autoplay></video><div class="epe-room-connect">Connecting to your teacher...</div>' +
+		body.innerHTML = '<div class="epe-room-s"><div class="epe-room-main"><video playsinline autoplay></video><span class="epe-room-name epe-room-tname">Teacher</span><div class="epe-room-connect">Connecting to your teacher...</div>' +
 			'<div class="epe-room-spot" hidden><video playsinline autoplay muted></video><span class="epe-room-name"></span></div>' +
-			'<div class="epe-room-self"><video playsinline autoplay muted></video></div><div class="epe-room-onstage" hidden>You are on stage. Everyone can see you.</div></div>' +
-			'<div class="epe-room-bar">' + btn('mic', I.mic, 'Mic') + btn('cam', I.cam, 'Camera') + btn('hand', I.hand, 'Raise hand') + btn('chat', I.chat, 'Chat') +
+			'<div class="epe-room-self"><video playsinline autoplay muted></video><span class="epe-room-name">You</span></div><div class="epe-room-onstage" hidden>You are on stage. Everyone can see you.</div><div class="epe-room-timer" hidden></div><div class="epe-room-qcard" hidden></div><div class="epe-room-mystars" hidden></div></div>' +
+			'<div class="epe-room-bar">' + btn('mic', I.mic, 'Mic') + btn('cam', I.cam, 'Camera') + btn('hand', I.hand, 'Raise hand') + btn('chat', I.chat, 'Chat') + btn('full', I.full, 'Full screen') +
 			'<button type="button" class="epe-room-b is-end" data-b="leave">' + I.leave + '<span>Leave</span></button></div>' + chatHTML() + '</div>';
-		$('.epe-room-self video').srcObject = local;
+		$('.epe-room-self video').srcObject = local; barState(); liveOn();
+		B.draw = false; boardSetup($('.epe-room-main'), $('.epe-room-main > video'));
+		$('.epe-room-qcard').addEventListener('click', function (e) {
+			if (e.target.closest('[data-hide]')) { this.hidden = true; return; }
+			var b = e.target.closest('[data-v]'); if (!b || !S.poll) return;
+			this.querySelectorAll('[data-v]').forEach(function (x) { x.classList.toggle('is-mine', x === b); });
+			sd({ t: 'vote', id: S.poll, i: +b.getAttribute('data-v') }); $('.epe-room-qnote', this).textContent = 'Answer sent. You can change it.';
+		});
 		S.audio = new Audio(); S.audio.autoplay = true;
 		bar(function (k, b) {
 			if (k === 'mic' && micTrack) setMic(!micTrack.enabled);
 			if (k === 'cam' && camTrack) { camTrack.enabled = !camTrack.enabled; b.classList.toggle('is-off', !camTrack.enabled); b.innerHTML = (camTrack.enabled ? I.cam : I.camOff) + '<span>Camera</span>'; sState(); }
 			if (k === 'hand') { S.hand = !S.hand; b.classList.toggle('is-on', S.hand); sd({ t: 'hand', up: S.hand }); }
 			if (k === 'chat') toggleChat();
+			if (k === 'full') fullScreen();
 			if (k === 'leave') { ended = true; send(C.teacher, 'bye').catch(function () {}).then(function () { location.href = C.portal; }); }
 		});
 	}
@@ -387,7 +478,7 @@
 		if (ended) return;
 		if (++S.tries > 3) { $('.epe-room-connect').innerHTML = 'Could not connect to the class. Try Wi-Fi instead of mobile data, or reload the page.' + meetBackup(); return; }
 		$('.epe-room-connect').textContent = 'Connecting again...'; $('.epe-room-connect').hidden = false;
-		api('join', { room: roomId }).catch(function () {});
+		api('join', { room: roomId, name: C.myName }).catch(function () {});
 		clearTimeout(S.timer); S.timer = setTimeout(function () { if (!S.pc || S.pc.connectionState !== 'connected') retryJoin(); }, 25000);
 	}
 	function acceptOffer(b) {
@@ -427,14 +518,289 @@
 		if (d.t === 'spot') {
 			var box = $('.epe-room-spot'); box.hidden = !d.name || d.me; $('.epe-room-name', box).textContent = d.name || '';
 			$('.epe-room-onstage').hidden = !d.me;
+			S.share = !!d.share; layout();
 		}
 		if (d.t === 'end') { ended = true; classOver('Your teacher has ended the class. Thank you!'); }
+		if (bApply(d)) return;
+		if (d.t === 'drawok') { B.draw = !!d.on; toast(B.draw ? 'Your teacher lets you draw on the board.' : 'Drawing is off.'); toolsState(); bDirty(); }
+		if (d.t === 'timer') timerSet(+d.s || 0);
+		if (d.t === 'poll' || d.t === 'pollres' || d.t === 'pollend') studentPoll(d);
+		if (d.t === 'star') { var ms = $('.epe-room-mystars'); ms.hidden = false; ms.innerHTML = I.star + '<b>' + (+d.n || 1) + '</b>'; toast('Well done! You got a star from your teacher.'); }
+		if (d.t === 'kick') classOver('Your teacher removed you from the class.');
 	}
 	function classOver(msg) {
 		ended = true;
 		if (S.pc) try { S.pc.close(); } catch (e) {}
 		if (local) local.getTracks().forEach(function (t) { t.stop(); });
-		body.innerHTML = '<div class="epe-room-end"><h3>' + esc(msg) + '</h3><p>If the class was recorded, you can watch it in your portal soon.</p><a class="epe-btn" href="' + esc(C.portal) + '">Back to my portal</a></div>';
+		liveOff();
+		body.innerHTML = IS_G ? '<div class="epe-room-end"><h3>' + esc(msg) + '</h3><p>Thank you for joining Easy Peasy English. To join our classes, please contact us on WhatsApp.</p><a class="epe-btn" href="' + esc(C.portal) + '">Visit Our Website</a></div>'
+			: '<div class="epe-room-end"><h3>' + esc(msg) + '</h3><p>If the class was recorded, you can watch it in your portal soon.</p><a class="epe-btn" href="' + esc(C.portal) + '">Back to my portal</a></div>';
+	}
+
+	/* ================= BOARD, HIGHLIGHTER, TIMER, QUICK QUESTION, STARS ================= */
+	/* Board drawings travel as small messages on the data channel (not as video), so they stay sharp and light.
+	   Points are kept from 0 to 1 inside the board area, so every screen size shows the same drawing. */
+	var B = { open: false, mode: 'board', items: [], tool: 'pen', color: '#1f1534', hl: '#facc15', draw: IS_T, cur: null, seq: 0, el: null, cv: null, vid: null, raf: 0, pend: [], pt: 0 };
+	var COLORS = ['#1f1534', '#682872', '#bc3265', '#1d4ed8', '#15803d'], HLS = ['#facc15', '#4ade80', '#f9a8d4'];
+	function bid() { return (IS_T ? 't' : 's' + C.me) + '-' + Date.now().toString(36) + '-' + (++B.seq); }
+	function containRect(W, H, w, h) { if (!w || !h) return { x: 0, y: 0, w: W, h: H }; var r = Math.min(W / w, H / h); return { x: (W - w * r) / 2, y: (H - h * r) / 2, w: w * r, h: h * r }; }
+	function areaRect(W, H) {
+		var v = B.vid;
+		if (B.mode === 'screen' && v && v.videoWidth) return containRect(W, H, v.videoWidth, v.videoHeight);
+		return containRect(W, H, 16, 9);
+	}
+	function drawItem(g, it, a) {
+		g.save(); g.beginPath(); g.rect(a.x, a.y, a.w, a.h); g.clip();
+		if (it.k === 'text') {
+			g.fillStyle = it.c; g.font = '700 ' + Math.max(10, it.s * a.h) + 'px Arial, sans-serif'; g.textBaseline = 'top';
+			g.fillText(it.txt, a.x + it.p[0][0] * a.w, a.y + it.p[0][1] * a.h);
+		} else {
+			g.globalAlpha = it.k === 'hl' ? 0.38 : 1; g.strokeStyle = it.c; g.fillStyle = it.c;
+			g.lineWidth = (it.k === 'hl' ? 0.035 : 0.007) * a.h; g.lineCap = 'round'; g.lineJoin = 'round';
+			var p = it.p;
+			if (p.length === 1) { g.beginPath(); g.arc(a.x + p[0][0] * a.w, a.y + p[0][1] * a.h, g.lineWidth / 2, 0, 7); g.fill(); }
+			else { g.beginPath(); g.moveTo(a.x + p[0][0] * a.w, a.y + p[0][1] * a.h); for (var i = 1; i < p.length; i++) g.lineTo(a.x + p[i][0] * a.w, a.y + p[i][1] * a.h); g.stroke(); }
+		}
+		g.restore();
+	}
+	function bRender() {
+		B.raf = 0; if (!B.cv || !B.el) return;
+		var d = window.devicePixelRatio || 1, W = B.el.clientWidth, H = B.el.clientHeight, cv = B.cv;
+		if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
+		var g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
+		cv.classList.toggle('is-draw', B.open && B.draw);
+		if (!B.open) return;
+		var a = areaRect(W, H);
+		if (B.mode === 'board') { g.fillStyle = '#fff'; g.fillRect(a.x, a.y, a.w, a.h); }
+		B.items.forEach(function (it) { drawItem(g, it, a); });
+	}
+	function bDirty() { if (!B.raf) B.raf = requestAnimationFrame(bRender); }
+	/* the board inside the recording */
+	function recBoard(g, x, y, w, h) {
+		var v = B.vid, a;
+		g.fillStyle = '#1c1124'; g.fillRect(x, y, w, h);
+		if (B.mode === 'screen' && v && v.videoWidth) { a = containRect(w, h, v.videoWidth, v.videoHeight); g.drawImage(v, x + a.x, y + a.y, a.w, a.h); }
+		else { a = containRect(w, h, 16, 9); g.fillStyle = '#fff'; g.fillRect(x + a.x, y + a.y, a.w, a.h); }
+		var r = { x: x + a.x, y: y + a.y, w: a.w, h: a.h };
+		B.items.forEach(function (it) { drawItem(g, it, r); });
+	}
+	function bSend(m, except) { if (IS_T) each(function (p, uid) { if (uid !== except) dcSend(p, m); }); else sd(m); }
+	function cleanItem(it, by) {
+		if (!it || typeof it.id !== 'string' || ['pen', 'hl', 'text'].indexOf(it.k) < 0 || !/^#[0-9a-f]{6}$/i.test(it.c) || !Array.isArray(it.p)) return null;
+		if (by && it.id.indexOf('s' + by + '-') !== 0) return null; // a student can only add their own lines
+		return { id: it.id.slice(0, 40), k: it.k, c: it.c, s: Math.min(0.2, +it.s || 0.055), txt: String(it.txt || '').slice(0, 120), p: cleanPts(it.p) };
+	}
+	function cleanPts(p) { return (Array.isArray(p) ? p : []).slice(0, 500).map(function (q) { return [Math.max(-0.1, Math.min(1.1, +q[0] || 0)), Math.max(-0.1, Math.min(1.1, +q[1] || 0))]; }); }
+	function find(id) { for (var i = 0; i < B.items.length; i++) if (B.items[i].id === id) return B.items[i]; return null; }
+	/* apply a board message; returns true if it was a board message */
+	function bApply(m, by) {
+		if (m.t === 'bnew') { var it = cleanItem(m.it, by); if (it && !find(it.id) && B.items.length < 3000) B.items.push(it); }
+		else if (m.t === 'bpts') { var x = find(m.id); if (x && (!by || x.id.indexOf('s' + by + '-') === 0) && x.p.length < 5000) x.p = x.p.concat(cleanPts(m.p)); }
+		else if (m.t === 'bundo') { B.items = B.items.filter(function (i) { return i.id !== m.id || (by && i.id.indexOf('s' + by + '-') !== 0); }); }
+		else if (m.t === 'bclear' && !by) B.items = [];
+		else if (m.t === 'board' && !by) { B.open = !!m.open; B.mode = m.mode === 'screen' ? 'screen' : 'board'; boardShown(); }
+		else if (m.t === 'bsync' && !by) { B.open = !!m.open; B.mode = m.mode === 'screen' ? 'screen' : 'board'; B.items = (m.items || []).map(function (i) { return cleanItem(i); }).filter(Boolean); boardShown(); }
+		else return false;
+		bDirty(); return true;
+	}
+	function bPoint(e) {
+		var r = B.cv.getBoundingClientRect(), a = areaRect(r.width, r.height);
+		return [Math.round((e.clientX - r.left - a.x) / a.w * 10000) / 10000, Math.round((e.clientY - r.top - a.y) / a.h * 10000) / 10000];
+	}
+	function flushPts() { B.pt = 0; if (B.cur && B.pend.length) { bSend({ t: 'bpts', id: B.cur.id, p: B.pend }); B.pend = []; } }
+	function bInput() {
+		var cv = B.cv;
+		cv.addEventListener('pointerdown', function (e) {
+			if (!B.open || !B.draw) return;
+			var p = bPoint(e);
+			if (B.tool === 'text') { e.preventDefault(); textAt(e, p); return; }
+			e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+			var it = { id: bid(), k: B.tool, c: B.tool === 'hl' ? B.hl : B.color, p: [p] };
+			B.items.push(it); B.cur = it; B.pend = []; bSend({ t: 'bnew', it: it }); bDirty();
+		});
+		cv.addEventListener('pointermove', function (e) {
+			if (!B.cur) return; var p = bPoint(e), l = B.cur.p[B.cur.p.length - 1];
+			if (Math.abs(p[0] - l[0]) + Math.abs(p[1] - l[1]) < 0.002) return;
+			B.cur.p.push(p); B.pend.push(p); bDirty();
+			if (!B.pt) B.pt = setTimeout(flushPts, 60);
+		});
+		function up() { if (B.cur) { clearTimeout(B.pt); flushPts(); B.cur = null; } }
+		cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+		window.addEventListener('resize', bDirty);
+	}
+	function textAt(e, p) {
+		var old = root.querySelector('.epe-room-btext'); if (old) old.remove();
+		var r = B.el.getBoundingClientRect(), i = document.createElement('input');
+		i.className = 'epe-room-btext'; i.maxLength = 120; i.placeholder = 'Type, then press Enter';
+		i.style.left = (e.clientX - r.left) + 'px'; i.style.top = (e.clientY - r.top) + 'px'; i.style.color = B.color;
+		B.el.appendChild(i); setTimeout(function () { i.focus(); }, 30); B.cv.addEventListener('pointerup', function () { setTimeout(function () { i.focus(); }, 0); }, { once: true });
+		var fin = false;
+		function done(keep) {
+			if (fin) return; fin = true;
+			var t = i.value.trim(); if (i.parentNode) i.parentNode.removeChild(i);
+			if (keep && t) { var it = { id: bid(), k: 'text', c: B.color, s: 0.055, txt: t, p: [p] }; B.items.push(it); bSend({ t: 'bnew', it: it }); bDirty(); }
+		}
+		i.addEventListener('keydown', function (k) { if (k.key === 'Enter') done(true); if (k.key === 'Escape') done(false); });
+		i.addEventListener('blur', function () { done(true); });
+	}
+	function toolsHTML() {
+		return '<button type="button" data-bt="pen" title="Pen">' + I.pen + '<span>Pen</span></button>' +
+			'<button type="button" data-bt="hl" title="Highlighter">' + I.hl + '<span>Highlight</span></button>' +
+			'<button type="button" data-bt="text" title="Text">' + I.text + '<span>Text</span></button>' +
+			'<span class="epe-room-sw" data-sw="pen">' + COLORS.map(function (c) { return '<button type="button" data-c="' + c + '" style="background:' + c + '" aria-label="Colour"></button>'; }).join('') + '</span>' +
+			'<span class="epe-room-sw" data-sw="hl" hidden>' + HLS.map(function (c) { return '<button type="button" data-h="' + c + '" style="background:' + c + '" aria-label="Highlight colour"></button>'; }).join('') + '</span>' +
+			'<button type="button" data-bt="undo" title="Undo">' + I.undo + '<span>Undo</span></button>' +
+			(IS_T ? '<button type="button" data-bt="clear">' + I.trash + '<span>Clear</span></button><button type="button" data-bt="mode" hidden>' + I.screen + '<span>Draw On Screen</span></button><button type="button" data-bt="close">' + I.x + '<span>Close Board</span></button>' : '');
+	}
+	function toolsState() {
+		var bar = root.querySelector('.epe-room-btools'); if (!bar) return;
+		bar.querySelectorAll('[data-bt]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-bt') === B.tool); });
+		bar.querySelectorAll('[data-c]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-c') === B.color); });
+		bar.querySelectorAll('[data-h]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-h') === B.hl); });
+		$('[data-sw="pen"]', bar).hidden = B.tool === 'hl'; $('[data-sw="hl"]', bar).hidden = B.tool !== 'hl';
+		var m = $('[data-bt="mode"]', bar);
+		if (m) { m.hidden = !T.screen; m.querySelector('span').textContent = B.mode === 'screen' ? 'White Board' : 'Draw On Screen'; }
+		bar.hidden = !(B.open && B.draw);
+	}
+	function toolsBind() {
+		root.querySelector('.epe-room-btools').addEventListener('click', function (e) {
+			var b = e.target.closest('button'); if (!b) return;
+			var k = b.getAttribute('data-bt');
+			if (b.hasAttribute('data-c')) { B.color = b.getAttribute('data-c'); if (B.tool === 'hl') B.tool = 'pen'; }
+			else if (b.hasAttribute('data-h')) B.hl = b.getAttribute('data-h');
+			else if (k === 'pen' || k === 'hl' || k === 'text') B.tool = k;
+			else if (k === 'undo') { for (var i = B.items.length - 1; i >= 0; i--) { var it = B.items[i]; if (IS_T ? it.id.charAt(0) === 't' : it.id.indexOf('s' + C.me + '-') === 0) { B.items.splice(i, 1); bSend({ t: 'bundo', id: it.id }); break; } } bDirty(); }
+			else if (k === 'clear') { if (confirm('Clear the whole board?')) { B.items = []; bSend({ t: 'bclear' }); bDirty(); } }
+			else if (k === 'mode') setBoard(true, B.mode === 'screen' ? 'board' : 'screen');
+			else if (k === 'close') setBoard(false);
+			toolsState();
+		});
+	}
+	/* show / hide the board in this browser */
+	function boardShown() {
+		if (IS_T) {
+			var w = $('.epe-room-boardwrap'); if (w) w.hidden = !B.open;
+			if (B.vid) { B.vid.hidden = B.mode !== 'screen'; B.vid.srcObject = B.mode === 'screen' && T.screen ? new MediaStream([T.screen]) : null; }
+			var bb = $('[data-b="board"]'); if (bb) bb.classList.toggle('is-on', B.open);
+		} else {
+			var main = $('.epe-room-main'); if (main) main.classList.toggle('has-board', B.open && B.mode === 'board');
+		}
+		toolsState(); bDirty(); layout();
+	}
+	function setBoard(open, mode) {
+		B.open = open; B.mode = mode || (T.screen ? 'screen' : 'board');
+		if (!open) B.items = B.items; // drawings stay until "Clear", so the board can be opened again
+		bSend({ t: 'board', open: B.open, mode: B.mode }); boardShown();
+	}
+	function boardSetup(el, vid) {
+		B.el = el; B.vid = vid;
+		B.cv = document.createElement('canvas'); B.cv.className = 'epe-room-bcanvas'; el.appendChild(B.cv);
+		var bar = document.createElement('div'); bar.className = 'epe-room-btools'; bar.hidden = true; bar.innerHTML = toolsHTML();
+		if (IS_T) el.parentNode.insertBefore(bar, el); else el.appendChild(bar);
+		if (vid) { vid.addEventListener('loadedmetadata', bDirty); vid.addEventListener('resize', bDirty); }
+		bInput(); toolsBind(); toolsState(); bDirty();
+	}
+
+	/* ----- timer ----- */
+	var TM = { end: 0, iv: 0 };
+	function timerSet(secs) {
+		clearInterval(TM.iv); var pill = $('.epe-room-timer'); if (!pill) return;
+		if (!secs) { TM.end = 0; pill.hidden = true; return; }
+		TM.end = Date.now() + secs * 1000; pill.hidden = false; pill.classList.remove('is-up');
+		function tick() {
+			var s = Math.max(0, Math.round((TM.end - Date.now()) / 1000));
+			pill.textContent = 'Timer ' + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2);
+			if (!s) { clearInterval(TM.iv); pill.textContent = 'Time is up!'; pill.classList.add('is-up'); TM.end = 0; setTimeout(function () { if (!TM.end) pill.hidden = true; }, 8000); }
+		}
+		tick(); TM.iv = setInterval(tick, 500);
+	}
+	function timerLeft() { return TM.end ? Math.max(0, Math.round((TM.end - Date.now()) / 1000)) : 0; }
+
+	/* ----- quick question (teacher asks, students tap an answer) ----- */
+	var Q = null;
+	function pollForm() {
+		var pop = $('.epe-room-pop');
+		pop.innerHTML = '<h4>Quick Question</h4><input class="epe-room-pq" maxlength="160" placeholder="Question, e.g. Which word is a verb?" aria-label="Question">' +
+			'<div class="epe-room-pre"><button type="button" data-pre="Yes|No">Yes / No</button><button type="button" data-pre="True|False">True / False</button><button type="button" data-pre="A|B|C|D">A B C D</button></div>' +
+			[0, 1, 2, 3].map(function (i) { return '<input class="epe-room-po" maxlength="60" placeholder="Answer ' + (i + 1) + (i > 1 ? ' (optional)' : '') + '" aria-label="Answer ' + (i + 1) + '">'; }).join('') +
+			'<div class="epe-room-poprow"><button type="button" class="epe-room-go" data-p="ask">Ask The Class</button><button type="button" data-p="x">Cancel</button></div>';
+		pop.hidden = false;
+	}
+	function pollPop(e) {
+		var b = e.target.closest('button'); if (!b) return; var pop = $('.epe-room-pop');
+		if (b.hasAttribute('data-pre')) { var v = b.getAttribute('data-pre').split('|'); pop.querySelectorAll('.epe-room-po').forEach(function (i, n) { i.value = v[n] || ''; }); }
+		var p = b.getAttribute('data-p');
+		if (p === 'x') { pop.hidden = true; }
+		if (p === 'ask') {
+			var q = $('.epe-room-pq', pop).value.trim(), o = [].map.call(pop.querySelectorAll('.epe-room-po'), function (i) { return i.value.trim(); }).filter(Boolean);
+			if (o.length < 2) { toast('Write at least 2 answers.'); return; }
+			Q = { id: 'q' + Date.now().toString(36), q: q || 'Choose your answer', o: o, votes: {} };
+			each(function (pp) { dcSend(pp, { t: 'poll', id: Q.id, q: Q.q, o: Q.o }); });
+			pollResults();
+		}
+		if (p === 'show' && Q) each(function (pp) { dcSend(pp, { t: 'pollres', id: Q.id, n: pollCounts() }); });
+		if (p === 'end') { Q = null; each(function (pp) { dcSend(pp, { t: 'pollend' }); }); pop.hidden = true; }
+		if (p === 'timer') { var s = +b.getAttribute('data-s'); timerSet(s); each(function (pp) { dcSend(pp, { t: 'timer', s: s }); }); pop.hidden = true; }
+	}
+	function pollCounts() { var n = Q.o.map(function () { return 0; }); Object.keys(Q.votes).forEach(function (k) { n[Q.votes[k]]++; }); return n; }
+	function pollResults() {
+		var pop = $('.epe-room-pop'); if (!Q) return; var n = pollCounts(), tot = Object.keys(Q.votes).length || 1;
+		pop.innerHTML = '<h4>' + esc(Q.q) + '</h4>' + Q.o.map(function (o, i) {
+			var who = Object.keys(Q.votes).filter(function (k) { return Q.votes[k] === i; }).map(function (k) { return T.peers[k] ? T.peers[k].name : ''; }).join(', ');
+			return '<div class="epe-room-pres"><b>' + esc(o) + '</b> <span>' + n[i] + '</span><i style="width:' + Math.round(n[i] / tot * 100) + '%"></i><small>' + esc(who) + '</small></div>';
+		}).join('') + '<p class="epe-room-pnote">' + Object.keys(Q.votes).length + ' of ' + Object.keys(T.peers).length + ' answered</p>' +
+			'<div class="epe-room-poprow"><button type="button" class="epe-room-go" data-p="show">Show Results To Class</button><button type="button" data-p="end">Close Question</button></div>';
+		pop.hidden = false;
+	}
+	function studentPoll(d) {
+		var card = $('.epe-room-qcard'); if (!card) return;
+		if (d.t === 'pollend') { card.hidden = true; S.poll = null; return; }
+		if (d.t === 'poll') {
+			S.poll = d.id;
+			card.innerHTML = '<h4>' + esc(d.q) + '</h4><div class="epe-room-qopts">' + (d.o || []).slice(0, 4).map(function (o, i) { return '<button type="button" data-v="' + i + '">' + esc(o) + '</button>'; }).join('') + '</div><p class="epe-room-qnote">Tap your answer.</p><button type="button" class="epe-room-qhide" data-hide="1">Hide</button>';
+			card.hidden = false;
+		}
+		if (d.t === 'pollres' && d.id === S.poll) {
+			var tot = (d.n || []).reduce(function (a, b) { return a + b; }, 0) || 1;
+			card.querySelectorAll('[data-v]').forEach(function (b, i) { b.setAttribute('data-n', (d.n[i] || 0)); b.style.setProperty('--w', Math.round((d.n[i] || 0) / tot * 100) + '%'); b.classList.add('has-res'); });
+			$('.epe-room-qnote', card).textContent = 'Results from the class.'; card.hidden = false;
+		}
+	}
+
+	/* ----- 1.11.0: Meet-style layout. The room fills the window; people sit in square tiles; a shared screen or the board gets the big space ----- */
+	var home = null;
+	function liveOn() {
+		if (root.classList.contains('is-live')) return;
+		home = document.createComment('epe-room'); root.parentNode.insertBefore(home, root); document.body.appendChild(root); // out of any box that could clip it
+		root.classList.add('is-live'); document.documentElement.classList.add('epe-room-open');
+		window.addEventListener('resize', layout); setTimeout(layout, 60);
+	}
+	function liveOff() {
+		root.classList.remove('is-live', 'is-present', 'is-board'); document.documentElement.classList.remove('epe-room-open');
+		window.removeEventListener('resize', layout);
+		if (home && home.parentNode) { home.parentNode.insertBefore(root, home); home.remove(); home = null; }
+	}
+	function fitSquares(box, n) {
+		var W = box.clientWidth, H = box.clientHeight, gap = 10, best = { c: 1, s: 0 };
+		for (var c = 1; c <= Math.max(1, n); c++) { var r = Math.ceil(n / c), sq = Math.min((W - gap * (c - 1)) / c, (H - gap * (r - 1)) / r); if (sq > best.s) best = { c: c, s: sq }; }
+		best.s = Math.max(90, Math.floor(best.s)); return best;
+	}
+	function layout() {
+		if (!root.classList.contains('is-live')) return;
+		var present = IS_T ? !!(T.screen || B.open) : !!(S.share || B.open), box, n, f;
+		root.classList.toggle('is-present', present); root.classList.toggle('is-board', !!B.open);
+		if (IS_T) { box = $('.epe-room-stage'); n = 1 + root.querySelectorAll('.epe-room-tile').length; }
+		else { box = $('.epe-room-main'); if (box) box.classList.toggle('is-grid', !present); var sp = $('.epe-room-spot'); n = 2 + (sp && !sp.hidden ? 1 : 0); }
+		if (!box || present) return;
+		f = fitSquares(box, n); box.style.setProperty('--sq', f.s + 'px'); box.style.setProperty('--cols', f.c);
+	}
+
+	/* ----- full screen ----- */
+	function fullScreen() {
+		var d = document, el = root;
+		if (d.fullscreenElement || d.webkitFullscreenElement) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); return; }
+		var f = el.requestFullscreen || el.webkitRequestFullscreen;
+		if (f) f.call(el); else toast('Turn your phone sideways for a bigger picture.');
 	}
 
 	/* ---------- chat (teacher passes every message on to all students) ---------- */

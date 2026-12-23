@@ -1,0 +1,26 @@
+
+## 1.5.0
+- New players get an email with a "Confirm My Email" button; log in opens after the email is confirmed (link works for 2 days, can be sent again). Shared with WordPower: one confirmed email works for both. Old players are not changed.
+- A wrong password shows a clear message. Sign-up titles show again.
+- Games page: tabs All Games, Kids Games (`?epg_for=kids`), Adults Games (`?epg_for=adults`) and Flashcards, with a card for the /flashcards/ page.
+
+## 1.4.0
+- Colours: baby pink page, royal purple (#5b2a86) buttons and head, white glass cards (backdrop blur), gold and rose accents. Solid colours only, no gradients.
+
+## 1.3.0: Premium Look, Real Phonics Sounds And 3D Pictures
+- New calm, premium design for every game (brand plum and rose, soft cards, A/B/C/D answer badges, big picture answer cards).
+- The old default violet/pink colours now show as the brand colours.
+- `pic:ship` anywhere a word can go shows a built-in 3D picture (Fluent Emoji 3D, MIT licence) with the word under it. 190 kids words in `assets/pics/` (file name = word).
+- `snd:sh` plays a real phonics recording from `assets/phonics/` (42 sounds, the same as the LMS). In a quiz, a line `snd:sh` gives a big Listen button that plays by itself. A group name can be a sound: `snd:sh: pic:ship, pic:fish`.
+- Example phonics quiz question:
+  ```
+  Listen. Which picture starts with this sound?
+  snd:sh
+  * pic:ship
+  - pic:chair
+  - pic:thumb
+  ```
+- `pico:ship` = the picture without the word (spelling and listening games). `sndo:sh` = the sound button without the letters (the player must listen).
+- A sound in the clue (Balloon Pop, Pop-Up Moles, Find The Match) plays by itself when it appears.
+- New calm look for Match Up rows and Pop-Up Moles.
+- `content/games-v13/phonics-and-vocab-update.json` holds the new content for the 17 live Pre A1 phonics and vocabulary games; `tools/push-games-v13.py` puts it live (it stops if the live plugin is older than 1.3.0).

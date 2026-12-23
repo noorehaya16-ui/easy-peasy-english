@@ -119,12 +119,12 @@ function epe_scorecard_html( $sid, $full = true ) {
 					: '<span class="epe-sc-tag is-done">Completed</span>';
 				$rows .= '<tr><td><a href="' . esc_url( epe_tab_url( 'lessons', array( 'lesson' => $it['lesson_id'] ) ) ) . '"><strong>' . esc_html( $it['name'] ) . '</strong></a>'
 					. ( $it['name'] !== $it['lesson'] ? '<br><small class="epe-muted">' . esc_html( $it['lesson'] ) . '</small>' : '' ) . '</td>'
-					. '<td>' . ( 'test' === $it['type'] ? 'Test' : 'Game' ) . '</td>'
-					. '<td><div class="epe-sc-score"><span class="epe-sc-meter"><span style="width:' . $p . '%"></span></span><b>' . $p . '%</b><small>' . (int) $it['score'] . '/' . (int) $it['total'] . '</small></div></td>'
-					. '<td>' . epe_stars_html( epe_stars_n( $it['best'] ), 16 ) . '</td>'
-					. '<td>' . $tag . '</td>'
-					. '<td>' . (int) $it['tries'] . '</td>'
-					. '<td>' . esc_html( epe_fmt_date( $it['last'] ) ) . '</td></tr>';
+					. '<td data-label="Type">' . ( 'test' === $it['type'] ? 'Test' : 'Game' ) . '</td>'
+					. '<td data-label="Best score"><div class="epe-sc-score"><span class="epe-sc-meter"><span style="width:' . $p . '%"></span></span><b>' . $p . '%</b><small>' . (int) $it['score'] . '/' . (int) $it['total'] . '</small></div></td>'
+					. '<td data-label="Stars">' . epe_stars_html( epe_stars_n( $it['best'] ), 16 ) . '</td>'
+					. '<td data-label="Result">' . $tag . '</td>'
+					. '<td data-label="Tries">' . (int) $it['tries'] . '</td>'
+					. '<td data-label="Last played">' . esc_html( epe_fmt_date( $it['last'] ) ) . '</td></tr>';
 			}
 			$h .= '<div class="epe-table-wrap"><table class="epe-table epe-sc-table"><thead><tr><th>Quiz or game</th><th>Type</th><th>Best score</th><th>Stars</th><th>Result</th><th>Tries</th><th>Last played</th></tr></thead><tbody>' . $rows . '</tbody></table></div>';
 			$h .= '<p class="epe-muted epe-sc-note">A test is passed with 60% or more. 90% or more = 3 stars, 60% or more = 2 stars, any try = 1 star. Students can play again to improve their best score.</p>';

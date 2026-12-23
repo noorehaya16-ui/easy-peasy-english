@@ -30,7 +30,7 @@
 .epw-chip.is-fire { background: #fff1e6; color: #ea580c; } .epw-chip.is-xp { background: #fef9c3; color: #a16207; }
 
 /* home */
-.epw-hero { background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; border-radius: 22px; padding: 24px; margin-bottom: 16px; }
+.epw-hero { background: var(--c1); color: #fff; border-radius: 22px; padding: 24px; margin-bottom: 16px; }
 .epw-hero h3 { color: #fff; margin: 0 0 6px; font-size: 24px; }
 .epw-hero p { margin: 0 0 4px; }
 .epw-goal { display: grid; grid-template-columns: 1fr; gap: 10px; background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 16px; }
@@ -43,8 +43,8 @@
 .epw .epw-door strong { font-size: 24px; } .epw .epw-door span { opacity: .95; }
 .epw .epw-door .epw-ur { margin-top: auto; }
 .epw-door-k { text-transform: uppercase; font-size: 13px; letter-spacing: 1.5px; font-weight: 800; }
-.epw .epw-door.is-kids { background: linear-gradient(135deg, var(--c2), #d9557f); }
-.epw .epw-door.is-adults { background: linear-gradient(135deg, var(--c1d), var(--c1)); }
+.epw .epw-door.is-kids { background: var(--c1); }
+.epw .epw-door.is-adults { background: var(--c1); }
 .epw-mini { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 16px; color: #6b6480; align-items: center; }
 .epw-mini b { color: var(--ink); font-size: 18px; }
 
@@ -169,7 +169,7 @@
 .epw-world.is-w2 { background: linear-gradient(180deg, #dbeafe, #bfdbfe); }
 .epw-world.is-w3 { background: linear-gradient(180deg, #dcfce7, #a7f3d0); }
 .epw-world.is-w4 { background: linear-gradient(180deg, #e0f2fe, #a5f3fc); }
-.epw-world.is-w5 { background: linear-gradient(180deg, #ede9fe, #ddd6fe); }
+.epw-world.is-w5 { background: #ffffff; }
 .epw-world h3 { display: flex; justify-content: space-between; align-items: center; margin: 0 0 10px; font-size: 20px; }
 .epw-world h3 em { font-style: normal; background: #fff; border-radius: 999px; padding: 2px 10px; font-size: 13px; }
 .epw-path { display: flex; flex-direction: column; gap: 6px; position: relative; }
@@ -232,8 +232,8 @@
 .epw.epw button.epw-sound.is-slow:is(:hover, :focus, :active) { background: #fde68a; color: #b45309; }
 .epw.epw button.epw-link:is(:hover, :focus, :active), .epw.epw button.epw-x:is(:hover, :focus, :active) { background: none; color: var(--c1); border: 0; }
 .epw.epw button.epw-door:is(:hover, :focus, :active) { color: #fff; border: 0; border-radius: 22px; filter: brightness(1.06); }
-.epw.epw button.epw-door.is-kids:is(:hover, :focus, :active) { background: linear-gradient(135deg, var(--c2), #d9557f); }
-.epw.epw button.epw-door.is-adults:is(:hover, :focus, :active) { background: linear-gradient(135deg, var(--c1d), var(--c1)); }
+.epw.epw button.epw-door.is-kids:is(:hover, :focus, :active) { background: var(--c1); }
+.epw.epw button.epw-door.is-adults:is(:hover, :focus, :active) { background: var(--c1); }
 .epw.epw .epw-tabs button:is(:hover, :focus, :active) { background: #fff; color: var(--ink); border: 2px solid var(--c1); border-radius: 12px; }
 .epw.epw .epw-tabs button.is-on:is(:hover, :focus, :active) { background: var(--c1); color: #fff; }
 .epw.epw button.epw-tile-l:is(:hover, :focus, :active) { background: var(--c2); color: #fff; border: 0; border-radius: 12px; }
@@ -280,7 +280,7 @@
 @keyframes epw-flap { to { transform: scaleX(.3); } }
 @keyframes epw-flyby { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(40px, -24px); } 50% { transform: translate(80px, 6px); } 75% { transform: translate(30px, 20px); } }
 @media (prefers-reduced-motion: reduce) { .epw-here, .epw-spot.is-next .epw-plant, .epw-bloom, .epw-flag, .epw-cloud, .epw-fly, .epw-fly::before, .epw-fly::after { animation: none; } }
-.epw-soonworld { display: flex; align-items: center; gap: 14px; background: linear-gradient(135deg, #f5f3ff, #ede9fe); border: 2px dashed #c4b5fd; border-radius: 22px; padding: 12px 16px; }
+.epw-soonworld { display: flex; align-items: center; gap: 14px; background: #ffffff; border: 2px dashed #c4b5fd; border-radius: 22px; padding: 12px 16px; }
 .epw-soonworld.is-city { background: linear-gradient(135deg, #eff6ff, #dbeafe); border-color: #93c5fd; }
 .epw-soonworld.is-hills { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-color: #86efac; }
 .epw-soonworld.is-island { background: linear-gradient(135deg, #ecfeff, #cffafe); border-color: #67e8f9; }
@@ -292,11 +292,11 @@
 
 /* 0.3.0: pictures, the live "My Words" box, word steps, how words become mastered */
 .epw-pic { margin: 0 auto 12px; width: 100%; max-width: 260px; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: var(--soft); box-shadow: 0 4px 14px rgba(104,40,114,.12); }
-.epw-pic img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0; border: 0; border-radius: 0; }
+.epw-pic img { display: block; width: 100%; height: 100%; object-fit: contain; margin: 0; border: 0; border-radius: 0; }
 .epw-pic.is-big { max-width: 340px; }
 .epw-pic.is-q { max-width: 220px; margin-bottom: 10px; }
 .epw-kcard .epw-pic { max-width: 360px; border: 4px solid #fff; }
-.epw .epw-thumb { width: 52px; height: 52px; flex: none; object-fit: cover; border-radius: 10px; margin: 0; }
+.epw .epw-thumb { width: 52px; height: 52px; flex: none; object-fit: contain; border-radius: 10px; margin: 0; }
 .epw-step { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; margin: 12px auto 0; padding: 8px 14px; border-radius: 14px; background: var(--soft); font-size: 14px; }
 .epw-step b { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
 .epw-step small { color: #6b6480; font-size: 12px; }
@@ -336,3 +336,15 @@
 	.epw-live-b b { font-size: 22px; }
 	.epw-pic.is-q { max-width: 180px; }
 }
+
+/* 0.3.3: the website theme makes every form title see-through and gives boxes a thick yellow border; our forms keep their own look */
+body .epw .epw-form label { display: block; color: var(--ink) !important; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.4; margin: 0 0 14px; }
+body .epw .epw-form input:not(.epw-hp):not([type="submit"]):not([type="button"]), body .epw .epw-spell input:not([type="submit"]):not([type="button"]) { font-family: inherit; font-style: normal; font-weight: 500; line-height: 1.4; color: var(--ink); background: #fff; border: 2px solid #d9bfdd; border-radius: 14px; padding: 13px 14px; }
+body .epw .epw-form input:not(.epw-hp):not([type="submit"]):not([type="button"]) { font-size: 16px; margin-top: 6px; }
+body .epw .epw-form input:not(.epw-hp):not([type="submit"]):not([type="button"]):focus, body .epw .epw-spell input:not([type="submit"]):not([type="button"]):focus { border: 2px solid var(--c1); border-radius: 14px; outline: 0; box-shadow: 0 0 0 3px #eadcec; }
+body .epw .epw-form input::placeholder, body .epw .epw-spell input::placeholder { color: #857a96; opacity: 1; font-style: normal; font-weight: 400; }
+.epw-msg.is-info { color: var(--c1); }
+.epw-note { border-radius: 14px; padding: 12px 14px; margin: 0 0 14px; font-weight: 600; }
+.epw-note.is-ok { background: #e7f7ee; color: #166534; } .epw-note.is-bad { background: #fdecef; color: #9f1239; }
+.epw-mailacts { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+.epw-signup p strong { overflow-wrap: anywhere; }

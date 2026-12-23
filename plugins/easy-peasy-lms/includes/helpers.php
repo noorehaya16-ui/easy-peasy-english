@@ -208,7 +208,23 @@ function epe_student_releases( $sid ) {
 		 FROM ' . epe_table( 'releases' ) . ' r JOIN ' . epe_table( 'lessons' ) . " l ON l.id = r.lesson_id
 		 WHERE $where GROUP BY l.id ORDER BY l.level, l.sort_order, l.id"
 	);
-	return $rows ? $rows : array();
+	$rows = $rows ? $rows : array();
+	// 1.11.0: a lesson's own quizzes and games come with it (games added later reach students who already have the lesson)
+	if ( $rows && function_exists( 'epe_lesson_numbers' ) ) {
+		$have = array(); $from = array(); $levels = array();
+		foreach ( $rows as $r ) { $have[ (int) $r->id ] = true; $from[ (int) $r->id ] = $r->available_from; $levels[ $r->level ] = true; }
+		$add = array();
+		foreach ( array_keys( $levels ) as $lv ) {
+			foreach ( epe_lesson_numbers( $lv ) as $id => $x ) {
+				if ( ! empty( $x['parent'] ) && isset( $have[ (int) $x['parent'] ] ) && ! isset( $have[ (int) $id ] ) ) $add[ (int) $id ] = $from[ (int) $x['parent'] ];
+			}
+		}
+		if ( $add ) {
+			$extra = $wpdb->get_results( 'SELECT * FROM ' . epe_table( 'lessons' ) . ' WHERE id IN (' . implode( ',', array_map( 'intval', array_keys( $add ) ) ) . ')' );
+			foreach ( (array) $extra as $e ) { $e->available_from = $add[ (int) $e->id ]; $rows[] = $e; }
+		}
+	}
+	return $rows;
 }
 
 /** Lessons the student can open today. */
@@ -279,7 +295,8 @@ function epe_target_label( $type, $id ) {
 
 /** Progress summary used by teacher, parent and admin views. */
 function epe_student_summary( $sid ) {
-	$released  = epe_student_available_lessons( $sid );
+	// Count real lessons only: quizzes and games that come with a lesson are scored in the scorecard.
+	$released  = array_values( array_filter( epe_student_available_lessons( $sid ), function ( $l ) { return ! epe_is_activity( $l ); } ) );
 	$done      = epe_completed_lesson_ids( $sid );
 	$rel_ids   = array_map( function ( $l ) { return (int) $l->id; }, $released );
 	$completed = count( array_intersect( $rel_ids, $done ) );

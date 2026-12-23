@@ -15,7 +15,7 @@ function epe_emoji_icons() {
 		'❌' => 'x', '🛡' => 'shield', '⚠' => 'alert', '📱' => 'phone', '📲' => 'phone', '🗑' => 'trash', '⏸' => 'pause',
 		'▶' => 'play', '📥' => 'download', '📤' => 'upload', '🗣' => 'speak', '🎤' => 'speak', '🎙' => 'speak', '🎧' => 'listen',
 		'🔊' => 'sound', '📶' => 'wifi', '🖼' => 'image', '👁' => 'eye', '👀' => 'eye', '🌐' => 'globe', '🔤' => 'words',
-		'💳' => 'card', '📸' => 'camera', '🔄' => 'refresh', '🔁' => 'refresh', '📁' => 'folder', '⏹' => 'stop',
+		'💳' => 'card', '📸' => 'camera', '🔄' => 'refresh', '❓' => 'help', '🔁' => 'refresh', '📁' => 'folder', '⏹' => 'stop',
 	);
 }
 

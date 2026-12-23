@@ -1,27 +1,67 @@
 # Kaam Ki List
 
-Last updated: 22 December 2026. Claude updates this file after every piece of work.
+
+### 22 Dec (Night): LMS 1.12.0
+- Assigned Work page, no-repeat protection, Mark Taught, Guides in the portal (`docs/portal-manual/build.py` then `node pdf.js` builds the PDFs and `assets/guide`). **Whenever a portal feature changes: update build.py, retake the picture, run both, raise the plugin version.** Owner removes guide parts herself (Admin → Guides).
+- Live 22 Dec: 3 upgraded lessons (400, 406, 156) and 11 games (1159-1169). Next: `tools/push-games-v13.py`, then lesson batches.
+- Owner still has to upload LMS 1.13.0 (replaces 1.12.x).
+- WordPower 0.3.4 (sign up titles visible, email confirmation "Confirm My Email", clear wrong-password message) and LMS 1.12.1: owner has to upload both, then test one sign up with a real email. Games 1.5.0: same email confirmation (shared user meta epw_confirm), titles visible, games page tabs All/Kids/Adults/Flashcards: owner has to upload it.
+- Live main menu changed 22 Dec: Blogs > English Blogs, Urdu Blogs; English Games > All English Games, Kids Games, Adults Games, Flashcards. Old copy: audits/backups/main-menu-22dec.json.
+
+Last updated: 23 December 2026. Claude updates this file after every piece of work.
+
+
+
+## 22 Dec (Evening)
+- Live now: LMS 1.11.0, Games 1.4.0, WordPower 0.3.2, Mascot 0.3.0.
+- LMS 1.11.1 zip sent (phone layout fixes in lesson games and word cards). Not uploaded yet.
+- `docs/portal-manual/Portal-Benefits-Guide.pdf`: 23 benefits for students and parents, 26 pages (class recording, every part of the monthly report).
+- Can be done now that 1.11 is live: push the 3 sample lessons (`--dry` first), `tools/push-games-v13.py`, then lesson batches.
+- One teacher saw ERR_SSL_PROTOCOL_ERROR on a Windows PC; the site answered normally from here. Waiting to hear if mobile data works for that teacher.
+
+## 22 Dec: Clay Design, Fonts And Guides
+- LMS 1.11.0 (not uploaded yet, live is 1.10.0): baby pink clay design, portal font switch (6 fonts, default Nunito; owner still has to choose), phone scorecard fix. New zip sent.
+- Roman Urdu guides for WhatsApp: `docs/portal-manual/Student-Portal-Guide.pdf` and `Parent-Portal-Guide.pdf` (builder `build.py`, sample accounts only). Send to families only after 1.11.0 is live. If the owner picks another font, retake the screenshots.
+- `docs/portal-manual/Portal-Join-Guide.pdf`: parents and students together, registration form to first class (the main one to send, with the registration link).
+- Zips to upload (live versions in brackets, checked 22 Dec): LMS 1.11.0 (1.10.0), Games 1.4.0 (1.3.0), WordPower 0.3.2 (0.3.1, rebuilt with 115 kids pictures). Mascot 0.3.0 is already live.
+- Lessons: 3 samples ready (Spoken, Business, Kids), about 700 left; push needs live LMS 1.11.0.
 
 ## Aap Ke Zimme (Owner)
 - [ ] LMS → Lessons → Course Updates: Kids aur Phonics ka "Update" dabana (15 Dec tak nahi dabaya)
 - [ ] Peasy: test page par `[easy_peasy_mascot]`, phir homepage hero mein
 - [ ] **Plugins upload karein** (Plugins → Add New → Upload Plugin). Upload ke baad Claude live site par check karega.
   - [x] easy-peasy-lms **v1.9.0** (15 Dec live) (live: 1.8.2). Is mein 1.8.3 aur 1.8.4 ki sab cheezein (live class room, recordings, library numbering fix) + audit ki theek ki hui cheezein hain. Upload ke baad: LMS > Lessons > Course Updates mein Kids aur Phonics dono ka "Update" dabana hai (kids 9 lessons, phonics 26 lessons badlenge, baqi nahi)
+  - [ ] easy-peasy-lms **v1.9.3** (21 Dec, 1.9.1 aur 1.9.2 ki jagah seedha ye). 1.9.3 mein naya: live class mein Guest Link (trial class), screen share ke saath awaz, Board (white board + screen par drawing, pen, highlighter, text), Timer, Quick Question, Star, Remove, Full Screen. Pehle ki cheezein: (1) lesson Edit mein "Unit" dropdown + "New unit name" (quiz aur game bhi saath move), library mein har unit ke neeche "Rename Unit". (2) Trash: teacher jo bhi delete kare (homework, lesson file, feedback file, class recording, phonics sound, lesson) wo Trash mein jata hai. Trash tab sirf admin ko dikhta hai: Restore, Delete Forever, Empty Trash
   - [x] easy-peasy-games **v1.2.0** (15 Dec live) (live: 1.1.0)
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
-  - [ ] easy-peasy-wordpower **v0.3.0** (0.1.1 aur 0.2.0 ki jagah seedha ye): "My Words" box, Mastered ki wazahat. Real photos wala v0.3.1 aa raha hai
+  - [ ] easy-peasy-wordpower **v0.3.2** (0.1.1, 0.2.0, 0.3.0 aur 0.3.1 ki jagah seedha ye): bachon ke words par real photos, "My Words" box, Mastered ki wazahat
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
+- [ ] Games → Drafts: "Idioms In Pictures 1, 2, 3" trash karein (owner ko tasveerein pasand nahi aayin; media delete ho chuka)
+- [x] 19 Dec: Enroll form emails theek (WP Mail SMTP Gmail token dobara allow kiya). 7-10 din baad dobara check karna
+- [ ] Idiom cartoons: website par lagane se pehle owner ko sample dikhana (19 Dec: random lagane par owner naraz, sab hata diya)
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
 
 ## Course Outlines (Kids)
 - [x] 22 Dec: Pre A1, A1, A2 ki PDFs (content/course-outlines/*_INTERNATIONAL.pdf): content alag alag, har ek mein International Level Guide page, artwork owner ka apna
 - [x] 22 Dec: Har level ka alag parents page (content/course-page/pre-a1.html, a1.html, a2.html; claude.ai artifacts bhi): glass buttons, animations, mini game, LMS ke faide. Banane ka tareeqa: python3 content/course-page/build.py
-- [x] 22 Dec: LMS **v1.10.1** (game ki awaz asli MP3, Kokoro): /pre-a1-course/, /a1-course/, /a2-course/ pages plugin ke andar. Peasy side par khari ho kar har cheez samjhati hai (Roman Urdu captions), kisi cheez par tap karo to usi ke baare mein. Script: content/course-page/script.js
+- [x] 22 Dec: LMS **v1.13.0** (main ke 1.12.1 par bana, 1.10.1 mat upload karein; game ki awaz asli MP3, Kokoro): /pre-a1-course/, /a1-course/, /a2-course/ pages plugin ke andar. Peasy side par khari ho kar har cheez samjhati hai (Roman Urdu captions), kisi cheez par tap karo to usi ke baare mein. Script: content/course-page/script.js
 - [x] 22 Dec: Mascot **v0.3.1**: Take a Tour par Pre A1, A1, A2 ke "View Course" naye pages kholte hain
 - [x] 22 Dec: "online or in-person" teeno PDFs mein "live and online" kiya (classes sirf online hain)
-- [ ] Owner: easy-peasy-lms v1.10.1 aur easy-peasy-mascot v0.3.1 upload karein (pehle LMS). Phir Claude live check karega
+- [ ] Owner: easy-peasy-lms v1.13.0 (1.12.x is mein shamil) aur easy-peasy-mascot v0.3.1 upload karein (pehle LMS). Phir Claude live check karega
 - [ ] 11 January ke baad: owner script manzoor karein, phir Monika ki awaz mein lines banani hain (content/course-page/voice/<pre|a1|a2>/<line id>.mp3, phir build.py aur build.py plugin). Jo lines teeno pages mein same hain wo ek hi dafa banayen, phir copy; is tarah free 10,000 credits mein aa sakta hai (pehle estimate_only)
+
+## LMS Lessons (Owner Ki Nayi Request, 20 Dec)
+- [ ] Lessons abhi teacher instructions jaise hain (physical class ke hisaab se). Owner chahti hain student ke liye proper, achi formatting wale lessons (apna original design) aur un se related games. Sab levels + Business English.
+- [ ] 20 Dec: 2 sample lessons banaye (`lesson-samples/index.html`, artifact "Sample lessons"): Kids A1 "My Daily Routine" aur Basic "Ordering Tea And Snacks At A Dhaba". Owner ki approval ka intezar, phir LMS plugin mein ye format banana aur baqi lessons convert karna
+- [x] 21 Dec: LMS 1.10.0 mein lesson aur games alag pages (Lesson | Games tabs, "Play The Games" box). Lessons ka content naye format mein batches mein badalna abhi baqi (Kids pehle, phir Basic, Spoken, Business)
+- [x] 21 Dec: Monthly Report For Parents LMS 1.10.0 mein bana (skills + pichla mahina, vocabulary, writing rubric, class habits, attendance, homework, 3 mahine, teacher notes, share + email, print/PDF)
+- [ ] Owner upload kare: easy-peasy-lms-v1.10.0.zip (1.9.1, 1.9.2, 1.9.3 sab is mein shamil) aur easy-peasy-games-v1.3.0.zip, phir LiteSpeed Purge All
+- [ ] 21 Dec owner ne games sample approve kiya. 17 live Pre A1 games (phonics + vocabulary) ka naya content tayyar aur local test pass: content/games-v13/phonics-and-vocab-update.json. Owner games 1.3.0 upload kare, phir `python3 -I tools/push-games-v13.py` chalana (1.2.0 par khud ruk jata hai). Phir live check
+- [ ] Live class room (1.9.0 se live): asli teacher, phones aur mobile data par test (checklist artifact "Live class test checklist", file `live-room-test/index.html`; owner results paste karegi)
+- [x] Live class room: guest link (1.9.3)
+- [x] Live class room: screen share ke saath awaz (1.9.3)
+- [ ] Public games (easy-peasy-games): phonics aur chhote bachon ke games mein sounds (sh waghera) aur pictures nahi. 21 Dec owner ne bataya. Audit aur fix karna
 
 ## Mascot (Peasy)
 - [x] 3D Peasy, welcome awaz (Urdu aur English), guided tour, tap karne par bolna, link dabane par chup hona
@@ -61,8 +101,33 @@ Last updated: 22 December 2026. Claude updates this file after every piece of wo
 - [ ] 15 Dec: owner ko 3D cartoon pictures bhi pasand nahi aayin. Ab bachon aur baron dono ke liye REAL photos (sirf CC0 / Public Domain; Shutterstock/Pinterest nahi, copyright). Koi aurat/larki nahi. Search background mein dheere chal rahi hai (Openverse rate limit). Photos chun kar v0.3.1 mein lagani hain
 - [ ] Adults ke 249 words ki real photos (CC0 / Public Domain, koi insaan nahi). Pehle 10 ka sample owner ko dikhana hai. Openverse aur Wikimedia ne 15 Dec ko kuch ghanton ke liye rok laga di thi
 - [ ] guava (kids) ki cartoon picture abhi nahi hai
-- [ ] v0.3.0 upload ke baad phone par dobara check karna
-- [ ] Upload ke baad check karna ke rozana ke word batches theek se add ho rahe hain
+- [x] 21 Dec: v0.3.1 banaya: 3D pictures hata di; bachon ke 30 words par real photos (Wikimedia Commons, CC0/Public Domain, list assets/pics/CREDITS.txt), 1 se 10 numbers ke counting cards, colours ke rang wahi. Jin words ki photo abhi nahi, un par koi picture nahi dikhti
+- [x] 22 Dec: ghar ki 5 photos (table, lamp, clock, cup, spoon) aur 10 shapes ke cards add kiye (v0.3.2 mein jayenge, abhi release nahi)
+- [x] 22 Dec: v0.3.2 banaya: bachon ke 115 words par pictures (85 real photos + colours/numbers/shapes ke cards). Abhi bina picture: family, feelings, actions, body, aur kuch words (milk, yogurt, sandwich, chicken, cloud, wind, rainbow, park, shop, market, zoo, pilot, baker, motorbike, kite, cap, blocks, robot, mango, lemon, guava, fan, mirror waghera)
+- [ ] Agli baar lagani hain: door, window, bed ki photos (wordpower-data/photos-pending/)
+- [ ] Baqi bachon ke words (body, mango, orange, lemon, guava, kite, teddy, shoes, sweater, cap, house ki cheezen aur 110 naye words) ki photos: Wikimedia rate limit ki wajah se dheere. v0.3.1 live hone ke baad ye Media Library mein upload karke import "img" se lag sakti hain (plugin dobara upload ki zaroorat nahi)
+- [ ] Baron ke words ki photos baad mein (isi Media Library tareeqe se)
+- [ ] v0.3.1 upload ke baad phone par dobara check karna
+- [x] 21 Dec (owner ke kehne par): website par naye words dale: adult batches 3 se 10 (800 words), sab 18 topic packs bhar diye (15 har ek), bachon ke sab 20 stations bhar diye (10 har ek). Ab 1272 adult + 200 kids words. Copy: wordpower-data/
+- [x] 21 Dec: rozana wala WordPower task dobara chala diya (14:13 PKT, 3 batches roz). Kids words ko dobara bhejne se wo station badal leta hai, ye hifazati rule task mein dal diya
+- [ ] Kids map ke baqi worlds (Story City, Explorer Hills, Thinker Island, Master Mountain) mein abhi koi station nahi; naye stations ke liye plugin mein naam dalne honge
 
 ## Blogs
 - Rozana ek storytelling draft khud banta hai. Owner parh kar khud Publish karti hain.
+
+- [x] 21 Dec owner: pink/purple gradient kahin nahi. Games, LMS (portal, report, live room, blogs list) aur WordPower ke saare pink/purple gradients hata diye; games aur LMS ab Midnight navy (#16213e) + gold (#c9a24a), solid rang. WordPower solid plum (0.3.1). Upload: games 1.3.0, lms 1.10.0, wordpower 0.3.1
+- [x] 21 Dec owner ne kaha "emojis ki jagah icons jahan ho sakein". Website ke apne UI mein emoji nahi (sirf students ke asli reviews mein, wo nahi chhedne). Games ki 3D pictures vs line icons ka muqabla owner ko bheja (pictures-vs-icons.png); owner ka faisla: 3D pictures hi rakhni hain (line icons nahi). Tabler Icons (MIT) mein 223 mein se sirf 80 words milte hain
+- [x] 21 Dec owner: page baby pink, glass effect, royal purple aur white. Games 1.4.0 banaya (solid rang, koi gradient nahi); preview games-pink-purple.png bheja. Upload pending (1.3.0 ki jagah 1.4.0)
+- [x] 21 Dec owner ki 5 baatein (LMS 1.11.0, Games 1.4.0, WordPower 0.3.2):
+  - Library mein bhi Lesson | Games tabs (live par 1.10.0 sirf student view mein tha)
+  - Lesson games mein hover/tap par word gayab: Elementor theme button ko purple kar deta tha; theme guard lagaya, live theme CSS ke saath check kiya
+  - Photos crop: lesson photo poori (contain), games cards, blogs, WordPower pics contain
+  - Live room: poori window, square tiles, share/board badi jagah, join se pehle camera/mic buttons, recording mein teacher camera chhupane ka option (default on)
+  - Owner: "premium" theme: baby pink + white glass + royal purple poore LMS mein
+  - Pending: owner upload karein; live room real devices par test; 17 games push (games 1.3.0 live hai, 1.4.0 ke baad push)
+- [x] 22 Dec owner: "saray lessons or games alag?" Live count: 1158 items. Kids (Pre A1, Phonics, A1, A2): games lesson ke andar, sirf 9 lessons bina game (8 A2 grammar 1150-1155/1157/1158 + Pre A1 "A" 1156). Adults (Basic, Spoken, B1, Business): har lesson ka 1 quiz + 1 game.
+- [ ] 22 Dec owner: "lessons international level ke hisaab se, har cheez cover". Sample: Spoken lesson 400 upgrade (content/lesson-upgrade/, sirf local test site par): CEFR can-do, pronunciation, grammar box, listening, reading, interactive practice, writing + checklist, real life tip, self check, 5 games. Owner approval ka intezar, phir batches (har level, har lesson + 4-5 games), pehle kids ka sample
+- [x] 22 Dec owner ne Spoken sample approve kiya; formats chune: Business alag format (case study, email, 6 games), Kids: Urdu instructions bhi, song/chant + picture story + trace/write + speak/record, 30 minute. LESSON-RULES.md section 8 mein likha. Samples: content/lesson-upgrade/ (spoken-400, business-406, kids-156). Push tool: tools/push-lesson-upgrade.py (LMS 1.11.0 live hone ke baad).
+- [ ] LMS 1.11.0 upload ke baad: 3 samples live (`python3 -I tools/push-lesson-upgrade.py <json> --dry`, phir asli), check, phir batches: har level ke saare lessons (~700) isi format mein, roz ki LMS lesson task ke zariye
+- [x] 22 Dec owner: teacher khud group bana sake. LMS 1.11.0 mein: My Classes → Create A Group, Edit Group, Add/Remove Students, khali group delete. Admin sab groups dekh/badal sakti hai.
+- [x] 22 Dec owner: student side recheck + highlight. Live theme CSS ke saath sab student pages (phone + laptop), hover/tap/check answers, har game khel kar check. Theek: Hello naam, table headings, Lessons done tile, Log out, active tab hover, phone par page chaurai, Lessons done sirf asal lessons gine. Eman ka 0/1: us ko 'My Body: Phonics And Song' release hua hai.

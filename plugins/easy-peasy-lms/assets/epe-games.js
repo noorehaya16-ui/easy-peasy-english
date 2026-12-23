@@ -249,7 +249,7 @@ Player.prototype.render = function () {
     card.insertBefore(el('p', { className: 'epg-stepno', textContent: 'Game ' + (i + 1) + ' of ' + n }), card.firstChild);
     var last = i === n - 1;
     card.append(el('div', { className: 'epg-nav' },
-      i > 0 ? el('button', { type: 'button', className: 'epg-btn', textContent: '◀ Back', onclick: function () { show(i - 1, true); } }) : el('span'),
+      i > 0 ? el('button', { type: 'button', className: 'epg-btn', textContent: 'Back', onclick: function () { show(i - 1, true); } }) : el('span'),
       last ? el('p', { className: 'epg-alldone', textContent: '🎉 Last game! When you finish, tap “I finished this lesson”.' })
            : el('button', { type: 'button', className: 'epg-btn epg-next', textContent: 'Next game ▶', onclick: function () { self.markDone(i); show(i + 1, true); } })));
     var chip = el('button', { type: 'button', className: 'epg-chip', textContent: String(i + 1), title: g.title || '', onclick: function () { show(i, true); } });
@@ -269,7 +269,7 @@ Player.prototype.flashcards = function (g) {
       el('div', { className: 'epg-row' }, el('strong', { className: 'epg-word', textContent: c.word })),
       c.urdu ? el('div', { className: 'epg-row' }, el('span', { className: 'epe-urdu', textContent: c.urdu })) : null,
       el('div', { className: 'epg-row' },
-        el('button', { type: 'button', className: 'epg-btn', textContent: '◀', onclick: function () { i = (i - 1 + cards.length) % cards.length; draw(true); } }),
+        el('button', { type: 'button', className: 'epg-btn', textContent: '‹', 'aria-label': 'Previous', onclick: function () { i = (i - 1 + cards.length) % cards.length; draw(true); } }),
         el('button', { type: 'button', className: 'epg-btn', textContent: '🔊 Listen', onclick: function () { say(c.audio_text || c.word); } }),
         el('button', { type: 'button', className: 'epg-btn', textContent: '▶', onclick: function () { i = (i + 1) % cards.length; draw(true); } })),
       el('p', { className: 'epg-hint', textContent: (i + 1) + ' / ' + cards.length }));
@@ -308,7 +308,7 @@ Player.prototype.sentenceBuilder = function (g, idx) {
   var draw = function (retry) { box.innerHTML = '';
     if (s >= list.length) { box.append(trophy('You built ' + score + ' of ' + list.length + ' sentences on the first try!')); say('Well done!'); self.save(idx, g, score, list.length); return; }
     var S = list[s], built = [], slot = el('div', { className: 'epg-slot' }), bank = el('div', { className: 'epg-row' });
-    var mixed = (S.shuffled_words || []).slice();
+    var mixed = (S.shuffled_words && S.shuffled_words.length ? S.shuffled_words : shuffle(S.answer_words || [])).slice();
     // Never show the words already in the right order (some pack sentences came unshuffled).
     if (mixed.length !== S.answer_words.length || mixed.join(' ') === S.answer_words.join(' ')) {
       for (var tries = 0; tries < 8 && (tries === 0 || mixed.join(' ') === S.answer_words.join(' ')); tries++) mixed = shuffle(S.answer_words);
@@ -482,15 +482,15 @@ Player.prototype.trace = function (g, idx) {
     if (i >= list.length) { box.append(trophy('You wrote ' + list.length + (list.length > 1 ? ' letters!' : ' letter!'))); self.save(idx, g, score, list.length); return; }
     var L = list[i], size = 280, c = el('canvas', { className: 'epg-trace', width: size * 2, height: size * 2 }), x = c.getContext('2d'), tries = 0;
     var mask = document.createElement('canvas'); mask.width = mask.height = size * 2; var m = mask.getContext('2d');
-    var font = (L.length > 1 ? 300 : 400) + 'px "Baloo 2", "Comic Sans MS", system-ui, sans-serif';
+    var font = (L.length > 1 ? Math.min(300, Math.floor(900 / L.length)) : 400) + 'px "Baloo 2", "Comic Sans MS", system-ui, sans-serif';
     var paintGuide = function () { x.clearRect(0, 0, size * 2, size * 2); x.font = font; x.textAlign = 'center'; x.textBaseline = 'middle';
-      x.fillStyle = '#FFF1B8'; x.fillText(L, size, size * 1.05); x.setLineDash([14, 14]); x.lineWidth = 6; x.strokeStyle = '#E0A800'; x.strokeText(L, size, size * 1.05); x.setLineDash([]); };
+      x.fillStyle = '#FBDCE7'; x.fillText(L, size, size * 1.05); x.setLineDash([14, 14]); x.lineWidth = 6; x.strokeStyle = '#B8355F'; x.strokeText(L, size, size * 1.05); x.setLineDash([]); };
     m.font = font; m.textAlign = 'center'; m.textBaseline = 'middle'; m.fillStyle = '#000'; m.fillText(L, size, size * 1.05);
     var md = m.getImageData(0, 0, size * 2, size * 2).data, inside = 0; for (var p = 3; p < md.length; p += 16) if (md[p] > 100) inside++;
     paintGuide();
     var down = false, last = null, pos = function (e) { var r = c.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return [(t.clientX - r.left) * (size * 2 / r.width), (t.clientY - r.top) * (size * 2 / r.height)]; };
     var start = function (e) { e.preventDefault(); down = true; last = pos(e); }, move = function (e) { if (!down) return; e.preventDefault(); var q = pos(e);
-      x.strokeStyle = '#7C3AED'; x.lineWidth = 34; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(last[0], last[1]); x.lineTo(q[0], q[1]); x.stroke(); last = q; }, end = function () { down = false; };
+      x.strokeStyle = '#16213e'; x.lineWidth = 34; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(last[0], last[1]); x.lineTo(q[0], q[1]); x.stroke(); last = q; }, end = function () { down = false; };
     c.addEventListener('pointerdown', start); c.addEventListener('pointermove', move); window.addEventListener('pointerup', end); c.style.touchAction = 'none';
     var check = function () {
       var d = x.getImageData(0, 0, size * 2, size * 2).data, hit = 0, out = 0;

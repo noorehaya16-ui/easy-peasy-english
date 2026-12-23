@@ -54,3 +54,57 @@ These rules apply to every LMS lesson, quiz and game, now and in future. Read th
 3. **Game types.** Listen and tap the picture; beginning sound; odd one out; blending (c-a-t, then the word, then the picture); segmenting (drag letter tiles); rhyming pairs; sort by sound into baskets.
 4. **Checking.** Correct: play the sound or word again with a happy effect. Wrong: gentle "try again" and replay the target sound. Full checking system, score in stars.
 5. **Audit addition.** List missing audio files, missing pictures, and pictures that do not match their sound or word (with better words).
+
+## 8. International Standard Formats (Owner Decided 22 Dec 2026)
+The owner approved the Spoken sample (lesson 400, `content/lesson-upgrade/`) and chose these formats. Keep all existing content (rule 1); add the missing parts around it. No emojis, Title Case headings, Pakistani names and places, CEFR badge in the Goal.
+
+### A. Adults (Basic, Spoken, B1) — about 30 to 40 minutes
+1. Goal: CEFR level + 3 or 4 "I can" statements
+2. Warm Up Questions
+3. New Words And Phrases (word, simple meaning, example)
+4. Pronunciation (one point: stress, intonation, linking or a sound) + 2 or 3 choice questions
+5. Learn It / Grammar Box (table, examples, one tip)
+6. Dialogue (Listen buttons come with this heading)
+7. Listening: Check Your Understanding (5 or 6 choice questions about the dialogue)
+8. Reading: a short original text (120 to 200 words) + 5 True/False or choice questions
+9. Practice: the old exercises made interactive (`[[gap]]`, `[[*right / wrong]]`, `[[write: model]]`)
+10. Speaking Task (situation cards, useful reactions, what the teacher listens for)
+11. Writing (40 to 80 words, model answer with `[[write: ...]]`, a checklist)
+12. Real Life Tip
+13. Self Check ("I can" list)
+14. Homework (+ "play all the games")
+15. Answers (teachers only)
+Games (separate game lessons titled `<lesson title> – <Game Name>`): Role-Play, Put It In Order, Find The Mistake, Word Race, Sort It (5 games; Fill The Gaps as a 6th when useful). The old quiz and word game stay.
+
+### B. Business English (all three levels) — 40 to 45 minutes
+1. Goal: CEFR + business skill ("I can open a meeting")
+2. Lead-In: one office situation and 2 or 3 questions
+3. Key Vocabulary And Collocations
+4. Useful Phrases (meeting / email / phone, by function)
+5. Model: an email or a meeting transcript (heading with "Dialogue" or "Model Email")
+6. Listening: questions about the model
+7. Reading: a short case or article + questions
+8. Grammar In Context
+9. Practice (interactive)
+10. Case Study: role cards A and B, a goal for each
+11. Writing: email or short report + model + checklist
+12. Professional Tip (etiquette, culture, international business)
+13. Self Check + Homework + Answers
+Games: Role-Play, Put It In Order (email builder), Find The Mistake, Word Race, Sort It (Formal / Informal), Fill The Gaps (6 games).
+
+### C. Kids (Pre A1, Phonics, A1, A2) — 30 minutes
+Owner choices: instructions in English **and Urdu** (Urdu line under each instruction, class `epe-urdu`), song or chant, picture story, trace and write, speak and record.
+1. Goal: CEFR badge + 2 or 3 short "I can" lines (English + Urdu)
+2. Warm Up (a question with a picture)
+3. New Words (the pack words: picture, audio, Urdu)
+4. Song Or Chant (short, repeating, uses the new words; Listen button)
+5. Picture Story (5 to 8 short lines with 3D pictures) + 3 choice questions
+6. Practice (tap the answer, fill one word; very short)
+7. Trace And Write (letters/words to trace, then copy one sentence)
+8. Speak And Record (the sentence pattern; the child records)
+9. Parent Corner (Urdu: what we learned, 5 minutes at home)
+10. Homework
+Games tab (pack games, 6 or 7): flashcards, listen_and_tap, memory_match, sentence_builder, story_order, trace, speak_and_record (reading_quiz from A1 up; phonics adds sound_pick, picture_sound, blend_it).
+
+### Pushing Live
+`tools/push-lesson-upgrade.py <file.json>`: needs LMS 1.11.0 or newer live (games follow their lesson to students). It saves a backup of each lesson first (`audits/backups/`), updates the lesson, then adds the new game lessons (skips any that exist). `--dry` shows what would change.

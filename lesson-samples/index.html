@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample lessons</title>
+<meta name="claude:search" content="Two sample English lessons in one page: a playful kids lesson about daily routine words with picture cards, a story, a sentence builder and two tap games, and a clean adult lesson about ordering tea and snacks at a roadside tea shop with phrases, a dialogue, a grammar note, self-check practice and speaking tasks. Purple and pink school colours, with listen buttons that read words aloud. Like an online lesson plan or interactive worksheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140e17);--ink:light-dark(#1d1320,#f3eaf5);--mute:light-dark(#5d5163,#bfb0c6);--soft:light-dark(#f8eff9,#221827);--line:light-dark(#e7d8eb,#3b2d42);--pur:#682872;--pink:#bc3265;--pi:light-dark(#682872,#dcaee6);--sun:light-dark(#ffd75e,#3a2c0c);--sunk:light-dark(#3b2a00,#ffe7a3);--ok:light-dark(#18804a,#5fd394);--okb:light-dark(#e4f6eb,#12301f);--bad:light-dark(#b02a5a,#ff8db4);--badb:light-dark(#fbe6ee,#3a1424)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1100px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(26px,3.4vw,36px);color:var(--pi)}
+h3{font-size:20px}
+p{margin:0 0 .8em}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:8px 18px;font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.pbtn{background:var(--pur);color:#fff}
+.gbtn{background:var(--soft);color:var(--pi);border:2px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.top{background:var(--pur);color:#fff;position:sticky;top:0;z-index:5;padding-block:10px}
+.top .in{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:18px}.brand small{display:block;font-weight:600;opacity:.85;font-size:13px}
+.tabs button{background:transparent;color:#fff;border:2px solid #ffffff80}
+.tabs button[aria-selected=true]{background:#fff;color:#682872;border-color:#fff}
+.bar{height:8px;background:#ffffff40;border-radius:9px;overflow:hidden;flex:1 1 160px;max-width:260px}
+.bar i{display:block;height:100%;width:0;background:#ffd75e;transition:width .4s}
+.note{font-size:13px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center}
+.hero svg{width:100%;height:auto;display:block}
+.badge{display:inline-block;font-weight:800;font-size:14px;padding:4px 12px;border-radius:999px;margin:0 6px 10px 0}
+.cando{list-style:none;padding:0;margin:14px 0 18px}
+.cando li{padding-left:30px;position:relative;margin:6px 0}
+.cando li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--pink);box-shadow:inset 0 0 0 5px #fff}
+.sec{border-top:1px solid var(--line)}
+.lead{font-size:18px;color:var(--mute);max-width:62ch}
+.say{display:inline-flex;align-items:center;gap:6px;background:var(--pur);color:#fff;padding:6px 14px;min-height:40px;font-size:15px}
+.say svg{width:18px;height:18px;fill:currentColor}
+.slow{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--pi);min-height:44px}
+.slow input{width:20px;height:20px;accent-color:#682872}
+.fb{font-weight:700;min-height:1.6em;margin-top:8px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+@media(max-width:760px){.top{position:static}.hero{grid-template-columns:1fr}.hero svg{max-width:420px;margin:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Kids */
+.kids{font-family:"Baloo 2",Manrope,system-ui,sans-serif;font-size:19px}
+.kids h1{font-size:clamp(38px,6vw,58px);color:var(--sunk)}
+.kids .hero-band{background:var(--sun);color:var(--sunk)}
+.kids .badge{background:#682872;color:#fff}
+.kids .cando li::before{box-shadow:inset 0 0 0 5px var(--sun)}
+.kids button{font-family:inherit;font-size:19px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{background:var(--soft);border:3px solid var(--line);border-radius:22px;padding:12px;text-align:center}
+.card .pic{display:block;width:100%;background:#fff;border-radius:16px;padding:8px;border:0;min-height:0}
+.card .pic svg{width:100%;height:auto;display:block}
+.card b{display:block;font-size:24px;line-height:1.1;margin:8px 0 2px}
+.ur{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;direction:rtl;color:var(--mute);font-size:16px;display:block;margin-bottom:6px}
+.story{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;counter-reset:s}
+.line{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:20px;padding:10px 14px;text-align:left;font-weight:600;color:var(--ink);border:3px solid transparent;width:100%;border-radius:20px}
+.line svg{width:64px;height:64px;flex:none}
+.line:hover{border-color:var(--pink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{background:var(--soft);color:var(--ink);border:3px solid var(--line)}
+.chip[aria-pressed=true]{background:var(--pur);color:#fff;border-color:var(--pur)}
+.made{font-size:clamp(24px,4vw,34px);font-weight:800;color:var(--pi);background:var(--soft);border-radius:20px;padding:14px 18px;margin-bottom:12px}
+.made u{text-decoration-color:var(--pink);text-decoration-thickness:4px}
+.game{background:var(--soft);border-radius:28px;padding:clamp(16px,3vw,28px);margin-top:18px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:12px}
+.opt{background:#fff;border:4px solid var(--line);border-radius:20px;padding:8px;min-height:0}
+.opt svg{width:100%;height:auto;display:block;max-height:130px}
+.opt.right{border-color:#18804a;background:#e4f6eb}.opt.wrong{border-color:#bc3265;animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.stars{display:flex;gap:4px;margin-top:8px}.stars svg{width:34px;height:34px}
+.order{display:flex;flex-wrap:wrap;gap:10px;min-height:96px;margin:10px 0;padding:10px;border:3px dashed var(--line);border-radius:20px}
+.order .opt{width:110px}
+.order .opt b,.pool .opt b{display:block;font-size:16px;color:#1d1320}
+.pool{display:flex;flex-wrap:wrap;gap:10px}.pool .opt{width:110px}
+.kids .home{background:var(--pur);color:#fff}.kids .home h2{color:#fff}
+
+/* Adults */
+.adults h1{font-size:clamp(32px,4.6vw,48px);color:#fff}
+.adults .hero-band{background:var(--pur);color:#f6eaf8}
+.adults .badge{background:#fff;color:#682872}
+.adults .badge.alt{background:#bc3265;color:#fff}
+.adults .cando li::before{box-shadow:inset 0 0 0 5px #682872;background:#ffd75e}
+.nav{display:flex;gap:6px;overflow-x:auto;padding-block:10px;border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;color:var(--pi);font-weight:700;text-decoration:none;padding:8px 12px;border-radius:999px;background:var(--soft);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.box{background:var(--soft);border-radius:18px;padding:18px 20px}
+.box h3{color:var(--pi)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--pi);font-size:14px}
+td:first-child{font-weight:800}
+.chat{display:grid;gap:10px;max-width:760px}
+.msg{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 14px;border-radius:16px;background:var(--soft)}
+.msg .who{font-weight:800;color:var(--pi)}
+.msg.c2 .who{color:var(--bad)}
+.msg .say{padding:4px 10px;min-height:36px}
+.hidetext .msg .t{filter:blur(6px)}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q p{font-weight:700}
+.q label{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 10px;border-radius:12px;cursor:pointer}
+.q label.right{background:var(--okb);color:var(--ok)}.q label.wrong{background:var(--badb);color:var(--bad)}
+.q input[type=radio]{width:20px;height:20px;accent-color:#682872}
+.gap input{font:inherit;font-size:16px;width:9em;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.gap input.right{border-color:var(--ok);background:var(--okb)}.gap input.wrong{border-color:var(--bad);background:var(--badb)}
+.gap .q p{font-weight:600}
+.score{font-size:28px;font-weight:800;color:var(--pi)}
+.fix td:first-child{color:var(--bad);text-decoration:line-through;font-weight:600}
+.fix td:nth-child(2){color:var(--ok);font-weight:800}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.match button{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;text-align:left;font-weight:600;width:100%}
+.match button.sel{border-color:var(--pur);background:var(--soft)}
+.match button.done{border-color:var(--ok);background:var(--okb);color:var(--ok);cursor:default}
+.match button.wrong{border-color:var(--bad);animation:sh .35s}
+.role{border-left:0}
+.role .tag{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:13px;padding:2px 10px;border-radius:999px;margin-bottom:6px}
+ol.talk{padding-left:22px}ol.talk li{margin:8px 0}
+.adults .home{background:var(--pink);color:#fff}.adults .home h2{color:#fff}
+.next{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:24px;padding:clamp(18px,3vw,30px)}
+.next h2{margin-bottom:.2em}.next .lead{margin:0}
+.big{font-size:19px;padding:12px 28px;min-height:52px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.tile{background:var(--soft);color:var(--ink);border:3px solid var(--line);border-radius:20px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:96px}
+.tile b{font-size:17px;line-height:1.2}.tile small{color:var(--mute);font-weight:600;font-size:14px}
+.tile .st{margin-top:auto;font-weight:800;color:var(--pi);font-size:15px}
+.tile.on{border-color:var(--pur)}.tile.done .st{color:var(--ok)}
+.kids .tile b{font-size:20px}
+#kg-panel,#ag-panel{scroll-margin-top:90px}
+.gtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.gtop .note{font-weight:700}
+.qtext{font-size:22px;font-weight:800;margin:10px 0}
+.adults .qtext{font-size:19px}
+.qpic{width:150px;background:#fff;border-radius:18px;padding:8px}
+.qpic svg{width:100%;height:auto;display:block}
+.topts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.topts .chip.right{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.topts .chip.wrong{background:var(--badb);border-color:var(--bad);color:var(--bad);animation:sh .35s}
+.adults .chip{border-radius:14px;text-align:left}
+.timer{font-weight:800;color:var(--bad)}
+.pool .tx,.order .tx{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;font-weight:600;text-align:left}
+.order .tx{border-color:var(--ok);background:var(--okb)}
+.pool .tx.wrong{border-color:var(--bad);animation:sh .35s}
+.order.col,.pool.col{flex-direction:column;align-items:stretch}
+.result{font-size:24px;font-weight:800;color:var(--pi)}
+.report{border:3px solid var(--pur);border-radius:24px;padding:clamp(16px,3vw,28px)}
+.report h2{margin-bottom:.1em}
+.rrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 4.5em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+.rbar{height:12px;background:var(--soft);border-radius:9px;overflow:hidden}.rbar i{display:block;height:100%;background:var(--pink)}
+.rrow span:last-child{text-align:right;font-weight:800}
+.rtot{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:14px;font-size:20px;font-weight:800;color:var(--pi)}
+.kmatch button{font-size:19px;min-height:64px}.mp{display:block;width:72px}.mp svg{width:100%;height:auto;display:block}
+.pr .prhead{background:var(--pur);color:#fff}
+.prtop{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.pr h1{font-size:clamp(34px,5vw,50px);color:#fff}
+.eyebrow{font-weight:800;color:#ffd75e;margin-bottom:6px}
+.sub{font-size:17px;opacity:.92}.samp{font-size:13px;color:#f3dbe6;margin:0}
+.overall{display:flex;gap:16px;align-items:center;background:#ffffff14;padding:14px 20px;border-radius:22px}
+.overall strong{display:block;font-size:24px}.overall span{color:#ffd75e;font-weight:700}
+.ring{--p:0;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ffd75e calc(var(--p)*1%),#ffffff30 0)}
+.ring b{display:grid;place-items:center;width:80px;height:80px;border-radius:50%;background:var(--pur);font-size:24px}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.gl{background:var(--soft);border-radius:20px;padding:16px 18px}
+.gl b{display:block;font-size:34px;line-height:1.1;color:var(--pi)}
+.gl span{font-weight:700}.gl small{display:block;color:var(--mute);font-size:13px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.sk{border:2px solid var(--line);border-radius:22px;padding:18px}
+.sk h3{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.sk h3 b{font-size:34px;color:var(--pi)}
+.sk .gr{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.sbar{position:relative;height:14px;background:var(--soft);border-radius:9px;margin:6px 0 14px}
+.sbar i{position:absolute;inset:0 auto 0 0;background:var(--pur);border-radius:9px}
+.sbar u{position:absolute;top:-4px;bottom:-4px;width:3px;background:#ffb21e;border-radius:2px}
+.sk p{font-size:15px;margin:0 0 6px}.sk .from{font-size:13px;color:var(--mute)}
+.mini{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mini b{color:var(--pi)}
+.big-n{font-size:20px}.big-n b{font-size:44px;color:var(--pi);margin-right:6px}
+.vbars .rrow{grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 4em}
+.vchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.vchips span{background:var(--okb);color:var(--ok);font-weight:700;padding:4px 12px;border-radius:999px;font-size:15px}
+.vchips.weak span{background:var(--badb);color:var(--bad)}
+.rub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rub small{display:block;color:var(--mute);font-size:13px}
+.dots{display:flex;gap:4px}.dots i{width:16px;height:16px;border-radius:50%;background:var(--soft);border:2px solid var(--pur)}.dots i.on{background:var(--pur)}
+.kidwrite{margin:16px 0 8px;padding:14px 18px;background:#fff8dc;color:#3b2a00;border-radius:16px;font-family:"Baloo 2",cursive;font-size:19px;line-height:1.5}
+.tnote{font-size:15px}
+.months{display:flex;gap:18px;align-items:flex-end;height:200px;max-width:520px;border-bottom:2px solid var(--line);padding-top:24px}
+.mo{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-weight:700}
+.mo i{display:block;width:100%;max-width:90px;background:var(--pink);border-radius:12px 12px 0 0}
+.mo.cur i{background:var(--pur)}
+.mo b{color:var(--pi)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.three ul{padding-left:20px;margin:0}.three li{margin:6px 0}
+.prfoot{background:var(--pink);color:#fff}.prfoot h2{color:#fff}
+.msgp{font-size:19px;max-width:70ch}
+.how summary{font-weight:800;color:var(--pi);cursor:pointer;min-height:44px;display:flex;align-items:center}
+</style>
+</head>
+<body>
+
+<header class="top band">
+  <div class="in">
+    <div class="brand">Easy Peasy English<small>Sample Lessons For Approval</small></div>
+    <div class="row tabs" role="tablist">
+      <button role="tab" id="t-kids" aria-selected="true" data-go="kids">Kids Lesson</button>
+      <button role="tab" id="t-kids-games" aria-selected="false" data-go="kids-games">Kids Games</button>
+      <button role="tab" id="t-adults" aria-selected="false" data-go="adults">Adults Lesson</button>
+      <button role="tab" id="t-adults-games" aria-selected="false" data-go="adults-games">Adults Games</button>
+      <button role="tab" id="t-report" aria-selected="false" data-go="report">Parent Report</button>
+    </div>
+    <div class="row" style="flex:1 1 200px;justify-content:flex-end"><span class="note" style="color:#fff">Lesson Progress</span><div class="bar"><i id="prog"></i></div></div>
+  </div>
+</header>
+
+<!-- ================= KIDS ================= -->
+<main id="kids" class="kids">
+  <section class="band hero-band">
+    <div class="in hero">
+      <div>
+        <span class="badge">A1</span><span class="badge">Ages 6 To 9</span><span class="badge">Unit 2</span>
+        <h1>My Daily Routine</h1>
+        <p style="font-size:21px;font-weight:600">Learn 7 new words about your day.</p>
+        <ul class="cando">
+          <li>I can say 7 words about my day.</li>
+          <li>I can say what time I do things.</li>
+          <li>I can put my day in the right order.</li>
+        </ul>
+        <label class="slow"><input type="checkbox" id="kslow"> Slow Voice</label>
+      </div>
+      <svg viewBox="0 0 420 320" aria-label="A big alarm clock on a hill as the sun comes up">
+        <circle cx="300" cy="120" r="70" fill="#ffb21e"/><circle cx="300" cy="120" r="52" fill="#ffc947"/>
+        <path d="M0 250 Q110 170 230 230 T420 210 V320 H0Z" fill="#bc3265" opacity=".25"/>
+        <path d="M0 280 Q140 210 280 270 T420 260 V320 H0Z" fill="#682872"/>
+        <ellipse cx="160" cy="292" rx="96" ry="12" fill="#3b1240" opacity=".35"/>
+        <circle cx="105" cy="78" r="30" fill="#bc3265"/><circle cx="215" cy="78" r="30" fill="#bc3265"/>
+        <circle cx="160" cy="170" r="105" fill="#bc3265"/><circle cx="160" cy="170" r="86" fill="#fff"/>
+        <path d="M95 115 A86 86 0 0 1 225 115" stroke="#f3dbe6" stroke-width="10" fill="none"/>
+        <g stroke="#682872" stroke-width="6" stroke-linecap="round"><line x1="160" y1="100" x2="160" y2="112"/><line x1="160" y1="228" x2="160" y2="240"/><line x1="90" y1="170" x2="102" y2="170"/><line x1="218" y1="170" x2="230" y2="170"/></g>
+        <g stroke="#1d1320" stroke-linecap="round"><line x1="160" y1="170" x2="160" y2="118" stroke-width="8"/><line x1="160" y1="170" x2="118" y2="146" stroke-width="10"/></g>
+        <circle cx="160" cy="170" r="9" fill="#682872"/>
+        <path d="M100 262 L84 286 M220 262 L236 286" stroke="#bc3265" stroke-width="12" stroke-linecap="round"/>
+        <text x="300" y="128" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="26" fill="#682872">7:00</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="band sec" id="k-words">
+    <div class="in">
+      <h2>Look And Listen</h2>
+      <p class="lead">Tap a picture to hear the word. Say it two times.</p>
+      <div class="cards" id="kcards"></div>
+    </div>
+  </section>
+
+  <section class="band sec" id="k-story">
+    <div class="in">
+      <h2>Story Time: Hina's Day</h2>
+      <div class="row" style="margin-bottom:14px"><button class="say" id="storyAll">Listen To The Story</button><span class="note">Tap a line to hear it again.</span></div>
+      <div class="story" id="kstory"></div>
+      <div class="game" id="sq">
+        <h3>Practice: Story Check</h3>
+        <p id="sqq"></p>
+        <div class="row" id="sqo"></div>
+        <div class="fb" id="sqfb" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec" id="k-say">
+    <div class="in">
+      <h2>Practice: Make Your Sentence</h2>
+      <p class="lead">Choose what you do. Choose the time. Then say your sentence.</p>
+      <div class="made" id="made"></div>
+      <h3>What Do You Do?</h3>
+      <div class="chips" id="cact"></div>
+      <h3>What Time?</h3>
+      <div class="chips" id="ctime"></div>
+      <button class="say" id="sayMade">Listen</button>
+    </div>
+  </section>
+
+  <section class="band sec">
+    <div class="in next">
+      <div><h2>Now Play 7 Games</h2><p class="lead">Practise all the new words. Your marks go to your teacher and your parents.</p></div>
+      <button class="pbtn big" data-go="kids-games">Go To Games</button>
+    </div>
+  </section>
+
+  <section class="band home">
+    <div class="in">
+      <h2>Homework</h2>
+      <p style="font-size:21px">Draw 4 things you do every morning. Write the words under your pictures. Show your teacher in the next class.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ================= ADULTS ================= -->
+<main id="adults" class="adults" hidden>
+  <section class="band hero-band">
+    <div class="in hero">
+      <div>
+        <span class="badge">Basic English</span><span class="badge">A1 To A2</span><span class="badge alt">Week 1</span>
+        <h1>Ordering Tea And Snacks At A Dhaba</h1>
+        <p style="font-size:18px">Order food and drink politely, ask the price and pay the bill in simple English.</p>
+        <ul class="cando">
+          <li>I can order food and drink politely with "I would like" and "Can I have".</li>
+          <li>I can ask what the waiter recommends and how much it is.</li>
+          <li>I can pay and thank the waiter.</li>
+        </ul>
+        <label class="slow" style="color:#fff"><input type="checkbox" id="aslow"> Slow Voice</label>
+      </div>
+      <svg viewBox="0 0 440 320" aria-label="A cup of tea and a plate of samosas on a table, with mountains behind">
+        <path d="M0 210 L90 90 L170 190 L250 70 L360 200 L440 120 V320 H0Z" fill="#8a3f96"/>
+        <path d="M250 70 L278 103 L262 112 L246 98 L232 108Z" fill="#f4e7f6"/>
+        <path d="M0 240 L120 150 L230 230 L340 160 L440 230 V320 H0Z" fill="#a24f9f"/>
+        <rect x="0" y="246" width="440" height="74" fill="#3b1240"/>
+        <rect x="0" y="240" width="440" height="12" fill="#bc3265"/>
+        <ellipse cx="150" cy="248" rx="70" ry="9" fill="#1d0a20" opacity=".45"/>
+        <path d="M104 160 H196 L188 236 Q186 246 176 246 H124 Q114 246 112 236Z" fill="#fff"/>
+        <path d="M112 175 H188 L183 228 Q181 236 173 236 H127 Q119 236 117 228Z" fill="#c98a4b"/>
+        <path d="M112 175 H188 L187 186 H113Z" fill="#e0ad73"/>
+        <path d="M196 180 Q226 182 222 205 Q218 226 190 222" stroke="#fff" stroke-width="10" fill="none"/>
+        <path d="M134 150 Q124 132 136 118 Q148 104 138 88 M158 150 Q148 130 160 116 Q172 102 162 84" stroke="#f4e7f6" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>
+        <ellipse cx="318" cy="244" rx="92" ry="14" fill="#fff"/>
+        <ellipse cx="318" cy="240" rx="80" ry="10" fill="#f1e2f3"/>
+        <path d="M250 236 L284 182 L318 236Z" fill="#e6a24a"/><path d="M284 182 L318 236 L300 236Z" fill="#c98035"/>
+        <path d="M300 236 L336 176 L372 236Z" fill="#f0b35c"/><path d="M336 176 L372 236 L352 236Z" fill="#cf8a3c"/>
+        <circle cx="298" cy="222" r="3" fill="#a96a2a"/><circle cx="340" cy="214" r="3" fill="#a96a2a"/><circle cx="330" cy="226" r="3" fill="#a96a2a"/>
+      </svg>
+    </div>
+  </section>
+
+  <nav class="nav band scroll" style="padding-block:10px">
+    <a href="#a-warm">Warm Up</a><a href="#a-phr">Key Phrases</a><a href="#a-dia">Dialogue</a><a href="#a-check">Practice</a><a href="#a-gram">Grammar</a><a href="#a-prac">Practice</a><a href="#a-talk">Let's Talk</a><a href="#a-home">Homework</a>
+  </nav>
+
+  <section class="band" id="a-warm">
+    <div class="in">
+      <h2>Warm Up</h2>
+      <div class="two">
+        <div class="box"><h3>Think</h3><p>When did you last stop at a dhaba or a small café? What did you order?</p></div>
+        <div class="box"><h3>Talk</h3><p>Tea or coffee? With milk or without? With sugar or without? Tell your teacher.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec" id="a-phr">
+    <div class="in">
+      <h2>Key Phrases</h2>
+      <p class="lead">Listen and repeat each phrase. These are polite and simple.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Phrase</th><th>When To Use It</th><th>Example</th><th></th></tr></thead>
+        <tbody id="ptab"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="band sec" id="a-dia">
+    <div class="in">
+      <h2>Dialogue: A Stop On The Way To Murree</h2>
+      <p class="lead">Bilal and Rida stop at a small dhaba near the mountain road. It is cold and they are hungry. Imran is the waiter.</p>
+      <div class="row" style="margin-bottom:14px"><button class="say" id="diaAll">Listen To The Dialogue</button><button class="gbtn" id="hideT">Hide Text (Listening Practice)</button></div>
+      <div class="chat" id="chat"></div>
+    </div>
+  </section>
+
+  <section class="band sec" id="a-check">
+    <div class="in">
+      <h2>Practice: Check Your Understanding</h2>
+      <div id="mcq"></div>
+      <div class="row" style="margin-top:14px"><button class="pbtn" id="mcqBtn">Check Answers</button><button class="gbtn" id="mcqReset">Try Again</button><span class="score" id="mcqScore"></span></div>
+      <div class="fb" id="mcqfb" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="band sec" id="a-gram">
+    <div class="in">
+      <h2>Grammar: Polite Requests</h2>
+      <div class="two">
+        <div>
+          <p>In English, short orders like "Give me tea" can sound rude. Use these polite forms instead:</p>
+          <div class="box"><p><b>I would like</b> + thing: <i>I would like a cup of tea.</i></p><p><b>Can I have</b> + thing? <i>Can I have a glass of water?</i></p><p><b>Could I have</b> + thing? is even more polite.</p><p style="margin:0">Add <b>please</b> at the end.</p></div>
+        </div>
+        <div class="scroll"><table class="fix">
+          <thead><tr><th>Not Polite</th><th>Polite</th></tr></thead>
+          <tbody>
+            <tr><td>I want tea.</td><td>I would like a cup of tea, please.</td></tr>
+            <tr><td>Give me water.</td><td>Can I have a glass of water, please?</td></tr>
+            <tr><td>Bill.</td><td>Can we have the bill, please?</td></tr>
+            <tr><td>What is good?</td><td>What do you recommend?</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec gap" id="a-prac">
+    <div class="in">
+      <h2>Practice: Fill The Gaps</h2>
+      <p class="lead">Write the missing word or words. Capital letters do not matter.</p>
+      <div id="gaps"></div>
+      <div class="row" style="margin-top:14px"><button class="pbtn" id="gapBtn">Check Answers</button><button class="gbtn" id="gapShow">Show Correct Answers</button><button class="gbtn" id="gapReset">Reset</button><span class="score" id="gapScore"></span></div>
+      <div class="fb" id="gapfb" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="band sec" id="a-talk">
+    <div class="in">
+      <h2>Let's Talk</h2>
+      <div class="two">
+        <div class="box role"><span class="tag">Student A</span><h3>The Customer</h3><p>You are hungry and cold.</p><ol class="talk"><li>Greet the waiter and ask what food they have.</li><li>Order one tea and one snack. Say how you like your tea.</li><li>Ask how much it is and pay.</li></ol></div>
+        <div class="box role"><span class="tag">Student B</span><h3>The Waiter</h3><p>You have tea, paratha, samosas and pakoray.</p><ol class="talk"><li>Welcome the customer and say what you have.</li><li>Take the order and repeat it to check.</li><li>Tell the total price and say thank you.</li></ol></div>
+      </div>
+      <h3 style="margin-top:24px">Discuss With Your Teacher</h3>
+      <ol class="talk">
+        <li>What is your favourite food at a dhaba or roadside stall? Why?</li>
+        <li>What do you say when the waiter brings the wrong order?</li>
+        <li>Do people in your city leave a tip? When?</li>
+        <li>Is street food better than restaurant food? Give one reason.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band sec">
+    <div class="in next">
+      <div><h2>Practise With 7 Games</h2><p class="lead">Every game uses the phrases from this lesson. Your scores are saved for your teacher (and for parents, for younger students).</p></div>
+      <button class="pbtn big" data-go="adults-games">Go To Games</button>
+    </div>
+  </section>
+
+  <section class="band home" id="a-home">
+    <div class="in">
+      <h2>Homework</h2>
+      <p style="font-size:18px;max-width:62ch">Write a short dialogue (6 to 8 lines) between you and a waiter at your favourite café or dhaba. Use "I would like", "Can I have" and "How much is it?". Read it aloud, record it on your phone and send it to your teacher.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ================= KIDS GAMES ================= -->
+<main id="kids-games" class="kids" hidden>
+  <section class="band hero-band">
+    <div class="in">
+      <span class="badge">A1</span><span class="badge">Unit 2</span>
+      <h1>My Daily Routine: Games</h1>
+      <p style="font-size:21px;font-weight:600;max-width:60ch">7 games with the words from your lesson. Play them all to win your stars. Your marks go to your teacher and parents.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="in">
+      <div class="tiles" id="kg-tiles"></div>
+      <div class="game" id="kg-panel"></div>
+    </div>
+  </section>
+  <section class="band sec">
+    <div class="in"><div class="report" id="kg-report"></div></div>
+  </section>
+</main>
+
+<!-- ================= ADULTS GAMES ================= -->
+<main id="adults-games" class="adults" hidden>
+  <section class="band hero-band">
+    <div class="in">
+      <span class="badge">Basic English</span><span class="badge alt">Week 1</span>
+      <h1>Ordering At A Dhaba: Games</h1>
+      <p style="font-size:18px;max-width:62ch">7 games with the phrases from your lesson. Your score for each game is saved.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="in">
+      <div class="tiles" id="ag-tiles"></div>
+      <div class="game" id="ag-panel"></div>
+    </div>
+  </section>
+  <section class="band sec">
+    <div class="in"><div class="report" id="ag-report"></div></div>
+  </section>
+</main>
+
+<!-- ================= PARENT REPORT ================= -->
+<main id="report" class="pr" hidden>
+  <section class="band prhead">
+    <div class="in prtop">
+      <div>
+        <p class="eyebrow">Monthly Progress Report · December 2026</p>
+        <h1>Sample Student</h1>
+        <p class="sub">Kids English A1 (6 To 9 Years) · Unit 2 Of 10: My Daily Routine · Teacher: Class Teacher</p>
+        <p class="samp">Sample report with example marks. It is not a real student.</p>
+      </div>
+      <div class="overall"><span class="ring" style="--p:78"><b>78%</b></span><div><strong>Very Good</strong><span>Up 6% from November</span></div></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <div class="glance" id="glance"></div>
+    </div>
+  </section>
+
+  <section class="band sec">
+    <div class="in">
+      <h2>The 4 Skills</h2>
+      <p class="lead">Marks out of 100 for this month. The small line under each bar shows last month.</p>
+      <div class="skills" id="skills"></div>
+      <div class="two" style="margin-top:18px" id="skills2"></div>
+    </div>
+  </section>
+
+  <section class="band sec">
+    <div class="in two">
+      <div>
+        <h2>Vocabulary</h2>
+        <p class="big-n"><b>34</b> words learned so far</p>
+        <div class="vbars" id="vbars"></div>
+        <h3 style="margin-top:18px">Knows Well</h3>
+        <div class="vchips" id="vgood"></div>
+        <h3>Needs More Practice</h3>
+        <div class="vchips weak" id="vweak"></div>
+        <p class="note">A word counts as learned when your child gets it right in 3 different games.</p>
+      </div>
+      <div>
+        <h2>Creative Writing</h2>
+        <p class="lead" style="margin-bottom:10px">From the homework "Draw and write about your morning". Marked by the teacher.</p>
+        <div id="rubric"></div>
+        <div class="rtot"><span>Writing Total: 19 Of 25</span></div>
+        <blockquote class="kidwrite">"I wake up at 6 o'clock. I brush my teeth. My mama makes paratha. I like paratha very much. Then I go to school in a blue van."</blockquote>
+        <p class="tnote"><b>Teacher:</b> Lovely ideas and she added her own details (the blue van, paratha). Next step: start sentences in different ways, not always with "I".</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec">
+    <div class="in two">
+      <div>
+        <h2>Speaking In Class</h2>
+        <div id="speak"></div>
+      </div>
+      <div>
+        <h2>Class Habits</h2>
+        <div id="habits"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec">
+    <div class="in">
+      <h2>Progress Over 3 Months</h2>
+      <div class="months" id="months"></div>
+    </div>
+  </section>
+
+  <section class="band sec">
+    <div class="in three">
+      <div class="box"><h3>Strengths</h3><ul id="str"></ul></div>
+      <div class="box"><h3>Practise At Home (10 Minutes A Day)</h3><ul id="home"></ul></div>
+      <div class="box"><h3>Coming Next Month</h3><ul id="nextm"></ul></div>
+    </div>
+  </section>
+
+  <section class="band prfoot">
+    <div class="in">
+      <h2>Teacher's Message</h2>
+      <p class="msgp">She is a happy and active learner. She answers questions in full sentences now and her listening is very good. Please help her read the story from Unit 2 aloud at home, and ask her "What time do you…?" questions at dinner.</p>
+      <p class="note" style="color:#f3dbe6">Parents can see this report any time in the Parent Portal. A short copy comes by email at the end of each month.</p>
+    </div>
+  </section>
+
+  <section class="band sec">
+    <div class="in">
+      <details class="how"><summary>Where Do These Marks Come From? (For The School)</summary>
+      <div class="scroll"><table>
+        <thead><tr><th>Part Of Report</th><th>Comes From</th><th>Who</th></tr></thead>
+        <tbody id="howt"></tbody>
+      </table></div></details>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const spk='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+const star=on=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${on?'#ffc83d':'none'}" stroke="#682872" stroke-width="1.5"/></svg>`;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* speech */
+let slow=false;
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=slow?.6:.9;speechSynthesis.speak(u)}catch(e){}}
+function sayAll(list){try{speechSynthesis.cancel();list.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=slow?.6:.9;speechSynthesis.speak(u)})}catch(e){}}
+$('kslow').onchange=e=>slow=e.target.checked;$('aslow').onchange=e=>slow=e.target.checked;
+
+/* progress */
+const done={kids:new Set(),adults:new Set(),'kids-games':new Set(),'adults-games':new Set(),report:new Set()},need={report:1,kids:2,adults:2,'kids-games':7,'adults-games':7};
+let cur='kids';
+function mark(k){done[cur].add(k);prog()}
+function prog(){$('prog').style.width=Math.round(done[cur].size/need[cur]*100)+'%'}
+
+/* tabs */
+const VIEWS=['kids','kids-games','adults','adults-games','report'];
+function show(v){if(!VIEWS.includes(v))v='kids';cur=v;VIEWS.forEach(x=>{$(x).hidden=x!==v;$('t-'+x).setAttribute('aria-selected',x===v)});prog()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;location.hash=b.dataset.go;show(b.dataset.go);scrollTo(0,0)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+/* ===== KIDS pictures (original drawings) ===== */
+const P={
+wake:`<svg viewBox="0 0 120 120"><rect x="10" y="78" width="100" height="22" rx="6" fill="#682872"/><rect x="10" y="62" width="34" height="20" rx="8" fill="#fff" stroke="#e1cbe6" stroke-width="3"/><rect x="40" y="70" width="70" height="12" rx="4" fill="#bc3265"/><circle cx="84" cy="40" r="22" fill="#bc3265"/><circle cx="84" cy="40" r="16" fill="#fff"/><path d="M84 40V30M84 40l7 4" stroke="#1d1320" stroke-width="3" stroke-linecap="round"/><circle cx="68" cy="22" r="6" fill="#bc3265"/><circle cx="100" cy="22" r="6" fill="#bc3265"/><path d="M60 40h-6M60 32l-5-3M60 48l-5 3" stroke="#ffb21e" stroke-width="3" stroke-linecap="round"/></svg>`,
+brush:`<svg viewBox="0 0 120 120"><rect x="20" y="70" width="80" height="12" rx="6" transform="rotate(-30 60 76)" fill="#682872"/><rect x="64" y="40" width="30" height="14" rx="3" transform="rotate(-30 79 47)" fill="#fff" stroke="#e1cbe6" stroke-width="2"/><g stroke="#8fd3f4" stroke-width="4" stroke-linecap="round" transform="rotate(-30 79 47)"><line x1="68" y1="38" x2="68" y2="30"/><line x1="75" y1="38" x2="75" y2="29"/><line x1="82" y1="38" x2="82" y2="29"/><line x1="89" y1="38" x2="89" y2="30"/></g><path d="M66 30 q8-12 20-6 q8 4 14-4" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M66 30 q8-12 20-6 q8 4 14-4" stroke="#bc3265" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+breakfast:`<svg viewBox="0 0 120 120"><ellipse cx="52" cy="78" rx="42" ry="16" fill="#fff" stroke="#e1cbe6" stroke-width="3"/><path d="M28 74 q10-14 26-8 q16-8 22 6 q-6 12-24 10 q-20 4-24-8z" fill="#fff" stroke="#efe3c9" stroke-width="2"/><circle cx="52" cy="72" r="9" fill="#ffc83d"/><path d="M86 48h22v30a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8z" fill="#bc3265"/><path d="M108 56q10 0 8 10t-8 8" stroke="#bc3265" stroke-width="4" fill="none"/><path d="M92 40q-4-8 2-14M100 40q-4-8 2-14" stroke="#b9a3c0" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+school:`<svg viewBox="0 0 120 120"><rect x="20" y="50" width="80" height="54" fill="#ffd75e"/><path d="M12 54 L60 22 L108 54Z" fill="#bc3265"/><rect x="50" y="76" width="20" height="28" rx="3" fill="#682872"/><rect x="28" y="62" width="14" height="14" fill="#8fd3f4"/><rect x="78" y="62" width="14" height="14" fill="#8fd3f4"/><circle cx="60" cy="42" r="7" fill="#fff"/><line x1="60" y1="22" x2="60" y2="6" stroke="#682872" stroke-width="3"/><path d="M60 6h16l-4 5 4 5H60z" fill="#18804a"/><rect x="8" y="104" width="104" height="6" fill="#682872"/></svg>`,
+lunch:`<svg viewBox="0 0 120 120"><path d="M42 40 q0-14 18-14 t18 14" stroke="#682872" stroke-width="6" fill="none"/><rect x="18" y="40" width="84" height="56" rx="12" fill="#682872"/><rect x="18" y="58" width="84" height="6" fill="#4d1c55"/><rect x="50" y="52" width="20" height="16" rx="4" fill="#ffc83d"/><circle cx="96" cy="94" r="14" fill="#bc3265"/><path d="M96 80q2-8 8-8" stroke="#18804a" stroke-width="4" fill="none"/></svg>`,
+homework:`<svg viewBox="0 0 120 120"><rect x="18" y="22" width="70" height="84" rx="6" fill="#fff" stroke="#682872" stroke-width="4"/><g stroke="#c9b3cf" stroke-width="3"><line x1="30" y1="44" x2="78" y2="44"/><line x1="30" y1="58" x2="78" y2="58"/><line x1="30" y1="72" x2="70" y2="72"/><line x1="30" y1="86" x2="62" y2="86"/></g><g fill="#682872"><circle cx="18" cy="38" r="4"/><circle cx="18" cy="60" r="4"/><circle cx="18" cy="82" r="4"/></g><g transform="rotate(35 92 60)"><rect x="86" y="20" width="12" height="70" fill="#ffc83d"/><rect x="86" y="20" width="12" height="10" fill="#bc3265"/><path d="M86 90 L92 104 L98 90Z" fill="#f0d2a6"/><path d="M90 99 L92 104 L94 99Z" fill="#1d1320"/></g></svg>`,
+sleep:`<svg viewBox="0 0 120 120"><rect x="4" y="4" width="112" height="112" rx="16" fill="#2d1a4d"/><path d="M78 20a26 26 0 1 0 22 40a22 22 0 1 1-22-40z" fill="#ffd75e"/><g fill="#fff"><circle cx="30" cy="26" r="3"/><circle cx="50" cy="16" r="2"/><circle cx="26" cy="54" r="2"/></g><rect x="14" y="82" width="92" height="24" rx="12" fill="#fff"/><path d="M28 82 q32-14 64 0" fill="#e9d9ee"/><text x="44" y="66" font-family="Baloo 2,sans-serif" font-weight="800" font-size="16" fill="#fff">z z</text></svg>`
+};
+const W=[{k:'wake',w:'wake up',u:'جاگنا'},{k:'brush',w:'brush',u:'برش کرنا'},{k:'breakfast',w:'breakfast',u:'ناشتہ'},{k:'school',w:'school',u:'سکول'},{k:'lunch',w:'lunch',u:'دوپہر کا کھانا'},{k:'homework',w:'homework',u:'گھر کا کام'},{k:'sleep',w:'sleep',u:'سونا'}];
+$('kcards').innerHTML=W.map((x,i)=>`<div class="card"><button class="pic" data-say="${esc(x.w)}" aria-label="Hear ${esc(x.w)}">${P[x.k]}</button><b>${esc(x.w)}</b><span class="ur">${esc(x.u)}</span><button class="say" data-say="${esc(x.w)}">${spk}Listen</button></div>`).join('');
+
+/* clock */
+const clock=h=>{const a=(h%12)*30*Math.PI/180;return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#fff" stroke="#682872" stroke-width="5"/><line x1="32" y1="32" x2="32" y2="12" stroke="#bc3265" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="32" x2="${(32+14*Math.sin(a)).toFixed(1)}" y2="${(32-14*Math.cos(a)).toFixed(1)}" stroke="#1d1320" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="#682872"/></svg>`};
+const S=[{h:6,t:"Hina wakes up at 6 o'clock."},{h:6,t:'Then she brushes her teeth.',p:'brush'},{h:7,t:"She eats breakfast at 7 o'clock."},{h:8,t:"She goes to school at 8 o'clock."},{h:1,t:"She eats lunch at 1 o'clock."},{h:4,t:"She does her homework at 4 o'clock."},{h:9,t:"She goes to sleep at 9 o'clock. Good night, Hina!"}];
+$('kstory').innerHTML=S.map(s=>`<button class="line" data-say="${esc(s.t)}">${s.p?P[s.p]:clock(s.h)}<span>${esc(s.t)}</span></button>`).join('');
+$('storyAll').onclick=()=>sayAll(S.map(s=>s.t));
+
+/* story check */
+const SQ=[{q:'What time does Hina wake up?',o:["6 o'clock","8 o'clock","9 o'clock"],a:0},{q:'When does Hina go to school?',o:["1 o'clock","8 o'clock","4 o'clock"],a:1},{q:'What does Hina do at 4 o\'clock?',o:['She eats lunch.','She goes to sleep.','She does her homework.'],a:2}];
+let sqi=0,sqs=0;
+function sqDraw(){if(sqi>=SQ.length){$('sqq').textContent='';$('sqo').innerHTML='';$('sqfb').className='fb ok';$('sqfb').innerHTML=`You got ${sqs} out of ${SQ.length}! <span class="stars" style="display:inline-flex">${SQ.map((_,i)=>star(i<sqs)).join('')}</span>`;mark('story');return}
+const q=SQ[sqi];$('sqq').textContent=q.q;$('sqo').innerHTML=q.o.map((o,i)=>`<button class="chip" data-i="${i}">${esc(o)}</button>`).join('');$('sqfb').textContent='';let first=true;
+$('sqo').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(+b.dataset.i===q.a){if(first)sqs++;$('sqfb').className='fb ok';$('sqfb').textContent='Yes! Well done.';say('Well done!');setTimeout(()=>{sqi++;sqDraw()},900)}else{first=false;b.disabled=true;$('sqfb').className='fb no';$('sqfb').textContent='Not this one. Try again!'}})}
+sqDraw();
+
+/* sentence builder */
+const ACT=[['wake up','I wake up'],['brush my teeth','I brush my teeth'],['eat breakfast','I eat breakfast'],['go to school','I go to school'],['eat lunch','I eat lunch'],['do my homework','I do my homework'],['go to sleep','I go to sleep']];
+const TIME=[6,7,8,1,4,9];let ca=0,ct=0;
+function made(){$('made').innerHTML=`${esc(ACT[ca][1])} at <u>${TIME[ct]} o'clock</u>.`}
+function chips(el,arr,lab,get,set){el.innerHTML=arr.map((x,i)=>`<button class="chip" aria-pressed="${i===get()}" data-i="${i}">${esc(lab(x))}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{set(+b.dataset.i);el.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));made()})}
+chips($('cact'),ACT,x=>x[0],()=>ca,v=>ca=v);chips($('ctime'),TIME,x=>x+" o'clock",()=>ct,v=>ct=v);made();
+$('sayMade').onclick=()=>{say($('made').textContent);mark('made')};
+
+/* ===== ADULTS ===== */
+const PH=[['Can I see the menu, please?','To ask for the list of food','Can I see the menu, please?'],['I would like ...','To order politely','I would like a cup of tea.'],['Can I have ...?','To ask for something','Can I have a glass of water?'],['What do you recommend?','To ask for advice','What do you recommend for lunch?'],['How much is it?','To ask the price','How much is the paratha?'],['Can I pay by cash?','To ask how to pay','Can I pay by cash or card?'],['Keep the change.','To give a small tip','Here is Rs. 500. Keep the change.']];
+$('ptab').innerHTML=PH.map(p=>`<tr><td>${esc(p[0])}</td><td>${esc(p[1])}</td><td><i>${esc(p[2])}</i></td><td><button class="say" data-say="${esc(p[2])}" aria-label="Listen">${spk}</button></td></tr>`).join('');
+
+const D=[['Imran','Good afternoon. Welcome. Please sit here.'],['Bilal','Thank you. Can we see the menu, please?'],['Imran','We do not have a menu. We have tea, paratha, pakoray and samosas.'],['Rida','I would like a cup of tea with milk, please.'],['Bilal','I will have a cup of tea with no sugar. And what do you recommend to eat?'],['Imran','The pakoray are very fresh and hot today.'],['Rida','Great. Can we have one plate of pakoray and two samosas, please?'],['Imran','Sure. Anything else?'],['Bilal','No, thank you. How much is it?'],['Imran','The tea is Rs. 60 each, the pakoray are Rs. 150 and the samosas are Rs. 40 each. The total is Rs. 350.'],['Rida','Here is Rs. 500. Please keep the change for your help.'],['Imran','Thank you very much. Have a nice trip.']];
+$('chat').innerHTML=D.map(d=>`<div class="msg ${d[0]==='Imran'?'c2':''}"><span class="who">${esc(d[0])}</span><span class="t">${esc(d[1])}</span><button class="say" data-say="${esc(d[1].replace(/Rs\. /g,''))}" aria-label="Listen">${spk}</button></div>`).join('');
+$('diaAll').onclick=()=>sayAll(D.map(d=>d[1].replace(/Rs\. (\d+)/g,'$1 rupees')));
+$('hideT').onclick=e=>{const h=$('chat').classList.toggle('hidetext');e.target.textContent=h?'Show Text':'Hide Text (Listening Practice)'};
+
+const MQ=[{q:'Where are Bilal and Rida?',o:['At a dhaba on the way to Murree','At a restaurant in Lahore','At home'],a:0},{q:'Does the dhaba have a menu?',o:['Yes, a long menu','No, the waiter tells them the food','Only for drinks'],a:1},{q:'How does Bilal want his tea?',o:['With extra milk','With no sugar','With lemon'],a:1},{q:'What does Imran recommend?',o:['Samosas','Paratha','Pakoray'],a:2},{q:'How much is the total?',o:['Rs. 350','Rs. 500','Rs. 150'],a:0}];
+let mOrder=[];
+function mDraw(){mOrder=MQ.map(q=>shuffle(q.o.map((t,i)=>({t,i}))));$('mcq').innerHTML=MQ.map((q,n)=>`<div class="q"><p>${n+1}. ${esc(q.q)}</p>${mOrder[n].map(o=>`<label><input type="radio" name="m${n}" id="m${n}_${o.i}" value="${o.i}"> ${esc(o.t)}</label>`).join('')}</div>`).join('');$('mcqScore').textContent='';$('mcqfb').textContent=''}
+$('mcqBtn').onclick=()=>{const blank=MQ.filter((_,n)=>!document.querySelector(`input[name=m${n}]:checked`)).length;if(blank){$('mcqfb').className='fb no';$('mcqfb').textContent=`Please answer all questions first (${blank} left).`;return}
+ let s=0;MQ.forEach((q,n)=>{document.querySelectorAll(`input[name=m${n}]`).forEach(r=>{const l=r.parentNode;l.classList.remove('right','wrong');if(r.checked){l.classList.add(+r.value===q.a?'right':'wrong');if(+r.value===q.a)s++}r.disabled=true})});
+ $('mcqScore').textContent=Math.round(s/MQ.length*100)+'%';$('mcqfb').className='fb '+(s===MQ.length?'ok':'no');$('mcqfb').textContent=s===MQ.length?'Excellent. You understood the whole dialogue.':'Read the dialogue again, then press Try Again.';mark('mcq')};
+$('mcqReset').onclick=mDraw;mDraw();
+
+const G=[{b:'I',a:['would like',"'d like"],e:'a cup of tea, please.',w:'Polite way to order'},{b:'',a:['can','could','may'],e:'I have a glass of water, please?',w:'Asking for something'},{b:'How',a:['much'],e:'is it?',w:'Asking the price'},{b:'What do you',a:['recommend','suggest'],e:'?',w:'Asking for advice'},{b:'Here is Rs. 500. Keep the',a:['change'],e:'.',w:'Giving a small tip'}];
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').trim();
+$('gaps').innerHTML=G.map((g,n)=>`<div class="q"><p>${n+1}. ${esc(g.b)} <input id="g${n}" aria-label="Gap ${n+1}" autocomplete="off"> ${esc(g.e)} <span class="note">(${esc(g.w)})</span></p></div>`).join('');
+$('gapBtn').onclick=()=>{const blank=G.filter((_,n)=>!$('g'+n).value.trim()).length;if(blank){$('gapfb').className='fb no';$('gapfb').textContent=`Please fill all gaps first (${blank} empty).`;return}
+ let s=0;G.forEach((g,n)=>{const i=$('g'+n),ok=g.a.includes(norm(i.value));i.classList.remove('right','wrong');i.classList.add(ok?'right':'wrong');if(ok){s++;i.readOnly=true}});
+ $('gapScore').textContent=Math.round(s/G.length*100)+'%';$('gapfb').className='fb '+(s===G.length?'ok':'no');$('gapfb').textContent=s===G.length?'All correct. Well done.':'Fix the red answers and check again.';mark('gap')};
+$('gapShow').onclick=()=>G.forEach((g,n)=>{const i=$('g'+n);i.value=g.a[0].replace(/^can$/,'Can');i.classList.remove('wrong');i.classList.add('right');i.readOnly=true});
+$('gapReset').onclick=()=>{G.forEach((g,n)=>{const i=$('g'+n);i.value='';i.readOnly=false;i.classList.remove('right','wrong')});$('gapScore').textContent='';$('gapfb').textContent=''};
+
+/* ===== GAMES ENGINE (one engine, many games) ===== */
+const pic=k=>P[k]||'';
+const KG=[
+ {id:'k1',name:'Listen And Tap',kind:'Listening',type:'pick',how:'Listen to the word. Tap the right picture.',items:W.map(t=>({say:t.w,a:t.k,o:shuffle([t,...shuffle(W.filter(x=>x!==t)).slice(0,3)]).map(x=>({k:x.k,pic:x.k,t:x.w}))}))},
+ {id:'k2',name:'Picture Match',kind:'Words',type:'match',how:'Tap a picture, then tap its word.',pairs:W.map(x=>({l:{pic:x.k},r:x.w,key:x.k}))},
+ {id:'k3',name:'Missing Letter',kind:'Spelling',type:'pick',how:'Look at the picture. Which letter is missing?',items:[['brush','br_sh','u',['a','u','o']],['school','sch_ol','o',['o','e','a']],['lunch','l_nch','u',['a','i','u']],['sleep','sl_ep','e',['e','a','i']],['breakfast','br_akfast','e',['a','e','o']],['homework','h_mework','o',['o','u','a']]].map(([k,q,a,o])=>({pic:k,q,say:W.find(x=>x.k===k).w,a,o:o.map(t=>({k:t,t}))}))},
+ {id:'k4',name:'Put My Day In Order',kind:'Thinking',type:'order',how:'What comes first? Tap the pictures in the right order.',rounds:[W.map(x=>({pic:x.k,t:x.w}))]},
+ {id:'k5',name:'Build The Sentence',kind:'Sentences',type:'order',how:'Tap the words in the right order to make the sentence.',rounds:[["I","wake up","at","6 o'clock."],["I","eat","lunch","at","1 o'clock."],["I","go","to","sleep","at","9 o'clock."]].map(r=>r.map(t=>({t})))},
+ {id:'k6',name:'Story True Or False',kind:'Reading',type:'pick',how:"Remember Hina's day. Is it true or false?",items:[["Hina wakes up at 6 o'clock.",'True'],["Hina eats breakfast at 9 o'clock.",'False'],["Hina goes to school at 8 o'clock.",'True'],["Hina does her homework at 1 o'clock.",'False'],["Hina goes to sleep at 9 o'clock.",'True']].map(([q,a])=>({q,say:q,a,o:[{k:'True',t:'True'},{k:'False',t:'False'}]}))},
+ {id:'k7',name:'Morning Or Night?',kind:'Thinking',type:'pick',how:'When do you do this? Tap Morning, Afternoon or Night.',items:[['wake','Morning'],['breakfast','Morning'],['school','Morning'],['lunch','Afternoon'],['homework','Afternoon'],['sleep','Night']].map(([k,a])=>({pic:k,say:W.find(x=>x.k===k).w,a,o:['Morning','Afternoon','Night'].map(t=>({k:t,t}))}))}
+];
+const AG=[
+ {id:'a1',name:'Match The Phrase',kind:'Phrases',type:'match',how:'Tap a phrase, then tap when you use it.',pairs:PH.map((p,i)=>({l:{t:p[0]},r:p[1],key:'p'+i}))},
+ {id:'a2',name:'Polite Or Not Polite?',kind:'Grammar',type:'pick',how:'Read the sentence. Is it polite?',items:[['Give me tea.','Not Polite'],['I would like a cup of tea, please.','Polite'],['Can I have the bill, please?','Polite'],['Water.','Not Polite'],['Could I have two samosas, please?','Polite'],['I want the menu now.','Not Polite']].map(([q,a])=>({q,a,o:[{k:'Polite',t:'Polite'},{k:'Not Polite',t:'Not Polite'}]}))},
+ {id:'a3',name:'Order The Dialogue',kind:'Speaking',type:'order',how:'Tap the lines in the right order.',col:true,rounds:[["Good afternoon. Welcome.","Thank you. Can we see the menu, please?","We have tea, paratha and samosas.","I would like a cup of tea with milk, please.","Sure. Anything else?","No, thank you. How much is it?"].map(t=>({t}))]},
+ {id:'a4',name:'Find The Correct Sentence',kind:'Grammar',type:'pick',how:'Two sentences have a mistake. Tap the correct one.',items:[['I would like a cup of tea.',['I would like a cup of tea.','I would likes a cup of tea.','I would like cup tea.']],['How much is it?',['How many is it?','How much is it?','How much it is?']],['Can I have a glass of water?',['Can I has a glass of water?','Can I have a glass of water?','Can have I a glass of water?']],['What do you recommend?',['What you recommend?','What do you recommends?','What do you recommend?']],['Can we have the bill, please?',['Can we have the bill, please?','Can we has the bill, please?','We can have the bill, please?']]].map(([a,o])=>({q:'Which sentence is correct?',a,o:o.map(t=>({k:t,t}))}))},
+ {id:'a5',name:'Complete The Order',kind:'Writing',type:'type',how:'Write the missing word. Capital letters do not matter.',items:[{b:'Can I',a:['have','get'],e:'two samosas, please?'},{b:'I would',a:['like'],e:'a paratha with tea.'},{b:'What do you',a:['recommend','suggest'],e:'for breakfast?'},{b:'How',a:['much'],e:'is a cup of tea?'},{b:'Can I pay by',a:['cash','card'],e:'?'}]},
+ {id:'a6',name:'Word Race',kind:'Words',type:'pick',time:60,how:'Answer as many as you can in 60 seconds.',items:[['menu','a list of food and prices'],['bill','the paper that shows how much to pay'],['change','money you get back'],['waiter','a person who brings your food'],['recommend','to say something is good'],['order','to ask for food in a restaurant']].map(([w,m],i,all)=>({q:`What does "${w}" mean?`,a:m,o:shuffle([m,...shuffle(all.filter(x=>x[1]!==m).map(x=>x[1])).slice(0,2)]).map(t=>({k:t,t}))}))},
+ {id:'a7',name:'Listen And Choose',kind:'Listening',type:'pick',how:'Press Play and listen. Tap what you heard.',items:[['Can I see the menu, please?',['Can I see the menu, please?','Can I see the money, please?']],['I will have a cup of tea with no sugar.',['I will have a cup of tea with no sugar.','I will have a cup of tea with more sugar.']],['The total is 350 rupees.',['The total is 350 rupees.','The total is 315 rupees.']],['Please keep the change.',['Please keep the change.','Please give me change.']],['The pakoray are very fresh today.',['The pakoray are very fresh today.','The pakoray are not fresh today.']]].map(([a,o])=>({say:a,hide:true,a,o:shuffle(o).map(t=>({k:t,t}))}))}
+];
+
+const RES={k:{},a:{}};
+function setup(pre,list,kid){
+ const tiles=$(pre+'g-tiles'),panel=$(pre+'g-panel'),view=pre==='k'?'kids-games':'adults-games';
+ const drawTiles=on=>{tiles.innerHTML=list.map((g,i)=>{const r=RES[pre][g.id];return `<button class="tile ${r?'done':''} ${g.id===on?'on':''}" data-g="${i}"><small>Game ${i+1} · ${esc(g.kind)}</small><b>${esc(g.name)}</b><span class="st">${r?(kid?'':'')+r.pct+'%':'Not Played Yet'}</span></button>`}).join('');
+  tiles.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{open(+b.dataset.g);panel.scrollIntoView({behavior:'smooth'})})};
+ const report=()=>{const rows=list.map(g=>({g,r:RES[pre][g.id]})),played=rows.filter(x=>x.r),avg=played.length?Math.round(played.reduce((s,x)=>s+x.r.pct,0)/played.length):0;
+  $(pre+'g-report').innerHTML=`<h2>${kid?'Report For Parents':'Your Score Report'}</h2><p class="note">Sample. ${kid?'In the LMS this report is saved and shown to the teacher and in the Parent Portal.':'In the LMS these scores are saved for you and your teacher.'}</p>`+rows.map(({g,r})=>`<div class="rrow"><span>${esc(g.name)}</span><div class="rbar"><i style="width:${r?r.pct:0}%"></i></div><span>${r?r.pct+'%':'-'}</span></div>`).join('')+`<div class="rtot"><span>Games Played: ${played.length} Of ${list.length}</span><span>Average: ${avg}%</span>${kid?`<span class="stars" style="margin:0">${[1,2,3,4,5].map(i=>star(avg>=i*20-10&&played.length)).join('')}</span>`:''}</div>`};
+ const finish=(g,i,sc,tot)=>{const pct=tot?Math.max(0,Math.round(sc/tot*100)):0;const old=RES[pre][g.id];if(!old||pct>old.pct)RES[pre][g.id]={pct};done[view].add(g.id);if(cur===view)prog();drawTiles(g.id);report();
+  const end=document.createElement('div');end.innerHTML=`<p class="result">${kid?'Well done! ':''}Your score: ${pct}%</p>${kid?`<div class="stars">${[1,2,3,4,5].map(n=>star(pct>=n*20-10)).join('')}</div>`:''}<div class="row" style="margin-top:12px"><button class="gbtn" id="${pre}again">Play Again</button>${i<list.length-1?`<button class="pbtn" id="${pre}next">Next Game</button>`:''}</div>`;
+  panel.querySelector('.area').innerHTML='';panel.querySelector('.area').appendChild(end);panel.querySelector('.fb').textContent='';
+  $(pre+'again').onclick=()=>open(i);if($(pre+'next'))$(pre+'next').onclick=()=>open(i+1);if(kid)say(pct>=80?'Well done!':'Good try!')};
+ function open(i){const g=list[i];drawTiles(g.id);clearInterval(panel._t);
+  panel.innerHTML=`<div class="gtop"><h3 style="margin:0">Game ${i+1}: ${esc(g.name)}</h3><span class="note" id="${pre}cnt"></span></div><p>${esc(g.how)}</p><div class="area"></div><div class="fb" aria-live="polite"></div>`;
+  const area=panel.querySelector('.area'),fb=panel.querySelector('.fb'),cnt=$(pre+'cnt');
+  const feed=(ok,t)=>{fb.className='fb '+(ok?'ok':'no');fb.textContent=t};
+  if(g.type==='pick'){const items=g.time?shuffle(g.items):g.items;let n=0,sc=0,left=g.time||0,over=false;
+   if(g.time){panel._t=setInterval(()=>{left--;cnt.innerHTML=`<span class="timer">${left}s</span> · Score ${sc}`;if(left<=0){clearInterval(panel._t);over=true;finish(g,i,sc,items.length)}},1000)}
+   const q=()=>{if(over)return;if(n>=items.length){clearInterval(panel._t);return finish(g,i,sc,items.length)}const it=items[n];let first=true;
+    cnt.innerHTML=g.time?`<span class="timer">${left}s</span> · Score ${sc}`:`${n+1} Of ${items.length}`;
+    const opts=shuffle(it.o),pics=opts.every(o=>o.pic);
+    area.innerHTML=`${it.pic?`<div class="qpic">${pic(it.pic)}</div>`:''}${it.q?`<p class="qtext">${esc(it.q)}</p>`:''}${it.say?`<button class="say" id="${pre}play">${spk}${it.hide?'Play':'Listen'}</button>`:''}`+(pics?`<div class="opts">${opts.map(o=>`<button class="opt" data-k="${esc(o.k)}" aria-label="${esc(o.t)}">${pic(o.pic)}</button>`).join('')}</div>`:`<div class="topts">${opts.map(o=>`<button class="chip" data-k="${esc(o.k)}">${esc(o.t)}</button>`).join('')}</div>`);
+    if(it.say){$(pre+'play').onclick=()=>say(it.say);if(kid||it.hide)setTimeout(()=>say(it.say),250)}
+    fb.textContent='';
+    area.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(b.disabled)return;if(b.dataset.k===it.a){b.classList.add('right');if(first)sc++;area.querySelectorAll('[data-k]').forEach(x=>x.disabled=true);feed(true,kid?'Yes! Great!':'Correct.');n++;setTimeout(q,g.time?500:900)}else{first=false;b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');b.disabled=true;feed(false,kid?'Try again!':'Not quite. Try again.');if(kid&&it.say)say(it.say)}})};q()}
+  if(g.type==='match'){let sel=null,ok=0,miss=0;const L=shuffle(g.pairs),R=shuffle(g.pairs);cnt.textContent=`0 Of ${g.pairs.length}`;
+   area.innerHTML=`<div class="match ${kid?'kmatch':''}">${L.map((p,n)=>`<button data-s="l" data-k="${p.key}">${p.l.pic?`<span class="mp">${pic(p.l.pic)}</span>`:esc(p.l.t)}</button><button data-s="r" data-k="${R[n].key}">${esc(R[n].r)}</button>`).join('')}</div>`;
+   area.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');if(b.dataset.s==='r'&&kid)say(b.textContent);return}
+    if(sel.dataset.k===b.dataset.k){[sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('done')});ok++;cnt.textContent=`${ok} Of ${g.pairs.length}`;feed(true,'Good match!');if(ok===g.pairs.length)setTimeout(()=>finish(g,i,g.pairs.length-miss,g.pairs.length),600)}else{miss++;b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');sel.classList.remove('sel');feed(false,'Not a match. Try again.')}sel=null})}
+  if(g.type==='order'){let r=0,sc=0,tot=g.rounds.reduce((s,x)=>s+x.length,0);
+   const round=()=>{if(r>=g.rounds.length)return finish(g,i,Math.max(0,sc),tot);const items=g.rounds[r];let n=0;cnt.textContent=g.rounds.length>1?`${r+1} Of ${g.rounds.length}`:'';
+    const big=items[0].pic;area.innerHTML=`<div class="order ${g.col?'col':''}"></div><div class="pool ${g.col?'col':''}">${shuffle(items.map((x,j)=>({...x,j}))).map(x=>big?`<button class="opt" data-j="${x.j}" aria-label="${esc(x.t)}">${pic(x.pic)}<b>${esc(x.t)}</b></button>`:`<button class="tx" data-j="${x.j}">${esc(x.t)}</button>`).join('')}</div>`;
+    const line=area.querySelector('.order');sc+=items.length;
+    area.querySelectorAll('.pool button').forEach(b=>b.onclick=()=>{if(+b.dataset.j===n){n++;b.onclick=null;if(big)b.classList.add('right');line.appendChild(b);if(kid)say(items[n-1].t);feed(true,'');if(n===items.length){feed(true,big?'Super!':items.map(x=>x.t).join(' '));if(!big&&kid)say(items.map(x=>x.t).join(' '));r++;setTimeout(round,1400)}}else{sc--;b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');feed(false,'Not yet. What comes before that?')}})};round()}
+  if(g.type==='type'){cnt.textContent=`${g.items.length} Questions`;
+   area.innerHTML=`<div class="gap">${g.items.map((it,n)=>`<div class="q"><p>${n+1}. ${esc(it.b)} <input id="${g.id}_${n}" aria-label="Gap ${n+1}" autocomplete="off"> ${esc(it.e)}</p></div>`).join('')}</div><div class="row" style="margin-top:12px"><button class="pbtn" id="${pre}chk">Check Answers</button><button class="gbtn" id="${pre}show">Show Correct Answers</button></div>`;
+   let shown=null;
+   $(pre+'chk').onclick=()=>{const ins=g.items.map((_,n)=>$(g.id+'_'+n));const blank=ins.filter(x=>!x.value.trim()).length;if(blank)return feed(false,`Please fill all gaps first (${blank} empty).`);
+    let sc=0;ins.forEach((x,n)=>{const ok=g.items[n].a.includes(norm(x.value));x.classList.remove('right','wrong');x.classList.add(ok?'right':'wrong');if(ok)sc++});
+    if(shown!==null)return finish(g,i,shown,g.items.length);if(sc===g.items.length)finish(g,i,sc,g.items.length);else{feed(false,`${sc} of ${g.items.length} correct. Fix the red ones and check again.`);ins.forEach(x=>{if(x.classList.contains('right'))x.readOnly=true})}};
+   $(pre+'show').onclick=()=>{if(shown===null)shown=g.items.filter((_,n)=>$(g.id+'_'+n).classList.contains('right')).length;g.items.forEach((it,n)=>{const x=$(g.id+'_'+n);if(!x.classList.contains('right')){x.value=it.a[0];x.classList.add('wrong')}});feed(false,'These are the answers. Press Check Answers to finish. Only the answers you got right before count.')}}
+ }
+ drawTiles();report();open(0);
+}
+setup('k',KG,true);setup('a',AG,false);
+
+
+/* ===== PARENT REPORT (sample data) ===== */
+{
+const G=[[ '7 Of 8','Classes Attended','1 missed (14 Dec)'],['5 Of 6','Homework Done','All on time'],['34','Words Learned','12 new this month'],['21','Games Played','Average score 81%'],['Unit 2 Of 10','Course Progress','A1 Kids']];
+$('glance').innerHTML=G.map(g=>`<div class="gl"><b>${esc(g[0])}</b><span>${esc(g[1])}</span><small>${esc(g[2])}</small></div>`).join('');
+const grade=p=>p>=85?'Excellent':p>=70?'Very Good':p>=50?'Good':'Keep Practising';
+const SK=[['Listening',86,80,'Understands short stories and instructions. Hears the right word almost every time.','Listening games + teacher'],['Reading',74,70,'Reads the Unit 2 story with a little help. Sometimes guesses long words.','Reading games + reading in class'],['Writing',76,68,'Writes 4 to 5 short sentences on her own. Uses new words well.','Writing homework, marked by teacher'],['Speaking',72,66,'Answers in full sentences. Needs more confidence to speak first.','Teacher marks in every class']];
+$('skills').innerHTML=SK.map(k=>`<div class="sk"><h3>${k[0]} <b>${k[1]}</b></h3><span class="gr">${grade(k[1])}</span><div class="sbar" aria-label="${k[1]} this month, ${k[2]} last month"><i style="width:${k[1]}%"></i><u style="left:${k[2]}%"></u></div><p>${esc(k[3])}</p><p class="from">From: ${esc(k[4])} · Last month ${k[2]}</p></div>`).join('');
+$('skills2').innerHTML=`<div class="box"><div class="mini"><span>Vocabulary</span><b>84 · Very Good</b></div><div class="mini"><span>Grammar</span><b>70 · Very Good</b></div></div><div class="box"><p style="margin:0">Overall mark = the 4 skills plus vocabulary and grammar. Marks are out of 100: 85 and above Excellent, 70 Very Good, 50 Good, below 50 Keep Practising.</p></div>`;
+const VB=[['Unit 1 · All About Me',22,22],['Unit 2 · My Daily Routine',12,14]];
+$('vbars').innerHTML=VB.map(v=>`<div class="rrow"><span>${esc(v[0])}</span><div class="rbar"><i style="width:${Math.round(v[1]/v[2]*100)}%"></i></div><span>${v[1]} / ${v[2]}</span></div>`).join('');
+$('vgood').innerHTML=['wake up','brush','breakfast','school','lunch','sleep','family','friend'].map(w=>`<span>${w}</span>`).join('');
+$('vweak').innerHTML=['homework','afternoon'].map(w=>`<span>${w}</span>`).join('');
+const RB=[['Ideas And Imagination','Adds her own ideas and details',5],['Using New Words','Uses words from the lesson',4],['Sentences','Full sentences that make sense',4],['Spelling And Full Stops','Capital letters, spelling, full stops',3],['Neat And In Order','Easy to read, right order',3]];
+const dots=n=>`<span class="dots" aria-label="${n} of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
+$('rubric').innerHTML=RB.map(r=>`<div class="rub"><span><b>${r[0]}</b><small>${r[1]}</small></span>${dots(r[2])}</div>`).join('');
+$('speak').innerHTML=[['Confidence','Speaks when asked; starting to speak first',3],['Pronunciation','Clear words; practising "th" and "v"',4],['Full Sentences','Uses the unit sentence pattern',4],['Listening And Answering','Understands and answers quickly',5]].map(r=>`<div class="rub"><span><b>${r[0]}</b><small>${r[1]}</small></span>${dots(r[2])}</div>`).join('');
+$('habits').innerHTML=[['Takes Part In Class','Raises hand and joins games',4],['Homework On Time','5 of 6 on time',5],['Focus','Sometimes needs a reminder',3],['Camera And Mic Ready','Ready on time',4]].map(r=>`<div class="rub"><span><b>${r[0]}</b><small>${r[1]}</small></span>${dots(r[2])}</div>`).join('');
+const MO=[['October',64],['November',72],['December',78]];
+$('months').innerHTML=MO.map((m,i)=>`<div class="mo ${i===2?'cur':''}"><b>${m[1]}%</b><i style="height:${m[1]*1.5}px"></i><span>${m[0]}</span></div>`).join('');
+const li=(id,a)=>$(id).innerHTML=a.map(x=>`<li>${esc(x)}</li>`).join('');
+li('str',['Very good listener','Learns new words quickly','Creative ideas in writing']);
+li('home',['Read the Unit 2 story aloud together','Play "What time do you…?" at dinner','Replay the Missing Letter game for "homework" and "afternoon"']);
+li('nextm',['Unit 3: Telling Time','Writing: "My Best Day" (5 to 6 sentences)','Speaking: a 1-minute talk about her day']);
+const HW=[['Listening, Reading','Lesson games (best score of each)','Automatic'],['Speaking','Marks in every class out of 10','Teacher'],['Writing and Creative Writing','Homework checked with the 5-point list','Teacher'],['Words Learned','Word right in 3 different games','Automatic'],['Attendance, Homework Done','Class register and homework','Automatic'],['Class Habits, Message, Tips','Filled once a month','Teacher']];
+$('howt').innerHTML=HW.map(h=>`<tr><td>${esc(h[0])}</td><td>${esc(h[1])}</td><td>${esc(h[2])}</td></tr>`).join('');
+document.querySelector('#report').addEventListener('click',()=>{done.report.add('seen');if(cur==='report')prog()},{once:true});
+}
+
+/* any data-say button */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+ "4192": {
+  "title": "Letter Sounds: Match The Letter",
+  "type": "match",
+  "content": "snd:s = pic:sun\nsnd:m = pic:moon\nsnd:b = pic:ball\nsnd:d = pic:dog\nsnd:f = pic:fish\nsnd:t = pic:tiger\nsnd:p = pic:pen\nsnd:g = pic:goat\nsnd:h = pic:hat\nsnd:r = pic:rabbit\nsnd:l = pic:lion\nsnd:n = pic:nose\nsnd:j = pic:juice\nsnd:v = pic:van\nsnd:w = pic:window\nsnd:z = pic:zebra\nsnd:y = pic:yo-yo\nsnd:qu = pic:queen"
+ },
+ "4193": {
+  "title": "Beginning Sounds Balloon Pop",
+  "type": "balloon",
+  "content": "pico:bus = snd:b\npico:duck = snd:d\npico:fan = snd:f\npico:goat = snd:g\npico:hen = snd:h\npico:jet = snd:j\npico:lemon = snd:l\npico:monkey = snd:m\npico:net = snd:n\npico:pizza = snd:p\npico:rain = snd:r\npico:sock = snd:s\npico:tiger = snd:t\npico:van = snd:v\npico:web = snd:w\npico:zebra = snd:z\npico:queen = snd:qu\npico:yak = snd:y"
+ },
+ "4194": {
+  "title": "Short A Words: Spell It",
+  "type": "anagram",
+  "content": "CAT = pico:cat\nHAT = pico:hat\nBAT = pico:bat\nMAP = pico:map\nCAN = pico:can\nPAN = pico:pan\nBAG = pico:bag\nVAN = pico:van\nCAP = pico:cap\nFAN = pico:fan\nRAT = pico:rat\nANT = pico:ant"
+ },
+ "4072": {
+  "title": "Short Vowel Words: Spell It",
+  "type": "anagram",
+  "content": "SUN = pico:sun\nBUS = pico:bus\nBED = pico:bed\nPEN = pico:pen\nPIN = pico:pin\nDOG = pico:dog\nBOX = pico:box\nFOX = pico:fox\nCUP = pico:cup\nHEN = pico:hen\nNET = pico:net\nBUG = pico:bug\nPOT = pico:pot\nBIN = pico:bin\nNUT = pico:nut"
+ },
+ "4211": {
+  "title": "Short E Words: Type The Answer",
+  "type": "typeanswer",
+  "content": "BED = pico:bed\nPEN = pico:pen\nHEN = pico:hen\nNET = pico:net\nJET = pico:jet\nTEN = pico:ten\nRED = pico:red\nWEB = pico:web\nEGG = pico:egg\nLEG = pico:leg\nVET = pico:vet\nBELL = pico:bell"
+ },
+ "4199": {
+  "title": "Letter Sounds Pop-Up Moles",
+  "type": "whack",
+  "content": "a = sndo:a\nb = sndo:b\nd = sndo:d\ne = sndo:e\nf = sndo:f\ng = sndo:g\nh = sndo:h\ni = sndo:i\nj = sndo:j\nl = sndo:l\nm = sndo:m\nn = sndo:n\no = sndo:o\np = sndo:p\nr = sndo:r\ns = sndo:s\nt = sndo:t\nu = sndo:u\nv = sndo:v\nw = sndo:w\nz = sndo:z\nsh = sndo:sh\nch = sndo:ch\nth = sndo:th"
+ },
+ "4197": {
+  "title": "Sh, Ch And Th Sounds Sort",
+  "type": "groupsort",
+  "content": "snd:sh: pic:ship, pic:shoe, pic:fish, pic:sheep, pic:shell, pic:shirt, pic:shark, pic:brush\nsnd:ch: pic:chair, pic:cheese, pic:chick, pic:cherry, pic:watch, pic:chicken, pic:church, pic:chocolate\nsnd:th: pic:thumb, pic:teeth, pic:bath, pic:moth, pic:thread, pic:think, pic:mouth, pic:thermometer"
+ },
+ "4198": {
+  "title": "Which Sound Does It Start With?",
+  "type": "quiz",
+  "content": "Listen. Which picture starts with this sound?\nsnd:sh\n* pic:ship\n- pic:chair\n- pic:thumb\n\nListen. Which picture starts with this sound?\nsnd:ch\n* pic:cheese\n- pic:fish\n- pic:teeth\n\nListen. Which picture starts with this sound?\nsnd:th\n* pic:thumb\n- pic:shoe\n- pic:chick\n\nListen. Which picture starts with this sound?\nsnd:b\n* pic:ball\n- pic:duck\n- pic:sun\n\nListen. Which picture starts with this sound?\nsnd:m\n* pic:moon\n- pic:kite\n- pic:frog\n\nListen. Which picture starts with this sound?\nsnd:s\n* pic:sock\n- pic:bed\n- pic:lion\n\nListen. Which picture starts with this sound?\nsnd:d\n* pic:dog\n- pic:hat\n- pic:rain\n\nListen. Which picture starts with this sound?\nsnd:f\n* pic:frog\n- pic:pen\n- pic:goat\n\nListen. Which picture starts with this sound?\nsnd:r\n* pic:robot\n- pic:map\n- pic:egg\n\nListen. Which picture starts with this sound?\nsnd:n\n* pic:nest\n- pic:car\n- pic:leaf"
+ },
+ "4195": {
+  "title": "Rhyming Words Memory",
+  "type": "memory",
+  "content": "pic:cat = pic:hat\npic:frog = pic:dog\npic:bee = pic:tree\npic:moon = pic:spoon\npic:cake = pic:snake\npic:king = pic:ring\npic:boat = pic:coat\npic:car = pic:star\npic:mouse = pic:house\npic:fox = pic:box\npic:hen = pic:pen\npic:clock = pic:sock"
+ },
+ "4196": {
+  "title": "Short O And U Words: Find The Match",
+  "type": "findmatch",
+  "content": "dog = pico:dog\nbox = pico:box\nfox = pico:fox\npot = pico:pot\nsock = pico:sock\nsun = pico:sun\nbus = pico:bus\ncup = pico:cup\nbug = pico:bug\ndrum = pico:drum\nnut = pico:nut\nduck = pico:duck"
+ },
+ "4073": {
+  "title": "Magic E Words",
+  "type": "findmatch",
+  "content": "cake = pico:cake\nsnake = pico:snake\nkite = pico:kite\nbike = pico:bike\nbone = pico:bone\nrose = pico:rose\ncube = pico:cube\nflute = pico:flute\nhome = pico:home\nglue = pico:glue"
+ },
+ "4212": {
+  "title": "Clothes Balloon Pop",
+  "type": "balloon",
+  "content": "pico:shirt = shirt\npico:dress = dress\npico:shoe = shoe\npico:socks = socks\npico:hat = hat\npico:cap = cap\npico:coat = coat\npico:tie = tie\npico:jeans = jeans\npico:gloves = gloves\npico:scarf = scarf\npico:shorts = shorts\npico:boots = boots\npico:t-shirt = t-shirt"
+ },
+ "4168": {
+  "title": "Transport Flash Cards",
+  "type": "flashcards",
+  "content": "pico:bus = bus\npico:car = car\npico:train = train\npico:boat = boat\npico:ship = ship\npico:bicycle = bicycle\npico:taxi = taxi\npico:van = van\npico:airplane = airplane\npico:helicopter = helicopter\npico:motorbike = motorbike\npico:rocket = rocket\npico:tractor = tractor\npico:truck = truck\npico:ambulance = ambulance\npico:fire-engine = fire engine\npico:police-car = police car\npico:rickshaw = rickshaw"
+ },
+ "4167": {
+  "title": "School Things Memory Cards",
+  "type": "memory",
+  "content": "pico:book = book\npico:pen = pen\npico:pencil = pencil\npico:backpack = backpack\npico:ruler = ruler\npico:scissors = scissors\npico:crayon = crayon\npico:notebook = notebook\npico:paperclip = paperclip\npico:glue = glue\npico:clock = clock\npico:teacher = teacher"
+ },
+ "4071": {
+  "title": "Body Parts Balloon Pop",
+  "type": "balloon",
+  "content": "pico:eye = eye\npico:ear = ear\npico:nose = nose\npico:mouth = mouth\npico:hand = hand\npico:arm = arm\npico:leg = leg\npico:foot = foot\npico:teeth = teeth\npico:tongue = tongue\npico:brain = brain\npico:thumb = thumb"
+ },
+ "4069": {
+  "title": "Colours Quiz For Kids",
+  "type": "quiz",
+  "content": "What colour is it?\npico:banana\n* yellow\n- blue\n- red\n\nWhat colour is it?\npico:apple\n* red\n- green\n- purple\n\nWhat colour is it?\npico:leaf\n* green\n- pink\n- yellow\n\nWhat colour is it?\npico:orange\n* orange\n- blue\n- black\n\nWhat colour is it?\npico:grapes\n* purple\n- yellow\n- white\n\nWhat colour is it?\npico:cloud\n* white\n- red\n- green\n\nWhat colour is it?\npico:bear\n* brown\n- pink\n- blue\n\nWhat colour is it?\npico:frog\n* green\n- red\n- purple\n\nWhat colour is it?\npico:sun\n* yellow\n- black\n- brown\n\nWhat colour is it?\npico:whale\n* blue\n- orange\n- red"
+ },
+ "4067": {
+  "title": "Animals And Their Sounds",
+  "type": "match",
+  "content": "pic:dog = Woof\npic:cat = Meow\npic:cow = Moo\npic:duck = Quack\npic:sheep = Baa\npic:lion = Roar\npic:hen = Cluck\npic:bee = Buzz\npic:owl = Hoot\npic:snake = Hiss\npic:frog = Ribbit\npic:horse = Neigh\npic:donkey = Hee-haw\npic:parrot = Squawk"
+ }
+}

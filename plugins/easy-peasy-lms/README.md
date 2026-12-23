@@ -1,5 +1,38 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.12.1
+- A wrong password in the WordPower or Games form now shows the right message (the portal was sending those forms to its own login page).
+
+## 1.12.0
+- **Assigned Work** (teacher and admin menu): choose a class or student and see all lessons given, what was taught, who finished, all homework, and the next lessons not given yet. Remove a lesson or homework from here.
+- **No repeats:** the library marks lessons a class already has (Taught, Given, Homework Given) and can show only new lessons. Lessons already given are skipped, and homework already given is stopped, unless "Give again" is ticked.
+- **Mark Taught:** one button in Assigned Work, or choose the lesson in the class report after class. The mark stays when a lesson is removed.
+- **Guides in the portal:** a Guide page for teachers, students and parents (Roman Urdu, with pictures), a joining guide, and links that open without login (`?epe_guide=join`, `student`, `parent`, `benefits`). Download PDF always gives the newest guide without the removed parts; staff can send the PDF to WhatsApp from a phone. They are updated with every plugin version. Admin → Guides: remove a part or bring it back.
+- Phones: the feedback boxes on the Review page no longer run out of their card.
+
+## 1.11.1
+- Phones: picture buttons, story lines, the microphone button and word cards in lessons no longer get cut or squashed. Tracing letters are pink.
+
+## 1.11.0
+- **Baby pink clay design (claymorphism):** soft puffy cards, buttons and tiles in solid baby pink, white and royal purple for every role. No yellow or violet left in the games.
+- **Learning Portal font:** WordPress admin → Easy Peasy LMS → Website font. Six fonts to choose from (Nunito, Quicksand, Fredoka, Baloo 2, Poppins, Lexend); files are inside the plugin.
+- **Registration complete page on phones:** Account, Name, Username and Password are now labelled.
+- **Scorecard on phones:** the list of games is now one tidy block per game.
+- Theme: baby pink page, white glass cards, royal purple buttons and header, gold lines (solid colours, no gradients).
+- Theme guard: the Elementor theme painted lesson-game buttons purple on hover/focus, hiding the words. Our button colours now always win.
+- Lesson photos show in full (no crop, no zoom): photo on top, title below. Blog thumbnails not cropped.
+- Teacher Library: Lesson and Games tabs (games of the lesson plus the game lessons of the same unit).
+- Student check (live theme CSS, phone and laptop, hover/tap/answer colours, every game played): fixed invisible greeting, lesson table headings (the theme turned them grey-white), "Lessons done" tile, log-out link, active tab on hover, locked tiles; lessons no longer wider than a phone; section colours darker for white text; "Lessons done" counts real lessons only.
+- Teachers can create their own groups (My Classes → Create A Group), edit them, add and remove students, and delete an empty group. The admin still sees and changes every group.
+- Quizzes and games follow their lesson: when a lesson is released, its own quizzes and games open for the student too (also games added later).
+- REST: kids lessons can now be updated (words, pattern, games inside the lesson) for the lesson upgrade.
+- Kids games: Trace fits whole words; Build The Sentence mixes the words itself.
+- Practice writing boxes take long model answers (emails).
+- Library Games tab: shows the quizzes and games that belong to the lesson (same rule as lesson numbers), with short names.
+- Choice questions in practice: options in mixed order (the right answer is no longer always first).
+- Game type names are general now: Role-Play, Put It In Order, Fill The Gaps.
+- Live room: fills the whole window like a video call; everyone in square tiles; a shared screen or the board gets the big space with people on the side; camera and mic buttons before joining; option (on by default) to hide the teacher's camera in the recording (a name card instead; a shared screen is still recorded).
+
 ## Install
 1. WordPress admin → Plugins → Add New → Upload Plugin → choose `easy-peasy-lms.zip` → Install → Activate.
 2. Two pages are created automatically:
@@ -43,3 +76,18 @@ On Hostinger: hPanel → Advanced → PHP Configuration → raise `upload_max_fi
 
 ## Not in this version (next phases)
 Quizzes, learning games, listening activities as separate modules, attendance, and email/WhatsApp notifications.
+
+## Trash (1.9.2)
+Anything a teacher deletes (homework with submissions, lesson files, feedback files, class recordings, phonics sounds, lessons) goes to the Trash first. Only the admin sees the Trash tab, where items can be restored or deleted forever.
+
+## Live Class Room Additions (1.9.3)
+- Guest links for trial classes: the teacher makes a link for a class date on the class card (Guest Links). The guest opens it, writes a name and joins without an account. It works only on that date and stops when that class ends. Guests get no attendance, no recordings and no portal.
+- Screen share with sound: Chrome asks which tab, window or screen; turn on "Also share tab audio" (or system audio) and the sound goes to every student and into the recording.
+- Board: white board or drawing on top of a shared screen, with pen, highlighter, text, 5 colours, undo and clear. The teacher can let one student draw ("Let draw" on the student's picture).
+- Timer (1 to 10 minutes) shown to everyone, Quick Question (Yes/No, True/False, A B C D or own answers, results with names for the teacher), stars for students, remove a student, full screen.
+
+## Lesson And Games Pages, Monthly Report (1.10.0)
+- A lesson now has two pages: **Lesson** (the lesson with its own small practice and the words of the unit) and **Games** (all the games of that lesson, plus the other games of the same unit). A "Play The Games" box closes every lesson.
+- **Monthly Report** on every student page (staff, parent, student), with a month picker:
+  skills this month with the change from last month, vocabulary (new words this month, words known well, words still practising, sounds), creative writing rubric (5 criteria out of 5 + longest writing in words), speaking and class habits (5 out of 5), classes attended, homework done and on time, games played, progress over 3 months, strengths, practise at home, next month, teacher's message, "Where Do These Marks Come From", and Print Or Save As PDF.
+- The teacher fills the human part and ticks "Share" (parents see the report only after that) and can email the parents. Stored in user meta `epe_mr_YYYY-MM`.

@@ -28,7 +28,7 @@ function epe_app_manifest() {
 		'display'          => 'standalone',
 		'orientation'      => 'any',
 		'background_color' => '#ffffff',
-		'theme_color'      => '#6c2bd9',
+		'theme_color'      => '#16213e',
 		'icons'            => array(
 			array( 'src' => epe_app_icon( 192 ), 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any' ),
 			array( 'src' => epe_app_icon( 512 ), 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any' ),
@@ -48,8 +48,8 @@ function epe_app_manifest() {
 function epe_app_sw_js() {
 	$offline = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Easy Peasy English</title>'
 		. '<body style="font-family:system-ui,sans-serif;text-align:center;padding:60px 20px;color:#1f1534">'
-		. '<div style="color:#6c2bd9">' . epe_icon( 'wifi', 64 ) . '</div><h2>No internet</h2><p>Please check your internet connection and try again.</p>'
-		. '<button onclick="location.reload()" style="background:#6c2bd9;color:#fff;border:0;border-radius:12px;padding:12px 22px;font-size:16px">Try again</button></body>';
+		. '<div style="color:#16213e">' . epe_icon( 'wifi', 64 ) . '</div><h2>No internet</h2><p>Please check your internet connection and try again.</p>'
+		. '<button onclick="location.reload()" style="background:#16213e;color:#fff;border:0;border-radius:12px;padding:12px 22px;font-size:16px">Try again</button></body>';
 	return "/* Easy Peasy English app v" . EPE_VERSION . " — no caching, always fresh */\n"
 		. "self.addEventListener('install',function(){self.skipWaiting();});\n"
 		. "self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim());});\n"
@@ -85,7 +85,7 @@ add_action( 'wp_head', function () {
 	if ( ! function_exists( 'epe_is_lms_page' ) || ! epe_is_lms_page() ) return;
 	echo "\n<!-- Easy Peasy English app -->\n";
 	echo '<link rel="manifest" href="' . esc_url( epe_app_url( 'manifest' ) ) . '">' . "\n";
-	echo '<meta name="theme-color" content="#6c2bd9">' . "\n";
+	echo '<meta name="theme-color" content="#16213e">' . "\n";
 	echo '<meta name="mobile-web-app-capable" content="yes">' . "\n";
 	echo '<meta name="apple-mobile-web-app-capable" content="yes">' . "\n";
 	echo '<meta name="apple-mobile-web-app-status-bar-style" content="default">' . "\n";

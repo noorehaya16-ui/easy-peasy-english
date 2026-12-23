@@ -88,8 +88,8 @@ add_action( 'admin_init', function () {
 		'sanitize_callback' => function ( $v ) {
 			$v = (array) $v;
 			return array(
-				'color'       => sanitize_hex_color( isset( $v['color'] ) ? $v['color'] : '' ) ?: '#6c2bd9',
-				'color2'      => sanitize_hex_color( isset( $v['color2'] ) ? $v['color2'] : '' ) ?: '#ec4899',
+				'color'       => sanitize_hex_color( isset( $v['color'] ) ? $v['color'] : '' ) ?: '#682872',
+				'color2'      => sanitize_hex_color( isset( $v['color2'] ) ? $v['color2'] : '' ) ?: '#bc3265',
 				'login_url'   => esc_url_raw( isset( $v['login_url'] ) ? $v['login_url'] : '' ),
 				'members_msg' => sanitize_text_field( isset( $v['members_msg'] ) ? $v['members_msg'] : '' ),
 				'credit'      => sanitize_text_field( isset( $v['credit'] ) ? $v['credit'] : '' ),

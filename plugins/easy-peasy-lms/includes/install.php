@@ -104,6 +104,16 @@ function epe_create_tables() {
 		KEY lesson_id (lesson_id),
 		KEY target (target_type,target_id)
 	) $c;";
+	$sql[] = 'CREATE TABLE ' . epe_table( 'taught' ) . " (
+		id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+		lesson_id bigint(20) unsigned NOT NULL,
+		target_type varchar(10) NOT NULL,
+		target_id bigint(20) unsigned NOT NULL,
+		taught_on date NOT NULL,
+		taught_by bigint(20) unsigned NOT NULL DEFAULT 0,
+		PRIMARY KEY  (id),
+		KEY target (target_type,target_id)
+	) $c;";
 	$sql[] = 'CREATE TABLE ' . epe_table( 'progress' ) . " (
 		student_id bigint(20) unsigned NOT NULL,
 		lesson_id bigint(20) unsigned NOT NULL,
@@ -211,6 +221,19 @@ function epe_create_tables() {
 		email_status varchar(10) NOT NULL DEFAULT '',
 		PRIMARY KEY  (id),
 		UNIQUE KEY code (code)
+	) $c;";
+
+	$sql[] = 'CREATE TABLE ' . epe_table( 'trash' ) . " (
+		id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+		item_type varchar(20) NOT NULL DEFAULT '',
+		title varchar(255) NOT NULL DEFAULT '',
+		rows_json longtext NULL,
+		files_json longtext NULL,
+		extra_json longtext NULL,
+		deleted_by bigint(20) unsigned NOT NULL DEFAULT 0,
+		deleted_at datetime NOT NULL,
+		PRIMARY KEY  (id),
+		KEY deleted_at (deleted_at)
 	) $c;";
 
 	foreach ( $sql as $q ) {

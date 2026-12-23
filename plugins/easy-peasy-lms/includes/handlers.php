@@ -254,6 +254,7 @@ epe_handler( 'epe_delete_student', 'admin', function () {
 		$wpdb->delete( epe_table( $t ), array( 'student_id' => $sid ) );
 	}
 	$wpdb->delete( epe_table( 'releases' ), array( 'target_type' => 'student', 'target_id' => $sid ) );
+	$wpdb->delete( epe_table( 'taught' ), array( 'target_type' => 'student', 'target_id' => $sid ) );
 	$wpdb->delete( epe_table( 'homework' ), array( 'target_type' => 'student', 'target_id' => $sid ) );
 	require_once ABSPATH . 'wp-admin/includes/user.php';
 	wp_delete_user( $sid );
@@ -297,14 +298,20 @@ epe_handler( 'epe_delete_teacher', 'admin', function () {
 
 /* ---------- Admin: groups ---------- */
 
-epe_handler( 'epe_save_group', 'admin', function () {
+epe_handler( 'epe_save_group', 'staff', function () {
 	global $wpdb;
 	$id   = (int) epe_post( 'group_id' );
 	$tid  = (int) epe_post( 'teacher_id' );
+	// 1.11.0: teachers create and edit their own groups; the teacher is always themselves.
+	$admin = epe_is_admin();
+	if ( ! $admin ) {
+		if ( $id && ! epe_teacher_owns_group( $id ) ) epe_fail( 'This is not your group.' );
+		$tid = get_current_user_id();
+	}
 	$data = array(
 		'name'       => epe_post_text( 'name' ),
 		'level'      => epe_valid_level( epe_post_text( 'level' ) ),
-		'teacher_id' => epe_is_teacher( $tid ) ? $tid : 0,
+		'teacher_id' => ( epe_is_teacher( $tid ) || ( $tid && user_can( $tid, 'administrator' ) ) ) ? $tid : 0,
 		'class_time' => epe_post_text( 'class_time' ),
 		'days'       => epe_post_text( 'days' ),
 		'meet_link'  => esc_url_raw( epe_post( 'meet_link' ) ),
@@ -336,12 +343,17 @@ function epe_group_records( $gid ) {
 	);
 }
 
-epe_handler( 'epe_delete_group', 'admin', function () {
+epe_handler( 'epe_delete_group', 'staff', function () {
 	global $wpdb;
 	$gid = (int) epe_post( 'group_id' );
 	$g   = $gid ? $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . epe_table( 'groups' ) . ' WHERE id = %d', $gid ) ) : null;
 	if ( ! $g ) epe_fail( 'Group not found. It may already be deleted.' );
 	$r = epe_group_records( $gid );
+	// Teachers may only delete their own empty groups (no students, homework or attendance).
+	if ( ! epe_is_admin() ) {
+		if ( ! epe_teacher_owns_group( $gid ) ) epe_fail( 'This is not your group.' );
+		if ( $r['students'] || $r['homework'] || $r['attendance'] ) epe_fail( 'Only an empty group can be deleted. Remove the students first, or set the Status to Archived in Edit Group.' );
+	}
 	// Never lose children's work: groups with homework answers or attendance can only be archived.
 	if ( $r['submissions'] || $r['attendance'] ) {
 		epe_fail( 'This group has ' . $r['submissions'] . ' homework answers and ' . $r['attendance'] . ' attendance records, so it cannot be deleted. Open ✏️ Edit group and set Status to Archived to hide it — the records stay safe.' );
@@ -349,16 +361,18 @@ epe_handler( 'epe_delete_group', 'admin', function () {
 	$hw = $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'homework' ) . " WHERE target_type = 'group' AND target_id = %d", $gid ) );
 	foreach ( $hw as $id ) $wpdb->delete( epe_table( 'homework' ), array( 'id' => (int) $id ) );
 	$wpdb->delete( epe_table( 'releases' ), array( 'target_type' => 'group', 'target_id' => $gid ) );
+	$wpdb->delete( epe_table( 'taught' ), array( 'target_type' => 'group', 'target_id' => $gid ) );
 	$wpdb->delete( epe_table( 'group_students' ), array( 'group_id' => $gid ) );
 	$wpdb->update( epe_table( 'invites' ), array( 'group_id' => 0 ), array( 'group_id' => $gid ) );
 	$wpdb->delete( epe_table( 'groups' ), array( 'id' => $gid ) );
 	epe_done( 'Group "' . esc_html( $g->name ) . '" deleted. Its students are still in the LMS (and in their other groups).' );
 } );
 
-epe_handler( 'epe_group_add_students', 'admin', function () {
+epe_handler( 'epe_group_add_students', 'staff', function () {
 	global $wpdb;
 	$gid = (int) epe_post( 'group_id' );
 	if ( ! epe_get_group( $gid ) ) epe_fail( 'Group not found.' );
+	if ( ! epe_is_admin() && ! epe_teacher_owns_group( $gid ) ) epe_fail( 'This is not your group.' );
 	$n = 0;
 	foreach ( (array) epe_post( 'students', array() ) as $sid ) {
 		if ( epe_is_student( (int) $sid ) && epe_add_to_group( $gid, (int) $sid ) ) $n++;
@@ -366,8 +380,9 @@ epe_handler( 'epe_group_add_students', 'admin', function () {
 	epe_done( $n . ' student(s) added to the group.' );
 } );
 
-epe_handler( 'epe_group_remove_student', 'admin', function () {
+epe_handler( 'epe_group_remove_student', 'staff', function () {
 	global $wpdb;
+	if ( ! epe_is_admin() && ! epe_teacher_owns_group( (int) epe_post( 'group_id' ) ) ) epe_fail( 'This is not your group.' );
 	$wpdb->delete( epe_table( 'group_students' ), array( 'group_id' => (int) epe_post( 'group_id' ), 'student_id' => (int) epe_post( 'student_id' ) ) );
 	epe_done( 'Student removed from the group.' );
 } );
@@ -390,7 +405,7 @@ epe_handler( 'epe_save_lesson', 'staff', function () {
 	if ( $id && ( ! $old || ( ! epe_is_admin() && (int) $old->created_by !== get_current_user_id() ) ) ) epe_fail( 'You can only edit lessons you created.' );
 	$data = array(
 		'level'       => epe_valid_level( epe_post_text( 'level' ) ),
-		'topic'       => epe_post_text( 'topic' ),
+		'topic'       => '' !== epe_post_text( 'new_unit' ) ? substr( epe_post_text( 'new_unit' ), 0, 100 ) : epe_post_text( 'topic' ),
 		'title'       => epe_post_text( 'title' ),
 		'description' => epe_post_textarea( 'description' ),
 		'content'     => wp_kses( epe_post( 'content' ), epe_lesson_kses() ),
@@ -403,16 +418,23 @@ epe_handler( 'epe_save_lesson', 'staff', function () {
 	$file = epe_save_upload( 'lesson_file', 'lesson' );
 	if ( is_wp_error( $file ) ) epe_fail( $file->get_error_message() );
 	if ( $file ) {
-		if ( $old ) epe_delete_private_file( $old->file_path );
+		if ( $old ) epe_trash_record_file( 'lessons', $old->id, 'file_path', 'file_name', $old->file_path, $old->file_name, 'Lesson file: ' . $old->title );
 		$data['file_path'] = $file[0];
 		$data['file_name'] = $file[1];
 	} elseif ( $old && epe_post( 'remove_file' ) ) {
-		epe_delete_private_file( $old->file_path );
+		epe_trash_record_file( 'lessons', $old->id, 'file_path', 'file_name', $old->file_path, $old->file_name, 'Lesson file: ' . $old->title );
 		$data['file_path'] = '';
 		$data['file_name'] = '';
 	}
+	$children = array();
+	if ( $old && 'lesson' === ( $old->kind ? $old->kind : 'lesson' ) && epe_post( 'move_children' ) && ( $old->topic !== $data['topic'] || $old->level !== $data['level'] ) ) {
+		// The lesson's own quiz and game (titles like "<lesson title> – Quiz") move with it.
+		foreach ( epe_lesson_numbers( $old->level ) as $cid => $x ) if ( (int) $x['parent'] === (int) $old->id ) $children[] = (int) $cid;
+	}
+	if ( 'Other' === $data['topic'] ) $data['topic'] = '';
 	if ( $id ) {
 		$wpdb->update( epe_table( 'lessons' ), $data, array( 'id' => $id ) );
+		foreach ( $children as $cid ) $wpdb->update( epe_table( 'lessons' ), array( 'topic' => $data['topic'], 'level' => $data['level'] ), array( 'id' => $cid ) );
 	} else {
 		$data['created_by'] = get_current_user_id();
 		$data['created_at'] = epe_now();
@@ -426,16 +448,37 @@ epe_handler( 'epe_save_lesson', 'staff', function () {
 	epe_done( 'Saved.' );
 } );
 
+epe_handler( 'epe_rename_unit', 'admin', function () {
+	global $wpdb;
+	$level = epe_valid_level( epe_post_text( 'level' ) );
+	$old   = epe_post_text( 'old_unit' );
+	$new   = substr( epe_post_text( 'new_unit' ), 0, 100 );
+	if ( ! $level || '' === $new ) epe_fail( 'Please write the new unit name.' );
+	$from = 'Other' === $old ? '' : $old;
+	if ( $from === $new ) epe_done( 'The name is the same, nothing changed.' );
+	$n = $wpdb->query( $wpdb->prepare( 'UPDATE ' . epe_table( 'lessons' ) . ' SET topic = %s WHERE level = %s AND topic = %s', $new, $level, $from ) );
+	$back = epe_tab_url( 'library', array( 'level' => $level ) );
+	epe_notice( 'Unit renamed. ' . (int) $n . ' lessons, quizzes and games moved to "' . $new . '".' );
+	wp_safe_redirect( $back );
+	exit;
+} );
+
 epe_handler( 'epe_delete_lesson', 'staff', function () {
 	global $wpdb;
 	$l = epe_get_lesson( (int) epe_post( 'lesson_id' ) );
 	if ( ! $l || ( ! epe_is_admin() && (int) $l->created_by !== get_current_user_id() ) ) epe_fail( 'You can only delete lessons you created.' );
-	epe_delete_private_file( $l->file_path );
+	$rows = array(
+		'lessons'  => epe_trash_rows( 'lessons', 'id', $l->id ),
+		'releases' => epe_trash_rows( 'releases', 'lesson_id', $l->id ),
+		'progress' => epe_trash_rows( 'progress', 'lesson_id', $l->id ),
+		'attempts' => epe_trash_rows( 'attempts', 'lesson_id', $l->id ),
+	);
+	if ( ! epe_trash_add( 'lesson', $l->title, $rows, array( $l->file_path ) ) ) epe_fail( 'Could not move the lesson to the Trash, so nothing was deleted.' );
 	$wpdb->delete( epe_table( 'lessons' ), array( 'id' => $l->id ) );
 	$wpdb->delete( epe_table( 'releases' ), array( 'lesson_id' => $l->id ) );
 	$wpdb->delete( epe_table( 'progress' ), array( 'lesson_id' => $l->id ) );
 	$wpdb->delete( epe_table( 'attempts' ), array( 'lesson_id' => $l->id ) );
-	epe_done( 'Lesson deleted.' );
+	epe_done( 'Lesson deleted. ' . epe_trash_moved_note() );
 } );
 
 epe_handler( 'epe_release_lessons', 'staff', function () {
@@ -444,9 +487,12 @@ epe_handler( 'epe_release_lessons', 'staff', function () {
 	if ( ! $target || ! epe_can_target( $target[0], $target[1] ) ) epe_fail( 'Choose one of your groups or students.' );
 	$from = epe_clean_date( epe_post( 'available_from' ) );
 	$n    = 0;
+	$skip = 0; // 1.12.0: lessons this class already has are not given twice, unless the teacher ticks the box
+	$hist = '1' === epe_post( 'again' ) ? array() : epe_target_history( $target[0], $target[1] );
 	foreach ( (array) epe_post( 'lessons', array() ) as $lid ) {
 		$lid = (int) $lid;
 		if ( ! epe_get_lesson( $lid ) ) continue;
+		if ( $hist && ( isset( $hist['given'][ $lid ] ) || isset( $hist['taught'][ $lid ] ) ) ) { $skip++; continue; }
 		$exists = $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'releases' ) . ' WHERE lesson_id = %d AND target_type = %s AND target_id = %d', $lid, $target[0], $target[1] ) );
 		$row = array( 'available_from' => $from ? $from : null, 'released_by' => get_current_user_id(), 'released_at' => epe_now() );
 		if ( $exists ) {
@@ -456,8 +502,10 @@ epe_handler( 'epe_release_lessons', 'staff', function () {
 		}
 		$n++;
 	}
-	if ( ! $n ) epe_fail( 'Tick at least one lesson to release.' );
-	epe_done( sprintf( '%d lesson(s) released to %s%s.', $n, epe_target_label( $target[0], $target[1] ), $from ? ' from ' . epe_fmt_date( $from ) : '' ) );
+	$who  = esc_html( epe_target_label( $target[0], $target[1] ) );
+	$note = $skip ? sprintf( '%d lesson(s) were skipped because %s already had them. To give them again, tick "Give again".', $skip, $who ) : '';
+	if ( ! $n ) epe_fail( $note ? $note : 'Tick at least one lesson to release.' );
+	epe_done( trim( sprintf( '%d lesson(s) released to %s%s.', $n, $who, $from ? ' from ' . epe_fmt_date( $from ) : '' ) . ' ' . $note ) );
 } );
 
 epe_handler( 'epe_unrelease', 'staff', function () {
@@ -465,7 +513,13 @@ epe_handler( 'epe_unrelease', 'staff', function () {
 	$r = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . epe_table( 'releases' ) . ' WHERE id = %d', (int) epe_post( 'release_id' ) ) );
 	if ( ! $r || ! epe_can_target( $r->target_type, $r->target_id ) ) epe_fail( 'Release not found.' );
 	$wpdb->delete( epe_table( 'releases' ), array( 'id' => $r->id ) );
-	epe_done( 'Lesson locked again for ' . epe_target_label( $r->target_type, $r->target_id ) . '.' );
+	$l = epe_get_lesson( $r->lesson_id );
+	if ( $l && epe_post( 'with_games' ) ) { // the quizzes and games that were given with this lesson
+		foreach ( epe_lesson_numbers( $l->level ) as $gid => $x ) {
+			if ( ! empty( $x['parent'] ) && (int) $x['parent'] === (int) $l->id ) $wpdb->delete( epe_table( 'releases' ), array( 'lesson_id' => (int) $gid, 'target_type' => $r->target_type, 'target_id' => $r->target_id ) );
+		}
+	}
+	epe_done( 'Lesson removed for ' . esc_html( epe_target_label( $r->target_type, $r->target_id ) ) . '. Their marks are still saved.' );
 } );
 
 /* ---------- Staff: homework & feedback ---------- */
@@ -476,6 +530,15 @@ epe_handler( 'epe_add_homework', 'staff', function () {
 	if ( ! $target || ! epe_can_target( $target[0], $target[1] ) ) epe_fail( 'Choose one of your groups or students.' );
 	$title = epe_post_text( 'title' );
 	if ( ! $title ) epe_fail( 'Homework needs a title.' );
+	// 1.12.0: the same homework is not given twice by mistake. The form comes back filled in, with a "Give again" box.
+	$old = '1' === epe_post( 'again' ) ? null : epe_homework_repeat( $target[0], $target[1], (int) epe_post( 'lesson_id' ), $title );
+	if ( $old ) {
+		$d = array();
+		foreach ( array( 'target', 'hw_type', 'title', 'due_date', 'lesson_id' ) as $k ) $d[ $k ] = epe_post_text( $k );
+		$d['instructions'] = epe_post_textarea( 'instructions' );
+		set_transient( 'epe_hw_draft_' . get_current_user_id(), $d, 10 * MINUTE_IN_SECONDS );
+		epe_fail( 'Not given yet: ' . esc_html( epe_target_label( $target[0], $target[1] ) ) . ' already got "' . esc_html( $old->title ) . '" on ' . esc_html( epe_fmt_date( substr( $old->created_at, 0, 10 ) ) ) . '. Change the homework, or tick "Give again" and press Assign homework.' );
+	}
 	$wpdb->insert( epe_table( 'homework' ), array(
 		'title'        => $title,
 		'instructions' => epe_post_textarea( 'instructions' ),
@@ -494,13 +557,13 @@ epe_handler( 'epe_delete_homework', 'staff', function () {
 	global $wpdb;
 	$hw = epe_get_homework( (int) epe_post( 'homework_id' ) );
 	if ( ! epe_can_manage_homework( $hw ) ) epe_fail( 'Homework not found.' );
-	foreach ( $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . epe_table( 'submissions' ) . ' WHERE homework_id = %d', $hw->id ) ) as $s ) {
-		epe_delete_private_file( $s->file_path );
-		epe_delete_private_file( $s->feedback_file_path );
-	}
+	$subs  = epe_trash_rows( 'submissions', 'homework_id', $hw->id );
+	$files = array();
+	foreach ( $subs as $s ) { $files[] = $s['file_path']; $files[] = $s['feedback_file_path']; }
+	if ( ! epe_trash_add( 'homework', $hw->title, array( 'homework' => epe_trash_rows( 'homework', 'id', $hw->id ), 'submissions' => $subs ), $files ) ) epe_fail( 'Could not move the homework to the Trash, so nothing was deleted.' );
 	$wpdb->delete( epe_table( 'submissions' ), array( 'homework_id' => $hw->id ) );
 	$wpdb->delete( epe_table( 'homework' ), array( 'id' => $hw->id ) );
-	epe_done( 'Homework deleted.' );
+	epe_done( 'Homework deleted. ' . epe_trash_moved_note() );
 } );
 
 epe_handler( 'epe_review', 'staff', function () {
@@ -518,7 +581,7 @@ epe_handler( 'epe_review', 'staff', function () {
 	$file = epe_save_upload( 'feedback_file', 'submission' );
 	if ( is_wp_error( $file ) ) epe_fail( $file->get_error_message() );
 	if ( $file ) {
-		epe_delete_private_file( $s->feedback_file_path );
+		epe_trash_record_file( 'submissions', $s->id, 'feedback_file_path', 'feedback_file_name', $s->feedback_file_path, $s->feedback_file_name, 'Old feedback file for ' . epe_name( $s->student_id ) );
 		$data['feedback_file_path'] = $file[0];
 		$data['feedback_file_name'] = $file[1];
 	}

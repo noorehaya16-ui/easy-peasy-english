@@ -9,7 +9,7 @@ function epg_formats() {
 	return array(
 		'pairs'     => array(
 			'label'   => 'Pairs: one per line, "word = meaning"',
-			'help'    => 'One pair per line: left side = right side. Use img:https://… on either side for a picture.',
+			'help'    => 'One pair per line: left side = right side. Use img:https://… or pic:ship on either side for a picture, and snd:sh for a phonics sound.',
 			'example' => "cat = a small pet that says meow\ndog = a pet that barks\ncow = a farm animal that gives milk\nhen = a farm bird that lays eggs\nfish = it swims in water\nbird = it can fly",
 		),
 		'words'     => array(
@@ -19,7 +19,7 @@ function epg_formats() {
 		),
 		'quiz'      => array(
 			'label'   => 'Questions with options',
-			'help'    => 'Question on one line, then options: "* " for a correct one and "- " for a wrong one. Leave an empty line between questions. Optional picture line: img:https://…',
+			'help'    => 'Question on one line, then options: "* " for a correct one and "- " for a wrong one. Leave an empty line between questions. Optional picture line: img:https://… or pic:ship. Optional sound line: snd:sh (a real phonics sound). Options can be pic:ship too.',
 			'example' => "What is the past of \"go\"?\n* went\n- goed\n- gone\n\nShe ___ a teacher.\n- are\n* is\n- am\n\nWhich word is a colour?\n- table\n* green\n- run",
 		),
 		'truefalse' => array(
@@ -39,7 +39,7 @@ function epg_formats() {
 		),
 		'groups'    => array(
 			'label'   => 'Groups: "Group: item, item, item"',
-			'help'    => 'One group per line: the group name, a colon, then the items with commas. 2 to 5 groups.',
+			'help'    => 'One group per line: the group name, a colon, then the items with commas. 2 to 5 groups. Items can be pic:ship (a picture). A group name can be snd:sh (a phonics sound), like "snd:sh: pic:ship, pic:fish".',
 			'example' => "Nouns: teacher, book, city, apple, dog\nVerbs: run, eat, write, sleep, jump\nAdjectives: happy, tall, blue, cold, beautiful",
 		),
 		'list'      => array(
@@ -82,14 +82,48 @@ function epg_types() {
 	);
 }
 
-/** "img:https://…" → array( 'img' => url ), otherwise plain text. */
+/**
+ * One side of an item:
+ * "img:https://…" → a picture from a link.
+ * "pic:ship"      → a built-in 3D picture with the word under it (assets/pics).
+ * "pico:ship"     → the same picture without the word (for spelling and listening games).
+ * "snd:sh"        → a phonics sound button that plays a real recording (assets/phonics).
+ * "sndo:sh"       → the same sound button without the letters (so the player must listen).
+ * Anything else   → plain text.
+ */
 function epg_side( $s ) {
 	$s = trim( $s );
 	if ( preg_match( '#^img:\s*(https?://\S+)$#i', $s, $m ) ) {
 		$u = esc_url_raw( $m[1], array( 'http', 'https' ) );
 		return $u ? array( 'img' => $u ) : '';
 	}
+	if ( preg_match( '#^pic(o?):\s*([a-z][a-z \-]*)$#i', $s, $m ) ) {
+		$w = strtolower( trim( $m[2] ) );
+		$f = str_replace( ' ', '-', $w );
+		if ( file_exists( EPG_DIR . 'assets/pics/' . $f . '.webp' ) ) {
+			$o = array( 'img' => EPG_URL . 'assets/pics/' . $f . '.webp', 't' => $w );
+			if ( 'o' === strtolower( $m[1] ) ) $o['nw'] = 1; // "pico:" = picture only, no word under it
+			return $o;
+		}
+		return sanitize_text_field( $w );
+	}
+	if ( preg_match( '#^snd(o?):\s*([a-z]{1,3}2?)$#i', $s, $m ) ) {
+		$k = strtolower( $m[2] );
+		if ( file_exists( EPG_DIR . 'assets/phonics/' . $k . '.mp3' ) ) {
+			$o = array( 'snd' => EPG_URL . 'assets/phonics/' . $k . '.mp3', 't' => rtrim( $k, '2' ) );
+			if ( 'o' === strtolower( $m[1] ) ) $o['nw'] = 1; // "sndo:" = the sound button only, no letters shown
+			return $o;
+		}
+		return sanitize_text_field( rtrim( $k, '2' ) );
+	}
 	return sanitize_text_field( $s );
+}
+
+/** The words that have a built-in picture (for the editor help). */
+function epg_pic_words() {
+	$out = array();
+	foreach ( (array) glob( EPG_DIR . 'assets/pics/*.webp' ) as $f ) $out[] = str_replace( '-', ' ', basename( $f, '.webp' ) );
+	return $out;
 }
 
 function epg_lines( $text ) {
@@ -150,19 +184,21 @@ function epg_parse( $type, $text ) {
 			$text   = str_replace( array( "\r\n", "\r" ), "\n", (string) $text );
 			$blocks = preg_split( "/\n\s*\n/", trim( $text ) );
 			foreach ( $blocks as $bi => $b ) {
-				$q = ''; $img = ''; $opts = array();
+				$q = ''; $img = ''; $snd = ''; $opts = array();
 				foreach ( epg_lines( $b ) as $l ) {
 					if ( preg_match( '/^([*\-])\s*(.+)$/u', $l, $m ) ) {
 						$opts[] = array( 't' => epg_side( $m[2] ), 'ok' => '*' === $m[1] );
-					} elseif ( preg_match( '#^img:\s*https?://#i', $l ) ) {
-						$s = epg_side( $l ); if ( is_array( $s ) ) $img = $s['img'];
+					} elseif ( preg_match( '#^(img:\s*https?://|pico?:)#i', $l ) ) {
+						$s = epg_side( $l ); if ( is_array( $s ) && ! empty( $s['img'] ) ) $img = $s['img'];
+					} elseif ( preg_match( '#^sndo?:#i', $l ) ) {
+						$s = epg_side( $l ); if ( is_array( $s ) && ! empty( $s['snd'] ) ) $snd = $s['snd'];
 					} else {
 						$q = trim( $q . ' ' . sanitize_text_field( $l ) );
 					}
 				}
 				$okc = count( array_filter( $opts, function ( $o ) { return $o['ok']; } ) );
-				if ( ( '' === $q && '' === $img ) || count( $opts ) < 2 || $okc < 1 ) { $errors[] = 'Question ' . ( $bi + 1 ) . ' needs a question, 2+ options and one "* " correct option.'; continue; }
-				$items[] = array( 'q' => $q, 'img' => $img, 'opts' => array_slice( $opts, 0, 6 ) );
+				if ( ( '' === $q && '' === $img && '' === $snd ) || count( $opts ) < 2 || $okc < 1 ) { $errors[] = 'Question ' . ( $bi + 1 ) . ' needs a question, 2+ options and one "* " correct option.'; continue; }
+				$items[] = array( 'q' => $q, 'img' => $img, 'snd' => $snd, 'opts' => array_slice( $opts, 0, 6 ) );
 			}
 			$min = 1;
 			break;
@@ -206,9 +242,10 @@ function epg_parse( $type, $text ) {
 		case 'groups':
 			foreach ( $lines as $i => $l ) {
 				$p = strpos( $l, ':' );
+				if ( false !== $p && preg_match( '#^\s*(sndo?|pico?):#i', $l ) ) $p = strpos( $l, ':', $p + 1 ); // "snd:sh: ship, shoe"
 				if ( false === $p ) { $errors[] = 'Line ' . ( $i + 1 ) . ' needs "Group: item, item".'; continue; }
-				$name = sanitize_text_field( substr( $l, 0, $p ) );
-				$its  = array_values( array_filter( array_map( function ( $x ) { return sanitize_text_field( trim( $x ) ); }, explode( ',', substr( $l, $p + 1 ) ) ), 'strlen' ) );
+				$name = epg_side( substr( $l, 0, $p ) );
+				$its  = array_values( array_filter( array_map( 'epg_side', explode( ',', substr( $l, $p + 1 ) ) ), function ( $x ) { return is_array( $x ) || '' !== $x; } ) );
 				if ( '' === $name || ! $its ) { $errors[] = 'Line ' . ( $i + 1 ) . ' needs a group name and items.'; continue; }
 				$items[] = array( 'g' => $name, 'items' => array_slice( $its, 0, 20 ) );
 			}

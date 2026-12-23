@@ -34,8 +34,8 @@ add_action( 'init', 'epg_register_content' );
 
 function epg_settings() {
 	return wp_parse_args( (array) get_option( 'epg_settings', array() ), array(
-		'color'       => '#6c2bd9',
-		'color2'      => '#ec4899',
+		'color'       => '#682872',
+		'color2'      => '#bc3265',
 		'login_url'   => '',
 		'members_msg' => 'This game is for members. Please log in to play.',
 		'credit'      => '',
