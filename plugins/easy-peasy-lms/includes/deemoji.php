@@ -10,7 +10,7 @@ function epe_emoji_icons() {
 	return array(
 		'🏠' => 'home', '🎒' => 'bag', '👩‍🏫' => 'user', '👨‍👩‍👧' => 'users', '🕒' => 'clock', '⏳' => 'clock', '⏰' => 'clock',
 		'📚' => 'lesson', '📖' => 'lesson', '✏' => 'edit', '✍' => 'edit', '💬' => 'chat', '🔗' => 'link', '📊' => 'chart',
-		'📝' => 'note', '📋' => 'note', '🔒' => 'lock', '🔑' => 'key', '🎮' => 'game', '🧩' => 'puzzle', '⭐' => 'star',
+		'📝' => 'note', '📋' => 'note', '📄' => 'note', '🔒' => 'lock', '🔑' => 'key', '🎮' => 'game', '🧩' => 'puzzle', '⭐' => 'star',
 		'🎥' => 'video', '✅' => 'check', '✔' => 'check', '📨' => 'mail', '📧' => 'mail', '🔴' => 'live', '📅' => 'calendar',
 		'❌' => 'x', '🛡' => 'shield', '⚠' => 'alert', '📱' => 'phone', '📲' => 'phone', '🗑' => 'trash', '⏸' => 'pause',
 		'▶' => 'play', '📥' => 'download', '📤' => 'upload', '🗣' => 'speak', '🎤' => 'speak', '🎙' => 'speak', '🎧' => 'listen',
