@@ -1,5 +1,10 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.18.1
+- **Class sounds for everybody:** joining, leaving and raising a hand each have their own sound. The children also see who joined or left. If ten children come at once there is one sound, not ten.
+- When the internet of a child stops for good, the class sees and hears it.
+- **More > Class Sounds** switches the sounds off for yourself only.
+
 ## 1.18.0
 - **Highlighter button** in the class: marks directly on the shared screen, no white board needed. If nothing is shared yet it asks for the screen first.
 - **Screen And Board:** the white board opens next to the shared screen (above and below on a phone). Marks on the screen and on the board stay apart. Buttons: Screen, Screen And Board, Board.

@@ -594,7 +594,7 @@
      "Google Meet wali class ke liye <b>Join class</b> dabayein."
     ],
     "tip": "Trial student ke liye <b>One-Day Links</b> se sirf us din ka link banayein.",
-    "since": "1.18.0",
+    "since": "1.18.1",
     "w": 560,
     "h": 1107
    },
@@ -624,7 +624,7 @@
      "Aakhir mein <b>End class</b> dabayein."
     ],
     "tip": "End class ke baad recording save hone tak page band na karein.",
-    "since": "1.18.0",
+    "since": "1.18.1",
     "w": 560,
     "h": 1341
    },
@@ -635,11 +635,11 @@
     "steps": [
      "Hath uthane wale bachay <b>number ke sath sab se pehle</b> aate hain. Orange button se list kholein, <b>Lower Hand</b> se hath neeche karein.",
      "<b>React</b>: Good, Well Done, Yes, No jaise nishan. Bachay bhi bhej sakte hain.",
-     "<b>More</b> mein: <b>Pick A Student</b> (bari lagana), <b>Show A Picture</b> aur <b>Lock Microphones</b>.",
+     "<b>More</b> mein: <b>Pick A Student</b> (bari lagana), <b>Show A Picture</b>, <b>Lock Microphones</b> aur <b>Class Sounds</b> (join, leave aur hath uthane ki awaz).",
      "Class ke baad <b>Copy Report</b>: kaun aya, kitni dair raha."
     ],
     "tip": "Class Link se aane wale bachon ki haaziri My Classes mein khud lagayein.",
-    "since": "1.18.0",
+    "since": "1.18.1",
     "w": 560,
     "h": 805
    },
@@ -654,7 +654,7 @@
      "<b>Save Recording</b> dabayein. Students ko yahi nazar aaye gi."
     ],
     "tip": "Poori recording mehfooz rehti hai. Bring Back The Full Recording se wapas aa jati hai.",
-    "since": "1.18.0",
+    "since": "1.18.1",
     "w": 560,
     "h": 1142
    },

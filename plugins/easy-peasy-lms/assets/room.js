@@ -448,17 +448,18 @@
 		};
 		pc.onconnectionstatechange = function () {
 			var el = $('[data-u="' + uid + '"]'); if (el && T.peers[uid] === p) el.setAttribute('data-state', pc.connectionState);
-			if (pc.connectionState === 'connected') { each(tune); voiceFirst(pc); if (!p.seen && !T.memo[uid]) { toast(name + ' joined'); beep([660, 880]); } p.seen = true; logIn(uid, p); }
-			if (pc.connectionState === 'failed') { p.seen || toast(name + ' could not connect'); setTimeout(function () { if (T.peers[uid] === p && pc.connectionState === 'failed') dropPeer(uid, false); }, 15000); }
+			if (pc.connectionState === 'connected') { each(tune); voiceFirst(pc); if (!p.seen && (!T.memo[uid] || T.memo[uid].gone)) { toast(name + ' joined'); tell('join', p, uid); } p.seen = true; logIn(uid, p); }
+			if (pc.connectionState === 'failed') { p.seen || toast(name + ' could not connect'); setTimeout(function () { if (T.peers[uid] === p && pc.connectionState === 'failed') dropPeer(uid, false, p.seen); }, 15000); }
 		};
 		pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () { return waitIce(pc); }).then(function () {
 			ic.on = true; return sendSure(uid, 'offer', { sdp: pc.localDescription.sdp, pid: p.pid });
 		}).catch(function (e) { console.warn(e); });
 		updateWait();
 	}
-	function dropPeer(uid, left) {
+	/* lost: the internet of the child stopped for good, so it counts as gone, but the hand and the draw permission are kept */
+	function dropPeer(uid, left, lost) {
 		var p = T.peers[uid]; if (!p) return;
-		T.memo[uid] = { stars: p.stars, draw: p.draw, hand: p.hand && !left, handAt: p.handAt, spot: T.spot === uid && !left }; logOut(uid);
+		T.memo[uid] = { stars: p.stars, draw: p.draw, hand: p.hand && !left, handAt: p.handAt, spot: T.spot === uid && !left, gone: !!(left || lost) }; logOut(uid);
 		try { p.pc.close(); } catch (e) {}
 		if (p.src) try { p.src.disconnect(); } catch (e) {}
 		[T.micSrc, T.screenSrc].concat(Object.keys(T.peers).map(function (k) { return T.peers[k].src; })).forEach(function (x) { if (x && x !== p.src) try { x.disconnect(p.dest); } catch (e) {} });
@@ -468,7 +469,7 @@
 		if (T.spot === uid) T.spot = 0;
 		refreshSends();
 		layout();
-		if (left) toast(p.name + ' left');
+		if (left || lost) { toast(p.name + (left ? ' left' : ' lost the connection')); tell('leave', p, uid); }
 		updateWait(); handsShow();
 	}
 	function tile(uid) {
@@ -519,7 +520,7 @@
 		var p = T.peers[uid]; if (!p) return;
 		if (d.t === 'bye') return dropPeer(uid, true);
 		if (d.t === 'chat' && (!T.rules.chat || p.watch)) { var m = { t: 'chat', from: p.name, text: String(d.text || '').slice(0, 500) }; addChat(m); each(function (o) { dcSend(o, m); }); }
-		if (d.t === 'hand') { if (!!d.up === p.hand) return; p.hand = !!d.up; p.handAt = Date.now(); flags(uid); if (p.hand) { toast(p.name + ' raised a hand'); beep([880]); } }
+		if (d.t === 'hand') { if (!!d.up === p.hand) return; p.hand = !!d.up; p.handAt = Date.now(); flags(uid); if (p.hand) { toast(p.name + ' raised a hand'); tell('hand', p, uid); } }
 		if (d.t === 'react' && REACT[d.k] && Date.now() - (p.reacted || 0) > 700) { p.reacted = Date.now(); reactShow(d.k, p.name); each(function (o) { dcSend(o, { t: 'react', k: d.k, from: p.name }); }); }
 		if (d.t === 'state') { p.mic = !!d.mic; p.cam = !!d.cam; flags(uid); }
 		if (d.t === 'vote' && !p.watch && Q && d.id === Q.id && +d.i >= 0 && +d.i < Q.o.length) { Q.votes[uid] = +d.i; if (!$('.epe-room-pop').hidden) pollResults(); }
@@ -718,7 +719,7 @@
 			if (k === 'cam') camButton();
 			if (k === 'more') morePop();
 			if (k === 'react') reactRow();
-			if (k === 'hand') { if (!sd({ t: 'hand', up: !S.hand })) { toast('Not sent. Please try again in a moment.'); return; } S.hand = !S.hand; handBtn(); toast(S.hand ? 'Your hand is up. Tap again to lower it.' : 'Your hand is down.'); }
+			if (k === 'hand') { if (!sd({ t: 'hand', up: !S.hand })) { toast('Not sent. Please try again in a moment.'); return; } S.hand = !S.hand; handBtn(); if (S.hand) chime('hand'); toast(S.hand ? 'Your hand is up. Tap again to lower it.' : 'Your hand is down.'); }
 			if (k === 'chat') toggleChat();
 			if (k === 'full') fullScreen();
 			if (k === 'leave') { ended = true; sd({ t: 'bye' }); send(C.teacher, 'bye').catch(function () {}).then(function () { location.href = C.portal; }); }
@@ -783,6 +784,7 @@
 	}
 	function ts0(pc) { pc.getSenders().forEach(function (s) { if (s.track && s.track.kind === 'video') capBitrate(s, S.low ? 90000 : 220000, S.low ? 2 : 1, S.low ? 7 : 15); }); }
 	function studentData(d) {
+		if (d.t === 'ev') { chime(d.k); if (d.k === 'join' || d.k === 'leave') toast(String(d.n || 'A student').slice(0, 60) + (d.k === 'join' ? ' joined' : ' left')); }
 		if (d.t === 'chat') addChat(d);
 		if (d.t === 'mute') { setMic(false); toast('Your teacher muted you. Tap the mic to speak.'); }
 		if (d.t === 'hand' && !d.up) { if (S.hand) toast('Your teacher lowered your hand.'); S.hand = false; handBtn(); }
@@ -1117,10 +1119,20 @@
 	document.addEventListener('visibilitychange', function () { if (!document.hidden && WL.on) wake(true); });
 
 	function clock(ms) { var x = Math.floor(ms / 1000), h = Math.floor(x / 3600); return (h ? h + ':' : '') + (h ? ('0' + Math.floor(x / 60) % 60).slice(-2) : Math.floor(x / 60)) + ':' + ('0' + x % 60).slice(-2); }
-	function beep(list) {
+	/* class sounds: join goes up, leave goes down, a raised hand is a double tone. Everybody hears them, like in a meeting */
+	var CHIME = { join: [523, 784], leave: [659, 440], hand: [988, 988, 1319] }, chimeAt = {};
+	function soundsOn() { try { return localStorage.getItem('epeSounds') !== 'off'; } catch (e) { return chime.off !== true; } }
+	function chime(k) {
+		if (!CHIME[k] || !soundsOn()) return;
+		if (Date.now() - (chimeAt[k] || 0) < 1200) return; chimeAt[k] = Date.now(); // ten children at once: one sound, not ten
+		beep(CHIME[k], .16);
+	}
+	/* teacher: play it and pass it on to the other children (the visit of the school is not announced to them) */
+	function tell(k, p, uid) { chime(k); if (!p.watch) each(function (o, id) { if (String(id) !== String(uid)) dcSend(o, { t: 'ev', k: k, n: p.name.replace(/ \(Guest\)$/, '') }); }); }
+	function beep(list, vol) {
 		try {
 			var ac = T.ac || beep.ac || (beep.ac = new (window.AudioContext || window.webkitAudioContext)()); if (ac.state !== 'running') { ac.resume(); }
-			list.forEach(function (f, i) { var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .13; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.07, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .2); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .22); });
+			list.forEach(function (f, i) { var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .13; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(vol || .07, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .2); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .22); });
 		} catch (e) {}
 	}
 	/* who is speaking: a green line around the child */
@@ -1170,7 +1182,7 @@
 		var m = $('.epe-room-more'); m.setAttribute('data-v', 'more');
 		m.innerHTML = (IS_T ? '<h4>Class Tools</h4><div class="epe-room-pre"><button type="button" data-m="pick">' + I.star + 'Pick A Student</button><button type="button" data-m="pic">' + I.pic + 'Show A Picture</button></div>' +
 				'<h4>Class Rules</h4><div class="epe-room-pre"><button type="button" data-m="lmic" class="' + (T.rules.mic ? 'is-on' : '') + '">' + I.micOff + (T.rules.mic ? 'Unlock Microphones' : 'Lock Microphones') + '</button><button type="button" data-m="lchat" class="' + (T.rules.chat ? 'is-on' : '') + '">' + I.chat + (T.rules.chat ? 'Open Chat' : 'Close Chat') + '</button></div>' : '') +
-			(IS_W ? '' : '<h4>Camera And Microphone</h4><div class="epe-room-devs"></div>') + '<div class="epe-room-poprow"><button type="button" data-m="x">Close</button></div>';
+			(IS_W ? '' : '<h4>Camera And Microphone</h4><div class="epe-room-devs"></div>') + '<h4>Class Sounds</h4><div class="epe-room-pre"><button type="button" data-m="snd" class="' + (soundsOn() ? 'is-on' : '') + '">' + (soundsOn() ? 'Sounds Are On' : 'Sounds Are Off') + '</button></div><div class="epe-room-poprow"><button type="button" data-m="x">Close</button></div>';
 		m.hidden = false; $('.epe-room-chat').hidden = true; if ($('.epe-room-pop')) $('.epe-room-pop').hidden = true; if (!IS_W) devices();
 	}
 	function devices() {
@@ -1195,6 +1207,7 @@
 			if (k === 'pick') pickStudent();
 			if (k === 'pic') pickPic();
 			if (k === 'flip') { reCam({ deviceId: undefined, facingMode: root.classList.contains('is-back') ? 'user' : 'environment' }).catch(function () { barState(); toast('The camera could not be opened.'); }); }
+			if (k === 'snd') { var on = !soundsOn(); chime.off = !on; try { localStorage.setItem('epeSounds', on ? 'on' : 'off'); } catch (e) {} if (on) { chimeAt.join = 0; chime('join'); } moreHTML(); return; }
 			if (k === 'lmic' || k === 'lchat') {
 				var f = k === 'lmic' ? 'mic' : 'chat'; T.rules[f] = !T.rules[f]; each(function (p) { dcSend(p, { t: 'rules', mic: T.rules.mic, chat: T.rules.chat }); });
 				toast(f === 'mic' ? (T.rules.mic ? 'Microphones are locked. Use "Ask to speak" on a student.' : 'Students can use their microphones.') : (T.rules.chat ? 'The chat is closed for students.' : 'The chat is open.')); moreHTML(); return;
