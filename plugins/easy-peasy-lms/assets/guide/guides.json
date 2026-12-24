@@ -633,9 +633,9 @@
     "title": "Class Ke Naye Buttons",
     "sub": "Hath uthana, React aur More ke buttons.",
     "steps": [
-     "Hath uthane wale bachay <b>number ke sath sab se pehle</b> aate hain. Orange button se list kholein, <b>Lower Hand</b> se hath neeche karein.",
+     "Hath uthane wale bachay <b>number ke sath sab se pehle</b> aate hain. Orange button mein <b>Lower Hand</b> hai.",
      "<b>React</b>: Good, Well Done, Yes, No jaise nishan. Bachay bhi bhej sakte hain.",
-     "<b>More</b> mein: <b>Pick A Student</b> (bari lagana), <b>Show A Picture</b>, <b>Lock Microphones</b> aur <b>Class Sounds</b> (join, leave aur hath uthane ki awaz).",
+     "<b>More</b> mein: <b>Pick A Student</b>, <b>Show A Picture</b>, <b>Lock Microphones</b> aur <b>Class Sounds</b>.",
      "Class ke baad <b>Copy Report</b>: kaun aya, kitni dair raha."
     ],
     "tip": "Class Link se aane wale bachon ki haaziri My Classes mein khud lagayein.",
