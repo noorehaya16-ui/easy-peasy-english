@@ -1468,3 +1468,8 @@ body .epe-app .epe-pq.is-wrong .epe-pq-opt.is-sel:active { background: #fef2f2 !
 /* ==== End Theme Guard ==== */
 .epe-class-link { background: #fff6fa; border: 2px solid #f6cddb; border-radius: 18px; padding: 14px; margin: 10px 0; }
 .epe-class-link p { margin: 0; }
+
+.epe-room-start.is-live { border-color: #15803d; background: #effaf3; }
+.epe-room-now { margin: 0 0 8px; font-weight: 800; color: #14632f; }
+.epe-room-now[hidden] { display: none; }
+.epe-room-now::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #15803d; margin-right: 8px; }

@@ -1,5 +1,10 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.16.0
+- **Watch The Live Class:** when a teacher is teaching, the admin's class card says "Live Now" and opens the class to watch and listen. The camera and microphone stay off and the teacher sees that the school joined.
+- The class cards change by themselves when a class starts or ends.
+- A second person can no longer break a running class by tapping Start. "Teach This Class Myself Instead" takes the class over on purpose.
+
 ## 1.15.1
 - Relay settings are simpler: write the address as the relay company gives it, then tap Test Relay.
 

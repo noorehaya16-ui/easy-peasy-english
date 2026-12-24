@@ -220,6 +220,7 @@ function epe_guest_url( $x ) { return add_query_arg( 'epe_guest', $x->token, epe
 function epe_room_may_reach( $r, $g, $to ) {
 	global $wpdb;
 	if ( in_array( $to, epe_group_student_ids( $g->id ), true ) ) return true;
+	if ( $to < EPE_GUEST_BASE && epe_teacher_owns_group( $g->id, $to ) ) return true; // the school is watching the class
 	if ( $to <= EPE_GUEST_BASE ) return false;
 	return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'room_guests' ) . " WHERE id = %d AND group_id = %d AND room_id = %d AND kind = 'seat'", $to - EPE_GUEST_BASE, $g->id, $r->id ) );
 }
@@ -257,6 +258,7 @@ add_action( 'rest_api_init', function () {
 	}
 	$in = function ( $q ) { return is_user_logged_in() || '' !== (string) $q['g']; }; // a guest link token is checked in each route
 	register_rest_route( $ns, '/room/start', array( 'methods' => 'POST', 'callback' => 'epe_room_rest_start', 'permission_callback' => $in ) );
+	register_rest_route( $ns, '/room/live', array( 'methods' => 'GET', 'callback' => 'epe_room_rest_live', 'permission_callback' => function () { return epe_is_staff(); } ) );
 	register_rest_route( $ns, '/room/state', array( 'methods' => 'GET', 'callback' => 'epe_room_rest_state', 'permission_callback' => $in ) );
 	register_rest_route( $ns, '/room/join', array( 'methods' => 'POST', 'callback' => 'epe_room_rest_join', 'permission_callback' => $in ) );
 	register_rest_route( $ns, '/room/send', array( 'methods' => 'POST', 'callback' => 'epe_room_rest_send', 'permission_callback' => $in ) );
@@ -281,6 +283,7 @@ function epe_room_ctx( $q, $join = false ) {
 	}
 	$role = epe_room_role( $g );
 	if ( ! $role ) return epe_room_err( 'You are not in this class.' );
+	if ( 'teacher' === $role && ( $q['w'] || ( 'live' === $r->status && (int) $r->teacher_id !== get_current_user_id() ) ) ) $role = 'watch'; // only the person who teaches now can lead the class
 	return array( $r, $g, $role, get_current_user_id(), null );
 }
 
@@ -288,6 +291,8 @@ function epe_room_rest_start( WP_REST_Request $q ) {
 	global $wpdb;
 	$g = epe_get_group( (int) $q['group'] );
 	if ( 'teacher' !== epe_room_role( $g ) ) return epe_room_err( 'Only the class teacher can start the class.' );
+	$r = epe_room_live( $g->id );
+	if ( $r && (int) $r->teacher_id !== get_current_user_id() && ! $q['take'] ) return new WP_Error( 'epe_busy', epe_name( $r->teacher_id ) . ' is teaching this class now.', array( 'status' => 409, 'busy' => true ) );
 	$r = epe_room_open( $g->id );
 	if ( $r && (int) $r->rec_seq > 0 ) { // a recording cannot go on after a reload: keep it and open a new class; the students follow by themselves
 		epe_room_close( $r->id );
@@ -305,6 +310,17 @@ function epe_room_rest_start( WP_REST_Request $q ) {
 	foreach ( epe_group_student_ids( $g->id ) as $sid ) epe_room_signal( $id, get_current_user_id(), $sid, 'hello', '' );
 	foreach ( (array) $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'room_guests' ) . " WHERE room_id = %d AND kind = 'seat' AND status = 'open'", $id ) ) as $gid ) epe_room_signal( $id, get_current_user_id(), EPE_GUEST_BASE + (int) $gid, 'hello', '' );
 	return array( 'room' => $id );
+}
+
+/** Classes that are live now, for the class cards of the school and the teacher: group id => who teaches. */
+function epe_room_rest_live() {
+	$out = array();
+	foreach ( epe_get_groups( epe_is_admin() ? 0 : get_current_user_id() ) as $g ) {
+		if ( 'active' !== $g->status || ! epe_teacher_owns_group( $g->id ) ) continue;
+		$r = epe_room_live( $g->id );
+		if ( $r ) $out[ (int) $g->id ] = array( 'name' => epe_name( $r->teacher_id ), 'me' => (int) $r->teacher_id === get_current_user_id() );
+	}
+	return array( 'live' => (object) $out );
 }
 
 function epe_room_rest_state( WP_REST_Request $q ) {
@@ -334,6 +350,7 @@ function epe_room_rest_join( WP_REST_Request $q ) {
 		$wpdb->update( epe_table( 'room_guests' ), array( 'guest_name' => $name, 'room_id' => $r->id, 'class_date' => epe_today() ), array( 'id' => $x->id ) );
 		epe_room_signal( $r->id, $uid, (int) $r->teacher_id, 'join', wp_json_encode( array( 'name' => $name . ' (Guest)' ) ) );
 	}
+	if ( 'watch' === $role ) epe_room_signal( $r->id, $uid, (int) $r->teacher_id, 'join', wp_json_encode( array( 'name' => epe_name( $uid ) . ' (School)', 'watch' => true ) ) );
 	if ( 'student' === $role ) {
 		$have = epe_attendance_for( $g->id, epe_today() );
 		if ( ! isset( $have[ $uid ] ) ) {
@@ -390,7 +407,8 @@ function epe_room_rest_poll( WP_REST_Request $q ) {
 		$now = epe_room_live( $g->id );
 		if ( $now ) { $live = true; $room = (int) $now->id; }
 	}
-	return array( 'live' => $live, 'room' => $room, 'away' => $live && 'teacher' !== $role && $room === (int) $r->id && epe_room_away( $r ), 'msgs' => array_map( function ( $m ) {
+	$taken = 'watch' === $role && ! $q['w'] ? epe_name( $r->teacher_id ) . ' is teaching this class now.' : ''; // I was teaching, someone else took over
+	return array( 'taken' => $taken, 'live' => $live, 'room' => $room, 'away' => $live && 'teacher' !== $role && $room === (int) $r->id && epe_room_away( $r ), 'msgs' => array_map( function ( $m ) {
 		return array( 'id' => (int) $m->id, 'from' => (int) $m->from_uid, 'kind' => $m->kind, 'body' => $m->body );
 	}, (array) $rows ) );
 }
@@ -540,16 +558,21 @@ function epe_room_page( $gid ) {
 	$students = array();
 	foreach ( epe_group_student_ids( $g->id ) as $sid ) $students[ $sid ] = epe_name( $sid );
 	$live = epe_room_live( $g->id );
+	$take = 'teacher' === $role && ! empty( $_GET['take'] );
+	$watch = 'teacher' === $role && $live && ! $take && (int) $live->teacher_id !== get_current_user_id();
 	wp_localize_script( 'epe-room', 'EPE_ROOM', array(
+		'watch'    => $watch ? '1' : '',
+		'take'     => $take ? '1' : '',
+		'takeUrl'  => $watch ? esc_url_raw( add_query_arg( 'take', 1, epe_room_url( $g->id ) ) ) : '',
 		'rest'     => esc_url_raw( rest_url( 'epe/v1/room/' ) ),
 		'nonce'    => wp_create_nonce( 'wp_rest' ),
 		'group'    => (int) $g->id,
 		'room'     => $live ? (int) $live->id : 0,
-		'role'     => $role,
+		'role'     => $watch ? 'student' : $role,
 		'me'       => get_current_user_id(),
 		'myName'   => epe_name( get_current_user_id() ),
 		'teacher'  => (int) ( $live ? $live->teacher_id : $g->teacher_id ),
-		'teacherName' => $g->teacher_id ? epe_name( $g->teacher_id ) : 'Teacher',
+		'teacherName' => $live ? epe_name( $live->teacher_id ) : ( $g->teacher_id ? epe_name( $g->teacher_id ) : 'Teacher' ),
 		'students' => $students,
 		'ice'      => epe_room_ice(),
 		'portal'   => esc_url_raw( epe_portal_url() ),
@@ -560,9 +583,17 @@ function epe_room_page( $gid ) {
 
 /** "Start class" for the teacher's group card. */
 function epe_room_teacher_box( $g ) {
-	$live = epe_room_live( $g->id );
-	return '<div class="epe-room-start"><a class="epe-btn" href="' . esc_url( epe_room_url( $g->id ) ) . '">' . ( $live ? 'Go back to the live class' : 'Start class in the portal' ) . '</a>'
-		. ' <small class="epe-muted">Free video class with recording, for up to about 10 students. Students join from their portal.</small></div>' . epe_room_guest_box( $g ) . epe_room_recordings_html( $g, true );
+	static $script = false;
+	$live  = epe_room_live( $g->id );
+	$other = $live && (int) $live->teacher_id !== get_current_user_id();
+	$h = '<div class="epe-room-start' . ( $live ? ' is-live' : '' ) . '" data-group="' . (int) $g->id . '"><p class="epe-room-now"' . ( $live ? '' : ' hidden' ) . '>Live Now: <span>' . esc_html( $live ? epe_name( $live->teacher_id ) : '' ) . '</span></p>'
+		. '<a class="epe-btn" href="' . esc_url( epe_room_url( $g->id ) ) . '">' . ( $other ? 'Watch The Live Class' : ( $live ? 'Go back to the live class' : 'Start class in the portal' ) ) . '</a>'
+		. ' <small class="epe-muted">Free video class with recording, for up to about 10 students. Students join from their portal.</small></div>';
+	if ( ! $script ) { // the cards change by themselves when a class starts or ends; no reload needed
+		$script = true;
+		$h .= '<script>(function(){var u=' . wp_json_encode( esc_url_raw( rest_url( 'epe/v1/room/live' ) ) ) . ',n=' . wp_json_encode( wp_create_nonce( 'wp_rest' ) ) . ';function go(){if(document.hidden)return;fetch(u+(u.indexOf("?")<0?"?":"&")+"_="+Date.now(),{credentials:"same-origin",cache:"no-store",headers:{"X-WP-Nonce":n}}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.live)return;document.querySelectorAll(".epe-room-start[data-group]").forEach(function(d){var x=j.live[d.dataset.group],p=d.querySelector(".epe-room-now");d.classList.toggle("is-live",!!x);p.hidden=!x;p.querySelector("span").textContent=x?x.name:"";d.querySelector("a").textContent=!x?"Start class in the portal":x.me?"Go back to the live class":"Watch The Live Class"})}).catch(function(){})}setInterval(go,20000);document.addEventListener("visibilitychange",go);window.addEventListener("load",go)})();</script>';
+	}
+	return $h . epe_room_guest_box( $g ) . epe_room_recordings_html( $g, true );
 }
 
 /** Guest links for trial classes, on the teacher's class card. */

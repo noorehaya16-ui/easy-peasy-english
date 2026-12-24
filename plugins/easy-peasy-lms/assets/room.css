@@ -204,3 +204,7 @@ html.epe-room-open, html.epe-room-open body { overflow: hidden; }
 .epe-room-hear[hidden] { display: none !important; }
 .epe-room-tile:not([data-state="connected"])::after { content: "Connecting..."; position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); background: rgba(31,21,52,.85); color: #fff; padding: 6px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; white-space: nowrap; pointer-events: none; }
 .epe-room-tile[data-state="failed"]::after, .epe-room-tile[data-state="disconnected"]::after { content: "Reconnecting..."; }
+
+/* 1.16.0: the school watches a class: no own picture, no camera or hand button */
+.epe-room.is-watch .epe-room-self, .epe-room.is-watch [data-b="cam"], .epe-room.is-watch [data-b="hand"], .epe-room.is-watch [data-b="mic"] { display: none !important; }
+.epe-room-take { font-size: 14px; }
