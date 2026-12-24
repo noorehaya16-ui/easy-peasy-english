@@ -11,15 +11,18 @@
  *   - Recording is made in the teacher's browser and uploaded here in small pieces while the class runs.
  *     Only the group's teacher, admins, the group's students and their parents can watch it.
  *
- *   - Guest links (trial classes): the teacher makes a link for one class date; a guest opens it without an
- *     account, types a name and joins like a student. The link stops working when that class ends.
+ *   - Class link: one link per class that never changes (kind "class"). Any number of children open the same link,
+ *     type a name and join without an account; every device gets its own seat (kind "seat"). It works for every class
+ *     until the teacher makes a new one. One-day links (kind "day") work the whole class date.
+ *   - Relay (TURN): many mobile networks block a direct connection. Then there is no picture and no sound.
+ *     With a Cloudflare TURN key in the settings the site makes short-lived relay passwords by itself.
  *
  * Tables: epe_rooms (one row per class), epe_signals (connect messages, deleted after a few hours),
  *         epe_room_guests (guest links).
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'EPE_ROOM_DB', '2' );
+define( 'EPE_ROOM_DB', '3' );
 define( 'EPE_GUEST_BASE', 4000000000 ); // guest ids in signals: EPE_GUEST_BASE + guest link id
 
 add_action( 'init', function () {
@@ -62,10 +65,14 @@ add_action( 'init', function () {
 		class_date date NOT NULL,
 		room_id bigint(20) unsigned NOT NULL DEFAULT 0,
 		status varchar(10) NOT NULL DEFAULT 'open',
+		kind varchar(8) NOT NULL DEFAULT 'day',
+		parent_id bigint(20) unsigned NOT NULL DEFAULT 0,
+		device varchar(40) NOT NULL DEFAULT '',
 		created_by bigint(20) unsigned NOT NULL DEFAULT 0,
 		created_at datetime NOT NULL,
 		PRIMARY KEY  (id),
 		KEY token (token),
+		KEY seat (parent_id,device),
 		KEY group_id (group_id)
 	) $c;" );
 	update_option( 'epe_room_db', EPE_ROOM_DB );
@@ -77,6 +84,8 @@ function epe_room_settings() {
 		'turn_url'  => '',   // optional TURN relay, e.g. turn:relay.example.com:443?transport=tcp
 		'turn_user' => '',
 		'turn_pass' => '',
+		'cf_key'    => '',   // Cloudflare Realtime TURN key id and API token
+		'cf_token'  => '',
 	) );
 }
 
@@ -84,18 +93,54 @@ function epe_room_ice() {
 	$s   = epe_room_settings();
 	$ice = array( array( 'urls' => array( 'stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478' ) ) );
 	if ( $s['turn_url'] ) $ice[] = array( 'urls' => array_map( 'trim', explode( ',', $s['turn_url'] ) ), 'username' => $s['turn_user'], 'credential' => $s['turn_pass'] );
+	foreach ( epe_room_cf_ice() as $x ) $ice[] = $x;
 	return $ice;
 }
 
-/** The class that is live now for a group (a class with no teacher signal for 2 minutes counts as ended). */
-function epe_room_live( $gid ) {
+/** Relay servers with a 24-hour password from Cloudflare (kept for 6 hours, so a password always outlives the class). */
+function epe_room_cf_ice( $fresh = false ) {
+	$s = epe_room_settings();
+	if ( ! $s['cf_key'] || ! $s['cf_token'] ) return array();
+	$have = get_transient( 'epe_room_cf' );
+	if ( ! $fresh && is_array( $have ) ) return $have;
+	$res  = wp_remote_post( 'https://rtc.live.cloudflare.com/v1/turn/keys/' . rawurlencode( $s['cf_key'] ) . '/credentials/generate-ice-servers', array(
+		'timeout' => 8,
+		'headers' => array( 'Authorization' => 'Bearer ' . $s['cf_token'], 'Content-Type' => 'application/json' ),
+		'body'    => wp_json_encode( array( 'ttl' => DAY_IN_SECONDS ) ),
+	) );
+	$code = is_wp_error( $res ) ? 0 : (int) wp_remote_retrieve_response_code( $res );
+	$j    = is_wp_error( $res ) ? null : json_decode( wp_remote_retrieve_body( $res ), true );
+	$list = isset( $j['iceServers'] ) && is_array( $j['iceServers'] ) ? $j['iceServers'] : array();
+	if ( isset( $list['urls'] ) ) $list = array( $list );
+	$out  = array();
+	foreach ( $list as $x ) {
+		if ( empty( $x['username'] ) || empty( $x['credential'] ) || empty( $x['urls'] ) ) continue;
+		$urls = array_values( array_filter( (array) $x['urls'], function ( $u ) { return is_string( $u ) && preg_match( '/^turns?:/', $u ) && ! preg_match( '/:53(\?|$)/', $u ); } ) ); // browsers block port 53
+		if ( $urls ) $out[] = array( 'urls' => $urls, 'username' => (string) $x['username'], 'credential' => (string) $x['credential'] );
+	}
+	update_option( 'epe_room_cf_state', $out ? 'ok' : ( $code ? 'Cloudflare answered with error ' . $code . '. Please check the key ID and the token.' : 'Cloudflare could not be reached from the website.' ), false );
+	set_transient( 'epe_room_cf', $out, $out ? 6 * HOUR_IN_SECONDS : MINUTE_IN_SECONDS );
+	return $out;
+}
+
+/** The open class of a group, also when the teacher's internet is away for a while. After 15 silent minutes it is closed. */
+function epe_room_open( $gid ) {
 	global $wpdb;
 	$r = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . epe_table( 'rooms' ) . " WHERE group_id = %d AND status = 'live' ORDER BY id DESC LIMIT 1", $gid ) );
-	if ( $r && strtotime( $r->seen_at ) < strtotime( epe_now() ) - 120 ) {
+	if ( $r && strtotime( $r->seen_at ) < strtotime( epe_now() ) - 15 * MINUTE_IN_SECONDS ) {
 		epe_room_close( $r->id );
 		return null;
 	}
 	return $r;
+}
+
+/** Is the teacher away (no signal for 2 minutes)? The class stays open and goes on when the teacher is back. */
+function epe_room_away( $r ) { return strtotime( $r->seen_at ) < strtotime( epe_now() ) - 120; }
+
+/** The class that is live now for a group (the teacher is there). */
+function epe_room_live( $gid ) {
+	$r = epe_room_open( $gid );
+	return $r && ! epe_room_away( $r ) ? $r : null;
 }
 
 function epe_room_get( $id ) {
@@ -107,27 +152,50 @@ function epe_room_close( $id ) {
 	global $wpdb;
 	$wpdb->update( epe_table( 'rooms' ), array( 'status' => 'ended', 'ended_at' => epe_now() ), array( 'id' => $id, 'status' => 'live' ) );
 	$wpdb->delete( epe_table( 'signals' ), array( 'room_id' => $id ) );
-	$wpdb->update( epe_table( 'room_guests' ), array( 'status' => 'closed' ), array( 'room_id' => $id, 'status' => 'open' ) ); // guest links end with the class
 }
 
 /* ---------- guest links (trial classes) ---------- */
 
-/** An open guest link for today, or null. A link whose class has ended is closed. */
+/** A class link (works for every class) or a one-day link for today, or null. */
 function epe_guest_get( $token ) {
 	global $wpdb;
 	$token = preg_replace( '/[^A-Za-z0-9]/', '', (string) $token );
 	if ( strlen( $token ) < 20 ) return null;
-	$x = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . epe_table( 'room_guests' ) . " WHERE token = %s AND status = 'open'", $token ) );
-	if ( ! $x || $x->class_date !== epe_today() ) return null;
-	if ( $x->room_id ) {
-		$r = epe_room_get( $x->room_id );
-		if ( ! $r || 'live' !== $r->status ) {
-			$wpdb->update( epe_table( 'room_guests' ), array( 'status' => 'closed' ), array( 'id' => $x->id ) );
-			return null;
-		}
-	}
+	$x = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . epe_table( 'room_guests' ) . " WHERE token = %s AND status = 'open' AND kind IN ('class','day')", $token ) );
+	if ( ! $x || ( 'day' === $x->kind && $x->class_date !== epe_today() ) ) return null;
 	$g = epe_get_group( $x->group_id );
 	return ( $g && 'active' === $g->status ) ? $x : null;
+}
+
+/** The seat of one device on a link, so many children can use the same link together. Made when they join. */
+function epe_guest_seat( $x, $device, $make = false ) {
+	global $wpdb;
+	$t      = epe_table( 'room_guests' );
+	$device = substr( preg_replace( '/[^A-Za-z0-9]/', '', (string) $device ), 0, 40 );
+	if ( strlen( $device ) < 12 ) return epe_room_err( 'Please reload the page and try again.', 400 );
+	$seat = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $t WHERE parent_id = %d AND device = %s AND kind = 'seat'", $x->id, $device ) );
+	if ( $seat && 'blocked' === $seat->status ) {
+		if ( $seat->class_date === epe_today() ) return epe_room_err( 'Your teacher removed you from this class.' );
+		$wpdb->update( $t, array( 'status' => 'open' ), array( 'id' => $seat->id ) );
+		$seat->status = 'open';
+	}
+	if ( ! $seat && $make ) {
+		$today = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $t WHERE parent_id = %d AND kind = 'seat' AND class_date = %s", $x->id, epe_today() ) );
+		if ( $today >= 60 ) return epe_room_err( 'Too many people have joined with this link today. Please tell your teacher.', 429 );
+		$wpdb->insert( $t, array( 'group_id' => $x->group_id, 'token' => wp_generate_password( 32, false ), 'kind' => 'seat', 'parent_id' => $x->id, 'device' => $device, 'class_date' => epe_today(), 'created_at' => epe_now() ) );
+		$seat = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $t WHERE id = %d", $wpdb->insert_id ) );
+	}
+	return $seat ? $seat : epe_room_err( 'Please join the class first.', 409 );
+}
+
+/** The one link of a class that never changes. Made the first time it is needed. */
+function epe_class_link( $g ) {
+	global $wpdb;
+	$q = $wpdb->prepare( 'SELECT * FROM ' . epe_table( 'room_guests' ) . " WHERE group_id = %d AND kind = 'class' AND status = 'open' ORDER BY id DESC LIMIT 1", $g->id );
+	$x = $wpdb->get_row( $q );
+	if ( $x ) return $x;
+	$wpdb->insert( epe_table( 'room_guests' ), array( 'group_id' => $g->id, 'token' => wp_generate_password( 24, false ), 'kind' => 'class', 'class_date' => epe_today(), 'created_by' => get_current_user_id(), 'created_at' => epe_now() ) );
+	return $wpdb->get_row( $q );
 }
 function epe_guest_uid( $x ) { return EPE_GUEST_BASE + (int) $x->id; }
 function epe_guest_url( $x ) { return add_query_arg( 'epe_guest', $x->token, epe_portal_url() ); }
@@ -137,7 +205,7 @@ function epe_room_may_reach( $r, $g, $to ) {
 	global $wpdb;
 	if ( in_array( $to, epe_group_student_ids( $g->id ), true ) ) return true;
 	if ( $to <= EPE_GUEST_BASE ) return false;
-	return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'room_guests' ) . " WHERE id = %d AND group_id = %d AND room_id = %d AND status = 'open'", $to - EPE_GUEST_BASE, $g->id, $r->id ) );
+	return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'room_guests' ) . " WHERE id = %d AND group_id = %d AND room_id = %d AND kind = 'seat'", $to - EPE_GUEST_BASE, $g->id, $r->id ) );
 }
 
 /** teacher, student or '' for this user and group. */
@@ -164,6 +232,13 @@ function epe_room_can_watch( $g, $uid = 0 ) {
 
 add_action( 'rest_api_init', function () {
 	$ns = 'epe/v1';
+	if ( false !== strpos( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), 'epe/v1/room/' ) || false !== strpos( (string) ( $_GET['rest_route'] ?? '' ), 'epe/v1/room/' ) ) {
+		// connect messages must never come from a cache (LiteSpeed also keeps REST answers of visitors without login)
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) define( 'DONOTCACHEPAGE', true );
+		do_action( 'litespeed_control_set_nocache', 'epe live class' );
+		add_filter( 'rest_send_nocache_headers', '__return_true' );
+		if ( ! headers_sent() ) header( 'X-LiteSpeed-Cache-Control: no-cache' );
+	}
 	$in = function ( $q ) { return is_user_logged_in() || '' !== (string) $q['g']; }; // a guest link token is checked in each route
 	register_rest_route( $ns, '/room/start', array( 'methods' => 'POST', 'callback' => 'epe_room_rest_start', 'permission_callback' => $in ) );
 	register_rest_route( $ns, '/room/state', array( 'methods' => 'GET', 'callback' => 'epe_room_rest_state', 'permission_callback' => $in ) );
@@ -177,14 +252,16 @@ add_action( 'rest_api_init', function () {
 function epe_room_err( $msg, $code = 403 ) { return new WP_Error( 'epe_room', $msg, array( 'status' => $code ) ); }
 
 /** Room + role check shared by the routes. Returns array( room, group, role, my id ) or WP_Error. */
-function epe_room_ctx( $q ) {
+function epe_room_ctx( $q, $join = false ) {
 	$r = epe_room_get( (int) $q['room'] );
 	if ( ! $r ) return epe_room_err( 'Class not found.', 404 );
 	$g = epe_get_group( $r->group_id );
 	if ( '' !== (string) $q['g'] ) {
 		$x = epe_guest_get( $q['g'] );
-		if ( ! $x || (int) $x->group_id !== (int) $r->group_id || ( $x->room_id && (int) $x->room_id !== (int) $r->id ) ) return epe_room_err( 'This guest link is not active any more.' );
-		return array( $r, $g, 'guest', epe_guest_uid( $x ), $x );
+		if ( ! $x || (int) $x->group_id !== (int) $r->group_id ) return epe_room_err( 'This class link is not active any more. Please ask your teacher for the new link.' );
+		$seat = epe_guest_seat( $x, $q['d'], $join );
+		if ( is_wp_error( $seat ) ) return $seat;
+		return array( $r, $g, 'guest', epe_guest_uid( $seat ), $seat );
 	}
 	$role = epe_room_role( $g );
 	if ( ! $role ) return epe_room_err( 'You are not in this class.' );
@@ -195,7 +272,11 @@ function epe_room_rest_start( WP_REST_Request $q ) {
 	global $wpdb;
 	$g = epe_get_group( (int) $q['group'] );
 	if ( 'teacher' !== epe_room_role( $g ) ) return epe_room_err( 'Only the class teacher can start the class.' );
-	$r = epe_room_live( $g->id );
+	$r = epe_room_open( $g->id );
+	if ( $r && (int) $r->rec_seq > 0 ) { // a recording cannot go on after a reload: keep it and open a new class; the students follow by themselves
+		epe_room_close( $r->id );
+		$r = null;
+	}
 	if ( $r ) {
 		$wpdb->delete( epe_table( 'signals' ), array( 'room_id' => $r->id ) ); // the teacher reloaded: everyone connects again
 		$wpdb->update( epe_table( 'rooms' ), array( 'seen_at' => epe_now(), 'teacher_id' => get_current_user_id() ), array( 'id' => $r->id ) );
@@ -206,14 +287,14 @@ function epe_room_rest_start( WP_REST_Request $q ) {
 	}
 	// tell students who are already waiting
 	foreach ( epe_group_student_ids( $g->id ) as $sid ) epe_room_signal( $id, get_current_user_id(), $sid, 'hello', '' );
-	foreach ( (array) $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'room_guests' ) . " WHERE room_id = %d AND status = 'open'", $id ) ) as $gid ) epe_room_signal( $id, get_current_user_id(), EPE_GUEST_BASE + (int) $gid, 'hello', '' );
+	foreach ( (array) $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'room_guests' ) . " WHERE room_id = %d AND kind = 'seat' AND status = 'open'", $id ) ) as $gid ) epe_room_signal( $id, get_current_user_id(), EPE_GUEST_BASE + (int) $gid, 'hello', '' );
 	return array( 'room' => $id );
 }
 
 function epe_room_rest_state( WP_REST_Request $q ) {
 	if ( '' !== (string) $q['g'] ) {
 		$x = epe_guest_get( $q['g'] );
-		if ( ! $x ) return epe_room_err( 'This guest link is not active any more.' );
+		if ( ! $x ) return epe_room_err( 'This class link is not active any more. Please ask your teacher for the new link.' );
 		$g = epe_get_group( $x->group_id );
 	} else {
 		$g = epe_get_group( (int) $q['group'] );
@@ -226,14 +307,15 @@ function epe_room_rest_state( WP_REST_Request $q ) {
 /** A student comes in: attendance "present" for today (a teacher's own mark is kept), and the teacher is told. */
 function epe_room_rest_join( WP_REST_Request $q ) {
 	global $wpdb;
-	$c = epe_room_ctx( $q );
+	$c = epe_room_ctx( $q, true );
 	if ( is_wp_error( $c ) ) return $c;
 	list( $r, $g, $role, $uid, $x ) = $c;
-	if ( 'live' !== $r->status ) return epe_room_err( 'This class has ended.', 410 );
+	if ( 'live' !== $r->status ) $r = epe_room_live( $g->id ); // the teacher started again: come to the new class
+	if ( ! $r ) return epe_room_err( 'The class is not open now. Please wait for your teacher and try again.', 410 );
 	if ( 'guest' === $role ) {
 		$name = substr( trim( sanitize_text_field( (string) $q['name'] ) ), 0, 40 );
 		if ( '' === $name ) return epe_room_err( 'Please write your name.', 400 );
-		$wpdb->update( epe_table( 'room_guests' ), array( 'guest_name' => $name, 'room_id' => $r->id ), array( 'id' => $x->id ) );
+		$wpdb->update( epe_table( 'room_guests' ), array( 'guest_name' => $name, 'room_id' => $r->id, 'class_date' => epe_today() ), array( 'id' => $x->id ) );
 		epe_room_signal( $r->id, $uid, (int) $r->teacher_id, 'join', wp_json_encode( array( 'name' => $name . ' (Guest)' ) ) );
 	}
 	if ( 'student' === $role ) {
@@ -243,7 +325,7 @@ function epe_room_rest_join( WP_REST_Request $q ) {
 		}
 		epe_room_signal( $r->id, $uid, (int) $r->teacher_id, 'join', wp_json_encode( array( 'name' => epe_name( $uid ) ) ) );
 	}
-	return array( 'ok' => true, 'teacher' => (int) $r->teacher_id );
+	return array( 'ok' => true, 'me' => $uid, 'room' => (int) $r->id, 'teacher' => (int) $r->teacher_id );
 }
 
 function epe_room_signal( $room, $from, $to, $kind, $body ) {
@@ -258,10 +340,15 @@ function epe_room_rest_send( WP_REST_Request $q ) {
 	list( $r, $g, $role, $uid ) = $c;
 	if ( 'live' !== $r->status ) return epe_room_err( 'This class has ended.', 410 );
 	$kind = sanitize_key( (string) $q['kind'] );
-	if ( ! in_array( $kind, array( 'offer', 'answer', 'bye', 'hello' ), true ) ) return epe_room_err( 'Unknown message.', 400 );
+	if ( ! in_array( $kind, array( 'offer', 'answer', 'ice', 'bye', 'hello', 'kick' ), true ) ) return epe_room_err( 'Unknown message.', 400 );
 	$to = (int) $q['to'];
 	if ( 'teacher' !== $role && $to !== (int) $r->teacher_id ) return epe_room_err( 'Students talk to the teacher only.' );
 	if ( 'teacher' === $role && ! epe_room_may_reach( $r, $g, $to ) ) return epe_room_err( 'Not a student of this class.' );
+	if ( 'kick' === $kind ) { // a removed guest cannot come back today with the same device
+		global $wpdb;
+		if ( 'teacher' === $role && $to > EPE_GUEST_BASE ) $wpdb->update( epe_table( 'room_guests' ), array( 'status' => 'blocked', 'class_date' => epe_today() ), array( 'id' => $to - EPE_GUEST_BASE, 'group_id' => $g->id, 'kind' => 'seat' ) );
+		return array( 'ok' => true );
+	}
 	$body = (string) $q['body'];
 	if ( strlen( $body ) > 60000 ) return epe_room_err( 'Message too long.', 400 );
 	epe_room_signal( $r->id, $uid, $to, $kind, $body );
@@ -281,8 +368,13 @@ function epe_room_rest_poll( WP_REST_Request $q ) {
 		$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . epe_table( 'signals' ) . ' WHERE room_id = %d AND to_uid = %d AND id <= %d', $r->id, $uid, $last ) );
 	}
 	if ( 1 === wp_rand( 1, 200 ) ) $wpdb->query( $wpdb->prepare( 'DELETE FROM ' . epe_table( 'signals' ) . ' WHERE created_at < %s', gmdate( 'Y-m-d H:i:s', strtotime( epe_now() ) - 6 * HOUR_IN_SECONDS ) ) );
-	$live = 'live' === $r->status && ( 'teacher' === $role || strtotime( $r->seen_at ) >= strtotime( epe_now() ) - 120 );
-	return array( 'live' => $live, 'msgs' => array_map( function ( $m ) {
+	$live = 'live' === $r->status;
+	$room = (int) $r->id;
+	if ( ! $live && 'teacher' !== $role ) {
+		$now = epe_room_live( $g->id );
+		if ( $now ) { $live = true; $room = (int) $now->id; }
+	}
+	return array( 'live' => $live, 'room' => $room, 'away' => $live && 'teacher' !== $role && $room === (int) $r->id && epe_room_away( $r ), 'msgs' => array_map( function ( $m ) {
 		return array( 'id' => (int) $m->id, 'from' => (int) $m->from_uid, 'kind' => $m->kind, 'body' => $m->body );
 	}, (array) $rows ) );
 }
@@ -355,6 +447,7 @@ function epe_room_cleanup() {
 		}
 	}
 	$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . epe_table( 'signals' ) . ' WHERE created_at < %s', gmdate( 'Y-m-d H:i:s', strtotime( epe_now() ) - DAY_IN_SECONDS ) ) );
+	$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . epe_table( 'room_guests' ) . " WHERE kind = 'seat' AND class_date < %s", gmdate( 'Y-m-d', strtotime( epe_today() ) - 30 * DAY_IN_SECONDS ) ) );
 }
 
 epe_handler( 'epe_room_delete_rec', 'staff', function () {
@@ -373,7 +466,7 @@ epe_handler( 'epe_room_guest_new', 'staff', function () {
 	$d = epe_clean_date( epe_post( 'class_date' ) );
 	if ( ! $d ) $d = epe_today();
 	if ( $d < epe_today() || $d > gmdate( 'Y-m-d', strtotime( epe_today() ) + 30 * DAY_IN_SECONDS ) ) epe_fail( 'Choose a class date from today to 30 days ahead.' );
-	$open = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . epe_table( 'room_guests' ) . " WHERE group_id = %d AND status = 'open' AND class_date >= %s", $g->id, epe_today() ) );
+	$open = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . epe_table( 'room_guests' ) . " WHERE group_id = %d AND kind = 'day' AND status = 'open' AND class_date >= %s", $g->id, epe_today() ) );
 	if ( $open >= 10 ) epe_fail( 'This class already has 10 open guest links. Close some first.' );
 	$wpdb->insert( epe_table( 'room_guests' ), array( 'group_id' => $g->id, 'token' => wp_generate_password( 24, false ), 'label' => substr( epe_post_text( 'label' ), 0, 60 ), 'class_date' => $d, 'created_by' => get_current_user_id(), 'created_at' => epe_now() ) );
 	epe_done( 'Guest link made for ' . epe_fmt_date( $d ) . '. Copy it or send it on WhatsApp from the class card.' );
@@ -387,13 +480,29 @@ epe_handler( 'epe_room_guest_close', 'staff', function () {
 	epe_done( 'Guest link closed. It does not work any more.' );
 } );
 
+epe_handler( 'epe_room_link_new', 'staff', function () {
+	global $wpdb;
+	$g = epe_get_group( (int) epe_post( 'group_id' ) );
+	if ( ! $g || ! epe_teacher_owns_group( $g->id ) ) epe_fail( 'This is not your class.' );
+	$wpdb->update( epe_table( 'room_guests' ), array( 'status' => 'closed' ), array( 'group_id' => $g->id, 'kind' => 'class', 'status' => 'open' ) );
+	epe_class_link( $g );
+	epe_done( 'New class link made. The old link does not work any more. Please send the new link to the class.' );
+} );
+
 epe_handler( 'epe_room_settings', 'admin', function () {
+	delete_transient( 'epe_room_cf' );
+	$old = epe_room_settings();
+	$tok = trim( sanitize_text_field( epe_post( 'cf_token' ) ) );
+	$key = trim( sanitize_text_field( epe_post( 'cf_key' ) ) );
 	update_option( 'epe_room', array(
+		'cf_key'    => $key,
+		'cf_token'  => $key ? ( '' !== $tok ? $tok : $old['cf_token'] ) : '', // empty = keep the saved token
 		'keep_days' => max( 0, min( 365, (int) epe_post( 'keep_days' ) ) ),
 		'turn_url'  => sanitize_text_field( epe_post( 'turn_url' ) ),
 		'turn_user' => sanitize_text_field( epe_post( 'turn_user' ) ),
 		'turn_pass' => sanitize_text_field( epe_post( 'turn_pass' ) ),
 	) );
+	if ( epe_room_settings()['cf_key'] && ! epe_room_cf_ice( true ) ) epe_fail( 'Saved, but the relay is not working: ' . get_option( 'epe_room_cf_state' ) );
 	epe_done( 'Live class settings saved.' );
 } );
 
@@ -441,8 +550,17 @@ function epe_room_teacher_box( $g ) {
 /** Guest links for trial classes, on the teacher's class card. */
 function epe_room_guest_box( $g ) {
 	global $wpdb;
-	$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . epe_table( 'room_guests' ) . " WHERE group_id = %d AND status = 'open' AND class_date >= %s ORDER BY class_date, id", $g->id, epe_today() ) );
-	$h = '<p class="epe-muted">For a trial class: the guest opens the link, writes a name and joins without an account. The link works only on the class date and stops when that class ends. Guests cannot see recordings or the portal.</p>';
+	$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . epe_table( 'room_guests' ) . " WHERE group_id = %d AND kind = 'day' AND status = 'open' AND class_date >= %s ORDER BY class_date, id", $g->id, epe_today() ) );
+	$c   = epe_class_link( $g );
+	$cu  = epe_guest_url( $c );
+	$cm  = "Assalam o Alaikum! This is our Easy Peasy English class link. Please save it, it is the same link for every class:\n" . $cu . "\n\nAt class time open it in Google Chrome (Android or computer) or Safari (iPhone), write the child's name and allow the camera and microphone.";
+	$top = '<div class="epe-guest-link epe-class-link"><strong>Class Link (Same Link For Every Class)</strong>'
+		. '<p class="epe-muted">Send it once. All children of this class can join with it, together and in every class, without an account. Only make a new link if this one reaches someone who should not have it.</p>'
+		. '<input type="text" readonly value="' . esc_attr( $cu ) . '" onclick="this.select()" aria-label="Class link">'
+		. '<a class="epe-btn epe-btn-small epe-btn-wa" target="_blank" rel="noopener" href="' . esc_attr( epe_whatsapp_url( '', $cm ) ) . '">Send On WhatsApp</a> '
+		. '<button type="button" class="epe-btn epe-btn-small epe-btn-light epe-copy" data-copy="' . esc_attr( $cu ) . '">Copy Link</button> '
+		. epe_button_form( 'epe_room_link_new', array( 'group_id' => $g->id ), 'Make A New Link', 'The old class link will stop working for everyone. Continue?', 'epe-btn epe-btn-small epe-btn-light' ) . '</div>';
+	$h = '<p class="epe-muted">For a trial student: this link works only on the class date, the whole day. Guests cannot see recordings or the portal.</p>';
 	foreach ( $rows as $x ) {
 		$url = epe_guest_url( $x );
 		$msg = "Assalam o Alaikum! Here is the link for your Easy Peasy English trial class on " . epe_fmt_date( $x->class_date ) . ":\n" . $url . "\n\nPlease open it at class time in Google Chrome (Android or computer) or Safari (iPhone), and allow the camera and microphone.";
@@ -454,15 +572,16 @@ function epe_room_guest_box( $g ) {
 	$h .= epe_form( 'epe_room_guest_new', false, 'epe-inline-form' ) . '<input type="hidden" name="group_id" value="' . (int) $g->id . '">'
 		. '<label>Class date ' . epe_input( 'class_date', epe_today(), 'date' ) . '</label> '
 		. '<label>For (optional) ' . epe_input( 'label', '', 'text', 'maxlength="60" placeholder="e.g. Ali, trial"' ) . '</label> '
-		. '<button class="epe-btn epe-btn-small">Make Guest Link</button></form>';
-	return epe_details( 'Guest Links (Trial Class)' . ( $rows ? ' (' . count( $rows ) . ')' : '' ), $h, (bool) $rows );
+		. '<button class="epe-btn epe-btn-small">Make One-Day Link</button></form>';
+	return $top . epe_details( 'One-Day Links (Trial Class)' . ( $rows ? ' (' . count( $rows ) . ')' : '' ), $h, (bool) $rows );
 }
 
 /** The class room page for a guest (?epe_guest=<token> on the portal page, no login). */
 function epe_room_guest_page( $token ) {
 	$x = epe_guest_get( $token );
-	if ( ! $x ) return '<div class="epe-notice epe-notice-error">This class link is not active. It works only on the class date and stops when the class ends. Please contact Easy Peasy English on WhatsApp for a new link.</div>';
+	if ( ! $x ) return '<div class="epe-notice epe-notice-error">This class link is not active now. Please ask your teacher or Easy Peasy English on WhatsApp for the new link.</div>';
 	$g = epe_get_group( $x->group_id );
+	if ( is_user_logged_in() && epe_room_role( $g ) ) return epe_room_page( $g->id ); // a student or teacher of this class who is logged in: the normal class room, with attendance
 	wp_enqueue_style( 'epe-room', EPE_URL . 'assets/room.css', array(), EPE_VERSION );
 	wp_add_inline_style( 'epe-room', epe_portal_font_css() );
 	wp_enqueue_script( 'epe-room', EPE_URL . 'assets/room.js', array(), EPE_VERSION, true );
@@ -471,12 +590,12 @@ function epe_room_guest_page( $token ) {
 		'rest'        => esc_url_raw( rest_url( 'epe/v1/room/' ) ),
 		'nonce'       => '',
 		'guest'       => $x->token,
-		'guestName'   => $x->guest_name,
+		'guestName'   => '',
 		'group'       => (int) $g->id,
 		'room'        => $live ? (int) $live->id : 0,
 		'role'        => 'student',
-		'me'          => epe_guest_uid( $x ),
-		'myName'      => $x->guest_name,
+		'me'          => 0,
+		'myName'      => '',
 		'teacher'     => (int) ( $live ? $live->teacher_id : $g->teacher_id ),
 		'teacherName' => $g->teacher_id ? epe_name( $g->teacher_id ) : 'Teacher',
 		'students'    => new stdClass(),
@@ -484,7 +603,7 @@ function epe_room_guest_page( $token ) {
 		'portal'      => esc_url_raw( home_url( '/' ) ),
 		'meet'        => '',
 	) );
-	return '<div id="epe-room" class="epe-room" data-role="guest"><h2 class="epe-room-title">Easy Peasy English Trial Class</h2><div class="epe-room-body"><p class="epe-muted">Loading the class room...</p></div></div>';
+	return '<div id="epe-room" class="epe-room" data-role="guest"><h2 class="epe-room-title">' . ( 'class' === $x->kind ? 'Easy Peasy English Class' : 'Easy Peasy English Trial Class' ) . '</h2><div class="epe-room-body"><p class="epe-muted">Loading the class room...</p></div></div>';
 }
 
 /* A guest page is never cached (each link is private and stops working after the class). */
@@ -533,9 +652,12 @@ function epe_room_student_recordings( $sid ) {
 function epe_room_settings_card() {
 	$s = epe_room_settings();
 	$b = epe_form( 'epe_room_settings' )
-		. '<p>Live classes run in the portal for free: video goes straight between the browsers. Some mobile networks block a direct connection; a TURN relay fixes that. It is optional (leave empty), for example a free plan from a TURN provider.</p>'
+		. '<p>Live classes run in the portal for free: video goes straight between the browsers. Many mobile networks block a direct connection: then students see and hear nothing. The relay fixes that, so please set it up.</p>'
+		. '<p><strong>Relay: ' . ( $s['cf_key'] ? ( 'ok' === get_option( 'epe_room_cf_state' ) ? 'Connected' : 'Not working. ' . esc_html( (string) get_option( 'epe_room_cf_state' ) ) ) : ( $s['turn_url'] ? 'Own relay address is set' : 'Not set up yet' ) ) . '</strong></p>'
+		. '<label>Cloudflare TURN key ID' . epe_input( 'cf_key', $s['cf_key'], 'text', 'autocomplete="off"' ) . '</label>'
+		. '<label>Cloudflare TURN API token' . ( $s['cf_token'] ? ' (saved; leave empty to keep it)' : '' ) . epe_input( 'cf_token', '', 'password', 'autocomplete="new-password"' ) . '</label>'
 		. '<label>Keep recordings for (days, 0 = always)' . epe_input( 'keep_days', (string) $s['keep_days'], 'number', 'min="0" max="365"' ) . '</label>'
-		. '<label>TURN address(es), comma separated (optional)' . epe_input( 'turn_url', $s['turn_url'], 'text', 'placeholder="turn:relay.example.com:443?transport=tcp"' ) . '</label>'
+		. '<label>Other relay (TURN) address, only if you do not use Cloudflare' . epe_input( 'turn_url', $s['turn_url'], 'text', 'placeholder="turn:relay.example.com:443?transport=tcp"' ) . '</label>'
 		. '<label>TURN username' . epe_input( 'turn_user', $s['turn_user'] ) . '</label>'
 		. '<label>TURN password' . epe_input( 'turn_pass', $s['turn_pass'], 'password', 'autocomplete="new-password"' ) . '</label>'
 		. '<button class="epe-btn">Save</button></form>';

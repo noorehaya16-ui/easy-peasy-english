@@ -4,10 +4,17 @@
 	'use strict';
 	var C = window.EPE_ROOM, root = document.getElementById('epe-room');
 	if (!C || !root) return;
+	['room', 'group', 'me', 'teacher'].forEach(function (k) { C[k] = parseInt(C[k], 10) || 0; }); // WordPress sends numbers as text, and "0" would count as an open class
 	var body = root.querySelector('.epe-room-body');
 	var IS_T = C.role === 'teacher';
 	var IS_G = !!C.guest; // a guest from a trial-class link (no account)
-	function gq(path) { return IS_G ? path + (path.indexOf('?') < 0 ? '?' : '&') + 'g=' + encodeURIComponent(C.guest) : path; }
+	/* every phone or computer has its own seat, so many children can use the same class link together */
+	var DEV = (function () {
+		var k = 'epeSeat', d = ''; try { d = localStorage.getItem(k) || ''; } catch (e) {}
+		if (!/^[a-z0-9]{20,40}$/.test(d)) { d = ''; var a = new Uint8Array(24); crypto.getRandomValues(a); a.forEach(function (x) { d += (x % 36).toString(36); }); try { localStorage.setItem(k, d); } catch (e) {} }
+		return d;
+	})();
+	function gq(path) { return path + (path.indexOf('?') < 0 ? '?' : '&') + (IS_G ? 'g=' + encodeURIComponent(C.guest) + '&d=' + DEV + '&' : '') + '_=' + Date.now().toString(36); }
 	function hdr(h) { h = h || {}; if (C.nonce) h['X-WP-Nonce'] = C.nonce; return h; }
 
 	var I = {
@@ -38,14 +45,28 @@
 	function api(path, data, method) {
 		var o = { method: method || (data ? 'POST' : 'GET'), credentials: 'same-origin', headers: hdr() };
 		if (data) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(data); }
-		return fetch(C.rest + gq(path), o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.message || 'Network problem'); e.status = r.status; e.data = j.data; throw e; } return j; }); });
+		// a request that hangs (phone changes from Wi-Fi to mobile data) is dropped and tried again
+		var ab = window.AbortController ? new AbortController() : null, t = ab && setTimeout(function () { ab.abort(); }, 15000);
+		if (ab) o.signal = ab.signal; o.cache = 'no-store';
+		return fetch(C.rest + gq(path), o).then(function (r) { clearTimeout(t); return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.message || 'Network problem'); e.status = r.status; e.data = j.data; throw e; } return j; }); });
 	}
 	function waitIce(pc) {
 		return new Promise(function (res) {
 			if (pc.iceGatheringState === 'complete') return res();
-			var t = setTimeout(res, 3500);
+			var t = setTimeout(res, 1200); // the rest of the addresses follow in 'ice' messages
 			pc.addEventListener('icegatheringstatechange', function () { if (pc.iceGatheringState === 'complete') { clearTimeout(t); res(); } });
 		});
+	}
+	/* Addresses that are found later (a relay on a slow phone needs a few seconds) are sent after the offer / answer. */
+	function trickle(pc, to, pid) {
+		var x = { on: false, q: [], t: 0 };
+		function flush() { x.t = 0; if (!x.q.length || pc.signalingState === 'closed') return; send(to, 'ice', { pid: pid, c: x.q.splice(0) }).catch(function () {}); }
+		pc.addEventListener('icecandidate', function (e) { if (!e.candidate || !x.on) return; x.q.push(e.candidate.toJSON()); if (!x.t) x.t = setTimeout(flush, 400); });
+		return x;
+	}
+	function addIce(o, list) { // o = { pc, ready, ice }: addresses wait until the offer / answer is in place
+		(list || []).forEach(function (c) { o.ice.push(c); });
+		if (o.ready) o.ice.splice(0).forEach(function (c) { o.pc.addIceCandidate(c).catch(function () {}); });
 	}
 	function capBitrate(sender, bps) {
 		try { var p = sender.getParameters(); if (!p.encodings || !p.encodings.length) p.encodings = [{}]; p.encodings[0].maxBitrate = bps; sender.setParameters(p).catch(function () {}); } catch (e) {}
@@ -62,8 +83,22 @@
 		var a = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
 		return navigator.mediaDevices.getUserMedia({ audio: a, video: v }).catch(function () {
 			return navigator.mediaDevices.getUserMedia({ audio: a }); // no camera: voice only
+		}).catch(function (e) {
+			if (IS_T) throw e;
+			return navigator.mediaDevices.getUserMedia({ video: v }).catch(function () { return new MediaStream(); }); // a student can still watch and listen
 		}).then(function (s) {
-			local = s; micTrack = s.getAudioTracks()[0] || null; camTrack = s.getVideoTracks()[0] || null; return s;
+			local = s; micTrack = s.getAudioTracks()[0] || null; camTrack = s.getVideoTracks()[0] || null; watchMic(); return s;
+		});
+	}
+	/* The microphone can stop during the class (headphones pulled out, a phone call, another app took it): take it again. */
+	function watchMic() { if (micTrack) micTrack.onended = function () { if (!ended) setTimeout(function () { reMic().catch(function () { toast('Your microphone stopped. Tap the mic button to turn it on again.'); }); }, 800); }; }
+	function reMic() {
+		return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (s) {
+			var was = micTrack, on = was ? was.enabled : true;
+			micTrack = s.getAudioTracks()[0]; micTrack.enabled = on; if (was) { was.onended = null; was.stop(); local.removeTrack(was); } local.addTrack(micTrack); watchMic();
+			if (IS_T && T.ac) { if (T.micSrc) try { T.micSrc.disconnect(); } catch (e) {} T.micSrc = T.ac.createMediaStreamSource(new MediaStream([micTrack])); T.micSrc.connect(T.recDest); each(function (p) { T.micSrc.connect(p.dest); }); }
+			if (!IS_T && S.mic) S.mic.replaceTrack(micTrack).catch(function () {});
+			barState(); if (!IS_T) sState();
 		});
 	}
 
@@ -89,8 +124,9 @@
 		getMedia().then(function (s) {
 			$('.epe-room-preview video').srcObject = s; ptState();
 			if (!camTrack) $('.epe-room-nocam').hidden = false;
-			st.textContent = camTrack ? 'Camera and microphone are working.' : 'No camera found. You can still join with your voice.';
-			if (IS_T || roomId) go.disabled = false; else waitTeacher(go, st);
+			st.textContent = !micTrack ? 'The microphone is not allowed, so your teacher cannot hear you. You can still join, see and listen.' : camTrack ? 'Camera and microphone are working.' : 'No camera found. You can still join with your voice.';
+			st.classList.toggle('is-bad', !micTrack); var ready = st.textContent;
+			if (IS_T || roomId) go.disabled = false; else waitTeacher(go, st, micTrack ? '' : ready);
 		}).catch(function () { st.textContent = 'The browser did not allow the microphone. Please allow it (lock icon near the address bar) and reload the page.'; st.classList.add('is-bad'); });
 		go.addEventListener('click', function () {
 			if (gn) { var nm = gn.value.trim(); if (!nm) { st.textContent = 'Please write your name first.'; st.classList.add('is-bad'); gn.focus(); return; } C.myName = nm; try { localStorage.setItem('epeGuestName', nm); } catch (e) {} }
@@ -109,12 +145,12 @@
 		if (c && camTrack) { c.classList.toggle('is-off', !camTrack.enabled); c.innerHTML = (camTrack.enabled ? I.cam : I.camOff) + '<span>Camera</span>'; }
 	}
 	function meetBackup() { return C.meet ? '<p class="epe-room-backup">Problem with the class here? <a href="' + esc(C.meet) + '" target="_blank" rel="noopener">Join on Google Meet instead</a></p>' : ''; }
-	function waitTeacher(go, st) {
-		st.textContent = 'Waiting for your teacher to start the class...';
+	function waitTeacher(go, st, extra) {
+		st.textContent = 'Waiting for your teacher to start the class...' + (extra ? ' ' + extra : '');
 		var t = setInterval(function () {
 			api('state?group=' + C.group).then(function (j) {
 				if (j.room) { clearInterval(t); roomId = j.room; C.teacher = j.teacher; go.disabled = false; st.textContent = 'Your teacher is here. Tap "Join class".'; go.classList.add('epe-btn-live'); }
-			}).catch(function (e) { if (IS_G && e.status === 403) { clearInterval(t); st.textContent = 'This class link is not active any more.'; st.classList.add('is-bad'); } });
+			}).catch(function (e) { if (IS_G && e.status === 403) { clearInterval(t); st.textContent = e.message; st.classList.add('is-bad'); } });
 		}, 5000);
 	}
 
@@ -123,14 +159,25 @@
 		if (ended || polling) return; polling = true;
 		api('poll?room=' + roomId + '&after=' + after).then(function (j) {
 			polling = false;
+			if (!IS_T && j.live && j.room && j.room !== roomId) { roomId = j.room; after = 0; S.tries = 0; retryJoin(); return setTimeout(poll, 700); } // the teacher started again
 			(j.msgs || []).forEach(function (m) { after = Math.max(after, m.id); try { onSignal(m); } catch (e) { console.error(e); } });
 			if (!j.live && !IS_T) return classOver('The class has ended. Thank you!');
+			if (!IS_T) teacherAway(j.away && !(S.pc && S.pc.connectionState === 'connected'));
+			if (IS_T && !j.live) return lostRoom();
 			setTimeout(poll, pollWait);
 		}).catch(function (e) {
 			polling = false;
-			if (e.status === 403 || e.status === 404) return classOver(IS_G ? 'The class has ended. Thank you!' : 'You are not in this class any more.');
+			if (!IS_T && (e.status === 403 || e.status === 404)) return classOver(e.message || 'You are not in this class any more.');
 			setTimeout(poll, 4000);
 		});
+	}
+	/* Teacher: the class was closed while the internet was away for long. Open it again; the students come back by themselves. */
+	function lostRoom() {
+		api('start', { group: C.group }).then(function (j) {
+			roomId = j.room; after = 0; Object.keys(T.peers).forEach(function (k) { dropPeer(+k, false); });
+			if (T.rec) stopRecording().then(function () { T.recQ = []; T.recSeq = 0; T.recStart = 0; startRecording(); });
+			fast(); poll();
+		}).catch(function () { setTimeout(lostRoom, 5000); });
 	}
 	function send(to, kind, obj) { return api('send', { room: roomId, to: to, kind: kind, body: obj ? JSON.stringify(obj) : '' }); }
 	/* Ask the site often only while someone is connecting. A connected student asks rarely:
@@ -142,9 +189,12 @@
 	var T = { peers: {}, ac: null, micSrc: null, recDest: null, screen: null, screenAudio: null, screenSrc: null, spot: 0, rec: null, recQ: [], recSeq: 0, recSending: false, recStart: 0, pid: 0 };
 
 	function startTeacher() {
+		if (!T.ac) T.ac = new (window.AudioContext || window.webkitAudioContext)(); // made inside the tap, so the browser lets the sound run
+		T.ac.resume();
+		function wake() { if (!ended && T.ac.state !== 'running') T.ac.resume().catch(function () {}); }
+		T.ac.onstatechange = wake; document.addEventListener('click', wake); document.addEventListener('visibilitychange', wake);
 		return api('start', { group: C.group }).then(function (j) {
 			roomId = j.room; after = 0;
-			T.ac = new (window.AudioContext || window.webkitAudioContext)(); T.ac.resume();
 			T.micSrc = micTrack ? T.ac.createMediaStreamSource(new MediaStream([micTrack])) : null;
 			T.recDest = T.ac.createMediaStreamDestination();
 			if (T.micSrc) T.micSrc.connect(T.recDest);
@@ -172,6 +222,7 @@
 	function btn(k, icon, label) { return '<button type="button" class="epe-room-b" data-b="' + k + '">' + icon + '<span>' + label + '</span></button>'; }
 	function bar(fn) { $('.epe-room-bar').addEventListener('click', function (e) { var b = e.target.closest('[data-b]'); if (b) fn(b.getAttribute('data-b'), b); }); }
 	function onTeacherButton(k, b) {
+		if (k === 'mic' && (!micTrack || micTrack.readyState === 'ended')) return reMic().catch(function () { toast('Please allow the microphone (lock icon near the address bar).'); });
 		if (k === 'mic' && micTrack) { micTrack.enabled = !micTrack.enabled; b.classList.toggle('is-off', !micTrack.enabled); b.innerHTML = (micTrack.enabled ? I.mic : I.micOff) + '<span>Mic</span>'; }
 		if (k === 'cam' && camTrack) { camTrack.enabled = !camTrack.enabled; b.classList.toggle('is-off', !camTrack.enabled); b.innerHTML = (camTrack.enabled ? I.cam : I.camOff) + '<span>Camera</span>'; }
 		if (k === 'screen') T.screen ? stopScreen() : startScreen();
@@ -191,10 +242,15 @@
 		if (!T.spot && T.screen) return camTrack; // while sharing, the teacher's face goes in the small window
 		return null;
 	}
+	/* A shared screen gets more bandwidth so the text is sharp; the total stays within a normal home upload. */
+	function tune(p) {
+		var n = Math.max(1, Object.keys(T.peers).length);
+		capBitrate(p.s.main, T.screen ? Math.max(450000, Math.min(1500000, Math.round(5000000 / n))) : 350000); capBitrate(p.s.spot, 160000);
+	}
 	function refreshSends() {
 		each(function (p, uid) {
 			if (!p.s) return;
-			p.s.main.replaceTrack(mainTrack()).catch(function () {});
+			p.s.main.replaceTrack(mainTrack()).then(function () { tune(p); }).catch(function () {});
 			p.s.spot.replaceTrack(spotTrackFor(uid)).catch(function () {});
 			dcSend(p, { t: 'spot', share: !!T.screen, name: T.spot ? (T.peers[T.spot] ? T.peers[T.spot].name : '') : (T.screen ? C.myName : ''), me: T.spot === uid });
 		});
@@ -204,18 +260,21 @@
 		var b = m.body ? JSON.parse(m.body) : {};
 		if (IS_T) {
 			if (m.kind === 'join') { fast(); makePeer(m.from, b.name || C.students[m.from] || 'Student'); }
-			else if (m.kind === 'answer') { var p = T.peers[m.from]; if (p && b.pid === p.pid) p.pc.setRemoteDescription({ type: 'answer', sdp: b.sdp }).catch(function (e) { console.warn(e); }); }
+			else if (m.kind === 'answer') { var p = T.peers[m.from]; if (p && b.pid === p.pid) p.pc.setRemoteDescription({ type: 'answer', sdp: b.sdp }).then(function () { p.ready = true; addIce(p); }).catch(function (e) { console.warn(e); }); }
+			else if (m.kind === 'ice') { var q = T.peers[m.from]; if (q && b.pid === q.pid) addIce(q, b.c); }
 			else if (m.kind === 'bye') dropPeer(m.from, true);
 		} else {
 			if (m.kind === 'offer') { fast(); acceptOffer(b); }
-			else if (m.kind === 'hello') api('join', { room: roomId, name: C.myName }).catch(function () {}); // the teacher (re)started: say we are here
+			else if (m.kind === 'ice') { if (S.pid === b.pid) addIce(S.peer, b.c); }
+			else if (m.kind === 'hello' && Date.now() - S.joined > 3000) join().catch(function () {}); // the teacher (re)started: say we are here
 		}
 	}
 
 	function makePeer(uid, name) {
 		if (T.peers[uid]) dropPeer(uid, false);
 		var pc = new RTCPeerConnection({ iceServers: C.ice });
-		var p = { pc: pc, name: name, pid: ++T.pid, hand: false, mic: true, cam: true, video: null, src: null, dest: T.ac.createMediaStreamDestination() };
+		var p = { pc: pc, name: name, pid: ++T.pid, hand: false, mic: true, cam: true, video: null, src: null, dest: T.ac.createMediaStreamDestination(), ice: [], ready: false };
+		var ic = trickle(pc, uid, p.pid);
 		T.peers[uid] = p;
 		// what this student hears: teacher + every other student
 		if (T.micSrc) T.micSrc.connect(p.dest);
@@ -246,12 +305,12 @@
 			}
 		};
 		pc.onconnectionstatechange = function () {
-			var el = $('[data-u="' + uid + '"]'); if (el) el.setAttribute('data-state', pc.connectionState);
-			if (pc.connectionState === 'connected') { capBitrate(p.s.main, 350000); capBitrate(p.s.spot, 160000); toast(name + ' joined'); }
-			if (pc.connectionState === 'failed') { toast(name + ' could not connect'); setTimeout(function () { if (T.peers[uid] === p && pc.connectionState === 'failed') dropPeer(uid, false); }, 15000); }
+			var el = $('[data-u="' + uid + '"]'); if (el && T.peers[uid] === p) el.setAttribute('data-state', pc.connectionState);
+			if (pc.connectionState === 'connected') { each(tune); if (!p.seen) toast(name + ' joined'); p.seen = true; }
+			if (pc.connectionState === 'failed') { p.seen || toast(name + ' could not connect'); setTimeout(function () { if (T.peers[uid] === p && pc.connectionState === 'failed') dropPeer(uid, false); }, 15000); }
 		};
 		pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () { return waitIce(pc); }).then(function () {
-			return send(uid, 'offer', { sdp: pc.localDescription.sdp, pid: p.pid });
+			ic.on = true; return send(uid, 'offer', { sdp: pc.localDescription.sdp, pid: p.pid });
 		}).catch(function (e) { console.warn(e); });
 		updateWait();
 	}
@@ -259,6 +318,7 @@
 		var p = T.peers[uid]; if (!p) return;
 		try { p.pc.close(); } catch (e) {}
 		if (p.src) try { p.src.disconnect(); } catch (e) {}
+		[T.micSrc, T.screenSrc].concat(Object.keys(T.peers).map(function (k) { return T.peers[k].src; })).forEach(function (x) { if (x && x !== p.src) try { x.disconnect(p.dest); } catch (e) {} });
 		if (p.audioEl) p.audioEl.srcObject = null;
 		delete T.peers[uid];
 		var el = $('[data-u="' + uid + '"]'); if (el) el.remove();
@@ -269,7 +329,7 @@
 	}
 	function tile(uid) {
 		var p = T.peers[uid], old = $('[data-u="' + uid + '"]'); if (old) old.remove();
-		var el = document.createElement('div'); el.className = 'epe-room-tile'; el.setAttribute('data-u', uid);
+		var el = document.createElement('div'); el.className = 'epe-room-tile'; el.setAttribute('data-u', uid); el.setAttribute('data-state', p.pc.connectionState);
 		el.innerHTML = '<video playsinline autoplay muted></video><span class="epe-room-name">' + esc(p.name) + '</span><span class="epe-room-flags"></span>' +
 			'<div class="epe-room-tools"><button type="button" data-a="spot">' + I.board + 'On stage</button><button type="button" data-a="mute">' + I.micOff + 'Mute</button><button type="button" data-a="star">' + I.star + 'Star</button><button type="button" data-a="draw">' + I.pen + 'Let draw</button><button type="button" data-a="kick">' + I.out + 'Remove</button></div>';
 		el.addEventListener('click', function (e) {
@@ -277,7 +337,7 @@
 			if (b.getAttribute('data-a') === 'spot') { T.spot = T.spot === uid ? 0 : uid; root.querySelectorAll('.epe-room-tile').forEach(function (t) { t.classList.toggle('is-spot', +t.getAttribute('data-u') === T.spot); }); refreshSends(); }
 			else if (b.getAttribute('data-a') === 'star') { p.stars = (p.stars || 0) + 1; dcSend(p, { t: 'star', n: p.stars }); var sm = { t: 'chat', from: C.myName + ' (teacher)', text: p.name + ' got a star!' }; addChat(sm); each(function (o, id) { if (id !== uid) dcSend(o, sm); }); toast(p.name + ' got a star'); flags(uid); }
 			else if (b.getAttribute('data-a') === 'draw') { p.draw = !p.draw; dcSend(p, { t: 'drawok', on: p.draw }); b.lastChild.textContent = p.draw ? 'Stop draw' : 'Let draw'; flags(uid); if (p.draw && !B.open) setBoard(true); }
-			else if (b.getAttribute('data-a') === 'kick') { if (confirm('Remove ' + p.name + ' from the class?')) { dcSend(p, { t: 'kick' }); setTimeout(function () { dropPeer(uid, false); }, 800); } return; }
+			else if (b.getAttribute('data-a') === 'kick') { if (confirm('Remove ' + p.name + ' from the class?')) { dcSend(p, { t: 'kick' }); send(uid, 'kick').catch(function () {}); setTimeout(function () { dropPeer(uid, false); }, 800); } return; }
 			else { dcSend(p, { t: 'mute' }); }
 			if (p.hand) { p.hand = false; flags(uid); dcSend(p, { t: 'hand', up: false }); }
 		});
@@ -306,7 +366,7 @@
 
 	function startScreen() {
 		if (!navigator.mediaDevices.getDisplayMedia) return toast('Screen sharing needs Chrome on a computer.');
-		var opts = { video: { frameRate: { ideal: 10, max: 15 } }, audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, systemAudio: 'include' };
+		var opts = { video: { width: { max: 1600 }, height: { max: 900 }, frameRate: { ideal: 10, max: 15 } }, audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, systemAudio: 'include' };
 		navigator.mediaDevices.getDisplayMedia(opts).catch(function (e) {
 			if (e && e.name === 'NotAllowedError') throw e;
 			return navigator.mediaDevices.getDisplayMedia({ video: opts.video, audio: true }); // older browsers
@@ -434,18 +494,22 @@
 	}
 
 	/* ================= STUDENT ================= */
-	var S = { pc: null, dc: null, tries: 0, hand: false };
+	var S = { pc: null, dc: null, tries: 0, hand: false, joined: 0 };
+	function join() { S.joined = Date.now(); return api('join', { room: roomId, name: C.myName }).then(function (j) { if (j.room) { if (j.room !== roomId) after = 0; roomId = j.room; } if (j.teacher) C.teacher = j.teacher; if (j.me) C.me = j.me; return j; }); }
 	function startStudent() {
-		return api('join', { room: roomId, name: C.myName }).then(function (j) {
-			C.teacher = j.teacher;
+		S.audio = document.createElement('audio'); S.audio.autoplay = true; S.audio.setAttribute('playsinline', ''); document.body.appendChild(S.audio);
+		return join().then(function () {
 			studentUI();
 			fast(); poll();
-			S.timer = setTimeout(function () { if (!S.pc || S.pc.connectionState !== 'connected') retryJoin(); }, 25000);
+			S.timer = setTimeout(checkJoin, 20000);
+			window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+			window.addEventListener('online', function () { setTimeout(checkJoin, 1500); });
+			document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(checkJoin, 2500); });
 			window.addEventListener('pagehide', function () { if (!ended) navigator.sendBeacon && fetch(C.rest + gq('send'), { method: 'POST', keepalive: true, credentials: 'same-origin', headers: hdr({ 'Content-Type': 'application/json' }), body: JSON.stringify({ room: roomId, to: C.teacher, kind: 'bye', body: '' }) }); });
 		});
 	}
 	function studentUI() {
-		body.innerHTML = '<div class="epe-room-s"><div class="epe-room-main"><video playsinline autoplay></video><span class="epe-room-name epe-room-tname">Teacher</span><div class="epe-room-connect">Connecting to your teacher...</div>' +
+		body.innerHTML = '<div class="epe-room-s"><div class="epe-room-main"><video playsinline autoplay muted></video><span class="epe-room-name epe-room-tname">Teacher</span><div class="epe-room-connect">Connecting to your teacher...</div><button type="button" class="epe-room-hear" hidden>Tap To Hear Your Teacher</button>' +
 			'<div class="epe-room-spot" hidden><video playsinline autoplay muted></video><span class="epe-room-name"></span></div>' +
 			'<div class="epe-room-self"><video playsinline autoplay muted></video><span class="epe-room-name">You</span></div><div class="epe-room-onstage" hidden>You are on stage. Everyone can see you.</div><div class="epe-room-timer" hidden></div><div class="epe-room-qcard" hidden></div><div class="epe-room-mystars" hidden></div></div>' +
 			'<div class="epe-room-bar">' + btn('mic', I.mic, 'Mic') + btn('cam', I.cam, 'Camera') + btn('hand', I.hand, 'Raise hand') + btn('chat', I.chat, 'Chat') + btn('full', I.full, 'Full screen') +
@@ -458,9 +522,9 @@
 			this.querySelectorAll('[data-v]').forEach(function (x) { x.classList.toggle('is-mine', x === b); });
 			sd({ t: 'vote', id: S.poll, i: +b.getAttribute('data-v') }); $('.epe-room-qnote', this).textContent = 'Answer sent. You can change it.';
 		});
-		S.audio = new Audio(); S.audio.autoplay = true;
+		$('.epe-room-hear').addEventListener('click', hear);
 		bar(function (k, b) {
-			if (k === 'mic' && micTrack) setMic(!micTrack.enabled);
+			if (k === 'mic') { if (micTrack && micTrack.readyState !== 'ended') setMic(!micTrack.enabled); else reMic().catch(function () { toast('Please allow the microphone (lock icon near the address bar).'); }); }
 			if (k === 'cam' && camTrack) { camTrack.enabled = !camTrack.enabled; b.classList.toggle('is-off', !camTrack.enabled); b.innerHTML = (camTrack.enabled ? I.cam : I.camOff) + '<span>Camera</span>'; sState(); }
 			if (k === 'hand') { S.hand = !S.hand; b.classList.toggle('is-on', S.hand); sd({ t: 'hand', up: S.hand }); }
 			if (k === 'chat') toggleChat();
@@ -474,39 +538,51 @@
 	}
 	function sd(o) { if (S.dc && S.dc.readyState === 'open') S.dc.send(JSON.stringify(o)); }
 	function sState() { sd({ t: 'state', mic: !!(micTrack && micTrack.enabled), cam: !!(camTrack && camTrack.enabled) }); }
+	/* sound: some phones play it only after a tap */
+	function hear() { var b = $('.epe-room-hear'); S.audio.play().then(function () { if (b) b.hidden = true; }).catch(function (e) { if (b && e && e.name === 'NotAllowedError') b.hidden = false; }); }
+	function teacherAway(on) { var c = $('.epe-room-connect'); if (on && c) { c.hidden = false; c.textContent = 'Your teacher\'s internet is slow. Please wait, the class will come back by itself.'; } }
+	function checkJoin() {
+		if (ended || (S.pc && S.pc.connectionState === 'connected')) return;
+		if (Date.now() - S.joined > 6000) return retryJoin();
+		clearTimeout(S.timer); S.timer = setTimeout(checkJoin, 7000); // just asked: give it a moment
+	}
+	/* keeps trying until it works: nobody has to reload or ask for a new link */
 	function retryJoin() {
 		if (ended) return;
-		if (++S.tries > 3) { $('.epe-room-connect').innerHTML = 'Could not connect to the class. Try Wi-Fi instead of mobile data, or reload the page.' + meetBackup(); return; }
-		$('.epe-room-connect').textContent = 'Connecting again...'; $('.epe-room-connect').hidden = false;
-		api('join', { room: roomId, name: C.myName }).catch(function () {});
-		clearTimeout(S.timer); S.timer = setTimeout(function () { if (!S.pc || S.pc.connectionState !== 'connected') retryJoin(); }, 25000);
+		var c = $('.epe-room-connect'); c.hidden = false;
+		if (++S.tries > 3) c.innerHTML = '<span>Still trying to connect...<br>If you wait long, change from mobile data to Wi-Fi (or from Wi-Fi to mobile data).</span>' + meetBackup();
+		else c.textContent = 'Connecting again...';
+		fast(); join().catch(function () {});
+		clearTimeout(S.timer); S.timer = setTimeout(checkJoin, S.tries > 6 ? 40000 : 22000);
 	}
 	function acceptOffer(b) {
 		if (S.pc) try { S.pc.close(); } catch (e) {}
-		var pc = new RTCPeerConnection({ iceServers: C.ice }); S.pc = pc;
+		var pc = new RTCPeerConnection({ iceServers: C.ice }); S.pc = pc; S.pid = b.pid;
+		var me = S.peer = { pc: pc, ice: [], ready: false }, ic = trickle(pc, C.teacher, b.pid);
 		pc.ondatachannel = function (e) { S.dc = e.channel; S.dc.onopen = sState; S.dc.onmessage = function (m) { var d; try { d = JSON.parse(m.data); } catch (x) { return; } studentData(d); }; };
 		pc.ontrack = function (e) {
 			var ts = pc.getTransceivers(), vids = ts.filter(function (t) { return t.receiver.track && t.receiver.track.kind === 'video'; });
-			if (e.track.kind === 'audio') { S.audio.srcObject = new MediaStream([e.track]); S.audio.play().catch(function () { toast('Tap anywhere to hear the class'); document.addEventListener('click', function () { S.audio.play(); }, { once: true }); }); }
+			if (e.track.kind === 'audio') { S.audio.srcObject = new MediaStream([e.track]); hear(); }
 			else if (vids[0] && e.track === vids[0].receiver.track) $('.epe-room-main > video').srcObject = new MediaStream([e.track]);
 			else $('.epe-room-spot video').srcObject = new MediaStream([e.track]);
 		};
 		pc.onconnectionstatechange = function () {
-			var st = pc.connectionState, c = $('.epe-room-connect');
+			var st = pc.connectionState, c = $('.epe-room-connect'); if (pc !== S.pc || !c) return;
 			if (st === 'connected') { c.hidden = true; S.tries = 0; clearTimeout(S.timer); clearTimeout(fast.t); pollWait = baseWait(); }
-			if (st === 'disconnected') { c.hidden = false; c.textContent = 'Connection is weak. Trying to reconnect...'; }
+			if (st === 'disconnected') { c.hidden = false; c.textContent = 'Connection is weak. Trying to reconnect...'; setTimeout(function () { if (pc === S.pc && pc.connectionState === 'disconnected') retryJoin(); }, 7000); }
 			if (st === 'failed' && pc === S.pc) retryJoin();
 		};
 		pc.setRemoteDescription({ type: 'offer', sdp: b.sdp }).then(function () {
+			me.ready = true; addIce(me);
 			var ts = pc.getTransceivers(), v = 0;
 			ts.forEach(function (t) {
 				var kind = t.receiver.track && t.receiver.track.kind;
-				if (kind === 'audio') { t.direction = 'sendrecv'; if (micTrack) t.sender.replaceTrack(micTrack); }
+				if (kind === 'audio') { t.direction = 'sendrecv'; S.mic = t.sender; if (micTrack) t.sender.replaceTrack(micTrack); }
 				else if (kind === 'video') { if (v++ === 0) { t.direction = 'sendrecv'; if (camTrack) t.sender.replaceTrack(camTrack); } else t.direction = 'recvonly'; }
 			});
 			return pc.createAnswer();
 		}).then(function (a) { return pc.setLocalDescription(a); }).then(function () { return waitIce(pc); }).then(function () {
-			ts0(pc);
+			ts0(pc); ic.on = true;
 			return send(C.teacher, 'answer', { sdp: pc.localDescription.sdp, pid: b.pid });
 		}).catch(function (e) { console.warn(e); });
 	}
@@ -533,7 +609,8 @@
 		if (S.pc) try { S.pc.close(); } catch (e) {}
 		if (local) local.getTracks().forEach(function (t) { t.stop(); });
 		liveOff();
-		body.innerHTML = IS_G ? '<div class="epe-room-end"><h3>' + esc(msg) + '</h3><p>Thank you for joining Easy Peasy English. To join our classes, please contact us on WhatsApp.</p><a class="epe-btn" href="' + esc(C.portal) + '">Visit Our Website</a></div>'
+		if (S.audio) S.audio.srcObject = null;
+		body.innerHTML = IS_G ? '<div class="epe-room-end"><h3>' + esc(msg) + '</h3><p>Thank you for joining Easy Peasy English.</p><p><button type="button" class="epe-btn" onclick="location.reload()">Join Again</button></p><a class="epe-btn" href="' + esc(C.portal) + '">Visit Our Website</a></div>'
 			: '<div class="epe-room-end"><h3>' + esc(msg) + '</h3><p>If the class was recorded, you can watch it in your portal soon.</p><a class="epe-btn" href="' + esc(C.portal) + '">Back to my portal</a></div>';
 	}
 

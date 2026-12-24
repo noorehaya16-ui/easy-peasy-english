@@ -590,11 +590,11 @@
     "steps": [
      "Apni class ke neeche <b>Start class in the portal</b> dabayein.",
      "<b>Send reminder</b> se students ko WhatsApp par yaad dila saktay hain.",
-     "Trial class ke mehman ke liye <b>Guest Links</b> se link banayein.",
+     "<b>Class Link</b> ek hi dafa bhejein. Har class mein sab bachay isi link se aate hain.",
      "Google Meet wali class ke liye <b>Join class</b> dabayein."
     ],
-    "tip": "Class ke waqt se 5 minute pehle yeh page khol lein.",
-    "since": "",
+    "tip": "Trial student ke liye <b>One-Day Links</b> se sirf us din ka link banayein.",
+    "since": "1.15.0",
     "w": 560,
     "h": 1107
    },

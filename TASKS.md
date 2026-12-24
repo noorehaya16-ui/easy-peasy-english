@@ -4,6 +4,7 @@
 ### 22 Dec (Night): LMS 1.12.0
 - Assigned Work page, no-repeat protection, Mark Taught, Guides in the portal (`docs/portal-manual/build.py` then `node pdf.js` builds the PDFs and `assets/guide`). **Whenever a portal feature changes: update build.py, retake the picture, run both, raise the plugin version.** Owner removes guide parts herself (Admin → Guides).
 - Live 22 Dec: 3 upgraded lessons (400, 406, 156) and 11 games (1159-1169). Next: `tools/push-games-v13.py`, then lesson batches.
+- 24 Dec: LMS **1.15.0** (one permanent class link, reconnect, early-join bug, Cloudflare TURN relay settings): owner has to upload it, make a free Cloudflare TURN key and paste it in Groups > Live class settings, then test with a phone on mobile data.
 - 23 Dec: live and checked: LMS 1.14.0, Games 1.5.0, Mascot 0.3.1, course pages, guides and PDFs. WordPower 0.4.0 is live (clay theme and email confirmation checked). Small update 0.4.1 (edge spacing) is still to upload. Owner still has to test one sign up with a real email.
 - Live main menu changed 22 Dec: Blogs > English Blogs, Urdu Blogs; English Games > All English Games, Kids Games, Adults Games, Flashcards. Old copy: audits/backups/main-menu-22dec.json.
 

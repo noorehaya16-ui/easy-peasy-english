@@ -1,5 +1,12 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.15.0
+- **Class Link:** one link per class that never changes. All children can use it together and in every class. Each device has its own seat. "Make A New Link" stops the old one; a removed guest cannot come back that day with the same device.
+- **Class does not close when the internet drops:** it stays open for 15 minutes, and the teacher and students come back by themselves (also after the teacher reloads the page).
+- **Fixed:** a student who opened the class before the teacher got stuck on "Class not found".
+- **Relay for mobile data:** Live class settings has a place for a Cloudflare TURN key. Without a relay many mobile networks give no picture and no sound.
+- Sharper screen sharing, join without a microphone, "Tap To Hear Your Teacher" when a phone blocks the sound, microphone comes back after a call.
+
 ## 1.13.0
 - Registration form: the fee proof is optional, with two buttons: Photo / Screenshot and PDF File. The school sees "No Fee Proof Yet" when nothing was sent.
 
