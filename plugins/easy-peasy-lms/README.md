@@ -1,5 +1,12 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.17.0
+- **More button in the class:** reactions, Pick A Student, Show A Picture (on the board, also from a phone), Lock Microphones, Close Chat, change or turn around the camera, change the microphone. "Ask to speak" on every student.
+- **Class report** when the class ends: who came, for how long, stars, who was missing. Copy Report puts it on the clipboard. Pictures and the report are not saved on the website.
+- Green line around the student who is speaking, name card when a camera is off, class clock, small sounds for "joined", "raised a hand" and "your turn".
+- **Edit Recording:** silent parts (8 seconds or more) and internet breaks are cut by themselves after the class (can be switched off before the class). The teacher can cut more, bring parts back, find silent parts in older recordings, give the recording a name and hide it. The full recording always stays; students can only open the edited one. Recordings can now be moved forward and back.
+- **Fixed:** a phone's screen no longer goes dark in a class; the chat can be closed on a phone; the camera can be allowed later; the same person on two devices no longer cuts the class again and again; stars, drawing and stage stay after a break; a full board opens for a student who comes late; a page that was open for a day keeps working.
+
 ## 1.16.1
 - **Everybody sees everybody:** students and the school now see all children of the class in one picture with their names. While a screen is shared it is a small window; tap it to make it bigger.
 - Weak internet: short breaks heal by themselves and the picture stays. A weak line gets a smaller picture before it breaks, the voice goes first, and the teacher sees "Weak Internet" on that student.

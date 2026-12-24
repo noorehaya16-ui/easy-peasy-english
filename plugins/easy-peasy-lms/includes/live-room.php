@@ -22,7 +22,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'EPE_ROOM_DB', '3' );
+define( 'EPE_ROOM_DB', '4' );
 define( 'EPE_GUEST_BASE', 4000000000 ); // guest ids in signals: EPE_GUEST_BASE + guest link id
 
 add_action( 'init', function () {
@@ -42,6 +42,13 @@ add_action( 'init', function () {
 		rec_seq int(10) unsigned NOT NULL DEFAULT 0,
 		rec_bytes bigint(20) unsigned NOT NULL DEFAULT 0,
 		rec_secs int(10) unsigned NOT NULL DEFAULT 0,
+		rec_fix tinyint(1) unsigned NOT NULL DEFAULT 0,
+		rec_edit varchar(255) NOT NULL DEFAULT '',
+		rec_len int(10) unsigned NOT NULL DEFAULT 0,
+		rec_marks mediumtext NULL,
+		rec_cuts mediumtext NULL,
+		rec_title varchar(160) NOT NULL DEFAULT '',
+		rec_hide tinyint(1) unsigned NOT NULL DEFAULT 0,
 		PRIMARY KEY  (id),
 		KEY group_status (group_id,status)
 	) $c;" );
@@ -287,12 +294,22 @@ function epe_room_ctx( $q, $join = false ) {
 	return array( $r, $g, $role, get_current_user_id(), null );
 }
 
+/** The page that joined last holds the seat. The same person on a second device would otherwise cut the first one off again and again. */
+function epe_room_seat_key( $room, $uid ) { return 'epe_rc_' . (int) $room . '_' . (float) $uid; }
+function epe_room_seat_take( $room, $uid, $q ) { $c = substr( sanitize_key( (string) $q['cid'] ), 0, 30 ); if ( '' !== $c ) set_transient( epe_room_seat_key( $room, $uid ), $c, 6 * HOUR_IN_SECONDS ); }
+function epe_room_seat_other( $room, $uid, $q ) {
+	$c = substr( sanitize_key( (string) $q['cid'] ), 0, 30 );
+	$h = '' === $c ? false : get_transient( epe_room_seat_key( $room, $uid ) );
+	return $h && $h !== $c;
+}
+
 function epe_room_rest_start( WP_REST_Request $q ) {
 	global $wpdb;
 	$g = epe_get_group( (int) $q['group'] );
 	if ( 'teacher' !== epe_room_role( $g ) ) return epe_room_err( 'Only the class teacher can start the class.' );
 	$r = epe_room_live( $g->id );
 	if ( $r && (int) $r->teacher_id !== get_current_user_id() && ! $q['take'] ) return new WP_Error( 'epe_busy', epe_name( $r->teacher_id ) . ' is teaching this class now.', array( 'status' => 409, 'busy' => true ) );
+	if ( $r && $q['again'] && epe_room_seat_other( $r->id, get_current_user_id(), $q ) ) return new WP_Error( 'epe_busy', 'This class is open in another window or on another device.', array( 'status' => 409, 'busy' => true ) );
 	$r = epe_room_open( $g->id );
 	if ( $r && (int) $r->rec_seq > 0 ) { // a recording cannot go on after a reload: keep it and open a new class; the students follow by themselves
 		epe_room_close( $r->id );
@@ -306,6 +323,7 @@ function epe_room_rest_start( WP_REST_Request $q ) {
 		$wpdb->insert( epe_table( 'rooms' ), array( 'group_id' => $g->id, 'teacher_id' => get_current_user_id(), 'status' => 'live', 'started_at' => epe_now(), 'seen_at' => epe_now() ) );
 		$id = (int) $wpdb->insert_id;
 	}
+	epe_room_seat_take( $id, get_current_user_id(), $q );
 	// tell students who are already waiting
 	foreach ( epe_group_student_ids( $g->id ) as $sid ) epe_room_signal( $id, get_current_user_id(), $sid, 'hello', '' );
 	foreach ( (array) $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'room_guests' ) . " WHERE room_id = %d AND kind = 'seat' AND status = 'open'", $id ) ) as $gid ) epe_room_signal( $id, get_current_user_id(), EPE_GUEST_BASE + (int) $gid, 'hello', '' );
@@ -344,6 +362,7 @@ function epe_room_rest_join( WP_REST_Request $q ) {
 	list( $r, $g, $role, $uid, $x ) = $c;
 	if ( 'live' !== $r->status ) $r = epe_room_live( $g->id ); // the teacher started again: come to the new class
 	if ( ! $r ) return epe_room_err( 'The class is not open now. Please wait for your teacher and try again.', 410 );
+	if ( $q['again'] && epe_room_seat_other( $r->id, $uid, $q ) ) return new WP_Error( 'epe_else', 'You opened the class in another window or on another device.', array( 'status' => 409, 'elsewhere' => true ) );
 	if ( 'guest' === $role ) {
 		$name = substr( trim( sanitize_text_field( (string) $q['name'] ) ), 0, 40 );
 		if ( '' === $name ) return epe_room_err( 'Please write your name.', 400 );
@@ -358,6 +377,7 @@ function epe_room_rest_join( WP_REST_Request $q ) {
 		}
 		epe_room_signal( $r->id, $uid, (int) $r->teacher_id, 'join', wp_json_encode( array( 'name' => epe_name( $uid ), 'low' => (int) $q['low'] ) ) );
 	}
+	epe_room_seat_take( $r->id, $uid, $q );
 	return array( 'ok' => true, 'me' => $uid, 'room' => (int) $r->id, 'teacher' => (int) $r->teacher_id );
 }
 
@@ -394,6 +414,7 @@ function epe_room_rest_poll( WP_REST_Request $q ) {
 	$c = epe_room_ctx( $q );
 	if ( is_wp_error( $c ) ) return $c;
 	list( $r, $g, $role, $uid ) = $c;
+	if ( epe_room_seat_other( $r->id, $uid, $q ) && 'live' === $r->status ) return array( 'elsewhere' => true, 'live' => true, 'room' => (int) $r->id, 'msgs' => array() );
 	if ( 'teacher' === $role && 'live' === $r->status ) $wpdb->update( epe_table( 'rooms' ), array( 'seen_at' => epe_now() ), array( 'id' => $r->id ) );
 	$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, from_uid, kind, body FROM ' . epe_table( 'signals' ) . ' WHERE room_id = %d AND to_uid = %d AND id > %d ORDER BY id LIMIT 50', $r->id, $uid, (int) $q['after'] ) );
 	if ( $rows ) {
@@ -461,7 +482,10 @@ function epe_room_rest_rec( WP_REST_Request $q ) {
 function epe_room_rec_file( $id ) {
 	$r = epe_room_get( $id );
 	if ( ! $r || ! $r->rec_path || ! epe_room_can_watch( epe_get_group( $r->group_id ) ) ) return array( '', '' );
-	return array( $r->rec_path, 'class-' . substr( $r->started_at, 0, 10 ) . '.webm' );
+	$mine = epe_teacher_owns_group( $r->group_id );
+	if ( $r->rec_hide && ! $mine ) return array( '', '' );
+	$rel = $r->rec_edit && ! ( $mine && ! empty( $_GET['orig'] ) ) ? $r->rec_edit : $r->rec_path; // students get the edited version only
+	return array( $rel, 'class-' . substr( $r->started_at, 0, 10 ) . '.webm' );
 }
 
 /* ---------- old recordings are deleted ---------- */
@@ -474,12 +498,14 @@ function epe_room_cleanup() {
 	global $wpdb;
 	$days = (int) epe_room_settings()['keep_days'];
 	if ( $days > 0 ) {
-		$old = $wpdb->get_results( $wpdb->prepare( 'SELECT id, rec_path FROM ' . epe_table( 'rooms' ) . " WHERE rec_path <> '' AND started_at < %s", gmdate( 'Y-m-d H:i:s', strtotime( epe_now() ) - $days * DAY_IN_SECONDS ) ) );
+		$old = $wpdb->get_results( $wpdb->prepare( 'SELECT id, rec_path, rec_edit FROM ' . epe_table( 'rooms' ) . " WHERE rec_path <> '' AND started_at < %s", gmdate( 'Y-m-d H:i:s', strtotime( epe_now() ) - $days * DAY_IN_SECONDS ) ) );
 		foreach ( $old as $o ) {
 			epe_delete_private_file( $o->rec_path );
-			$wpdb->update( epe_table( 'rooms' ), array( 'rec_path' => '', 'rec_bytes' => 0 ), array( 'id' => $o->id ) );
+			if ( $o->rec_edit ) epe_delete_private_file( $o->rec_edit );
+			$wpdb->update( epe_table( 'rooms' ), array( 'rec_path' => '', 'rec_edit' => '', 'rec_bytes' => 0 ), array( 'id' => $o->id ) );
 		}
 	}
+	foreach ( (array) $wpdb->get_col( 'SELECT id FROM ' . epe_table( 'rooms' ) . " WHERE rec_path <> '' AND rec_fix = 0 AND status = 'ended' ORDER BY id DESC LIMIT 4" ) as $id ) epe_rec_prepare( epe_room_get( $id ) ); // older recordings: a few each night
 	$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . epe_table( 'signals' ) . ' WHERE created_at < %s', gmdate( 'Y-m-d H:i:s', strtotime( epe_now() ) - DAY_IN_SECONDS ) ) );
 	$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . epe_table( 'room_guests' ) . " WHERE kind = 'seat' AND class_date < %s", gmdate( 'Y-m-d', strtotime( epe_today() ) - 30 * DAY_IN_SECONDS ) ) );
 }
@@ -489,7 +515,8 @@ epe_handler( 'epe_room_delete_rec', 'staff', function () {
 	$r = epe_room_get( (int) epe_post( 'room' ) );
 	if ( ! $r || ! epe_teacher_owns_group( $r->group_id ) ) epe_fail( 'This is not your class.' );
 	if ( $r->rec_path && ! epe_trash_add( 'recording', 'Class recording: ' . epe_group_label( epe_get_group( $r->group_id ) ) . ' (' . mysql2date( 'j M Y', $r->started_at ) . ')', array(), array( $r->rec_path ), array( 'room' => (int) $r->id, 'bytes' => (int) $r->rec_bytes, 'name' => 'class-recording.' . pathinfo( $r->rec_path, PATHINFO_EXTENSION ) ) ) ) epe_fail( 'Could not move the recording to the Trash, so nothing was deleted.' );
-	$wpdb->update( epe_table( 'rooms' ), array( 'rec_path' => '', 'rec_bytes' => 0 ), array( 'id' => $r->id ) );
+	if ( $r->rec_edit ) epe_delete_private_file( $r->rec_edit ); // only the original goes to the trash; the edited copy can be made again
+	$wpdb->update( epe_table( 'rooms' ), array( 'rec_path' => '', 'rec_edit' => '', 'rec_cuts' => null, 'rec_len' => 0, 'rec_bytes' => 0 ), array( 'id' => $r->id ) );
 	epe_done( 'Recording deleted. ' . epe_trash_moved_note() );
 } );
 
@@ -566,6 +593,7 @@ function epe_room_page( $gid ) {
 		'takeUrl'  => $watch ? esc_url_raw( add_query_arg( 'take', 1, epe_room_url( $g->id ) ) ) : '',
 		'rest'     => esc_url_raw( rest_url( 'epe/v1/room/' ) ),
 		'nonce'    => wp_create_nonce( 'wp_rest' ),
+		'ajax'     => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
 		'group'    => (int) $g->id,
 		'room'     => $live ? (int) $live->id : 0,
 		'role'     => $watch ? 'student' : $role,
@@ -683,10 +711,12 @@ function epe_room_recordings_html( $g, $staff = false ) {
 	$days = (int) epe_room_settings()['keep_days'];
 	$h = '<div class="epe-recs"><p class="epe-part-title">' . epe_icon( 'video', 17 ) . ' Class recordings' . ( $days ? ' <small class="epe-muted">(kept for ' . $days . ' days)</small>' : '' ) . '</p>';
 	foreach ( $rows as $r ) {
-		$h .= '<details class="epe-rec"><summary><strong>' . esc_html( epe_fmt_date( $r->started_at ) ) . '</strong> &middot; ' . esc_html( mysql2date( 'g:i a', $r->started_at ) )
-			. ( $r->rec_secs ? ' &middot; ' . (int) round( $r->rec_secs / 60 ) . ' min' : '' ) . ' &middot; ' . esc_html( size_format( $r->rec_bytes ) ) . '</summary>'
-			. '<video controls preload="none" playsinline src="' . esc_url( epe_file_url( 'classrec', $r->id ) ) . '"></video>'
-			. ( $staff ? epe_button_form( 'epe_room_delete_rec', array( 'room' => $r->id ), 'Delete recording', 'Delete this recording?' ) : '' ) . '</details>';
+		if ( $r->rec_hide && ! $staff ) continue;
+		$secs = $r->rec_edit ? (int) $r->rec_len : (int) $r->rec_secs; $src = add_query_arg( 'v', substr( md5( $r->rec_edit . $r->rec_path ), 0, 8 ), epe_file_url( 'classrec', $r->id ) );
+		$h .= '<details class="epe-rec"><summary><strong>' . esc_html( $r->rec_title ? $r->rec_title : epe_fmt_date( $r->started_at ) ) . '</strong> &middot; ' . esc_html( ( $r->rec_title ? epe_fmt_date( $r->started_at ) . ', ' : '' ) . mysql2date( 'g:i a', $r->started_at ) )
+			. ( $secs ? ' &middot; ' . max( 1, (int) round( $secs / 60 ) ) . ' min' : '' ) . ( $staff ? ' &middot; ' . esc_html( size_format( $r->rec_bytes ) ) . ( $r->rec_edit ? ' &middot; Edited' : '' ) . ( $r->rec_hide ? ' &middot; Hidden From Students' : '' ) : '' ) . '</summary>'
+			. '<video controls preload="none" playsinline src="' . esc_url( $src ) . '"></video>'
+			. ( $staff ? '<p><a class="epe-btn epe-btn-small" href="' . esc_url( epe_rec_edit_url( $r->id ) ) . '">Edit Recording</a></p>' . epe_button_form( 'epe_room_delete_rec', array( 'room' => $r->id ), 'Delete recording', 'Delete this recording?' ) : '' ) . '</details>';
 	}
 	return $h . '</div>';
 }

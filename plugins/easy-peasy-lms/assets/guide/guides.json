@@ -594,7 +594,7 @@
      "Google Meet wali class ke liye <b>Join class</b> dabayein."
     ],
     "tip": "Trial student ke liye <b>One-Day Links</b> se sirf us din ka link banayein.",
-    "since": "1.16.1",
+    "since": "1.17.0",
     "w": 560,
     "h": 1107
    },
@@ -627,6 +627,36 @@
     "since": "",
     "w": 560,
     "h": 1341
+   },
+   {
+    "id": "t-more",
+    "title": "Class Ke Naye Buttons",
+    "sub": "Neeche wali line mein More dabayein.",
+    "steps": [
+     "<b>Pick A Student</b>: kisi ek bachay ki bari lagata hai.",
+     "<b>Show A Picture</b>: tasveer board par dikhayein. Phone se bhi chalta hai.",
+     "<b>Lock Microphones</b>: sab ke mic band. Ek se bulwana ho to us ki tasveer par <b>Ask to speak</b> dabayein.",
+     "Class ke baad <b>Copy Report</b>: kaun aya, kitni dair raha."
+    ],
+    "tip": "Class Link se aane wale bachon ki haaziri My Classes mein khud lagayein.",
+    "since": "1.17.0",
+    "w": 560,
+    "h": 786
+   },
+   {
+    "id": "t-recedit",
+    "title": "Recording Edit Karein",
+    "sub": "My Classes mein recording khol kar Edit Recording dabayein.",
+    "steps": [
+     "Khamoshi aur net rukne wale hisse class ke baad <b>khud kat jate hain</b>.",
+     "Aur kaatna ho to <b>Cut Starts Here</b>, phir aage ja kar <b>Cut Ends Here</b> dabayein.",
+     "Jo hissa wapas chahiye us ka <b>nishan hata dein</b>.",
+     "<b>Save Recording</b> dabayein. Students ko yahi nazar aaye gi."
+    ],
+    "tip": "Poori recording mehfooz rehti hai. Bring Back The Full Recording se wapas aa jati hai.",
+    "since": "1.17.0",
+    "w": 560,
+    "h": 1142
    },
    {
     "id": "t-att",
