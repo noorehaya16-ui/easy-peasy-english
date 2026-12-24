@@ -208,3 +208,14 @@ html.epe-room-open, html.epe-room-open body { overflow: hidden; }
 /* 1.16.0: the school watches a class: no own picture, no camera or hand button */
 .epe-room.is-watch .epe-room-self, .epe-room.is-watch [data-b="cam"], .epe-room.is-watch [data-b="hand"], .epe-room.is-watch [data-b="mic"] { display: none !important; }
 .epe-room-take { font-size: 14px; }
+
+/* 1.16.1: a short weak moment shows a small note and keeps the picture */
+.epe-room-connect.is-soft { inset: 10px auto auto 50%; transform: translateX(-50%); padding: 7px 14px; border-radius: 12px !important; font-size: 14px; background: rgba(31,21,52,.88); z-index: 5; white-space: nowrap; }
+.epe-room-flags b.is-weak { width: auto; padding: 3px 8px; font-size: 11px; background: #8a3b00; color: #fff; }
+
+/* 1.16.1: all students in one picture */
+.epe-room-spot.is-class { aspect-ratio: 1 / 1; cursor: pointer; }
+.epe-room.is-live .epe-room-main .epe-room-spot.is-class video { object-fit: contain; background: #1c1124; }
+.epe-room.is-live .epe-room-main .epe-room-spot.is-class .epe-room-name { display: none; }
+.epe-room.is-live .epe-room-main:not(.is-grid) .epe-room-spot.is-class { width: 24%; min-width: 150px; max-width: 300px; }
+.epe-room.is-live .epe-room-main:not(.is-grid) .epe-room-spot.is-class.is-big { width: min(72%, 460px); max-width: none; }

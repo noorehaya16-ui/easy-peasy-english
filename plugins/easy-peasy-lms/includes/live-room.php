@@ -348,15 +348,15 @@ function epe_room_rest_join( WP_REST_Request $q ) {
 		$name = substr( trim( sanitize_text_field( (string) $q['name'] ) ), 0, 40 );
 		if ( '' === $name ) return epe_room_err( 'Please write your name.', 400 );
 		$wpdb->update( epe_table( 'room_guests' ), array( 'guest_name' => $name, 'room_id' => $r->id, 'class_date' => epe_today() ), array( 'id' => $x->id ) );
-		epe_room_signal( $r->id, $uid, (int) $r->teacher_id, 'join', wp_json_encode( array( 'name' => $name . ' (Guest)' ) ) );
+		epe_room_signal( $r->id, $uid, (int) $r->teacher_id, 'join', wp_json_encode( array( 'name' => $name . ' (Guest)', 'low' => (int) $q['low'] ) ) );
 	}
-	if ( 'watch' === $role ) epe_room_signal( $r->id, $uid, (int) $r->teacher_id, 'join', wp_json_encode( array( 'name' => epe_name( $uid ) . ' (School)', 'watch' => true ) ) );
+	if ( 'watch' === $role ) epe_room_signal( $r->id, $uid, (int) $r->teacher_id, 'join', wp_json_encode( array( 'name' => epe_name( $uid ) . ' (School)', 'watch' => true, 'low' => (int) $q['low'] ) ) );
 	if ( 'student' === $role ) {
 		$have = epe_attendance_for( $g->id, epe_today() );
 		if ( ! isset( $have[ $uid ] ) ) {
 			$wpdb->replace( epe_table( 'attendance' ), array( 'group_id' => $g->id, 'student_id' => $uid, 'class_date' => epe_today(), 'status' => 'present', 'remark' => 'Joined the live class', 'marked_by' => 0, 'marked_at' => epe_now() ) );
 		}
-		epe_room_signal( $r->id, $uid, (int) $r->teacher_id, 'join', wp_json_encode( array( 'name' => epe_name( $uid ) ) ) );
+		epe_room_signal( $r->id, $uid, (int) $r->teacher_id, 'join', wp_json_encode( array( 'name' => epe_name( $uid ), 'low' => (int) $q['low'] ) ) );
 	}
 	return array( 'ok' => true, 'me' => $uid, 'room' => (int) $r->id, 'teacher' => (int) $r->teacher_id );
 }

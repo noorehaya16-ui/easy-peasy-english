@@ -1,5 +1,9 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.16.1
+- **Everybody sees everybody:** students and the school now see all children of the class in one picture with their names. While a screen is shared it is a small window; tap it to make it bigger.
+- Weak internet: short breaks heal by themselves and the picture stays. A weak line gets a smaller picture before it breaks, the voice goes first, and the teacher sees "Weak Internet" on that student.
+
 ## 1.16.0
 - **Watch The Live Class:** when a teacher is teaching, the admin's class card says "Live Now" and opens the class to watch and listen. The camera and microphone stay off and the teacher sees that the school joined.
 - The class cards change by themselves when a class starts or ends.

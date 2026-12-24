@@ -69,9 +69,16 @@
 		(list || []).forEach(function (c) { o.ice.push(c); });
 		if (o.ready) o.ice.splice(0).forEach(function (c) { o.pc.addIceCandidate(c).catch(function () {}); });
 	}
-	function capBitrate(sender, bps) {
-		try { var p = sender.getParameters(); if (!p.encodings || !p.encodings.length) p.encodings = [{}]; p.encodings[0].maxBitrate = bps; sender.setParameters(p).catch(function () {}); } catch (e) {}
+	/* limit a video: bits per second, how many times smaller, pictures per second */
+	function capBitrate(sender, bps, scale, fps) {
+		try {
+			var p = sender.getParameters(); if (!p.encodings || !p.encodings.length) return;
+			var e = p.encodings[0]; e.maxBitrate = bps; e.scaleResolutionDownBy = scale || 1; e.maxFramerate = fps || 20;
+			sender.setParameters(p).catch(function () {});
+		} catch (x) {}
 	}
+	/* the voice goes before the picture when the internet is weak */
+	function voiceFirst(pc) { pc.getSenders().forEach(function (s) { if (!s.track || s.track.kind !== 'audio') return; try { var p = s.getParameters(); if (p.encodings && p.encodings[0]) { p.encodings[0].priority = 'high'; p.encodings[0].networkPriority = 'high'; s.setParameters(p).catch(function () {}); } } catch (x) {} }); }
 	function toast(msg) {
 		var t = document.createElement('div'); t.className = 'epe-room-toast'; t.textContent = msg; root.appendChild(t);
 		setTimeout(function () { t.remove(); }, 4000);
@@ -217,7 +224,7 @@
 			if (T.micSrc) T.micSrc.connect(T.recDest);
 			teacherUI();
 			if ($('#epe-room-rec') ? $('#epe-room-rec').checked : T.wantRec) startRecording();
-			fast(); poll();
+			fast(); poll(); if (!T.lines) { T.lines = 1; setTimeout(watchLines, 5000); }
 			window.addEventListener('beforeunload', function (e) { if (!ended) { e.preventDefault(); e.returnValue = ''; } });
 		});
 	}
@@ -254,29 +261,82 @@
 	}
 	function each(fn) { Object.keys(T.peers).forEach(function (k) { fn(T.peers[k], +k); }); }
 	function mainTrack() { return T.screen || camTrack || null; }
+	/* The whole class in one picture. The teacher's browser puts all cameras together and sends every student this one
+	   small video, so everybody sees everybody without a separate video for each pair. */
+	function classKids() { return Object.keys(T.peers).filter(function (k) { return !T.peers[k].watch; }); }
+	function needGrid(uid) { var o = classKids().filter(function (k) { return +k !== uid; }).length; return T.screen ? o > 0 : o > 0 && !(T.peers[uid] && T.peers[uid].watch && !o); }
+	function gridTrack() {
+		if (T.grid) return T.grid.track;
+		var cv = document.createElement('canvas'); cv.width = cv.height = 480; var g = cv.getContext('2d');
+		function draw() {
+			var list = classKids().slice(0, 16).map(function (k) { var p = T.peers[k]; return { v: $('[data-u="' + k + '"] video'), name: p.name.replace(/ \(Guest\)$/, ''), on: p.cam }; });
+			if (T.screen) list.unshift({ v: T.grid && T.grid.me, name: C.myName, on: camTrack && camTrack.enabled });
+			var n = Math.max(1, list.length), c = Math.ceil(Math.sqrt(n)), w = 480 / c, y0 = (480 - Math.ceil(n / c) * w) / 2;
+			g.fillStyle = '#1c1124'; g.fillRect(0, 0, 480, 480);
+			list.forEach(function (it, i) {
+				var x = (i % c) * w + 2, y = y0 + Math.floor(i / c) * w + 2, z = w - 4;
+				g.save(); g.beginPath(); g.rect(x, y, z, z); g.clip();
+				if (it.on && it.v && it.v.readyState > 1 && it.v.videoWidth) { var f = Math.max(z / it.v.videoWidth, z / it.v.videoHeight), vw = it.v.videoWidth * f, vh = it.v.videoHeight * f; g.drawImage(it.v, x + (z - vw) / 2, y + (z - vh) / 2, vw, vh); }
+				else faceCard(g, x, y, z, z > 200 ? 200 : z, it.name);
+				var fs = Math.max(13, Math.min(20, w / 9)); g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(x, y + z - fs - 8, z, fs + 8); g.fillStyle = '#fff'; g.font = 'bold ' + fs + 'px sans-serif'; g.textBaseline = 'alphabetic'; g.textAlign = 'start'; g.fillText(it.name.slice(0, 18), x + 6, y + z - 7);
+				g.restore();
+			});
+		}
+		var me = document.createElement('video'); me.muted = true; me.playsInline = true; me.srcObject = local; me.play().catch(function () {});
+		var w = new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},110)'], { type: 'text/javascript' }))); w.onmessage = function () { if (ended) { w.terminate(); return; } draw(); };
+		T.grid = { me: me, worker: w, track: cv.captureStream(9).getVideoTracks()[0] }; draw();
+		return T.grid.track;
+	}
 	function spotTrackFor(uid) {
 		if (T.spot && T.spot !== uid && T.peers[T.spot] && T.peers[T.spot].video) return T.peers[T.spot].video;
-		if (!T.spot && T.screen) return camTrack; // while sharing, the teacher's face goes in the small window
-		return null;
+		if (T.spot === uid) return needGrid(uid) ? gridTrack() : null;
+		if (needGrid(uid)) return gridTrack();
+		return T.screen ? camTrack : null; // while sharing, the teacher's face goes in the small window
 	}
 	/* A shared screen gets more bandwidth so the text is sharp; the total stays within a normal home upload. */
 	function tune(p) {
-		var n = Math.max(1, Object.keys(T.peers).length);
-		capBitrate(p.s.main, T.screen ? Math.max(450000, Math.min(1500000, Math.round(5000000 / n))) : 350000); capBitrate(p.s.spot, 160000);
+		var n = Math.max(1, Object.keys(T.peers).length), low = Math.max(p.low, p.weak || 0);
+		if (T.screen) capBitrate(p.s.main, low ? (low > 1 ? 200000 : 350000) : Math.max(450000, Math.min(1500000, Math.round(5000000 / n))), low > 1 ? 1.5 : 1, low ? 4 : 15);
+		else capBitrate(p.s.main, low ? (low > 1 ? 80000 : 150000) : 350000, low ? 2 : 1, low ? 8 : 20);
+		capBitrate(p.s.spot, low ? 70000 : 240000, low ? 2 : 1, low ? 5 : 12);
+	}
+	/* Every 5 seconds: how good is the line to each student? A weak line gets a smaller picture before it breaks. */
+	function watchLines() {
+		if (ended) return;
+		var all = [], jobs = [];
+		each(function (p, uid) {
+			if (p.pc.connectionState !== 'connected') return;
+			jobs.push(p.pc.getStats().then(function (st) {
+				var loss = 0, rtt = 0;
+				st.forEach(function (x) { if (x.type === 'remote-inbound-rtp') loss = Math.max(loss, x.fractionLost || 0); if (x.type === 'candidate-pair' && x.nominated && x.currentRoundTripTime) rtt = Math.max(rtt, x.currentRoundTripTime); });
+				var bad = loss > 0.08 || rtt > 0.9, was = p.weak || 0;
+				p.bad = bad ? (p.bad || 0) + 1 : 0; p.good = bad ? 0 : (p.good || 0) + 1;
+				if (p.bad >= 2 && was < 2) { p.weak = was + 1; p.bad = 0; }
+				if (p.good >= 12 && was > 0) { p.weak = was - 1; p.good = 0; }
+				if (p.good >= 24 && p.low > 0) { p.low--; p.good = 0; tune(p); }
+				if ((p.weak || 0) !== was) { tune(p); flags(uid); }
+				all.push(p.weak || 0);
+			}).catch(function () {}));
+		});
+		Promise.all(jobs).then(function () {
+			if (all.length > 1 && all.every(function (w) { return w > 0; }) && Date.now() - (T.slowSaid || 0) > 120000) { T.slowSaid = Date.now(); toast('Your internet looks slow. Go closer to the Wi-Fi, or turn your camera off so the voice stays clear.'); }
+			setTimeout(watchLines, 5000);
+		});
 	}
 	function refreshSends() {
 		each(function (p, uid) {
 			if (!p.s) return;
 			p.s.main.replaceTrack(mainTrack()).then(function () { tune(p); }).catch(function () {});
 			p.s.spot.replaceTrack(spotTrackFor(uid)).catch(function () {});
-			dcSend(p, { t: 'spot', share: !!T.screen, name: T.spot ? (T.peers[T.spot] ? T.peers[T.spot].name : '') : (T.screen ? C.myName : ''), me: T.spot === uid });
+			var gr = !!T.grid && spotTrackFor(uid) === T.grid.track;
+			dcSend(p, { t: 'spot', share: !!T.screen, grid: gr, name: gr ? 'My Class' : T.spot && T.spot !== uid ? (T.peers[T.spot] ? T.peers[T.spot].name : '') : (T.screen ? C.myName : ''), me: T.spot === uid });
 		});
 	}
 
 	function onSignal(m) {
 		var b = m.body ? JSON.parse(m.body) : {};
 		if (IS_T) {
-			if (m.kind === 'join') { fast(); makePeer(m.from, b.name || C.students[m.from] || 'Student'); if (b.watch) { T.peers[m.from].watch = true; updateWait(); } }
+			if (m.kind === 'join') { fast(); makePeer(m.from, b.name || C.students[m.from] || 'Student', b.low); if (b.watch) { T.peers[m.from].watch = true; updateWait(); refreshSends(); } }
 			else if (m.kind === 'answer') { var p = T.peers[m.from]; if (p && b.pid === p.pid) p.pc.setRemoteDescription({ type: 'answer', sdp: b.sdp }).then(function () { p.ready = true; addIce(p); }).catch(function (e) { console.warn(e); }); }
 			else if (m.kind === 'ice') { var q = T.peers[m.from]; if (q && b.pid === q.pid) addIce(q, b.c); }
 			else if (m.kind === 'bye') dropPeer(m.from, true);
@@ -287,10 +347,10 @@
 		}
 	}
 
-	function makePeer(uid, name) {
+	function makePeer(uid, name, low) {
 		if (T.peers[uid]) dropPeer(uid, false);
 		var pc = new RTCPeerConnection({ iceServers: C.ice });
-		var p = { pc: pc, name: name, pid: ++T.pid, hand: false, mic: true, cam: true, video: null, src: null, dest: T.ac.createMediaStreamDestination(), ice: [], ready: false };
+		var p = { pc: pc, name: name, pid: ++T.pid, hand: false, mic: true, cam: true, video: null, src: null, dest: T.ac.createMediaStreamDestination(), ice: [], ready: false, low: Math.min(2, +low || 0) };
 		var ic = trickle(pc, uid, p.pid);
 		T.peers[uid] = p;
 		// what this student hears: teacher + every other student
@@ -304,7 +364,7 @@
 		};
 		p.dc = pc.createDataChannel('ctl');
 		p.dc.onopen = function () {
-			refreshSends(); dcSend(p, { t: 'hi', teacher: C.myName }); sendHistory(p);
+			refreshSends(); setTimeout(refreshSends, 1500); dcSend(p, { t: 'hi', teacher: C.myName }); sendHistory(p);
 			dcSend(p, { t: 'bsync', open: B.open, mode: B.mode, items: B.items.slice(-400) });
 			if (timerLeft()) dcSend(p, { t: 'timer', s: timerLeft() });
 			if (Q) dcSend(p, { t: 'poll', id: Q.id, q: Q.q, o: Q.o });
@@ -323,7 +383,7 @@
 		};
 		pc.onconnectionstatechange = function () {
 			var el = $('[data-u="' + uid + '"]'); if (el && T.peers[uid] === p) el.setAttribute('data-state', pc.connectionState);
-			if (pc.connectionState === 'connected') { each(tune); if (!p.seen) toast(name + ' joined'); p.seen = true; }
+			if (pc.connectionState === 'connected') { each(tune); voiceFirst(pc); if (!p.seen) toast(name + ' joined'); p.seen = true; }
 			if (pc.connectionState === 'failed') { p.seen || toast(name + ' could not connect'); setTimeout(function () { if (T.peers[uid] === p && pc.connectionState === 'failed') dropPeer(uid, false); }, 15000); }
 		};
 		pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () { return waitIce(pc); }).then(function () {
@@ -339,7 +399,8 @@
 		if (p.audioEl) p.audioEl.srcObject = null;
 		delete T.peers[uid];
 		var el = $('[data-u="' + uid + '"]'); if (el) el.remove();
-		if (T.spot === uid) { T.spot = 0; refreshSends(); }
+		if (T.spot === uid) T.spot = 0;
+		refreshSends();
 		layout();
 		if (left) toast(p.name + ' left');
 		updateWait();
@@ -363,7 +424,7 @@
 	function flags(uid) {
 		var p = T.peers[uid], el = $('[data-u="' + uid + '"]'); if (!el || !p) return;
 		el.classList.toggle('has-hand', p.hand);
-		$('.epe-room-flags', el).innerHTML = (p.hand ? '<b class="is-hand">' + I.hand + '</b>' : '') + (!p.mic ? '<b>' + I.micOff + '</b>' : '') + (p.draw ? '<b>' + I.pen + '</b>' : '') + (p.stars ? '<b class="is-star">' + I.star + p.stars + '</b>' : '');
+		$('.epe-room-flags', el).innerHTML = (p.hand ? '<b class="is-hand">' + I.hand + '</b>' : '') + (p.weak || p.low ? '<b class="is-weak">Weak Internet</b>' : '') + (!p.mic ? '<b>' + I.micOff + '</b>' : '') + (p.draw ? '<b>' + I.pen + '</b>' : '') + (p.stars ? '<b class="is-star">' + I.star + p.stars + '</b>' : '');
 	}
 	function updateWait() {
 		var w = $('.epe-room-wait'); if (!w) return;
@@ -512,7 +573,7 @@
 
 	/* ================= STUDENT ================= */
 	var S = { pc: null, dc: null, tries: 0, hand: false, joined: 0 };
-	function join() { S.joined = Date.now(); return api('join', { room: roomId, name: C.myName }).then(function (j) { if (j.room) { if (j.room !== roomId) after = 0; roomId = j.room; } if (j.teacher) C.teacher = j.teacher; if (j.me) C.me = j.me; return j; }); }
+	function join() { S.joined = Date.now(); return api('join', { room: roomId, name: C.myName, low: S.low || 0 }).then(function (j) { if (j.room) { if (j.room !== roomId) after = 0; roomId = j.room; } if (j.teacher) C.teacher = j.teacher; if (j.me) C.me = j.me; return j; }); }
 	function startStudent() {
 		S.audio = document.createElement('audio'); S.audio.autoplay = true; S.audio.setAttribute('playsinline', ''); document.body.appendChild(S.audio);
 		return join().then(function () {
@@ -540,6 +601,7 @@
 			sd({ t: 'vote', id: S.poll, i: +b.getAttribute('data-v') }); $('.epe-room-qnote', this).textContent = 'Answer sent. You can change it.';
 		});
 		$('.epe-room-hear').addEventListener('click', hear);
+		$('.epe-room-spot').addEventListener('click', function () { this.classList.toggle('is-big'); }); // tap the small class picture to make it bigger
 		bar(function (k, b) {
 			if (k === 'mic') { if (micTrack && micTrack.readyState !== 'ended') setMic(!micTrack.enabled); else reMic().catch(function () { toast('Please allow the microphone (lock icon near the address bar).'); }); }
 			if (k === 'cam' && camTrack) { camTrack.enabled = !camTrack.enabled; b.classList.toggle('is-off', !camTrack.enabled); b.innerHTML = (camTrack.enabled ? I.cam : I.camOff) + '<span>Camera</span>'; sState(); }
@@ -557,16 +619,18 @@
 	function sState() { sd({ t: 'state', mic: !!(micTrack && micTrack.enabled), cam: !!(camTrack && camTrack.enabled) }); }
 	/* sound: some phones play it only after a tap */
 	function hear() { var b = $('.epe-room-hear'); S.audio.play().then(function () { if (b) b.hidden = true; }).catch(function (e) { if (b && e && e.name === 'NotAllowedError') b.hidden = false; }); }
-	function teacherAway(on) { var c = $('.epe-room-connect'); if (on && c) { c.hidden = false; c.textContent = 'Your teacher\'s internet is slow. Please wait, the class will come back by itself.'; } }
+	function teacherAway(on) { var c = $('.epe-room-connect'); if (on && c) { c.classList.remove('is-soft'); c.hidden = false; c.textContent = 'Your teacher\'s internet is slow. Please wait, the class will come back by itself.'; } }
 	function checkJoin() {
 		if (ended || (S.pc && S.pc.connectionState === 'connected')) return;
 		if (Date.now() - S.joined > 6000) return retryJoin();
 		clearTimeout(S.timer); S.timer = setTimeout(checkJoin, 7000); // just asked: give it a moment
 	}
+	/* the line broke during the class: come back with a smaller picture, so it holds */
+	function lineBroke() { if (S.was) { S.low = Math.min(2, (S.low || 0) + 1); S.was = false; } retryJoin(); }
 	/* keeps trying until it works: nobody has to reload or ask for a new link */
 	function retryJoin() {
 		if (ended) return;
-		var c = $('.epe-room-connect'); c.hidden = false;
+		var c = $('.epe-room-connect'); c.hidden = false; c.classList.remove('is-soft');
 		if (++S.tries > 3) c.innerHTML = '<span>Still trying to connect...<br>If you wait long, change from mobile data to Wi-Fi (or from Wi-Fi to mobile data).</span>' + meetBackup();
 		else c.textContent = 'Connecting again...';
 		fast(); join().catch(function () {});
@@ -585,9 +649,10 @@
 		};
 		pc.onconnectionstatechange = function () {
 			var st = pc.connectionState, c = $('.epe-room-connect'); if (pc !== S.pc || !c) return;
-			if (st === 'connected') { c.hidden = true; S.tries = 0; clearTimeout(S.timer); clearTimeout(fast.t); pollWait = baseWait(); }
-			if (st === 'disconnected') { c.hidden = false; c.textContent = 'Connection is weak. Trying to reconnect...'; setTimeout(function () { if (pc === S.pc && pc.connectionState === 'disconnected') retryJoin(); }, 7000); }
-			if (st === 'failed' && pc === S.pc) retryJoin();
+			if (st === 'connected') { S.was = true; ts0(pc); voiceFirst(pc); c.classList.remove('is-soft'); c.hidden = true; S.tries = 0; clearTimeout(S.timer); clearTimeout(fast.t); pollWait = baseWait(); }
+			// short breaks heal by themselves: keep the picture, show a small note, and only connect again after 14 seconds
+			if (st === 'disconnected') { c.classList.add('is-soft'); c.hidden = false; c.textContent = 'Weak internet. Please wait...'; setTimeout(function () { if (pc === S.pc && pc.connectionState === 'disconnected') lineBroke(); }, 14000); }
+			if (st === 'failed') lineBroke();
 		};
 		pc.setRemoteDescription({ type: 'offer', sdp: b.sdp }).then(function () {
 			me.ready = true; addIce(me);
@@ -603,13 +668,13 @@
 			return send(C.teacher, 'answer', { sdp: pc.localDescription.sdp, pid: b.pid });
 		}).catch(function (e) { console.warn(e); });
 	}
-	function ts0(pc) { pc.getSenders().forEach(function (s) { if (s.track && s.track.kind === 'video') capBitrate(s, 220000); }); }
+	function ts0(pc) { pc.getSenders().forEach(function (s) { if (s.track && s.track.kind === 'video') capBitrate(s, S.low ? 90000 : 220000, S.low ? 2 : 1, S.low ? 7 : 15); }); }
 	function studentData(d) {
 		if (d.t === 'chat') addChat(d);
 		if (d.t === 'mute') { setMic(false); toast('Your teacher muted everyone. Tap the mic to speak.'); }
 		if (d.t === 'hand' && !d.up) { S.hand = false; $('[data-b="hand"]').classList.remove('is-on'); }
 		if (d.t === 'spot') {
-			var box = $('.epe-room-spot'); box.hidden = !d.name || d.me; $('.epe-room-name', box).textContent = d.name || '';
+			var box = $('.epe-room-spot'); box.hidden = !d.name; box.classList.toggle('is-class', !!d.grid); $('.epe-room-name', box).textContent = d.name || '';
 			$('.epe-room-onstage').hidden = !d.me;
 			S.share = !!d.share; layout();
 		}
