@@ -1,5 +1,14 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.18.0
+- **Highlighter button** in the class: marks directly on the shared screen, no white board needed. If nothing is shared yet it asks for the screen first.
+- **Screen And Board:** the white board opens next to the shared screen (above and below on a phone). Marks on the screen and on the board stay apart. Buttons: Screen, Screen And Board, Board.
+- **All children on the side:** while the teacher shares or writes, the squares get smaller so everybody is visible without scrolling. Tap a child for the buttons.
+- **Raised hands like in a meeting:** the children with a raised hand come first, with a number in the order they raised it. The orange button shows the names; the list has Ask To Speak, Lower Hand and Lower All Hands. Everybody sees the raised hands in the class picture.
+- **Raise Hand / Lower Hand:** the student's button changes to Lower Hand, and the own picture shows the number in the line.
+- **React button** for students and the teacher: Good, Love It, Well Done, Funny, Great, Yes, No, Help Me. The row stays open.
+- Lighter video for classes with more than 3 children, so an ordinary laptop can do it.
+
 ## 1.17.0
 - **More button in the class:** reactions, Pick A Student, Show A Picture (on the board, also from a phone), Lock Microphones, Close Chat, change or turn around the camera, change the microphone. "Ask to speak" on every student.
 - **Class report** when the class ends: who came, for how long, stars, who was missing. Copy Report puts it on the clipboard. Pictures and the report are not saved on the website.
