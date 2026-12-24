@@ -49,6 +49,8 @@ Last updated: 23 December 2026. Claude updates this file after every piece of wo
 - [x] 22 Dec: Mascot **v0.3.1**: Take a Tour par Pre A1, A1, A2 ke "View Course" naye pages kholte hain
 - [x] 22 Dec: "online or in-person" teeno PDFs mein "live and online" kiya (classes sirf online hain)
 - [x] 23 Dec: LMS 1.14.0 aur Mascot 0.3.1 live, Claude ne live check kiya (teeno pages, Peasy tour, tap, game ki awaz, Take a Tour links): sab theek
+- [x] 24 Dec: main menu > Courses mein Pre A1, A1, A2 course pages lagaye (items 4309, 4310, 4311; purani copy: audits/backups/main-menu-24dec.json)
+- [ ] Owner: menu ke purane "Kids English Course Level 1" aur "Level 2" hatane hain ya nahi
 - [ ] 11 January ke baad: owner script manzoor karein, phir Monika ki awaz mein lines banani hain (content/course-page/voice/<pre|a1|a2>/<line id>.mp3, phir build.py aur build.py plugin). Jo lines teeno pages mein same hain wo ek hi dafa banayen, phir copy; is tarah free 10,000 credits mein aa sakta hai (pehle estimate_only)
 
 ## LMS Lessons (Owner Ki Nayi Request, 20 Dec)
