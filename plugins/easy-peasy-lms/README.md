@@ -1,5 +1,8 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.15.1
+- Relay settings are simpler: write the address as the relay company gives it, then tap Test Relay.
+
 ## 1.15.0
 - **Class Link:** one link per class that never changes. All children can use it together and in every class. Each device has its own seat. "Make A New Link" stops the old one; a removed guest cannot come back that day with the same device.
 - **Class does not close when the internet drops:** it stays open for 15 minutes, and the teacher and students come back by themselves (also after the teacher reloads the page).

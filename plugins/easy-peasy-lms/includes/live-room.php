@@ -92,9 +92,25 @@ function epe_room_settings() {
 function epe_room_ice() {
 	$s   = epe_room_settings();
 	$ice = array( array( 'urls' => array( 'stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478' ) ) );
-	if ( $s['turn_url'] ) $ice[] = array( 'urls' => array_map( 'trim', explode( ',', $s['turn_url'] ) ), 'username' => $s['turn_user'], 'credential' => $s['turn_pass'] );
+	$own = epe_room_turn_urls( $s['turn_url'] );
+	if ( $own && $s['turn_user'] && $s['turn_pass'] ) $ice[] = array( 'urls' => $own, 'username' => $s['turn_user'], 'credential' => $s['turn_pass'] );
 	foreach ( epe_room_cf_ice() as $x ) $ice[] = $x;
 	return $ice;
+}
+
+/** Relay addresses as the browser needs them. "relay.example.com:3478" is enough; anything wrong is left out, because one bad address stops the whole class. */
+function epe_room_turn_urls( $text ) {
+	$out = array();
+	foreach ( preg_split( '/[\s,]+/', (string) $text, -1, PREG_SPLIT_NO_EMPTY ) as $u ) {
+		$u = preg_replace( '#^(https?|stuns?)://|^stuns?:#i', '', $u );
+		if ( ! preg_match( '/^(turns?):/i', $u ) ) $u = 'turn:' . $u;
+		if ( ! preg_match( '/^(turns?):(?:\/\/)?([a-z0-9.-]+)(:\d{1,5})?(\?transport=(?:udp|tcp))?$/i', $u, $m ) ) continue;
+		$base = strtolower( $m[1] ) . ':' . $m[2] . ( $m[3] ?? '' );
+		if ( ! empty( $m[4] ) ) $out[] = $base . strtolower( $m[4] );
+		elseif ( 'turns' === strtolower( $m[1] ) ) $out[] = $base . '?transport=tcp';
+		else { $out[] = $base . '?transport=udp'; $out[] = $base . '?transport=tcp'; }
+	}
+	return array_values( array_unique( $out ) );
 }
 
 /** Relay servers with a 24-hour password from Cloudflare (kept for 6 hours, so a password always outlives the class). */
@@ -502,6 +518,8 @@ epe_handler( 'epe_room_settings', 'admin', function () {
 		'turn_user' => sanitize_text_field( epe_post( 'turn_user' ) ),
 		'turn_pass' => sanitize_text_field( epe_post( 'turn_pass' ) ),
 	) );
+	$now = epe_room_settings();
+	if ( $now['turn_url'] && ( ! epe_room_turn_urls( $now['turn_url'] ) || ! $now['turn_user'] || ! $now['turn_pass'] ) ) epe_fail( 'Saved, but the relay is not complete. Please check the relay address, username and password.' );
 	if ( epe_room_settings()['cf_key'] && ! epe_room_cf_ice( true ) ) epe_fail( 'Saved, but the relay is not working: ' . get_option( 'epe_room_cf_state' ) );
 	epe_done( 'Live class settings saved.' );
 } );
@@ -653,13 +671,15 @@ function epe_room_settings_card() {
 	$s = epe_room_settings();
 	$b = epe_form( 'epe_room_settings' )
 		. '<p>Live classes run in the portal for free: video goes straight between the browsers. Many mobile networks block a direct connection: then students see and hear nothing. The relay fixes that, so please set it up.</p>'
-		. '<p><strong>Relay: ' . ( $s['cf_key'] ? ( 'ok' === get_option( 'epe_room_cf_state' ) ? 'Connected' : 'Not working. ' . esc_html( (string) get_option( 'epe_room_cf_state' ) ) ) : ( $s['turn_url'] ? 'Own relay address is set' : 'Not set up yet' ) ) . '</strong></p>'
-		. '<label>Cloudflare TURN key ID' . epe_input( 'cf_key', $s['cf_key'], 'text', 'autocomplete="off"' ) . '</label>'
-		. '<label>Cloudflare TURN API token' . ( $s['cf_token'] ? ' (saved; leave empty to keep it)' : '' ) . epe_input( 'cf_token', '', 'password', 'autocomplete="new-password"' ) . '</label>'
+		. '<p><strong>Relay: ' . ( $s['cf_key'] ? ( 'ok' === get_option( 'epe_room_cf_state' ) ? 'Connected' : 'Not working. ' . esc_html( (string) get_option( 'epe_room_cf_state' ) ) ) : ( $s['turn_url'] ? 'Set. Tap Test Relay to check it' : 'Not set up yet' ) ) . '</strong></p>'
 		. '<label>Keep recordings for (days, 0 = always)' . epe_input( 'keep_days', (string) $s['keep_days'], 'number', 'min="0" max="365"' ) . '</label>'
-		. '<label>Other relay (TURN) address, only if you do not use Cloudflare' . epe_input( 'turn_url', $s['turn_url'], 'text', 'placeholder="turn:relay.example.com:443?transport=tcp"' ) . '</label>'
-		. '<label>TURN username' . epe_input( 'turn_user', $s['turn_user'] ) . '</label>'
-		. '<label>TURN password' . epe_input( 'turn_pass', $s['turn_pass'], 'password', 'autocomplete="new-password"' ) . '</label>'
-		. '<button class="epe-btn">Save</button></form>';
+		. '<label>Relay address (for example from ExpressTURN)' . epe_input( 'turn_url', $s['turn_url'], 'text', 'placeholder="relay.example.com:3478"' ) . '</label>'
+		. '<label>Relay username' . epe_input( 'turn_user', $s['turn_user'] ) . '</label>'
+		. '<label>Relay password' . epe_input( 'turn_pass', $s['turn_pass'], 'password', 'autocomplete="new-password"' ) . '</label>'
+		. '<label>Or Cloudflare TURN key ID (optional)' . epe_input( 'cf_key', $s['cf_key'], 'text', 'autocomplete="off"' ) . '</label>'
+		. '<label>Cloudflare TURN API token (optional)' . ( $s['cf_token'] ? ' (saved; leave empty to keep it)' : '' ) . epe_input( 'cf_token', '', 'password', 'autocomplete="new-password"' ) . '</label>'
+		. '<button class="epe-btn">Save</button></form>'
+		. '<p><button type="button" class="epe-btn epe-btn-light epe-relay-test" data-ice="' . esc_attr( wp_json_encode( array_slice( epe_room_ice(), 1 ) ) ) . '">Test Relay</button> <strong class="epe-relay-say" role="status"></strong></p>'
+		. '<script>document.addEventListener("click",function(e){var b=e.target.closest(".epe-relay-test");if(!b)return;var o=document.querySelector(".epe-relay-say"),s=JSON.parse(b.dataset.ice||"[]");if(!s.length){o.textContent="No relay is saved yet.";return}o.textContent="Testing...";var p,d=0;function end(t){if(d)return;d=1;o.textContent=t;try{p.close()}catch(x){}}try{p=new RTCPeerConnection({iceServers:s,iceTransportPolicy:"relay"});p.createDataChannel("t");p.onicecandidate=function(c){if(c.candidate&&/ relay /.test(c.candidate.candidate+" "))end("The relay is working.")};p.createOffer().then(function(x){return p.setLocalDescription(x)});setTimeout(function(){end("The relay did not answer. Please check the address, username and password.")},12000)}catch(x){end("The relay address is not right.")}});</script>';
 	return epe_details( 'Live class settings (portal video classes)', $b );
 }

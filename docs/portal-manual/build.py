@@ -216,7 +216,7 @@ build('teacher-guide','Teacher Portal Guide','Class, lessons, homework aur repor
 import json
 from PIL import Image
 OUT=os.path.join(D,'../../plugins/easy-peasy-lms/assets/guide'); os.makedirs(OUT,exist_ok=True)
-SINCE={'t-class':'1.15.0','r-fee':'1.13.0','t-new':'1.12.0','t-assigned':'1.12.0','t-given':'1.12.0','t-repeat':'1.12.0','t-hwgiven':'1.12.0'}  # shows a "New" tag while that version is current
+SINCE={'t-class':'1.15.1','r-fee':'1.13.0','t-new':'1.12.0','t-assigned':'1.12.0','t-given':'1.12.0','t-repeat':'1.12.0','t-hwgiven':'1.12.0'}  # shows a "New" tag while that version is current
 G={}; used=set()
 for role,title,sub,steps,qa in [('join','Portal Join Guide','Registration se pehli class tak',J,QA),('student','Student Guide','Portal istemal karne ka aasan tareeqa',S,QA1),('parent','Parent Guide','Apne bachay ki parhai dekhnay ka aasan tareeqa',P,QA1),('teacher','Teacher Guide','Class, lessons, homework aur report ka aasan tareeqa',TS,TQ)]:
     L2=[]
