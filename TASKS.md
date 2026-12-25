@@ -92,6 +92,7 @@ Last updated: 23 December 2026. Claude updates this file after every piece of wo
 
 ## Games
 - [ ] True/False games 4078 aur 4172 mein reasons daalne hain
+- 25 Dec check: live par 56 games (53 publish, 3 draft). Aakhri naye games 14 Dec ko aaye; "10 new games daily" wala scheduled task 14 Dec se band hai. Owner se poochha ke dobara chalana hai ya nahi. Games 1.5.0 live hai.
 
 ## WordPower
 - [x] v0.1.0 live: /wordpower/ chal raha hai, REST theek hai
