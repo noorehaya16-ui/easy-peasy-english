@@ -25,6 +25,6 @@ Writers make their own illustrated story book or e-book, page by page, in their 
 
 == Changelog ==
 = 0.2.0 =
-* 68 story characters with 107 pictures. 30 new, richer places. Words In The Picture: the whole page is one picture with the story on it. Whole Picture cover.
+* 67 story characters with 106 pictures. 30 new, richer places. Words In The Picture: the whole page is one picture with the story on it. Whole Picture cover.
 = 0.1.0 =
 * First version.
