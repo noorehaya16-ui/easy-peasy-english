@@ -118,6 +118,7 @@ Last updated: 23 December 2026. Claude updates this file after every piece of wo
 - [ ] v0.3.1 upload ke baad phone par dobara check karna
 - [x] 21 Dec (owner ke kehne par): website par naye words dale: adult batches 3 se 10 (800 words), sab 18 topic packs bhar diye (15 har ek), bachon ke sab 20 stations bhar diye (10 har ek). Ab 1272 adult + 200 kids words. Copy: wordpower-data/
 - [x] 21 Dec: rozana wala WordPower task dobara chala diya (14:13 PKT, 3 batches roz). Kids words ko dobara bhejne se wo station badal leta hai, ye hifazati rule task mein dal diya
+- [x] 25 Dec (owner ke kehne par): adult batches 23 se 27 live (500 words), dobara parh kar check kiye. Ab 2972 adult + 200 kids words. Copy: wordpower-data/2026-12-25-batch23..27.json. Rozana task batch 28 se chalega
 - [ ] Kids map ke baqi worlds (Story City, Explorer Hills, Thinker Island, Master Mountain) mein abhi koi station nahi; naye stations ke liye plugin mein naam dalne honge
 
 ## Blogs
