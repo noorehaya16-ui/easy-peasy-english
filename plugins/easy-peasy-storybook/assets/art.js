@@ -1,12 +1,12 @@
 /* Easy Peasy Story Book pictures.
-   Backgrounds (scenes/, 600 x 600 units) and people (people3d.js) are original 3D art by Easy Peasy English. Stickers are Fluent Emoji 3D (MIT).
+   Backgrounds (scenes/, 600 x 600 units, made by tools/storybook/cartoon/places.py) and people3d.js are original 3D art by Easy Peasy English. Characters: cast.js. Stickers are Fluent Emoji 3D (MIT).
    "wide" shows the middle 600 x 450 of a background, "tall" the middle 450 x 600, so nothing important is cut. */
 (function () {
 'use strict';
 var A = window.EPSB_ART = {};
 var S = window.EPSB_STICKERS, CFG = document.getElementById('app'), BASE = CFG ? JSON.parse(CFG.getAttribute('data-cfg')).assets : '', KNOWN = {};
 S.groups.forEach(function (g) { g[1].forEach(function (i) { KNOWN[i] = 1; }); });
-var CAST = {}; (window.EPSB_CAST || []).forEach(function (c) { c.p.forEach(function (p) { CAST[c.id + '-' + p[0]] = p; }); });
+var CAST = {}, WHO = {}; (window.EPSB_CAST || []).forEach(function (c) { WHO[c.id] = c; c.p.forEach(function (p) { CAST[c.id + '-' + p[0]] = p; }); });
 var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
 function r(x, y, w, h, f, rx) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '"' + (rx ? ' rx="' + rx + '"' : '') + '/>'; }
 function c(x, y, q, f, o) { return '<circle cx="' + x + '" cy="' + y + '" r="' + q + '" fill="' + f + '"' + (o ? ' opacity="' + o + '"' : '') + '/>'; }
@@ -136,6 +136,17 @@ A.itemBody = function (it) {
 	if (it.t === 'b') { var L = wrap(it.text || '...', 18), z = A.itemSize(it), think = it.kind === 'think'; return '<rect x="2" y="2" width="' + (z[0] - 4) + '" height="' + (z[1] - 20) + '" rx="' + (think ? 26 : 16) + '" fill="#ffffff" stroke="#2b2130" stroke-width="2.5"/>' + (think ? c(z[0] * .3, z[1] - 13, 5.5, '#ffffff') + '<circle cx="' + z[0] * .3 + '" cy="' + (z[1] - 13) + '" r="5" fill="#fff" stroke="#2b2130" stroke-width="2"/><circle cx="' + z[0] * .22 + '" cy="' + (z[1] - 4) + '" r="3" fill="#fff" stroke="#2b2130" stroke-width="2"/>' : '<path d="M' + z[0] * .24 + ' ' + (z[1] - 19.5) + 'L' + z[0] * .18 + ' ' + (z[1] - 1) + 'L' + z[0] * .42 + ' ' + (z[1] - 19.5) + '" fill="#ffffff" stroke="#2b2130" stroke-width="2.5" stroke-linejoin="round"/>') + '<g ' + (it.f ? 'transform="translate(' + z[0] + ' 0) scale(-1 1)"' : '') + '>' + L.map(function (x, i) { return '<text x="' + z[0] / 2 + '" y="' + (28 + i * 23) + '" text-anchor="middle" font-family="Nunito, Verdana, sans-serif" font-weight="700" font-size="18" fill="#2b2130">' + esc(x) + '</text>'; }).join('') + '</g>'; }
 	return pic(A.stUrl(it.id), 0, 0, 32, 32);
 };
+/* A character on the ground of a picture; one drawn to the waist stands on the lower edge. x = place from left to right, h = part of the picture height (or nothing). */
+A.stand = function (id, x, h, ar) {
+	if (!has(CAST, id)) return null; var c = WHO[id.split('-')[0]], z = CAST[id], v = A.view(ar); h = h || c.h;
+	return { t: 'c', id: id, x: x, y: Math.round(((c.b ? 100.6 : 95) - h * 50) * 10) / 10, w: Math.round(h * v[3] / z[2] * z[1] / v[2] * 1000) / 10, r: 0, f: 0 };
+};
+/* The same picture in another shape: everybody keeps their size and stays on the ground. */
+A.shape = function (sc, ar) {
+	sc = A.clean(sc); if (sc.ar === ar) return sc; var a = A.view(sc.ar), b = A.view(ar); sc.ar = ar;
+	sc.items.forEach(function (it) { it.w = Math.round(it.w * a[2] / b[2] * 10) / 10; it.y = Math.round((100 - (100 - it.y) * a[3] / b[3]) * 10) / 10; }); return sc;
+};
+A.dark = function (sc) { return /^(night|space|moon|storm|cave|underwater)$/.test(sc.bg) || sc.bg === 'plain' && parseInt((sc.col || '#ffffff').slice(1, 3), 16) + 2 * parseInt((sc.col || '#ffffff').slice(3, 5), 16) < 330; };
 A.item = function (it, v, i) {
 	var z = A.itemSize(it), w = it.w / 100 * v[2], s = w / z[0], x = v[0] + it.x / 100 * v[2], y = v[1] + it.y / 100 * v[3];
 	return '<g class="it" data-i="' + i + '" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + (it.r || 0) + ') scale(' + (it.f ? -s : s).toFixed(4) + ' ' + s.toFixed(4) + ') translate(' + (-z[0] / 2) + ' ' + (-z[1] / 2) + ')">' + r(0, 0, z[0], z[1], 'transparent') + A.itemBody(it) + '</g>';

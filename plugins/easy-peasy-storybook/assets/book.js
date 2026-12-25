@@ -5,8 +5,8 @@
 var A = window.EPSB_ART, X = window.EPSB_STORE, B = window.EPSB_BOOK = {};
 B.sizes = [['book', 'Tall Book', 148, 210], ['square', 'Square Book', 210, 210], ['wide', 'Wide Book', 297, 210]];
 B.fonts = [['lora', 'Classic Story'], ['nunito', 'Friendly'], ['patrick', 'Handwriting'], ['baloo', 'Round And Big'], ['atkinson', 'Easy To Read']];
-B.layouts = [['top', 'Picture On Top'], ['bottom', 'Picture Below'], ['side', 'Picture At The Side'], ['full', 'Big Picture'], ['pic', 'Only A Picture'], ['two', 'Two Pictures'], ['text', 'Only Words'], ['chapter', 'New Chapter'], ['poem', 'Poem']];
-B.covers = [['poster', 'Poster'], ['frame', 'Frame'], ['band', 'Band'], ['panel', 'Big Picture'], ['plain', 'Classic']];
+B.layouts = [['story', 'Words In The Picture'], ['top', 'Picture On Top'], ['bottom', 'Picture Below'], ['side', 'Picture At The Side'], ['full', 'Big Picture'], ['pic', 'Only A Picture'], ['two', 'Two Pictures'], ['text', 'Only Words'], ['chapter', 'New Chapter'], ['poem', 'Poem']];
+B.covers = [['scene', 'Whole Picture'], ['poster', 'Poster'], ['frame', 'Frame'], ['band', 'Band'], ['panel', 'Big Picture'], ['plain', 'Classic']];
 B.colors = ['#5b2a86', '#bc3265', '#2f7f78', '#2c5f9e', '#c2453d', '#c77a1b', '#3f7d4c', '#2b2f45', '#7a4a2b', '#8a3f7a', '#e9a7bd', '#f4dfae', '#cfe6f5', '#d7ecd2', '#ffffff', '#fdf3dc'];
 B.size = function (m) { return B.sizes.filter(function (s) { return s[0] === m.size; })[0] || B.sizes[0]; };
 var esc = B.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]; }); };
@@ -39,6 +39,12 @@ B.pic = function (p, cls) {
 	if (p.img) return '<div class="pc ' + (cls || '') + '"><img data-img="' + esc(p.img) + '" alt=""></div>';
 	return '<div class="pc sc ' + (cls || '') + '" style="aspect-ratio:' + B.ratio(p) + '">' + A.scene(p, 'preserveAspectRatio="xMidYMid meet"') + '</div>';
 };
+/* A picture that fills the whole page or cover. */
+B.whole = function (m, p) {
+	if (p.img) return '<div class="whole"><img data-img="' + esc(p.img) + '" alt=""></div>';
+	return '<div class="whole">' + A.scene(A.shape(p, B.ar(m)), 'preserveAspectRatio="xMidYMax slice"') + '</div>';
+};
+B.ar = function (m) { return { square: 'square', wide: 'wide' }[B.size(m)[0]] || 'tall'; };
 /* Fills in photos and drawings after the page is on the screen. Gives a promise when all are there. */
 B.hydrate = function (el, token) {
 	return Promise.all([].map.call(el.querySelectorAll('img[data-img]'), function (i) {
@@ -50,14 +56,15 @@ B.hydrate = function (el, token) {
 };
 
 /* ---------- pages ---------- */
-function shell(b, cls, inner, style) {
+function shell(b, cls, inner, style, under) {
 	var m = b.meta, z = B.size(m);
-	return '<div class="pg z-' + z[0] + ' f-' + known(B.fonts, m.font, 'lora') + ' t-' + (/^[sml]$/.test(m.text) ? m.text : 'm') + ' ' + cls + '" style="--c1:' + hex(m.c1, '#5b2a86') + ';--c2:' + hex(m.c2, '#fdf3dc') + ';--i1:' + B.ink(hex(m.c1, '#5b2a86')) + ';--i2:' + B.ink(hex(m.c2, '#fdf3dc')) + ';' + (style || '') + '"><div class="pi">' + inner + '</div></div>';
+	return '<div class="pg z-' + z[0] + ' f-' + known(B.fonts, m.font, 'lora') + ' t-' + (/^[sml]$/.test(m.text) ? m.text : 'm') + ' ' + cls + '" style="--c1:' + hex(m.c1, '#5b2a86') + ';--c2:' + hex(m.c2, '#fdf3dc') + ';--i1:' + B.ink(hex(m.c1, '#5b2a86')) + ';--i2:' + B.ink(hex(m.c2, '#fdf3dc')) + ';' + (style || '') + '">' + (under || '') + '<div class="pi">' + inner + '</div></div>';
 }
 B.page = function (b, d, n) {
 	var lay = known(B.layouts, d.lay, 'text'), poem = lay === 'poem', head = d.head ? '<h3 dir="auto">' + esc(d.head) + '</h3>' : '', text = '<div class="tx"><div class="ti">' + B.html(d.text, poem) + '</div></div>', p = B.pic(d.pic), cap = d.cap ? '<p class="cap" dir="auto">' + esc(d.cap) + '</p>' : '', o;
 	var fig = p ? '<figure>' + p + cap + '</figure>' : '';
-	if (lay === 'text') o = head + text;
+	if (lay === 'story' && d.pic) return shell(b, 'l-story haspic' + (!d.pic.img && A.dark(d.pic) ? ' dk' : '') + (d.pic.img ? ' ph' : ''), (d.text || d.head ? '<div class="box"><div class="tx"><div class="ti">' + head + B.html(d.text) + '</div></div></div>' : '') + (n && b.meta.nums !== false ? '<div class="no">' + n + '</div>' : ''), '', B.whole(b.meta, d.pic));
+	if (lay === 'text' || lay === 'story') o = head + text;
 	else if (lay === 'top') o = head + fig + text;
 	else if (lay === 'bottom') o = head + text + fig;
 	else if (lay === 'side') o = head + '<div class="row">' + fig + text + '</div>';
@@ -73,6 +80,7 @@ function tsize(t, a) { var n = String(t || '').length; return n > 60 ? a * .55 :
 B.cover = function (b) {
 	var m = b.meta, c = known(B.covers, m.cover, 'poster'), t = m.title || 'My Story Book', p = B.pic(m.pic, 'cp');
 	var ti = '<h1 dir="auto" style="font-size:calc(' + tsize(t, c === 'plain' ? 12 : 11).toFixed(2) + ' * var(--u))">' + esc(t) + '</h1>' + (m.subtitle ? '<p class="sub" dir="auto">' + esc(m.subtitle) + '</p>' : ''), au = '<p class="au" dir="auto"><small>Written By</small>' + esc(m.author || 'Me') + '</p>';
+	if (c === 'scene' && m.pic) return shell(b, 'cv cv-scene haspic' + (!m.pic.img && A.dark(m.pic) ? ' dk' : ''), '<div class="bd">' + ti + '</div>' + au, '', B.whole(m, m.pic));
 	return shell(b, 'cv cv-' + c + (p ? ' haspic' : ''), c === 'band' ? (p || '<div class="pc cp none"></div>') + '<div class="bd">' + ti + au + '</div>' : c === 'panel' ? p + '<div class="bd">' + ti + '</div>' + au : '<div class="bd">' + ti + '</div>' + p + au);
 };
 B.back = function (b) { var m = b.meta; return shell(b, 'cv back', (m.blurb ? '<div class="blurb">' + B.html(m.blurb) + '</div>' : '<h2 dir="auto">' + esc(m.title || '') + '</h2>') + '<p class="au" dir="auto">' + esc(m.author || '') + '</p><p class="made">Made With Easy Peasy Story Book</p>'); };

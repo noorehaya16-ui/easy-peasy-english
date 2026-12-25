@@ -83,7 +83,7 @@ function planPages(g, n) {
 	}
 	return o;
 }
-function newPage(b, q) { var kid = b.who === 'child' || b.level === 'PreA1' || b.level === 'A1'; return { lay: q.lay || (genre(b.genre).shape === 'poem' ? 'poem' : kid ? 'top' : 'text'), head: '', text: '', cap: '', beat: q.beat || '', pic: null, pic2: null }; }
+function newPage(b, q) { var kid = b.who === 'child' || b.level === 'PreA1' || b.level === 'A1'; return { lay: q.lay || (genre(b.genre).shape === 'poem' ? 'poem' : kid ? 'story' : 'text'), head: '', text: '', cap: '', beat: q.beat || '', pic: null, pic2: null }; }
 
 /* ---------- top bar ---------- */
 function bar(title, back, right) {
@@ -107,9 +107,7 @@ function shelf() {
 		B.hydrate(app);
 	});
 }
-/* A character standing on the ground of a wide scene; h = part of the picture height. */
-function castItem(id, x, h) { var z = null; (window.EPSB_CAST || []).forEach(function (c) { c.p.forEach(function (p) { if (c.id + '-' + p[0] === id) z = p; }); }); return z ? { t: 'c', id: id, x: x, y: 95 - h * 50, w: Math.round(h * 450 / z[2] * z[1] / 6 * 10) / 10, r: 0, f: 0 } : null; }
-function heroScene() { return { bg: 'park', ar: 'wide', items: [castItem('grandma-happy', 20, .68), castItem('boy-wave', 74, .6), castItem('girl-read', 47, .5), { t: 's', id: 'butterfly', x: 52, y: 26, w: 8 }].filter(Boolean) }; }
+function heroScene() { return { bg: 'park', ar: 'wide', items: [A.stand('bag-walk', 16, .6), A.stand('snack-eat', 77, .46), A.stand('reader-read', 46, .54)].filter(Boolean) }; }
 function card(b) { var n = b.stub ? b.count || 0 : b.order.length, w = b.stub ? b.wordsWeb || 0 : X.words(b); return '<article class="bk"><a href="#/b/' + b.uid + '" aria-label="' + E(b.meta.title || 'My Story Book') + '">' + B.cover(b) + '</a><h3 dir="auto">' + E(b.meta.title || 'My Story Book') + '</h3><p>' + E((G.levels[lvl(b.meta.level)] || {}).name) + ' &middot; ' + plural(n, 'Page') + ' &middot; ' + plural(w, 'Word') + '</p><div class="ba">' + (b.meta.done ? '<span class="tag">Finished</span>' : '') + ibtn('Read This Book', 'read', b.uid, 'eye') + ibtn('More', 'more', b.uid, 'gear') + '</div></article>'; }
 function passCard() { return '<section class="card note">' + ic('book') + '<div><h3>Write Bigger Books</h3><p>Every book can have ' + X.free + ' pages. The Full Writer Pass opens up to ' + X.max + ' pages in every book.</p></div>' + btn('See The Full Writer Pass', 'go', '#/pass', 'main') + '</section>'; }
 ACT.go = function (v) { close(1); if (location.hash === v) route(); else location.hash = v; };
@@ -144,7 +142,7 @@ var N = null, NAMES = { he: ['Ali', 'Bilal', 'Hamza', 'Omar', 'Zain', 'Adam', 'L
 var FIELDS = { story: [['kind', 'Who Is Your Hero?', 'k', 'کہانی کا مرکزی کردار کون ہے؟'], ['hero', 'What Is The Name?', 0, 'نام کیا ہے؟'], ['place', 'Where Does It Happen?', 'p', 'کہانی کہاں ہوتی ہے؟'], ['want', 'What Does The Hero Want?', 'w', 'وہ کیا چاہتا ہے؟'], ['problem', 'What Goes Wrong?', 'x', 'کیا مسئلہ پیش آتا ہے؟'], ['friend', 'Who Helps?', 'f', 'کون مدد کرتا ہے؟'], ['object', 'An Important Thing', 'o', 'کوئی اہم چیز'], ['lesson', 'What Do We Learn?', 'l', 'ہم کیا سیکھتے ہیں؟']], info: [['topic', 'What Is Your Book About?', 'topic', 'کتاب کس بارے میں ہے؟'], ['reader', 'Who Is It For?', 'reader', 'یہ کس کے لیے ہے؟'], ['goal', 'What Does The Reader Want?', 'goal', 'پڑھنے والا کیا چاہتا ہے؟']], life: [['place', 'Where Does It Begin?', 0, 'آغاز کہاں سے ہوتا ہے؟'], ['lesson', 'What Did Life Teach You?', 0, 'زندگی نے کیا سکھایا؟']] };
 var SPARE = { place: ['in a small village', 'in a busy city', 'in my grandmother\'s house', 'near the sea'], lesson: ['patience wins in the end', 'family comes first', 'it is never too late to begin'], k: ['a brave girl', 'a kind boy', 'a clever cat', 'an old teacher', 'a young doctor'], p: ['in a small village', 'in a big city', 'in a dark forest', 'by the sea'], w: ['to go home', 'to help a friend', 'to win the prize', 'to learn the truth'], x: ['everything goes wrong', 'somebody tells a lie', 'the road is closed', 'an important thing is lost'], f: ['a funny neighbour', 'a wise grandmother', 'a small bird', 'an old friend'], o: ['an old key', 'a letter', 'a red umbrella', 'a broken watch'], l: ['kindness is strong', 'the truth is always better', 'friends make hard things easy'] };
 function wizard() {
-	stop(); if (!N) N = { step: 1, who: '', level: '', genre: '', plan: { pro: 'he' }, n: X.full() ? 12 : X.free, title: '', author: X.user ? X.user.name : (localStorage.getItem('epsb-author') || ''), c1: pick(B.colors.slice(0, 10)), cover: 'poster' };
+	stop(); if (!N) N = { step: 1, who: '', level: '', genre: '', plan: { pro: 'he' }, n: X.full() ? 12 : X.free, title: '', author: X.user ? X.user.name : (localStorage.getItem('epsb-author') || ''), c1: pick(B.colors.slice(0, 10)), cover: 'scene' };
 	var g = N.genre && genre(N.genre), i = lvl(N.level), body = '', names = ['Who Is Writing?', 'Choose Your Level', 'What Kind Of Book?', 'Your Idea', 'How Many Pages?', 'Title And Cover'], ok = true;
 	if (N.step === 1) body = '<div class="opts three">' + [['child', 'A Child', 'Big letters and simple steps.', 'smile'], ['teen', 'A Teenager', 'Stories, poems and more.', 'users'], ['adult', 'An Adult', 'Novels, guides and e-books.', 'feather']].map(function (w) { return opt('who', w[0], w[1], w[2], w[3]); }).join('') + '</div>';
 	if (N.step === 2) body = '<div class="opts lv">' + G.levels.map(function (l) { return '<button type="button" class="opt' + (N.level === l.id ? ' on' : '') + '" data-a="nset" data-v="level:' + l.id + '"><b class="lb">' + E(l.name) + '</b><span><strong>' + E(l.title) + '</strong><small>' + E(l.can) + '</small><small>' + l.words[0] + ' to ' + l.words[1] + ' words on a page</small></span></button>'; }).join('') + '</div><p class="hint">Not sure? Choose the level that feels a little easy. You can change it later.</p>';
@@ -180,8 +178,8 @@ ACT.ntitle = function (v) { N.title = v; keepScroll(wizard); };
 INP.np = function (v, el) { N.plan[el.dataset.v] = v; }; INP.nt = function (v, el) { N[el.dataset.v] = v; var c = $('#ncv'); if (c) c.innerHTML = B.cover({ meta: draftMeta() }); };
 INP.nn = function (v) { N.n = Math.max(1, Math.min(X.max, parseInt(v, 10) || 1)); };
 function draftMeta() {
-	var l = G.levels[lvl(N.level)] || G.levels[0], g = genre(N.genre), kid = N.who === 'child', bg = (g.bg || ['park'])[0], p = N.plan, who = p.pro === 'she' ? 'girl-happy' : 'boy-happy', it = g.shape === 'story' && N.who !== 'adult' && p.pro !== 'it' && p.pro !== 'they' ? [castItem(who, 50, .66)].filter(Boolean) : [];
-	return { title: N.title, author: N.author, level: N.level, genre: N.genre, who: N.who, size: kid ? 'square' : 'book', font: kid ? 'nunito' : 'lora', text: l.text, cover: N.cover, c1: N.c1, c2: '#fdf3dc', target: String(N.n), created: String(Date.now()), pic: { bg: bg, ar: 'wide', col: '', items: it }, toc: N.n > 16, nums: true, done: false, plan: Object.assign({}, p), topic: p.topic || '', cast: p.hero && p.pro !== 'I' ? [{ name: p.hero, who: p.kind || '', look: '', want: p.want || '' }] : [], words: [], notes: '' };
+	var l = G.levels[lvl(N.level)] || G.levels[0], g = genre(N.genre), kid = N.who === 'child', bg = (g.bg || ['park'])[0], p = N.plan, who = p.pro === 'she' ? 'flower-run' : 'blue-stand', shape = kid ? 'square' : 'tall', it = g.shape === 'story' && N.who !== 'adult' && p.pro !== 'it' && p.pro !== 'they' ? [A.stand(who, 50, .55, shape)].filter(Boolean) : [];
+	return { title: N.title, author: N.author, level: N.level, genre: N.genre, who: N.who, size: kid ? 'square' : 'book', font: kid ? 'nunito' : 'lora', text: l.text, cover: N.cover, c1: N.c1, c2: '#fdf3dc', target: String(N.n), created: String(Date.now()), pic: { bg: bg, ar: shape, col: '', items: it }, toc: N.n > 16, nums: true, done: false, plan: Object.assign({}, p), topic: p.topic || '', cast: p.hero && p.pro !== 'I' ? [{ name: p.hero, who: p.kind || '', look: '', want: p.want || '' }] : [], words: [], notes: '' };
 }
 ACT.ncreate = function () {
 	var m = draftMeta(), pl = planPages(genre(N.genre), N.n).slice(0, X.limit()); m.title = m.title.trim() || 'My Story Book'; m.author = m.author.trim();
@@ -279,8 +277,8 @@ ACT.restplan = function () {
 };
 ACT.chtask = function () { var g = genre(S.book.meta.genre), sh = G.shapes[g.shape] || G.shapes.story; sheet('Change The Task', '<div class="list">' + btn('My Own Page (No Task)', 'settask', '', '', 'feather') + sh.beats.concat(sh.inner || []).map(function (b) { return btn(E(b.name), 'settask', b.id, ''); }).join('') + '</div>'); };
 ACT.settask = function (v) { P().d.beat = v; touchPage(); close(); drawWork(); if (!small()) drawHelp(); };
-ACT.layout = function () { var b = S.book, d = P().d, demo = d.pic || { bg: (genre(b.meta.genre).bg || ['park'])[0], ar: 'wide', items: [] }; sheet('Page Style', '<div class="lays">' + B.layouts.map(function (l) { return '<button type="button" class="lay' + (d.lay === l[0] ? ' on' : '') + '" data-a="setlay" data-v="' + l[0] + '">' + B.page(b, { lay: l[0], head: d.head || 'A Heading', text: d.text || 'Your words go here.\nThey look like this on the page.', pic: demo, pic2: d.pic2 || demo, cap: '' }, 1) + '<span>' + l[1] + '</span></button>'; }).join('') + '</div>'); B.hydrate($('.veil')); };
-ACT.setlay = function (v) { P().d.lay = v; touchPage(); close(); drawWork(); };
+ACT.layout = function () { var b = S.book, d = P().d, demo = d.pic || { bg: (genre(b.meta.genre).bg || ['park'])[0], ar: 'wide', items: [A.stand('bag-walk', 30), A.stand('laugh-laugh', 68)].filter(Boolean) }; sheet('Page Style', '<div class="lays">' + B.layouts.map(function (l) { return '<button type="button" class="lay' + (d.lay === l[0] ? ' on' : '') + '" data-a="setlay" data-v="' + l[0] + '">' + B.page(b, { lay: l[0], head: d.head || 'A Heading', text: d.text || 'Your words go here.\nThey look like this on the page.', pic: demo, pic2: d.pic2 || demo, cap: '' }, 1) + '<span>' + l[1] + '</span></button>'; }).join('') + '</div>'); B.hydrate($('.veil')); };
+ACT.setlay = function (v) { var d = P().d; if (v === 'story' && d.pic && !d.pic.img) d.pic = A.shape(d.pic, B.ar(S.book.meta)); d.lay = v; touchPage(); close(); drawWork(); };
 /* Long text flows on to new pages. */
 ACT.overflow = function () {
 	var b = S.book, id = S.pid, n = 0, first = null;
@@ -507,7 +505,7 @@ ACT.install = function () { if (S.install) { S.install.prompt(); S.install = nul
 ACT.pic = function (v) {
 	var b = S.book, cover = v === 'cover', d = cover ? null : P().d, now = cover ? b.meta.pic : d[v], pid = S.pid, people = {}, list = [];
 	b.order.forEach(function (i) { var q = b.pages[i].d; [q.pic, q.pic2].forEach(function (p) { if (p && p.items) p.items.forEach(function (t) { if (t.t === 'c') { var k = String(t.id).split('-')[0]; if (!people[k]) { people[k] = 1; list.push(k); } } }); }); });
-	close(1); window.EPSB_STUDIO({ pic: now, bg: (genre(b.meta.genre).bg || ['park'])[0], book: b, cast: list, toast: toast, done: function (p) { if (cover) { b.meta.pic = p; touchBook(); details(); return; } var t = b.pages[pid]; if (!t) return; t.d[v] = p; if (p && t.d.lay === 'text') t.d.lay = 'top'; X.changed(b, pid); drawWork(); thumb(pid); } });
+	close(1); window.EPSB_STUDIO({ ar: cover ? (b.meta.cover === 'scene' ? B.ar(b.meta) : '') : d.lay === 'story' ? B.ar(b.meta) : '', pic: now, bg: (genre(b.meta.genre).bg || ['park'])[0], book: b, cast: list, toast: toast, done: function (p) { if (cover) { b.meta.pic = p; touchBook(); details(); return; } var t = b.pages[pid]; if (!t) return; t.d[v] = p; if (p && t.d.lay === 'text') t.d.lay = b.meta.who === 'child' ? 'story' : 'top'; X.changed(b, pid); drawWork(); thumb(pid); } });
 };
 
 /* ---------- start ---------- */

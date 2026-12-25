@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 var A = window.EPSB_ART, X = window.EPSB_STORE, B = window.EPSB_BOOK, E = B.esc, ic = A.icon, O, el, sc, sel, tab, hist, copyOf = function (o) { return JSON.parse(JSON.stringify(o)); };
-var GROWN = { mother: .72, father: .74, king: .78, grandma: .68, grandpa: .72, teacher: .72, doctor: .74, toddler: .44 };
+var GROWN = { toddler: .44, boy: .6, girl: .6 }, group = 'all';
 function $(q) { return el.querySelector(q); }
 function b(label, a, v, icon, cls) { return '<button type="button" class="btn ' + (cls || '') + '" data-s="' + a + '"' + (v != null ? ' data-v="' + E(v) + '"' : '') + '>' + (icon ? ic(icon) : '') + '<span>' + label + '</span></button>'; }
 function i(label, a, v, icon, cls) { return '<button type="button" class="ib ' + (cls || '') + '" data-s="' + a + '"' + (v != null ? ' data-v="' + E(v) + '"' : '') + ' aria-label="' + label + '" title="' + label + '">' + ic(icon) + '</button>'; }
@@ -28,7 +28,7 @@ function choose() {
 	B.hydrate(el); $('#pf').onchange = function () { if (this.files[0]) photo(this.files[0]); };
 }
 function big(a, n, l, icon) { return '<button type="button" class="opt" data-s="' + a + '">' + ic(icon) + '<span><strong>' + n + '</strong><small>' + l + '</small></span></button>'; }
-ACT.choose = choose; ACT.none = function () { finish(null); }; ACT.photo = function () { $('#pf').click(); }; ACT.new = function () { scene({ bg: O.bg, ar: 'wide', col: '', items: [] }); };
+ACT.choose = choose; ACT.none = function () { finish(null); }; ACT.photo = function () { $('#pf').click(); }; ACT.new = function () { scene({ bg: O.bg, ar: O.ar || 'wide', col: '', items: [] }); };
 function store(cv) { return new Promise(function (ok, no) { cv.toBlob(function (z) { if (!z) { no(new Error('This picture could not be saved.')); return; } X.addImage(O.book.uid, z).then(function (id) { ok({ img: id }); }, no); }, 'image/jpeg', .88); }); }
 /* A photo gets smaller and loses its hidden data (place, phone) before it is kept. */
 function photo(f) {
@@ -83,10 +83,11 @@ function keys(e) {
 	if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; var it = sc.items[sel], m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
 	if (e.key === 'Escape') { if (it) { sel = -1; ring(); options(); } else ACT.quit(); } else if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); ACT.undo(); } else if (it && m) { e.preventDefault(); it.x += m[0]; it.y += m[1]; place(sel); keep(); } else if (it && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); ACT.del(); }
 }
+function me(id) { id = id.split('-')[0]; return window.EPSB_CAST.filter(function (q) { return q.id === id; })[0]; }
 function add(it) {
 	if (sc.items.length >= 60) { O.toast('This picture is full.'); return; }
 	var v = A.view(sc.ar), z = A.itemSize(it), who = function (q) { return q.t === 'c' ? 'p' : q.t; }, n = sc.items.filter(function (q) { return who(q) === who(it); }).length, h;
-	if (it.t === 'c' || it.t === 'p') { var id = it.t === 'c' ? it.id.split('-')[0] : it.k === 'boy' || it.k === 'girl' ? '' : it.k === 'toddler' ? 'toddler' : 'father'; h = (GROWN[id] || .6) * (/-read$/.test(it.id || '') ? .74 : 1) * (it.t === 'p' ? 1.05 : 1); it.w = h * v[3] / z[1] * z[0] / v[2] * 100; it.x = [50, 27, 73, 40, 62][n % 5]; it.y = 94 - h * 50; }
+	if (it.t === 'c' || it.t === 'p') { it.x = [50, 27, 73, 40, 62][n % 5]; if (it.t === 'c') { h = me(it.id).h * (sc.ar === 'wide' ? 1 : .78); Object.assign(it, A.stand(it.id, it.x, h, sc.ar)); } else { h = (GROWN[it.k] || .78) * (sc.ar === 'wide' ? 1 : .78); it.w = h * v[3] / z[1] * z[0] / v[2] * 100; it.y = 94 - h * 50; } }
 	else if (it.t === 'b') { it.w = Math.min(60, z[0] / v[2] * 100 * 1.1); it.x = 35 + n % 2 * 30; it.y = 16; }
 	else { it.w = sc.ar === 'tall' ? 22 : 16; it.x = 25 + n * 23 % 60; it.y = 70 - n % 3 * 12; }
 	it.r = 0; it.f = 0; round(it); sc.items.push(it); sel = sc.items.length - 1; keep(); draw();
@@ -95,12 +96,13 @@ var OUT = [['flip', 'Turn Around', 'flip'], ['less', 'Smaller', 'down'], ['more'
 function options() {
 	var it = sc.items[sel], o = $('#opt'); if (!it) { o.innerHTML = sc.items.length ? '<p class="hint">Tap a person or a thing in the picture to change it.</p>' : '<p class="hint">Tap a character below to put it in your scene.</p>'; return; }
 	var h = '<div class="tools">' + OUT.map(function (t) { return i(t[1], t[0], null, t[2]); }).join('') + '</div>';
-	if (it.t === 'c') { var c = it.id.split('-'), me = window.EPSB_CAST.filter(function (q) { return q.id === c[0]; })[0]; h += '<div class="poses">' + me.p.map(function (p) { return '<button type="button" class="' + (p[0] === c[1] ? 'on' : '') + '" data-s="cpose" data-v="' + p[0] + '" aria-label="' + (MOOD[p[0]] || p[0]) + '"><img src="' + A.castUrl(c[0] + '-' + p[0]) + '" alt="" loading="lazy" draggable="false"><small>' + (MOOD[p[0]] || p[0]) + '</small></button>'; }).join('') + '</div>'; }
+	if (it.t === 'c') { var c = it.id.split('-'), my = me(it.id); if (my.p.length > 1) h += '<div class="poses">' + my.p.map(function (p) { return '<button type="button" class="' + (p[0] === c[1] ? 'on' : '') + '" data-s="cpose" data-v="' + p[0] + '" aria-label="' + (MOOD[p[0]] || p[0]) + '"><img src="' + A.castUrl(c[0] + '-' + p[0]) + '" alt="" loading="lazy" draggable="false"><small>' + (MOOD[p[0]] || p[0]) + '</small></button>'; }).join('') + '</div>'; }
 	if (it.t === 'p') h += maker(it);
 	if (it.t === 'b') h += '<label class="fld">What Do They Say?<input data-t="say" maxlength="120" value="' + E(it.text) + '" placeholder="Write the words"></label><div class="chips">' + [['say', 'Speaking'], ['think', 'Thinking']].map(function (k) { return '<button type="button" class="chip' + (it.kind === k[0] ? ' on' : '') + '" data-s="kind" data-v="' + k[0] + '">' + k[1] + '</button>'; }).join('') + '</div>';
 	o.innerHTML = h;
 }
-var MOOD = { happy: 'Happy', wave: 'Waving', read: 'Reading', sad: 'Sad', think: 'Thinking', wow: 'Surprised', run: 'Running', angry: 'Angry' };
+var MOOD = { happy: 'Happy', shrug: 'Unsure', puzzled: 'Puzzled', smile: 'Smiling', grin: 'Big Smile', shock: 'Shocked', panic: 'In Panic', scared: 'Scared', cry: 'Crying', worry: 'Worried', upset: 'Upset', tired: 'Tired', cross: 'Cross', proud: 'Proud', kind: 'Kind', calm: 'Calm', think: 'Thinking', look: 'Looking Back', plain: 'Quiet', like: 'Thumbs Up', point: 'Pointing', doubt: 'In Doubt', joy: 'Full Of Joy', laugh: 'Laughing', win: 'Winning', go: 'Ready To Go', draw: 'Drawing', bored: 'Bored', listen: 'Listening', cake: 'With Cake', smell: 'With A Rose', iron: 'Ironing', cook: 'Cooking', plan: 'Choosing', rope: 'With A Rope', poor: 'Poor', magic: 'Doing Magic' };
+var GROUP = [['all', 'All'], ['boy', 'Boys'], ['girl', 'Girls'], ['grown', 'Grown Ups'], ['both', 'Families']];
 function maker(it) {
 	var row = function (k, l, v) { return '<div class="chips">' + l.map(function (x) { return '<button type="button" class="chip' + (v === x[0] ? ' on' : '') + '" data-s="pp" data-v="' + k + ':' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'; }, col = function (k, n, l, v) { return '<p class="lab2">' + n + '</p><div class="cols">' + l.map(function (c, j) { return '<button type="button" class="col' + (v === (k === 's' ? j : c) ? ' on' : '') + '" style="background:' + c + '" data-s="pp" data-v="' + k + ':' + (k === 's' ? j : c) + '" aria-label="' + n + ' ' + (j + 1) + '"></button>'; }).join('') + '</div>'; };
 	return '<div class="maker">' + '<p class="lab2">Who</p>' + row('k', A.kinds, it.k) + '<p class="lab2">Feeling</p>' + row('m', A.moods, it.m) + '<p class="lab2">Doing</p>' + row('p', A.poses, it.p) + '<p class="lab2">Clothes</p>' + row('o', A.outfits, it.o) + col('c', 'Clothes Colour', A.cloth, it.c) + col('c2', /girl|woman|grandma/.test(it.k) ? 'Hijab Colour' : 'Second Colour', A.cloth, it.c2) + col('s', 'Skin', A.skins, it.s) + '</div>';
@@ -115,13 +117,14 @@ ACT.front = function () { var it = sc.items.splice(sel, 1)[0]; sc.items.push(it)
 ACT.del = function () { if (sel < 0) return; sc.items.splice(sel, 1); sel = -1; keep(); draw(); };
 INP.say = function (v) { var it = sc.items[sel]; if (!it) return; var z = A.itemSize(it), k = it.w / z[0]; it.text = v; it.w = A.itemSize(it)[0] * k; $('#sv').innerHTML = A.scene(sc); ring(); keep(); };
 
+ACT.grp = function (v) { group = v; panel(); };
 ACT.tab = function (v) { tab = v; panel(); };
 function panel() {
 	[].forEach.call(el.querySelectorAll('.st5 button'), function (t) { t.classList.toggle('on', t.dataset.v === tab); t.setAttribute('aria-selected', t.dataset.v === tab); });
 	var p = $('#pan'), h = '';
 	if (tab === 'people') {
 		var c = window.EPSB_CAST.slice().sort(function (a, q) { return O.cast.indexOf(q.id) - O.cast.indexOf(a.id); }); if (O.cast.length) c = window.EPSB_CAST.filter(function (q) { return O.cast.indexOf(q.id) >= 0; }).concat(window.EPSB_CAST.filter(function (q) { return O.cast.indexOf(q.id) < 0; }));
-		h = '<div class="cast3">' + c.map(function (q) { return '<button type="button" data-s="addc" data-v="' + q.id + '-' + q.p[0][0] + '"><img src="' + A.castUrl(q.id + '-' + q.p[0][0]) + '" alt="" loading="lazy" draggable="false"><small>' + q.name + '</small></button>'; }).join('') + '</div>' + b('Make My Own Person', 'addp', null, 'user', 'soft');
+		c = c.filter(function (q) { return group === 'all' || q.g === group; }); h = '<div class="chips gs">' + GROUP.map(function (g) { return '<button type="button" class="chip' + (g[0] === group ? ' on' : '') + '" data-s="grp" data-v="' + g[0] + '">' + g[1] + '</button>'; }).join('') + '</div><div class="cast3 who">' + c.map(function (q) { return '<button type="button" data-s="addc" data-v="' + q.id + '-' + q.p[0][0] + '"><img src="' + A.castUrl(q.id + '-' + q.p[0][0]) + '" alt="" loading="lazy" draggable="false"><small>' + q.name + '</small></button>'; }).join('') + '</div>' + b('Make My Own Person', 'addp', null, 'user', 'soft');
 	}
 	if (tab === 'place') h = '<div class="places">' + A.bgs.map(function (g) { return '<button type="button" class="' + (sc.bg === g.id ? 'on' : '') + '" data-s="bg" data-v="' + g.id + '">' + (g.id === 'plain' ? '<i style="background:' + (sc.col || '#fdf0d9') + '"></i>' : '<img src="' + A.bgUrl(g.id) + '" alt="" loading="lazy" draggable="false">') + '<small>' + g.name + '</small></button>'; }).join('') + '</div>' + (sc.bg === 'plain' ? '<div class="cols">' + B.colors.map(function (k) { return '<button type="button" class="col' + (sc.col === k ? ' on' : '') + '" style="background:' + k + '" data-s="bcol" data-v="' + k + '" aria-label="Colour ' + k + '"></button>'; }).join('') + '</div>' : '');
 	if (tab === 'things') h = '<div class="find">' + ic('search') + '<input data-t="find" placeholder="Search, For Example: Cat" aria-label="Search Things"></div><div id="stk">' + things('') + '</div>';
@@ -133,7 +136,7 @@ function things(q) { q = q.trim().toLowerCase().replace(/[^a-z ]/g, ''); return 
 INP.find = function (v) { $('#stk').innerHTML = things(v); };
 ACT.addc = function (v) { add({ t: 'c', id: v }); }; ACT.adds = function (v) { add({ t: 's', id: v }); }; ACT.addb = function (v) { add({ t: 'b', kind: v, text: v === 'think' ? 'Hmm...' : 'Hello!' }); var f = $('[data-t=say]'); if (f) f.select(); };
 ACT.addp = function () { add(A.cleanItem({ t: 'p', k: 'girl', m: 'happy', p: 'stand', o: 'kurta', s: 1, c: '#2f7f78', c2: '#e9a7bd' })); };
-ACT.bg = function (v) { sc.bg = v; keep(); draw(); panel(); }; ACT.bcol = function (v) { sc.col = v; keep(); draw(); panel(); }; ACT.ar = function (v) { var a = A.view(sc.ar), z = A.view(v); sc.items.forEach(function (it) { it.w = it.w * a[2] / z[2]; round(it); }); sc.ar = v; keep(); draw(); panel(); }; ACT.clear = function () { sc.items = []; sel = -1; keep(); draw(); };
+ACT.bg = function (v) { sc.bg = v; keep(); draw(); panel(); }; ACT.bcol = function (v) { sc.col = v; keep(); draw(); panel(); }; ACT.ar = function (v) { sc = A.shape(sc, v); keep(); draw(); panel(); }; ACT.clear = function () { sc.items = []; sel = -1; keep(); draw(); };
 
 /* ---------- drawing pad ---------- */
 var INK = ['#1f1534', '#6b7280', '#c2453d', '#e8833a', '#f2c33a', '#4c8f57', '#2f7f78', '#3f6fb5', '#5b2a86', '#e06a96', '#7a4a2b', '#e3b088', '#ffffff'], D = null;

@@ -3,7 +3,7 @@ Contributors: easypeasyenglish
 Requires at least: 6.2
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPLv2 or later
 
 Writers make their own illustrated story book or e-book, page by page, in their own words. It opens like an app and can be installed on a phone or computer.
@@ -17,11 +17,14 @@ Writers make their own illustrated story book or e-book, page by page, in their 
 * Read like a real book, print or save as PDF, download as EPUB, or share a private reading link.
 
 == Licences Of The Pictures And Fonts ==
-* Characters and backgrounds: original 3D art of Easy Peasy English, made with our own 3D Cartoon Maker (Blender) and three.js.
+* Backgrounds and Make My Own Person: original 3D art of Easy Peasy English, made with our own scene maker (Blender) and three.js.
+* Story characters (assets/cast): from the idiom posters supplied by Easy Peasy English. Their source and licence are not recorded yet: confirm them before selling the Full Writer Pass.
 * Stickers: Fluent Emoji by Microsoft, MIT licence (assets/LICENSE-fluentui-emoji.txt).
 * three.js: MIT licence, (c) three.js authors.
 * Fonts: Baloo 2, Nunito, Lora, Patrick Hand, Atkinson Hyperlegible, Noto Nastaliq Urdu: SIL Open Font License.
 
 == Changelog ==
+= 0.2.0 =
+* 68 story characters with 107 pictures. 30 new, richer places. Words In The Picture: the whole page is one picture with the story on it. Whole Picture cover.
 = 0.1.0 =
 * First version.
