@@ -168,7 +168,7 @@
 				'<label class="epe-room-check"><input type="checkbox" id="epe-room-rec" checked> Record this class</label>' +
 				'<label class="epe-room-check"><input type="checkbox" id="epe-room-noface" checked> Hide my camera in the recording</label>' +
 				'<label class="epe-room-check"><input type="checkbox" id="epe-room-cut" checked> Cut silent parts and internet breaks from the recording</label>'
-				: '<p class="epe-muted">Use headphones if you can. Your teacher will see and hear you.</p>' +
+				: '<p class="epe-room-next">' + esc(nextText()) + '</p><p class="epe-muted">Use headphones if you can. Your teacher will see and hear you.</p>' +
 					(IS_G ? '<label class="epe-room-gname">Your name<input type="text" id="epe-room-gname" maxlength="40" autocomplete="name"></label><p class="epe-muted epe-room-gnote">This class may be recorded. Only the teacher and the students and parents of this class can watch the recording.</p>' : '')) +
 			'<button type="button" class="epe-btn epe-btn-big" id="epe-room-go" disabled>' + (IS_T ? 'Start class' : 'Join class') + '</button>' + meetBackup() + '</div></div>';
 		var go = $('#epe-room-go'), st = $('.epe-room-status'), gn = $('#epe-room-gname');
@@ -183,11 +183,12 @@
 			if (!camTrack) $('.epe-room-nocam').hidden = false;
 			st.textContent = !micTrack ? 'The microphone is not allowed, so your teacher cannot hear you. You can still join, see and listen.' : camTrack ? 'Camera and microphone are working.' : 'No camera found. You can still join with your voice.';
 			st.classList.toggle('is-bad', !micTrack); var ready = st.textContent;
-			if (IS_T || roomId) go.disabled = false; else waitTeacher(go, st, micTrack ? '' : ready);
+			go.disabled = false; if (IS_T) whoWaits(); else if (!roomId) waitTeacher(st, micTrack ? '' : ready);
 		}).catch(function () { st.textContent = 'The browser did not allow the microphone. Please allow it (lock icon near the address bar) and reload the page.'; st.classList.add('is-bad'); });
 		go.addEventListener('click', function () {
 			if (gn) { var nm = gn.value.trim(); if (!nm) { st.textContent = 'Please write your name first.'; st.classList.add('is-bad'); gn.focus(); return; } C.myName = nm; try { localStorage.setItem('epeGuestName', nm); } catch (e) {} }
-			go.disabled = true; go.textContent = 'Connecting...'; (IS_T ? startTeacher() : startStudent()).catch(function (e) { if (e.data && e.data.busy) { location.href = location.href.replace(/([?&])take=1(&|$)/, '$1'); return; } go.disabled = false; go.textContent = 'Try again'; st.textContent = e.message; st.classList.add('is-bad'); }); });
+			if (!IS_T && !roomId) return waitRoom();
+			go.disabled = true; go.textContent = 'Connecting...'; clearInterval(W.t); (IS_T ? startTeacher() : startStudent()).catch(function (e) { if (e.data && e.data.busy) { location.href = location.href.replace(/([?&])take=1(&|$)/, '$1'); return; } if (!IS_T && e.status === 410) { roomId = 0; return waitRoom(); } go.disabled = false; go.textContent = 'Try again'; st.textContent = e.message; st.classList.add('is-bad'); }); });
 	}
 	/* 1.11.0: camera and mic can be turned off before joining */
 	function ptState() {
@@ -208,13 +209,78 @@
 	}
 	function face(name, cls) { return '<i class="epe-room-face ' + cls + '" hidden><b>' + esc(String(name || 'S').trim().charAt(0).toUpperCase()) + '</b></i>'; }
 	function meetBackup() { return C.meet ? '<p class="epe-room-backup">Problem with the class here? <a href="' + esc(C.meet) + '" target="_blank" rel="noopener">Join on Google Meet instead</a></p>' : ''; }
-	function waitTeacher(go, st, extra) {
-		st.textContent = 'Waiting for your teacher to start the class...' + (extra ? ' ' + extra : '');
-		var t = setInterval(function () {
+	/* ---------- 1.19.0: waiting room. A child who is early comes in, checks the microphone, camera and sound, and waits. Nobody else is shown. ---------- */
+	var W = { t: 0, at: C.next ? Date.now() + C.next.secs * 1000 : 0 };
+	function left(ms) { var m = Math.ceil(ms / 60000), h = Math.floor(m / 60); return h ? h + (h === 1 ? ' hour' : ' hours') + (m % 60 ? ' ' + m % 60 + ' min' : '') : m + ' min'; }
+	function nextText() {
+		if (!C.next || roomId) return '';
+		var d = new Date(W.at), mine = ''; try { mine = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(/\s+/g, ' '); } catch (e) {}
+		if (W.at < Date.now()) return 'Class time: ' + C.next.label;
+		return 'Class starts: ' + C.next.day + ' at ' + C.next.label + (mine && mine !== C.next.label ? ' (' + mine + ' on your clock)' : '');
+	}
+	/* before "Join class" is tapped: say when the teacher is here */
+	function waitTeacher(st, extra) {
+		st.textContent = 'Your teacher has not started yet. Tap "Join class" to wait inside.' + (extra ? ' ' + extra : '');
+		clearInterval(W.t); W.t = setInterval(function () {
 			api('state?group=' + C.group).then(function (j) {
-				if (j.room) { clearInterval(t); roomId = j.room; C.teacher = j.teacher; go.disabled = false; st.textContent = 'Your teacher is here. Tap "Join class".'; go.classList.add('epe-btn-live'); }
-			}).catch(function (e) { if (IS_G && e.status === 403) { clearInterval(t); st.textContent = e.message; st.classList.add('is-bad'); } });
-		}, 5000);
+				if (W.in || !j.room || roomId) return;
+				clearInterval(W.t); roomId = j.room; C.teacher = j.teacher; st.textContent = 'Your teacher is here. Tap "Join class".'; $('#epe-room-go').classList.add('epe-btn-live'); var n = $('.epe-room-next'); if (n) n.textContent = '';
+			}).catch(function (e) { if (IS_G && e.status === 403) { clearInterval(W.t); st.textContent = e.message; st.classList.add('is-bad'); $('#epe-room-go').disabled = true; } });
+		}, 6000);
+	}
+	/* teacher, before the start: who is already waiting */
+	function whoWaits() {
+		var go = $('#epe-room-go'), p = document.createElement('p'); p.className = 'epe-room-next'; p.hidden = true; go.parentNode.insertBefore(p, go);
+		function ask() {
+			if (!p.isConnected) return clearInterval(W.t);
+			api('state?group=' + C.group).then(function (j) { var w = j.waiting || []; p.hidden = !w.length; p.textContent = w.length ? w.length + (w.length === 1 ? ' student is' : ' students are') + ' waiting: ' + w.slice(0, 12).join(', ') : ''; }).catch(function () {});
+		}
+		ask(); clearInterval(W.t); W.t = setInterval(ask, 8000);
+	}
+	function waitRoom() {
+		clearInterval(W.t); W.in = true;
+		body.innerHTML = '<div class="epe-room-w"><div class="epe-room-wmain"><div class="epe-room-wme"><video playsinline autoplay muted></video>' + face(C.myName, 'epe-room-myface') + '<span class="epe-room-name">You</span></div>' +
+			'<div class="epe-room-wcard"><h3>Waiting For Your Teacher</h3><p class="epe-room-wtime"></p><p class="epe-room-wleft"></p><p class="epe-room-wnote">You will go into the class by yourself when your teacher starts. Keep this page open.</p>' +
+			'<h4>Check Your Microphone</h4><div class="epe-room-wlevel"><i></i></div><p class="epe-room-wmic">Say hello. The line moves when we can hear you.</p>' +
+			'<h4>Check Your Sound</h4><button type="button" class="epe-room-wsound">Play A Sound</button><div class="epe-room-more epe-room-wdevs"><div class="epe-room-devs"></div></div></div></div>' +
+			'<div class="epe-room-bar">' + btn('mic', I.mic, 'Mic') + btn('cam', I.cam, 'Camera') + btn('full', I.full, 'Full screen') + '<button type="button" class="epe-room-b is-end" data-b="leave">' + I.leave + '<span>Leave</span></button></div></div>';
+		$('.epe-room-wme video').srcObject = local; barState(); liveOn(); moreSetup(); devices(); $('.epe-room-wdevs').addEventListener('click', function () { this.hidden = false; });
+		bar(function (k) {
+			if (k === 'mic') { if (micTrack && micTrack.readyState !== 'ended') { micTrack.enabled = !micTrack.enabled; barState(); } else reMic().catch(function () { toast('Please allow the microphone (lock icon near the address bar).'); }); }
+			if (k === 'cam') camButton();
+			if (k === 'full') fullScreen();
+			if (k === 'leave') { ended = true; waitStop(); if (local) local.getTracks().forEach(function (t) { t.stop(); }); location.href = C.portal; }
+		});
+		$('.epe-room-wsound').addEventListener('click', function () { beep([523, 659, 784], .3); this.textContent = 'Did You Hear It? Play Again'; });
+		waitTime(); W.c = setInterval(waitTime, 5000); W.l = setInterval(waitLevel, 90); waitAsk();
+	}
+	function waitTime() {
+		var a = $('.epe-room-wtime'), b = $('.epe-room-wleft'); if (!a) return; var ms = W.at - Date.now();
+		a.textContent = nextText(); a.hidden = !C.next;
+		b.textContent = !C.next ? 'Your teacher will be here soon.' : ms > 0 ? (ms < 86400000 ? 'Starts in ' + left(ms) : '') : 'Your teacher will be here soon.'; b.hidden = !b.textContent;
+	}
+	/* the line moves with the voice, so the child sees that the microphone works */
+	function waitLevel() {
+		var i = $('.epe-room-wlevel i'), n = $('.epe-room-wmic'); if (!i) return; var on = micTrack && micTrack.enabled && micTrack.readyState !== 'ended', m = 0;
+		if (on && W.src !== micTrack) { try { W.ac = W.ac || new (window.AudioContext || window.webkitAudioContext)(); if (W.node) W.node.disconnect(); W.node = W.ac.createMediaStreamSource(new MediaStream([micTrack])); W.an = W.ac.createAnalyser(); W.an.fftSize = 1024; W.node.connect(W.an); W.src = micTrack; } catch (e) {} }
+		if (on && W.an) { if (W.ac.state === 'suspended') W.ac.resume(); var d = new Uint8Array(1024); W.an.getByteTimeDomainData(d); d.forEach(function (v) { m = Math.max(m, Math.abs(v - 128)); }); }
+		W.lv = Math.max(m, (W.lv || 0) * .8); i.style.width = Math.min(100, W.lv * 1.6) + '%';
+		if (m > 10) W.ok = true;
+		n.textContent = !micTrack ? 'The microphone is not allowed. Tap Mic below and allow it.' : !on ? 'Your microphone is off. Tap Mic to turn it on.' : W.ok ? 'Your microphone works.' : 'Say hello. The line moves when we can hear you.'; n.classList.toggle('is-ok', !!(on && W.ok));
+	}
+	function waitStop() { W.in = false; clearInterval(W.c); clearInterval(W.l); clearTimeout(W.t); if (W.ac) { try { W.ac.close(); } catch (e) {} W.ac = W.src = W.an = W.node = null; } }
+	function waitAsk() {
+		if (!W.in || ended) return;
+		api('state?wait=1&group=' + C.group + (IS_G ? '&name=' + encodeURIComponent(C.myName) : '')).then(function (j) {
+			if (!W.in || ended) return;
+			if (!j.room) { W.t = setTimeout(waitAsk, W.at - Date.now() > 1200000 ? 15000 : 5000); return; }
+			roomId = j.room; C.teacher = j.teacher; after = 0; var c = $('.epe-room-wcard h3'); if (c) c.textContent = 'Your Teacher Is Here';
+			return startStudent().then(function () { waitStop(); chime('join'); toast('Your teacher is here. The class starts now.'); });
+		}).catch(function (e) {
+			if (!W.in || ended) return;
+			if (e.status === 403 || e.status === 409) { waitStop(); return classOver(e.message); }
+			roomId = 0; W.t = setTimeout(waitAsk, 5000);
+		});
 	}
 
 	/* ---------- polling the site for connect messages ---------- */
@@ -686,7 +752,7 @@
 	var S = { pc: null, dc: null, tries: 0, hand: false, joined: 0 };
 	function join() { S.joined = Date.now(); return api('join', { room: roomId, name: C.myName, low: S.low || 0, again: S.once ? 1 : 0 }).then(function (j) { S.once = true; if (j.room) { if (j.room !== roomId) after = 0; roomId = j.room; } if (j.teacher) C.teacher = j.teacher; if (j.me) C.me = j.me; return j; }); }
 	function startStudent() {
-		S.audio = document.createElement('audio'); S.audio.autoplay = true; S.audio.setAttribute('playsinline', ''); document.body.appendChild(S.audio);
+		if (S.audio) S.audio.remove(); S.audio = document.createElement('audio'); S.audio.autoplay = true; S.audio.setAttribute('playsinline', ''); document.body.appendChild(S.audio);
 		return join().then(function () {
 			studentUI();
 			fast(); poll();

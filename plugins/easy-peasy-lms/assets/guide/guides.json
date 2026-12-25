@@ -123,19 +123,19 @@
     "h": 1248
    },
    {
-    "id": "s-class",
+    "id": "s-wait",
     "title": "Class Join Karna",
     "sub": "Class se 5 minute pehle taiyar ho kar baith jayein.",
     "steps": [
-     "<b>Home</b> page kholein.",
-     "Teacher class shuru kare to <b>Join the class</b> ka button aata hai. Usay dabayein. Kuch classes mein <b>Join class</b> likha hota hai, jo class se 15 minute pehle khulta hai.",
-     "Mobile poochay to camera aur mic ke liye <b>Allow</b> dabayein, phir <b>Join class</b> dabayein.",
-     "Khamosh jagah baithein aur ho sakay to headphones lagayein."
+     "<b>Home</b> page par <b>Go To The Waiting Room</b> dabayein. Teacher aa chuki hon to <b>Join the class</b> likha hoga.",
+     "Camera aur mic ke liye <b>Allow</b> dabayein, phir <b>Join class</b>.",
+     "Teacher ke aane tak <b>class ka waqt</b> dekhein. Bol kar mic aur <b>Play A Sound</b> se awaz check karein.",
+     "Teacher class shuru karein to aap <b>khud andar</b> chale jayenge. Page khula rakhein."
     ],
     "tip": "Button nazar na aaye to page ko <b>Refresh</b> karein. Phir bhi na aaye to school ko WhatsApp karein.",
-    "since": "",
+    "since": "1.19.0",
     "w": 560,
-    "h": 452
+    "h": 834
    },
    {
     "id": "s-lesson",
@@ -230,19 +230,19 @@
     "h": 1248
    },
    {
-    "id": "s-class",
+    "id": "s-wait",
     "title": "Class Join Karna",
     "sub": "Class se 5 minute pehle taiyar ho kar baith jayein.",
     "steps": [
-     "<b>Home</b> page kholein.",
-     "Teacher class shuru kare to <b>Join the class</b> ka button aata hai. Usay dabayein. Kuch classes mein <b>Join class</b> likha hota hai, jo class se 15 minute pehle khulta hai.",
-     "Mobile poochay to camera aur mic ke liye <b>Allow</b> dabayein, phir <b>Join class</b> dabayein.",
-     "Khamosh jagah baithein aur ho sakay to headphones lagayein."
+     "<b>Home</b> page par <b>Go To The Waiting Room</b> dabayein. Teacher aa chuki hon to <b>Join the class</b> likha hoga.",
+     "Camera aur mic ke liye <b>Allow</b> dabayein, phir <b>Join class</b>.",
+     "Teacher ke aane tak <b>class ka waqt</b> dekhein. Bol kar mic aur <b>Play A Sound</b> se awaz check karein.",
+     "Teacher class shuru karein to aap <b>khud andar</b> chale jayenge. Page khula rakhein."
     ],
     "tip": "Button nazar na aaye to page ko <b>Refresh</b> karein. Phir bhi na aaye to school ko WhatsApp karein.",
-    "since": "",
+    "since": "1.19.0",
     "w": 560,
-    "h": 452
+    "h": 834
    },
    {
     "id": "f-recs",
@@ -591,10 +591,10 @@
      "Apni class ke neeche <b>Start class in the portal</b> dabayein.",
      "<b>Send reminder</b> se students ko WhatsApp par yaad dila saktay hain.",
      "<b>Class Link</b> ek hi dafa bhejein. Har class mein sab bachay isi link se aate hain.",
-     "Google Meet wali class ke liye <b>Join class</b> dabayein."
+     "Jo bachay pehle aa jayein un ke naam <b>Start class</b> ke upar nazar aate hain."
     ],
     "tip": "Trial student ke liye <b>One-Day Links</b> se sirf us din ka link banayein.",
-    "since": "1.18.1",
+    "since": "1.19.0",
     "w": 560,
     "h": 1107
    },
@@ -624,7 +624,7 @@
      "Aakhir mein <b>End class</b> dabayein."
     ],
     "tip": "End class ke baad recording save hone tak page band na karein.",
-    "since": "1.18.1",
+    "since": "1.19.0",
     "w": 560,
     "h": 1341
    },
@@ -639,7 +639,7 @@
      "Class ke baad <b>Copy Report</b>: kaun aya, kitni dair raha."
     ],
     "tip": "Class Link se aane wale bachon ki haaziri My Classes mein khud lagayein.",
-    "since": "1.18.1",
+    "since": "1.19.0",
     "w": 560,
     "h": 805
    },
@@ -654,7 +654,7 @@
      "<b>Save Recording</b> dabayein. Students ko yahi nazar aaye gi."
     ],
     "tip": "Poori recording mehfooz rehti hai. Bring Back The Full Recording se wapas aa jati hai.",
-    "since": "1.18.1",
+    "since": "1.19.0",
     "w": 560,
     "h": 1142
    },

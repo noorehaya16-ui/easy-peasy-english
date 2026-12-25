@@ -64,6 +64,22 @@ function epe_class_status( $g ) {
 	return $out;
 }
 
+/** The next class of a group, for the waiting room: array( label "3:00 PM", day "Today", secs until the start; minus = the time has passed ) or null when the time is not known. */
+function epe_class_next( $g ) {
+	$min = epe_parse_class_time( $g->class_time );
+	if ( null === $min ) return null;
+	$now  = new DateTime( 'now', wp_timezone() );
+	$days = epe_parse_class_days( isset( $g->days ) ? $g->days : '' );
+	for ( $i = 0; $i < 8; $i++ ) {
+		$at = ( clone $now )->modify( "+$i day" )->setTime( intdiv( $min, 60 ), $min % 60 );
+		if ( null !== $days && ! in_array( (int) $at->format( 'N' ), $days, true ) ) continue;
+		$secs = $at->getTimestamp() - $now->getTimestamp();
+		if ( $secs < -EPE_CLASS_LENGTH_MIN * 60 ) continue; // that class is over
+		return array( 'label' => $at->format( 'g:i A' ), 'day' => 0 === $i ? 'Today' : ( 1 === $i ? 'Tomorrow' : $at->format( 'l' ) ), 'secs' => $secs );
+	}
+	return null;
+}
+
 /** Big banner(s) at the top of a dashboard for these groups. $who = name shown for parents ("Ali's class"). */
 function epe_live_class_banner( $groups, $who = '' ) {
 	$h      = '';
