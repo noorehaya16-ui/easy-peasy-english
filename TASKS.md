@@ -40,7 +40,7 @@ Last updated: 23 December 2026. Claude updates this file after every piece of wo
   - [ ] easy-peasy-wordpower **v0.3.2** (0.1.1, 0.2.0, 0.3.0 aur 0.3.1 ki jagah seedha ye): bachon ke words par real photos, "My Words" box, Mastered ki wazahat
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
-- [ ] Games → Drafts: "Idioms In Pictures 1, 2, 3" trash karein (owner ko tasveerein pasand nahi aayin; media delete ho chuka)
+- [x] Purane "Idioms In Pictures" drafts trash ki jagah naye content aur sahi pictures ke saath dobara banaye (25 Dec)
 - [x] 19 Dec: Enroll form emails theek (WP Mail SMTP Gmail token dobara allow kiya). 7-10 din baad dobara check karna
 - [ ] Idiom cartoons: website par lagane se pehle owner ko sample dikhana (19 Dec: random lagane par owner naraz, sab hata diya)
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
@@ -93,8 +93,10 @@ Last updated: 23 December 2026. Claude updates this file after every piece of wo
 - [ ] Pre A1 units 21–30 ki illustrations
 
 ## Games
-- [ ] True/False games 4078 aur 4172 mein reasons daalne hain
-- 25 Dec check: live par 56 games (53 publish, 3 draft). Aakhri naye games 14 Dec ko aaye; "10 new games daily" wala scheduled task 14 Dec se band hai. Owner se poochha ke dobara chalana hai ya nahi. Games 1.5.0 live hai.
+- [x] 25 Dec: True/False games 4078 aur 4172 mein 12 naye sawal, har ek ke saath English + Urdu reason (content/games-tf-reasons/tf-reasons.json)
+- [x] 25 Dec: "10 new games daily" wala scheduled task dobara chalu (14 Dec se band tha); prompt mein Title Case aur har True/False line mein reason zaroori
+- [x] 25 Dec: 17 Pre A1 games ka naya content live (tools/push-games-v13.py), pages bina error ke khulte hain
+- [ ] 25 Dec: "Idioms In Pictures 1, 2, 3" (4281, 4283, 4285) dobara banaye, abhi DRAFT: har sawal par owner ke apne poster ka cartoon usi idiom ka, idiom + example + 4 matlab. 36 idioms, covers lage. Owner preview dekh kar haan kahe to Publish. Build: content/idioms/games/build_idiom_games.py. Note: bohat se posters ke cartoons idiom nahi dikhate (sirf character), aur kuch posters par ek hi cartoon (114=146, 122=127), is liye "picture dekh kar idiom pehchano" wala game theek nahi
 
 ## WordPower
 - [x] v0.1.0 live: /wordpower/ chal raha hai, REST theek hai
