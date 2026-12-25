@@ -1,0 +1,1285 @@
+@id 415
+@can
+I can choose formal or informal language at work.
+I can turn a casual message into a formal one.
+I can apologise to a client for a bad message.
+I can explain a simple company rule about messages.
+
+# Lead In
+You get this message from a bank: "Hey! Ur card is ready lol." Would you trust this bank?
+1. Do you write to your boss in the same way as to your friends?
+2. Which short forms (tmrw, u, pls) do you use?
+3. Did a message ever sound rude to you by mistake?
+
+# The Situation =
+# Discussion Questions =
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| formal | polite and correct, for offices and clients | formal language, a formal letter
+| casual | relaxed, for friends | a casual message, casual clothes
+| client | a person or company that buys your service | an important client
+| greeting | the first words of a message | a polite greeting
+| apologise | say sorry in a formal way | apologise for a mistake
+| attend | go to a meeting or event | attend a meeting
+| contact | write to or call someone | contact a client
+| template | a ready text that you can use again | use a template
+
+# Useful Phrases = Expressions for opinions and suggestions
+
+# Listening: Mr. Usman Talks To Hira
+> Mr. Usman: Hira, do you have a minute? I saw your message to Mr. Farooq.
+> Hira: Is something wrong? I told him that I couldn't come.
+> Mr. Usman: The information was right, but the style was too casual. "Will ping u" is for friends.
+> Hira: Oh no. I always write like that. Is he upset?
+> Mr. Usman: He was surprised. He has been our client for eleven years.
+> Hira: I'm so sorry. Should I send an email?
+> Mr. Usman: Call him first, and then send a short, formal email with a new time.
+> Hira: I'll do it right now. Could you check the email before I send it?
+
+1. What was wrong with the message? [[*The style / The information / The day]]
+2. How long has Mr. Farooq been a client? [[*Eleven years / One year / Two weeks]]
+3. What should Hira do first? [[*Call him / Send an email / Wait]]
+4. What does she ask her manager to do? [[*Check the email / Call the client / Change the time]]
+
+# Reading: Two Wardrobes
+Language is like clothes. In your wardrobe there is a comfortable old T-shirt and a good suit. Neither of them is wrong. But nobody goes to a job interview in pyjamas, and nobody wears a suit to bed.
+Informal English is your T-shirt: "Hey", "can't", "asap", "thx". It is quick and warm. Formal English is your suit: "Dear Ms. Noor", "I am unable to", "as soon as possible", "Thank you very much". It is slower, and it shows respect.
+How do you choose? Ask three questions. Do I know this person well? Is it good or bad news? Will other people read it later? If you are not sure, wear the suit. A client can always say, "Please call me Ali," and then you can relax. It is much harder to go the other way.
+And one more thing: watch your reader. If the client writes "Hi Hira, no problem, see you Monday!", you can loosen your tie a little.
+1. What is formal English compared to? [[*A suit / A T-shirt / Pyjamas]]
+2. When should you be formal? [[*When you are not sure / Never / Only with friends]]
+3. Which one is informal? [[*asap / as soon as possible / I am unable to]]
+4. What can you do if the client is relaxed? [[*Relax your style a little / Stop writing / Use slang]]
+
+# Grammar In Context: Full Forms In Formal Writing
+In formal messages we use full forms and full words: can't = **cannot / am unable to**, I'll = **I will**, tmrw = **tomorrow**.
+1. I [[*am unable to / can't / cant]] attend the meeting. (formal)
+2. I [[*will / 'll / gonna]] contact you later today. (formal)
+3. We [[*would like / wanna / want]] to invite you to our office. (formal)
+4. Please reply as soon as [[possible]].
+
+# Practice
+## Exercise 1: Formal or informal?
+1. "Dear Mr. Farooq," [[*formal / informal]]
+2. "Will ping u later." [[*informal / formal]]
+3. "I apologise for the delay." [[*formal / informal]]
+4. "No worries!" [[*informal / formal]]
+## Exercise 2: Write the formal word
+1. tmrw [[tomorrow]]
+2. thx [[thank you]]
+3. Hey Farooq! [[Dear Mr. Farooq,|Dear Mr. Farooq|Dear Mr Farooq|Dear Mr Farooq,]]
+## Exercise 3: Make it formal
+1. "Sorry, running late, b there in 10" [[write: I am sorry, but I am running late. I will be there in ten minutes.]]
+
+# Case Study: Repair The Relationship = Decision task
+# Present Your Solution =
+
+# Writing: Hira's New Message
+Write the message that Hira should send to Mr. Farooq. Say sorry, give a reason and offer a new time. Write 50 to 70 words.
+[[write: Dear Mr. Farooq, I am sorry about my message yesterday. It was not the right way to write to you. I am unable to attend our meeting tomorrow, because I have a training day. Would it be possible to meet on Thursday at 11 a.m. instead? I will call you this afternoon to confirm. Thank you for your understanding. Kind regards, Hira Siddiqui]]
+**Check your writing:** a formal greeting / no short forms / a new time / Kind regards.
+
+# Professional Tip
+Before you press Send, imagine that your manager is reading the message aloud in a meeting. If you feel embarrassed, change it.
+
+=roleplay
+You must tell a client that you can't come.
+* I am sorry, but I am unable to attend tomorrow's meeting. = Formal and clear.
+- Sorry, can't make it tmrw! = Too casual for a client.
+- I will not come. = No apology and no reason.
+
+You want to say that you will write again.
+* I will contact you later today. = Formal and exact.
+- Will ping u later. = Only for close colleagues.
+- Wait for me. = This sounds like an order.
+
+Your casual message surprised a client. You call.
+* I would like to apologise for my message yesterday. = A direct and polite start.
+- You didn't answer me. Why? = This blames the client.
+- It was a joke. = It was not a joke.
+
+A client writes: "Hi Hira, please call me Farooq!"
+* Thank you, Farooq. See you on Thursday. = You follow the client's style.
+- Hey bro! = Too far!
+- Dear Sir Mr. Farooq Sahib Esquire, = Now it is too formal.
+
+=order
+Put the formal message in order.
+Dear Mr. Farooq,
+I am sorry, but I am unable to attend tomorrow.
+Would it be possible to meet on Thursday?
+Thank you for your understanding.
+Kind regards, Hira Siddiqui
+
+Make the sentence.
+I suggest
+that she
+calls
+Mr. Farooq
+today.
+
+Make the sentence.
+I would
+like to
+apologise
+for
+my message.
+
+=mistake
+I am *unable attend* the meeting. = unable to attend | "Unable to" + verb.
+I apologise *of* the mistake. = for | "Apologise for".
+*Hey* Mr. Farooq, thank you for your call. = Dear | Use "Dear" with a client.
+I will contact *to you* later. = you | "Contact" has no "to".
+Why don't we *writing* a template? = write | "Why don't we" + simple verb.
+I suggest that she *to call* him. = calls | "Suggest that she" + calls.
+
+=race
+vocab
+short form = a word like tmrw or asap
+
+=sort
+groups: Formal | Informal
+Formal: Dear Ms. Noor,
+Formal: I am unable to attend.
+Formal: I will contact you today.
+Formal: Kind regards,
+Informal: Hey!
+Informal: can't make it
+Informal: Will ping u later.
+Informal: thx
+
+=gaps Fill The Message
+[[Dear]] Mr. Farooq,
+I am sorry, but I am [[unable]] to attend tomorrow's meeting. Would it be [[possible]] to meet on Thursday instead?
+I will [[contact]] you later today. Thank you for your understanding.
+Kind [[regards]], Hira Siddiqui
+extra: hey, ping, can't
+
+@id 424
+@can
+I can say if meetings should be in English or not.
+I can give reasons with "The main reason is ...".
+I can disagree politely with a colleague.
+I can suggest a compromise for my team.
+
+# Lead In
+In a meeting your best engineer stays silent. Later he explains a brilliant idea to you in Urdu, in the lift.
+1. Which language do people use in meetings where you work or study?
+2. When do you change from one language to another?
+3. Do people lose good ideas because of English?
+
+# Debate Question =
+# Points For And Against = ➕/➖ Points for and against
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| hold a meeting | have a meeting | hold a weekly meeting
+| staff | the people who work in a company | office staff, train the staff
+| mother tongue | the first language that you learned | speak your mother tongue
+| career | your working life | career chances
+| confident | sure that you can do something | feel confident
+| compromise | a solution where both sides give a little | reach a compromise
+| agenda | the list of topics for a meeting | send the agenda
+| summary | the main points in a few lines | write a short summary
+
+# Useful Phrases = Useful language
+
+# Listening: The New Rule
+> Sameer: Have you seen the email? From Monday, all meetings will be held in English.
+> Rukhsana: I think it's a good idea. We have clients in Dubai and London.
+> Sameer: I see your point, but Mr. Bashir hasn't said a word in English for years.
+> Rukhsana: That's true, and he knows the machines better than anyone.
+> Sameer: So what can we do?
+> Rukhsana: How about this: the agenda and the summary are in English, but people can explain ideas in Urdu.
+> Sameer: That's a good compromise. And maybe one English meeting a week for practice?
+> Rukhsana: Exactly. Let's suggest it to the manager.
+
+1. When does the new rule start? [[*On Monday / Today / Next year]]
+2. What does Mr. Bashir know well? [[*The machines / English / The clients]]
+3. What will be in English? [[*The agenda and the summary / Everything / Nothing]]
+4. How many English meetings a week do they suggest? [[*One / Five / Three]]
+
+# Reading: The Meeting With Two Doors
+A shoe company in Sialkot had a problem. Its sales team spoke English all day, and its workshop team spoke Punjabi. In meetings the sales team talked, and the workshop team looked at their hands.
+One day the company lost 3,000 pairs of football boots, because the glue was wrong. A worker called Shafiq had seen the problem two weeks earlier. "Why didn't you tell us?" asked the director. "I did not have the words," he said.
+The director did not cancel English. She opened two "doors". The first ten minutes of each meeting are now in Punjabi or Urdu: everybody says what is going wrong. Then a young assistant writes it on the board in English, and the second half is in English.
+After six months something funny happened. Shafiq started to correct the English on the board. "It is not 'glue problem'," he said. "It is 'a problem with the glue'." Nobody has lost a boot since then.
+1. What was the problem in the meetings? [[*The workshop team did not speak / They were too long / The director was angry]]
+2. What did Shafiq know? [[*The glue was wrong / English grammar / The price of boots]]
+3. What happens in the first ten minutes now? [[*People speak Punjabi or Urdu / They drink tea / They learn English]]
+4. What does the end of the story show? [[*Shafiq's English improved / Shafiq left / English is useless]]
+
+# Grammar In Context: Meetings Are Held
+We use **be + third form** when the action is more important than the person: Meetings **are held** in English. The summary **is written** on the board.
+1. All meetings [[*are held / hold / are hold]] on Mondays.
+2. The agenda [[*is sent / sends / is send]] one day before.
+3. Ideas may be [[*lost / lose / losing]] if people can't explain them.
+4. The rule will [[be]] changed next month.
+
+# Practice
+## Exercise 1: For or against English meetings?
+1. "Staff get practice for foreign clients." [[*for / against]]
+2. "Some people may stay silent." [[*against / for]]
+3. "It helps young employees in their career." [[*for / against]]
+## Exercise 2: Choose the polite reply
+1. "Everyone must speak only English!" [[*I see your point, but some people may stay silent. / That is a stupid rule.]]
+2. "Urdu is not professional." [[*I'm afraid I disagree, because good ideas come in every language. / You are not professional.]]
+## Exercise 3: Suggest a compromise
+1. Half of the team wants English, and half wants Urdu. [[write: How about writing the summary in English and discussing difficult points in Urdu?]]
+
+# Polite Disagreement Practice =
+# One Minute Speech Plan = One-minute speech plan
+
+# Case Study: The Silent Expert
+Your company makes solar panels. A client from Germany is joining the meeting tomorrow. Your best technician, Mr. Yaqoob, knows everything about the panels, but he speaks very little English. The client wants to ask technical questions.
+1. Who should speak in the meeting?
+2. How can you prepare Mr. Yaqoob today?
+3. What will you tell the client at the start?
+[[write: Mr. Yaqoob should be in the meeting, because he is the expert. Today we can prepare ten important words and three pictures with him. At the start I will say, "Mr. Yaqoob is our expert. He will explain in Urdu, and I will translate for you."]]
+
+# Writing: An Email To The Manager
+Write 70 to 90 words to your manager about the new English rule. Give your opinion, one reason and one suggestion.
+[[write: Dear Ms. Farah, Thank you for your email about English meetings. In my opinion, it is a good step, because we often work with foreign clients. However, some colleagues may stay silent, and we could lose their ideas. I would like to suggest a compromise: the agenda and the summary could be in English, but everybody may explain difficult points in Urdu. We could also hold one short English meeting every week for practice. What do you think? Kind regards, Sameer Aslam]]
+**Check your writing:** opinion / However / a suggestion / a polite question.
+
+# Professional Tip
+Send three difficult words with the agenda, one day before the meeting. Quiet colleagues will arrive with something to say.
+
+=roleplay
+A colleague says: "English meetings are a waste of time."
+* I see your point, but they are good practice for our clients. = Polite, with a reason.
+- You are just lazy. = This is an insult.
+- I am disagree. = Say "I disagree".
+
+Someone is silent in the meeting. You are the chair.
+* Yaqoob, what do you think? You can answer in Urdu if you like. = You make space for an idea.
+- Yaqoob, why are you sleeping? = This embarrasses him.
+- Only English people may talk. = Good ideas get lost.
+
+You want to give a reason.
+* The main reason is that we have clients abroad. = A full, clear sentence.
+- The main reason is because clients. = The grammar is wrong.
+- Reason: abroad. = This is not a sentence.
+
+The team can't agree.
+* How about a compromise? One English meeting a week. = A solution for both sides.
+- Let's fight about it tomorrow. = This solves nothing.
+- The loudest person wins. = Not a professional way!
+
+=order
+Put the speech in order.
+Today I would like to talk about English in meetings.
+In my opinion, it is useful but not always.
+The main reason is that we have foreign clients.
+However, some people may stay silent.
+For these reasons, I suggest a compromise.
+
+Make the sentence.
+I see
+your point,
+but
+some people
+may
+stay silent.
+
+Make the sentence.
+All meetings
+will be
+held
+in English
+from
+Monday.
+
+=mistake
+Meetings are *hold* on Mondays. = held | Hold, held, held.
+I am *agree* with you. = I agree | "Agree" is a verb; no "am".
+The staff *is* tired of long meetings. = are | "Staff" = people.
+The main reason is *because* clients need it. = that | "The reason is that".
+How about *to write* a summary? = writing | "How about" + -ing.
+Let's discuss *about* the rule. = (no "about") | "Discuss something".
+
+=race
+vocab
+from my point of view = in my opinion
+
+=sort
+groups: Agree | Disagree Politely | Compromise
+Agree: Exactly.
+Agree: That's a good point.
+Agree: I agree with you.
+Disagree Politely: I see your point, but ...
+Disagree Politely: I'm afraid I disagree.
+Disagree Politely: That may be true, but ...
+Compromise: How about half and half?
+Compromise: Maybe we could do both.
+Compromise: Let's try it for a month.
+
+=gaps Fill The Email
+Dear Ms. Farah,
+In my [[opinion]], English meetings are useful, because we have clients abroad. [[However]], some colleagues may stay silent.
+I would like to suggest a [[compromise]]: the [[agenda]] could be in English, but people may explain difficult [[points]] in Urdu.
+Kind regards, Sameer Aslam
+extra: secret, holiday, because of
+
+@id 433
+@can
+I can welcome a visitor to the office.
+I can offer a seat and a drink politely.
+I can make small talk about a journey.
+I can guide a visitor to the right room.
+
+# Lead In
+A visitor stands at reception for five minutes. Three people walk past, and nobody says hello.
+1. How does the visitor feel about this company?
+2. What is the first thing that you say to a visitor?
+3. What do you offer: tea, water or coffee?
+
+# Situation Card =
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| reception | the place where visitors arrive | the reception area, at reception
+| visitor | a person who comes to see someone | welcome a visitor
+| appointment | a planned time to meet someone | have an appointment
+| expect | know that someone will come | She is expecting you.
+| journey | a trip from one place to another | a good journey, a long journey
+| host | the person that the visitor comes to see | call the host
+| floor | one level of a building | on the second floor
+| small talk | a friendly, light conversation | make small talk
+
+# Useful Phrases =
+
+# Pronunciation: A Warm Welcome
+"GOOD MORning, sir. | WELcome to TECHwave." Smile, and let your voice go down softly at the end. "Can I HELP you?" goes up.
+1. "Can I help you?" goes [[*up / down]] at the end.
+
+# Model Dialogue: Mr. Farhan Arrives = Model dialogue
+
+# Listening: Check Your Understanding
+1. What time is the meeting? [[*At ten / At two / At nine]]
+2. Where did Mr. Farhan come from? [[*Karachi / Lahore / Quetta]]
+3. What was a little late? [[*His flight / His taxi / The meeting]]
+4. How does he like his tea? [[*Without sugar / With sugar / With milk only]]
+5. Where is the meeting room? [[*On the second floor / Next to reception / On the third floor]]
+
+# Reading: The Best Job In The Building
+Mr. Ghulam Rasool has stood at the door of a big office in Karachi for twenty-six years. He is not a manager, but everybody knows his name, and he knows everybody's.
+"People think that my job is to open the door," he says. "No. A door is easy. My job is the first ten seconds."
+He has a small notebook. When a visitor comes for the second time, he can say, "Welcome back, Ms. Lodhi. Green tea, no sugar?" Once a tired businessman came from Oslo. Mr. Rasool saw his wet shoes and brought him dry slippers and a newspaper. The man signed a contract that afternoon. "The price was a little high," he told the director, "but a company that sees my shoes will also see my problems."
+Last year the company bought a machine for visitors. You type your name, and it prints a card. Mr. Rasool looked at it for a long time. "It is very good," he said politely, "but it does not see shoes."
+1. How long has he worked at the door? [[*26 years / 10 years / 1 year]]
+2. What is in his notebook? [[*Notes about visitors / Phone numbers of doors / Prices]]
+3. What did he give the man from Oslo? [[*Slippers and a newspaper / A contract / Green tea]]
+4. What does he think about the machine? [[*It can't notice people's needs / It is broken / It is better than him]]
+
+# Grammar In Context: Would You Like ...?
+Offers: **Would you like** + thing (some tea) or **to** + verb (to sit down). Do not use "Do you want" with a visitor.
+1. Would you like [[*some water / to water / water to]]?
+2. Would you like [[*to wait / wait / waiting]] here?
+3. Ms. Sana [[*is expecting / expecting / expects to]] you.
+4. Please have [[a]] seat.
+
+# Practice
+## Exercise 1: Receptionist or visitor?
+1. "Did you have a good journey?" [[*receptionist / visitor]]
+2. "I have an appointment at ten." [[*visitor / receptionist]]
+3. "Please follow me." [[*receptionist / visitor]]
+## Exercise 2: Complete the welcome
+1. Good morning. [[Welcome]] to Techwave.
+2. She is [[expecting]] you.
+3. I'm sorry to keep you [[waiting]].
+## Exercise 3: What do you say?
+1. The visitor is twenty minutes early. [[write: Good morning, sir. You are a little early. Please have a seat, and I will tell Ms. Sana that you are here.]]
+2. The host is in another meeting. [[write: I'm sorry to keep you waiting. Ms. Sana is still in a meeting. Would you like some tea?]]
+
+# Role Cards =
+# Variation Challenges =
+
+# Case Study: Three Visitors At Once
+It is 9:55. Three people come to your desk at the same time: an important client for a 10:00 meeting, a courier with a heavy box, and an old man who has the wrong building. The phone is ringing too.
+1. Who do you speak to first? What do you say?
+2. What do you say to the others?
+3. How can you help the old man?
+[[write: First I say hello to all three: "Good morning, everyone. I'll be with you in a moment." Then I call the host for the client, because the meeting is in five minutes. I ask the courier to put the box by the wall. Then I offer the old man a chair and look for the right address for him.]]
+
+# Writing: A Message To The Host
+The visitor has arrived early. Write a short message to Ms. Sana. Say who is here, where he is and what you gave him. Write 30 to 50 words.
+[[write: Dear Ms. Sana, Mr. Farhan Siddiqui from Karachi has arrived for the 10:00 meeting. He is a little early. He is sitting in the reception area, and I have given him some tea. Shall I bring him up at ten, or would you like to come down? Hira]]
+**Check your writing:** who / where / a question.
+
+# Professional Tip
+Learn the visitor's name before they arrive and use it one time: "Welcome, Mr. Siddiqui." People remember the place where they were expected.
+
+=roleplay
+A visitor comes in and looks around.
+* Good morning. Welcome to Techwave. Can I help you? = Warm and professional.
+- Yes? = Too short. It sounds cold.
+- Who are you? = This is rude.
+
+The visitor says: "I have a meeting with Ms. Sana."
+* Yes, she is expecting you. Please have a seat. = It shows that the visit is planned.
+- Are you sure? = This makes him nervous.
+- Sana! Someone is here! = Don't shout across the office.
+
+You want to offer a drink.
+* Would you like some tea or water while you wait? = Polite, with a choice.
+- You want tea? = Too direct for a visitor.
+- Tea is there. = He is a guest!
+
+The host is late.
+* I'm sorry to keep you waiting. She will be here in five minutes. = Sorry + clear time.
+- She is always late. = Never speak badly about a colleague.
+- Wait. = This is an order.
+
+=order
+Put the visit in order.
+Welcome the visitor.
+Ask for the name and the meeting.
+Offer a seat and a drink.
+Tell the host that the visitor is here.
+Guide the visitor to the room.
+Say, "Ms. Sana will join you in a moment."
+
+Make the question.
+Would you
+like
+some tea
+while
+you wait?
+
+Make the sentence.
+The meeting
+room
+is on
+the second
+floor.
+
+=mistake
+Welcome *in* Techwave. = to | "Welcome to" a place.
+Would you like *drink* some tea? = to drink | "Would like to" + verb.
+Please have *seat*. = a seat | "Have a seat" = sit down.
+She *is expect* you. = is expecting | "Is" + -ing.
+The room is *in* the second floor. = on | "On the second floor".
+Did you *had* a good journey? = have | After "did" use the simple verb.
+
+=race
+vocab
+
+=sort
+groups: Say To A Visitor | Don't Say
+Say To A Visitor: Welcome to our office.
+Say To A Visitor: Please have a seat.
+Say To A Visitor: Did you have a good journey?
+Say To A Visitor: Please follow me.
+Don't Say: What do you want?
+Don't Say: Sit there.
+Don't Say: You are late.
+Don't Say: I don't know. Ask someone.
+
+=gaps Fill The Dialogue
+Hira: Good morning, sir. [[Welcome]] to Techwave.
+Mr. Farhan: Good morning. I have an [[appointment]] with Ms. Sana.
+Hira: Yes, she is [[expecting]] you. Please have a [[seat]]. Would you like some tea?
+Mr. Farhan: That would be lovely. No sugar, please.
+Hira: Of course. The meeting room is on the second [[floor]].
+extra: chair of, waiting for, ticket
+
+@id 439
+@can
+I can write an email to confirm a meeting.
+I can give the day, date, time and place.
+I can ask the reader to confirm.
+I can offer another time politely.
+
+# Lead In
+Two managers wait for each other: one in Lahore, one in Faisalabad. Both of them are on time.
+1. What went wrong?
+2. Do you confirm your meetings? How?
+3. Which details do people forget most often?
+
+# Your Task = The task
+# Step By Step Guide = Step-by-step guide
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| confirm | say that something is certain | confirm a meeting
+| supplier | a company that sells you materials | a supplier company
+| subject line | the title of an email | a clear subject line
+| suitable | right for you | a suitable time
+| head office | the main office of a company | at our head office
+| prefer | like one thing more | prefer a different time
+| warehouse | a building where goods are kept | at the warehouse
+| candidate | a person who wants a job | a job candidate
+
+# Useful Phrases = Useful language
+# Model Email = Model answer
+
+# Listening: Checking The Details
+> Zainab: Good morning, Mr. Usman. This is Zainab from Noor Textiles. Did you get my email?
+> Mr. Usman: Yes, thank you. Wednesday is fine, but three o'clock is difficult. I have another meeting in Lahore at noon.
+> Zainab: Would half past four be suitable?
+> Mr. Usman: Yes, that's much better.
+> Zainab: Great. So, Wednesday, 18 March, at 4:30 p.m., at our head office in Faisalabad.
+> Mr. Usman: Correct. Is there parking?
+> Zainab: Yes, behind the building. I'll send you a new confirmation with a map.
+> Mr. Usman: Perfect. See you on Wednesday.
+
+1. Why is three o'clock difficult? [[*He has a meeting in Lahore / He is ill / The office is closed]]
+2. What is the new time? [[*4:30 p.m. / 3:30 p.m. / 4:00 p.m.]]
+3. Where can he park? [[*Behind the building / On the road / In Lahore]]
+4. What will Zainab send? [[*A new confirmation with a map / A car / A supplier]]
+
+# Reading: Four Lines That Saved A Company
+In 2019 a young assistant, Rameen, started work at a small furniture company in Chiniot. Her boss agreed on everything by phone. "I shake hands with my voice," he used to say.
+Rameen did not say anything. But after every call she wrote four lines to the client: what, when, where, how much. "Could you please confirm?" At first her boss laughed. "You write more letters than a poet!"
+In the winter a hotel said, "We ordered forty tables, not four hundred." The company had already bought the wood. Her boss sat down and put his hand on his forehead. It was the end of his business.
+Then Rameen opened her computer. There it was, from 9 November: "400 tables, delivery on 15 January. Could you please confirm?" And under it, one line from the hotel: "Confirmed. Thank you."
+The hotel took all four hundred. Today there is a wooden sign on Rameen's desk. Her boss made it himself: "Please confirm."
+1. How did the boss agree on orders? [[*By phone / By email / By letter]]
+2. What did Rameen write after each call? [[*Four lines with the details / A poem / A bill]]
+3. How many tables did the hotel really order? [[*400 / 40 / 15]]
+4. What saved the company? [[*The confirmation email / A new hotel / The phone call]]
+
+# Grammar In Context: Prepositions Of Time And Place
+**on** + day or date, **at** + clock time, **at** our head office, **in** + city or month, **by** + the last moment.
+1. The meeting is [[*on / in / at]] Wednesday.
+2. It starts [[*at / on / in]] 3:00 p.m.
+3. Our office is [[*in / on / at]] Faisalabad.
+4. Please reply [[by]] Monday.
+
+# Practice
+## Exercise 1: Choose the best subject line
+1. [[*Meeting confirmation: Wednesday, 3:00 p.m. / Hello / Meeting!!!]]
+## Exercise 2: Complete the email
+1. I am writing to [[confirm]] your meeting with Mr. Ali.
+2. The meeting will be [[held]] at our head office.
+3. If you [[prefer]] a different time, please let me know.
+4. We look forward to [[meeting]] you.
+## Exercise 3: What is missing?
+1. "Dear Ms. Nida, the meeting is on Monday at our warehouse in Lahore." [[*the time / the day / the place]]
+2. "Dear Mr. Javed, the interview is at 11 a.m. at our office." [[*the day / the time / the name]]
+
+# Case Study: Two Meetings, One Manager
+Your manager, Mr. Kamran, told Client A "Tuesday at two" by phone. You already confirmed Client B for the same time by email. Client A is new, and Client B travels from another city.
+1. Which meeting do you move, and why?
+2. What do you say to the client?
+3. How can you stop this next time?
+[[write: I move the meeting with Client A, because Client B has a confirmation and a long journey. I call Client A and say, "I am very sorry. Would it be possible to meet at four, or on Wednesday morning?" Next time all meetings go into one calendar on the same day.]]
+
+# Writing: Your Turn = Your turn
+[[write: Subject: Interview confirmation: Friday, 11:00 a.m. Dear Mr. Javed, I am writing to confirm your interview with our HR manager on Friday, 20 March, at 11:00 a.m. The interview will be held at our head office on Main Boulevard, Faisalabad. Please bring your CNIC and your certificates. Could you please confirm that this time is suitable? If you prefer a different time, please let me know by Wednesday. Best regards, Zainab Ahmed]]
+
+# Professional Tip
+Write the day and the date: "Wednesday, 18 March". If they do not match, your reader will notice the mistake before it is too late.
+
+=roleplay
+You agreed on a meeting by phone.
+* I send a short email with the day, date, time and place. = Now both sides have it in writing.
+- I hope that they remember. = Hope is not a plan.
+- I call again every hour. = This is annoying.
+
+You want the client to answer.
+* Could you please confirm that this time is suitable? = Polite and clear.
+- Answer me. = This is an order.
+- Confirm is it OK you? = The grammar is wrong.
+
+The client can't come at three.
+* No problem. Would half past four be suitable? = You offer another time.
+- Then no meeting. = This is not helpful.
+- You must come at three. = Clients have a choice.
+
+You finish the email.
+* We look forward to meeting you. Best regards, Zainab = Professional.
+- We look forward to meet you. = We need "meeting".
+- Bye bye, Zainab = For friends only.
+
+=order
+Put the email in order.
+Subject: Meeting confirmation
+Dear Mr. Usman,
+I am writing to confirm your meeting on Wednesday.
+Could you please confirm that this time is suitable?
+Thank you for your time.
+Best regards, Zainab Ahmed
+
+Make the sentence.
+The meeting
+will be
+held
+at our
+head office.
+
+Make the sentence.
+If you prefer
+a different
+time,
+please
+let me
+know.
+
+=mistake
+I am writing *for* confirm the meeting. = to | "I am writing to" + verb.
+The meeting is *in* Wednesday. = on | "On" with days.
+We look forward to *meet* you. = meeting | "Look forward to" + -ing.
+The meeting will be *hold* on Monday. = held | Hold, held, held.
+Please let me *to know* by Monday. = know | No "to" after "let me".
+Could you please *confirming* the time? = confirm | "Could you" + simple verb.
+
+=race
+vocab
+
+=sort
+groups: Must Be In The Email | Can Stay Out
+Must Be In The Email: the date
+Must Be In The Email: the time
+Must Be In The Email: the place
+Must Be In The Email: your name
+Can Stay Out: what you had for lunch
+Can Stay Out: a joke
+Can Stay Out: your holiday plans
+Can Stay Out: ten question marks
+
+=gaps Fill The Email
+Dear Mr. Usman,
+I am writing to [[confirm]] your meeting with Mr. Kamran Ali [[on]] Wednesday, 18 March, [[at]] 3:00 p.m. The meeting will be [[held]] at our head office.
+Could you please confirm that this time is [[suitable]]?
+Best regards, Zainab Ahmed
+extra: in, hold, beautiful
+
+@id 448
+@can
+I can understand the main points of a voicemail.
+I can write down names, numbers and dates.
+I can leave a clear voicemail myself.
+I can call back and refer to a message.
+
+# Lead In = ❓ Before listening: predict
+
+# Listening: The Voicemail = 🎧 Teacher reads aloud: A voicemail message
+# Listening: True Or False = ✅ True or false?
+Now check your answers.
+1. Rabia works for a packaging company in Karachi. [[*True / False]]
+2. The order is for [[*500 / 5,000 / 50]] boxes.
+3. What arrived late? [[*The paper / The driver / The money]]
+4. When will the order be sent? [[*On Monday, the ninth / On Thursday / On Tuesday]]
+5. What discount does the company offer? [[*10% / 5% / 50%]]
+6. What are Rabia's office hours? [[*Nine to five / Nine to six / Ten to five]]
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| voicemail | a recorded phone message | leave a voicemail
+| delay | when something is late | a small delay
+| place an order | ask a company to send you goods | place a large order
+| discount | a lower price | a ten percent discount
+| make up for | do something good after a mistake | make up for the delay
+| reach someone | get someone on the phone | You can reach me on ...
+| call back | phone a person who called you | call me back today
+| patience | waiting without getting angry | Thank you for your patience.
+
+# Useful Phrases = 🔍 Phrases to notice
+
+# Pronunciation: Phone Numbers
+Say phone numbers in small groups with a pause: "0300 | 555 | 0142". "0" is "oh" or "zero". "55" is "double five", and "555" is "five double five" or "triple five".
+1. "Double four" is [[*44 / 24 / 4.4]].
+2. In a voicemail, say your number [[*slowly, two times / once, quickly / only at the start]].
+
+# Reading: Message Deleted
+My first boss had forty-one voicemails on a Monday. She put the phone on the table and pressed the button.
+"Hello, it's me. Call me back. It's urgent!" Who is "me"? Delete. "Good morning, this is Tariq from umm ... the thing is that on Friday, no, on Thursday ..." After two minutes Tariq was still looking for his first point. Delete. The third person said a phone number so quickly that it sounded like a song. We listened to it five times and gave up.
+Then came number four. "Good morning, Ms. Qazi. This is Nuzhat Bano from Falcon Print, 0300 555 0177. I'm calling about your brochures. I need your OK for the blue colour by noon today. Again, Nuzhat Bano, 0300 555 0177. Thank you."
+Nineteen seconds. My boss picked up the phone and called her at once. "You see?" she told me. "Falcon Print will get our next order too, and it has nothing to do with the colour blue."
+1. How many voicemails were there? [[*41 / 5 / 19]]
+2. What was wrong with the first message? [[*There was no name / It was too long / It was too quiet]]
+3. Why did they give up on number three? [[*The number was too fast / It was a song / It was rude]]
+4. What did Nuzhat say two times? [[*Her name and number / The colour / The price]]
+
+# Grammar In Context: Calling About, Calling To
+I am calling **about** + thing: about your order. I am calling **to** + verb: to ask about your order.
+1. I am calling [[*about / to / for to]] the delay.
+2. I am calling [[*to / about / for]] confirm our meeting.
+3. I apologise [[*for / about to / of]] the problem.
+4. We are sorry [[to]] say that there is a delay.
+
+# Practice
+## Exercise 1: Notes from the voicemail
+1. Company: Orient [[Packaging]]
+2. New delivery day: [[Monday]]
+3. Discount: [[10|ten]] percent
+## Exercise 2: Choose the better voicemail
+1. [[*This is Rabia Khan from Orient Packaging. / It's me!]]
+2. [[*Could you please call me back today? / Call me!!!]]
+3. [[*I am sorry to say that there is a small delay. / Your order is late, OK?]]
+## Exercise 3: Put it in the right place
+1. In a voicemail, your name comes [[*first / last / never]].
+
+# Speaking Task: Summarise What You Heard = 🎤 Summarise what you heard
+
+# Case Study: The Unclear Message
+You hear this voicemail on your office phone: "Hello, the machine is broken again, the big one. Please send someone quickly. We are losing money. You have my number." There is no name. Your company has sixty customers.
+1. What information is missing?
+2. How can you find the customer?
+3. What will you say when you call?
+[[write: The name, the company, the machine and the phone number are missing. I can check the phone number in the call list and ask my colleagues who had a problem last month. When I call, I will say, "Good morning. I am calling about a voicemail that we received at ten today. Is your machine not working?"]]
+
+# Writing: Your Own Voicemail
+You must leave a voicemail for a client. The meeting on Thursday will be on Friday at 11. Write the text in 50 to 70 words.
+[[write: Good morning, Ms. Lodhi. This is Adnan Sheikh from Bright Design. I am calling about our meeting on Thursday. I am sorry to say that we need to move it, because our director is travelling. Would Friday at 11 a.m. be suitable? Could you please call me back on 0300-0000000? Again, this is Adnan Sheikh from Bright Design. Thank you, and have a good day.]]
+**Check your writing:** name and company / the reason / the new time / the number two times.
+
+# Professional Tip
+Write three words on paper before you call: who, what, when. If you get the voicemail, you are ready, and nobody has to listen to "umm".
+
+=roleplay
+You start a voicemail to a client.
+* Good morning, this is Rabia Khan from Orient Packaging. = Name and company first.
+- Hi, guess who! = A client doesn't have time for games.
+- Pick up the phone! = This is rude.
+
+You have bad news about an order.
+* I am sorry to say that there is a small delay. = Polite bad news.
+- Bad luck, it's late. = This is not professional.
+- It's not our fault. = Nobody asked who did it.
+
+You want an answer today.
+* Could you please call me back today if possible? = Clear and polite.
+- Call me or else. = This is a threat.
+- Call me sometime. = Then it is not today.
+
+You call back after a voicemail.
+* I'm calling about your message this morning. = You connect it to the message.
+- You called. What is it? = Too direct.
+- I didn't listen to your message. = This wastes time.
+
+=order
+Put the voicemail in order.
+Good morning, Mr. Imtiaz.
+This is Rabia Khan from Orient Packaging.
+I am calling about your order.
+I am sorry to say that there is a delay.
+Could you please call me back on 0300 555 0142?
+Thank you, and have a good day.
+
+Make the sentence.
+I apologise
+for
+the
+problem
+with
+your order.
+
+Make the question.
+Could you
+please
+call me
+back
+today?
+
+=mistake
+I am calling *for* your order. = about | "Call about" a topic.
+I apologise *of* the delay. = for | "Apologise for".
+You can reach me *in* this number. = on | "Reach me on this number".
+We can't send the order *in* Thursday. = on | "On" with days.
+Please call *back me* today. = me back | "Me" goes in the middle.
+Thank you for your *patient*. = patience | The noun is "patience".
+
+=race
+vocab
+
+=sort
+groups: Clear Voicemail | Unclear Voicemail
+Clear Voicemail: name and company first
+Clear Voicemail: the reason in one sentence
+Clear Voicemail: the number slowly, twice
+Clear Voicemail: what you need and when
+Unclear Voicemail: "It's me."
+Unclear Voicemail: two minutes of "umm"
+Unclear Voicemail: a very fast number
+Unclear Voicemail: "You know what I mean."
+
+=gaps Fill The Voicemail
+Hello, Mr. Imtiaz. This is Rabia Khan from Orient Packaging. I am calling [[about]] the order you [[placed]] last week. I am sorry to say that there is a small [[delay]].
+To make up for it, we would like to offer you a ten percent [[discount]]. Could you please call me [[back]] today? Thank you for your [[patience]].
+extra: patient, off, made of
+
+@id 460
+@can
+I can answer the phone with my company and my name.
+I can ask who is calling and why.
+I can transfer a call or take a message.
+I can repeat a message to check it.
+
+# Lead In
+The office phone rings. Your colleague picks it up and says only, "Yes?"
+1. What does the caller think?
+2. How do you answer the phone at work?
+3. What do you do if the right person is busy?
+
+# Situation Card =
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| transfer | send a call to another person | transfer a call
+| hold | wait on the phone | Please hold.
+| available | free to talk or meet | She is not available.
+| take a message | write down words for someone | Shall I take a message?
+| on another line | speaking on the phone to another person | He is on another line.
+| cut off | when a call ends by mistake | If we are cut off, ...
+| department | one part of a company | the sales department
+| invoice | a paper that says how much you must pay | an unpaid invoice
+
+# Useful Phrases =
+
+# Pronunciation: Telephone Voice
+Say the company name slowly. The caller hears it for the first time: "Good MORning, | CREScent TEXtiles. | BiLAL speaking." Your voice goes down after each part, and up on "How can I HELP you?"
+1. You should say the company name [[*slowly / very fast]].
+
+# Model Dialogue: A Call For Ms. Malik = Model dialogue
+
+# Listening: Check Your Understanding
+1. Who does the caller want to speak to? [[*Ms. Malik / Bilal / The director]]
+2. What is the call about? [[*A cotton order / An invoice / A job]]
+3. Why can't she answer at once? [[*She is on another line / She is ill / She is at lunch]]
+4. What does Mr. Qureshi choose? [[*To hold / To leave a message / To call later]]
+5. What will Bilal do if they are cut off? [[*Ask her to call back / Send an email / Nothing]]
+
+# Reading: Please Hold
+A travel agency in Rawalpindi wanted to know why customers were leaving. So the owner, Mrs. Tabassum, did something simple. She sat in a cafe across the road and called her own company.
+On the first call somebody said "Hold on" and put the phone next to a radio. She heard three songs. On the second call she was transferred four times, and every person asked, "Who is calling, please?" On the third call a tired voice said, "He's not here," and that was all.
+She drank her tea slowly. Then she walked back and did not shout. She put a chair in the middle of the office and asked everybody to sit there, one by one, and call the company as a customer.
+The next day they wrote three rules on the wall. One: say your name. Two: when you transfer a call, tell your colleague the caller's name and problem. Three: nobody waits longer than one minute without a voice.
+Mrs. Tabassum still goes to the cafe on the first Monday of the month. The tea is good, she says, and the calls are getting better.
+1. How did she find the problem? [[*She called her own company / She asked customers / She read emails]]
+2. What happened on the second call? [[*She was transferred four times / She heard music / Nobody answered]]
+3. What did her staff have to do? [[*Call the company as customers / Write letters / Go to the cafe]]
+4. What is rule two about? [[*Telling a colleague the caller's name and problem / Saying your name / Music]]
+
+# Grammar In Context: Could, May And Shall
+**Could I** speak to ...? (caller) **May I** ask who is calling? (you ask) **Shall I** take a message? (you offer)
+1. [[*May / Shall / Must]] I ask who is calling, please?
+2. [[*Shall / Must / Am]] I take a message?
+3. Could I [[*speak / to speak / speaking]] to Ms. Malik?
+4. Would you like [[to]] hold?
+
+# Practice
+## Exercise 1: What do you say?
+1. You need the caller's name. [[*May I ask who is calling? / Who are you?]]
+2. The colleague is busy. [[*I'm sorry, she is on another line. / She doesn't want to talk.]]
+3. You send the call to a colleague. [[*I'll put you through now. / I'll throw you now.]]
+## Exercise 2: Complete the call
+1. Please [[hold]] for a moment.
+2. Shall I take a [[message]]?
+3. If we are cut [[off]], I will call you back.
+## Exercise 3: Repeat the message
+1. The caller: "Tell him that Farhan Ahmed called about invoice 552. My number is 0300-0000000." [[write: Let me repeat that: Farhan Ahmed called about invoice 552, and your number is 0300-0000000. Is that correct?]]
+
+# Role Cards =
+# Variation Challenges =
+
+# Case Study: The Angry Caller
+A caller says, "This is my fifth call this week! Everybody transfers me, and nobody helps me. I want your director now!" The director is in a meeting for one hour. The problem is a wrong bill, and the accounts manager is free.
+1. What is the first thing that you say?
+2. Who do you transfer the call to, and how?
+3. What do you promise?
+[[write: First I say, "I am very sorry about that. I will help you myself." I ask for the name and the bill number. I tell the accounts manager the whole problem before I transfer the call, so the customer doesn't have to repeat it. I promise to call back today at four to check that it is solved.]]
+
+# Writing: A Telephone Message
+Mr. Farhan Ahmed (Ahmed Traders) called at 11:20 for Mr. Kamran Shah about unpaid invoice 552. He wants a call back before 4 p.m. Write the message in 30 to 50 words.
+[[write: To: Mr. Kamran Shah. Mr. Farhan Ahmed from Ahmed Traders called at 11:20 a.m. It is about invoice 552, which has not been paid yet. He would like you to call him back before 4 p.m. today. His number is 0300-0000000. Bilal]]
+**Check your writing:** who / when / about what / what he wants / the number.
+
+# Professional Tip
+Never say, "I don't know." Say, "Let me find out for you." It takes the same time, and the caller feels that you are on their side.
+
+=roleplay
+The phone rings.
+* Good morning, Crescent Textiles. Bilal speaking. How can I help you? = Company, name, offer.
+- Hello? Yes? = The caller doesn't know where they are.
+- Speak! = This is rude.
+
+You need to know the reason for the call.
+* May I ask what the call is about? = Polite.
+- What do you want? = Too direct.
+- Why you are calling? = The word order is wrong.
+
+Ms. Malik is on another call.
+* I'm sorry, she is on another line. Would you like to hold? = You explain and offer.
+- She is busy. Bye. = You didn't help.
+- She is talking, talking. = Not professional.
+
+You have taken a message.
+* Let me repeat that to check it. = Good receptionists always check.
+- OK, I will remember. = Write it down!
+- I hope I wrote it. = The caller loses trust.
+
+=order
+Put the call in order.
+Good morning, Crescent Textiles. Bilal speaking.
+Could I speak to Ms. Malik, please?
+May I ask who is calling?
+This is Imran Qureshi from Qureshi Garments.
+Please hold for a moment.
+I am transferring you now.
+
+Make the question.
+Would you
+like to
+hold,
+or shall I
+take
+a message?
+
+Make the question.
+May I
+ask
+who
+is
+calling?
+
+=mistake
+May I ask who *are* calling? = is | "Who is calling?"
+I will put you *trough* now. = through | "Put someone through" = connect a call.
+Please *to hold* for a moment. = hold | "Please" + simple verb.
+She is *in* another line. = on | "On another line".
+Shall I *taking* a message? = take | "Shall I" + simple verb.
+I will ask her *call* you back. = to call | "Ask someone to do".
+
+=race
+vocab
+put through = connect a caller to another person
+
+=sort
+groups: Receptionist | Caller
+Receptionist: How can I help you?
+Receptionist: Please hold for a moment.
+Receptionist: Shall I take a message?
+Receptionist: I'll put you through.
+Caller: Could I speak to Ms. Malik, please?
+Caller: This is Imran Qureshi.
+Caller: It's about our order.
+Caller: I'll hold, thank you.
+
+=gaps Fill The Call
+Bilal: Good morning, Crescent Textiles. Bilal [[speaking]]. How can I help you?
+Caller: Could I speak to Ms. Malik, please?
+Bilal: I'm sorry, she is on another [[line]]. Would you like to [[hold]], or shall I take a [[message]]?
+Caller: I'll hold, thank you.
+Bilal: Of course. If we are cut [[off]], she will call you back.
+extra: talking me, letter, of
+
+@id 469
+@can
+I can suggest ways to help a new colleague.
+I can explain a plan with "First of all" and "After that".
+I can agree and disagree politely in a team.
+I can ask for help when I am new.
+
+# Lead In
+Remember your first day in a new job, school or class.
+1. Who helped you first?
+2. What did you not understand?
+3. What did you eat, and with whom?
+
+# The Situation =
+# Discussion Questions =
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| deadline | the last day for finishing work | meet a deadline
+| junior | with little experience in a job | a junior designer
+| buddy | a colleague who helps a new person | be someone's buddy
+| settle in | begin to feel comfortable in a new place | help her settle in
+| check in with | ask someone how things are going | check in with a colleague
+| confidence | the feeling that you can do it | build confidence
+| task | a piece of work | a small first task
+| colleague | a person that you work with | a new colleague
+
+# Useful Phrases = 🔑 Expressions for opinions and suggestions
+
+# Listening: Wednesday At The Tea Machine
+> Zara: Excuse me. Sorry, do you know how this machine works?
+> Kashif: Press the green button twice. You're the new designer, right? I'm Kashif.
+> Zara: Zara. Nice to meet you. You are the first person who has asked my name.
+> Kashif: Really? It's Wednesday! I'm so sorry. We have a deadline on Friday, but that's no excuse.
+> Zara: I understand. But I don't even know where the printer is.
+> Kashif: Right. Get your tea and come with me. Ten minutes, the full tour.
+> Zara: Are you sure? You look very busy.
+> Kashif: I am. But on my first day, somebody did this for me.
+
+1. What day is it? [[*Wednesday / Monday / Friday]]
+2. What does Zara ask first? [[*How the machine works / Where the printer is / Who Kashif is]]
+3. Why is the team busy? [[*There is a deadline / The manager is angry / They are on holiday]]
+4. Why does Kashif help her? [[*Somebody helped him once / It is his job / Mr. Tariq told him]]
+
+# Reading: The Empty Chair
+When Sadaf started at an insurance company in Multan, there was a small card on her desk. "Welcome, Sadaf! Today I will show you three things: the good lift, the quiet room and the best samosas. Naveed."
+"I had been so nervous that I couldn't sleep," she says. "I read this card and I could breathe."
+Naveed was not her manager. He was an accountant who had once eaten lunch alone for eleven days. He had counted them. On the twelfth day he bought a packet of cards.
+Since then he has written forty-three. He asks HR for the name of each new person, and he always leaves one chair empty at his lunch table. "It costs me ten minutes," he says.
+HR looked at the numbers last year. In other offices of the company, one new person in four leaves in the first six months. In Multan it is one in twenty. The director wanted to give Naveed a prize. He asked for more cards.
+1. What was on Sadaf's desk? [[*A welcome card / A prize / A samosa]]
+2. How many days did Naveed eat alone? [[*Eleven / Forty-three / Four]]
+3. What does he always leave free? [[*A chair at lunch / The good lift / His desk]]
+4. What do the numbers show? [[*New people stay longer in Multan / The food is good / HR is busy]]
+
+# Grammar In Context: Will For Plans And Promises
+We use **will** when we decide or promise: **I will show** her the office. **We will have** lunch together.
+1. Kashif [[*will be / will / will to be]] her buddy.
+2. We [[*will meet / will meeting / meeting will]] on Thursday.
+3. First of all, I [[will]] show her the printer.
+4. She [[*won't / willn't / not will]] eat alone tomorrow.
+
+# Practice
+## Exercise 1: Choose the word
+1. We have to meet the [[*deadline / buddy / lunch]] on Friday.
+2. I'll check [[*in / out / up]] with her every morning.
+3. It takes time to settle [[*in / down in / at]].
+## Exercise 2: Agree or disagree politely?
+1. "That is a good point." [[*agree / disagree]]
+2. "I see what you mean, but we have no time." [[*disagree / agree]]
+## Exercise 3: You are new
+1. You don't know where to have lunch. Ask a colleague. [[write: Excuse me, I'm new here. Where do people usually have lunch? Could I join you?]]
+
+# Case Study: A Welcome Plan = 🎯 Decision task
+# Present Your Solution = 🗣️ Present your solution
+
+# Writing: A Welcome Message
+Write a welcome message to a new colleague who starts on Monday. Give the time, the place, one person who will help, and something friendly. Write 60 to 80 words.
+[[write: Dear Zara, welcome to the team! We are happy that you are starting on Monday. Please come to the third floor at nine o'clock. My name is Kashif, and I will be your buddy in the first week. I will show you your desk, the printer and the best tea in the building. At one we will all have lunch together. If you have any questions before Monday, please write to me. See you soon! Kashif]]
+**Check your writing:** time / place / a helper / a friendly line.
+
+# Professional Tip
+On your first day, write down every name with one detail: "Nida, accounts, blue scarf, likes cricket." On the second day you can say, "Good morning, Nida!" and you are not new any more.
+
+=roleplay
+You see a new colleague alone at lunch.
+* Hi, I'm Kashif. Would you like to join us? = Simple and kind.
+- Why are you alone? = This embarrasses her.
+- (You wave and sit somewhere else.) = She is still alone.
+
+You are new, and nobody has explained your task.
+* Excuse me, could you spare five minutes to explain this? = Polite, with a clear time.
+- Nobody helps me here! = It sounds like an attack.
+- (You wait until Friday.) = Then it is too late.
+
+A colleague says: "We have no time for welcome plans."
+* I see what you mean, but ten minutes now can save hours. = Polite, with a good reason.
+- You are selfish. = This is an insult.
+- OK, no plan. = Zara has a bad week.
+
+The manager calls from his trip.
+* Zara has started. Could you call her today? = You help both sides.
+- Don't worry, nothing happened. = That is the problem!
+- Zara is unhappy because of you. = Too direct for a phone call.
+
+=order
+Put the first day in order.
+Welcome her at the door.
+Show her the desk and the printer.
+Introduce the team.
+Have lunch together.
+Give her a small first task.
+Ask how her day was.
+
+Make the sentence.
+First of all,
+we will
+show her
+the
+office.
+
+Make the sentence.
+I see
+what you
+mean,
+but
+the team
+is busy.
+
+=mistake
+We will *to have* lunch together. = have | No "to" after "will".
+She joined *to* the company on Monday. = (no "to") | "Join a company".
+Nobody *didn't explain* the rules. = explained | "Nobody" already means no.
+She does not want to ask *question*. = questions | More than one: -s.
+*First from all*, we will welcome her. = First of all | The phrase has "of".
+He helped her *settling* in. = settle | "Help someone settle in".
+
+=race
+vocab
+
+=sort
+groups: Helps A New Person | Doesn't Help
+Helps A New Person: a buddy
+Helps A New Person: a short tour
+Helps A New Person: lunch together
+Helps A New Person: a small first task
+Doesn't Help: no desk
+Doesn't Help: "Find it yourself."
+Doesn't Help: nobody says hello
+Doesn't Help: ten tasks on day one
+
+=gaps Fill The Welcome Message
+Dear Zara, [[welcome]] to the team! Please come to the third floor at nine o'clock on Monday. Kashif will be your [[buddy]] in the first week, and he will help you [[settle]] in.
+At one o'clock we will have lunch [[together]]. If you have any [[questions]], please write to me.
+extra: alone, deadline, goodbye
+
+@id 478
+@can
+I can compare working from home and working in an office.
+I can give reasons and examples in a discussion.
+I can disagree politely.
+I can suggest a compromise like two days at home.
+
+# Lead In
+It is 9 a.m. One colleague sits in traffic. Another one joins the call from his kitchen, and a rooster is shouting behind him.
+1. Where do you work or study best?
+2. What disturbs you most?
+3. Is your home good for an office?
+
+# Debate Question = 💭 Debate question
+# Points For And Against = ➕/➖ For and against
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| commute | travel to work and back every day | a long commute
+| power cut | when the electricity stops | a daily power cut
+| face to face | together in the same place | meet face to face
+| flexible | easy to change | flexible hours
+| productive | doing a lot of good work | a productive day
+| distraction | something that stops you from working | too many distractions
+| hybrid | part at home and part in the office | hybrid work
+| balance | the right amount of two things | work and life balance
+
+# Useful Phrases = 🔑 Language for the discussion
+
+# Listening: The Team Decides
+> Manager: Good morning. Today I'd like your opinion about working from home.
+> Sobia: Personally, I think it's great. I spend three hours a day in traffic.
+> Junaid: I understand, however I need the office. We have power cuts at home, and three small children.
+> Sobia: That's true for you, but some of us are more productive at home.
+> Manager: So we need something flexible. How about two days at home and three in the office?
+> Junaid: And could people come in every day if they want?
+> Manager: Of course. Let's try it for two months and then talk again.
+> Sobia: That sounds fair. Which days shall we all be here?
+
+1. How long is Sobia in traffic every day? [[*Three hours / Two hours / Five hours]]
+2. What is Junaid's problem at home? [[*Power cuts and children / No computer / Traffic]]
+3. What does the manager suggest? [[*Two days at home / Five days at home / No change]]
+4. How long will they try it? [[*Two months / Two weeks / A year]]
+
+# Reading: The Office Under The Stairs
+Rehana's office is one metre wide. It is under the stairs in her mother's house in Nowshera. There was a broom and a broken fan in it. Now there is a desk, a lamp and a sign: "Meeting. Please don't shout about lunch."
+From there she does the accounts of a company in Rotterdam. Nobody there knew about the stairs until one day her nephew ran down with his cricket boots: BAM BAM BAM BAM. "Is that thunder?" asked her manager. Rehana told him the truth, and everybody laughed. The next week a parcel arrived from Rotterdam with a small carpet for the stairs.
+"Is it better than an office?" she says. "In the morning, yes. I save two hours, and I drink tea with my mother. But on some afternoons I miss people. You can't tell a joke to an email."
+So every Thursday she takes her laptop to her friend's shop and works between the shoes. "Four days of quiet and one day of noise," she says. "That is my perfect office."
+1. Where is Rehana's office? [[*Under the stairs / In Rotterdam / In a shoe shop]]
+2. What was the "thunder"? [[*Her nephew on the stairs / Rain / A broken fan]]
+3. What did the company send? [[*A carpet / A lamp / Boots]]
+4. What does she do on Thursdays? [[*Works at her friend's shop / Rests / Flies to Rotterdam]]
+
+# Grammar In Context: Comparing
+Short words: quiet, **quieter than**. Long words: productive, **more productive than**. Good, **better than**; bad, **worse than**.
+1. Working at home is [[*quieter / more quiet than / quietest]] than the office.
+2. I am [[*more productive / productiver / most productive]] in the morning.
+3. The traffic is [[*worse / badder / more bad]] than last year.
+4. Some people think the office is better [[than]] home.
+
+# Practice
+## Exercise 1: Home or office?
+1. "You save time, because you don't travel." [[*home / office]]
+2. "You learn from colleagues face to face." [[*office / home]]
+3. "Internet or electricity can stop." [[*home / office]]
+## Exercise 2: Choose the word
+1. My [[*commute / balance / hybrid]] takes ninety minutes.
+2. The TV is a big [[*distraction / deadline / discount]].
+3. We need [[*flexible / flexibly / flexibility of]] hours.
+## Exercise 3: Reply politely
+1. "Nobody can work well at home." [[write: I see your point, but many people are more productive at home, because it is quiet and they save travel time.]]
+
+# Polite Disagreement Practice = 🤝 Polite disagreement practice
+# One Minute Speech Plan = 🗣️ One-minute speech plan
+
+# Case Study: The Rule That Everybody Hates
+A company in Karachi told all 60 workers to come back to the office five days a week. In one month six good people left. The director says, "At home nobody works." The team says, "We finished every project on time."
+1. Is the director right? What can he check?
+2. What compromise can you suggest?
+3. How will the company know if it works?
+[[write: The director should look at the results, not at the chairs. I suggest hybrid work: three days in the office and two at home, with one day when the whole team is there. After two months the company can compare the finished projects and ask the workers how they feel.]]
+
+# Writing: Your Opinion
+Write 80 to 100 words: is working from home better? Give two reasons, one point from the other side and a conclusion.
+[[write: In my view, the best solution is hybrid work. The first reason is time. For example, in Karachi many people spend three hours a day in traffic, and at home they can use these hours for work or family. Another reason is that some tasks need a quiet place. Some people say that nobody works at home. I see their point, but results are more important than chairs. However, new employees learn faster face to face. To sum up, two days at home and three in the office are better than only one of them.]]
+**Check your writing:** than / two reasons / the other side / To sum up.
+
+# Professional Tip
+If you work from home, start with a small "commute": walk around the block, come back and sit down. Do the same in the evening. Your head needs a door between work and family.
+
+=roleplay
+A colleague says: "At home people only sleep."
+* I see your point, but we finished all our projects on time. = Polite, with a fact.
+- You sleep in the office too! = This makes a fight.
+- I am not agree. = Say "I don't agree".
+
+You want to ask your manager for one day at home.
+* Could I work from home on Wednesdays? I'll be online from nine to five. = A clear request with a promise.
+- I'm not coming on Wednesday. = This is not a request.
+- Everybody does it. = This is not a reason.
+
+There is a loud noise at your home during a call.
+* I'm sorry about the noise. I'll mute myself for a moment. = Quick and professional.
+- (You say nothing.) = Nobody can hear the speaker.
+- It's not me! = Just solve the problem.
+
+The team can't agree.
+* Maybe we could try two days at home for a month. = A compromise with a test.
+- Let's never talk about it again. = The problem stays.
+- Home is home, office is office. = This doesn't help.
+
+=order
+Put the speech in order.
+In my view, hybrid work is the best solution.
+The first reason is that we save time.
+For example, I spend three hours in traffic.
+Some people say that nobody works at home.
+To sum up, results are more important than chairs.
+
+Make the sentence.
+I am
+more productive
+at home
+than
+in the
+office.
+
+Make the question.
+Could I
+work
+from home
+on
+Wednesdays?
+
+=mistake
+Home is *more quieter* than the office. = quieter | Use "-er" or "more", not both.
+I am *agree* with this idea. = I agree | "Agree" is a verb.
+It is better *then* a long journey. = than | "Than" for comparing.
+We can talk face *by* face. = to | "Face to face".
+I miss *to talk* to my colleagues. = talking | "Miss" + -ing.
+The main reason is *because* I save time. = that | "The reason is that".
+
+=race
+vocab
+
+=sort
+groups: Working From Home | Working In An Office
+Working From Home: no traffic
+Working From Home: home food
+Working From Home: the cat on your keyboard
+Working From Home: a call from the kitchen
+Working In An Office: tea with colleagues
+Working In An Office: a meeting room
+Working In An Office: a long commute
+Working In An Office: learning face to face
+
+=gaps Fill The Opinion
+In my [[view]], hybrid work is the best solution. The main [[reason]] is that we save time, because the daily [[commute]] is very long. I see the other side: some homes have too many [[distractions]], and new people learn faster face to [[face]].
+extra: hand, traffic light, because

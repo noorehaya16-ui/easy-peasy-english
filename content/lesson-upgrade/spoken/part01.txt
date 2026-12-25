@@ -1,0 +1,827 @@
+@id 409
+@can
+I can say my age, home town, job and family correctly.
+I can use since and for with "I have lived".
+I can ask "Where are you from?" in the right order.
+I can find and correct common mistakes about myself.
+
+# Warm Up Questions
+1. How do you introduce yourself in English?
+2. Which sentence about yourself is difficult for you?
+3. Do you translate from Urdu when you speak?
+
+# Common Mistakes =
+# Rule Summary =
+
+# Pronunciation: Contractions Sound Friendly
+Say **I'm**, **I've** and **she's** as one short sound. "I am from Multan" is correct, but "I'm from Multan" sounds more natural.
+Words like **from** and **at** are weak: "I'm frum Multan. I work ut a bank."
+1. The natural short form of "I have lived" is [[*I've lived / I's lived / I'm lived]].
+2. In "I'm from Multan" the strong word is [[*Multan / from]].
+
+# Listening: The New Neighbour
+> Farah: Hello! You're new in this building, aren't you?
+> Kashif: Yes, I am. I'm Kashif. I moved here two weeks ago.
+> Farah: Welcome! I'm Farah. Where are you from?
+> Kashif: I'm from Sukkur, but I've lived in Karachi since 2019.
+> Farah: Oh nice. What do you do?
+> Kashif: I work at a pharmacy. And you?
+> Farah: I'm a teacher. There are six people in my family, so our flat is never quiet!
+> Kashif: That's fine. I have three brothers. I love noise!
+
+1. When did Kashif move to the building? [[*Two weeks ago / In 2019 / Yesterday]]
+2. How long has he lived in Karachi? [[*Since 2019 / For two weeks / For six years]]
+3. Where does he work? [[*At a pharmacy / At a school / At a bank]]
+4. How many people are in Farah's family? [[*Six / Three / Two]]
+
+# Reading: A Short Profile
+My name is Mahnoor Shah and I'm 23 years old. I come from Abbottabad, a green city in the mountains, but I've lived in Islamabad for four years. I share a small flat with my cousin Rabia.
+There are five people in my family: my parents, my two younger brothers and me. My father has a bookshop, so our house is full of old books. My mother says that he loves books more than biryani!
+I'm studying to be a dentist, and I work at a clinic on Saturdays. In my free time I paint. I don't know many people in this city yet, so I joined an English club last month. I agree with my teacher: you learn a language when you use it.
+1. Where does Mahnoor come from? [[*Abbottabad / Islamabad / Multan]]
+2. How long has she lived in Islamabad? [[*For four years / Since last month / For 23 years]]
+3. What does her father have? [[*A bookshop / A restaurant / A clinic]]
+4. Why did she join an English club? [[*To meet people and use English / To become a dentist / To sell books]]
+
+# Practice
+## Exercise 1: Find and fix
+Each sentence has one mistake. Write the correct sentence.
+auto: Find and fix
+## Exercise 2: Choose the right words
+1. I [[*have / am having]] two sisters.
+2. We have lived here [[*for / since]] ten years.
+3. I have known her [[*since / for]] 2018.
+4. I [[*agree / am agree]] with you.
+
+# Speaking Task = Speak it right
+**Your teacher listens for:** no "am agree", "I'm ... years old", since or for in the right place.
+
+# Writing: My Profile
+Write 50 to 70 words about yourself: name, age, home town, family, work or study, free time.
+[[write: I'm Danish and I'm 26 years old. I come from Bahawalpur, but I've lived in Lahore since 2020. There are four people in my family. I work at a travel agency, and I like my job because I meet new people every day. In my free time I play badminton with my cousins.]]
+**Check your writing:** age with "years old" / since or for / "There are ... people in my family".
+
+# Real Life Tip
+When you introduce yourself, give one small detail that people can ask about: "I'm from Sukkur, near the big bridge." A detail starts a conversation. A list of facts does not.
+
+=roleplay
+A colleague asks: "Where are you from?"
+* I'm from Peshawar. = Short, natural and correct.
+- I belong from Peshawar. = We do not say "belong from".
+- I am come from Peshawar. = Say "I come from" or "I'm from".
+
+A form officer asks: "How old are you?"
+* I'm twenty-four years old. = We use "I'm ... years old".
+- My age is twenty-four years. = It is not natural English.
+- I have twenty-four years. = We do not "have" years.
+
+Someone asks: "Do you live here?"
+* Yes, I've lived here since 2015. = "Since" with a starting point.
+- Yes, I am living here from 2015. = Use the present perfect with "since".
+- Yes, I live here since 2015. = The verb must be "have lived".
+
+You introduce the son of your uncle.
+* This is my cousin, Umar. = "Cousin" is enough.
+- This is my cousin brother, Umar. = Do not add "brother".
+- This is my good cousin name Umar. = This is not a natural sentence.
+
+=order
+Put the introduction in order.
+Hello, I'm Kashif.
+I'm from Sukkur.
+I've lived in Karachi since 2019.
+I work at a pharmacy.
+What about you?
+
+Make the sentence.
+There are
+five people
+in
+my family.
+
+Make the question.
+Where
+are
+you
+from?
+
+=mistake
+auto
+
+=race
+home town = the place you come from
+since = from a starting point in the past
+for = with a length of time
+cousin = the child of your uncle or aunt
+agree = have the same opinion
+neighbour = a person who lives near you
+people = more than one person
+pharmacy = a shop that sells medicine
+
+=sort
+groups: Since | For
+Since: 2015
+Since: last Monday
+Since: my childhood
+Since: March
+For: ten years
+For: two weeks
+For: a long time
+For: three days
+
+@id 418
+@can
+I can describe my day with 14 useful words.
+I can use natural word partners: meet a deadline, run errands.
+I can use "call it a day" and "catch up on".
+I can talk about a busy weekday for one minute.
+
+# Warm Up Questions
+1. Which part of your day is the busiest?
+2. How do you travel to work, college or the market?
+3. What do you do when you have a free hour?
+
+# Word Map =
+# Collocations = Collocations (words that go together)
+# Expressions =
+
+# Pronunciation: Word Stress In Long Words
+Say one part of the word more strongly.
+- rou-TINE, com-MUTE (strong at the end)
+- DEAD-line, TRAF-fic, ER-rand (strong at the start)
+- as-SIGN-ment (strong in the middle)
+1. The strong part of "routine" is [[*TINE / ROU]].
+2. The strong part of "deadline" is [[*DEAD / LINE]].
+3. "Assignment" is strong [[*in the middle / at the start / at the end]].
+
+# Listening: Stuck In Traffic
+> Sana: Hi, Fahad. Where are you? The meeting starts in ten minutes!
+> Fahad: Sorry! I'm stuck in traffic near the bridge.
+> Sana: Again? What time did you leave home?
+> Fahad: At eight. My commute usually takes thirty minutes, but there's an accident today.
+> Sana: OK. I'll tell the team. Is the report ready? The deadline is today.
+> Fahad: Yes, I finished it last night. I'll send it from my phone.
+> Sana: Great. Then don't worry. Take a break when you arrive.
+> Fahad: Thanks. And let's call it a day at five. I need a nap!
+
+1. Why is Fahad late? [[*He is stuck in traffic / He woke up late / He forgot the meeting]]
+2. How long is his usual commute? [[*Thirty minutes / Ten minutes / One hour]]
+3. When did he finish the report? [[*Last night / This morning / He didn't finish it]]
+4. What does he want to do after work? [[*Sleep a little / Run errands / Write a report]]
+
+# Reading: Two Lists
+Rehana has two lists on her fridge. The first list says "Must do" and the second says "Nice to do".
+On weekdays she wakes up at half past five. She makes breakfast for four people, gets dressed and catches the college van. She teaches until two. Then she runs errands: the bank, the tailor, the vegetable shop. In the evening there are always chores.
+For years she never looked at the second list. Then one Sunday her daughter wrote on it: "Drink tea with me. No phone." Now every day at six o'clock they take a break together. Rehana says, "The chores wait for me. My daughter will not be small forever."
+1. What is on Rehana's fridge? [[*Two lists / A clock / A bill]]
+2. What is her job? [[*She is a teacher / She is a tailor / She works at a bank]]
+3. Who wrote on the second list? [[*Her daughter / Her husband / Rehana]]
+4. What do they do at six o'clock? [[*Drink tea together / Do the chores / Go to the shops]]
+
+# Practice
+## Exercise 1: Fill the gaps
+auto: Gap-fill paragraph
+## Exercise 2: Choose the natural partner
+1. We must [[*meet / do / catch]] the deadline.
+2. I [[*do / make / take]] the chores on Sunday.
+3. She [[*runs / does / meets]] errands after work.
+4. Let's [[*take / do / run]] a break.
+## Exercise 3: Choose the expression
+1. It's seven o'clock. Let's [[*call it a day / run out of time / catch up on it]].
+2. We have [[*run out of / caught up on / called]] milk. Can you buy some?
+3. On Friday I [[*catch up on / run out of / call]] my emails.
+
+# Speaking Task = Use five new words
+**Your teacher listens for:** five new words, natural partners like "catch the bus", a clear order of the day.
+
+# Writing: My Weekday
+Describe your weekday in about 70 words. Use six word partners and one expression.
+[[write: I wake up at six and have breakfast with my parents. I catch the bus at half past seven, but I often get stuck in traffic. At work I have two or three meetings, and I take a short break at one. This week I must meet a big deadline. After work I run errands for my mother. At nine I call it a day and watch a drama.]]
+**Check your writing:** time words / the right verb for each noun / one expression.
+
+# Real Life Tip
+When people ask "How was your day?", use one word partner and one feeling: "Busy! I had a deadline, but I met it." It is more interesting than "Fine".
+
+=roleplay
+Your friend calls, but you are in slow traffic.
+* Sorry, I'm stuck in traffic. = The natural phrase.
+- Sorry, traffic is sticking me. = The words are not in the right form.
+- Sorry, I'm in a commute deadline. = These words do not go together.
+
+It is late and everyone in the office is tired.
+* Let's call it a day. = It means "let's stop working".
+- Let's call the day. = The word "it" is missing.
+- Let's run out of day. = "Run out of" means have no more.
+
+Your mother asks for help with small jobs outside.
+* Sure, I can run some errands for you. = "Run errands" is natural.
+- Sure, I can make some errands. = We "run" errands.
+- Sure, I can catch errands. = We catch a bus.
+
+Your boss asks: "Will the work be ready on Friday?"
+* Yes, we'll meet the deadline. = "Meet a deadline" means finish in time.
+- Yes, we'll do the deadline. = We "meet" a deadline.
+- Yes, we'll nap the deadline. = A nap is a short sleep.
+
+=order
+Put the weekday in order.
+wake up
+get dressed
+catch the bus
+have a meeting
+take a lunch break
+call it a day
+have dinner
+
+Make the sentence.
+I got
+stuck in traffic
+on the way
+to work.
+
+Make the sentence.
+On Sunday
+I catch up on
+my sleep.
+Then
+I do the chores.
+
+=mistake
+I *make* a shower before work. = take | We say "take a shower".
+We must *do* the deadline on Friday. = meet | We say "meet a deadline".
+She *does* errands after work. = runs | The natural verb is "run".
+I got *stick* in traffic. = stuck | The phrase is "get stuck in traffic".
+We ran out *from* sugar. = of | We say "run out of".
+Let's call *the* a day. = it | The idiom is "call it a day".
+
+=race
+auto
+
+=sort
+groups: Work Or Study | Home
+Work Or Study: deadline
+Work Or Study: meeting
+Work Or Study: assignment
+Work Or Study: report
+Home: chores
+Home: dinner
+Home: nap
+Home: laundry
+
+@id 427
+@can
+I can make /v/ with my teeth on my lip and /w/ with round lips.
+I can hear the difference between vest and west.
+I can say very, work, visit and Wednesday clearly.
+I can speak for one minute and control these two sounds.
+
+# Warm Up Questions
+1. Say "very well". Do your teeth touch your lip two times or one time?
+2. Which English sounds do people around you mix?
+3. Did anyone ever not understand one of your words?
+
+# Pronunciation Focus: V And W = Sound focus: /v/ and /w/
+# Minimal Pairs =
+# Tongue Twister =
+# Shadowing Script =
+
+# Listening: A Visit To The Village
+> Waleed: Hi, Vaneeza. What are you doing this weekend?
+> Vaneeza: I'm going to visit my grandmother in the village.
+> Waleed: Wow! How will you travel?
+> Vaneeza: By van. It takes two hours, but the view is wonderful.
+> Waleed: Is the weather good there?
+> Vaneeza: It's very windy in the evening, so I always take a warm vest.
+> Waleed: Will you be back on Wednesday?
+> Vaneeza: Yes. I'll bring you some fresh vegetables!
+
+1. Who will Vaneeza visit? [[*Her grandmother / Her aunt / Waleed]]
+2. How will she travel? [[*By van / By train / By bus]]
+3. What is the evening like in the village? [[*Windy / Warm / Wet]]
+4. What will she bring? [[*Vegetables / A vest / Water]]
+
+# Reading: One Letter, One Big Problem
+Read the story aloud. Watch every "v" and "w".
+Waqas works at a small hotel in Swat. One winter evening a visitor phoned. "Do you have a room with a view of the river?" she asked.
+"Yes, madam. We have a very nice wet room," said Waqas. He wanted to say "west room", because it was on the west side.
+"A wet room?" said the visitor. "No, thank you!" and she ended the call.
+Waqas felt terrible. That week he stood in front of a mirror every morning and practised: "west, vest, wet, vet." The visitor called again on Wednesday. This time he said slowly, "We have a warm room on the west side with a wonderful view." She came for five days, and she still visits every winter.
+1. Where does Waqas work? [[*At a hotel / At a clinic / At a school]]
+2. What did the visitor hear? [[*A wet room / A west room / A warm room]]
+3. How did he practise? [[*In front of a mirror / With a radio / On the phone]]
+4. What happened in the end? [[*The visitor came / He lost his job / The hotel closed]]
+
+# Practice
+## Exercise 1: Choose the right word
+1. The sun sets in the [[*west / vest]].
+2. The [[*vet / wet]] helped my cat.
+3. My shoes are [[*wet / vet]] because of the rain.
+4. This one is bad, but that one is [[*worse / verse]].
+5. We [[*went / vent]] to Murree in June.
+## Exercise 2: Teeth on the lip or round lips?
+1. village [[*teeth on the lip / round lips]]
+2. weather [[*round lips / teeth on the lip]]
+3. voice [[*teeth on the lip / round lips]]
+4. window [[*round lips / teeth on the lip]]
+## Exercise 3: Write the missing letter, v or w
+1. [[v]]isit
+2. [[w]]ork
+3. e[[v]]ening
+4. a[[w]]ake
+
+# Speaking Task = 60-second fluency challenge
+**Your teacher listens for:** teeth on the lip in very and visit, round lips in work and week.
+
+# Writing: My Sentences
+Write five sentences. Use one word with "v" and one word with "w" in each sentence. Then read them aloud.
+[[write: I visit my uncle every week. We have a very warm house. The view from my window is lovely. I never work in the evening. My voice is weak today.]]
+
+# Real Life Tip
+Record one short voice message every day and listen to it before you send it. Your ear will find the "v" and "w" mistakes faster than any teacher.
+
+=roleplay
+A tourist asks: "Is the room wet?" You said "west".
+* Sorry, I mean the WEST side, with round lips. = You repeat the word clearly.
+- Yes, it is wet. = Now the tourist thinks there is water in the room!
+- No room. = This does not help.
+
+Your friend says "wery good". What is your tip?
+* Put your top teeth on your lower lip: very. = That makes a real "v".
+- Make your lips round: very. = Round lips make "w".
+- Say it louder. = Loud is not the problem.
+
+You feel sick and need a doctor for people. Which word is wrong?
+* I need a vet. = A vet is a doctor for animals!
+- I need a doctor. = This is correct for people.
+- I need a nurse. = This can be correct.
+
+You want to say "work", but it sounds like "vork".
+* I keep my teeth away from my lip. = For "w" the teeth do not touch.
+- I bite my lip. = That makes "v".
+- I close my mouth. = Then there is no sound.
+
+=order
+Make the "v" sound. Put the steps in order.
+Open your mouth a little.
+Put your top teeth on your lower lip.
+Push the air out with your voice.
+Feel your lip shake.
+Say: very.
+
+Make the sentence.
+Victoria
+works
+at
+a village clinic.
+
+Make the sentence.
+We
+went
+to the west
+on Wednesday.
+
+=mistake
+The *vind* is strong today. = wind | "Wind" starts with round lips.
+I *wisited* my aunt. = visited | "Visit" starts with teeth on the lip.
+She has a lovely *woice*. = voice | "Voice" starts with "v".
+We *vent* home at six. = went | "Went" is the past of go.
+Wear a warm *west* under your shirt. = vest | A vest is a piece of clothing.
+The *wet* gave my goat some medicine. = vet | A vet is an animal doctor.
+
+=race
+vest = a piece of clothing under a shirt
+west = where the sun sets
+vet = a doctor for animals
+wet = with water on it
+worse = more bad
+verse = some lines of a poem
+vow = a serious promise
+view = what you can see from a place
+valley = low land between mountains
+village = a place smaller than a town
+
+=sort
+groups: V Sound | W Sound
+V Sound: very
+V Sound: visit
+V Sound: evening
+V Sound: voice
+W Sound: work
+W Sound: week
+W Sound: window
+W Sound: away
+
+@id 442
+@can
+I can give friendly advice with "you could" and "why don't you".
+I can use "How about" with an -ing verb.
+I can put ideas in order and give reasons.
+I can help a nervous person feel better.
+
+# Warm Up Questions
+1. When do you feel nervous about speaking?
+2. What helps you to feel calm?
+3. Who gives you the best advice?
+
+# The Situation =
+# Discussion Questions =
+# Expressions For Suggestions And Advice =
+
+# Pronunciation: A Kind Voice For Advice
+Advice can sound like an order if every word is strong. Say **could** and **why don't you** softly, and make the good idea strong.
+- You could PRACtise with your COUsin.
+- Why don't you START with a GREETing? (whydoan-chuh)
+1. "Why don't you" in fast speech sounds like [[*whydoan-chuh / why, do, not, you]].
+2. In "You could call her", the word "could" is [[*soft / very strong]].
+
+# Listening: Advice On The Balcony
+> Maryam: Aunt Rukhsana from London spoke to me yesterday, and I said only "Yes, fine".
+> Hania: That happens to everyone. Why don't we practise now?
+> Maryam: Now? I feel silly.
+> Hania: How about this: I'm your aunt. "Hello, dear! How is your job?"
+> Maryam: Um ... it's good. I work with numbers all day. How was your flight?
+> Hania: That was perfect! You asked a question back.
+> Maryam: Really? But I was so slow.
+> Hania: Slow is fine. If I were you, I'd take a breath first and then smile.
+> Maryam: OK. Let's do it one more time!
+
+1. What did Maryam say to her aunt? [[*Yes, fine / Hello, dear / How was your flight?]]
+2. Who does Hania play? [[*The aunt / The boss / The bride]]
+3. Why was the second try good? [[*Maryam asked a question back / Maryam spoke very fast / Maryam used long words]]
+4. What is Hania's advice? [[*Take a breath and smile / Speak faster / Stay silent]]
+
+# Reading: A Message After The Wedding
+Dear Hania,
+The wedding was beautiful, and I have good news! On the first evening I was still shy, so I only smiled. Then I remembered your advice. I took a breath and asked Aunt Rukhsana, "How do you like the food?"
+She talked for ten minutes about London, rain and expensive onions! I only said "Really?" and "That's funny". It was easy.
+On the second day I made a big mistake. I said, "My brother is boring at parties." I wanted to say "bored"! Everybody laughed, my brother too, and nobody was angry.
+You were right. People do not count mistakes. They remember a friendly face.
+Thank you,
+Maryam
+1. What did Maryam ask her aunt? [[*How she liked the food / Where she lived / How old she was]]
+2. What did Aunt Rukhsana talk about? [[*London / Accounts / Cricket]]
+3. Which word did Maryam want to say? [[*Bored / Boring / Brave]]
+4. What did Maryam learn? [[*People remember a friendly face / Mistakes are terrible / It is better to stay silent]]
+
+# Practice
+## Exercise 1: Complete the advice
+1. You could [[*practise / practising / to practise]] with a friend.
+2. How about [[*watching / watch / to watch]] a short video?
+3. Why don't you [[*prepare / preparing / to prepare]] three questions?
+4. If I were you, I [[*would / will / am]] smile first.
+## Exercise 2: Make it softer
+1. "Speak slowly!" Start with: You could ... [[You could speak slowly.]]
+2. "Take a breath!" Start with: Why don't you ... [[Why don't you take a breath?]]
+3. "Learn some phrases!" Start with: How about ... [[How about learning some phrases?]]
+## Exercise 3: Is it helpful?
+1. "Avoid all your relatives." [[*Not helpful / Helpful]]
+2. "Ask a friend to do a role play with you." [[*Helpful / Not helpful]]
+
+# Decision Task =
+# Speaking Task: Present Your Solution = Present your solution
+**Your teacher listens for:** three different advice phrases, a reason for each idea, a warm voice.
+
+# Writing: A Message To Maryam
+Write a WhatsApp message to Maryam in 5 or 6 sentences. Use three different phrases for advice.
+[[write: Hi Maryam! Don't worry about the wedding. Your English is better than you think. Why don't you prepare three simple questions? You could ask about the flight, the food and the family. If I were you, I would practise with a cousin first. How about calling me tonight? We can do a role play together!]]
+**Check your writing:** a kind start / three advice phrases / "How about" with -ing.
+
+# Real Life Tip
+Before you give advice, say one line that shows you understand: "I know that feeling." Then give one idea, not five. A nervous person can use only one idea at a time.
+
+=roleplay
+Your friend says: "I'm afraid to speak English at the party."
+* I know that feeling. Why don't we practise together? = Kind, and with a clear idea.
+- Don't be silly. = It hurts the person.
+- You must speak perfect English. = This makes the fear bigger.
+
+Your cousin asks: "What can I say to a guest?"
+* How about asking about the journey? = "How about" + -ing.
+- How about ask about the journey? = We need "asking".
+- How about you to ask? = This form is not correct.
+
+A friend made a mistake and is sad.
+* Everyone makes mistakes. You did well! = Warm and true.
+- Yes, it was a big mistake. = This does not help.
+- If I were you, I will go home. = Use "would", and it is not kind.
+
+Your sister speaks too fast when she is nervous.
+* You could take a breath before you answer. = Soft and useful advice.
+- You could to take a breath. = No "to" after "could".
+- Stop talking. = This is an order.
+
+=order
+Put the good conversation in order.
+Take a breath and smile.
+Say hello.
+Ask a simple question.
+Listen to the reply.
+Say something about the reply.
+
+Make the sentence.
+If I were you,
+I would
+start with
+a simple greeting.
+
+Make the question.
+Why
+don't you
+ask
+a friend
+for help?
+
+=mistake
+You could *to practise* at home. = practise | No "to" after "could".
+How about *watch* a video? = watching | "How about" + -ing.
+Why *you don't* ask her? = don't you | "Don't" comes before "you".
+If I were you, I *will* speak slowly. = would | We use "would" with "If I were you".
+I think you should *speaks* slowly. = speak | Use the simple verb after "should".
+It might be a good idea *learning* some phrases. = to learn | We say "a good idea to learn".
+
+=race
+nervous = a little afraid
+advice = an idea that helps a person
+embarrassed = feeling bad because others saw your mistake
+confident = sure about yourself
+relative = a person in your family
+prepare = get ready before something
+silent = without speaking
+suggest = give an idea to someone
+greeting = words like hello and good evening
+
+=sort
+groups: Helpful Advice | Not Helpful
+Helpful Advice: Prepare three questions.
+Helpful Advice: Take a breath first.
+Helpful Advice: Practise with a cousin.
+Helpful Advice: Smile and listen.
+Not Helpful: Never talk to guests.
+Not Helpful: Speak as fast as you can.
+Not Helpful: Learn 500 words tonight.
+Not Helpful: Hide in the kitchen.
+
+@id 451
+@can
+I can give my opinion and two reasons.
+I can agree, partly agree and disagree politely.
+I can use "I see your point, but ...".
+I can give a one-minute speech about mistakes.
+
+# Warm Up Questions
+1. What was your funniest mistake in English?
+2. How do you feel when someone corrects you?
+3. Do you correct other people?
+
+# Debate Question =
+# Points For And Against =
+# Language For Discussions =
+
+# Pronunciation: Stress The Contrast
+When you partly agree, make a small pause before **but** and stress the new idea.
+- I see your POINT, | but I think GRAMmar is important.
+- You're RIGHT, | however, we need FEEDback too.
+1. The pause comes [[*before "but" / after "but" / at the start]].
+2. In "but we need feedback too", the strong word is [[*feedback / we / but]].
+
+# Listening: Two Friends Disagree
+> Bushra: I think we should speak from the first day, even with mistakes.
+> Naveed: I see your point, but mistakes can become habits.
+> Bushra: That's true. But if I wait for perfect English, I'll wait for ten years!
+> Naveed: Ha! So what do you do in the office?
+> Bushra: I speak, and my friend tells me one mistake a day. Only one.
+> Naveed: That's a good idea. My teacher corrected every word, so I stopped talking.
+> Bushra: Exactly! So we need mistakes and feedback.
+> Naveed: I agree with that.
+
+1. What does Bushra think? [[*Speak from the first day / Wait until you are perfect / Never correct people]]
+2. What is Naveed afraid of? [[*Mistakes can become habits / People will laugh / English is boring]]
+3. How many mistakes does her friend correct? [[*One a day / Every mistake / Ten a day]]
+4. What do they agree about at the end? [[*We need mistakes and feedback / Teachers are bad / English takes ten years]]
+
+# Reading: The Red Pen
+When I was in Class 8, my English teacher had a red pen. My essays came back with so much red that I could not see the blue. I started to write very short sentences, because short sentences had fewer mistakes.
+In college we had a different teacher, Miss Tahira. She used a green pen. First she put a green line under the best sentence. Then she wrote one question: "Can you find a mistake in line four?" She never gave the answer. We looked for it ourselves.
+After one year my essays were long again. I still made mistakes, but they were new ones. "Good," said Miss Tahira. "Old mistakes are a problem. New mistakes mean that you are growing."
+1. Why did the writer use short sentences in Class 8? [[*To make fewer mistakes / To save time / Because the teacher liked them]]
+2. What did Miss Tahira mark first? [[*The best sentence / Every mistake / The last line]]
+3. Who found the mistake in line four? [[*The students / The teacher / The parents]]
+4. What do new mistakes mean, in Miss Tahira's opinion? [[*You are growing / You are lazy / You need a red pen]]
+
+# Practice
+## Exercise 1: What is the speaker doing?
+1. "Exactly! That's a good point." [[*Agreeing / Disagreeing]]
+2. "I'm afraid I don't agree." [[*Disagreeing / Agreeing]]
+3. "You are right, however it takes time." [[*Partly agreeing / Agreeing]]
+4. "This is because we remember our mistakes." [[*Giving a reason / Disagreeing]]
+## Exercise 2: Fill the phrase
+1. In my [[opinion]], practice is important.
+2. I see your [[point]], but I don't agree.
+3. The [[reason]] is that feedback helps us.
+## Exercise 3: Polite Disagreement Practice
+Disagree politely and give a reason.
+1. "It is better to learn English from videos than from teachers." [[write: I see your point, but a teacher can correct me and a video can't.]]
+2. "Speaking is more important than grammar." [[write: You are right that speaking is important, however grammar makes our meaning clear.]]
+
+# Pair Practice = Polite disagreement practice
+# Speaking Task: One Minute Speech Plan = One-minute speech plan
+**Your teacher listens for:** a clear opinion, two reasons with "because", one polite sentence about the other side.
+
+# Writing: My Opinion
+Is making mistakes the best way to learn English? Write 80 to 100 words. Use at least three phrases from the language table.
+[[write: In my opinion, making mistakes is a good way to learn, but it is not the only way. First, we become confident when we speak a lot. For example, my brother spoke with tourists every summer, and now he is fluent. Some people say that mistakes become habits. I see their point, but this happens only when we get no feedback. That is why I believe we should speak every day and ask a friend to correct one mistake.]]
+**Check your writing:** opinion first / two reasons / one line about the other side / a closing sentence.
+
+# Real Life Tip
+Choose one person and give them a clear job: "Please correct me when I forget the -s." When you ask for one kind of correction, you learn quickly and you do not feel bad.
+
+=roleplay
+A friend says: "Grammar is a waste of time." You do not agree.
+* I see your point, but grammar helps people understand us. = Polite, with a reason.
+- You are totally wrong. = This closes the discussion.
+- I am not agree. = We say "I don't agree".
+
+In a discussion you want to give your opinion.
+* As I see it, we learn from mistakes. = A natural opening phrase.
+- According to me, we learn from mistakes. = We do not say "according to me".
+- My opinion we learn. = This is not a full sentence.
+
+Someone gives a reason you like.
+* That's a good point. = Short and friendly.
+- That's a good pointing. = The phrase is "a good point".
+- Finally you are clever. = This is rude.
+
+You want to disagree with your boss.
+* I'm afraid I see it a little differently. = Very polite.
+- No, no, no! = Too strong.
+- I'm afraid of you. = This has a different meaning.
+
+=order
+Put the one-minute speech in order.
+In my opinion, mistakes help us.
+First, we remember the correct form.
+Second, we become more confident.
+Some people say mistakes become habits, but feedback stops that.
+That is why I believe we should speak more.
+
+Make the sentence.
+I see
+your point,
+but
+I think
+we need feedback.
+
+Make the sentence.
+The reason
+is that
+we learn
+from
+our mistakes.
+
+=mistake
+I *am agree* with you. = agree | "Agree" is a verb, so no "am".
+*According to me*, practice is important. = In my opinion | We do not say "according to me".
+I'm afraid I *not agree*. = don't agree | We need "don't".
+This is because *of our* learn quickly. = we | Use "because" + person + verb.
+That's a good *pointing*. = point | The phrase is "a good point".
+I see *you* point, but I don't agree. = your | We say "your point".
+
+=race
+opinion = what you think about something
+feedback = comments that help you do better
+habit = something you do again and again
+confident = sure about yourself
+correct = make a mistake right
+debate = a talk where people have different opinions
+reason = why something is true
+fluent = able to speak easily
+embarrassing = making you feel bad in front of others
+
+=sort
+groups: Agree | Disagree
+Agree: Exactly!
+Agree: That's a good point.
+Agree: I think so too.
+Agree: You're right.
+Disagree: I see it differently.
+Disagree: I'm not sure that's true.
+Disagree: I'm afraid I don't agree.
+Disagree: I don't think so.
+
+@id 457
+@can
+I can ask for help politely.
+I can ask someone to repeat or to speak more slowly.
+I can check with "So you mean ...?"
+I can use "Would you mind" with an -ing verb.
+
+# Warm Up Questions = Warm-up questions
+# New Words And Phrases =
+# Learn It: Polite Requests = Learn it: polite requests
+
+# Pronunciation: Could You And Would You
+Say **could you** as "cooju" and **would you** as "wooju". The "l" is silent.
+Your voice goes up a little at the end of a request: "Could you repeat that, please?"
+1. "Could you" sounds like [[*cooju / cold-yoo]].
+2. In a polite request the voice goes [[*up a little at the end / down hard at the end]].
+
+# Dialogue: At A Travel Agency = Dialogue: At a travel agency
+# Listening: Check Your Understanding
+1. Where does Adeel want to go? [[*Peshawar / Lahore / Multan]]
+2. What time does the bus leave? [[*At 8:15 / At 5:00 / At 8:50]]
+3. Which platform is it? [[*Platform 5 / Platform 8 / Platform 15]]
+4. How much is the fare? [[*1,800 rupees / 1,080 rupees / 800 rupees]]
+5. What does Adeel need help with? [[*The booking form / His bag / His phone]]
+
+# Reading: The Best Question
+In her first week at a hospital office in Quetta, Iqra answered the phone thirty times a day. Many callers spoke fast, and some lines were very bad. Iqra was too shy to say "Pardon?", so she guessed.
+On Tuesday she wrote "fifty" instead of "fifteen". On Wednesday she sent a patient to Room 9 and not to Room 5. The patient was not happy, and her manager called her in.
+"Iqra," he said, "why didn't you ask them to repeat?" "I didn't want to look weak," she said. "A person who asks is careful," said the manager. "A person who guesses is dangerous."
+Now there is a small note on Iqra's desk: "So you mean ...?" She says it many times every day, and she makes almost no mistakes.
+1. Where does Iqra work? [[*In a hospital office / In a school / In a travel agency]]
+2. Why did she guess? [[*She was shy / She was angry / She was very busy]]
+3. What did she write instead of fifteen? [[*Fifty / Five / Nine]]
+4. What does her manager think about asking? [[*It shows you are careful / It shows you are weak / It takes too much time]]
+
+# Practice
+## Exercise 1: Complete, choose or write
+auto: Practice
+## Exercise 2: Which one is more polite?
+1. [[*Could you help me, please? / Help me.]]
+2. [[*Would you mind waiting? / Wait there!]]
+3. [[*Sorry, I didn't catch that. / What did you say, man?]]
+
+# Speaking Task =
+**Your teacher listens for:** five different polite phrases, a friendly voice, "So you mean ...?" to check.
+
+# Writing: A Polite Message
+You could not hear a voice message from your teacher. Write a polite message (40 to 60 words). Ask for the date, the time and the place again.
+[[write: Dear Miss Saima, thank you for your message. I'm sorry, the sound was not clear and I didn't catch the last part. Could you tell me the date and the time of the class again, please? Would you mind writing the address too? So you mean the class is not at the college this week? Thank you for your help.]]
+**Check your writing:** "sorry" + the problem / two polite questions / thanks.
+
+# Real Life Tip
+Do not only say "Sorry?" Say which part you missed: "Sorry, what time did you say?" The other person repeats one word, not the whole story.
+
+=roleplay
+On the phone the clerk speaks very fast.
+* Would you mind speaking a little more slowly? = Polite: "mind" + -ing.
+- Would you mind to speak slowly? = After "mind" we use -ing.
+- You speak too fast! = This is a complaint, not a request.
+
+You did not hear the time of the bus.
+* Sorry, what time did you say? = You ask for the one part you missed.
+- What? = This sounds rude.
+- OK, thank you. = Now you will miss the bus!
+
+You must write a difficult surname.
+* Could you spell your surname, please? = Clear and polite.
+- Could you to spell your surname? = No "to" after "could you".
+- Your name is too difficult. = This is not polite.
+
+Someone says "The deadline is Friday." You are not sure about the word.
+* What do you mean by "deadline"? = The correct way to ask for a meaning.
+- What means deadline? = The question needs "does": What does it mean?
+- Deadline who? = This is not a correct question.
+
+=order
+Put the phone call in order.
+Excuse me, I need some information.
+The bus leaves at 8:15.
+Sorry, I didn't catch that.
+It leaves at 8:15.
+So you mean a quarter past eight?
+Yes, that's right.
+
+Make the question.
+Could
+you
+repeat that,
+please?
+
+Make the question.
+Would you mind
+speaking
+a little
+more slowly?
+
+=mistake
+Could you *to help* me? = help | No "to" after "could you".
+Would you mind *repeat* that? = repeating | "Mind" + -ing.
+Sorry, I didn't *caught* that. = catch | After "didn't" use the simple verb.
+*What means* this word? = What does ... mean | The question needs "does".
+Could you speak more *slow*? = slowly | How do you speak? Slowly.
+How *you spell* your name? = do you spell | The question needs "do".
+
+=race
+auto
+
+=sort
+groups: Polite | Not Polite
+Polite: Could you repeat that, please?
+Polite: Sorry, I didn't catch that.
+Polite: Would you mind waiting?
+Polite: May I ask a question?
+Not Polite: Say again!
+Not Polite: What?
+Not Polite: Speak slowly, you!
+Not Polite: Give me the form.
