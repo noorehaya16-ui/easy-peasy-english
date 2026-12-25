@@ -1,0 +1,152 @@
+@ 151
+U: اپنا تعارف
+W: How old are you? Where do you live? = آپ کی عمر کتنی ہے؟ آپ کہاں رہتے ہیں؟
+S: My *age* is eight. / I *live* in Lahore. / Lahore is a big *city*. / My *favourite* food is biryani. / My *hobby* is cricket. / Sara is my best *friend*.
+D: Teacher: Hello! What is your name? / Sara: My name is Sara. / Teacher: How old are you, Sara? / Sara: I am eight years old. / Teacher: What is your hobby? / Sara: I love drawing. My favourite colour is blue.
+Q: Who is the new girl? = Sara | Ayesha | Zoya / Where does Sara live now? = In Lahore | In Karachi | In Murree / What is Sara's hobby? = Drawing | Cricket | Swimming
+C: My name, my age, my city too, / I like to talk with all of you! / My favourite food, my favourite game, / Now it is your turn. What is your name?
+M: Write 4 sentences about yourself: your name, your age, your city and your hobby. = My name is Hamza. I am eight years old. I live in Multan. My hobby is football.
+@ 156
+U: روزمرہ کے کام
+W: What do you do first in the morning? = آپ صبح سب سے پہلے کیا کرتے ہیں؟
+S: I *wake up* at seven o'clock. / I *brush* my teeth. / I eat an egg for *breakfast*. / I go to *school* by bus. / I have *lunch* at two o'clock. / I do my *homework* in the evening. / I *sleep* at nine o'clock.
+D: Ali: What time do you wake up, Ayesha? / Ayesha: I wake up at seven o'clock. / Ali: What do you do then? / Ayesha: Then I brush my teeth and have breakfast. / Ali: Do you do your homework in the morning? / Ayesha: No, I do it in the evening.
+Q: When does Mr. Lemon wake up? = At 8 o'clock at night | At 7 o'clock in the morning | At 2 o'clock / Why is the school closed? = It is midnight | It is Sunday | It is raining / What time does he wake up the next day? = At 7 o'clock | At 9 o'clock | At midnight
+C: Wake up, wake up, it's a brand new day! / Brush your teeth and then we play. / School and lunch and homework too, / Good night, moon! Good night to you!
+M: Write 4 sentences about your day. Use times. = I wake up at six o'clock. Then I have breakfast. I go to school at eight o'clock. I sleep at nine o'clock.
+@ 161
+U: وقت بتانا
+W: Look at the clock. What time is it now? = گھڑی دیکھیں۔ ابھی کیا وقت ہوا ہے؟
+S: It is three *o'clock*. / It is *half past* four. / I go to school in the *morning*. / I have lunch in the *afternoon*. / I play in the *evening*. / I see the moon at *night*.
+D: Ali: Excuse me, Baba. What time is it? / Baba: It is half past eight. / Ali: What time does the train leave? / Baba: It leaves at ten o'clock. / Ali: Hurry up! We are late! / Baba: Don't worry. We have time.
+Q: Where are they going? = To Islamabad | To Karachi | To school / What can't Mr. Lemon find? = His cap | His ticket | His shoes / What time does the train leave? = At 10 o'clock | At 9 o'clock | At half past 8
+C: Tick tock, tick tock, look at the clock! / One o'clock, two o'clock, three o'clock, stop! / Half past four and half past five, / Time to jump and swim and dive!
+M: Write about your Saturday. Use 3 times. = In the morning, I wake up at eight o'clock. At half past ten, I play cricket. In the evening, at six o'clock, I visit my grandma.
+@ 166
+U: خاندان اور دوست
+W: Who is tall in your family? Who is funny? = آپ کے خاندان میں کون لمبا ہے؟ کون مزاحیہ ہے؟
+S: My father is very *tall*. / My little sister is *short*. / My teacher is *kind*. / My brother is *funny*. / My *cousin* lives in Karachi. / My *uncle* likes cricket. / My *aunt* likes cooking.
+D: Sara: Who is this in the photo? / Ali: This is my uncle Hamid. / Sara: He is very tall! / Ali: Yes, and he is kind. / Sara: Who is this woman? / Ali: She is my aunt Nadia. She is so funny!
+Q: Who is very tall? = Uncle Hamid | Zoya | Ayesha / Who tells jokes? = Aunt Nadia | Uncle Hamid | Ali / Who dances with Zoya? = Mr. Lemon | Ali | Sara
+C: My uncle is tall, my aunt is kind, / The funniest cousins you can find! / Big or small, short or tall, / I love my family, I love them all!
+M: Write 4 sentences about your best friend. = My best friend is Bilal. He is nine years old. He is tall and funny. He likes football.
+@ 171
+U: پسندیدہ کھانے
+W: What food do you like? What food don't you like? = آپ کو کون سا کھانا پسند ہے؟ کون سا پسند نہیں؟
+S: I like chicken *biryani*. / The *pizza* is hot. / Gulab jamun is *sweet*. / This chilli is very *spicy*. / The chips are *salty*. / The mangoes are *delicious*.
+D: Waiter: Hello! What do you like? / Ayesha: I like biryani, but not too spicy, please. / Waiter: And you, Ali? / Ali: I like pizza. It is delicious! / Waiter: Do you like gulab jamun? / Ali: Yes! It is very sweet.
+Q: What is too spicy? = The biryani | The kheer | The pizza / What does he put in the kheer first? = Salt | Sugar | Chilli / Who helps Mr. Lemon? = Sara | Ali | Mama
+C: I like biryani, yes I do! / I like pizza. How about you? / Sweet or salty, hot or cold, / Yummy food for young and old!
+M: Write 4 sentences about food. Use "I like" and "I don't like". = I like biryani. It is delicious. I don't like karela. My favourite sweet is gulab jamun.
+@ 176
+U: دکان پر خریداری
+W: What do you buy at the shop near your house? = آپ گھر کے پاس والی دکان سے کیا خریدتے ہیں؟
+S: The *shop* is open. / I want to *buy* a pencil. / The *price* is on the box. / It is fifty *rupees*. / I have some *money*. / Put it in the *bag*, please.
+D: Shopkeeper: Hello! Can I help you? / Ayesha: Yes. Can I have a notebook, please? / Shopkeeper: Here you are. / Ayesha: How much is it? / Shopkeeper: It is one hundred rupees. / Ayesha: Here is the money. Thank you!
+Q: What does Ali want? = A ball | A banana | A doll / How much is the doll? = One million rupees | Fifty rupees | One hundred rupees / Who puts the price labels? = Sara | Ali | Ayesha
+C: How much is it? Tell me, please! / Fifty rupees for the cheese. / Here is my money, here is my bag, / Thank you, shop! Look at the price tag!
+M: Write a shop dialogue with 4 lines. = Can I have a pencil, please? Yes, here you are. How much is it? It is twenty rupees.
+@ 181
+U: میرا شہر
+W: What is near your house? A park? A shop? = آپ کے گھر کے پاس کیا ہے؟ پارک؟ دکان؟
+S: I play football in the *park*. / Baba goes to the *mosque*. / The doctor works in the *hospital*. / Mama buys vegetables at the *market*. / My *school* is near my house. / The *bakery* has warm bread.
+D: Man: Excuse me. Is there a bakery near here? / Ali: Yes. There is a bakery on this street. / Man: Is it near the school? / Ali: No, it is next to the market. / Man: Thank you very much! / Ali: You are welcome.
+Q: What does Mr. Lemon want to buy? = Bread | Milk | A ball / Which building has a dome? = The mosque | The bakery | The park / Where is the bakery? = Next to the market | Behind the school | In the park
+C: Walk down the street, what do you see? / A park, a school, a big green tree! / A mosque, a market, a bakery too, / I love my town. How about you?
+M: Write 4 sentences about your town. Use "There is" and "There are". = There is a big park near my house. There is a mosque on my street. There are three shops. I like my town.
+@ 186
+U: جانور اور ان کے گھر
+W: Where does a fish live? Where does a camel live? = مچھلی کہاں رہتی ہے؟ اونٹ کہاں رہتا ہے؟
+S: A tiger lives in the *jungle*. / A camel lives in the *desert*. / A whale lives in the *ocean*. / A cow lives on a *farm*. / A bird lives in a *nest*. / A bear lives in a *cave*.
+D: Teacher: Where does a camel live? / Sara: It lives in the desert. / Teacher: What does it eat? / Sara: It eats plants and grass. / Teacher: Where does a shark live? / Sara: It lives in the ocean. It eats fish.
+Q: What does Ali find? = A baby bird | A fish | A camel / Where does Ali find it? = In the garden | In the desert | In the river / Where is the nest? = In the tree | Under the bed | In the water
+C: The bird is singing in its nest, / The bear is in the cave to rest. / The camel walks on desert sand, / The whale is far away from land!
+M: Write 4 sentences about an animal: its home, its colour, its food. = The tiger lives in the jungle. It is orange and black. It eats meat. It can run fast.
+@ 191
+U: مشغلے اور کھیل
+W: What can you do well? = آپ کون سا کام اچھا کر سکتے ہیں؟
+S: We play *cricket* in the street. / I can kick a *football*. / I can *swim* in the pool. / I can *draw* a horse. / I can *cycle* very fast. / I *read* a story every night.
+D: Ali: Can you cycle, Sara? / Sara: Yes, I can. Can you swim? / Ali: No, I can't swim. / Sara: What is your hobby? / Ali: My hobby is cricket. / Sara: Great! Let us play together.
+Q: What does Mr. Lemon want to learn? = To cycle | To swim | To cook / What does Ayesha say? = Practice makes perfect | Go home | It is my bike / What happens at the end? = He can cycle | He cries | He sells the bike
+C: I can swim and I can run, / Playing cricket is so much fun! / I can't cycle, but I will try, / Up and down and whoosh, I fly!
+M: Write 4 sentences. What can you do? What can't you do? = I can swim. I can draw a cat. I can't cycle. My hobby is reading.
+@ 196
+U: موسم اور کپڑے
+W: What do you wear when it is cold? = جب سردی ہو تو آپ کیا پہنتے ہیں؟
+S: It is cold, so I wear a *sweater*. / It is rainy, so I take an *umbrella*. / My *raincoat* is yellow. / It is windy, so I wear a *scarf*. / I wear *boots* in the snow.
+D: Mama: It is raining, Ayesha! / Ayesha: Where is my umbrella? / Mama: It is behind the door. / Ayesha: Is it cold too? / Mama: Yes, so wear your sweater. / Ayesha: OK, Mama. And my boots!
+Q: Where does the family go? = To Murree | To Karachi | To the zoo / What does Ayesha give Ali? = A sweater and a scarf | A cap | A T-shirt / What does Mr. Lemon wear? = Everything at once | Only boots | A T-shirt
+C: It is cold, so wear a coat, / It is rainy, take a boat! / Scarf and boots and sweater too, / Now the wind can't catch you!
+M: Write a weather report with 4 sentences. = Good morning! In Lahore, it is sunny and hot. In Murree, it is cold, so wear a sweater. In Karachi, it is windy.
+@ 201
+U: چیزیں کہاں ہیں
+W: Where is your school bag now? = آپ کا سکول بیگ ابھی کہاں ہے؟
+S: The pencil is *in* the bag. / The book is *on* the table. / The cat is *under* the bed. / The chair is *next to* the desk. / The ball is *behind* the door. / The car is *in front of* the house.
+D: Ali: Mama, where is my cap? / Mama: Is it on the chair? / Ali: No, it is not on the chair. / Mama: Look under the bed. / Ali: Yes! It is under the bed, next to my shoes. / Mama: Put it in your bag now.
+Q: What can't Ali find? = His bag | His cap | His sock / Who is behind the door? = Mr. Lemon | The cat | Baba / Where is the bag? = On the chair | Under the bed | On the bus
+C: In the box and on the chair, / Under the table, look down there! / Next to you and behind the door, / In front of me, now look once more!
+M: Write 4 sentences about your room. Use in, on, under and next to. = My bed is next to the window. My books are on the shelf. My shoes are under the bed. My toys are in the box.
+@ 206
+U: ابھی کون کیا کر رہا ہے
+W: What is your mother doing now? = آپ کی امی ابھی کیا کر رہی ہیں؟
+S: The boys are *playing* cricket. / We are *eating* lunch. / Sara is *reading* a book. / Ali is *running* in the park. / Mama is *cooking* biryani. / The baby is *sleeping*.
+D: Baba: Hello, Ali! What are you doing? / Ali: I am reading a story. / Baba: What is Ayesha doing? / Ali: She is playing with her doll. / Baba: And where is Mama? / Ali: She is in the kitchen. She is cooking.
+Q: Whose birthday is it? = Ayesha's | Sara's | Ali's / What is Mama doing? = She is cooking biryani | She is cutting fruit | She is making a card / What is Mr. Lemon doing? = He is eating the cake | He is sleeping | He is singing
+C: What are you doing? I am reading a book. / What is she doing? Come and look! / She is cooking, he is running, / Everyone is having fun, the party is coming!
+M: Look around you. Write 4 sentences: what are people doing now? = My mother is cooking. My brother is playing. My father is reading. I am writing.
+@ 211
+U: مہینے اور سالگرہ
+W: When is your birthday? = آپ کی سالگرہ کب ہے؟
+S: There are twelve months, *January to December*. / My *birthday* is in March. / I have a *party* at home. / This *gift* is for you. / I *invite* my friends. / We *celebrate* with a cake.
+D: Sara: When is your birthday, Ali? / Ali: My birthday is in August. / Sara: My birthday is in May. / Ali: Do you have a party? / Sara: Yes! Please come to my party. / Ali: Thank you! I will bring a gift.
+Q: Why is Mr. Lemon sad? = He thinks his friends forgot | He lost his cap | He is sick / Where does he go? = Home | To the park | To school / What do his friends shout? = Surprise | Go away | Good night
+C: January, February, March, hooray! / When is your special day? / Cake and candles, one, two, three, / Come to the party, sing with me!
+M: Write a birthday invitation. Say the day, the time and the place. = Dear Ali, please come to my birthday party. It is on Sunday at 5 o'clock. The party is at my house. From, Sara
+@ 216
+U: صحت مند عادتیں
+W: What do you do to stay healthy? = صحت مند رہنے کے لیے آپ کیا کرتے ہیں؟
+S: You should *wash* your hands. / You should *drink water* every day. / You should *exercise* in the morning. / You should eat *fruit*. / You should *sleep early*. / You shouldn't eat too much *junk food*.
+D: Doctor: How are you, Mr. Lemon? / Mr. Lemon: I have a tummy ache. / Doctor: What did you eat? / Mr. Lemon: Chips, sweets and cold drinks. / Doctor: You should eat fruit and drink water. / Mr. Lemon: OK, doctor. Thank you!
+Q: What does Mr. Lemon eat all day? = Chips and sweets | Fruit | Rice and daal / What hurts at night? = His tummy | His head | His foot / How does he feel at the end? = Strong | Tired | Sad
+C: Wash your hands and eat your fruit, / Run and jump in your tracksuit! / Drink your water, go to bed, / Healthy body, happy head!
+M: Write 4 rules for a healthy day. Use "You should" and "You shouldn't". = You should wash your hands. You should eat fruit. You should sleep early. You shouldn't eat too many sweets.
+@ 221
+U: پیشے
+W: What do you want to be when you grow up? = آپ بڑے ہو کر کیا بننا چاہتے ہیں؟
+S: The *pilot* flies the plane. / The *engineer* builds a bridge. / The *nurse* helps sick people. / The *artist* paints a picture. / The *scientist* works in a lab. / The *chef* cooks tasty food.
+D: Teacher: What do you want to be, Ali? / Ali: I want to be a pilot. / Teacher: Why? / Ali: Because I like planes. / Teacher: And you, Sara? / Sara: I want to be an artist because I love drawing.
+Q: What does Sara's mother do? = She is a scientist | She is a nurse | She is a chef / Who is a pilot? = Ali's uncle | Ali's father | Mr. Lemon / Where does Mr. Lemon want to go? = To the moon | To school | To the hospital
+C: I want to fly up in the sky, / A pilot in a plane so high! / A nurse, a chef, an artist too, / What do you want? What will you do?
+M: What do you want to be? Write 4 sentences and use "because". = I want to be an engineer. I like cars and big bridges. I want to be an engineer because I like maths. My uncle is an engineer too.
+@ 226
+U: سکول کے مضامین
+W: What is your favourite subject at school? = سکول میں آپ کا پسندیدہ مضمون کون سا ہے؟
+S: I count numbers in *maths*. / We do experiments in *science*. / I speak *English* with my teacher. / I read a poem in *Urdu*. / We paint in *art*. / We run and jump in *PE*.
+D: Ayesha: What do we have today? / Ali: We have maths, science and art. / Ayesha: I love art! What is your favourite subject? / Ali: My favourite subject is science. / Ayesha: Why do you like it? / Ali: Because the experiments are fun.
+Q: What is their project? = A volcano | A car | A map / What does Mr. Lemon add? = Lemon juice | Sugar | Milk / What do they win? = First prize | A book | A ball
+C: Maths on Monday, art on Tuesday, / Science makes a happy Wednesday! / English, Urdu, then PE, / School is the best place for me!
+M: Write 4 sentences about your school week. = On Monday, we have maths and English. On Tuesday, we have science. My favourite subject is art. I like art because I like drawing.
+@ 231
+U: سفر اور جگہیں
+W: Where did you go on your last holiday? = آپ پچھلی چھٹیوں میں کہاں گئے تھے؟
+S: We *went* to Murree. / I *saw* a blue lake. / We played on the *beach*. / The *mountains* are very high. / My grandpa lives in a *village*. / It was a great *trip*!
+D: Sara: Where did you go, Ali? / Ali: I went to Hunza. / Sara: Wow! What did you see? / Ali: I saw high mountains and a blue lake. / Sara: Was it cold? / Ali: Yes, it was very cold, but it was fun!
+Q: Where did Mr. Lemon go? = To Hunza | To Karachi | To London / How did they go? = By car | By train | By plane / What did they eat? = Apricots | Mangoes | Fish
+C: I went to the mountains, I saw the snow, / I went to the beach where the cool winds blow. / I went to a village and saw a cow, / Where did you go? Tell me now!
+M: Write 4 sentences about a trip. Use went, saw and was. = I went to Karachi with my family. I saw the sea. We ate corn on the beach. It was a great day.
+@ 236
+U: اخلاق والے الفاظ
+W: What do you say when someone helps you? = جب کوئی آپ کی مدد کرے تو آپ کیا کہتے ہیں؟
+S: Can I have some water, *please*? / *Thank you* for the gift. / I am *sorry* I am late. / *Excuse me*, where is the bakery? / *May I* come in? / You are *welcome*.
+D: Ali: May I come in, teacher? / Teacher: Yes, Ali. You are late. / Ali: I am sorry, teacher. The bus was late. / Teacher: That is all right. Sit down, please. / Ali: Thank you, teacher. / Teacher: You are welcome.
+Q: What does Mr. Lemon take? = Ali's car | Ali's bag | Ali's ball / How does Ali feel? = Upset | Hungry | Tired / What does Mr. Lemon say? = I'm sorry | Go away | Good night
+C: Please and thank you, sorry too, / Magic words for me and you! / Excuse me, may I, yes, you can, / Be polite, my little friend!
+M: Write a thank-you note to someone in your family. = Dear Grandpa, thank you for the new book. I read it every night. It is very funny. Love, Sara
+@ 241
+U: کہانیاں اور احساسات
+W: How do you feel today? Why? = آج آپ کیسا محسوس کر رہے ہیں؟ کیوں؟
+S: I feel *excited* on Eid. / She feels *nervous* before a test. / Baba is *proud* of me. / I am *surprised* by the gift. / Mama is *worried* about the baby. / I am happy *because* it is Friday.
+D: Mama: How do you feel, Sara? / Sara: I feel nervous, Mama. / Mama: Why do you feel nervous? / Sara: Because I have a speech today. / Mama: You can do it! I am proud of you. / Sara: Thank you, Mama. Now I feel better.
+Q: What does Sara have to do? = Give a speech | Sing a song | Run a race / How does she feel first? = Nervous | Proud | Angry / How does she feel at the end? = Proud | Worried | Tired
+C: I feel happy, I feel sad, / I feel worried, I feel glad! / I feel proud because I tried, / All my feelings live inside!
+M: Write a feelings diary for 3 days. Use "because". = On Monday, I felt nervous because I had a test. On Tuesday, I felt happy because I played cricket. On Friday, I felt proud because I helped my mother.

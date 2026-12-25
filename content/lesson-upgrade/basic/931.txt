@@ -1,0 +1,162 @@
+@id 931
+@cefr A1 (Basic English)
+@can
+I can write a short and polite leave application.
+I can use going to for a plan and will for a promise.
+I can give one clear reason and the dates.
+I can start and end a formal message.
+
+# Warm Up Questions
+1. When did you last ask for leave from work, school or college?
+2. Did you write a message or call?
+3. What are you going to do tomorrow?
+
+# The Task = The task
+
+# Step By Step Guide = Step-by-step guide
+
+# Useful Phrases = Useful phrases
+
+# Pronunciation: Will And Going To
+**Will** is often very short after I, he and we: I'll, he'll, we'll. **Going to** has a weak "to": "going tuh".
+- I'll come back on Tuesday.
+- I'm going to see the doctor.
+The word **leave** has a long "ee" sound. **Live** has a short sound. "I need leave" is about free days.
+Choose the right answer.
+1. The short form of "I will" is [[*I'll / I'm / I'd]].
+2. "Leave" has a [[*long / short]] sound.
+3. In "going to" the weak word is [[*to / going]].
+
+# Reading: Model Application = Model answer
+Read the application two times. Then choose the right answer.
+1. How many days of leave does Hamid want? [[*One / Two / Three]]
+2. Why does he need leave? [[*He is not feeling well / He has a wedding / He is going on a trip]]
+3. When is he going to see the doctor? [[*On Monday morning / On Tuesday / At night]]
+4. When will he return? [[*On Tuesday / On Monday / Next week]]
+5. What does he promise? [[*To finish his work / To call the doctor / To buy medicine]]
+
+# Listening: A Call To The Manager
+Listen to the call. Use Listen or Listen Slowly.
+**Manager:** Good morning, Hamid. Are you all right?
+**Hamid:** Good morning, sir. No, I am not feeling well. I have a fever.
+**Manager:** I am sorry to hear that. Did you see a doctor?
+**Hamid:** Not yet. I am going to see him tomorrow at ten.
+**Manager:** So you will not be in the office tomorrow?
+**Hamid:** No, sir. I will be absent for one day. I will send you an application.
+**Manager:** That is fine. What about the report?
+**Hamid:** I will finish it on Tuesday.
+**Manager:** Good. Take some rest. Get well soon.
+**Hamid:** Thank you very much, sir.
+Choose the right answer.
+1. What is the matter with Hamid? [[*He has a fever / He has a wedding / He is late]]
+2. What time is his appointment? [[*At ten / At nine / At two]]
+3. What will he send? [[*An application / A report / A photo]]
+4. When will he finish the report? [[*On Tuesday / Tomorrow / Tonight]]
+
+# Practice
+## Exercise 1: Choose will or going to
+1. I [[*am going to / will]] see the doctor at ten o'clock. I have an appointment.
+2. Please wait. I [[*will / am going to]] call you soon. I promise.
+3. We [[*are going to / will]] visit Multan on Friday. We have the tickets.
+4. "The phone is ringing." "OK, I [[*will / am going to]] answer it."
+## Exercise 2: Fill the application
+Dear Madam, I am writing to ask for [[leave]] on Thursday. My cousin is [[going]] to get married. I will be [[absent]] for one day. I will [[return]] on Friday. Thank you for your kind [[understanding]].
+Use these words: absent, going, leave, return, understanding.
+## Exercise 3: Choose the polite sentence
+1. [[*Please grant me leave for one day. / Give me leave.]]
+2. [[*I am writing to ask for leave. / I want no work tomorrow.]]
+3. [[*Thank you for your kind understanding. / OK bye.]]
+## Exercise 4: Make it negative
+1. I will be in the office tomorrow. [[I will not be in the office tomorrow.|I won't be in the office tomorrow.]]
+2. She is going to come. [[She is not going to come.|She isn't going to come.|She's not going to come.]]
+
+# Writing: Your Turn = Practice: your turn
+[[write: Subject: Leave Application for 20 March. Dear Madam, I am writing to ask for leave on Friday, 20 March. My cousin is going to get married in Sahiwal. I will be absent for one day. I will return on Monday and I will finish my work then. Thank you for your kind understanding. Yours sincerely, Areeba Khan]]
+
+# Speaking Task
+Work with a partner. Student A is the manager or teacher. Student B phones to ask for one day of leave. Give a reason, the day and the day you will return. Then change roles.
+**Your teacher listens for:** "going to" for the plan, "will" for the promise, polite words at the start and the end.
+
+# Real Life Tip
+Send your application before the day of leave if you can, not after it. One clear reason is enough. A long story makes the reader think you are not sure.
+
+# Homework = Homework idea
+
+=== Role-Play | roleplay
+You start a leave application to your manager.
+* Dear Sir, I am writing to ask for leave on Monday. = Polite and clear.
+- Hey boss, no office Monday. = Too informal.
+- Sir, I am leave Monday. = "Leave" is not used like this.
+
+Your manager asks: "When will you come back?"
+* I will return on Tuesday. = Will + simple verb, and a clear day.
+- I will returning on Tuesday. = After "will" use the simple verb.
+- I return yesterday. = Yesterday is in the past.
+
+You have a doctor's appointment tomorrow at ten.
+* I am going to see the doctor tomorrow. = A plan you already made.
+- I going to see the doctor. = "Am" is missing.
+- I saw the doctor tomorrow. = "Saw" is for the past.
+
+Your manager asks about your work.
+* I will finish it after I return. = A good promise.
+- No, I will not do it. = This is not polite.
+- I finish it last week tomorrow. = The time is not clear.
+
+You want to close the application.
+* Thank you for your kind understanding. = A polite ending.
+- Reply fast! = This sounds like an order.
+- See you, bye bye. = This is for friends.
+
+=== Put It In Order | order
+Put the application in order.
+Subject: Leave Application
+Dear Sir,
+I am not feeling well.
+I will be absent on Monday.
+I will return on Tuesday.
+Thank you for your kind understanding.
+Yours sincerely, Hamid Ali
+
+Make the sentence.
+I
+am going to
+see
+the doctor
+tomorrow.
+
+Make the sentence.
+I
+will
+finish
+my work
+after I return.
+
+=== Find The Mistake | mistake
+I will *returning* on Tuesday. = return | After "will" we use the simple verb.
+I am *go* to see the doctor. = going | The form is "going to".
+She will *comes* tomorrow. = come | No -s after "will".
+I will be absent *in* Monday. = on | We use "on" with days.
+We *is* going to visit my aunt. = are | With we we use "are".
+I am not feeling *good health*. = well | We say "I am not feeling well".
+
+=== Word Race | race
+leave = free days from work or school
+absent = not there
+return = come back
+promise = say that you will do something
+reason = why something happens
+appointment = a fixed time to see a doctor
+application = a formal letter to ask for something
+manager = the person in charge at work
+
+=== Sort It | sort
+groups: Start | End
+Start: Dear Sir,
+Start: Dear Madam,
+Start: Subject: Leave Application
+Start: I am writing to ask for leave.
+End: Yours sincerely,
+End: Thank you for your kind understanding.
+End: Your name
+End: I will be grateful to you.

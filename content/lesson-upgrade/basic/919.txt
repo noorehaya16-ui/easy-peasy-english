@@ -1,0 +1,162 @@
+@id 919
+@cefr A1 (Basic English)
+@replaced Practice
+@can
+I can say what is happening now.
+I can use am, is or are with an -ing verb.
+I can ask "What are you doing?" and answer.
+I can spell -ing words correctly.
+
+# Warm Up Questions = Warm-up questions
+
+# New Words And Phrases = New words
+
+# Pronunciation: The -Ing Ending And Short Forms
+The end of **-ing** is one soft sound at the back of the mouth. Do not say a strong "g": say "cooking", not "cooking-guh".
+In fast speech we use short forms.
+| Long form | Short form | It sounds like
+| I am | I'm | "ime"
+| She is | She's | "sheez"
+| They are | They're | "thair"
+Choose the right answer.
+1. The short form of "I am" is [[*I'm / I's / I're]].
+2. "They're" sounds like [[*their / three]].
+3. In "cooking" the last sound is [[*soft / a strong g]].
+
+# Learn It = Learn it
+
+# Dialogue = Dialogue
+
+# Listening: Check Your Understanding
+Listen to the dialogue again (use Listen or Listen Slowly above). Then choose the right answer.
+1. What is Sara doing? [[*Cooking dinner / Waiting for a bus / Sleeping]]
+2. Where is Ali? [[*At the station / At home / At work]]
+3. What is the weather like there? [[*It is raining / It is sunny / It is snowing]]
+4. Where is everybody standing? [[*Under the roof / On the bus / In the kitchen]]
+5. Who is Ali's brother talking to? [[*His friend / Sara / His mother]]
+
+# Reading: Sunday At The Park
+It is five o'clock on Sunday. Maryam is sitting on a bench in the park and writing a message to her sister in Dubai.
+"The weather is lovely today and the park is full. Some boys are playing cricket near the gate. A small girl is running after a red balloon, and her father is laughing. Two old men are drinking tea and talking about the news.
+Our brother Usman is not playing today. He is lying on the grass and he is sleeping! Mother is looking for a quiet place, and Father is buying corn for everyone.
+What are you doing right now? Are you working? We are all missing you."
+Choose the right answer.
+1. Where is Maryam? [[*In the park / In Dubai / At home]]
+2. What are the boys doing? [[*Playing cricket / Drinking tea / Selling corn]]
+3. What is Usman doing? [[*Sleeping / Playing / Buying corn]]
+4. Who is buying corn? [[*Father / Mother / The old men]]
+5. Where is Maryam's sister? [[*In Dubai / In the park / Near the gate]]
+
+# Practice
+## Exercise 1: Write the -ing form
+1. write [[writing]]
+2. run [[running]]
+3. make [[making]]
+4. play [[playing]]
+5. sit [[sitting]]
+## Exercise 2: Write the verb in the right form
+1. She (cook) [[is cooking|'s cooking]] lunch now.
+2. They (not watch) [[are not watching|aren't watching]] TV at the moment.
+3. I (wait) [[am waiting|'m waiting]] for the bus.
+## Exercise 3: Choose am, is or are
+1. He [[*is / are / am]] talking to his father.
+2. We [[*are / is / am]] having tea.
+3. I [[*am / is / are]] reading.
+4. The baby [[*is / are / am]] sleeping.
+## Exercise 4: Make a question or correct the sentence
+1. you / reading / now / Are [[Are you reading now?]]
+2. I am go to school. [[I am going to school.]]
+3. Is it raining? Say yes. [[Yes, it is.]]
+## Exercise 5: Write two sentences
+What is your family doing now? [[write: My mother is cooking. My brother is playing cricket.]]
+
+# Speaking Task = Speaking task
+**Your teacher listens for:** am, is or are before the -ing verb, and a soft -ing at the end.
+
+# Writing: What Is Happening Here?
+You are sitting in a busy place: a bus stand, a park or a wedding. Write five sentences to a friend about what people are doing.
+[[write: I am sitting at the bus stand. Many people are waiting for the bus. A man is selling tea and samosas. Two children are playing with a ball. It is not raining, but it is very cold. What are you doing now?]]
+**Check your writing:** am, is or are in every sentence / the -ing spelling / a question at the end.
+
+# Real Life Tip
+When you phone someone, first ask: "Are you busy right now?" or "Are you doing anything important?" It is polite, and people will be happy to talk to you.
+
+# Homework = Homework idea
+
+=== Role-Play | roleplay
+Your friend calls: "What are you doing?"
+* I'm cooking dinner. = "Am" + cooking. Correct.
+- I cook dinner now. = For right now we use "am cooking".
+- I am cook dinner. = The verb needs -ing.
+
+You call a friend. You do not want to disturb them.
+* Are you busy right now? = Polite and correct.
+- You are busy, no? = This is not polite.
+- Do you busying? = "Busy" is not a verb.
+
+Your mother asks: "Where is your brother?"
+* He's talking on the phone. = Correct short form and -ing.
+- He talking on the phone. = "Is" is missing.
+- He are talking on the phone. = With he we use "is".
+
+Someone asks: "Is it raining there?" The sky is blue.
+* No, it isn't. = A correct short answer.
+- No, it doesn't. = The question has "is", so answer with "isn't".
+- No, I'm not. = The question is about the weather.
+
+You see a neighbour with big bags.
+* Are you going somewhere? = A friendly question about now.
+- Are you go somewhere? = We need "going".
+- Is you going somewhere? = With you we use "are".
+
+=== Put It In Order | order
+Make the sentence.
+My sister
+is
+doing
+her homework
+now.
+
+Make the question.
+What
+are
+you
+doing
+right now?
+
+Make the sentence.
+They
+are not
+watching
+TV
+at the moment.
+
+=== Find The Mistake | mistake
+She is *cook* dinner now. = cooking | After "is" we need -ing.
+They *is* waiting for the bus. = are | With they we use "are".
+I am *writeing* a message. = writing | Drop the e, then add -ing.
+He is *siting* on the chair. = sitting | Double the t.
+*Do* you listening to me? = Are | With -ing we ask with "Are".
+The children *playing* in the street now. = are playing | "Are" is missing.
+
+=== Word Race | race
+right now = at this moment
+wait = stay until something happens
+cook = make food
+drive = control a car
+sleep = rest with your eyes closed
+rain = water falling from the sky
+talk = speak with someone
+write = make words on paper
+watch = look at something for some time
+
+=== Sort It | sort
+groups: Is | Are
+Is: she
+Is: the baby
+Is: my uncle
+Is: it
+Are: they
+Are: we
+Are: the children
+Are: you

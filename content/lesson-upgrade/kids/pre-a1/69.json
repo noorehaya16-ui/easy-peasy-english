@@ -1,0 +1,196 @@
+{
+ "lesson_id": 69,
+ "level": "pre-a1",
+ "title": "Clothes: Phonics And Song",
+ "content": "<h3>Goal</h3>\n<p><strong>CEFR level: Pre A1 (Kids).</strong></p>\n<ul>\n<li>I can hear and say these sounds: sh, h.</li>\n<li>I can sing the song with actions.</li>\n<li>I can write the letters.</li>\n</ul>\n<p class=\"epe-urdu\">آج ہم حروف کی آوازیں سنیں گے اور بولیں گے: sh, h۔ پھر گانا گائیں گے۔</p>\n\n<h3>Warm Up</h3>\n<p>Listen to your teacher. Say the sound, not the name of the letter.</p>\n<p class=\"epe-urdu\">ٹیچر کو سنیں۔ حرف کا نام نہیں، اس کی آواز بولیں۔</p>\n\n<h3>New Sounds</h3>\n<table><tr><th>Letter</th><th>Words With This Sound</th></tr>\n<tr><td><strong>sh</strong></td><td>shirt, shoes, sheep</td></tr>\n<tr><td><strong>H h</strong></td><td>hat, head, hot</td></tr>\n</table>\n<p>Say the sound three times. Then say each word slowly and listen to the first sound.</p>\n<p class=\"epe-urdu\">آواز تین بار بولیں۔ پھر ہر لفظ آہستہ بولیں اور پہلی آواز سنیں۔</p>\n\n<h3>Practice</h3>\n<p>Tap the right word.</p>\n<p class=\"epe-urdu\">صحیح لفظ پر ٹیپ کریں۔</p>\n<ol>\n<li>Which word starts with <strong>sh</strong>? [[*shirt / hat]]</li>\n<li>Which word starts with <strong>sh</strong>? [[*shoes / head]]</li>\n<li>Which word starts with <strong>sh</strong>? [[*sheep / hot]]</li>\n<li>Which word starts with <strong>h</strong>? [[*hat / shoes]]</li>\n<li>Which word starts with <strong>h</strong>? [[*head / sheep]]</li>\n</ol>\n<p>Look at the word. Write its first sound: sh or h.</p>\n<p class=\"epe-urdu\">لفظ دیکھیں اور اس کی پہلی آواز لکھیں۔</p>\n<ol>\n<li>shirt: [[sh]]irt</li>\n<li>shoes: [[sh]]oes</li>\n<li>sheep: [[sh]]eep</li>\n<li>hat: [[h]]at</li>\n<li>head: [[h]]ead</li>\n<li>hot: [[h]]ot</li>\n</ol>\n\n<h3>Listen And Sing: Getting Dressed</h3>\n<p>Tap Listen. Clap your hands and say it with your teacher.</p>\n<p class=\"epe-urdu\">Listen دبائیں۔ تالی بجائیں اور ٹیچر کے ساتھ بولیں۔</p>\n<p>This is the way I put on my shirt<br>\nPut on my shirt, put on my shirt<br>\nThis is the way I put on my shoes<br>\nReady to go!</p>\n\n<h3>Song Actions</h3>\n<p>Sing again and do the actions.</p>\n<p class=\"epe-urdu\">دوبارہ گائیں اور ساتھ اشارے کریں۔</p>\n<table><tr><th>Line</th><th>Action</th></tr>\n<tr><td>This is the way I put on my shirt</td><td>Arms in</td></tr>\n<tr><td>This is the way I put on my shoes</td><td>Stamp feet</td></tr>\n<tr><td>Ready to go!</td><td>Wave</td></tr>\n</table>\n\n<h3>Trace And Write</h3>\n<p>Open the Games tab and trace the words with your finger. Then copy this sentence in your notebook and here.</p>\n<p class=\"epe-urdu\">گیمز والے حصے میں انگلی سے الفاظ لکھیں۔ پھر یہ جملہ کاپی میں اور یہاں لکھیں۔</p>\n<p><strong>My shoes are black.</strong></p>\n<p>[[write: My shoes are black.]]</p>\n\n<h3>Speak And Record</h3>\n<p>Say it with your own words. Then open the Games tab, tap the microphone and record it for your teacher.</p>\n<p class=\"epe-urdu\">یہ جملہ اپنے الفاظ کے ساتھ بولیں۔ پھر گیمز میں مائیک دبا کر ریکارڈ کریں تاکہ ٹیچر سن سکیں۔</p>\n<p><strong>I wear a ___.</strong></p>\n\n<h3>Parent Corner</h3>\n<p class=\"epe-urdu\">والدین کے لیے: آج بچے نے ان حروف کی آوازیں سیکھیں: sh, h۔ گھر میں 5 منٹ: گھر میں ایسی 3 چیزیں ڈھونڈیں جن کا انگریزی نام ان آوازوں سے شروع ہو۔ پھر بچے کے ساتھ گانا گائیں۔</p>\n\n<h3>Homework</h3>\n<p>Sing the song with actions for your family. Write each letter five times. Then play all the games for this lesson.</p>\n<p class=\"epe-urdu\">گھر والوں کو اشاروں کے ساتھ گانا سنائیں۔ ہر حرف پانچ بار لکھیں۔ پھر اس سبق کی تمام گیمز کھیلیں۔</p>\n\n<h3>Answers</h3>\n<ul>\n<li><strong>Practice:</strong> 1. shirt; 2. shoes; 3. sheep; 4. hat; 5. head; 6. sh; 7. sh; 8. sh; 9. h; 10. h; 11. h</li>\n</ul>\n",
+ "add_games": [
+  {
+   "game_type": "trace",
+   "title": "Trace It",
+   "instructions": "Trace with your finger.",
+   "letters": [
+    "sh",
+    "h",
+    "H"
+   ]
+  },
+  {
+   "game_type": "memory_match",
+   "title": "Memory Match",
+   "instructions": "Turn over two cards. Find the picture and the word that match.",
+   "pairs": [
+    {
+     "word": "shirt",
+     "image_key": "shirt",
+     "urdu": "قمیض"
+    },
+    {
+     "word": "shoes",
+     "image_key": "shoes",
+     "urdu": "جوتے"
+    },
+    {
+     "word": "socks",
+     "image_key": "socks",
+     "urdu": "جرابیں"
+    },
+    {
+     "word": "hat",
+     "image_key": "hat",
+     "urdu": "ٹوپی / ہیٹ"
+    },
+    {
+     "word": "dress",
+     "image_key": "dress",
+     "urdu": "فراک"
+    },
+    {
+     "word": "cap",
+     "image_key": "cap",
+     "urdu": "ٹوپی"
+    }
+   ]
+  },
+  {
+   "game_type": "listen_and_tap",
+   "title": "Listen and tap",
+   "instructions": "Listen to the word and tap the right picture.",
+   "questions": [
+    {
+     "audio_text": "shirt",
+     "answer": "shirt",
+     "options": [
+      "cap",
+      "shirt",
+      "hat",
+      "jacket"
+     ],
+     "option_image_keys": [
+      "cap",
+      "shirt",
+      "hat",
+      "jacket"
+     ]
+    },
+    {
+     "audio_text": "shoes",
+     "answer": "shoes",
+     "options": [
+      "hat",
+      "socks",
+      "shoes",
+      "shirt"
+     ],
+     "option_image_keys": [
+      "hat",
+      "socks",
+      "shoes",
+      "shirt"
+     ]
+    },
+    {
+     "audio_text": "socks",
+     "answer": "socks",
+     "options": [
+      "socks",
+      "shirt",
+      "jacket",
+      "hat"
+     ],
+     "option_image_keys": [
+      "socks",
+      "shirt",
+      "jacket",
+      "hat"
+     ]
+    },
+    {
+     "audio_text": "hat",
+     "answer": "hat",
+     "options": [
+      "shirt",
+      "socks",
+      "hat",
+      "dress"
+     ],
+     "option_image_keys": [
+      "shirt",
+      "socks",
+      "hat",
+      "dress"
+     ]
+    },
+    {
+     "audio_text": "dress",
+     "answer": "dress",
+     "options": [
+      "jacket",
+      "dress",
+      "shoes",
+      "socks"
+     ],
+     "option_image_keys": [
+      "jacket",
+      "dress",
+      "shoes",
+      "socks"
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "sentence_builder",
+   "title": "Build The Sentence",
+   "instructions": "Listen, then put the words in the right order.",
+   "sentences": [
+    {
+     "audio_text": "I wear a white shirt.",
+     "answer_words": [
+      "I",
+      "wear",
+      "a",
+      "white",
+      "shirt."
+     ]
+    },
+    {
+     "audio_text": "My shoes are black.",
+     "answer_words": [
+      "My",
+      "shoes",
+      "are",
+      "black."
+     ]
+    },
+    {
+     "audio_text": "I wear warm socks.",
+     "answer_words": [
+      "I",
+      "wear",
+      "warm",
+      "socks."
+     ]
+    },
+    {
+     "audio_text": "Mr. Lemon has a big hat.",
+     "answer_words": [
+      "Mr.",
+      "Lemon",
+      "has",
+      "a",
+      "big",
+      "hat."
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "speak_and_record",
+   "title": "Say It",
+   "instructions": "Tap the microphone and speak. Your teacher will listen.",
+   "prompts": [
+    "I wear a ___."
+   ]
+  }
+ ]
+}

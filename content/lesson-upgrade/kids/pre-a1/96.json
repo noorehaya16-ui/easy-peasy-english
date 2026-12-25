@@ -1,0 +1,111 @@
+{
+ "lesson_id": 96,
+ "level": "pre-a1",
+ "title": "Days Of The Week: New Words",
+ "content": "<h3>Goal</h3>\n<p><strong>CEFR level: Pre A1 (Kids).</strong></p>\n<ul>\n<li>I can say 7 words: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.</li>\n<li>I can say: On Monday, I go to school.</li>\n<li>I can write the new words.</li>\n</ul>\n<p class=\"epe-urdu\">آج کا موضوع: ہفتے کے دن۔ ہم 7 نئے انگریزی الفاظ سیکھیں گے اور ان سے چھوٹے جملے بولیں گے۔</p>\n\n<h3>Warm Up</h3>\n<p>What day is it today? Which day do you like?</p>\n<p class=\"epe-urdu\">آج کون سا دن ہے؟ آپ کو کون سا دن پسند ہے؟</p>\n\n<h3>New Words</h3>\n<p>Tap each word card below to hear it. Say the word two times. Then say the sentence.</p>\n<p class=\"epe-urdu\">نیچے ہر لفظ پر ٹیپ کریں اور سنیں۔ لفظ دو بار بولیں، پھر جملہ بولیں۔</p>\n<table><tr><th>Word</th><th>Say It</th></tr>\n<tr><td><strong>Monday</strong></td><td>On Monday, I go to school.</td></tr>\n<tr><td><strong>Tuesday</strong></td><td>On Tuesday, I play cricket.</td></tr>\n<tr><td><strong>Wednesday</strong></td><td>On Wednesday, I paint.</td></tr>\n<tr><td><strong>Thursday</strong></td><td>On Thursday, I visit Nani.</td></tr>\n<tr><td><strong>Friday</strong></td><td>On Friday, I go to the mosque.</td></tr>\n<tr><td><strong>Saturday</strong></td><td>On Saturday, I go to the park.</td></tr>\n<tr><td><strong>Sunday</strong></td><td>On Sunday, I sleep late.</td></tr>\n</table>\n\n<h3>Listen And Sing: Seven Days</h3>\n<p>Tap Listen. Clap your hands and say it with your teacher.</p>\n<p class=\"epe-urdu\">Listen دبائیں۔ تالی بجائیں اور ٹیچر کے ساتھ بولیں۔</p>\n<p>Monday, Tuesday, Wednesday, Thursday<br>\nFriday, Saturday, Sunday too<br>\nSeven days are in a week<br>\nAnd I learn with you!</p>\n\n<h3>Practice</h3>\n<p>Tap the right word.</p>\n<p class=\"epe-urdu\">صحیح لفظ پر ٹیپ کریں۔</p>\n<ol>\n<li>On [[*Wednesday / Tuesday / Saturday]], I paint. (بدھ)</li>\n<li>On [[*Thursday / Sunday / Tuesday]], I visit Nani. (جمعرات)</li>\n<li>On [[*Friday / Thursday / Saturday]], I go to the mosque. (جمعہ)</li>\n<li>On [[*Saturday / Thursday / Monday]], I go to the park. (ہفتہ)</li>\n<li>On [[*Sunday / Monday / Wednesday]], I sleep late. (اتوار)</li>\n</ol>\n<p>Write the missing word.</p>\n<p class=\"epe-urdu\">خالی جگہ میں صحیح لفظ لکھیں۔</p>\n<ol>\n<li>On [[Monday]], I go to school. (پیر)</li>\n<li>On [[Tuesday]], I play cricket. (منگل)</li>\n<li>On [[Wednesday]], I paint. (بدھ)</li>\n</ol>\n\n<h3>Trace And Write</h3>\n<p>Open the Games tab and trace the words with your finger. Then copy this sentence in your notebook and here.</p>\n<p class=\"epe-urdu\">گیمز والے حصے میں انگلی سے الفاظ لکھیں۔ پھر یہ جملہ کاپی میں اور یہاں لکھیں۔</p>\n<p><strong>On Monday, I go to school.</strong></p>\n<p>[[write: On Monday, I go to school.]]</p>\n\n<h3>Speak And Record</h3>\n<p>Say it with your own words. Then open the Games tab, tap the microphone and record it for your teacher.</p>\n<p class=\"epe-urdu\">یہ جملہ اپنے الفاظ کے ساتھ بولیں۔ پھر گیمز میں مائیک دبا کر ریکارڈ کریں تاکہ ٹیچر سن سکیں۔</p>\n<p><strong>Today is ___.</strong></p>\n\n<h3>Parent Corner</h3>\n<p class=\"epe-urdu\">والدین کے لیے: آج کا موضوع: ہفتے کے دن۔ بچے نے 7 نئے انگریزی الفاظ سیکھے۔ گھر میں 5 منٹ: بچے کو الفاظ والے کارڈ سنائیں، بچہ لفظ دہرائے اور ایک چھوٹا جملہ بولے۔ غلطی ہو تو ڈانٹیں نہیں، صحیح لفظ دوبارہ بول کر سنا دیں۔</p>\n\n<h3>Homework</h3>\n<p>Draw 4 pictures for the new words. Write the English word under each picture. Then play all the games for this lesson.</p>\n<p class=\"epe-urdu\">نئے الفاظ کی 4 تصویریں بنائیں اور ہر تصویر کے نیچے انگریزی لفظ لکھیں۔ پھر اس سبق کی تمام گیمز کھیلیں۔</p>\n\n<h3>Answers</h3>\n<ul>\n<li><strong>Practice:</strong> 1. Wednesday; 2. Thursday; 3. Friday; 4. Saturday; 5. Sunday; 6. Monday; 7. Tuesday; 8. Wednesday</li>\n</ul>\n",
+ "add_games": [
+  {
+   "game_type": "memory_match",
+   "title": "Memory Match",
+   "instructions": "Turn over two cards. Find the picture and the word that match.",
+   "pairs": [
+    {
+     "word": "Monday",
+     "image_key": "monday",
+     "urdu": "پیر"
+    },
+    {
+     "word": "Tuesday",
+     "image_key": "tuesday",
+     "urdu": "منگل"
+    },
+    {
+     "word": "Wednesday",
+     "image_key": "wednesday",
+     "urdu": "بدھ"
+    },
+    {
+     "word": "Thursday",
+     "image_key": "thursday",
+     "urdu": "جمعرات"
+    },
+    {
+     "word": "Friday",
+     "image_key": "friday",
+     "urdu": "جمعہ"
+    },
+    {
+     "word": "Saturday",
+     "image_key": "saturday",
+     "urdu": "ہفتہ"
+    }
+   ]
+  },
+  {
+   "game_type": "sentence_builder",
+   "title": "Build The Sentence",
+   "instructions": "Listen, then put the words in the right order.",
+   "sentences": [
+    {
+     "audio_text": "On Monday, I go to school.",
+     "answer_words": [
+      "On",
+      "Monday,",
+      "I",
+      "go",
+      "to",
+      "school."
+     ]
+    },
+    {
+     "audio_text": "On Tuesday, I play cricket.",
+     "answer_words": [
+      "On",
+      "Tuesday,",
+      "I",
+      "play",
+      "cricket."
+     ]
+    },
+    {
+     "audio_text": "On Wednesday, I paint.",
+     "answer_words": [
+      "On",
+      "Wednesday,",
+      "I",
+      "paint."
+     ]
+    },
+    {
+     "audio_text": "On Thursday, I visit Nani.",
+     "answer_words": [
+      "On",
+      "Thursday,",
+      "I",
+      "visit",
+      "Nani."
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "trace",
+   "title": "Trace It",
+   "instructions": "Trace with your finger.",
+   "letters": [
+    "monday",
+    "tuesday",
+    "friday",
+    "sunday"
+   ]
+  },
+  {
+   "game_type": "speak_and_record",
+   "title": "Say It",
+   "instructions": "Tap the microphone and speak. Your teacher will listen.",
+   "prompts": [
+    "Today is ___."
+   ]
+  }
+ ]
+}

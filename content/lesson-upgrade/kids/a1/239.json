@@ -1,0 +1,113 @@
+{
+ "lesson_id": 239,
+ "level": "a1",
+ "title": "Polite English: Reading And Writing",
+ "content": "<h3>Goal</h3>\n<p><strong>CEFR level: A1 (Kids).</strong></p>\n<ul>\n<li>I can read a short text and understand it.</li>\n<li>I can find information in a text.</li>\n<li>I can write my own sentences about this topic.</li>\n</ul>\n<p class=\"epe-urdu\">آج ہم ایک چھوٹا مضمون پڑھیں گے، سوالوں کے جواب دیں گے اور پھر اپنے جملے لکھیں گے۔ موضوع: اخلاق والے الفاظ۔</p>\n\n<h3>Warm Up</h3>\n<p>Read the title: \"A Thank-You Note\". What words can you find in this text? Say three words.</p>\n<p class=\"epe-urdu\">عنوان پڑھیں۔ آپ کے خیال میں اس مضمون میں کون سے الفاظ ہوں گے؟ تین لفظ بولیں۔</p>\n\n<h3>Words To Know</h3>\n<table><tr><th>Word</th><th>Urdu</th></tr>\n<tr><td><strong>please</strong></td><td>براہ مہربانی</td></tr>\n<tr><td><strong>thank you</strong></td><td>شکریہ</td></tr>\n<tr><td><strong>sorry</strong></td><td>معاف کیجیے</td></tr>\n<tr><td><strong>excuse me</strong></td><td>سنیے / معاف کیجیے</td></tr>\n<tr><td><strong>may I</strong></td><td>کیا میں</td></tr>\n<tr><td><strong>welcome</strong></td><td>خوش آمدید / کوئی بات نہیں</td></tr>\n</table>\n\n<h3>Reading: A Thank-You Note</h3>\n<p>Read the text two times. The first time, read fast. The second time, read slowly.</p>\n<p class=\"epe-urdu\">مضمون دو بار پڑھیں۔ پہلی بار جلدی اور دوسری بار آہستہ۔</p>\n<p>Dear Grandma, thank you very much for the beautiful sweater. It is blue, my favourite colour! I wear it every cold morning. I am sorry I did not call you last week. I was very busy with exams. I miss you. Love, Ali</p>\n\n<h3>Reading Questions</h3>\n<p>Tap the right one.</p>\n<p class=\"epe-urdu\">صحیح جواب پر ٹیپ کریں۔</p>\n<ol>\n<li>What did Grandma give Ali? [[*a sweater / a book / a car]]</li>\n<li>What colour is it? [[*blue / red / green]]</li>\n<li>Why is Ali sorry? [[*he did not call her / he lost the sweater / he was late]]</li>\n<li>Why was Ali busy? [[*exams / a trip / cricket]]</li>\n</ol>\n\n<h3>Practice</h3>\n<p>Write the missing word.</p>\n<p class=\"epe-urdu\">خالی جگہ میں صحیح لفظ لکھیں۔</p>\n<ol>\n<li>Can I have some water, [[please]]? (براہ مہربانی)</li>\n<li>[[Thank you]] for the gift. (شکریہ)</li>\n<li>I am [[sorry]] I am late. (معاف کیجیے)</li>\n<li>[[Excuse me]], where is the bakery? (سنیے / معاف کیجیے)</li>\n</ol>\n<p>Put the words in the right order.</p>\n<p class=\"epe-urdu\">الفاظ کو صحیح ترتیب میں لکھیں۔</p>\n<ol>\n<li>May / in? / come / I<br>[[May I come in?|May I come in]]</li>\n<li>You / welcome. / are<br>[[You are welcome.|You are welcome]]</li>\n</ol>\n\n<h3>Writing</h3>\n<p>Write a thank-you note to someone in your family.</p>\n<p class=\"epe-urdu\">پہلے کاپی میں لکھیں، پھر یہاں لکھیں۔ Check دبا کر نمونہ دیکھیں۔</p>\n<p>[[write: Dear Grandpa, thank you for the new book. I read it every night. It is very funny. Love, Sara]]</p>\n<p><strong>Check your writing:</strong> a capital letter at the start, a full stop at the end, and one word from this lesson in every sentence.</p>\n\n<h3>Speak And Record</h3>\n<p>Read your writing aloud. Then open the Games tab, tap the microphone and record it for your teacher.</p>\n<p class=\"epe-urdu\">اپنی تحریر اونچی آواز میں پڑھیں۔ پھر گیمز میں مائیک دبا کر ریکارڈ کریں۔</p>\n\n<h3>Parent Corner</h3>\n<p class=\"epe-urdu\">والدین کے لیے: آج بچے نے انگریزی میں ایک مضمون پڑھا اور خود جملے لکھے۔ گھر میں 5 منٹ: بچے سے کہیں کہ اپنا لکھا ہوا آپ کو پڑھ کر سنائے۔ آخر میں کہیں: Well done!</p>\n\n<h3>Homework</h3>\n<p>Read the text to someone at home. Write your sentences again in your best handwriting. Then play all the games for this lesson.</p>\n<p class=\"epe-urdu\">یہ مضمون گھر میں کسی کو پڑھ کر سنائیں۔ اپنے جملے خوش خط دوبارہ لکھیں۔ پھر اس سبق کی تمام گیمز کھیلیں۔</p>\n\n<h3>Answers</h3>\n<ul>\n<li><strong>Reading Questions:</strong> 1. a sweater; 2. blue; 3. he did not call her; 4. exams</li>\n<li><strong>Practice:</strong> 1. please; 2. Thank you; 3. sorry; 4. Excuse me; 5. May I come in?; 6. You are welcome</li>\n</ul>\n",
+ "add_games": [
+  {
+   "game_type": "memory_match",
+   "title": "Memory Match",
+   "instructions": "Turn over two cards. Find the picture and the word that match.",
+   "pairs": [
+    {
+     "word": "please",
+     "image_key": "please",
+     "urdu": "براہ مہربانی"
+    },
+    {
+     "word": "thank you",
+     "image_key": "thank-you",
+     "urdu": "شکریہ"
+    },
+    {
+     "word": "sorry",
+     "image_key": "sorry",
+     "urdu": "معاف کیجیے"
+    },
+    {
+     "word": "excuse me",
+     "image_key": "excuse-me",
+     "urdu": "سنیے / معاف کیجیے"
+    },
+    {
+     "word": "may I",
+     "image_key": "may-i",
+     "urdu": "کیا میں"
+    },
+    {
+     "word": "welcome",
+     "image_key": "welcome",
+     "urdu": "خوش آمدید / کوئی بات نہیں"
+    }
+   ]
+  },
+  {
+   "game_type": "sentence_builder",
+   "title": "Build The Sentence",
+   "instructions": "Listen, then put the words in the right order.",
+   "sentences": [
+    {
+     "audio_text": "Can I have some water, please?",
+     "answer_words": [
+      "Can",
+      "I",
+      "have",
+      "some",
+      "water,",
+      "please?"
+     ]
+    },
+    {
+     "audio_text": "Thank you for the gift.",
+     "answer_words": [
+      "Thank",
+      "you",
+      "for",
+      "the",
+      "gift."
+     ]
+    },
+    {
+     "audio_text": "I am sorry I am late.",
+     "answer_words": [
+      "I",
+      "am",
+      "sorry",
+      "I",
+      "am",
+      "late."
+     ]
+    },
+    {
+     "audio_text": "Excuse me, where is the bakery?",
+     "answer_words": [
+      "Excuse",
+      "me,",
+      "where",
+      "is",
+      "the",
+      "bakery?"
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "trace",
+   "title": "Trace It",
+   "instructions": "Trace with your finger.",
+   "letters": [
+    "please",
+    "sorry",
+    "welcome"
+   ]
+  },
+  {
+   "game_type": "speak_and_record",
+   "title": "Say It",
+   "instructions": "Tap the microphone and speak. Your teacher will listen.",
+   "prompts": [
+    "Read your own sentences: Can I ___, please? May I ___? Excuse me. I'm sorry."
+   ]
+  }
+ ]
+}

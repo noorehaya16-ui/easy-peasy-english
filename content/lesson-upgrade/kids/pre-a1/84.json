@@ -1,0 +1,195 @@
+{
+ "lesson_id": 84,
+ "level": "pre-a1",
+ "title": "At School: Phonics And Song",
+ "content": "<h3>Goal</h3>\n<p><strong>CEFR level: Pre A1 (Kids).</strong></p>\n<ul>\n<li>I can hear and say these sounds: ch, p.</li>\n<li>I can sing the song with actions.</li>\n<li>I can write the letters.</li>\n</ul>\n<p class=\"epe-urdu\">آج ہم حروف کی آوازیں سنیں گے اور بولیں گے: ch, p۔ پھر گانا گائیں گے۔</p>\n\n<h3>Warm Up</h3>\n<p>Listen to your teacher. Say the sound, not the name of the letter.</p>\n<p class=\"epe-urdu\">ٹیچر کو سنیں۔ حرف کا نام نہیں، اس کی آواز بولیں۔</p>\n\n<h3>New Sounds</h3>\n<table><tr><th>Letter</th><th>Words With This Sound</th></tr>\n<tr><td><strong>ch</strong></td><td>chair, chicken, cheese</td></tr>\n<tr><td><strong>P p</strong></td><td>pencil, pen, pink</td></tr>\n</table>\n<p>Say the sound three times. Then say each word slowly and listen to the first sound.</p>\n<p class=\"epe-urdu\">آواز تین بار بولیں۔ پھر ہر لفظ آہستہ بولیں اور پہلی آواز سنیں۔</p>\n\n<h3>Practice</h3>\n<p>Tap the right word.</p>\n<p class=\"epe-urdu\">صحیح لفظ پر ٹیپ کریں۔</p>\n<ol>\n<li>Which word starts with <strong>ch</strong>? [[*chair / pencil]]</li>\n<li>Which word starts with <strong>ch</strong>? [[*chicken / pen]]</li>\n<li>Which word starts with <strong>ch</strong>? [[*cheese / pink]]</li>\n<li>Which word starts with <strong>p</strong>? [[*pencil / chicken]]</li>\n<li>Which word starts with <strong>p</strong>? [[*pen / cheese]]</li>\n</ol>\n<p>Look at the word. Write its first sound: ch or p.</p>\n<p class=\"epe-urdu\">لفظ دیکھیں اور اس کی پہلی آواز لکھیں۔</p>\n<ol>\n<li>chair: [[ch]]air</li>\n<li>chicken: [[ch]]icken</li>\n<li>cheese: [[ch]]eese</li>\n<li>pencil: [[p]]encil</li>\n<li>pen: [[p]]en</li>\n<li>pink: [[p]]ink</li>\n</ol>\n\n<h3>Listen And Sing: Off To School</h3>\n<p>Tap Listen. Clap your hands and say it with your teacher.</p>\n<p class=\"epe-urdu\">Listen دبائیں۔ تالی بجائیں اور ٹیچر کے ساتھ بولیں۔</p>\n<p>Bag and book, pencil too<br>\nCrayons red and crayons blue<br>\nChair and table, here I sit<br>\nHello, teacher, I love it!</p>\n\n<h3>Song Actions</h3>\n<p>Sing again and do the actions.</p>\n<p class=\"epe-urdu\">دوبارہ گائیں اور ساتھ اشارے کریں۔</p>\n<table><tr><th>Line</th><th>Action</th></tr>\n<tr><td>Bag and book, pencil too</td><td>Hold up each</td></tr>\n<tr><td>Crayons red and crayons blue</td><td>Colour in the air</td></tr>\n<tr><td>Chair and table, here I sit</td><td>Sit down</td></tr>\n<tr><td>Hello, teacher, I love it!</td><td>Wave</td></tr>\n</table>\n\n<h3>Trace And Write</h3>\n<p>Open the Games tab and trace the words with your finger. Then copy this sentence in your notebook and here.</p>\n<p class=\"epe-urdu\">گیمز والے حصے میں انگلی سے الفاظ لکھیں۔ پھر یہ جملہ کاپی میں اور یہاں لکھیں۔</p>\n<p><strong>I read my book.</strong></p>\n<p>[[write: I read my book.]]</p>\n\n<h3>Speak And Record</h3>\n<p>Say it with your own words. Then open the Games tab, tap the microphone and record it for your teacher.</p>\n<p class=\"epe-urdu\">یہ جملہ اپنے الفاظ کے ساتھ بولیں۔ پھر گیمز میں مائیک دبا کر ریکارڈ کریں تاکہ ٹیچر سن سکیں۔</p>\n<p><strong>I have a ___. This is my ___.</strong></p>\n\n<h3>Parent Corner</h3>\n<p class=\"epe-urdu\">والدین کے لیے: آج بچے نے ان حروف کی آوازیں سیکھیں: ch, p۔ گھر میں 5 منٹ: گھر میں ایسی 3 چیزیں ڈھونڈیں جن کا انگریزی نام ان آوازوں سے شروع ہو۔ پھر بچے کے ساتھ گانا گائیں۔</p>\n\n<h3>Homework</h3>\n<p>Sing the song with actions for your family. Write each letter five times. Then play all the games for this lesson.</p>\n<p class=\"epe-urdu\">گھر والوں کو اشاروں کے ساتھ گانا سنائیں۔ ہر حرف پانچ بار لکھیں۔ پھر اس سبق کی تمام گیمز کھیلیں۔</p>\n\n<h3>Answers</h3>\n<ul>\n<li><strong>Practice:</strong> 1. chair; 2. chicken; 3. cheese; 4. pencil; 5. pen; 6. ch; 7. ch; 8. ch; 9. p; 10. p; 11. p</li>\n</ul>\n",
+ "add_games": [
+  {
+   "game_type": "trace",
+   "title": "Trace It",
+   "instructions": "Trace with your finger.",
+   "letters": [
+    "ch",
+    "p",
+    "P"
+   ]
+  },
+  {
+   "game_type": "memory_match",
+   "title": "Memory Match",
+   "instructions": "Turn over two cards. Find the picture and the word that match.",
+   "pairs": [
+    {
+     "word": "bag",
+     "image_key": "bag",
+     "urdu": "بستہ"
+    },
+    {
+     "word": "book",
+     "image_key": "book",
+     "urdu": "کتاب"
+    },
+    {
+     "word": "pencil",
+     "image_key": "pencil",
+     "urdu": "پنسل"
+    },
+    {
+     "word": "crayon",
+     "image_key": "crayon",
+     "urdu": "کریان / رنگ"
+    },
+    {
+     "word": "teacher",
+     "image_key": "teacher",
+     "urdu": "استاد / ٹیچر"
+    },
+    {
+     "word": "chair",
+     "image_key": "chair",
+     "urdu": "کرسی"
+    }
+   ]
+  },
+  {
+   "game_type": "listen_and_tap",
+   "title": "Listen and tap",
+   "instructions": "Listen to the word and tap the right picture.",
+   "questions": [
+    {
+     "audio_text": "bag",
+     "answer": "bag",
+     "options": [
+      "table",
+      "bag",
+      "chair",
+      "crayon"
+     ],
+     "option_image_keys": [
+      "table",
+      "bag",
+      "chair",
+      "crayon"
+     ]
+    },
+    {
+     "audio_text": "book",
+     "answer": "book",
+     "options": [
+      "bag",
+      "book",
+      "teacher",
+      "crayon"
+     ],
+     "option_image_keys": [
+      "bag",
+      "book",
+      "teacher",
+      "crayon"
+     ]
+    },
+    {
+     "audio_text": "pencil",
+     "answer": "pencil",
+     "options": [
+      "pencil",
+      "bag",
+      "chair",
+      "crayon"
+     ],
+     "option_image_keys": [
+      "pencil",
+      "bag",
+      "chair",
+      "crayon"
+     ]
+    },
+    {
+     "audio_text": "crayon",
+     "answer": "crayon",
+     "options": [
+      "pencil",
+      "teacher",
+      "table",
+      "crayon"
+     ],
+     "option_image_keys": [
+      "pencil",
+      "teacher",
+      "table",
+      "crayon"
+     ]
+    },
+    {
+     "audio_text": "teacher",
+     "answer": "teacher",
+     "options": [
+      "teacher",
+      "chair",
+      "pencil",
+      "book"
+     ],
+     "option_image_keys": [
+      "teacher",
+      "chair",
+      "pencil",
+      "book"
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "sentence_builder",
+   "title": "Build The Sentence",
+   "instructions": "Listen, then put the words in the right order.",
+   "sentences": [
+    {
+     "audio_text": "My bag is heavy.",
+     "answer_words": [
+      "My",
+      "bag",
+      "is",
+      "heavy."
+     ]
+    },
+    {
+     "audio_text": "I read my book.",
+     "answer_words": [
+      "I",
+      "read",
+      "my",
+      "book."
+     ]
+    },
+    {
+     "audio_text": "I write with a pencil.",
+     "answer_words": [
+      "I",
+      "write",
+      "with",
+      "a",
+      "pencil."
+     ]
+    },
+    {
+     "audio_text": "I have a red crayon.",
+     "answer_words": [
+      "I",
+      "have",
+      "a",
+      "red",
+      "crayon."
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "speak_and_record",
+   "title": "Say It",
+   "instructions": "Tap the microphone and speak. Your teacher will listen.",
+   "prompts": [
+    "I have a ___. This is my ___."
+   ]
+  }
+ ]
+}

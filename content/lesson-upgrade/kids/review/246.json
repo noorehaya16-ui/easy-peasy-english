@@ -1,0 +1,74 @@
+{
+ "lesson_id": 246,
+ "level": "a1",
+ "title": "A1 Show And Tell: Big Word Review",
+ "content": "<h3>Goal</h3>\n<p><strong>CEFR level: A1 (Kids).</strong></p>\n<ul>\n<li>I know the words of 10 units.</li>\n<li>I can put words into groups.</li>\n<li>I can say a sentence with every word.</li>\n</ul>\n<p class=\"epe-urdu\">آج ہم پچھلے اسباق کے الفاظ دہرائیں گے اور ہر لفظ سے ایک جملہ بولیں گے۔</p>\n\n<h3>Warm Up</h3>\n<p>Think of three English words you like. Say them to your class. Who has a new word?</p>\n<p class=\"epe-urdu\">اپنی پسند کے تین انگریزی الفاظ سوچیں اور کلاس کو بتائیں۔ کس کے پاس نیا لفظ ہے؟</p>\n\n<h3>Words From Many Units</h3>\n<p>Read each row. Can you say one more word for each topic?</p>\n<p class=\"epe-urdu\">ہر لائن پڑھیں۔ کیا آپ ہر موضوع کا ایک اور لفظ بتا سکتے ہیں؟</p>\n<table><tr><th>Topic</th><th>Words</th></tr>\n<tr><td>All About Me</td><td>age, live, city, favourite</td></tr>\n<tr><td>My Daily Routine</td><td>wake up, brush, breakfast, school</td></tr>\n<tr><td>Telling Time</td><td>o'clock, half past, morning, afternoon</td></tr>\n<tr><td>My Family And Friends</td><td>tall, short, kind, funny</td></tr>\n<tr><td>Food I Like</td><td>biryani, pizza, sweet, spicy</td></tr>\n<tr><td>At The Shop</td><td>shop, buy, price, rupees</td></tr>\n<tr><td>My Town</td><td>park, mosque, hospital, market</td></tr>\n<tr><td>Animals And Habitats</td><td>jungle, desert, ocean, farm</td></tr>\n<tr><td>Hobbies And Sports</td><td>cricket, football, swim, draw</td></tr>\n<tr><td>Weather And Clothes</td><td>sweater, umbrella, raincoat, scarf</td></tr>\n</table>\n\n<h3>Practice</h3>\n<p>Which word belongs to the topic?</p>\n<p class=\"epe-urdu\">کون سا لفظ اس موضوع کا ہے؟ اس پر ٹیپ کریں۔</p>\n<ol>\n<li>Topic: <strong>All About Me</strong><br>[[*hobby / buy / cricket]]</li>\n<li>Topic: <strong>My Daily Routine</strong><br>[[*wake up / live / sweater]]</li>\n<li>Topic: <strong>Telling Time</strong><br>[[*o'clock / read / cousin]]</li>\n<li>Topic: <strong>My Family And Friends</strong><br>[[*funny / draw / hobby]]</li>\n<li>Topic: <strong>Food I Like</strong><br>[[*salty / o'clock / umbrella]]</li>\n<li>Topic: <strong>At The Shop</strong><br>[[*price / short / favourite]]</li>\n</ol>\n<p>Write the missing word.</p>\n<p class=\"epe-urdu\">خالی جگہ میں صحیح لفظ لکھیں۔</p>\n<ol>\n<li>My [[age]] is eight. (عمر)</li>\n<li><img src=\"/wp-content/plugins/easy-peasy-lms/assets/pics/1f96a.webp\" alt=\"picture\" width=\"64\" height=\"64\" loading=\"lazy\"> I have [[lunch]] at two o'clock. (دوپہر کا کھانا)</li>\n<li><img src=\"/wp-content/plugins/easy-peasy-lms/assets/pics/1f324.webp\" alt=\"picture\" width=\"64\" height=\"64\" loading=\"lazy\"> I have lunch in the [[afternoon]]. (دوپہر)</li>\n<li>My [[uncle]] likes cricket. (چچا / ماموں)</li>\n<li>Gulab jamun is [[sweet]]. (میٹھا)</li>\n</ol>\n\n<h3>Speaking Task: Mystery Bag</h3>\n<p>Your teacher says a topic. Say one word and one sentence. Then you choose a topic for a friend.</p>\n<p class=\"epe-urdu\">ٹیچر ایک موضوع بتائیں گے۔ آپ ایک لفظ اور ایک جملہ بولیں۔ پھر آپ دوست کے لیے موضوع چنیں۔</p>\n<ul>\n<li>My age is eight.</li>\n<li>I have lunch at two o'clock.</li>\n<li>I have lunch in the afternoon.</li>\n<li>My uncle likes cricket.</li>\n</ul>\n\n<h3>Speak And Record</h3>\n<p>Open the Games tab, tap the microphone and record for your teacher.</p>\n<p class=\"epe-urdu\">گیمز میں مائیک دبا کر ریکارڈ کریں تاکہ ٹیچر سن سکیں۔</p>\n\n<h3>Parent Corner</h3>\n<p class=\"epe-urdu\">والدین کے لیے: آج بچے نے پچھلے الفاظ دہرائے۔ گھر میں 5 منٹ: آپ ایک موضوع بتائیں، بچہ اس کے تین انگریزی الفاظ بولے۔</p>\n\n<h3>Homework</h3>\n<p>Choose one topic. Write five words and draw them. Then play all the games for this lesson.</p>\n<p class=\"epe-urdu\">ایک موضوع چنیں۔ پانچ الفاظ لکھیں اور تصویریں بنائیں۔ پھر اس سبق کی تمام گیمز کھیلیں۔</p>\n\n<h3>Answers</h3>\n<ul>\n<li><strong>Practice:</strong> 1. hobby; 2. wake up; 3. o'clock; 4. funny; 5. salty; 6. price; 7. age; 8. lunch; 9. afternoon; 10. uncle; 11. sweet</li>\n</ul>\n",
+ "add_games": [
+  {
+   "game_type": "sentence_builder",
+   "title": "Build The Sentence",
+   "instructions": "Listen, then put the words in the right order.",
+   "sentences": [
+    {
+     "audio_text": "My age is eight.",
+     "answer_words": [
+      "My",
+      "age",
+      "is",
+      "eight."
+     ]
+    },
+    {
+     "audio_text": "I have lunch at two o'clock.",
+     "answer_words": [
+      "I",
+      "have",
+      "lunch",
+      "at",
+      "two",
+      "o'clock."
+     ]
+    },
+    {
+     "audio_text": "I have lunch in the afternoon.",
+     "answer_words": [
+      "I",
+      "have",
+      "lunch",
+      "in",
+      "the",
+      "afternoon."
+     ]
+    },
+    {
+     "audio_text": "My uncle likes cricket.",
+     "answer_words": [
+      "My",
+      "uncle",
+      "likes",
+      "cricket."
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "trace",
+   "title": "Trace It",
+   "instructions": "Trace with your finger.",
+   "letters": [
+    "age",
+    "lunch",
+    "uncle",
+    "sweet"
+   ]
+  },
+  {
+   "game_type": "speak_and_record",
+   "title": "Say It",
+   "instructions": "Tap the microphone and speak. Your teacher will listen.",
+   "prompts": [
+    "My age is eight. I have lunch at two o'clock."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+@id 1138
+@cefr A1 (Basic English)
+@replaced Practice
+@can
+I can choose a or an by the first sound of the word.
+I can use a or an with jobs.
+I know that an hour and a university are special.
+I can talk about the things in my bag.
+
+# Warm Up Questions = Warm-up questions
+
+# New Words And Phrases = New words
+
+# Learn It = Learn it
+
+# Pronunciation: Join An To The Next Word
+**A** is very weak: "uh". **An** joins the next word, so it sounds like one word.
+- an apple sounds like "uh-napple"
+- an egg sounds like "uh-negg"
+- an hour sounds like "uh-nour"
+Choose the right answer.
+1. "An egg" sounds like [[*uh-negg / an, egg with a stop]].
+2. "Hour" starts with the sound [[*ow / h]].
+3. "University" starts with the sound [[*you / oo-n]].
+
+# Dialogue = Dialogue
+
+# Listening: Check Your Understanding
+Listen to the dialogue again (use Listen or Listen Slowly above). Then choose the right answer.
+1. What does Usman have in his bag? [[*A book, an umbrella and an apple / A book and an orange / Only a pen]]
+2. Does he have an eraser? [[*Yes, he does / No, he doesn't]]
+3. What is his brother's job? [[*He is an engineer / He is a teacher / He is a doctor]]
+4. Where does his sister work? [[*At a school in Lahore / At a bank / At a university]]
+
+# Reading: An Honest Boy
+Aslam is a rickshaw driver in Faisalabad. One evening a woman left a bag in his rickshaw. In the bag there was a phone, an old book, an umbrella and an envelope with a lot of money.
+Aslam did not know what to do. His son Tahir is an honest boy. He said, "Father, let's look for an address." In the book they found a name: Dr Samina, a doctor at a hospital near the canal.
+They drove for an hour and found the hospital. Dr Samina was very happy. "The money is for an operation tomorrow," she said. "You are an angel, Tahir!"
+She wanted to give him a gift. Tahir thought for a minute and said, "Can I have the old book, please? I want to be a doctor too."
+Choose the right answer.
+1. What is Aslam's job? [[*He is a rickshaw driver / He is a doctor / He is a teacher]]
+2. What was in the envelope? [[*Money / An address / A phone]]
+3. Where did they find the name? [[*In the book / On the umbrella / On the phone]]
+4. How long did they drive? [[*An hour / A day / Ten minutes]]
+5. What gift did Tahir ask for? [[*The old book / The money / The umbrella]]
+
+# Practice
+## Exercise 1: Choose a or an
+1. [[*an / a]] orange
+2. [[*a / an]] banana
+3. [[*an / a]] hour
+4. [[*a / an]] university
+5. [[*an / a]] egg
+6. [[*a / an]] chair
+## Exercise 2: Write a or an
+1. He is [[an]] engineer.
+2. She is [[a]] doctor.
+3. I have [[an]] umbrella.
+4. This is [[an]] interesting book.
+## Exercise 3: Look at the next word
+1. It is [[*an / a]] apple. It is [[*a / an]] red apple.
+2. It is [[*a / an]] car. It is [[*an / a]] old car.
+3. She has [[*a / an]] uniform. She has [[*an / a]] ugly uniform.
+## Exercise 4: Correct the sentence
+1. My uncle is a engineer. [[My uncle is an engineer.]]
+2. I have a books. [[I have a book.|I have books.|I have some books.]]
+3. She is teacher. [[She is a teacher.]]
+## Exercise 5: Write
+What is in your bag? [[write: In my bag I have a notebook, an umbrella, a pen and an orange.]]
+
+# Speaking Task = Speaking task
+**Your teacher listens for:** "an" joined to the next word, "a" before a consonant sound, a or an before every job.
+
+# Writing: My Bag And My Family
+Write six sentences: three about things in your bag and three about the jobs in your family.
+[[write: In my bag there is a book. I have an eraser and a pen too. I always carry an umbrella. My father is a driver. My aunt is an artist. My cousin is an engineer in Dubai.]]
+**Check your writing:** the first sound of the next word / a or an before a job / no "a" before many things.
+
+# Real Life Tip
+Do not look at the letter. Say the word aloud and listen: "hour" starts like "our", so it is **an hour**. "University" starts like "you", so it is **a university**.
+
+# Homework = Homework idea
+
+=== Role-Play | roleplay
+Someone asks: "What does your brother do?"
+* He is an engineer. = "An" before a vowel sound, and a job needs a or an.
+- He is a engineer. = "Engineer" starts with a vowel sound: an.
+- He is engineer. = A job needs a or an.
+
+A friend asks: "How long did you wait?"
+* I waited for an hour. = The "h" is silent, so we say "an".
+- I waited for a hour. = Say it aloud: "our". So: an hour.
+- I waited for one a hour. = Choose only one word.
+
+At a shop you want some fruit.
+* Can I have an apple and a banana, please? = Both are correct.
+- Can I have a apple and an banana? = It is the other way round.
+- Can I have a apples? = "A" is only for one thing.
+
+Your cousin asks: "Where does she study?"
+* She studies at a university in Islamabad. = "University" starts with the sound "you".
+- She studies at an university. = Listen to the sound: "you-niversity".
+- She studies at university a. = The word "a" comes before the noun.
+
+You want a drink of water at a friend's home.
+* Can I have some water, please? = We say "some water".
+- Can I have a water rice? = This is not clear.
+- Can I have an water? = Water is uncountable: some water.
+
+=== Put It In Order | order
+Make the sentence.
+My uncle
+is
+an
+engineer
+in Karachi.
+
+Make the sentence.
+I have
+a book,
+an umbrella
+and
+an apple.
+
+How do you choose a or an? Put the steps in order.
+Find the next word.
+Say it aloud.
+Listen to the first sound.
+Choose a or an.
+
+=== Find The Mistake | mistake
+She is *a* actor. = an | "Actor" starts with a vowel sound.
+He goes to *an* university. = a | "University" starts with the sound "you".
+I waited for *a* hour. = an | The "h" in hour is silent.
+My mother is *teacher*. = a teacher | A job needs a or an.
+I ate *a* orange. = an | "Orange" starts with a vowel sound.
+She wears *an* uniform. = a | "Uniform" starts with the sound "you".
+
+=== Word Race | race
+article = a small word: a, an, the
+vowel = the letters a, e, i, o, u
+consonant = a letter that is not a vowel
+singular = only one
+noun = a word for a person, place or thing
+umbrella = a thing that keeps rain off you
+hour = sixty minutes
+engineer = a person who designs or builds things
+university = a place for study after college
+honest = always tells the truth
+
+=== Sort It | sort
+groups: A | An
+A: book
+A: university
+A: teacher
+A: uniform
+An: apple
+An: hour
+An: engineer
+An: umbrella

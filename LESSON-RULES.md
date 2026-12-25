@@ -111,3 +111,9 @@ Games tab (pack games, 6 or 7): flashcards, listen_and_tap, memory_match, senten
 
 ### Batches (from 25 Dec 2026)
 Write each lesson as a text file `content/lesson-upgrade/<level>/<id>.txt` and build with `python3 -I content/lesson-upgrade/build_md.py content/lesson-upgrade/<level> <folder with the live lessons as id.json>`. The builder stops if an old section is not kept (or not listed under `@replaced`, for old exercises that were made interactive), if a needed section is missing, or if a heading has "answer" or "key" in it (live LMS below 1.19.1 hides such sections from students). Read live lessons one at a time, not many at once.
+
+Kids and Phonics are built from short specs plus what the live lesson already has (words, story, song, plan):
+- `build_kids.py <level> <live folder> <out>`: spec `kids/<level>.txt`, 5 lessons per unit. `build_kids_review.py <live folder> <out>`: the 15 review and graduation lessons. `build_phonics.py <live folder> <out>`: spec `kids/phonics.txt`.
+- Pictures only where the picture is clear (lists STORYPIC and CLEAR); for sound questions the wrong word must not hold the same sound (list SAME).
+- `tools/push-lessons-bulk.py <folder> all` puts them live, 3 at a time. It stops for a lesson with another title or with content already, and keeps the old versions in `audits/backups/bulk-*.jsonl`.
+

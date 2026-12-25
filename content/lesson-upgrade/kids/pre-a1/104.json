@@ -1,0 +1,204 @@
+{
+ "lesson_id": 104,
+ "level": "pre-a1",
+ "title": "Opposites: Phonics And Song",
+ "content": "<h3>Goal</h3>\n<p><strong>CEFR level: Pre A1 (Kids).</strong></p>\n<ul>\n<li>I can hear and say these sounds: b, h.</li>\n<li>I can sing the song with actions.</li>\n<li>I can write the letters.</li>\n</ul>\n<p class=\"epe-urdu\">آج ہم حروف کی آوازیں سنیں گے اور بولیں گے: b, h۔ پھر گانا گائیں گے۔</p>\n\n<h3>Warm Up</h3>\n<p>Listen to your teacher. Say the sound, not the name of the letter.</p>\n<p class=\"epe-urdu\">ٹیچر کو سنیں۔ حرف کا نام نہیں، اس کی آواز بولیں۔</p>\n\n<h3>New Sounds</h3>\n<table><tr><th>Letter</th><th>Words With This Sound</th></tr>\n<tr><td><strong>B b</strong></td><td>big, box, ball</td></tr>\n<tr><td><strong>H h</strong></td><td>hot, hat, hen</td></tr>\n</table>\n<p>Say the sound three times. Then say each word slowly and listen to the first sound.</p>\n<p class=\"epe-urdu\">آواز تین بار بولیں۔ پھر ہر لفظ آہستہ بولیں اور پہلی آواز سنیں۔</p>\n\n<h3>Practice</h3>\n<p>Tap the right word.</p>\n<p class=\"epe-urdu\">صحیح لفظ پر ٹیپ کریں۔</p>\n<ol>\n<li>Which word starts with <strong>b</strong>? [[*big / hot]]</li>\n<li>Which word starts with <strong>b</strong>? [[*box / hat]]</li>\n<li>Which word starts with <strong>b</strong>? [[*ball / hen]]</li>\n<li>Which word starts with <strong>h</strong>? [[*hot / box]]</li>\n<li>Which word starts with <strong>h</strong>? [[*hat / ball]]</li>\n</ol>\n<p>Look at the word. Write its first sound: b or h.</p>\n<p class=\"epe-urdu\">لفظ دیکھیں اور اس کی پہلی آواز لکھیں۔</p>\n<ol>\n<li>big: [[b]]ig</li>\n<li>box: [[b]]ox</li>\n<li>ball: [[b]]all</li>\n<li>hot: [[h]]ot</li>\n<li>hat: [[h]]at</li>\n<li>hen: [[h]]en</li>\n</ol>\n\n<h3>Listen And Sing: Opposites</h3>\n<p>Tap Listen. Clap your hands and say it with your teacher.</p>\n<p class=\"epe-urdu\">Listen دبائیں۔ تالی بجائیں اور ٹیچر کے ساتھ بولیں۔</p>\n<p>Big and small, big and small<br>\nUp and down, up and down<br>\nHot and cold, open, close<br>\nOpposites!</p>\n\n<h3>Song Actions</h3>\n<p>Sing again and do the actions.</p>\n<p class=\"epe-urdu\">دوبارہ گائیں اور ساتھ اشارے کریں۔</p>\n<table><tr><th>Line</th><th>Action</th></tr>\n<tr><td>Big and small, big and small</td><td>Stretch, crouch</td></tr>\n<tr><td>Up and down, up and down</td><td>Up, down</td></tr>\n<tr><td>Hot and cold, open, close</td><td>Fan, shiver, open, close hands</td></tr>\n<tr><td>Opposites!</td><td>Jump</td></tr>\n</table>\n\n<h3>Trace And Write</h3>\n<p>Open the Games tab and trace the words with your finger. Then copy this sentence in your notebook and here.</p>\n<p class=\"epe-urdu\">گیمز والے حصے میں انگلی سے الفاظ لکھیں۔ پھر یہ جملہ کاپی میں اور یہاں لکھیں۔</p>\n<p><strong>My hair is long. Ali's hair is short.</strong></p>\n<p>[[write: My hair is long. Ali's hair is short.]]</p>\n\n<h3>Speak And Record</h3>\n<p>Say it with your own words. Then open the Games tab, tap the microphone and record it for your teacher.</p>\n<p class=\"epe-urdu\">یہ جملہ اپنے الفاظ کے ساتھ بولیں۔ پھر گیمز میں مائیک دبا کر ریکارڈ کریں تاکہ ٹیچر سن سکیں۔</p>\n<p><strong>It is ___. It is not ___.</strong></p>\n\n<h3>Parent Corner</h3>\n<p class=\"epe-urdu\">والدین کے لیے: آج بچے نے ان حروف کی آوازیں سیکھیں: b, h۔ گھر میں 5 منٹ: گھر میں ایسی 3 چیزیں ڈھونڈیں جن کا انگریزی نام ان آوازوں سے شروع ہو۔ پھر بچے کے ساتھ گانا گائیں۔</p>\n\n<h3>Homework</h3>\n<p>Sing the song with actions for your family. Write each letter five times. Then play all the games for this lesson.</p>\n<p class=\"epe-urdu\">گھر والوں کو اشاروں کے ساتھ گانا سنائیں۔ ہر حرف پانچ بار لکھیں۔ پھر اس سبق کی تمام گیمز کھیلیں۔</p>\n\n<h3>Answers</h3>\n<ul>\n<li><strong>Practice:</strong> 1. big; 2. box; 3. ball; 4. hot; 5. hat; 6. b; 7. b; 8. b; 9. h; 10. h; 11. h</li>\n</ul>\n",
+ "add_games": [
+  {
+   "game_type": "trace",
+   "title": "Trace It",
+   "instructions": "Trace with your finger.",
+   "letters": [
+    "b",
+    "B",
+    "h",
+    "H"
+   ]
+  },
+  {
+   "game_type": "memory_match",
+   "title": "Memory Match",
+   "instructions": "Turn over two cards. Find the picture and the word that match.",
+   "pairs": [
+    {
+     "word": "big / small",
+     "image_key": "big",
+     "urdu": "بڑا / چھوٹا"
+    },
+    {
+     "word": "long / short",
+     "image_key": "long",
+     "urdu": "لمبا / چھوٹا"
+    },
+    {
+     "word": "hot / cold",
+     "image_key": "hot",
+     "urdu": "گرم / ٹھنڈا"
+    },
+    {
+     "word": "up / down",
+     "image_key": "up",
+     "urdu": "اوپر / نیچے"
+    },
+    {
+     "word": "open / close",
+     "image_key": "open",
+     "urdu": "کھولنا / بند کرنا"
+    }
+   ]
+  },
+  {
+   "game_type": "listen_and_tap",
+   "title": "Listen and tap",
+   "instructions": "Listen to the word and tap the right picture.",
+   "questions": [
+    {
+     "audio_text": "big",
+     "answer": "big",
+     "options": [
+      "long",
+      "open",
+      "big",
+      "hot"
+     ],
+     "option_image_keys": [
+      "long",
+      "open",
+      "big",
+      "hot"
+     ]
+    },
+    {
+     "audio_text": "long",
+     "answer": "long",
+     "options": [
+      "up",
+      "open",
+      "big",
+      "long"
+     ],
+     "option_image_keys": [
+      "up",
+      "open",
+      "big",
+      "long"
+     ]
+    },
+    {
+     "audio_text": "hot",
+     "answer": "hot",
+     "options": [
+      "long",
+      "big",
+      "open",
+      "hot"
+     ],
+     "option_image_keys": [
+      "long",
+      "big",
+      "open",
+      "hot"
+     ]
+    },
+    {
+     "audio_text": "up",
+     "answer": "up",
+     "options": [
+      "long",
+      "big",
+      "up",
+      "hot"
+     ],
+     "option_image_keys": [
+      "long",
+      "big",
+      "up",
+      "hot"
+     ]
+    },
+    {
+     "audio_text": "open",
+     "answer": "open",
+     "options": [
+      "open",
+      "long",
+      "big",
+      "up"
+     ],
+     "option_image_keys": [
+      "open",
+      "long",
+      "big",
+      "up"
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "sentence_builder",
+   "title": "Build The Sentence",
+   "instructions": "Listen, then put the words in the right order.",
+   "sentences": [
+    {
+     "audio_text": "The elephant is big. The ant is small.",
+     "answer_words": [
+      "The",
+      "elephant",
+      "is",
+      "big.",
+      "The",
+      "ant",
+      "is",
+      "small."
+     ]
+    },
+    {
+     "audio_text": "My hair is long. Ali's hair is short.",
+     "answer_words": [
+      "My",
+      "hair",
+      "is",
+      "long.",
+      "Ali's",
+      "hair",
+      "is",
+      "short."
+     ]
+    },
+    {
+     "audio_text": "The tea is hot. The ice is cold.",
+     "answer_words": [
+      "The",
+      "tea",
+      "is",
+      "hot.",
+      "The",
+      "ice",
+      "is",
+      "cold."
+     ]
+    },
+    {
+     "audio_text": "The kite goes up and comes down.",
+     "answer_words": [
+      "The",
+      "kite",
+      "goes",
+      "up",
+      "and",
+      "comes",
+      "down."
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "speak_and_record",
+   "title": "Say It",
+   "instructions": "Tap the microphone and speak. Your teacher will listen.",
+   "prompts": [
+    "It is ___. It is not ___."
+   ]
+  }
+ ]
+}

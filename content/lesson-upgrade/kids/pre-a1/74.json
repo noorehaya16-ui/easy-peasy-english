@@ -1,0 +1,201 @@
+{
+ "lesson_id": 74,
+ "level": "pre-a1",
+ "title": "Weather: Phonics And Song",
+ "content": "<h3>Goal</h3>\n<p><strong>CEFR level: Pre A1 (Kids).</strong></p>\n<ul>\n<li>I can hear and say these sounds: r, w.</li>\n<li>I can sing the song with actions.</li>\n<li>I can write the letters.</li>\n</ul>\n<p class=\"epe-urdu\">آج ہم حروف کی آوازیں سنیں گے اور بولیں گے: r, w۔ پھر گانا گائیں گے۔</p>\n\n<h3>Warm Up</h3>\n<p>Listen to your teacher. Say the sound, not the name of the letter.</p>\n<p class=\"epe-urdu\">ٹیچر کو سنیں۔ حرف کا نام نہیں، اس کی آواز بولیں۔</p>\n\n<h3>New Sounds</h3>\n<table><tr><th>Letter</th><th>Words With This Sound</th></tr>\n<tr><td><strong>R r</strong></td><td>rain, rainy, red</td></tr>\n<tr><td><strong>W w</strong></td><td>windy, water, window</td></tr>\n</table>\n<p>Say the sound three times. Then say each word slowly and listen to the first sound.</p>\n<p class=\"epe-urdu\">آواز تین بار بولیں۔ پھر ہر لفظ آہستہ بولیں اور پہلی آواز سنیں۔</p>\n\n<h3>Practice</h3>\n<p>Tap the right word.</p>\n<p class=\"epe-urdu\">صحیح لفظ پر ٹیپ کریں۔</p>\n<ol>\n<li>Which word starts with <strong>r</strong>? [[*rain / windy]]</li>\n<li>Which word starts with <strong>r</strong>? [[*rainy / water]]</li>\n<li>Which word starts with <strong>r</strong>? [[*red / window]]</li>\n<li>Which word starts with <strong>w</strong>? [[*windy / rainy]]</li>\n<li>Which word starts with <strong>w</strong>? [[*water / red]]</li>\n</ol>\n<p>Look at the word. Write its first sound: r or w.</p>\n<p class=\"epe-urdu\">لفظ دیکھیں اور اس کی پہلی آواز لکھیں۔</p>\n<ol>\n<li>rain: [[r]]ain</li>\n<li>rainy: [[r]]ainy</li>\n<li>red: [[r]]ed</li>\n<li>windy: [[w]]indy</li>\n<li>water: [[w]]ater</li>\n<li>window: [[w]]indow</li>\n</ol>\n\n<h3>Listen And Sing: What's The Weather?</h3>\n<p>Tap Listen. Clap your hands and say it with your teacher.</p>\n<p class=\"epe-urdu\">Listen دبائیں۔ تالی بجائیں اور ٹیچر کے ساتھ بولیں۔</p>\n<p>What's the weather, weather, weather?<br>\nWhat's the weather today?<br>\nIt is sunny, sunny, sunny<br>\nLet's go out and play!</p>\n\n<h3>Song Actions</h3>\n<p>Sing again and do the actions.</p>\n<p class=\"epe-urdu\">دوبارہ گائیں اور ساتھ اشارے کریں۔</p>\n<table><tr><th>Line</th><th>Action</th></tr>\n<tr><td>What's the weather, weather, weather?</td><td>Hands up, shrug</td></tr>\n<tr><td>It is sunny, sunny, sunny</td><td>Sun arms</td></tr>\n<tr><td>Let's go out and play!</td><td>Jump</td></tr>\n</table>\n\n<h3>Trace And Write</h3>\n<p>Open the Games tab and trace the words with your finger. Then copy this sentence in your notebook and here.</p>\n<p class=\"epe-urdu\">گیمز والے حصے میں انگلی سے الفاظ لکھیں۔ پھر یہ جملہ کاپی میں اور یہاں لکھیں۔</p>\n<p><strong>It is rainy. Take an umbrella.</strong></p>\n<p>[[write: It is rainy. Take an umbrella.]]</p>\n\n<h3>Speak And Record</h3>\n<p>Say it with your own words. Then open the Games tab, tap the microphone and record it for your teacher.</p>\n<p class=\"epe-urdu\">یہ جملہ اپنے الفاظ کے ساتھ بولیں۔ پھر گیمز میں مائیک دبا کر ریکارڈ کریں تاکہ ٹیچر سن سکیں۔</p>\n<p><strong>It is ___ today.</strong></p>\n\n<h3>Parent Corner</h3>\n<p class=\"epe-urdu\">والدین کے لیے: آج بچے نے ان حروف کی آوازیں سیکھیں: r, w۔ گھر میں 5 منٹ: گھر میں ایسی 3 چیزیں ڈھونڈیں جن کا انگریزی نام ان آوازوں سے شروع ہو۔ پھر بچے کے ساتھ گانا گائیں۔</p>\n\n<h3>Homework</h3>\n<p>Sing the song with actions for your family. Write each letter five times. Then play all the games for this lesson.</p>\n<p class=\"epe-urdu\">گھر والوں کو اشاروں کے ساتھ گانا سنائیں۔ ہر حرف پانچ بار لکھیں۔ پھر اس سبق کی تمام گیمز کھیلیں۔</p>\n\n<h3>Answers</h3>\n<ul>\n<li><strong>Practice:</strong> 1. rain; 2. rainy; 3. red; 4. windy; 5. water; 6. r; 7. r; 8. r; 9. w; 10. w; 11. w</li>\n</ul>\n",
+ "add_games": [
+  {
+   "game_type": "trace",
+   "title": "Trace It",
+   "instructions": "Trace with your finger.",
+   "letters": [
+    "r",
+    "R",
+    "w",
+    "W"
+   ]
+  },
+  {
+   "game_type": "memory_match",
+   "title": "Memory Match",
+   "instructions": "Turn over two cards. Find the picture and the word that match.",
+   "pairs": [
+    {
+     "word": "sunny",
+     "image_key": "sunny",
+     "urdu": "دھوپ والا"
+    },
+    {
+     "word": "rainy",
+     "image_key": "rainy",
+     "urdu": "بارش والا"
+    },
+    {
+     "word": "windy",
+     "image_key": "windy",
+     "urdu": "ہوا والا"
+    },
+    {
+     "word": "hot",
+     "image_key": "hot",
+     "urdu": "گرم"
+    },
+    {
+     "word": "cold",
+     "image_key": "cold",
+     "urdu": "ٹھنڈا"
+    },
+    {
+     "word": "cloud",
+     "image_key": "cloud",
+     "urdu": "بادل"
+    }
+   ]
+  },
+  {
+   "game_type": "listen_and_tap",
+   "title": "Listen and tap",
+   "instructions": "Listen to the word and tap the right picture.",
+   "questions": [
+    {
+     "audio_text": "sunny",
+     "answer": "sunny",
+     "options": [
+      "rainy",
+      "rain",
+      "windy",
+      "sunny"
+     ],
+     "option_image_keys": [
+      "rainy",
+      "rain",
+      "windy",
+      "sunny"
+     ]
+    },
+    {
+     "audio_text": "rainy",
+     "answer": "rainy",
+     "options": [
+      "sunny",
+      "cloud",
+      "rainy",
+      "hot"
+     ],
+     "option_image_keys": [
+      "sunny",
+      "cloud",
+      "rainy",
+      "hot"
+     ]
+    },
+    {
+     "audio_text": "windy",
+     "answer": "windy",
+     "options": [
+      "rain",
+      "windy",
+      "rainy",
+      "hot"
+     ],
+     "option_image_keys": [
+      "rain",
+      "windy",
+      "rainy",
+      "hot"
+     ]
+    },
+    {
+     "audio_text": "hot",
+     "answer": "hot",
+     "options": [
+      "rain",
+      "sunny",
+      "hot",
+      "windy"
+     ],
+     "option_image_keys": [
+      "rain",
+      "sunny",
+      "hot",
+      "windy"
+     ]
+    },
+    {
+     "audio_text": "cold",
+     "answer": "cold",
+     "options": [
+      "hot",
+      "cold",
+      "rainy",
+      "cloud"
+     ],
+     "option_image_keys": [
+      "hot",
+      "cold",
+      "rainy",
+      "cloud"
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "sentence_builder",
+   "title": "Build The Sentence",
+   "instructions": "Listen, then put the words in the right order.",
+   "sentences": [
+    {
+     "audio_text": "It is sunny today.",
+     "answer_words": [
+      "It",
+      "is",
+      "sunny",
+      "today."
+     ]
+    },
+    {
+     "audio_text": "It is rainy. Take an umbrella.",
+     "answer_words": [
+      "It",
+      "is",
+      "rainy.",
+      "Take",
+      "an",
+      "umbrella."
+     ]
+    },
+    {
+     "audio_text": "It is windy. Let us fly a kite.",
+     "answer_words": [
+      "It",
+      "is",
+      "windy.",
+      "Let",
+      "us",
+      "fly",
+      "a",
+      "kite."
+     ]
+    },
+    {
+     "audio_text": "It is hot in June.",
+     "answer_words": [
+      "It",
+      "is",
+      "hot",
+      "in",
+      "June."
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "speak_and_record",
+   "title": "Say It",
+   "instructions": "Tap the microphone and speak. Your teacher will listen.",
+   "prompts": [
+    "It is ___ today."
+   ]
+  }
+ ]
+}

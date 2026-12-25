@@ -1,0 +1,198 @@
+{
+ "lesson_id": 64,
+ "level": "pre-a1",
+ "title": "My Toys: Phonics And Song",
+ "content": "<h3>Goal</h3>\n<p><strong>CEFR level: Pre A1 (Kids).</strong></p>\n<ul>\n<li>I can hear and say these sounds: b, k.</li>\n<li>I can sing the song with actions.</li>\n<li>I can write the letters.</li>\n</ul>\n<p class=\"epe-urdu\">آج ہم حروف کی آوازیں سنیں گے اور بولیں گے: b, k۔ پھر گانا گائیں گے۔</p>\n\n<h3>Warm Up</h3>\n<p>Listen to your teacher. Say the sound, not the name of the letter.</p>\n<p class=\"epe-urdu\">ٹیچر کو سنیں۔ حرف کا نام نہیں، اس کی آواز بولیں۔</p>\n\n<h3>New Sounds</h3>\n<table><tr><th>Letter</th><th>Words With This Sound</th></tr>\n<tr><td><strong>B b</strong></td><td>ball, balloon, blocks</td></tr>\n<tr><td><strong>K k</strong></td><td>kite, kitchen, king</td></tr>\n</table>\n<p>Say the sound three times. Then say each word slowly and listen to the first sound.</p>\n<p class=\"epe-urdu\">آواز تین بار بولیں۔ پھر ہر لفظ آہستہ بولیں اور پہلی آواز سنیں۔</p>\n\n<h3>Practice</h3>\n<p>Tap the right word.</p>\n<p class=\"epe-urdu\">صحیح لفظ پر ٹیپ کریں۔</p>\n<ol>\n<li>Which word starts with <strong>b</strong>? [[*ball / kite]]</li>\n<li>Which word starts with <strong>b</strong>? [[*balloon / kitchen]]</li>\n<li>Which word starts with <strong>b</strong>? [[*blocks / king]]</li>\n<li>Which word starts with <strong>k</strong>? [[*kite / balloon]]</li>\n<li>Which word starts with <strong>k</strong>? [[*kitchen / blocks]]</li>\n</ol>\n<p>Look at the word. Write its first sound: b or k.</p>\n<p class=\"epe-urdu\">لفظ دیکھیں اور اس کی پہلی آواز لکھیں۔</p>\n<ol>\n<li>ball: [[b]]all</li>\n<li>balloon: [[b]]alloon</li>\n<li>blocks: [[b]]locks</li>\n<li>kite: [[k]]ite</li>\n<li>kitchen: [[k]]itchen</li>\n<li>king: [[k]]ing</li>\n</ol>\n\n<h3>Listen And Sing: Toy Box</h3>\n<p>Tap Listen. Clap your hands and say it with your teacher.</p>\n<p class=\"epe-urdu\">Listen دبائیں۔ تالی بجائیں اور ٹیچر کے ساتھ بولیں۔</p>\n<p>Open, open the box<br>\nA ball, a doll, a car<br>\nA kite goes up, a teddy too<br>\nLet's play with toys!</p>\n\n<h3>Song Actions</h3>\n<p>Sing again and do the actions.</p>\n<p class=\"epe-urdu\">دوبارہ گائیں اور ساتھ اشارے کریں۔</p>\n<table><tr><th>Line</th><th>Action</th></tr>\n<tr><td>Open, open the box</td><td>Open arms</td></tr>\n<tr><td>A ball, a doll, a car</td><td>Bounce, rock, zoom</td></tr>\n<tr><td>A kite goes up, a teddy too</td><td>Arms up, hug</td></tr>\n<tr><td>Let's play with toys!</td><td>Clap</td></tr>\n</table>\n\n<h3>Trace And Write</h3>\n<p>Open the Games tab and trace the words with your finger. Then copy this sentence in your notebook and here.</p>\n<p class=\"epe-urdu\">گیمز والے حصے میں انگلی سے الفاظ لکھیں۔ پھر یہ جملہ کاپی میں اور یہاں لکھیں۔</p>\n<p><strong>My doll has a pink dress.</strong></p>\n<p>[[write: My doll has a pink dress.]]</p>\n\n<h3>Speak And Record</h3>\n<p>Say it with your own words. Then open the Games tab, tap the microphone and record it for your teacher.</p>\n<p class=\"epe-urdu\">یہ جملہ اپنے الفاظ کے ساتھ بولیں۔ پھر گیمز میں مائیک دبا کر ریکارڈ کریں تاکہ ٹیچر سن سکیں۔</p>\n<p><strong>I have a ___.</strong></p>\n\n<h3>Parent Corner</h3>\n<p class=\"epe-urdu\">والدین کے لیے: آج بچے نے ان حروف کی آوازیں سیکھیں: b, k۔ گھر میں 5 منٹ: گھر میں ایسی 3 چیزیں ڈھونڈیں جن کا انگریزی نام ان آوازوں سے شروع ہو۔ پھر بچے کے ساتھ گانا گائیں۔</p>\n\n<h3>Homework</h3>\n<p>Sing the song with actions for your family. Write each letter five times. Then play all the games for this lesson.</p>\n<p class=\"epe-urdu\">گھر والوں کو اشاروں کے ساتھ گانا سنائیں۔ ہر حرف پانچ بار لکھیں۔ پھر اس سبق کی تمام گیمز کھیلیں۔</p>\n\n<h3>Answers</h3>\n<ul>\n<li><strong>Practice:</strong> 1. ball; 2. balloon; 3. blocks; 4. kite; 5. kitchen; 6. b; 7. b; 8. b; 9. k; 10. k; 11. k</li>\n</ul>\n",
+ "add_games": [
+  {
+   "game_type": "trace",
+   "title": "Trace It",
+   "instructions": "Trace with your finger.",
+   "letters": [
+    "b",
+    "B",
+    "k",
+    "K"
+   ]
+  },
+  {
+   "game_type": "memory_match",
+   "title": "Memory Match",
+   "instructions": "Turn over two cards. Find the picture and the word that match.",
+   "pairs": [
+    {
+     "word": "ball",
+     "image_key": "ball",
+     "urdu": "گیند"
+    },
+    {
+     "word": "doll",
+     "image_key": "doll",
+     "urdu": "گڑیا"
+    },
+    {
+     "word": "car",
+     "image_key": "car",
+     "urdu": "گاڑی"
+    },
+    {
+     "word": "kite",
+     "image_key": "kite",
+     "urdu": "پتنگ"
+    },
+    {
+     "word": "teddy",
+     "image_key": "teddy",
+     "urdu": "ٹیڈی بیئر"
+    },
+    {
+     "word": "blocks",
+     "image_key": "blocks",
+     "urdu": "بلاکس"
+    }
+   ]
+  },
+  {
+   "game_type": "listen_and_tap",
+   "title": "Listen and tap",
+   "instructions": "Listen to the word and tap the right picture.",
+   "questions": [
+    {
+     "audio_text": "ball",
+     "answer": "ball",
+     "options": [
+      "teddy",
+      "ball",
+      "blocks",
+      "balloon"
+     ],
+     "option_image_keys": [
+      "teddy",
+      "ball",
+      "blocks",
+      "balloon"
+     ]
+    },
+    {
+     "audio_text": "doll",
+     "answer": "doll",
+     "options": [
+      "kite",
+      "doll",
+      "teddy",
+      "balloon"
+     ],
+     "option_image_keys": [
+      "kite",
+      "doll",
+      "teddy",
+      "balloon"
+     ]
+    },
+    {
+     "audio_text": "car",
+     "answer": "car",
+     "options": [
+      "kite",
+      "blocks",
+      "car",
+      "ball"
+     ],
+     "option_image_keys": [
+      "kite",
+      "blocks",
+      "car",
+      "ball"
+     ]
+    },
+    {
+     "audio_text": "kite",
+     "answer": "kite",
+     "options": [
+      "balloon",
+      "kite",
+      "blocks",
+      "doll"
+     ],
+     "option_image_keys": [
+      "balloon",
+      "kite",
+      "blocks",
+      "doll"
+     ]
+    },
+    {
+     "audio_text": "teddy",
+     "answer": "teddy",
+     "options": [
+      "car",
+      "teddy",
+      "doll",
+      "ball"
+     ],
+     "option_image_keys": [
+      "car",
+      "teddy",
+      "doll",
+      "ball"
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "sentence_builder",
+   "title": "Build The Sentence",
+   "instructions": "Listen, then put the words in the right order.",
+   "sentences": [
+    {
+     "audio_text": "I kick the ball.",
+     "answer_words": [
+      "I",
+      "kick",
+      "the",
+      "ball."
+     ]
+    },
+    {
+     "audio_text": "My doll has a pink dress.",
+     "answer_words": [
+      "My",
+      "doll",
+      "has",
+      "a",
+      "pink",
+      "dress."
+     ]
+    },
+    {
+     "audio_text": "The car goes zoom.",
+     "answer_words": [
+      "The",
+      "car",
+      "goes",
+      "zoom."
+     ]
+    },
+    {
+     "audio_text": "My kite is in the sky.",
+     "answer_words": [
+      "My",
+      "kite",
+      "is",
+      "in",
+      "the",
+      "sky."
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "speak_and_record",
+   "title": "Say It",
+   "instructions": "Tap the microphone and speak. Your teacher will listen.",
+   "prompts": [
+    "I have a ___."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "lesson_id": 251,
+ "level": "a2",
+ "title": "Introducing Myself Confidently: New Words",
+ "content": "<h3>Goal</h3>\n<p><strong>CEFR level: A2 (Kids).</strong></p>\n<ul>\n<li>I can say 6 words: introduce, enjoy, interested in, good at, goal, confident.</li>\n<li>I can say: Let me introduce myself.</li>\n<li>I can write the new words.</li>\n</ul>\n<p class=\"epe-urdu\">آج کا موضوع: اعتماد سے اپنا تعارف۔ ہم 6 نئے انگریزی الفاظ سیکھیں گے اور ان سے چھوٹے جملے بولیں گے۔</p>\n\n<h3>Warm Up</h3>\n<p>What are you good at? Tell the class one thing.</p>\n<p class=\"epe-urdu\">آپ کس کام میں اچھے ہیں؟ کلاس کو ایک بات بتائیں۔</p>\n\n<h3>New Words</h3>\n<p>Tap each word card below to hear it. Say the word two times. Then say the sentence.</p>\n<p class=\"epe-urdu\">نیچے ہر لفظ پر ٹیپ کریں اور سنیں۔ لفظ دو بار بولیں، پھر جملہ بولیں۔</p>\n<table><tr><th>Word</th><th>Say It</th></tr>\n<tr><td><strong>introduce</strong></td><td>Let me introduce myself.</td></tr>\n<tr><td><strong>enjoy</strong></td><td>I enjoy playing football.</td></tr>\n<tr><td><strong>interested in</strong></td><td>I am interested in science.</td></tr>\n<tr><td><strong>good at</strong></td><td>I am good at drawing.</td></tr>\n<tr><td><strong>goal</strong></td><td>My goal is to become a doctor.</td></tr>\n<tr><td><strong>confident</strong></td><td>I feel confident today.</td></tr>\n</table>\n\n<h3>Listen And Sing: Introducing Myself Confidently Chant</h3>\n<p>Tap Listen. Clap your hands and say it with your teacher.</p>\n<p class=\"epe-urdu\">Listen دبائیں۔ تالی بجائیں اور ٹیچر کے ساتھ بولیں۔</p>\n<p>Stand up tall and say your name,<br>\nTell us your favourite sport or game.<br>\nWhat are you good at? What is your goal?<br>\nSpeak with your heart and a confident soul!</p>\n\n<h3>Practice</h3>\n<p>Tap the right word.</p>\n<p class=\"epe-urdu\">صحیح لفظ پر ٹیپ کریں۔</p>\n<ol>\n<li>I [[*enjoy / introduce / interested in]] playing football. (لطف اندوز ہونا)</li>\n<li>I am [[*interested in / introduce / confident]] science. (دلچسپی رکھنا)</li>\n<li>I am [[*good at / goal / enjoy]] drawing. (میں اچھا ہونا)</li>\n<li>My [[*goal / confident / introduce]] is to become a doctor. (مقصد)</li>\n<li>I feel [[*confident / good at / goal]] today. (پراعتماد)</li>\n</ol>\n<p>Write the missing word.</p>\n<p class=\"epe-urdu\">خالی جگہ میں صحیح لفظ لکھیں۔</p>\n<ol>\n<li>Let me [[introduce]] myself. (تعارف کرانا)</li>\n<li>I [[enjoy]] playing football. (لطف اندوز ہونا)</li>\n<li>I am [[interested in]] science. (دلچسپی رکھنا)</li>\n</ol>\n\n<h3>Trace And Write</h3>\n<p>Open the Games tab and trace the words with your finger. Then copy this sentence in your notebook and here.</p>\n<p class=\"epe-urdu\">گیمز والے حصے میں انگلی سے الفاظ لکھیں۔ پھر یہ جملہ کاپی میں اور یہاں لکھیں۔</p>\n<p><strong>Let me introduce myself.</strong></p>\n<p>[[write: Let me introduce myself.]]</p>\n\n<h3>Speak And Record</h3>\n<p>Say it with your own words. Then open the Games tab, tap the microphone and record it for your teacher.</p>\n<p class=\"epe-urdu\">یہ جملہ اپنے الفاظ کے ساتھ بولیں۔ پھر گیمز میں مائیک دبا کر ریکارڈ کریں تاکہ ٹیچر سن سکیں۔</p>\n<p><strong>I'm ___, I'm from ___, and I enjoy ___. I'm interested in ___. I'm good at ___.</strong></p>\n\n<h3>Parent Corner</h3>\n<p class=\"epe-urdu\">والدین کے لیے: آج کا موضوع: اعتماد سے اپنا تعارف۔ بچے نے 6 نئے انگریزی الفاظ سیکھے۔ گھر میں 5 منٹ: بچے کو الفاظ والے کارڈ سنائیں، بچہ لفظ دہرائے اور ایک چھوٹا جملہ بولے۔ غلطی ہو تو ڈانٹیں نہیں، صحیح لفظ دوبارہ بول کر سنا دیں۔</p>\n\n<h3>Homework</h3>\n<p>Draw 4 pictures for the new words. Write the English word under each picture. Then play all the games for this lesson.</p>\n<p class=\"epe-urdu\">نئے الفاظ کی 4 تصویریں بنائیں اور ہر تصویر کے نیچے انگریزی لفظ لکھیں۔ پھر اس سبق کی تمام گیمز کھیلیں۔</p>\n\n<h3>Answers</h3>\n<ul>\n<li><strong>Practice:</strong> 1. enjoy; 2. interested in; 3. good at; 4. goal; 5. confident; 6. introduce; 7. enjoy; 8. interested in</li>\n</ul>\n",
+ "add_games": [
+  {
+   "game_type": "memory_match",
+   "title": "Memory Match",
+   "instructions": "Turn over two cards. Find the picture and the word that match.",
+   "pairs": [
+    {
+     "word": "introduce",
+     "image_key": "introduce",
+     "urdu": "تعارف کرانا"
+    },
+    {
+     "word": "enjoy",
+     "image_key": "enjoy",
+     "urdu": "لطف اندوز ہونا"
+    },
+    {
+     "word": "interested in",
+     "image_key": "interested-in",
+     "urdu": "دلچسپی رکھنا"
+    },
+    {
+     "word": "good at",
+     "image_key": "good-at",
+     "urdu": "میں اچھا ہونا"
+    },
+    {
+     "word": "goal",
+     "image_key": "goal",
+     "urdu": "مقصد"
+    },
+    {
+     "word": "confident",
+     "image_key": "confident",
+     "urdu": "پراعتماد"
+    }
+   ]
+  },
+  {
+   "game_type": "sentence_builder",
+   "title": "Build The Sentence",
+   "instructions": "Listen, then put the words in the right order.",
+   "sentences": [
+    {
+     "audio_text": "Let me introduce myself.",
+     "answer_words": [
+      "Let",
+      "me",
+      "introduce",
+      "myself."
+     ]
+    },
+    {
+     "audio_text": "I enjoy playing football.",
+     "answer_words": [
+      "I",
+      "enjoy",
+      "playing",
+      "football."
+     ]
+    },
+    {
+     "audio_text": "I am interested in science.",
+     "answer_words": [
+      "I",
+      "am",
+      "interested",
+      "in",
+      "science."
+     ]
+    },
+    {
+     "audio_text": "I am good at drawing.",
+     "answer_words": [
+      "I",
+      "am",
+      "good",
+      "at",
+      "drawing."
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "trace",
+   "title": "Trace It",
+   "instructions": "Trace with your finger.",
+   "letters": [
+    "enjoy",
+    "goal"
+   ]
+  },
+  {
+   "game_type": "speak_and_record",
+   "title": "Say It",
+   "instructions": "Tap the microphone and speak. Your teacher will listen.",
+   "prompts": [
+    "I'm ___, I'm from ___, and I enjoy ___. I'm interested in ___. I'm good at ___."
+   ]
+  }
+ ]
+}
