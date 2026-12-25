@@ -117,3 +117,6 @@ Kids and Phonics are built from short specs plus what the live lesson already ha
 - Pictures only where the picture is clear (lists STORYPIC and CLEAR); for sound questions the wrong word must not hold the same sound (list SAME).
 - `tools/push-lessons-bulk.py <folder> all` puts them live, 3 at a time. It stops for a lesson with another title or with content already, and keeps the old versions in `audits/backups/bulk-*.jsonl`.
 
+Adults and Business (Spoken, Business, B1) are built from compact text files:
+- `cd content/lesson-upgrade; python3 -I build_adult.py business/part08.txt <folder with the live lessons as id.json> business` (or `spoken/part01.txt ... spoken`). Many lessons per file, each starts with `@id`. The parts in `spoken/` and `business/` are the examples for the syntax. The builder stops if an old section is not used, a required section or game is missing, or a heading would be hidden from students (a heading must not contain "answer" or the word "key").
+- `bash tools/push-adult-lessons.sh <spoken|business> <log file>` from the repo root puts all built lessons live that are not in the log yet; old versions go to `audits/backups/`.

@@ -1,0 +1,1291 @@
+@id 619
+@replaced Practice
+@can
+I can write a short and clear subject line.
+I can say why I am writing in the first sentence.
+I can choose the right greeting.
+I can improve a weak email opening.
+
+# Lead In
+Your manager gets 90 emails a day. Yours has the subject "Hello".
+1. When will your manager open it?
+2. How would you change the subject line?
+3. What do you read first in an email?
+
+# Warm Up Questions = 🔥 Warm-up questions
+# Vocabulary And Collocations = 📚 New words
+Useful collocations: **write** a clear subject line, **use** a polite greeting, **open** an email, **follow up on** a message.
+
+# Useful Phrases = 💡 Learn it
+
+# Model Dialogue: Usman And Mehwish = 🗣️ Dialogue
+# Listening: Check Your Understanding
+1. What was Usman's first subject line? [[*Hello / Delivery / Chairs]]
+2. Why is it not clear? [[*It doesn't say the topic / It is too long / It is rude]]
+3. What was in the first lines of the email? [[*The weather / The price / The address]]
+4. What does the new first sentence say? [[*Why he is writing / How he feels / Where he lives]]
+
+# Reading: The Email In The Bin
+In January a small hotel in Naran sent an email to 300 travel companies. The subject was "Important". Eleven people opened it. Nobody answered.
+The owner, Mr. Shakoor, was sad and a little angry. "It WAS important," he told his daughter. She was home from university, and she looked at the screen for ten seconds. "Baba, important for whom?" she asked.
+They sat down together and wrote ten new subject lines on the back of an old menu. They crossed out one after the other. "Beautiful hotel" sounded like an advertisement. "Hotel information" was boring. The last one was: "Naran in June: 12 rooms near the lake, prices inside".
+In February they sent the same email with the new subject. Not one word inside was different. This time 140 people opened it, and by evening the phone rang nine times.
+The old menu hangs on the wall behind the reception now. Guests often ask about it. "It is the most expensive menu in the valley," says Mr. Shakoor. "Those ten words filled my hotel."
+1. How many people opened the first email? [[*Eleven / 300 / 140]]
+2. What was wrong with "Important"? [[*It didn't say what the email was about / It was too long / It was in Urdu]]
+3. What did they change in February? [[*Only the subject line / The whole email / The hotel]]
+4. Where did they write the ten ideas? [[*On an old menu / On the phone / On the wall]]
+
+# Grammar In Context: I Am Writing To
+**I am writing to** + verb gives the reason: I am writing **to confirm** our meeting. **I am writing about** + noun: I am writing **about the invoice**.
+1. I am writing [[*to confirm / for confirm / confirming]] the new time.
+2. I am writing [[*about / to / for to]] the delivery of 50 chairs.
+3. I am writing to [[*ask / asking / asked]] for a quotation.
+4. I would like to follow up [[on]] our phone call.
+
+# Practice
+## Exercise 1: Improve the subject line
+1. "Hi" (you ask a supplier for a quotation for 100 files) [[*Quotation request: 100 files / Hello supplier / Files, files, files]]
+2. "Problem" (the printer on the second floor is not working) [[*Printer not working on second floor / Big problem!!! / Help]]
+3. "Please read" (the notes from Monday's meeting) [[*Meeting notes from Monday / Read this now / Notes]]
+## Exercise 2: Choose the better opening sentence
+1. [[*I am writing to ask for a quotation for 100 files. / I hope you are well and your family too. I am writing about something.]]
+2. [[*I am writing to follow up on my email of 3 March about the invoice. / Sorry to disturb you again.]]
+## Exercise 3: to, about, on or by?
+1. I am writing [[to]] confirm the new time.
+2. Thank you for your email [[about]] the delivery.
+3. I would like to follow up [[on]] our phone call.
+4. Could you please send me the file [[by]] tomorrow morning?
+## Exercise 4: The order of an email
+1. The first part is the [[*subject line / closing / details]].
+2. After the greeting comes the [[*opening sentence / name / subject line]].
+3. The last part is the [[*closing and name / greeting / opening sentence]].
+## Exercise 5: Write a subject line and an opening sentence
+1. You need your manager to approve leave for 14 and 15 June. [[write: Leave request: 14 and 15 June. I am writing to ask for your approval of two days' leave on 14 and 15 June.]]
+2. You want to ask a client when they will pay invoice 301. [[write: Invoice 301: payment date. I am writing to ask when we can expect the payment for invoice 301.]]
+
+# Speaking Task =
+
+# Case Study: One Email, Three Questions
+You must write to a busy director. You need (1) a signature today, (2) the date of a party in May, and (3) her opinion about a new logo.
+1. Do you write one email or three?
+2. Which question goes into the subject line?
+3. How do you make it easy for her to reply in one minute?
+[[write: I write one email today, only about the signature, because it is urgent. Subject: "Signature needed today: contract with Al Noor". The other two questions can wait until tomorrow, in a second email with numbers 1 and 2. Then she can answer with two short lines.]]
+
+# Writing: A Clear Email
+The projector in meeting room 3 is broken. A client comes on Thursday. Write to the IT team: subject line, greeting, opening sentence, one detail and a polite request. Write 50 to 70 words.
+[[write: Subject: Projector in meeting room 3: repair needed by Wednesday. Dear IT Team, I am writing to report a problem with the projector in meeting room 3. The picture is green, and it switches off after five minutes. We have an important client on Thursday at 10 a.m. Could you please repair it by Wednesday evening, or lend us another one? Thank you for your help. Kind regards, Usman Rafiq]]
+**Check your writing:** topic and action in the subject / the reason first / a date.
+
+# Professional Tip
+Write the subject line last. When the email is finished, you know exactly what it is about.
+
+=roleplay
+You need a price for 100 files.
+* Subject: Quotation request: 100 files = Topic and number at once.
+- Subject: Hi = Nobody knows what you want.
+- Subject: Urgent urgent please read! = This looks like spam.
+
+You write to Ms. Noor for the first time.
+* Dear Ms. Noor, = Right for a new contact.
+- Hey Noor! = Too friendly.
+- To the woman in finance = This is not polite.
+
+You begin your email.
+* I am writing to confirm our meeting on Tuesday. = The reason is in the first sentence.
+- How is the weather in Quetta? = She must search for the reason.
+- I am writing for confirm. = Say "to confirm".
+
+You wrote last week and got no reply.
+* I am writing to follow up on my email of 3 March. = Friendly and exact.
+- Why don't you answer? = It sounds angry.
+- Hello??? = This is not an email.
+
+=order
+Put the email in order.
+Subject: Delivery of 50 chairs: new date needed
+Dear Mr. Tariq,
+I am writing to ask when we can receive the chairs.
+We need them for a conference on 20 May.
+Could you please confirm the date by Friday?
+Kind regards, Usman Rafiq
+
+Make the sentence.
+I am
+writing
+to follow up
+on
+our
+phone call.
+
+Make the sentence.
+Could you
+please
+send me
+the file
+by
+tomorrow?
+
+=mistake
+I am writing *for* confirm our meeting. = to | "I am writing to" + verb.
+Thank you for your email *of* the delivery. = about | "An email about something".
+I would like to follow up *to* our call. = on | "Follow up on something".
+*Dear Sir Ali Khan*, = Dear Mr. Khan, | Use "Mr." + family name.
+Please send it *until* Friday. = by | "By" = not later than.
+I look forward to *hear* from you. = hearing | "Look forward to" + -ing.
+
+=race
+subject line = the short title of an email
+recipient = the person who gets the email
+greeting = the first words, like "Dear Ms. Noor"
+opening sentence = the first sentence after the greeting
+purpose = the reason why you write
+follow up = write or call again about something
+quotation = a paper with the price
+confirm = say that something is certain
+approve = say yes officially
+reply = an answer
+
+=sort
+groups: Clear Subject | Weak Subject
+Clear Subject: Invoice 245: payment needed by Friday
+Clear Subject: Meeting notes from Monday
+Clear Subject: Leave request: 14 and 15 June
+Clear Subject: New price list for April
+Weak Subject: Hello
+Weak Subject: Important!!!
+Weak Subject: Question
+Weak Subject: Please read
+
+=gaps Fill The Email
+Subject: Printer on the second [[floor]]: repair needed
+Dear IT Team, I am [[writing]] to report a problem with our printer. It has not worked [[since]] Monday.
+Could you [[please]] repair it [[by]] Thursday? We need it for an important client. Kind [[regards]], Mehwish
+extra: until, weather, hello
+
+@id 628
+@can
+I can say clearly what I want instead of "do the needful".
+I can use "reply" and "discuss" correctly.
+I can find and fix eight common email mistakes.
+I can end an email in a polite, natural way.
+
+# Lead In
+A client in London gets this email: "Kindly do the needful and revert back." She calls her colleague: "What does this person want?"
+1. What do you think the writer wanted?
+2. Which phrases do you see in many office emails in Pakistan?
+3. Why do people like to use them?
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| reply to | answer an email or a person | reply to a client
+| vague | not clear, not exact | a vague request
+| request | something that you ask for | make a clear request
+| signed | with a signature on it | a signed form
+| move forward | change to an earlier time | move the meeting forward
+| closing | the last words of an email | a polite closing
+| invoice | a paper that says how much to pay | approve an invoice
+| let someone know | tell someone | Please let me know.
+
+# Common Mistakes = 🚫 Common mistakes
+# Useful Phrases = 💡 Short rule summary
+Phrases that work everywhere: **Please reply to me by Monday.** · **Please send me the signed form.** · **Please let me know.** · **I look forward to hearing from you.**
+
+# Listening: What Is The Needful?
+> Kashif: Ms. Alvi, the client in London doesn't understand my email.
+> Ms. Alvi: Let me see. "Kindly do the needful at the earliest." What is the needful, Kashif?
+> Kashif: You know, the thing. He must sign page four.
+> Ms. Alvi: Then write that! "Please sign page four and send it back by Thursday."
+> Kashif: It sounds so simple. Isn't it impolite?
+> Ms. Alvi: No. Clear is polite. And here: "Please revert back." Say "Please reply."
+> Kashif: My old boss always wrote it like that.
+> Ms. Alvi: Mine too. It took me five years to stop.
+
+1. What does the client have to do? [[*Sign page four / Pay an invoice / Come to London]]
+2. What does Ms. Alvi think about simple sentences? [[*Clear is polite / They are rude / They are for children]]
+3. What should he write instead of "revert back"? [[*Reply / Return back / Come again]]
+4. Where did Kashif learn the old phrases? [[*From his old boss / At school / From a client]]
+
+# Reading: Three Days For One Word
+A factory in Faisalabad sent a machine to a customer in Kenya. One part was missing. The factory's email said: "Kindly do the needful, so we can proceed."
+The customer read it three times. Did they want money? A photo? A signature? He asked his partner, who thought that "needful" was a machine part. They looked for it in the catalogue. It was not there.
+The next day he wrote back: "We cannot find the needful. How much does it cost?"
+In Faisalabad the export manager, Ms. Tahira, laughed until she had tears in her eyes. Then she stopped. Three days were gone, and the machine was still standing in the dust in Nairobi. All that they needed was the number on the back of the machine.
+Today there is a glass jar on her desk. Everybody who writes "do the needful" must put fifty rupees in it. In the first month they bought a cake for the whole office. In the third month there was not enough for a biscuit. "I miss the cake," says Ms. Tahira, "but I don't miss the emails."
+1. What did the factory really need? [[*The number on the machine / Money / A cake]]
+2. What did the partner think "needful" was? [[*A machine part / A city / A person]]
+3. How many days did they lose? [[*Three / Fifty / One]]
+4. Why was the jar almost empty in the third month? [[*People stopped using the phrase / Somebody took the money / The office closed]]
+
+# Grammar In Context: Since And For
+**since** + a starting point: since 2019, since Monday. **for** + a length of time: for five years. Use the present perfect: I **have worked** here **since** 2019.
+1. I [[*have been working / am working / work]] here since 2019.
+2. She has worked here [[*for / since / from]] six years.
+3. We have waited [[*since / for / from]] Monday.
+4. They have been our client [[for]] ten years.
+
+# Practice
+## Exercise 1: Find and fix
+Each sentence has one mistake. Write the correct sentence.
+auto: Find and fix
+## Exercise 2: Say it clearly
+1. "Kindly do the needful for the leave form." [[write: Please sign the leave form and send it to me by Wednesday.]]
+## Exercise 3: Choose the natural sentence
+1. [[*I have a question about the contract. / I am having a question about the contract.]]
+2. [[*The meeting is on Tuesday. / The meeting is on next Tuesday.]]
+3. [[*Let's discuss the budget. / Let's discuss about the budget.]]
+
+# Pronunciation: Speak It Right = 🎤 Speak it right
+
+# Case Study: The Boss Who Loves Old Phrases
+Your manager checks every email that you write. You wrote, "Please reply by Monday." He changed it to "Kindly revert back at the earliest." The client is in Canada.
+1. What can happen when the client reads it?
+2. How can you talk to your manager without making him feel bad?
+[[write: The client may not understand, and we lose time. I would say, "Sir, clients in other countries read our emails quickly. I found a list of phrases that they understand at once. May I show it to you?" I would not say that he is wrong. I would talk about the client.]]
+
+# Writing: Repair The Email
+Write this email again in clear English: "Respected Sir, I am having the attached form. Kindly do the needful and revert back. Waiting for your early reply." You need his signature on page two by Thursday. Write 40 to 60 words.
+[[write: Dear Mr. Saleem, I have attached the leave form for our team. Could you please sign page two and send it back to me by Thursday? The office in Karachi needs it on Friday morning. If you have any questions, please let me know. I look forward to hearing from you. Kind regards, Kashif Ali]]
+**Check your writing:** what exactly / by when / a full closing sentence.
+
+# Professional Tip
+Before you send an email, ask yourself: "Can the reader do it in one minute without calling me?" If not, one detail is missing.
+
+=roleplay
+You need a signature on a form.
+* Please sign page two and send it back by Friday. = What, where and when: perfect.
+- Kindly do the needful. = The reader must guess.
+- Please do it. = Do what?
+
+You want an answer to your email.
+* Please reply to me by Monday. = Simple and correct.
+- Please revert back to me. = "Revert" means go back to an old state.
+- Answer back me. = The words are wrong.
+
+You close your email.
+* I look forward to hearing from you. = A full, polite sentence.
+- Waiting for your early reply. = It is not a full sentence.
+- Reply fast. = This is an order.
+
+A client asks how long you have worked here.
+* I have been working here since 2019. = "Since" + a starting point.
+- I am working here from 2019. = This is a common mistake.
+- I work here since 2019 years. = Mixed up.
+
+=order
+Put the email in order.
+Dear Mr. Saleem,
+I have attached the leave form.
+Could you please sign page two by Thursday?
+If you have any questions, please let me know.
+I look forward to hearing from you.
+Kind regards, Kashif Ali
+
+Make the sentence.
+I have been
+working
+here
+since
+2019.
+
+Make the sentence.
+Please
+send me
+the signed
+form
+by
+Friday.
+
+=mistake
+auto
+
+=race
+vocab
+
+=sort
+groups: Clear English | Old Office English
+Clear English: Please reply by Monday.
+Clear English: Please send me the signed form.
+Clear English: I have a question.
+Clear English: I look forward to hearing from you.
+Old Office English: Kindly do the needful.
+Old Office English: Please revert back.
+Old Office English: I am having a doubt.
+Old Office English: Waiting for your early reply.
+
+=gaps Fill The Email
+Dear Ms. Green,
+I have [[attached]] the new contract. Could you please [[sign]] page four and send it back by Thursday?
+We can [[discuss]] the prices on Monday. Please [[let]] me know if this time is good for you.
+I look forward to [[hearing]] from you. Kind [[regards]], Kashif Ali
+extra: revert, needful, hear
+
+@id 637
+@can
+I can describe what goes up, down or stays the same.
+I can say how fast something changes.
+I can talk about a chart for one minute.
+I can write a short report about a trend.
+
+# Lead In
+Your manager shows you a chart with a red line and asks, "So, what happened here?"
+1. Which words do you know for "go up" and "go down"?
+2. What went up in your city this year?
+3. Are charts easy or hard for you to explain?
+
+# Vocabulary And Collocations = 🗺️ Word map
+# More Collocations = 🔗 Collocations
+# Useful Phrases = 💬 Phrasal verbs and idioms
+
+# Pronunciation: The Voice Goes With The Line
+Say the noun and the verb: an **IN**crease (noun), to in**CREASE** (verb), a **DE**crease, to de**CREASE**.
+1. "There was an increase in sales." The strong part is [[*IN / CREASE]].
+2. "Sales will increase." The strong part is [[*CREASE / IN]].
+
+# Listening: The Ice Cream Chart
+> Mr. Riaz: Sadia, please tell us about our ice cream sales.
+> Sadia: Of course. In January they were low, but they remained stable until March.
+> Mr. Riaz: And then?
+> Sadia: In April they rose sharply, because the heat came early.
+> Mr. Riaz: What is this small hole in June?
+> Sadia: They fell slightly in Ramadan, during the day. But after sunset, sales picked up again.
+> Mr. Riaz: Interesting! And at the end?
+> Sadia: From September they declined gradually. In November they levelled off.
+> Mr. Riaz: Very clear. I could see the line with my eyes closed.
+
+1. What happened from January to March? [[*Sales remained stable / Sales rose sharply / Sales fell]]
+2. Why did sales rise in April? [[*It got hot early / Prices went down / A new shop opened]]
+3. How big was the fall in June? [[*Small / Very big / There was none]]
+4. What happened in November? [[*Sales levelled off / Sales jumped / The shop closed]]
+
+# Reading: The Line On The Wall
+At the back of Haji Bashir's tea shop in Mardan there is a pencil line on the wall. It goes up and down like the hills outside. For thirty-one years he has drawn one small point every evening: the number of cups that he sold.
+Visitors love to guess. "Here is a sharp fall," said a student. "Was there a war?" "No," said Haji Bashir. "My wife was ill, and I forgot the sugar for a week."
+In 2009 the line climbs steadily for a whole year. A new bus stop had opened across the road. In 2020 it drops to zero and stays there for forty days. He does not like to talk about that part.
+Last winter his granddaughter put all the points into a computer. The machine made a beautiful blue chart. It said that the best day is Thursday, and that sales jump when it rains.
+"I know that," said Haji Bashir. "I have eyes." But he was proud. He bought a second bench, and now he puts it outside every Thursday, with an umbrella.
+1. What does the line show? [[*Cups of tea sold / Days of rain / Buses]]
+2. Why was there a sharp fall? [[*He forgot the sugar / There was a war / The bus stop closed]]
+3. What happened in 2009? [[*Sales grew steadily / Sales fell / Nothing changed]]
+4. When do sales jump? [[*When it rains / On Mondays / In 2020]]
+
+# Grammar In Context: Two Ways To Say It
+Verb + adverb: Sales **rose sharply**. · Adjective + noun: There was a **sharp rise** in sales.
+1. Orders fell [[*slightly / slight / slightness]] in March.
+2. There was a [[*slight / slightly / slights]] fall in March.
+3. Prices [[*rose / raised / risen]] in January. (rise, rose, risen)
+4. There was a sharp increase [[in]] demand.
+
+# Practice
+## Exercise 1: Gap fill paragraph
+Use each word once: rose, sharply, stable, decrease, gradually, level.
+auto: Gap-fill paragraph
+## Exercise 2: Up, down or the same?
+1. climb [[*up / down / the same]]
+2. decline [[*down / up / the same]]
+3. remain stable [[*the same / up / down]]
+4. pick up [[*up / down / the same]]
+## Exercise 3: Say it another way
+1. Sales fell sharply. (There was ...) [[There was a sharp fall in sales|There was a sharp decrease in sales|There was a sharp drop in sales|There was a sharp decline in sales]]
+
+# Speaking Task =
+
+# Case Study: The Falling Line
+You work for a small online shop that sells shawls. Orders rose steadily until December. In January they dropped by half. Your manager is worried and wants to lower all prices tomorrow.
+1. What could be the reason?
+2. What do you check before you change the prices?
+3. What do you tell your manager?
+[[write: Maybe the winter gifts season ended, or the website had a problem. I would check last year's numbers for January and test the website on a phone. I would say, "Orders fell sharply, but they fell last January too. Let's wait for two weeks and look again before we lower the prices."]]
+
+# Writing: A Short Trend Report
+Write about these numbers of students at a language school: March 40, April 42, May 80, June 78, July 78. Use at least five trend words. Write 60 to 80 words.
+[[write: This report describes the number of students from March to July. In March there were 40 students. In April the number rose slightly to 42. In May there was a sharp increase, because the school holidays began, and the number jumped to 80. In June it fell slightly to 78, and in July it remained stable. In summary, the number of students almost doubled in five months, and most of the growth came in May.]]
+**Check your writing:** rose slightly / a sharp increase / remained stable / In summary.
+
+# Professional Tip
+When you show a chart, say the message first and the numbers second: "Business is growing. In May we had twice as many students as in April."
+
+=roleplay
+You show a line that goes up very fast.
+* Orders rose sharply in December. = Verb + adverb: correct.
+- Orders rised sharp. = Rise, rose, risen.
+- Orders went up up up! = Not for a report.
+
+The line is flat for six months.
+* Prices remained stable for six months. = The professional phrase.
+- Prices were sleeping. = Funny, but not for a report.
+- Prices didn't do nothing. = Two negatives.
+
+Somebody asks: "Why did sales fall in June?"
+* They fell slightly because many customers were travelling. = The size and the reason.
+- I don't know. Next slide. = Say "I'll check and tell you".
+- It's June's fault. = This is not a reason.
+
+You end your talk about the chart.
+* To sum up, sales grew steadily this year. = One clear message.
+- That was the red line. = What does it mean?
+- Finish. = Not a good ending.
+
+=order
+Put the year in order.
+In January orders were low.
+In March they rose sharply because of a new offer.
+In April they remained stable.
+In summer there was a slight decrease.
+In December they levelled off.
+
+Make the sentence.
+There was
+a sharp
+increase
+in demand
+in
+December.
+
+Make the sentence.
+Costs
+fell
+slightly
+in
+March.
+
+=mistake
+Sales *raised* sharply in May. = rose | Rise, rose, risen.
+There was a *slightly* fall in costs. = slight | Adjective before a noun.
+Orders fell *sharp* last week. = sharply | Adverb after a verb.
+There was an increase *of* demand. = in | "An increase in something".
+Prices have remained *stably*. = stable | "Remain" + adjective.
+Business picked *on* after Eid. = up | "Pick up" = improve.
+
+=race
+rise = become higher
+decline = become lower
+remain stable = stay at the same level
+level off = stop rising or falling
+pick up = improve again
+sharply = quickly and by a lot
+slightly = by a small amount
+gradually = slowly over time
+steadily = slowly and regularly
+demand = how much people want to buy
+
+=sort
+groups: Up | Down | The Same
+Up: rise
+Up: climb
+Up: grow
+Up: pick up
+Down: fall
+Down: drop
+Down: decline
+The Same: remain stable
+The Same: stay steady
+The Same: level off
+
+=gaps Fill The Report
+In January our orders were low, but in March they [[rose]] sharply because of a new offer. In April they remained [[stable]].
+In summer there was a slight [[decrease]], because many customers were travelling. Then orders grew [[steadily]] until December and [[levelled]] off at the end of the year.
+extra: raised, steady, tea
+
+@id 646
+@replaced Practice
+@can
+I can ask for a quotation by email.
+I can make a request with "We would be grateful if ...".
+I can ask about price, delivery and payment.
+I can phone a supplier politely.
+
+# Lead In
+You need 200 chairs for a wedding hall. You have three suppliers and one afternoon.
+1. What information do you need from each supplier?
+2. Do you call or write? Why?
+3. How do you compare the prices later?
+
+# Warm Up Questions = 🔥 Warm-up questions
+# Vocabulary And Collocations = 📚 New words
+Useful collocations: **request** a quotation, **place** a bulk order, **confirm** the price, **include** delivery costs.
+
+# Useful Phrases = 💡 Learn it: polite requests in business emails
+
+# Model Dialogue: Imran Phones Sadia = 🗣️ Dialogue
+# Listening: Check Your Understanding
+1. What does Imran need? [[*300 school bags / 300 school books / A price list for paper]]
+2. What does Sadia ask about? [[*The size and the colour / His age / The school's name]]
+3. How will he send the specifications? [[*By email / By post / By phone]]
+4. When will the quotation be ready? [[*By tomorrow afternoon / Next week / Today]]
+
+# Reading: Three Prices For One Door
+A school in Swat needed a new door. The headteacher, Ms. Palwasha, wrote to three carpenters. She wrote the same words to all of them: "How much is a door?"
+The first one answered, "Eight thousand." The second one wrote, "Forty thousand." The third one did not write a price. He wrote seven questions. How wide? How high? Which wood? With a lock? Inside or outside? Who will take the old one away? When do you need it?
+She was annoyed. "I only want a door!" she said. But she took a tape measure and answered all seven.
+Then she sent the answers to the other two as well. Now the first carpenter said, "For outside? Then it is thirty thousand. Eight was for a cupboard door." The second one said, "Without the golden handle it is twenty-eight."
+The third carpenter was not the cheapest. He wanted thirty-one thousand. But she chose him. "The others sold me a price," she says. "He sold me a door." It has stood there for six winters, and it still closes with one finger.
+1. What was the problem with her first email? [[*There were no details / It was rude / It was too long]]
+2. What did the third carpenter send? [[*Seven questions / The lowest price / A photo]]
+3. What was the first price for? [[*A cupboard door / A golden door / A window]]
+4. Why did she choose the third carpenter? [[*He asked the right questions / He was the cheapest / He was her cousin]]
+
+# Grammar In Context: Polite Requests
+**Could you please** + verb · **We would be grateful if you could** + verb · **We look forward to** + -ing.
+1. Could you please [[*send / sending / to send]] us a sample?
+2. We look forward to [[*hearing / hear / heard]] from you.
+3. We would be grateful if you [[*could / can / are]] confirm the price.
+4. I am writing [[*to ask / ask / for asking]] about a bulk order.
+
+# Practice
+## Exercise 1: Match the word with its meaning
+1. quotation [[*a written offer with prices / the price of one item / a company that sells goods]]
+2. supplier [[*a company that sells goods / a written offer / the last date]]
+3. unit price [[*the price of one item / the price of everything / rules about payment]]
+4. valid until [[*the last date a price is correct / the first day / the price of one item]]
+5. payment terms [[*rules about when and how you pay / a written offer / a company]]
+## Exercise 2: Make it polite
+1. Send me the price list. [[Could you please send me the price list?|Could you please send me the price list]]
+2. Tell me the delivery time. [[Could you please tell me the delivery time?|Could you please tell me the delivery time]]
+3. Give us a discount. [[write: We would be grateful if you could give us a discount.]]
+## Exercise 3: Find and correct the mistake
+1. Could you please sending us the price list? [[Could you please send us the price list?|Could you please send us the price list]]
+2. We look forward to hear from you. [[We look forward to hearing from you.|We look forward to hearing from you]]
+3. I am writing for ask about a quotation. [[I am writing to ask about a quotation.|I am writing to ask about a quotation]]
+4. Please to include the payment terms. [[Please include the payment terms.|Please include the payment terms]]
+
+# Speaking Task =
+
+# Case Study: Which Quotation Is Best?
+You need 100 school bags in three weeks. A: 850 rupees each, delivery in two weeks, pay 30 days later. B: 790 rupees each, delivery in five weeks, pay now. C: 820 rupees each, delivery in two weeks, delivery costs 6,000 rupees.
+1. Which one is too late?
+2. What is the full price of A and of C?
+3. Which one do you choose, and what will you still ask?
+[[write: B is too late. A costs 85,000 rupees, and C costs 82,000 plus 6,000, so 88,000 rupees. I choose A, because it is cheaper in the end and we can pay later. I would still ask, "Could you please send us one bag, so we can check the quality?"]]
+
+# Writing: Ask For A Quotation
+You work in an office in Lahore and need 50 desk lamps. Ask for the unit price, the delivery time and the payment terms. Use at least two phrases from the table. Write 50 to 70 words.
+[[write: Dear Ms. Sadia, I am writing to ask for a quotation for 50 desk lamps for our office in Lahore. We need white lamps with a strong base. Could you please include the unit price, the delivery time and the payment terms? We would be grateful if you could also send us a photo. We need the lamps by 30 April. We look forward to hearing from you. Kind regards, Imran Sheikh]]
+**Check your writing:** what and how many / unit price / delivery / payment / polite closing.
+
+# Professional Tip
+Always give a date: "Could you please send your quotation by Thursday?" Without a date your email goes to the bottom of the list.
+
+=roleplay
+You write to a supplier for the first time.
+* I am writing to ask for a quotation for 200 chairs. = The reason and the number at once.
+- How much? = How much is what?
+- I want chairs, cheap. = This sounds rude.
+
+You want delivery costs in the price.
+* We would be grateful if you could include delivery costs. = Very polite and exact.
+- Delivery is free, right? = Ask, don't guess.
+- We would be grateful if you include it can. = The word order is wrong.
+
+The supplier calls: "Which size do you need?"
+* I'll send you the specifications by email today. = Clear and in writing.
+- Normal size. = What is normal?
+- You are the supplier, you know it. = He can't read your mind.
+
+You want a better price.
+* Could you offer a discount for a bulk order? = Polite, with a reason.
+- Give me 50 percent! = Too hard.
+- Your price is a joke. = You need this supplier!
+
+=order
+Put the email in order.
+Dear Ms. Sadia,
+I am writing to ask for a quotation for 300 school bags.
+Could you please include the unit price and the delivery time?
+We look forward to hearing from you.
+Kind regards, Imran Sheikh
+
+Make the sentence.
+We would be
+grateful
+if you could
+confirm
+the
+price.
+
+Make the question.
+Could you
+please
+send us
+your latest
+price list?
+
+=mistake
+Could you please *sending* a sample? = send | "Could you please" + verb.
+We look forward to *hear* from you. = hearing | "Look forward to" + -ing.
+I am writing *for* ask about the price. = to | "I am writing to" + verb.
+Please *to include* the delivery costs. = include | "Please" + verb without "to".
+We would be *grateful you* if you could help. = grateful | "We would be grateful if ...".
+We need the lamps *until* 30 April at the latest. = by | "By" = not later than.
+
+=race
+quotation = a written offer with prices
+supplier = a company that sells to other companies
+enquiry = a question to get information
+unit price = the price of one item
+bulk order = an order of many items
+valid until = the last day when the price is correct
+payment terms = the rules about paying
+sample = one piece to test
+specifications = exact details like size and colour
+delivery time = how long until the goods arrive
+
+=sort
+groups: Polite Request | Too Direct
+Polite Request: Could you please send us a sample?
+Polite Request: We would be grateful for a discount.
+Polite Request: Could you confirm the date?
+Polite Request: Would it be possible to pay later?
+Too Direct: Send the price.
+Too Direct: Give us a discount.
+Too Direct: I want it tomorrow.
+Too Direct: Hurry up.
+
+=gaps Fill The Request
+Dear Ms. Sadia,
+I am writing to ask for a [[quotation]] for 300 school bags. Could you please include the [[unit]] price and the [[delivery]] time?
+We would be [[grateful]] if you could give us a [[discount]] for a bulk order. We look [[forward]] to hearing from you.
+extra: great, backward, door
+
+@id 655
+@replaced Find and fix
+@can
+I can use capital letters correctly in emails.
+I can put commas in the right places.
+I can find and fix mistakes in my own email.
+I can pause at commas when I read aloud.
+
+# Lead In
+Two job applications arrive. One begins, "dear mr khan i am intrested". The other begins, "Dear Mr. Khan, I am interested".
+1. Which one do you read first? Why?
+2. Do small mistakes matter in business?
+3. Does your phone correct your capital letters?
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| capital letter | a big letter: A, B, C | start with a capital letter
+| comma | the sign , that shows a short pause | put a comma
+| full stop | the sign . at the end of a sentence | end with a full stop
+| linking word | a word that joins ideas: however | use a linking word
+| list | several things, one after the other | make a list
+| job title | the name of a position: manager | a long job title
+| closing | the last words of an email | a formal closing
+| spelling | the right letters of a word | check the spelling
+
+# Common Mistakes = 🚫 Common mistakes
+# Useful Phrases = 💡 Short rule summary
+Fixed email lines with the right commas: **Dear Ms. Farah,** · **However, ...** · **Unfortunately, ...** · **Thank you for your email, Bilal.** · **Kind regards,**
+
+# Listening: The Comma In The Cake Order
+> Baker: Al Madina Bakery, good morning.
+> Hiba: Hello. You sent us the wrong cakes. We ordered three kinds, and we got two.
+> Baker: Let me check your email. "Please send chocolate orange and lemon cakes."
+> Hiba: Yes! Chocolate, orange, and lemon.
+> Baker: Oh, I see. There's no comma after "chocolate". We made a chocolate orange cake. It's very popular!
+> Hiba: Really? Is it good?
+> Baker: It's our best one. But I'm sorry about the mistake. Shall we bring you a chocolate cake too?
+> Hiba: Yes, please. And next time I'll use my commas!
+
+1. How many kinds did Hiba want? [[*Three / Two / One]]
+2. What was missing in her email? [[*A comma / The address / A capital letter]]
+3. What did the baker make? [[*A chocolate orange cake / A lemon tea / Nothing]]
+4. What does he offer? [[*A chocolate cake / Money / A new shop]]
+
+# Reading: The Man Who Reads Backwards
+Mr. Ilyas is seventy-one. For forty years he checked every page of a newspaper in Rawalpindi before it was printed. He found missing commas at two o'clock at night, with a cup of tea and a red pencil.
+"The eye is lazy," he says. "It sees what it wants to see." So he had a trick. He read each page twice: once normally, and once backwards, from the last word to the first. "When you read backwards, there is no story. There are only words. Then you see that one of them is naked."
+Only once he missed something. The headline should have been "Let's eat, children" for a story about school lunches. The comma was not there. The next morning the phone did not stop ringing.
+He still keeps that page in a drawer. When young people tell him that commas are not important, he shows it to them. "This little thing," he says, "is the difference between a lunch and a crime."
+1. What was his job? [[*He checked newspaper pages / He sold pencils / He cooked school lunches]]
+2. Why did he read backwards? [[*To see every word clearly / For fun / Because he was tired]]
+3. What was missing in the headline? [[*A comma / A photo / The date]]
+4. What did "Let's eat children" sound like? [[*A crime / A game / A song]]
+
+# Grammar In Context: Which And Who With Commas
+Extra information goes between two commas: Mr. Raza**, who is our supplier,** called today. Without it, the sentence still works.
+1. Our director, [[*who / which / what]] lives in Lahore, will join us.
+2. The report, [[*which / who / where]] is ten pages long, is ready.
+3. Choose the correct sentence. [[*Ms. Shah, our director, will call you. / Ms. Shah our director, will call you.]]
+4. Choose the correct sentence. [[*The new system is ready. / The new system, is ready.]]
+
+# Practice
+## Exercise 1: Capital letter or not?
+1. a day of the week, like Friday [[*capital letter / small letter]]
+2. "I spoke to the manager yesterday." The word "manager": [[*small letter / capital letter]]
+3. a city, like Karachi [[*capital letter / small letter]]
+4. the second word in "Kind regards" [[*small letter / capital letter]]
+## Exercise 2: Where is the comma?
+1. [[*However, we cannot accept it. / However we, cannot accept it.]]
+2. [[*If you need help, please call me. / If you need help please, call me.]]
+3. [[*We need pens, paper and files. / We need, pens paper and files.]]
+## Exercise 3: Find And Fix
+Each sentence has one or two mistakes. Write it correctly.
+1. dear mr khan, [[write: Dear Mr. Khan,]]
+2. Our office will be closed on friday and saturday. [[write: Our office will be closed on Friday and Saturday.]]
+3. Unfortunately we cannot deliver the order today. [[Unfortunately, we cannot deliver the order today.]]
+4. When you receive the invoice please pay within seven days. [[When you receive the invoice, please pay within seven days.]]
+5. Please bring your laptop charger notebook and passport. [[Please bring your laptop charger, notebook and passport.|Please bring your laptop charger, notebook, and passport.]]
+6. Thank you for your email Bilal. [[Thank you for your email, Bilal.]]
+7. Our director Mrs. Hina Shah will join the meeting. [[Our director, Mrs. Hina Shah, will join the meeting.|Our director, Mrs Hina Shah, will join the meeting.]]
+8. The meeting is in karachi in march. [[write: The meeting is in Karachi in March.]]
+
+# Pronunciation: Commas Help Your Voice = 🎤 Speak-it-right drill
+
+# Case Study: The Intern's Email
+An intern, Rohail, wrote to your biggest client: "hello mr anwar, we recieved your complain However we are busy. thanks". The client has forwarded it to you and wrote, "Is this your style now?"
+1. How many mistakes can you find?
+2. What do you write to the client?
+3. How do you talk to Rohail?
+[[write: To the client I write, "Dear Mr. Anwar, I am sorry about this email. We take your complaint seriously, and I will call you today at three." With Rohail I sit down alone. I say, "You answered quickly, and that is good. Let's read it aloud together and find what we can do better."]]
+
+# Writing: Correct And Polite
+Write a short email to Mr. Bilal: the order arrived on Tuesday; two boxes of pens, one box of files and a lamp are missing; ask for a new delivery by Friday. Write 50 to 70 words.
+[[write: Dear Mr. Bilal, Thank you for your delivery, which arrived on Tuesday. Unfortunately, some items are missing. We did not receive two boxes of pens, one box of files and a lamp. If they are in stock, could you please send them by Friday? However, if you need more time, please let me know. Thank you for your help. Kind regards, Hiba Salman]]
+**Check your writing:** days and names with capitals / commas in the list / Unfortunately, / Kind regards,
+
+# Professional Tip
+Read important emails aloud before you send them. Where you take a breath, there is often a comma or a full stop.
+
+=roleplay
+You start an email.
+* Dear Mr. Khan, = Capital D, capital name and a comma.
+- dear mr khan = It looks careless.
+- DEAR MR KHAN! = It looks like shouting.
+
+You must say no to an offer.
+* Unfortunately, we cannot accept the offer. = A polite word and a comma.
+- Unfortunately we, cannot accept. = The comma is in the wrong place.
+- we cannot. = Too short, and no capital letter.
+
+You end the email.
+* Kind regards, Sara = Only the first word has a capital letter.
+- Kind Regards Sara = A small mistake that many people make.
+- bye = Too informal.
+
+A colleague says: "Commas are not important."
+* "Let's eat, Ali" and "Let's eat Ali" are very different! = A funny and good example.
+- You are not important. = Unkind.
+- Yes, who needs them. = Your clients do.
+
+=order
+Put the email in order.
+Dear Ms. Farah,
+Thank you for your email.
+We received your order on Monday.
+However, we cannot deliver it before Friday.
+If you need it earlier, please call me.
+Kind regards, Omar Siddiqui
+
+Make the sentence.
+If you need
+more information,
+please
+call me
+on
+Monday.
+
+Make the sentence.
+Mr. Raza,
+who is
+our supplier,
+called
+today.
+
+=mistake
+*Thank you Ahmed* for your help. = Thank you, Ahmed, | A comma before and after the name.
+*However we* cannot accept the offer. = However, we | A comma after "However".
+If you need *help please* call me. = help, please | A comma after the "if" part.
+We need *pens paper* and files. = pens, paper | Commas between the things in a list.
+The new *system, is* ready. = system is | No comma between a subject and its verb.
+We have *recieved* your order. = received | Spelling: e before i after c.
+
+=race
+vocab
+
+=sort
+groups: Capital Letter | Small Letter
+Capital Letter: (m)onday
+Capital Letter: (l)ahore
+Capital Letter: (m)arch
+Capital Letter: (p)akistan
+Small Letter: our (m)anager
+Small Letter: the (o)ffice
+Small Letter: a (r)eport
+Small Letter: next (w)eek
+
+=gaps Fill The Email
+Dear Ms. Farah,
+Thank you for your [[email]]. We received your order on [[Monday]].
+[[However]], we cannot deliver it before Friday. [[If]] you need it earlier, please [[call]] me.
+Kind [[regards]], Omar Siddiqui
+extra: Because, manager, comma
+
+@id 664
+@can
+I can remind someone politely by email.
+I can ask for an update or an approval.
+I can use "get back to", "look into" and "keep in the loop".
+I can write a follow-up email.
+
+# Lead In
+You sent an important email five days ago. There is no answer. The deadline is tomorrow.
+1. Do you write again, call or wait?
+2. What could be the reason for the silence?
+3. How do you feel when somebody reminds you?
+
+# Vocabulary And Collocations = 🗺️ Word map
+# More Collocations = 🔗 Collocations
+# Useful Phrases = 💬 Three useful phrases
+
+# Listening: No Reply Yet
+> Anum: Did Mr. Anwar reply to your email about the budget?
+> Mehwish: Not yet. I sent it on Monday, and I need his approval by noon tomorrow.
+> Anum: Maybe it's in his spam folder. Why don't you send a friendly reminder?
+> Mehwish: I don't want to sound pushy.
+> Anum: Then make it easy for him. Write the question in one line, and attach the file again.
+> Mehwish: Like this: "Could you please confirm the budget by noon tomorrow? A short yes is enough."
+> Anum: Perfect! He can reply from his phone.
+> Mehwish: Oh, look. He just did. It says, "Yes. Thank you for the reminder!"
+
+1. When did Mehwish send the first email? [[*On Monday / Yesterday / Today]]
+2. What does she need? [[*An approval / A new file / A phone number]]
+3. How does she make it easy? [[*A short question and the file again / Ten questions / A long story]]
+4. How does Mr. Anwar feel about the reminder? [[*He is thankful / He is angry / He doesn't say]]
+
+# Reading: The Friday Bird
+In a law office in Peshawar everybody knows the Friday Bird. It is a short email, and it comes every Friday at three.
+Zarmina, who has worked there for eleven years, had a problem that you may know. She sent requests, and people forgot them. She hated to write, "I still have not received ...". It made her feel like a police officer.
+So one Friday she wrote one message to all: "The Friday Bird is flying. Who still has something for me?" Under it was a list with five names and five things. There was no angry word. At the end she wrote, "Those who are not on the list may go home and drink tea."
+On that first day four people replied in twenty minutes. Nobody wanted to be on the list. After a few months people sent their papers on Thursday, only to see their name disappear.
+Last spring Zarmina was ill, and the Bird did not fly. On Monday her colleagues sent her flowers. The card said: "We have attached everything. Please come back."
+1. When does the Friday Bird come? [[*At three on Friday / Every morning / On Monday]]
+2. What is in the email? [[*A list of names and things / Angry words / A photo of a bird]]
+3. Why did people send papers on Thursday? [[*They didn't want to be on the list / They were on holiday / It was cheaper]]
+4. What did the colleagues do when she was ill? [[*They sent flowers / They were happy / They forgot her]]
+
+# Grammar In Context: Yet, Already, Still
+We have**n't** received your reply **yet**. · I have **already** sent the file. · We are **still** waiting.
+1. I haven't received your reply [[*yet / already / still]].
+2. We are [[*still / yet / already]] waiting for your approval.
+3. She has [[*already / yet / still]] confirmed the date.
+4. Have you finished the report [[yet]]?
+
+# Practice
+## Exercise 1: Gap Fill Paragraph
+Use the words: reminder, deadline, attached, urgent, reply, confirm, update, get back.
+auto: Gap-fill paragraph
+## Exercise 2: Which phrasal verb?
+1. "I will check the problem." = I will [[*look into / look at up / look after]] the problem.
+2. "I will answer you tomorrow." = I will [[*get back to / get up to / get into]] you tomorrow.
+3. "Please keep me informed." = Please keep me in the [[*loop / look / hook]].
+## Exercise 3: Friendly or pushy?
+1. "Just a friendly reminder about the report." [[*friendly / pushy]]
+2. "I am STILL waiting!" [[*pushy / friendly]]
+3. "A short yes is enough." [[*friendly / pushy]]
+
+# Speaking Task: Use Five New Words = 🎤 Use five new words
+
+# Case Study: Three Emails And Silence
+You need photos from a designer for a brochure. You wrote on Monday, Wednesday and Friday. Nothing. The printer starts on Tuesday. Her phone is off.
+1. Who else can you contact?
+2. What is your plan B?
+3. What do you write in your last email?
+[[write: I contact her colleague or her agency. My plan B is to use the photos from last year. In my last email I write, "Dear Saba, I hope that everything is all right. The printer starts on Tuesday at 9. If we don't receive the photos by Monday at 5, we will use last year's. Please keep me in the loop."]]
+
+# Writing: A Follow Up Email
+Mr. Haider has not replied to your request for an interview room. You need it on 12 May. Write 60 to 80 words. Use at least six words from the lesson.
+[[write: Dear Mr. Haider, I am writing to follow up on my email of 2 May. This is just a friendly reminder about our request for an interview room. We have not received your response yet. Could you please confirm by Thursday if Room 5 is free on 12 May? I have attached the plan for the day again. If you need more details, I will be happy to get back to you promptly. Thank you in advance. Kind regards, Anum Farooq]]
+**Check your writing:** follow up on / yet / a clear date / attached / thank you.
+
+# Professional Tip
+Change the subject line of a reminder. "Room for 12 May: yes or no by Thursday?" works better than a third "Re: Re: Request".
+
+=roleplay
+Somebody has not replied for five days.
+* Just a friendly reminder about the report. Is there anything you need from me? = Kind, and you offer help.
+- Why don't you reply?! = Now nobody wants to answer.
+- (You send the same email ten times.) = Much too pushy.
+
+A client reports a problem. You don't know the answer.
+* I'll look into it and get back to you by tomorrow. = An action and a time.
+- I don't know. = The client is alone with the problem.
+- Wait. = For how long?
+
+Your manager wants to know everything about a project.
+* I'll keep you in the loop. = The perfect office phrase.
+- I'll keep you in the soup. = Funny, but wrong!
+- You will see. = This makes the manager nervous.
+
+You want a quick answer from a busy person.
+* A short yes is enough. = You make it easy.
+- Please write two pages. = It will take weeks.
+- Answer now. = Too hard.
+
+=order
+Put the follow-up email in order.
+Dear Mr. Anwar,
+I am writing to follow up on my email of 2 May.
+I have not received your reply yet.
+Could you please confirm the date by Friday?
+I have attached the file again.
+Thank you for your help.
+
+Make the sentence.
+I will
+look into
+the delay
+and
+get back
+to you.
+
+Make the sentence.
+Please
+keep me
+in the loop
+about
+the
+order.
+
+=mistake
+I will get back *with* you tomorrow. = to | "Get back to someone".
+We have not received your reply *already*. = yet | "Not ... yet".
+I am writing to *remember* you about the invoice. = remind | "Remind someone".
+Please reply *prompt*. = promptly | Adverb after the verb.
+I have *attach* the report. = attached | "Have" + third form.
+We need the manager's *approve*. = approval | "Approval" is the noun.
+
+=race
+auto
+
+=sort
+groups: Friendly Reminder | Pushy Reminder
+Friendly Reminder: I hope that everything is all right.
+Friendly Reminder: Could you please confirm by Friday?
+Friendly Reminder: Is there anything you need from me?
+Friendly Reminder: A short yes is enough.
+Pushy Reminder: This is my third email!!!
+Pushy Reminder: You never answer.
+Pushy Reminder: I will tell your boss.
+Pushy Reminder: Reply NOW.
+
+=gaps Fill The Reminder
+Dear Mr. Anwar,
+This is just a friendly [[reminder]] about the sales report. The [[deadline]] is this Friday, and I have not received your reply [[yet]].
+I have [[attached]] the report again. Could you please [[confirm]] that you can finish it on time?
+Please keep me in the [[loop]]. Kind regards, Mehwish
+extra: already, soup, attach
+
+@id 676
+@can
+I can open a presentation with a clear plan.
+I can move from one point to the next.
+I can stay calm when a question is difficult.
+I can close a talk with "To sum up".
+
+# Lead In
+In ten minutes you will speak in front of thirty people. Your hands are cold.
+1. What do you do in these ten minutes?
+2. What is worse for you: the first minute or the questions?
+3. Who is the best speaker that you know?
+
+# Reading: Usman And The Monday Presentation = 📖 Story: Usman and the Monday Presentation
+Choose the right answer.
+1. What is Usman's job? [[*Sales executive / Teacher / Software engineer]]
+2. Who listened to him on Sunday? [[*His sister / His manager / A client]]
+3. What was the difficult question about? [[*The price / His age / The weather]]
+4. What did the clients say? [[*Very clear and very professional / Too long / Too fast]]
+
+# Vocabulary And Collocations = 📚 New words
+Useful collocations: **give** a presentation, **feel** nervous, **take** a deep breath, **answer** a question, **make** a good impression.
+
+# Comprehension Questions = ❓ Comprehension questions
+# Useful Phrases = 💡 Language focus: presentation phrases
+
+# Pronunciation: Slow Down With Pauses
+"Good MORning, everyone. | THANK you for COMing. | ToDAY | I will talk about THREE things." At each line, breathe.
+1. When you are nervous, speak [[*slower / faster]] than usual.
+
+# Listening: The Next Speaker
+> Rimsha: Usman, I have my first presentation on Thursday. I'm terrified!
+> Usman: I know the feeling. What are you afraid of?
+> Rimsha: That I forget everything.
+> Usman: Don't learn every word. Learn your first two sentences, and write only three words for each slide.
+> Rimsha: And if somebody asks something that I don't know?
+> Usman: Then say, "That's a good question. Let me check and get back to you."
+> Rimsha: Is that allowed?
+> Usman: Of course! I've said it many times. Come at five today. You speak, and I'm the difficult client.
+
+1. When is Rimsha's presentation? [[*On Thursday / Today at five / On Monday]]
+2. What should she learn by heart? [[*The first two sentences / Every word / Nothing]]
+3. What can she say to a hard question? [[*Let me check and get back to you. / No idea. / Next, please.]]
+4. What will they do at five? [[*Practise together / Meet a client / Go home]]
+
+# Grammar In Context: First, Then, Finally + Will
+To give a plan: **First, I will** explain ... **Then I will** show ... **Finally, I will** answer ...
+1. First, I [[*will explain / will to explain / explaining]] our product.
+2. [[*Then / Than / Them]] I will show you some results.
+3. [[*Finally / Final / At finally]], I will answer your questions.
+4. Let me [[*move / to move / moving]] on to the next point.
+
+# Practice
+## Exercise 1: Opening, middle or closing?
+1. "Today I will talk about three things." [[*opening / middle / closing]]
+2. "Let me move on to the next point." [[*middle / opening / closing]]
+3. "Thank you for listening. Are there any questions?" [[*closing / opening / middle]]
+## Exercise 2: Complete the talk
+1. Good morning, [[everyone]]. Thank you for coming.
+2. That is a good [[question]]. Let me check my notes.
+3. To [[sum]] up, our software saves time.
+## Exercise 3: Your first two sentences
+1. You present a new tea to a hotel. [[write: Good morning, everyone, and thank you for your time. Today I will show you in five minutes why your guests will ask for a second cup.]]
+
+# Speaking Task: Retell The Story = 🎤 Retell-the-story task
+
+# Case Study: The Broken Projector
+You are in front of twenty clients. The projector doesn't work. Your slides have photos, prices and a film. You have fifteen minutes.
+1. What is your first sentence?
+2. How can you present without slides?
+3. What do you send after the meeting?
+[[write: I smile and say, "The projector is taking a break today, so you have only me!" I put a real product on the table and tell the story of one customer. I write three numbers on the board: the price, the time and the saving. After the meeting I send the slides and the film by email on the same day.]]
+
+# Writing: The Opening Of A Talk
+Write the first 60 to 80 words of a presentation about a product or service that you know. Include a greeting, the topic, a plan with three points and a word about questions.
+[[write: Good morning, everyone, and thank you for coming. My name is Rimsha Javed, and I work for Blue Water. Today I will talk about our new water filter for offices. First, I will show you the problem with plastic bottles. Then I will explain how our filter works. Finally, I will tell you what it costs. It will take about ten minutes, and I will be happy to answer your questions at the end.]]
+**Check your writing:** First / Then / Finally / the length / questions.
+
+# Professional Tip
+Arrive fifteen minutes early and talk to two people from the audience. When you begin, you already have two friends in the room.
+
+=roleplay
+You start your presentation.
+* Good morning, everyone. Today I will talk about three things. = A greeting and a clear plan.
+- Sorry, I'm very nervous, and I'm not good at this. = Don't make yourself small.
+- OK, first slide. = Who are you? What is the topic?
+
+A client asks about the exact price. You are not sure.
+* That's a good question. Let me check my notes. = Calm and honest.
+- I don't know, next question. = It looks unprepared.
+- Maybe 50,000? Or 80,000? = Never guess a price.
+
+You go to the next slide.
+* Let me move on to the next point. = A clear signal.
+- Next, next, next. = Too fast.
+- Let me to move on. = No "to" after "let me".
+
+You finish your talk.
+* To sum up, our software saves time. Thank you for listening. = The main message and thanks.
+- That's it. = The last words are weak.
+- I forgot something, but never mind. = Now everybody thinks about it.
+
+=order
+Put the presentation in order.
+Good morning, everyone. Thank you for coming.
+Today I will talk about three things.
+First, I will explain our product.
+Let me move on to the next point.
+To sum up, our software saves time.
+Are there any questions?
+
+Make the sentence.
+Let me
+check
+my notes
+and give you
+the exact
+figure.
+
+Make the sentence.
+Today
+I will
+talk about
+our new
+product.
+
+=mistake
+Let me *to* move on to the next point. = (no "to") | "Let me" + verb.
+Today I will *discuss about* our product. = discuss | "Discuss" has no "about".
+First, I will *explain you* the plan. = explain | "Explain something to someone".
+Thank you for *listen*. = listening | "Thank you for" + -ing.
+Usman was afraid of *speak* in public. = speaking | "Afraid of" + -ing.
+*In* sum up, it saves time. = To | "To sum up".
+
+=race
+auto
+
+=sort
+groups: Looks Confident | Looks Nervous
+Looks Confident: a smile at the start
+Looks Confident: a slow, clear voice
+Looks Confident: eye contact
+Looks Confident: a short pause
+Looks Nervous: reading every word
+Looks Nervous: speaking very fast
+Looks Nervous: looking at the floor
+Looks Nervous: saying sorry ten times
+
+=gaps Fill The Opening
+Good morning, [[everyone]]. Thank you for [[coming]]. Today I will talk [[about]] three things.
+[[First]], I will explain our product. Then I will show you some [[results]]. Finally, I will answer your [[questions]].
+extra: listen, floor, final
+
+@id 685
+@can
+I can plan a talk with five slides.
+I can write short slide titles.
+I can ask my manager for feedback by email.
+I can give feedback in a friendly way.
+
+# Lead In
+A colleague shows you a slide with 180 words in small letters and asks, "Do you like it?"
+1. What do you say?
+2. How many words should be on a slide?
+3. Who do you ask for feedback before a talk?
+
+# Your Task = 🧩 The task
+# Step By Step Guide = 📋 Step-by-step guide
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| outline | a short plan of the main points | write an outline
+| slide | one page of a presentation | show a slide
+| feedback | an opinion that helps you to improve | ask for feedback
+| benefit | something good that a product gives you | explain the benefits
+| logical order | an order that makes sense | put it in a logical order
+| review | read and check | review an outline
+| audience | the people who listen to a talk | a large audience
+| next steps | what will happen after the meeting | agree on the next steps
+
+# Useful Phrases = 📚 Useful language
+# Model Outline And Email = 📝 Model answer
+
+# Listening: Mr. Raza's Feedback
+> Mr. Raza: Sara, I've read your outline. It's short and clear. Well done!
+> Sara: Thank you. Is there anything I should change?
+> Mr. Raza: One thing. The sales team doesn't care about the material. They want to know what to tell the customers.
+> Sara: So I should put the benefits before the product?
+> Mr. Raza: Exactly. Start with the customer. And bring a real bottle!
+> Sara: I could drop it on the floor to show how strong it is.
+> Mr. Raza: Ha! Please test that at home first.
+> Sara: Good idea. I'll send you the new outline by Thursday noon.
+
+1. What does Mr. Raza like? [[*It is short and clear / The colours / The long text]]
+2. What should come earlier? [[*The benefits / The training dates / The price]]
+3. What should she bring? [[*A real bottle / A customer / A film]]
+4. What must she do at home? [[*Test the drop / Sleep / Write 180 words]]
+
+# Reading: The Napkin Speech
+Ten minutes before his talk, Engineer Salman's laptop died. On it were 64 slides about a new bridge. In the first row sat the mayor of the city and forty engineers.
+He ran to the hotel restaurant and took a paper napkin. He wrote five lines on it. Problem: two villages, one river. Children: cross by boat, 90 minutes. Bridge: 200 metres. Money: two years. Ask: say yes today.
+Then he went on the stage with a napkin in his hand. He told them about a girl called Mina, who left home at five in the morning to be at school at half past seven. He drew the bridge in the air with his arms. He spoke for nine minutes.
+The mayor said, "In twenty years I have never understood a bridge so quickly."
+Of course his laptop works again today. But before each talk Salman takes a napkin first. "If it doesn't fit on the napkin," he says, "I don't know yet what I want to say."
+1. What went wrong? [[*His laptop died / He was late / The mayor was angry]]
+2. How many lines did he write? [[*Five / 64 / Nine]]
+3. Who was Mina? [[*A girl who crosses the river to school / His daughter / The mayor]]
+4. Why does he still use a napkin? [[*To find his main points / He has no laptop / For his food]]
+
+# Grammar In Context: By And Until
+**by** Wednesday = not later than Wednesday (one action). **until** Wednesday = all the time up to Wednesday.
+1. Could you please send your feedback [[*by / until / since]] Wednesday?
+2. I will be in the office [[*until / by / to]] six o'clock.
+3. The outline must be ready [[by]] Friday.
+4. We can wait [[*until / by / in]] Monday, but not longer.
+
+# Practice
+## Exercise 1: The best slide title
+1. [[*Why we need a new bottle / In this slide I will now explain the reasons why it might be good to have a new bottle]]
+2. [[*Three benefits / Benefits and also other things that I like]]
+3. [[*Next steps / The end, thank you, bye, any questions?]]
+## Exercise 2: Which slide is it?
+1. "It keeps water cold for 12 hours." [[*benefits / next steps / welcome]]
+2. "Training starts on 5 May." [[*next steps / benefits / problem]]
+3. "Our old bottle is heavy." [[*problem / benefits / next steps]]
+## Exercise 3: Friendly feedback
+1. A colleague's slide has far too many words. [[write: I like your idea and the photo. I think that the slide could be stronger with fewer words. What about three short points?]]
+
+# Case Study: Feedback From Two Sides
+You send your outline to two people. Mr. Raza writes, "Too short. Please add more numbers." Ms. Lubna writes, "Too many numbers. Tell a story!" Your talk is tomorrow.
+1. Whose advice do you follow?
+2. Can you use both?
+3. What do you write to them?
+[[write: I can use both: one story at the start and one strong number on each slide. The other numbers go on a paper that I give out at the end. I write to both, "Thank you for your helpful feedback. I will start with a customer's story, and all the details are on a handout."]]
+
+# Writing: Your Turn = ✍️ Your turn
+[[write: Outline: 1. Welcome: our new lunch box. 2. The problem: cold food at work. 3. Meet WarmBox. 4. Three benefits. 5. Next steps. Email: Subject: Outline for Tuesday: feedback please. Dear Ms. Lubna, I hope you are well. I am writing to share the outline for my talk about our new lunch box on Tuesday at 10 a.m. It has five slides and will take eight minutes. Could you please review it and share your feedback by Monday noon? I would really appreciate your help. Kind regards, Fahad Aziz]]
+
+# Professional Tip
+Ask a clear question when you want feedback: "Is slide 3 easy to understand?" You will get a better answer than with "Do you like it?"
+
+=roleplay
+You ask your manager for feedback.
+* Could you please review it and share your feedback by Wednesday? = Polite, with a clear date.
+- Tell me it's good. = This is not a question for feedback.
+- Read this. = It sounds like an order.
+
+A colleague's slide is too full.
+* I like the photo. Maybe three short points would be easier to read. = Something good first, then an idea.
+- It's terrible. = This hurts and doesn't help.
+- It's perfect. = Not honest, so it doesn't help.
+
+Your manager wants a big change one day before the talk.
+* Thank you. I'll change the first slide and send you the new version by six. = Positive and exact.
+- Too late! = You asked for the feedback.
+- OK ... = Will you do it or not?
+
+You choose a title for slide 2.
+* The problem: our bottle is too heavy = Short, with a message.
+- Slide 2 = This says nothing.
+- Some information about several things = Not clear.
+
+=order
+Put the five slides in order.
+Welcome: topic and goal
+The problem: a heavy bottle
+Meet the new bottle
+Three benefits for customers
+Next steps: training and sales plan
+
+Make the request.
+Could you
+please
+share
+your feedback
+by
+Wednesday?
+
+Make the sentence.
+I have
+attached
+the outline
+for
+my
+presentation.
+
+=mistake
+Could you please review it *until* Wednesday? = by | "By" = not later than.
+I would really *appreciate for* your help. = appreciate | "Appreciate something".
+I have *attach* the outline. = attached | "Have" + third form.
+Please give me *a* feedback. = some | "Feedback" has no "a".
+My talk is *in* Friday at 11. = on | "On" with days.
+The presentation will *takes* ten minutes. = take | "Will" + simple verb.
+
+=race
+vocab
+
+=sort
+groups: On The Slide | Only In Your Speech
+On The Slide: a short title
+On The Slide: one strong number
+On The Slide: a clear photo
+On The Slide: three short points
+Only In Your Speech: a long story
+Only In Your Speech: every detail
+Only In Your Speech: a joke for the audience
+Only In Your Speech: full sentences
+
+=gaps Fill The Email
+Dear Mr. Raza,
+I am writing to share the [[outline]] for my presentation on Friday. It has five [[slides]] and will take about ten minutes.
+Could you please [[review]] it and share your [[feedback]] [[by]] Wednesday? I would really [[appreciate]] your help.
+extra: until, napkin, feedbacks

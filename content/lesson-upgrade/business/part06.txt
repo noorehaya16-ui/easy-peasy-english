@@ -1,0 +1,1300 @@
+@id 793
+@can
+I can fill in an expense claim form.
+I can describe costs in short, clear lines.
+I can write a covering email with "Please find attached".
+I can ask for approval politely.
+
+# Lead In
+You come back from a work trip. In your bag there are nine small papers, a bus ticket and a sweet.
+1. Which papers do you need for the company?
+2. What do you do if a receipt is lost?
+3. How long do you wait for your money?
+
+# Your Task = The task
+# Step By Step Guide = Step-by-step guide
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| claim | ask for money that is yours | claim travel costs
+| receipt | a paper that shows that you paid | keep the receipt
+| reimburse | pay money back to somebody | reimburse the costs
+| accommodation | a place to stay, like a hotel | book accommodation
+| total | the full amount | add up the total
+| purpose | the reason for something | the purpose of the trip
+| department | one part of a company | the sales department
+| approve | say yes officially | approve a claim
+
+# Useful Phrases = Useful phrases
+# Model Form And Email = Model answer
+
+# Listening: One Paper Is Missing
+> Mr. Raza: Sana, I have your expense claim here. There's one small problem.
+> Sana: Oh. Is the total wrong?
+> Mr. Raza: No, the total is fine. But I can't find the receipt for the taxi.
+> Sana: I'm sure that I attached it. Wait, it's here, in my coat! I'm sorry.
+> Mr. Raza: No problem. Could you scan it and send it today?
+> Sana: Of course. When will I get the money?
+> Mr. Raza: Finance pays on the 25th. If I approve it today, you'll have it this month.
+> Sana: Great. You'll have the scan in five minutes.
+
+1. What is missing? [[*The taxi receipt / The hotel bill / The total]]
+2. Where was it? [[*In Sana's coat / In the taxi / On the desk]]
+3. When does the finance team pay? [[*On the 25th / Today / In five minutes]]
+4. What will Sana send? [[*A scan / Her coat / A new claim]]
+
+# Reading: The Biscuit For Forty Rupees
+Mr. Naqvi has checked expense claims for twenty-two years, and he can read people in them. "The one who writes 'food, 3,000' has something to hide," he says. "The one who writes 'two teas, one samosa, 180' is a good man."
+Once a young engineer called Zohaib handed in a claim for a trip to Gilgit. It was perfect: bus, hotel, two lunches. At the bottom he had added a line: "Biscuit, 40 rupees, NOT for the company. I was hungry at night. Please take it away from the total."
+Mr. Naqvi read it three times. In twenty-two years nobody had ever written what the company should not pay. He showed the paper to the director.
+Two months later the company needed a person to look after the money for a big dam. There were many people with more experience. The director opened his drawer and took out the claim with the biscuit.
+Zohaib is a senior manager now. When new employees ask him how he did it, he gives them a biscuit. "Forty rupees," he says. "It was the best investment of my life."
+1. What does Mr. Naqvi do? [[*He checks expense claims / He builds dams / He sells biscuits]]
+2. What was special about Zohaib's claim? [[*He wrote what the company should not pay / It was very high / It was late]]
+3. What did the director look for? [[*An honest person / A hungry person / An old engineer]]
+4. What does Zohaib call his "best investment"? [[*The biscuit / The hotel / The dam]]
+
+# Grammar In Context: Would Be Grateful If
+**I would be grateful if you could** + verb. In a claim, use short forms without "I": Taxi to client office. Lunch with client.
+1. I would be grateful if you [[*could approve / can approved / approving]] it this week.
+2. Please find [[*attached / attach / attaching]] my expense claim.
+3. The total [[*is / are / be]] PKR 18,600.
+4. All receipts [[are]] attached.
+
+# Practice
+## Exercise 1: Can you claim it?
+1. A taxi to the client's office [[*yes / no]]
+2. A new shirt for yourself [[*no / yes]]
+3. The hotel for a business trip [[*yes / no]]
+4. A toy for your son [[*no / yes]]
+## Exercise 2: Check the total
+1. Train 1,200 + train 1,200 + tea 600 + taxi 800 = [[3,800|3800]]
+2. Bus 2,400 + hotel 9,500 = [[11,900|11900]]
+## Exercise 3: Write the line for the form
+1. You ate lunch with a client on 5 May. It cost 2,100 rupees. [[write: 5 May | Lunch with client | 2,100 | Receipt: Yes]]
+
+# Case Study: The Lost Receipt
+You stayed in a hotel for 9,000 rupees. You paid in cash, and the receipt is gone. Your company says, "No receipt, no money." A colleague says, "Just write another one yourself."
+1. What do you think about your colleague's idea?
+2. Who can you call?
+3. What do you write to your manager?
+[[write: A receipt that I write myself is dishonest, so I would never do it. I call the hotel and ask for a copy. To my manager I write, "I have lost the receipt for the hotel. The hotel will send me a copy by Monday. I would be grateful if you could accept my claim until then."]]
+
+# Writing: Your Turn = Practice: your turn
+[[write: Subject: Expense claim for Hyderabad training day. Dear Ms. Fatima, Please find attached my expense claim for the training day in Hyderabad. The purpose of the trip was a computer training for our team. I paid for two train tickets, a taxi, and tea and snacks. The total is PKR 3,800, and all receipts are attached. I would be grateful if you could approve it this week. Kind regards, Adnan Shah]]
+
+# Professional Tip
+Take a photo of each receipt on the same day. The ink on many receipts disappears after a few months, but your photo stays.
+
+=roleplay
+You send your claim to your manager.
+* Please find attached my expense claim. The total is PKR 18,600. = Polite and complete.
+- Here are my papers. Pay me. = This is an order.
+- Money for Islamabad? = Not clear.
+
+Your manager asks: "What is this 3,200?"
+* It was lunch with the client on 12 March. = What, who and when.
+- Food. = Too short. For whom?
+- I don't remember. = Write it down on the same day!
+
+You can't find a receipt.
+* I've lost it, but the hotel will send me a copy. = Honest, with a solution.
+- I'll write one myself. = Never do this.
+- Just believe me. = The rules are the same for all.
+
+You need the money this month.
+* I would be grateful if you could approve it this week. = Very polite and clear.
+- Quick, quick! = Not polite.
+- You must approve it. = You can ask, not order.
+
+=order
+Put the steps in order.
+Collect all receipts.
+Write each cost on its own line.
+Add up the total.
+Attach the receipts.
+Send the claim to your manager.
+
+Make the sentence.
+Please
+find attached
+my expense claim
+for
+the client visit.
+
+Make the sentence.
+I would be
+grateful
+if you could
+approve it
+this
+week.
+
+=mistake
+Please *find attach* my claim. = find attached | "Please find attached".
+All receipts *is* attached. = are | "Receipts" is plural.
+I would be *great* if you could approve it. = grateful | "Grateful" = thankful.
+I travelled *with* bus. = by | "By bus, by taxi, by train".
+The purpose *from* the trip was a meeting. = of | "The purpose of".
+I paid 1,100 rupees *by* the taxi. = for | "Pay for something".
+
+=race
+vocab
+
+=sort
+groups: The Company Pays | You Pay
+The Company Pays: a taxi to the client
+The Company Pays: a hotel for a business trip
+The Company Pays: lunch with a client
+The Company Pays: a train ticket to a training day
+You Pay: a gift for your mother
+You Pay: a cinema ticket
+You Pay: new shoes
+You Pay: your phone game
+
+=gaps Fill The Email
+Dear Mr. Raza,
+Please find [[attached]] my expense [[claim]] for the trip to Islamabad. The [[purpose]] of the trip was a client meeting.
+The [[total]] is PKR 18,600, and all [[receipts]] are attached. I would be grateful if you could [[approve]] it this week.
+extra: biscuit, approval, attach
+
+@id 805
+@replaced Practice: polite disagreement
+@can
+I can say if I prefer plain or formal English at work.
+I can change a fancy sentence into plain English.
+I can partly agree with "I agree up to a point".
+I can disagree politely and give a reason.
+
+# Lead In
+You get an email: "We hereby endeavour to ascertain your availability." You read it three times.
+1. What does the writer want?
+2. How would you say it?
+3. Why do people write like this?
+
+# Debate Question = Discussion question
+# Points For And Against = For and against
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| plain English | simple, clear English | write in plain English
+| casual | relaxed, not formal | a casual style
+| respectful | showing respect | a respectful tone
+| confusion | when people don't understand | cause confusion
+| ascertain | fancy word for "find out" | ascertain the facts
+| commence | fancy word for "start" | commence the work
+| assist | formal word for "help" | assist a customer
+| jargon | special words of one job | avoid jargon
+
+# Useful Phrases = Useful phrases for agreeing, disagreeing and giving reasons
+
+# Listening: The Letter From The Bank
+> Grandfather: Areeba, please read me this letter. My glasses are fine, but I don't understand it.
+> Areeba: "We wish to apprise you that your card shall cease to function."
+> Grandfather: Is somebody dead?
+> Areeba: No, Dada! It means, "Your card will stop working."
+> Grandfather: When?
+> Areeba: It says, "upon conclusion of the current month." On the 30th.
+> Grandfather: Why don't they write that?
+> Areeba: I work there. I'll ask them on Monday, and I'll bring your letter with me.
+
+1. What will stop working? [[*His card / His glasses / His phone]]
+2. When? [[*On the 30th / On Monday / Today]]
+3. What did Grandfather think first? [[*Somebody died / He won money / The bank closed]]
+4. Where does Areeba work? [[*At the bank / At the post office / At a school]]
+
+# Reading: The Doctor's Two Languages
+Dr. Rehana has a sign on her desk. Patients can't see it, because it faces her. It says: "Would your mother understand?"
+As a young doctor in Quetta, she was proud of her long words. One day she told a farmer, "You must abstain from physical exertion for three weeks." He nodded with great respect. Two days later he was back, white as paper. He had carried forty bags of apples.
+"I told you!" she said. "Yes, Doctor," he answered. "You told me something very beautiful. I didn't know what it was."
+That night she could not sleep. Her words had been correct, and they had nearly killed a man.
+Now she says, "Don't work and don't lift anything for three weeks. What will you do tomorrow?" And the patient must answer in his own words. If he can't, she tries again.
+With other doctors she still uses the long words. "They are like a surgeon's knife," she says. "Very useful, but you don't give it to everyone."
+1. What does the sign on her desk say? [[*Would your mother understand? / Please wait / Dr. Rehana]]
+2. Why did the farmer work? [[*He didn't understand her / He was strong / He was angry]]
+3. How does she check now? [[*The patient repeats it in his own words / She writes a letter / She asks his mother]]
+4. When does she still use long words? [[*With other doctors / With farmers / Never]]
+
+# Grammar In Context: Active And Direct
+Plain English uses active verbs: The form **must be completed by you** → **Please complete** the form. We **will send** it.
+1. Plain for "It is requested that you call us" is [[*Please call us / You are requested the call / Calling is requested]].
+2. Plain for "We shall revert to you" is [[*We will reply to you / We will turn back / We revert]].
+3. Plain for "The meeting will commence at ten" is [[*The meeting will start at ten / The meeting will finish at ten / The meeting is ten]].
+4. Plain for "to assist" is "to [[help]]".
+
+# Practice
+## Exercise 1: Plain or fancy?
+1. "We would like to know if you can come." [[*plain / fancy]]
+2. "Kindly intimate us at the earliest." [[*fancy / plain]]
+3. "Please call me by Friday." [[*plain / fancy]]
+## Exercise 2: Polite Disagreement
+Make each sentence more polite.
+1. You are wrong. Formal words are better. [[write: I see it differently. I think formal words are better in some situations.]]
+2. That is a silly idea. [[write: I am not sure that is the best idea.]]
+3. No, I do not agree. [[write: I agree up to a point, but I have a different view.]]
+4. Plain English is rubbish. [[write: With respect, I think plain English can be very useful.]]
+5. Your example is bad. [[write: I see what you mean, but I think a better example would be a bank letter.]]
+
+# One Minute Speech Plan = Speaking task: 1-minute speech plan
+
+# Case Study: The Letter To 5,000 Customers
+Your water company must tell 5,000 families that the water will be off on Thursday from 9 to 2. The director's text is: "Consumers are hereby notified of a temporary cessation of supply."
+1. What will happen if people don't understand it?
+2. Write it in plain English.
+3. How do you convince the director?
+[[write: People will have no water for their children and will call us all day. My text: "There will be no water on Thursday, 9 a.m. to 2 p.m. Please fill some bottles on Wednesday." I would tell the director, "Clear words show respect too, and we will get fewer calls."]]
+
+# Writing: Your Opinion
+Is plain English better than fancy business words? Write 80 to 100 words with two reasons, one example and the other side.
+[[write: My opinion is that plain English is better for most work. The reason is that everybody understands it quickly. For example, my grandfather thought that a bank letter was about a death, but it was only about his card. Another reason is time, because short emails are easier to write and to read. Some people think that formal words show more respect. I agree up to a point, because in law we need special words. But in conclusion, the best respect for a customer is a sentence that he understands.]]
+**Check your writing:** my opinion / two reasons / For example / up to a point.
+
+# Professional Tip
+Read your sentence aloud. If you would never say it to a customer at the door, don't write it in an email.
+
+=roleplay
+You invite a client to a meeting.
+* We would like to know if you can come on Friday. = Plain, polite and clear.
+- We would like to ascertain your attendance. = Fancy, and not clear to all.
+- Come Friday. = Too short to be polite.
+
+A colleague says: "Formal words show respect."
+* I agree up to a point, but clear words show respect too. = You agree a little and add an idea.
+- That's silly. = Not polite.
+- According to me no. = Say "I'm not sure I agree".
+
+A customer doesn't understand your letter.
+* I'm sorry. In simple words: your card will stop working on the 30th. = Helpful and clear.
+- Please read it again. = The same words don't help.
+- It's perfect English! = Perfect for whom?
+
+You write to a lawyer about a contract.
+* I use the exact legal words and explain them to my team. = The right words for the right reader.
+- I write "the money thing". = Too casual for a contract.
+- I use fancy words everywhere. = Your team needs plain English.
+
+=order
+Put the speech in order.
+My opinion is that plain English is better.
+The reason is that everybody understands it.
+For example, a bank letter confused my grandfather.
+Some people think that formal words show respect.
+In conclusion, clear words help everyone.
+
+Make the sentence.
+I agree
+up to
+a point,
+but
+I see it
+differently.
+
+Make the sentence.
+We would
+like to know
+if
+you
+can come.
+
+=mistake
+Shorter emails are *more easy* to read. = easier | Easy, easier.
+*According to me*, plain English is better. = In my opinion | For your own opinion.
+Everyone *understand* it quickly. = understands | "Everyone" = he or she, so -s.
+There is *fewer* confusion. = less | You can't count "confusion".
+I *not agree* with you. = do not agree | "Do not" + verb.
+It *prevent* mistakes. = prevents | "It" needs -s.
+
+=race
+commence = start
+terminate = end
+assist = help
+ascertain = find out
+purchase = buy
+endeavour = try
+sufficient = enough
+prior to = before
+reside = live
+require = need
+
+=sort
+groups: Plain English | Fancy English
+Plain English: Please call us.
+Plain English: We will start at ten.
+Plain English: Thank you for your help.
+Plain English: The office is closed today.
+Fancy English: Kindly intimate the undersigned.
+Fancy English: The meeting shall commence.
+Fancy English: We acknowledge receipt thereof.
+Fancy English: Supply will cease forthwith.
+
+=gaps Fill The Letter
+Dear customer,
+There will be [[no]] water on Thursday from 9 a.m. to 2 p.m., [[because]] we must repair a pipe.
+Please [[fill]] some bottles on Wednesday evening. If you [[need]] help, please [[call]] us.
+We are [[sorry]] for the problem.
+extra: cease, hereby, thereof
+
+@id 817
+@can
+I can ask a colleague to explain a word.
+I can explain a business term in simple English.
+I can check that I understood with "So, you mean ...?"
+I can thank somebody and offer help.
+
+# Lead In
+In your first meeting everybody talks about "KPIs". You nod. You have no idea what it means.
+1. Why do we nod when we don't understand?
+2. Who can you ask, and when?
+3. Which office words were new for you?
+
+# The Situation = Situation
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| margin | the profit that you keep after costs | a low margin
+| invoice | a bill that asks for payment | send an invoice
+| KPI | a number that shows how well you work | meet a KPI
+| target | a number that you want to reach | reach a target
+| client | a person or company that buys your service | a new client
+| quarter | three months of a year | the first quarter
+| term | a word with a special meaning | a business term
+| catch | hear and understand | I didn't catch that.
+
+# Useful Phrases = Useful phrases
+
+# Model Dialogue: Hamza And Mehwish = Model dialogue
+# Listening: Check Your Understanding
+1. What happens to the margin when costs go up? [[*It goes down / It goes up / Nothing]]
+2. What is a KPI? [[*A number that shows how well you are doing / A kind of invoice / A person]]
+3. What is an invoice for? [[*To ask for payment / To say thank you / To plan a trip]]
+4. How does Mehwish feel about questions? [[*She is glad to help / She is annoyed / She has no time]]
+
+# Reading: The Jar Of Words
+On the first day of every new employee, a small company in Hyderabad gives them an empty jam jar and a pack of paper. "Every time you don't understand a word," says the boss, Mrs. Memon, "write it down and put it in."
+On Friday at four, all new people sit together with her, and she opens the jars. She takes out one paper after the other. "Cash flow. Good one! Who can explain it without using the word 'cash'?"
+The idea is not hers. It comes from a boy called Danish, who worked there six years ago. In his third week he sent 500 boxes to the wrong country. The email had said "ex works". He had not known what it meant, and he had not asked. "I was ashamed," he told her. "Everybody else seemed to know."
+Mrs. Memon walked from desk to desk that day and asked nineteen people what "ex works" means. Eleven of them did not know. They had all been nodding for years.
+Since then the fullest jar of the month wins a cake. Danish has won it four times. He is the head of exports now, and he still has a jar.
+1. What do new employees get? [[*An empty jar and paper / A dictionary / A cake]]
+2. What was Danish's mistake? [[*He sent boxes to the wrong country / He broke a jar / He came late]]
+3. How many of the nineteen people didn't know the term? [[*Eleven / Nineteen / None]]
+4. Who wins the cake? [[*The person with the most words / The person with no questions / Mrs. Memon]]
+
+# Grammar In Context: Asking About Meaning
+What **does** margin **mean**? · Could you tell me **what margin means**? (no "does" in the second one)
+1. What [[*does KPI mean / means KPI / is KPI mean]]?
+2. Could you tell me what [[*an invoice is / is an invoice / does an invoice]]?
+3. Do you know what this word [[*means / mean / does mean]]?
+4. I'm not sure [[*what it means / what means it / what does it mean]].
+
+# Practice
+## Exercise 1: Which phrase fits?
+1. You didn't hear the word. [[*Sorry, I didn't catch that. / I don't care.]]
+2. You want to check. [[*So, you mean that we earn less? / You mean nothing?]]
+3. You want to start politely. [[*Do you have a minute? / Come here.]]
+## Exercise 2: Which term is it?
+1. a bill that we send to a customer [[*invoice / margin / target]]
+2. the profit that you keep [[*margin / invoice / client]]
+3. a number that you want to reach [[*target / quarter / invoice]]
+## Exercise 3: Explain it simply
+1. deadline [[write: A deadline is the last day or time when you can finish something. For example, if the deadline is Friday, Saturday is too late.]]
+
+# Role Cards = Role cards
+# Variation Challenges = Variation challenges
+
+# Case Study: The Guess
+Your manager writes, "Please send the pro forma to the client today." You think that it is a photo of the product. Your manager is on a plane for five hours. The client is waiting.
+1. What can happen if you guess?
+2. Who else can help you?
+3. What do you write to the client?
+[[write: If I guess, the client gets the wrong thing. I ask a colleague in finance, "Do you have a minute? What does pro forma mean exactly?" Now I know that it is an invoice before the sale. To the client I write, "You will receive the pro forma invoice by three o'clock today."]]
+
+# Writing: Ask By Email
+You are new in a company. You don't understand two terms from a meeting. Write to a colleague. Write 50 to 70 words.
+[[write: Dear Mehwish, Thank you for your help on my first day. I have two small questions about this morning's meeting. What does "cash flow" mean exactly? And could you explain "Q3" again? I think it is a part of the year, but I'm not sure. If you are busy, I can come to your desk after lunch. Thank you so much! Kind regards, Hamza]]
+**Check your writing:** thank you / two clear questions / your own guess / a polite offer.
+
+# Professional Tip
+Ask in your first month. Then every question is normal. After a year the same question is ten times harder.
+
+=roleplay
+You don't know the word "margin".
+* What does margin mean exactly? = Short, polite and correct.
+- What means margin? = You need "does".
+- (You nod.) = You will still not know tomorrow.
+
+Your colleague speaks very fast.
+* Sorry, I didn't catch that. Could you explain it again? = Friendly, and you get a second chance.
+- You speak too fast. = It sounds like a complaint.
+- What what what? = Not polite.
+
+You want to check your understanding.
+* So, you mean that we earn less on each sale? = You say it in your own words.
+- OK, OK. = Did you really understand?
+- Prove it. = This sounds aggressive.
+
+A new colleague asks you about a term that you don't know.
+* I'm not sure. Let's ask the manager. = Honest, and you both learn.
+- Everybody knows that. = Now he will never ask again.
+- It's a kind of ... thing. = This is not an explanation.
+
+=order
+Put the conversation in order.
+Do you have a minute?
+Of course. What would you like to know?
+What does margin mean exactly?
+It is the profit you keep after the costs.
+So, a low margin means we earn less?
+Exactly. Ask me anytime.
+
+Make the question.
+Could you
+tell me
+what
+an invoice
+is?
+
+Make the question.
+What does
+this
+word
+mean
+exactly?
+
+=mistake
+What does this word *means*? = mean | After "does" use the simple verb.
+Could you explain this word *me*? = to me | "Explain something to someone".
+Sorry, I did not *caught* that. = catch | "Did not" + simple verb.
+Is it okay if I *will ask* you again? = ask | No "will" after "if".
+Thank you, that really *help*. = helps | "That" needs -s.
+I have a couple of *question*. = questions | "A couple of" + plural.
+
+=race
+vocab
+
+=sort
+groups: Asking | Explaining
+Asking: What does it mean exactly?
+Asking: Could you explain it again?
+Asking: Do you have a minute?
+Asking: So, you mean that ...?
+Explaining: In other words, ...
+Explaining: For example, ...
+Explaining: It is a number that shows ...
+Explaining: It is a bill that we send ...
+
+=gaps Fill The Dialogue
+Do you have a [[minute]]? I have a question about the meeting. What does margin [[mean]] exactly?
+Margin is the [[profit]] you keep after you pay the [[costs]]. If the costs go up, the margin goes [[down]].
+Thank you so much. Is it okay if I [[ask]] you again later?
+extra: means, jar, asks
+
+@id 829
+@replaced Listening questions
+@can
+I can understand numbers and dates in a sales meeting.
+I can say who does what in a team.
+I can summarise a meeting in five sentences.
+I can report a problem early.
+
+# Lead In
+Your team sold 105 units. The target was 120. It is Monday morning, and the manager walks in.
+1. How does the team feel?
+2. What should a good manager say first?
+3. Do targets help you or make you nervous?
+
+# Before You Listen: Predict = Before listening: predict
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| target | the number that you want to reach | reach the target
+| unit | one piece of a product | sell 120 units
+| supplier | a company that sells you goods | a reliable supplier
+| retailer | a shop that sells to people | small retailers
+| corporate customer | a company that buys from you | visit corporate customers
+| figures | numbers | send your figures
+| bonus | extra money for good work | get a bonus
+| progress | how far the work has come | check the progress
+
+# Listening: The Sales Meeting = Listening
+Choose True or False.
+1. Last month the team reached its target of 120 units. [[*False / True]]
+2. The delay came from a supplier in Sialkot. [[*True / False]]
+3. This month the target is 130 units. [[*True / False]]
+4. Imran's team will focus on shops and small retailers. [[*False / True]]
+5. The team will meet every Thursday at ten o'clock. [[*True / False]]
+6. Staff should wait until the end of the month before they report a problem. [[*False / True]]
+
+# Useful Phrases = Phrases to notice
+
+# Reading: The Man Who Sold Nothing In June
+At the end of June the whiteboard in the sales office said: Rabia 31, Saqib 28, Umar 26, Javed 0.
+Nobody looked at Javed. In the corridor people stopped talking when he came. He was fifty-four, and it was his first zero in nineteen years.
+The new manager, Ms. Hira, asked him to her office. Javed took his keys and his photo of the team with him. He was sure that it was the end.
+"Tell me about your June," she said. She did not look at the board. She listened.
+He had spent the whole month in Sukkur. A flood had damaged the shops of eleven customers. He had helped them to dry their goods. He had carried shelves. He had not sold anything, because nobody had money, and he had not told the office, because it was not "sales".
+Ms. Hira was silent for a moment. Then she went out, took a pen and wrote a small word next to his zero: "Yet."
+In September the eleven shops opened again. All of them ordered from Javed, and only from Javed. The board said: Rabia 33, Saqib 30, Umar 27, Javed 96. The "Yet" is still there. Nobody has wiped it away.
+1. What was Javed's number in June? [[*0 / 19 / 96]]
+2. What had he done in Sukkur? [[*He had helped customers after a flood / He had been on holiday / He had sold shelves]]
+3. What did Ms. Hira write? [[*Yet / Goodbye / Bonus]]
+4. What happened in September? [[*The eleven shops ordered from him / He left / There was another flood]]
+
+# Grammar In Context: Did Not Reach
+For last month, use the past simple: We **sold** 105 units, but we **did not reach** the target. The reason **was** the delay.
+1. Last month we [[*sold / sell / have sell]] 105 units.
+2. We did not [[*reach / reached / reaching]] our target.
+3. The main reason [[*was / is being / were]] the delay.
+4. This month the target [[*is / was / were]] 130 units.
+
+# Practice
+## Exercise 1: Who does what?
+1. Imran's team [[*corporate customers / shops and small retailers]]
+2. Sana's team [[*shops and small retailers / corporate customers]]
+## Exercise 2: Choose the verb
+1. We want to [[*reach / arrive / come]] our target.
+2. Please [[*focus on / look on / think at]] corporate customers.
+3. [[*Send / Say / Make]] me your figures by Wednesday.
+## Exercise 3: Report a problem early
+1. It is the 9th, and your supplier will be five days late. Write to your manager. [[write: Dear Ms. Hira, I want to tell you about a problem early. Our supplier will be five days late. I have already called a second supplier and will have an answer by noon.]]
+
+# Speaking Task: Summarise What You Heard = Speaking task: summarise what you heard
+
+# Case Study: The Unhappy Team
+Your team has missed the target three times. Two people work very hard, and one of them wants to leave. The director says, "Raise the target! It will wake them up."
+1. What do you think about the director's idea?
+2. What do you ask your team?
+3. What could be a better target?
+[[write: I think that a higher target will make them more tired, not more awake. I ask each person, "What stops you from selling more?" Maybe the delivery is slow or the price is too high. A better target has small steps: 28 units a week, with a short progress check every Thursday and a small bonus.]]
+
+# Writing: Minutes Of The Meeting
+Write a summary of the sales meeting for a colleague who was ill. Include last month, this month, the two teams and the Thursday meeting. Write 70 to 90 words.
+[[write: Dear Bilal, I hope you are feeling better. Here is a short summary of Monday's meeting. Last month our target was 120 units, and we sold 105. The main reason was the delay from our supplier in Sialkot. This month the target is 130 units. Imran's team will focus on corporate customers, and Sana's team on shops and small retailers. We will have a progress check every Thursday at ten. Please send your figures by Wednesday. If you see a problem, tell the manager at once. Get well soon! Tania]]
+**Check your writing:** past for last month / will for the plan / days and times.
+
+# Professional Tip
+When you miss a target, say the number yourself, before anybody asks: "We sold 105 of 120. Here is the reason, and here is my plan."
+
+=roleplay
+Your manager asks: "Did we reach the target?"
+* No, we sold 105 of 120. The main reason was the late delivery. = Honest, with a number and a reason.
+- Almost! = Give the number.
+- It was the supplier, not me! = It sounds like blame.
+
+You see a problem on the 9th.
+* I tell the manager immediately. = There is still time to help.
+- I wait until the end of the month. = Then it is too late.
+- I hope that nobody sees it. = They will.
+
+A colleague sold nothing this month.
+* How was your month? Can I help you with something? = Maybe there is a story behind the zero.
+- Zero? Ha ha! = Cruel.
+- (You look away.) = This hurts too.
+
+The manager asks for your figures.
+* I'll send them to you by Wednesday evening. = A clear promise.
+- My figures are good. = Which numbers?
+- Later. = When?
+
+=order
+Put the meeting in order.
+Good morning, everyone. Thank you for coming on time.
+Last month we sold 105 units.
+The main reason was the delay in delivery.
+This month our target is 130 units.
+Please send me your figures by Wednesday.
+If you have a problem, tell me immediately.
+
+Make the sentence.
+We did not
+reach
+our target
+because of
+the
+delay.
+
+Make the sentence.
+Your team
+will
+focus on
+corporate
+customers.
+
+=mistake
+We did not *reached* our target. = reach | "Did not" + simple verb.
+Please focus *at* new customers. = on | "Focus on".
+We *was* very close. = were | "We were".
+Send me your figures *until* Wednesday. = by | "By" = not later than.
+The team will *meets* on Thursday. = meet | "Will" + simple verb.
+We sold 105 *unit* last month. = units | Plural.
+
+=race
+vocab
+
+=sort
+groups: Last Month | This Month
+Last Month: We sold 105 units.
+Last Month: The delivery was late.
+Last Month: We did not reach the target.
+Last Month: The target was 120.
+This Month: The target is 130.
+This Month: We will meet every Thursday.
+This Month: Imran's team will visit companies.
+This Month: We are going to get a bonus.
+
+=gaps Fill The Summary
+Last month our [[target]] was 120 units, and we [[sold]] 105. The main [[reason]] was the delay from our [[supplier]].
+This month Imran's team will [[focus]] on corporate customers. Please send your [[figures]] by Wednesday.
+extra: sell, flood, reach
+
+@id 841
+@can
+I can understand EOD, ASAP, FYI and ETA in emails.
+I can ask what a short form means.
+I can use "by" with a deadline.
+I can retell Faisal's story in one minute.
+
+# Lead In
+Your manager writes: "FYI, client OOO. Pls send doc by EOD." You look at your phone. You look at the ceiling.
+1. How many words do you understand?
+2. What do you do now?
+3. Which short forms do you use with friends?
+
+# Reading: Faisal's First Day = Story
+Choose the right answer.
+1. What did Mr. Tariq want by EOD? [[*The report / A coffee / The client]]
+2. What did Faisal answer in the morning? [[*Okay, sir. / What is EOD? / No.]]
+3. How long does a question take, says Mr. Tariq? [[*Ten seconds / Ten hours / Ten minutes]]
+4. What did Faisal write down? [[*Four short forms / His address / A complaint]]
+
+# Vocabulary And Collocations = New words
+Useful collocations: **meet** a deadline, **send** an update, **ask for** help, **make** a list, **attach** a report.
+
+# Reading Questions = Reading questions
+# Useful Phrases = Language focus from the story
+
+# Pronunciation: How To Say Short Forms
+We say the letters of EOD, FYI and ETA one by one: E-O-**D**, F-Y-**I**, E-T-**A**. The last letter is the strongest. ASAP can be "A-S-A-**P**" or one word: "**AY**-sap".
+1. In F-Y-I the strongest letter is [[*I / F / Y]].
+
+# Listening: The New Girl
+> Faisal: Hi, you must be Sidra. Welcome! I'm Faisal. How is your first day?
+> Sidra: Good, thank you. Can I ask you something silly?
+> Faisal: There are no silly questions here.
+> Sidra: The email says, "Client is OOO, back on the 5th." Is "ooo" a sound?
+> Faisal: Ha! I thought the same. It means "out of office". He's on holiday.
+> Sidra: Oh! And I wanted to call an ambulance.
+> Faisal: Here, I'll send you my list "Office Words". It has forty-one short forms now.
+> Sidra: Thank you! I think it's forty-two with this one.
+
+1. What does OOO mean? [[*Out of office / Only one order / A sound]]
+2. When will the client be back? [[*On the 5th / Tomorrow / Never]]
+3. What does Faisal send to Sidra? [[*His list of short forms / A report / An ambulance]]
+4. How does Faisal react to her question? [[*Friendly / Angry / Bored]]
+
+# Grammar In Context: By And In
+**by** + a point in time: **by** Friday, **by** 5 p.m. · **in** + a length of time: **in** two hours, **in** three days.
+1. Please send the report [[*by / in / until]] five o'clock.
+2. The report will be ready [[*in / by / at]] two hours.
+3. I need your answer [[by]] Monday.
+4. It is better [[*to ask / ask / asked]] than to guess.
+
+# Practice
+## Exercise 1: What does it mean?
+1. EOD [[*end of day / early on demand / each other day]]
+2. ASAP [[*as soon as possible / as slow as possible / ask Sana about prices]]
+3. FYI [[*for your information / from your inbox / find your invoice]]
+4. ETA [[*estimated time of arrival / end the agenda / every Thursday afternoon]]
+## Exercise 2: Which short form fits?
+1. "Please call the client [[*ASAP / ETA / FYI]]. He is very upset."
+2. "[[*FYI / EOD / ETA]], the office is closed on Monday."
+3. "What is your [[*ETA / FYI / EOD]]?" "I'll be there at three."
+## Exercise 3: Write it in full
+1. "Pls send the file by EOD. FYI, the client is OOO." [[write: Please send the file by the end of the day. For your information, the client is out of the office.]]
+
+# Speaking Task: Retell The Story = Speaking task: retell the story
+
+# Case Study: ASAP, ASAP, ASAP
+On Monday morning you have four emails from four people. All of them say, "I need this ASAP." You can do only two things today.
+1. How do you find out what is really urgent?
+2. What do you write to the other two?
+[[write: I ask everybody one question: "When exactly do you need it, and what happens if it's one day later?" Two of them say Wednesday. To them I write, "Thank you. My ETA for your file is Tuesday, 4 p.m." Then I start with the client who is waiting for a delivery today.]]
+
+# Writing: A Short Reply
+Your manager writes: "Please send the sales report by EOD. FYI, the director wants an update ASAP. ETA?" Write a clear, polite reply. Write 40 to 60 words.
+[[write: Dear Mr. Tariq, Thank you for your email. I have finished the first part of the sales report, and I am checking the numbers now. My ETA for the full report is 4 p.m. today. For the director, here is a short update: sales went up slightly in May. I will call you if I have any questions. Kind regards, Faisal]]
+**Check your writing:** the ETA / the update / a polite end.
+
+# Professional Tip
+Use short forms with colleagues, never in a first email to a client. "As soon as possible" is only three words longer than ASAP, and much more polite.
+
+=roleplay
+You don't know what ETA means.
+* Excuse me, what does ETA mean? = Ten seconds, and you know it.
+- OK, sir. = Now you have a problem for the whole day.
+- I'll guess. = A wrong guess can take ten hours.
+
+Your manager writes: "Report by EOD, please."
+* Sure. You will have it by five o'clock today. = You understood and give a time.
+- Which day? = EOD means today.
+- EOD what? = Ask politely for the meaning.
+
+You write to a new client.
+* We will send you the documents as soon as possible. = Full words for a new client.
+- Docs ASAP, FYI. = Too short and not clear.
+- Wait pls. = Not professional.
+
+A new colleague asks about "OOO".
+* It means "out of office". Here is my list of short forms. = You help, like Mr. Tariq.
+- You don't know that?! = Remember your first day.
+- Search it yourself. = Not friendly.
+
+=order
+Put the story in order.
+Faisal got an email with short forms.
+He answered only, "Okay, sir."
+Mr. Tariq came to his desk.
+Faisal said that he didn't know ETA.
+Mr. Tariq explained the four short forms.
+Faisal sent the report by five o'clock.
+
+Make the sentence.
+It is
+always better
+to ask
+when
+you don't
+understand.
+
+Make the sentence.
+Please
+send
+the report
+by
+the end
+of the day.
+
+=mistake
+Please send it *until* 5 p.m. = by | "By" + deadline.
+It is better *ask* than guess. = to ask | "It is better to ask".
+I wish I *have* asked you. = had | "I wish I had asked".
+He did not *knew* the short forms. = know | "Did not" + simple verb.
+The report will be ready *by* two hours. = in | "In" + length of time.
+Please find the report *attach*. = attached | "Find ... attached".
+
+=race
+auto
+
+=sort
+groups: OK For A Colleague | Better For A Client
+OK For A Colleague: ASAP pls
+OK For A Colleague: FYI, meeting at 3
+OK For A Colleague: Back by EOD
+OK For A Colleague: ETA?
+Better For A Client: as soon as possible
+Better For A Client: for your information
+Better For A Client: by the end of the day
+Better For A Client: When can we expect you?
+
+=gaps Fill The Reply
+Dear Mr. Tariq,
+Please find the report [[attached]]. My [[ETA]] for the final version is 6 p.m. today.
+For your [[information]], the client is out of the [[office]] until Monday. I will send him an [[update]] as soon as [[possible]].
+extra: EOD, impossible, until
+
+@id 850
+@can
+I can compare three suppliers.
+I can give good points and bad points of an offer.
+I can recommend one supplier with reasons.
+I can suggest how to reduce a risk.
+
+# Lead In
+Three shops offer you the same phone. One is cheap, one has a guarantee, and one can bring it today.
+1. Which shop do you choose?
+2. Is your choice different if it is for your company?
+3. When was something cheap very expensive in the end?
+
+# The Situation =
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| quote | a written price from a supplier | ask for a quote
+| lead time | the time from the order to the delivery | a short lead time
+| bulk discount | a lower price for a large amount | offer a bulk discount
+| warranty | a promise to repair or replace | a two-year warranty
+| payment terms | when and how you pay | agree on payment terms
+| reliable | you can trust it | a reliable supplier
+| average | not very good and not bad | average quality
+| in advance | before you get something | pay in advance
+
+# More Words For This Case = Key words in this case
+# Discussion Questions =
+# Useful Phrases = Useful phrases for opinions and suggestions
+
+# Listening: The Visit To The Workshop
+> Noman: Good morning. We spoke on the phone. I'm Noman, about the 200 chairs.
+> Owner: Welcome to Lahore Wood Works! Please, sit down. On this chair, of course.
+> Noman: It's very comfortable. How long have you been in business?
+> Owner: Only eight months. But I worked for my uncle for fifteen years.
+> Noman: Could you make 20 chairs first, as a test?
+> Owner: Certainly. You'll have them in ten days, and you pay after the delivery.
+> Noman: And if one breaks?
+> Owner: Then I bring you a new one myself. Two years, in writing.
+
+1. How old is the company? [[*Eight months / Fifteen years / Two years]]
+2. How many chairs does Noman want first? [[*20 / 200 / 2]]
+3. When will the test chairs be ready? [[*In ten days / In two years / Tomorrow]]
+4. What happens if a chair breaks? [[*He gets a new one / He pays again / Nothing]]
+
+# Reading: The Cheapest Buttons In The World
+In 2018 a young shirt maker in Lahore, Mr. Haroon, found the cheapest buttons in the world. They cost half a rupee less than the others. For 40,000 shirts, with eight buttons each, that was a lot of money. He danced through the office.
+The shirts went to shops in five countries. They were white, soft and beautiful. In the second week the first email arrived from Madrid: "Your buttons are pink."
+In warm water the buttons took colour from other clothes. Red socks, pink buttons. Blue jeans, blue buttons. By June he had 2,300 shirts back in his store room, and they looked like a children's party.
+Haroon had to change all the buttons by hand. It cost him seven times the money that he had saved.
+He kept one shirt. It hangs in a glass frame in the meeting room, with buttons in eight different colours. When a new buyer comes to him and says happily, "I found a cheaper one!", Haroon points at the frame. "Wonderful," he says. "Did you wash it?"
+1. How much cheaper was one button? [[*Half a rupee / Eight rupees / Seven rupees]]
+2. What went wrong? [[*The buttons changed colour / The shirts were too small / The buttons fell off]]
+3. What did it cost him in the end? [[*Seven times what he saved / Nothing / Half a rupee]]
+4. What does "Did you wash it?" mean? [[*Did you test it? / Is it clean? / Are you tired?]]
+
+# Grammar In Context: Although And Because
+**Although** shows a surprise or contrast: **Although** Karim is cheaper, I would choose Al-Noor.
+1. [[*Although / Because / So]] the price is higher, the quality is better.
+2. I would recommend Al-Noor [[*because / although / but]] the delivery is fast.
+3. Karim is the [[*cheapest / most cheap / cheaper]] of the three.
+4. Al-Noor offers [[*better / more good / best]] quality than Karim.
+
+# Practice
+## Exercise 1: Good point or bad point?
+1. "You pay everything in advance." [[*bad point / good point]]
+2. "There is a two-year warranty." [[*good point / bad point]]
+3. "The delivery takes seven weeks." The deadline is six weeks. [[*bad point / good point]]
+## Exercise 2: Quick maths
+1. 200 chairs at 14,000 rupees = [[2,800,000|2800000]] rupees
+2. 200 chairs at 11,500 rupees = [[2,300,000|2300000]] rupees
+3. Five percent of 2,800,000 = [[140,000|140000]] rupees
+## Exercise 3: Ask the supplier
+1. Write one polite question about quality or delivery. [[write: Could you please send us one chair as a sample, and can you guarantee delivery within four weeks?]]
+
+# Case Study: Choose A Supplier = Decision task
+# Present Your Solution = Speaking task: present your solution
+
+# Writing: A Recommendation
+Write to your director. Recommend a supplier, give two reasons, name one risk and a way to reduce it. Write 80 to 100 words.
+[[write: Dear Ms. Alvi, I have compared three quotes for the 200 office chairs. I would recommend Al-Noor Traders. The main reason is that they can deliver before our deadline. Another reason is the good quality of the wood. Although Karim Furniture House is cheaper, their delivery takes seven weeks, and we would have to pay in advance. The risk with Al-Noor is the high price. To reduce the cost, I suggest that we ask for the bulk discount of five percent. May I confirm the order by Thursday? Kind regards, Noman]]
+**Check your writing:** I would recommend / Although / the risk / a question.
+
+# Professional Tip
+Ask every supplier the same question: "What happens if something goes wrong?" The answer tells you more than the price.
+
+=roleplay
+A colleague says: "Let's take the cheapest one!"
+* It is the cheapest, but the delivery is too late for us. = A fact that everybody can check.
+- Cheap people buy cheap things. = An insult.
+- OK! = And the deadline?
+
+A supplier wants all the money in advance.
+* Could we pay 30 percent now and the rest after delivery? = A fair middle way.
+- Of course, here you are. = This is a big risk.
+- Never. Goodbye. = You can negotiate first.
+
+A company is new, and you don't know it.
+* Could we order 20 chairs first as a test? = You reduce the risk.
+- New is always bad. = Every company was new once.
+- I trust you. 200, please. = Test first!
+
+You present your choice.
+* I would recommend Al-Noor because they can meet our deadline. = A clear choice with a reason.
+- I would recommend to Al-Noor. = No "to" here.
+- All three are nice. = The director needs a decision.
+
+=order
+Put the decision in order.
+Ask three suppliers for a quote.
+Compare price, quality and delivery.
+Ask for a sample.
+Choose one supplier.
+Sign the contract.
+
+Make the sentence.
+Although
+Karim is
+cheaper,
+the delivery
+is
+too slow.
+
+Make the sentence.
+I would
+recommend
+Al-Noor
+because
+the quality
+is good.
+
+=mistake
+Al-Noor is *more expensive that* Karim. = more expensive than | Compare with "than".
+Although it is cheap, *but* it is slow. = (no "but") | "Although" or "but", not both.
+Karim is the *most cheap*. = cheapest | Cheap, cheaper, cheapest.
+We must pay everything *on* advance. = in | "In advance".
+I would recommend *to choose* Al-Noor. = choosing | "Recommend" + -ing.
+Can you guarantee *deliver* in four weeks? = delivery | We need the noun.
+
+=race
+vocab
+
+=sort
+groups: Low Risk | High Risk
+Low Risk: a two-year warranty
+Low Risk: payment after delivery
+Low Risk: a small test order
+Low Risk: good references
+High Risk: full payment in advance
+High Risk: a company with no address
+High Risk: nothing in writing
+High Risk: a delivery date after the deadline
+
+=gaps Fill The Recommendation
+Having compared the three [[quotes]], I would [[recommend]] Al-Noor Traders. The main reason is that they can [[deliver]] before our deadline.
+[[Although]] Karim is cheaper, we would have to pay in [[advance]]. To reduce the [[risk]], we could ask for a sample first.
+extra: but, buttons, warranty
+
+@id 862
+@can
+I can say 15 and 50 so that nobody mixes them up.
+I can say prices, percentages and dates clearly.
+I can say a phone number in groups.
+I can check a number politely on the phone.
+
+# Lead In
+On the phone you say "fifteen". The client writes "fifty". You find out one week later.
+1. What can happen?
+2. Which numbers are hard for you to hear?
+3. How do you say your phone number in English?
+
+# Pronunciation: Teens, Tens And Final Sounds = Pronunciation focus
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| percent | out of one hundred: % | a discount of ten percent
+| discount | a lower price | offer a discount
+| half past | 30 minutes after the hour | half past four
+| digit | one number from 0 to 9 | a four-digit code
+| million | 1,000,000 | two million rupees
+| increase by | go up by an amount | increase by ten percent
+| double-check | check again to be sure | double-check the price
+| in figures | with numbers, not words | write it in figures
+
+# Stress Table = Stress table
+# Tongue Twister = Tongue twister
+# Shadowing Script = Shadowing script
+
+# Useful Phrases
+| Purpose | Phrase
+| Check a number | Did you say fifteen, one five?
+| Say it clearly | That's fifty, five zero.
+| Repeat it back | Let me repeat that: zero three zero zero ...
+| Ask for writing | Could you confirm it by email, please?
+| Correct a mistake | Sorry, not thirty. Thirteen, one three.
+
+# Listening: One Five Or Five Zero?
+> Client: Good morning. I'd like to order your green tea boxes.
+> Rubina: Certainly. How many boxes would you like?
+> Client: Fifteen.
+> Rubina: Did you say fifteen, one five, or fifty, five zero?
+> Client: Fifteen, one five. And what's the price?
+> Rubina: One box is 1,340 rupees. That's one thousand three hundred and forty.
+> Client: So fourteen at the end?
+> Rubina: No, forty. Four zero. The total is 20,100 rupees.
+> Client: Perfect. My number is 0300, 555, 0142.
+
+1. How many boxes does the client want? [[*15 / 50 / 5]]
+2. How much is one box? [[*1,340 / 1,314 / 1,430]]
+3. What is the total? [[*20,100 / 21,000 / 2,100]]
+4. How does Rubina check the numbers? [[*She says the digits one by one / She shouts / She guesses]]
+
+# Reading: Thirty Camels
+Every year Mr. Jamali organises a desert festival near Umerkot. In 2016 he needed camels for the big race. He called a camel owner. It was windy, and the line was bad.
+"How many?" shouted the owner. "Thirteen!" shouted Mr. Jamali. "Good, good," said the owner.
+Early on Saturday the ground began to shake a little. Behind the hill Mr. Jamali saw dust. Then he saw the first camel, and the second. He counted to thirteen and smiled. Then he stopped smiling. There were seventeen more.
+Thirty camels need a lot of water. They ate the flowers from the stage. One of them put its head into the tent of the minister.
+But the children had never seen so many camels, and the newspapers had never seen a camel with a minister's hat. The photo was on the front page. In the next year twice as many visitors came.
+Now it is called the Festival of Thirty Camels. Mr. Jamali tells the story each time with a big smile. But when he orders tents, he says, "Thirteen. One, three. Please say it back to me."
+1. How many camels did he want? [[*13 / 30 / 17]]
+2. Why did the owner mix it up? [[*The line was bad / He was angry / He had only 30]]
+3. What did a camel do? [[*It put its head into the minister's tent / It won the race / It ran away]]
+4. What does he do now with numbers? [[*He says each digit and asks people to repeat it / He writes letters / He uses only 30]]
+
+# Grammar In Context: Saying Numbers
+2,450,000 = two million, four hundred **and** fifty thousand. No "s" on million, thousand and hundred after a number.
+1. 3,000 is [[*three thousand / three thousands / three of thousand]].
+2. 250 is [[*two hundred and fifty / two hundreds fifty / two hundred of fifty]].
+3. Sales grew [[*by / with / on]] eighteen percent.
+4. The meeting is [[on]] the thirtieth of June.
+
+# Practice
+## Exercise 1: Where is the strong part?
+1. thirteen (13) [[*TEEN / THIR]]
+2. forty (40) [[*FOR / TY]]
+3. eighteen (18) [[*TEEN / EIGH]]
+4. ninety (90) [[*NINE / TY]]
+## Exercise 2: Write the figure
+1. two million, four hundred and fifty thousand [[2,450,000|2450000]]
+2. fifteen percent [[15%|15 %|15 percent]]
+3. one thousand three hundred and forty [[1,340|1340]]
+## Exercise 3: Check a number on the phone
+1. You are not sure if the client said 16 or 60 chairs. [[write: Sorry, did you say sixteen, one six, or sixty, six zero?]]
+
+# Speaking Task = Speaking task: 60-second fluency challenge
+
+# Case Study: The Wrong Invoice
+A client agreed on the phone to pay "fifteen thousand". Your invoice says 50,000. He is angry and says that you want to cheat him.
+1. What do you say first?
+2. How do you correct it?
+3. What rule do you make for your team?
+[[write: I say, "I'm very sorry. This is our mistake. The right price is fifteen thousand, one five." I send a new invoice in ten minutes. Our new rule is: we say each number twice on the phone, once as a word and once in digits, and then we confirm it by email on the same day.]]
+
+# Writing: Confirm The Numbers
+Write an email after a phone call: 15 boxes of tea, 1,340 rupees each, 10 percent discount, delivery on 30 May. Write 50 to 70 words.
+[[write: Dear Mr. Haq, Thank you for your call today. I would like to confirm your order: 15 (fifteen) boxes of green tea at PKR 1,340 each. The total is PKR 20,100. With our discount of 10 percent, you will pay PKR 18,090. We will deliver the boxes on 30 May. Could you please check these numbers and reply to this email? Kind regards, Rubina Tariq]]
+**Check your writing:** figure and word / total / date / a request to check.
+
+# Professional Tip
+After a phone call, write important numbers in both ways: "15 (fifteen)". Nobody can mix them up.
+
+=roleplay
+The client says a number, and you are not sure.
+* Did you say thirteen, one three? = Digits make it clear.
+- OK. = You may send 30 camels.
+- Say it better. = Not polite.
+
+You give your phone number.
+* Zero three zero zero, | five five five, | zero one four two. = Small groups with pauses.
+- (All eleven digits in one second.) = Nobody can write so fast.
+- It's on the internet. = Help the client now.
+
+You say the price on the phone.
+* It's fifty thousand rupees. That's five zero. = Word and digits.
+- It's fif-thousand. = You dropped the ending.
+- It's fifty thousands. = No "s" on thousand.
+
+You heard "half past four".
+* So 4:30. I'll confirm it by email. = You repeat it and write it down.
+- So 3:30? = Half past four is 4:30.
+- Four or five, no problem. = It is a problem for a meeting.
+
+=order
+Put the call in order.
+How many boxes would you like?
+Fifteen.
+Did you say fifteen, one five?
+Yes, that's right.
+Great. I'll confirm it by email.
+
+Make the sentence.
+Our sales
+grew
+by
+eighteen percent
+in
+March.
+
+Make the sentence.
+The meeting
+is at
+half past four
+on
+the thirtieth
+of June.
+
+=mistake
+It costs five *thousands* rupees. = thousand | No "s" after a number.
+Our sales grew *with* ten percent. = by | "Grow by".
+We offer a discount *from* 15 percent. = of | "A discount of".
+The meeting is *in* the thirtieth of June. = on | "On" with dates.
+The strong part of "fifty" is the *end*. = start | FIF-ty.
+We sold two *millions* units. = million | No "s" after a number.
+
+=race
+vocab
+
+=sort
+groups: Strong At The End | Strong At The Start
+Strong At The End: thirteen
+Strong At The End: fifteen
+Strong At The End: seventeen
+Strong At The End: nineteen
+Strong At The Start: thirty
+Strong At The Start: fifty
+Strong At The Start: seventy
+Strong At The Start: ninety
+
+=gaps Fill The Phone Call
+How many boxes would you [[like]]? Did you say fifteen, one [[five]]?
+The total is twenty [[thousand]] one hundred rupees. We offer a [[discount]] of ten percent. Let me [[repeat]] your number. I'll [[confirm]] everything by email.
+extra: thousands, camel, fifty
+
+@id 874
+@replaced Practice: find and fix
+@can
+I can use discuss, mention and explain without mistakes.
+I can use suggest and recommend correctly.
+I can use inform, tell and remind with a person.
+I can find and fix eight common office mistakes.
+
+# Lead In
+In one short meeting somebody says, "Let's discuss about it," six times.
+1. Do you hear the mistake?
+2. Is it important, if everybody understands?
+3. Which English mistake do you make again and again?
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| discuss | talk about something | discuss the budget
+| explain | make something clear | explain the process to a client
+| suggest | give an idea | suggest a new date
+| inform | tell somebody officially | inform the staff
+| mention | say something in a few words | mention the delay
+| remind | help somebody to remember | remind the team
+| advise | say what somebody should do | advise a customer
+| request | ask for something politely | request a meeting
+
+# Common Mistakes = Common mistakes table
+# Useful Phrases = Rule summary
+
+# Listening: The Mistake Box
+> Mr. Farhan: Good morning. Before we begin, who said "discuss about" yesterday?
+> Aliya: That was me, sir. Twenty rupees for the tea fund.
+> Mr. Farhan: Thank you! So, today we will discuss the new office. Aliya, could you explain us the plan?
+> Aliya: Sir! "Explain the plan to us." Twenty rupees, please.
+> Mr. Farhan: Oh no. Here you are.
+> Aliya: Thank you. I suggest that we move in June.
+> Mr. Farhan: Very good! Correct, and a good idea too. Did you inform the staff?
+> Aliya: Not yet. I'll inform them today.
+
+1. What do people pay for a mistake? [[*20 rupees / 20 dollars / Nothing]]
+2. What was Mr. Farhan's mistake? [[*Explain us / Discuss the office / Inform the staff]]
+3. When does Aliya want to move? [[*In June / Today / Yesterday]]
+4. What is the money for? [[*Tea / A new office / A book]]
+
+# Reading: The Teacher In The Taxi
+Every morning Sumbal took the same taxi to her bank in Islamabad. The driver, Mr. Gulzar, was about sixty, and he loved English. "Madam, today I explain you my family," he said on the first day.
+"Explain your family TO me," she said without thinking. Then her face went red. How rude! But he laughed and asked for a pen. At the red light he wrote it on the back of his hand.
+So it began. Every morning, one sentence. "I suggest you to take the other road," he said on Tuesday. "I suggest that you take ...," she said. On his dashboard a line of yellow papers grew.
+After a year she got a job in Canada. On the last morning they were both quiet. At the airport he gave her a small book. He had written down all 211 sentences, wrong on the left and right on the right.
+"Now I inform you," he said slowly, "that you were a very good teacher." There was no mistake in it.
+Today she uses the little book in her own classes in Toronto. The title on the first page is: "Taxi English. By Gulzar and Sumbal."
+1. What was Mr. Gulzar's first mistake? [[*Explain you / Discuss about / Inform to]]
+2. Where did he write the first correction? [[*On his hand / On the taxi / On his phone]]
+3. What did he give her at the airport? [[*A book with 211 sentences / A yellow paper / Money]]
+4. How does she use it today? [[*In her classes / As a gift / She lost it]]
+
+# Grammar In Context: Suggest That
+**suggest that** + person + verb: I suggest that we **start** at ten. **suggest** + -ing: I suggest **starting** at ten. Never: suggest to start.
+1. I suggest that we [[*meet / to meet / meeting]] on Friday.
+2. She suggested [[*changing / to change / change]] the date.
+3. Please explain the problem [[*to me / me / for me to]].
+4. Let's discuss [[*the plan / about the plan / on the plan]].
+
+# Practice
+## Exercise 1: Find and fix
+Each sentence has one mistake. Write the correct sentence.
+1. We need to discuss about the sales target. [[We need to discuss the sales target.]]
+2. Can you explain me how this software works? [[Can you explain how this software works to me?|Can you explain to me how this software works?|Can you explain how this software works?]]
+3. I suggest to start the meeting at ten. [[I suggest starting the meeting at ten.|I suggest that we start the meeting at ten.|I suggest we start the meeting at ten.]]
+4. Please inform to all staff about the holiday. [[Please inform all staff about the holiday.]]
+5. The manager mentioned about a new project. [[The manager mentioned a new project.]]
+6. She told that the client was unhappy. [[She said that the client was unhappy.|She told us that the client was unhappy.|She told me that the client was unhappy.]]
+7. I will revert back to you after lunch. [[I will reply to you after lunch.|I will get back to you after lunch.]]
+8. Please do the needful and send the files. [[Please send the files.|Please send me the files.]]
+## Exercise 2: Which verb?
+1. Could you [[*explain / discuss / inform]] the process to me?
+2. Please [[*remind / mention / suggest]] him about the invoice.
+3. We must [[*inform / explain / discuss]] the client today.
+## Exercise 3: Use the verb
+1. Write a sentence with "suggest that". [[write: I suggest that we send the new price list to all customers before Eid.]]
+
+# Speaking Task: Say It Right = Speaking task: say it right
+
+# Case Study: The Kind Correction
+Your manager always says, "Let's discuss about it." Next week she will speak to 300 people in Singapore. She is a proud person, and you like her.
+1. Do you tell her?
+2. When and where do you say it?
+3. What are your exact words?
+[[write: Yes, because I want her talk to be perfect. I tell her alone, not in front of the team. I say, "I read your speech, and the story at the start is wonderful. I found one tiny thing: 'discuss' doesn't need 'about'. I made the same mistake for years!"]]
+
+# Writing: Five Verbs In One Email
+Write an email to your team about a change of a meeting. Use discuss, explain, suggest, inform and remind. Write 70 to 90 words.
+[[write: Dear all, I would like to inform you about a change. Our meeting will be on Thursday at three, not on Wednesday. We will discuss the new office, and Aliya will explain the plan to us. If the time is not good for you, please suggest another one by noon tomorrow. I would also like to remind you about the photos of your desks. Please bring them with you. Thank you, and see you on Thursday! Kind regards, Farhan]]
+**Check your writing:** five verbs / no "about" after discuss / "to us" after explain.
+
+# Professional Tip
+Learn a verb together with its little words, like a phone number: "explain something TO someone", "inform someone ABOUT something".
+
+=roleplay
+You want to talk about the budget.
+* Let's discuss the budget. = "Discuss" needs no "about".
+- Let's discuss about the budget. = The most common mistake.
+- Let's discuss on the budget. = No little word here.
+
+You don't understand the new form.
+* Could you explain the form to me, please? = Explain something to someone.
+- Could you explain me the form? = The person can't come first.
+- Explain! = Not polite.
+
+You have an idea for the date.
+* I suggest that we meet on Friday. = "Suggest that we" + verb.
+- I suggest you to meet on Friday. = "Suggest" has no "you to".
+- I suggest to Friday. = The words are wrong.
+
+You tell all staff about the holiday.
+* I would like to inform you about the holiday. = Inform someone about something.
+- I would like to inform to you. = No "to" after "inform".
+- I inform about. = Who?
+
+=order
+Put the email in order.
+Dear all,
+I would like to inform you about a change.
+The meeting will be on Thursday at three.
+We will discuss the new office.
+Please suggest another time if you can't come.
+Kind regards, Farhan
+
+Make the question.
+Could you
+explain
+the process
+to me,
+please?
+
+Make the sentence.
+I suggest
+that
+we
+start
+at
+ten.
+
+=mistake
+auto
+
+=race
+vocab
+
+=sort
+groups: Verb + Thing | Verb + Person
+Verb + Thing: discuss the plan
+Verb + Thing: explain the rules
+Verb + Thing: mention the delay
+Verb + Thing: suggest a date
+Verb + Person: inform the client
+Verb + Person: remind the driver
+Verb + Person: tell Aliya
+Verb + Person: advise a customer
+
+=gaps Fill The Email
+Dear all, I would like to [[inform]] you about a change. We will [[discuss]] the new office on Thursday, and Aliya will [[explain]] the plan to us.
+If you can't come, please [[suggest]] another time. I would also like to [[remind]] you about the photos.
+extra: discuss about, taxi, revert

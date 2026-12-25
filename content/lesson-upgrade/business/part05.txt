@@ -1,0 +1,1275 @@
+@id 694
+@replaced True or false?
+@can
+I can understand times and places in an announcement.
+I can hear that something has changed.
+I can make a short, polite announcement.
+I can pass the information on to a colleague.
+
+# Lead In
+You arrive late at a conference. Everybody is walking to a different room, and you don't know why.
+1. Who do you ask, and what do you say?
+2. Why do people miss announcements?
+3. What do you write down when you listen?
+
+# Before You Listen: Predict = ❓ Before you listen: predict
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| announcement | official news for a group of people | make an announcement
+| lobby | the big room at the entrance | wait in the lobby
+| take a seat | sit down | Please take your seats.
+| name badge | a small card with your name | wear a name badge
+| help desk | the table where people help you | visit the help desk
+| programme | the plan of an event | a change to the programme
+| workshop | a class where people learn by doing | join a workshop
+| take place | happen | It will take place in room D.
+
+# Listening: The Announcement = 🎧 Teacher reads aloud
+Choose True or False.
+1. The opening speech starts at nine thirty. [[*True / False]]
+2. Tea and snacks are served in the main hall. [[*False / True]]
+3. Lunch is at one o'clock next to the garden. [[*True / False]]
+4. The Wi-Fi password is on the programme. [[*False / True]]
+5. The customer service workshop has moved to room D. [[*True / False]]
+6. Participants should use their phones during the sessions. [[*False / True]]
+
+# Useful Phrases = 🔍 Phrases to notice
+
+# Reading: The Wrong Room
+Fahad had practised his talk for two weeks. "Room B, eleven o'clock," he said to himself on the stairs. He was so busy with his first sentence that he did not listen to the announcement in the hall.
+At eleven he stood in front of forty people and began. "Good morning. Customers are like guests ..." The people looked at him with interest. They were nurses. It was a workshop about healthy hearts.
+After five minutes a woman in the first row raised her hand. "This is very interesting," she said, "but when do we measure our blood pressure?"
+Fahad looked at his paper. He looked at the door. On the door was a small note: "Customer service: now in room D."
+He could have run away. But he smiled and said, "My own blood pressure is very high at the moment. Would you like to measure it?" The nurses laughed, and one of them really did. It was high.
+In room D thirty people had waited for ten minutes. Fahad started again and told them this story. "A good customer service person," he said, "listens first." Nobody forgot his talk.
+1. Why was Fahad in the wrong room? [[*He didn't listen to the announcement / He was ill / The note was wrong]]
+2. Who was in room B? [[*Nurses / Customers / Engineers]]
+3. What did he do when he saw the note? [[*He made a joke / He ran away / He shouted]]
+4. What is the lesson of his story? [[*Listen first / Never use room B / Measure your heart]]
+
+# Grammar In Context: Will Be + Third Form
+Announcements often use **will be + third form**: Lunch **will be served** at one. The doors **will be closed** at nine thirty.
+1. Lunch will be [[*served / serve / serving]] in the garden.
+2. The workshop [[*will be held / will held / will be hold]] in room D.
+3. The winners will [[*be announced / announced / announce be]] at four.
+4. Your bags will [[be]] kept at the help desk.
+
+# Practice
+## Exercise 1: Time, place or rule?
+1. "Please switch your phones to silent." [[*rule / time / place]]
+2. "It is on the second floor, next to the lift." [[*place / time / rule]]
+3. "Tea is available from ten thirty to eleven." [[*time / place / rule]]
+## Exercise 2: Complete the announcement
+1. Please take your [[seats]] by nine twenty-five.
+2. There has [[been]] a small change to the programme.
+3. The workshop will now [[take]] place in room D.
+## Exercise 3: Tell a colleague
+1. Your colleague came late. Tell them about the change of the room. [[write: The customer service workshop is not in room B any more. It's in room D now, on the second floor, next to the lift.]]
+
+# Speaking Task: Summarise What You Heard = 🎤 Summarise what you heard
+
+# Case Study: Lunch Is One Hour Late
+You are the conference manager. At 12:40 the kitchen calls: lunch will be ready at two, not at one. There are 200 hungry people and one speaker who could start earlier.
+1. What do you change in the programme?
+2. What do you offer to the guests?
+3. What do you say in the announcement?
+[[write: Ladies and gentlemen, there has been a small change to the programme. Lunch will now be served at two o'clock. We are sorry for the delay. Mr. Hussain's talk will start at one o'clock in the main hall. Tea, water and biscuits are available in the lobby now. Thank you for your patience.]]
+
+# Writing: An Announcement
+Write an announcement for a training day at your office: welcome, two times, one place, one change and one rule. Write 70 to 90 words.
+[[write: Good morning, everyone, and welcome to our training day. First, the opening talk will start at nine in the meeting room on the first floor. Second, tea will be available in the kitchen from eleven to eleven fifteen. There has been a small change: the computer class will now take place at two o'clock, not at three. Please switch your phones to silent. If you have any questions, please ask me or Nadia. Thank you, and enjoy your day!]]
+**Check your writing:** First, Second / there has been a change / will now take place / thank you.
+
+# Professional Tip
+Say important information twice, and the second time a little differently: "Room D. That's D like Delta, on the second floor."
+
+=roleplay
+You must tell 200 people about a new room.
+* There has been a small change. The workshop will now take place in room D. = Clear and calm.
+- Everything is different today! = This causes panic.
+- Not B. D. OK? = Too short, and not polite.
+
+You didn't understand the time.
+* Excuse me, did you say nine fifteen or nine fifty? = You ask about the exact detail.
+- What? = Not polite.
+- (You guess.) = You may be 35 minutes late.
+
+People's phones are ringing.
+* Please switch your mobile phones to silent. = The standard polite request.
+- Who is calling now?! = It embarrasses one person.
+- Phones are bad. = This is not a request.
+
+A guest can't connect to the Wi-Fi.
+* Please visit the help desk near the entrance. = You show where to get help.
+- Me neither. = No help.
+- Try again. = They have tried ten times.
+
+=order
+Put the announcement in order.
+Good morning, ladies and gentlemen, and welcome.
+First, the opening speech will start at nine thirty.
+Second, tea is available in the lobby.
+Finally, please switch your phones to silent.
+Thank you for your attention.
+
+Make the sentence.
+There has
+been
+a small change
+to
+the
+programme.
+
+Make the sentence.
+Lunch
+will be
+served
+at
+one o'clock.
+
+=mistake
+The workshop will *takes* place in room D. = take | "Will" + simple verb.
+Please take your *seat's* now. = seats | Plural without an apostrophe.
+Room D is *in* the second floor. = on | "On the second floor".
+Lunch will *served* at one. = be served | "Will be" + third form.
+There has *be* a change. = been | Be, was, been.
+Please *rise* your hand. = raise | "Raise your hand".
+
+=race
+vocab
+
+=sort
+groups: Time | Place | Rule
+Time: from ten thirty to eleven
+Time: by nine twenty-five
+Time: at one o'clock
+Place: next to the lift
+Place: on the second floor
+Place: near the entrance
+Rule: Please raise your hand.
+Rule: Switch your phone to silent.
+Rule: Wear your name badge.
+
+=gaps Fill The Announcement
+Good morning, ladies and gentlemen, and [[welcome]]. The opening speech will [[start]] at nine thirty in the main hall. Please take your [[seats]] by nine twenty-five.
+There has been a small [[change]] to the programme. The workshop will now take [[place]] in room D. Thank you for your [[attention]].
+extra: chairs, happen, bye
+
+@id 703
+@can
+I can answer a difficult question calmly.
+I can check that I understood a question.
+I can say politely that I don't know something.
+I can retell Mariam's story in one minute.
+
+# Lead In
+You finish your talk. A senior person says, "I'm sorry, but this makes no sense to me."
+1. What happens in your body?
+2. What do you say first?
+3. Is a hard question a bad sign?
+
+# Reading: Mariam's Question Time = Story
+Choose the right answer.
+1. What was the presentation about? [[*An online sales plan / A new sofa / Holidays]]
+2. What was Mr. Farooq worried about? [[*The cost / The colour / The time]]
+3. What did Mariam do when she didn't know the answer? [[*She promised to send it / She guessed / She left]]
+4. What will happen on Thursday? [[*They will go through the costs / She will present again / Nothing]]
+
+# Vocabulary And Collocations = New words
+Useful collocations: **raise** a question, **stay** calm, **go through** the costs, **check** the figures, **convince** a manager.
+
+# Reading Questions = Reading questions
+# Useful Phrases = Language focus
+
+# Listening: Practising The Hard Questions
+> Mariam: Salman, please ask me something nasty. I want to practise.
+> Salman: OK. Ahem. Your plan will never work, Ms. Mariam!
+> Mariam: I see why you might think so. May I ask which part worries you?
+> Salman: Oh, that's good. Er ... the budget.
+> Mariam: That's a fair question. We will start small. In the first month we spend only ten percent.
+> Salman: And if it fails?
+> Mariam: Then we stop and look at the figures together.
+> Salman: I'm supposed to be nasty, but now I agree with you!
+
+1. What does Mariam want to practise? [[*Difficult questions / Her slides / Her pronunciation]]
+2. What does she ask back? [[*Which part worries you? / Who are you? / Why are you nasty?]]
+3. How much will they spend in the first month? [[*Ten percent / All of it / Nothing]]
+4. What happens at the end? [[*Salman agrees / Salman is angry / Mariam gives up]]
+
+# Pronunciation: A Calm Voice
+"That's a FAIR QUEStion. | LET me check the FIGures." Breathe in before you start. Your voice goes **down** at the end.
+1. "Let me check the figures." At the end the voice goes [[*down / up]].
+
+# Grammar In Context: Indirect Questions
+To sound polite, use an indirect question. The word order changes: What **is the cost**? → Could you tell me what **the cost is**?
+1. Could you tell me [[*what the cost is / what is the cost / what the cost]]?
+2. May I ask [[*which part worries you / which part does worry you / which worries part you]]?
+3. I'd like to know [[*when it starts / when does it start / when starts it]].
+4. Could you tell me why we [[need]] so much money?
+
+# Practice
+## Exercise 1: What is Mariam doing?
+1. "That is a fair question." [[*accepting the question / saying she doesn't know / ending the talk]]
+2. "If I understand you correctly, you are worried about the cost." [[*checking / guessing / ending the talk]]
+3. "I will find out and send it by email." [[*saying she doesn't know yet / accepting / checking]]
+## Exercise 2: Complete the phrases
+1. If I [[understand]] you correctly, you are asking about delivery.
+2. I don't have that information with me, but I will find [[out]].
+3. I [[appreciate]] your feedback.
+## Exercise 3: Reply calmly
+1. "Your numbers are wrong!" [[write: Thank you for checking them. May I ask which number you mean? I'll go through it with you right after the meeting.]]
+
+# Speaking Task =
+
+# Case Study: The Question That Never Ends
+You have five minutes for questions. One man asks four questions one after the other and doesn't agree with any answer. Six other hands are up.
+1. How do you stop him politely?
+2. How do you give him what he needs?
+3. How do you go on?
+[[write: I say, "These are important points, Mr. Javed, and I'd like to discuss them properly. Can we talk for ten minutes after the meeting?" Then I look at the others: "I can see six more hands. The lady in the second row, please."]]
+
+# Writing: The Promised Email
+Mariam promised to send the delivery times to everyone. Write her email. Thank them, give the information for two cities and mention Thursday. Write 60 to 80 words.
+[[write: Dear all, Thank you for your questions at yesterday's presentation. Salman asked about delivery times to other cities, and I promised to find out. From Sialkot it takes two days to Lahore and four days to Karachi. During Eid it can take two days longer. Mr. Farooq and I will go through the costs on Thursday, and I will share the result with you. If you have more questions, please write to me. Kind regards, Mariam Aslam]]
+**Check your writing:** thank you / the facts / the next step.
+
+# Professional Tip
+Write down the five hardest questions before your talk, and answer them aloud. Most of the time three of them really come.
+
+=roleplay
+Somebody asks: "Why is this so expensive?"
+* That's a fair question. Let me show you the figures. = You accept it and give facts.
+- It isn't! = Now you have a fight.
+- Ask my boss. = You are the expert here.
+
+You didn't understand the question.
+* If I understand you correctly, you are asking about the delivery time? = You check first.
+- Yes. = Yes to what?
+- Your English is not clear. = Very rude.
+
+You don't know the answer.
+* I don't have that with me, but I'll send it to you tomorrow. = Honest, with a promise.
+- About two days. Or ten. = A guess can cost you the trust.
+- That's not important. = It is for this person.
+
+Somebody still disagrees at the end.
+* I appreciate your feedback. Perhaps we can meet on Thursday. = Polite, and the door stays open.
+- You will never understand it. = An insult.
+- (You close the laptop.) = Not professional.
+
+=order
+Put the steps in order.
+Listen to the whole question.
+Take a breath and thank the person.
+Check that you understood.
+Give a short answer with facts.
+Ask if this answers the question.
+
+Make the sentence.
+If I
+understand
+you correctly,
+you are
+worried about
+the cost.
+
+Make the question.
+Could you
+tell me
+what
+the
+cost
+is?
+
+=mistake
+Could you tell me what *is the price*? = the price is | Indirect question: normal word order.
+I am worried *for* the cost. = about | "Worried about".
+I will *found* out and tell you. = find | "Will" + simple verb.
+I appreciate *for* your feedback. = (no "for") | "Appreciate something".
+She *do not* know the answer. = did not | Past: "did not".
+Let me answer *to* your question. = (no "to") | "Answer a question".
+
+=race
+auto
+
+=sort
+groups: Calm Reply | Nervous Reply
+Calm Reply: That's a fair question.
+Calm Reply: Let me check the figures.
+Calm Reply: I'll find out and write to you.
+Calm Reply: May I ask which part worries you?
+Nervous Reply: That's not my fault!
+Nervous Reply: Er ... maybe ... I don't know ...
+Nervous Reply: Why do you ask me that?
+Nervous Reply: Next question, quickly!
+
+=gaps Fill The Reply
+That is a [[fair]] question. If I [[understand]] you correctly, you are worried [[about]] the cost.
+Let me show you the [[figures]] on slide six. I don't have the delivery times with me, but I will find [[out]] and send them [[by]] email tomorrow.
+extra: nasty, for, guess
+
+@id 712
+@can
+I can write a follow-up email after a presentation.
+I can thank a client and repeat two main points.
+I can keep a promise that I made in a meeting.
+I can suggest a next step with a day and a time.
+
+# Lead In
+Your presentation went well. Everybody smiled. Two weeks later nobody has called.
+1. What should you have done on the first day?
+2. How long do people remember a talk?
+3. What would you write to them?
+
+# Your Task = The task
+# Step By Step Guide = Step-by-step guide
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| follow-up | a message or meeting after the first one | a follow-up email
+| inventory | all the goods that a company has | inventory software
+| reduce | make smaller | reduce errors
+| summarise | say the main points in a few words | summarise the talk
+| as discussed | like we said in the meeting | As discussed, ...
+| next step | what happens after this | suggest a next step
+| available | free, having time | Are you available on Monday?
+| support | help with a product | monthly support
+
+# Useful Phrases = Useful phrases
+# Model Email = Model answer
+
+# Listening: The Call On Monday
+> Sana: Good morning, Mr. Raza. Did you receive my email?
+> Mr. Raza: Yes, thank you. It was the only one that I read to the end this week!
+> Sana: I'm glad to hear that. Did you have time to look at the price list?
+> Mr. Raza: I did. The software is fine, but I'm worried about the training. My storekeeper is sixty-two.
+> Sana: We train everyone at your factory, step by step, for two days. My oldest student was seventy.
+> Mr. Raza: Really? Then come on Thursday at three, and talk to him yourself.
+> Sana: I'd be happy to. I'll send you a short confirmation.
+> Mr. Raza: Short, yes. That's what I like about you.
+
+1. What did Mr. Raza think about the email? [[*He read it to the end / It was too long / He lost it]]
+2. What is he worried about? [[*The training / The price / The colour]]
+3. How long is the training? [[*Two days / 62 days / Three hours]]
+4. When will they meet? [[*On Thursday at three / On Monday at eleven / Tomorrow]]
+
+# Reading: Two Emails After One Talk
+Two young men spoke at a farmers' meeting in Okara on the same afternoon. Both of them sold water pumps. Both pumps were good.
+Arsalan had a wonderful presentation with films and music. On the next day he sent an email to all 80 farmers. It was the same for everybody: "Dear Sir/Madam, buy our pump. Offer ends soon!"
+Jibran's talk was simpler, and his voice shook a little. But in the tea break he talked to nine people, and he wrote down one line about each. That evening he sent nine emails. To Mr. Boota he wrote, "You asked if the pump works with solar panels. I have checked. It does, and here is a photo." To Mrs. Kausar he wrote, "I hope that your son's exam went well."
+Arsalan sold no pumps from 80 emails. Jibran sold six from nine.
+"He remembered my son," says Mrs. Kausar. "So I thought: he will also remember to repair my pump."
+1. What did the two men sell? [[*Water pumps / Solar panels / Music]]
+2. What was wrong with Arsalan's email? [[*It was the same for everybody / It was too late / It was too short]]
+3. What did Jibran write down in the break? [[*One line about each person / His talk / The price]]
+4. Why did Mrs. Kausar trust him? [[*He remembered her son / He was cheap / He had a film]]
+
+# Grammar In Context: Would You Be Available For
+Polite suggestions: **Would you be available for** a meeting on Monday? · **I would be happy to** visit you.
+1. Would you be available [[*for / to / at]] a short meeting?
+2. I would be happy [[*to visit / visit / visiting]] your office.
+3. [[*As discussed / As we discuss / Like discuss]], we can train your team.
+4. Please [[find]] the presentation attached.
+
+# Practice
+## Exercise 1: Which part of the email?
+1. "Thank you for your time on Tuesday." [[*thanks / main points / next step]]
+2. "As discussed, the software saves time." [[*main points / thanks / next step]]
+3. "Would you be available on Monday at 11?" [[*next step / thanks / main points]]
+## Exercise 2: Choose the better sentence
+1. [[*I have attached the price list. / I have attach the price list.]]
+2. [[*It was a pleasure to present our software. / It was pleasure to presenting our software.]]
+3. [[*I will send the answer by Thursday. / I will send the answer until Thursday.]]
+## Exercise 3: Keep a promise
+1. Mr. Hamid asked about monthly support. It costs 5,000 rupees. [[write: You asked about monthly support. It costs 5,000 rupees per month and includes help by phone from 9 to 6.]]
+
+# Case Study: The Client Who Said Maybe
+After your talk one client said, "Interesting. Maybe next year." You promised to send some numbers. It is Friday evening, and you are tired.
+1. Do you write today or on Monday?
+2. What do you write to a "maybe" client?
+3. When do you contact them again?
+[[write: I send three lines today, because I promised it: "Thank you for your time. Here are the numbers that you asked for. I understand that this year is full." Then I ask, "May I write to you again in October, when you plan your new budget?" I put the date into my calendar.]]
+
+# Writing: Your Turn = Practice
+[[write: Subject: Follow-up: Online Orders Presentation. Dear Ms. Saleem, Thank you for your time on Wednesday. It was a pleasure to present our idea to your team. As discussed, an online order form can save your staff about five hours a week. It also reduces mistakes in addresses. I have attached the slides. You asked about the cost, and I will send you the exact price by Friday. Would you be available for a short call on Monday at 10 a.m. to discuss the next steps? I look forward to hearing from you. Kind regards, Hamza Iqbal]]
+
+# Professional Tip
+Write one line about each person that you meet, at once, on the back of the card. On the next day this line is worth more than the whole presentation.
+
+=roleplay
+You start the follow-up email.
+* Thank you for your time on Tuesday. = Warm and simple.
+- Hello, remember me? = Remind them with facts.
+- Did you like it? = Too early for this question.
+
+You promised to answer a question.
+* You asked about support. Here is the answer. = You kept your promise.
+- I forgot your question. = Write it down next time!
+- (You say nothing about it.) = They will notice.
+
+You want a meeting.
+* Would you be available on Monday at 11? = A day and a time make it easy.
+- Let's meet sometime. = "Sometime" is never.
+- Come to my office on Monday. = This is an order.
+
+You end the email.
+* I look forward to hearing from you. = The polite classic.
+- I look forward to hear from you. = Use the -ing form.
+- Write back soon!!! = Too much pressure.
+
+=order
+Put the follow-up email in order.
+Subject: Follow-up: Inventory Software Presentation
+Dear Mr. Raza,
+Thank you for your time on Tuesday.
+As discussed, the software can reduce stock errors.
+Would you be available for a meeting on Monday at 11?
+Kind regards, Sana Malik
+
+Make the sentence.
+It was
+a pleasure
+to present
+our software
+to
+your team.
+
+Make the question.
+Would you
+be available
+for
+a short
+meeting
+on Monday?
+
+=mistake
+I look forward to *meet* you. = meeting | "Look forward to" + -ing.
+Please find the presentation *attach*. = attached | "Please find ... attached".
+Would you be available *on* a call? = for | "Available for".
+It was a pleasure to *presented* it. = present | "A pleasure to" + verb.
+Thank you for your time *in* Tuesday. = on | "On" with days.
+As *discuss*, we can train your team. = discussed | "As discussed".
+
+=race
+vocab
+
+=sort
+groups: Put It In | Leave It Out
+Put It In: a thank you
+Put It In: two main points
+Put It In: the answer that you promised
+Put It In: a day for the next meeting
+Leave It Out: all 40 slides as text
+Leave It Out: jokes about the client
+Leave It Out: "Buy now!"
+Leave It Out: how nervous you were
+
+=gaps Fill The Email
+Dear Mr. Raza,
+Thank you for your [[time]] on Tuesday. As [[discussed]], the software can [[reduce]] stock errors.
+I have [[attached]] a short price list. Would you be [[available]] for a meeting on Monday at 11?
+I look forward to [[hearing]] from you. Kind regards, Sana Malik
+extra: hear, discuss, pump
+
+@id 721
+@replaced Listening questions
+@can
+I can understand a talk about a sales chart.
+I can hear if numbers go up or down.
+I can say why something changed.
+I can summarise a chart in five sentences.
+
+# Lead In
+Look at two lines on a chart, a blue one and a green one. In June they cross.
+1. What could the two lines be?
+2. What does it mean when they cross?
+3. Do you remember numbers better when you hear or see them?
+
+# Before You Listen = Before listening
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| results | the numbers at the end of a period | sales results
+| unit | one piece of a product | sell 200 units
+| advertisement | a picture, film or text that sells something | a new advertisement
+| sharply | quickly and by a lot | go up sharply
+| recover | get better after a problem | Sales recovered in May.
+| overtake | pass somebody who was in front | overtake a competitor
+| chance to grow | a possibility to get bigger | our biggest chance to grow
+| mainly | mostly | mainly because of the holiday
+
+# Teacher Notes For Listening = Listening
+# Listening: The Sales Chart = Transcript
+Choose True or False.
+1. The blue line shows sales in Lahore. [[*False / True]]
+2. In January, Karachi sold about two hundred units. [[*True / False]]
+3. Sales in Lahore went up sharply in March. [[*True / False]]
+4. Sales fell in April because of a long holiday. [[*True / False]]
+5. Karachi is still ahead of Lahore in June. [[*False / True]]
+6. The company has a local shop in Peshawar and Quetta. [[*False / True]]
+
+# Useful Phrases = Phrases to notice
+
+# Reading: The Shop That Sold Less And Earned More
+When Mrs. Gulnaz showed her chart to her two sons, the older one was shocked. "Ammi, look! In April we sold 900 dresses, and in September only 500. We are losing!"
+"Wait," she said, and she put a second paper next to the first one. It was the line for the money. In April it was low. After that it climbed, month after month, and in September it was at the top.
+"How is that possible?" asked the younger son.
+She explained. In spring she had sold everything cheaply, to be faster than the shop across the street. Women came, bought one dress and never came back. In June she stopped. She made fewer dresses, but each one had hand embroidery and a small card with the name of the woman who had made it.
+"Now a customer pays twice as much," she said, "and she brings her sister."
+She took a pen and wrote under the first chart: "How much we work." Under the second one she wrote: "How much it is worth." The two papers are still on the wall, always together. "One line alone," she tells her sons, "is only half of the truth."
+1. What happened to the number of dresses? [[*It fell from 900 to 500 / It rose / It stayed the same]]
+2. What did the second chart show? [[*The money / The customers' names / The weather]]
+3. What did she change in June? [[*Fewer but better dresses / More cheap dresses / A new street]]
+4. What does she teach her sons? [[*Look at more than one chart / Never sell dresses / Work faster]]
+
+# Grammar In Context: Because And Because Of
+**because** + sentence: Sales fell **because people travelled**. **because of** + noun: Sales fell **because of the holiday**.
+1. Sales fell [[*because of / because / because from]] the long holiday.
+2. Sales rose [[*because / because of / because for]] we had a new advertisement.
+3. We sold less because [[of]] the rain.
+4. Customers in Quetta buy less [[*because / because of / so]] there is no local shop.
+
+# Practice
+## Exercise 1: Which month?
+1. "Sales in Lahore went up sharply." [[*March / January / April]]
+2. "There was a small fall in both cities." [[*April / March / June]]
+3. "Lahore overtook Karachi." [[*June / January / April]]
+## Exercise 2: Choose the word
+1. After April, sales [[*recovered / repaired / returned back]].
+2. Lahore has [[*overtaken / overtook / overtake]] Karachi.
+3. There was a [[*small / smally / little of]] fall in April.
+## Exercise 3: Say why
+1. Your shop sold twice as many umbrellas in July. [[write: Sales of umbrellas went up sharply in July because of the heavy rain.]]
+
+# Speaking Task =
+
+# Case Study: Peshawar Or Quetta?
+The company can open only one new shop this year. Peshawar has more people, but there are already two competitors. Quetta is smaller, and there is no competitor, but delivery takes four days longer.
+1. What are the advantages of each city?
+2. What information do you still need?
+3. Which one do you recommend?
+[[write: I would recommend Quetta, because there is no competitor, and customers there already ask for our products. The disadvantage is the long delivery, so we need a small store room. Before we decide, I would like to know the rent, and I would test the market for two months with online orders.]]
+
+# Writing: Describe The Chart
+Write 70 to 90 words about these units of rain boots: Karachi: May 20, June 60, July 150. Lahore: May 40, June 80, July 140. Say what went up, when the lines crossed and why.
+[[write: The chart shows our sales of rain boots from May to July in Karachi and Lahore. In May, Lahore sold 40 units, and Karachi sold only 20. In June, sales rose in both cities. In July they went up sharply because of the monsoon. Karachi reached 150 units and overtook Lahore, which sold 140. In summary, July is our best month, so we should send more boots to both cities before the rain begins.]]
+**Check your writing:** The chart shows / went up sharply / because of / overtook.
+
+# Professional Tip
+Before you explain a chart, explain the picture: "The blue line is Karachi, and the green line is Lahore." Give people three seconds to look.
+
+=roleplay
+You show a chart to your team.
+* Please look at the chart. The blue line shows Karachi. = You explain the picture first.
+- You can see everything here. = Can they?
+- The line goes and goes. = Where does it go?
+
+Somebody asks why sales fell in April.
+* Mainly because of the long holiday. = Short, with the reason.
+- Because of people travelled. = "Because" + sentence, "because of" + noun.
+- April is always bad luck. = Not a business reason.
+
+Lahore sells more than Karachi now.
+* Lahore has overtaken Karachi for the first time. = Exact and strong.
+- Lahore has overtook Karachi. = Overtake, overtook, overtaken.
+- Karachi is lazy. = This hurts your colleagues.
+
+You finish your talk.
+* Thank you to our sales staff. Now I will take your questions. = Thanks and a clear next step.
+- No questions, please. = Then nobody can learn more.
+- Questions? No? Bye. = Give them time.
+
+=order
+Put the presentation in order.
+Today I will show you our sales results.
+The blue line shows Karachi, and the green line shows Lahore.
+In March, sales in Lahore went up sharply.
+In April, we had a small fall.
+By June, Lahore had overtaken Karachi.
+Now I will take your questions.
+
+Make the sentence.
+Sales
+fell
+because of
+the
+long
+holiday.
+
+Make the sentence.
+Lahore
+has overtaken
+Karachi
+for
+the first
+time.
+
+=mistake
+Sales *raised* a little in March. = rose | Rise, rose, risen.
+They fell *because* the holiday. = because of | "Because of" + noun.
+Lahore has *overtook* Karachi. = overtaken | Third form: overtaken.
+Please look *on* the chart. = at | "Look at something".
+Our customers *is* not buying much. = are | "Customers" is plural.
+There was a small *fell* in April. = fall | "A fall" is the noun.
+
+=race
+vocab
+
+=sort
+groups: Good News | Bad News
+Good News: Sales went up sharply.
+Good News: Sales recovered in May.
+Good News: Lahore has overtaken its target.
+Good News: We have a chance to grow.
+Bad News: Sales fell in both cities.
+Bad News: Customers are not buying much.
+Bad News: We have no shop there.
+Bad News: A competitor has overtaken us.
+
+=gaps Fill The Talk
+Please look at the [[chart]]. The blue [[line]] shows our sales in Karachi.
+In March, sales in Lahore went up [[sharply]] because [[of]] our new advertisement. In April we had a small [[fall]], but after that sales [[recovered]].
+extra: rose up, dresses, sharp
+
+@id 730
+@can
+I can say how I prepare for a big talk.
+I can explain my reasons with "in order to" and "so that".
+I can give tips to a nervous colleague.
+I can retell Kamran's story in one minute.
+
+# Lead In
+Tomorrow you present a new product in a hotel to 150 people. It is midnight, and you can't sleep.
+1. What are you thinking about?
+2. What could you do now?
+3. What did you do before your last big day?
+
+# Reading: Kamran And The Solar Fan = Story
+Choose the right answer.
+1. What is the new product? [[*A solar-powered fan / A phone / A microphone]]
+2. How many main points did he keep? [[*Five / Ten / One]]
+3. What did he do on Thursday? [[*He visited the hall / He slept all day / He met the customers]]
+4. What did a customer ask about? [[*The price / The village / The hotel]]
+
+# Vocabulary And Collocations = New words
+Useful collocations: **launch** a product, **practise** a speech, **calm** your nerves, **take** a slow breath, **shake** hands.
+
+# Reading Questions = Reading questions
+# Useful Phrases = Language focus
+Phrases for the big day: **I arrived early so that I had time to relax.** · **Let me tell you a short story.** · **Thank you for coming.**
+
+# Listening: Hina Takes The Microphone
+> Hina: Bhai, now it's my turn. I have to speak at my college tomorrow.
+> Kamran: You? You were never afraid of anything!
+> Hina: My stomach is dancing. What do I do?
+> Kamran: Write five points on a small card, so that you don't get lost.
+> Hina: Only five? I have three pages!
+> Kamran: Keep the pages at home. And arrive early in order to test the microphone.
+> Hina: And if I forget a word?
+> Kamran: Smile and take a sip of water. People will think that you are being dramatic.
+
+1. Where will Hina speak? [[*At her college / In a hotel / At home]]
+2. How many points should she write? [[*Five / Three / Fifty]]
+3. Why should she arrive early? [[*To test the microphone / To eat / To sleep]]
+4. What should she do if she forgets a word? [[*Smile and drink some water / Run away / Read three pages]]
+
+# Grammar In Context: Why Do We Do It?
+**in order to** + verb · **so that** + person + verb: He arrived early **in order to relax**. He spoke slowly **so that everyone could follow**.
+1. He wrote a script in order [[*to organise / organise / organising]] his ideas.
+2. He spoke slowly [[*so that / in order to / for]] people could follow him.
+3. She called the hotel [[*to check / for check / checking]] the microphone.
+4. We printed the plan so [[that]] everybody has a copy.
+
+# Practice
+## Exercise 1: Match the action and the reason
+1. He took three slow breaths [[*in order to feel calmer / so that the price was clear / to check the screen]].
+2. He told a story [[*to show why the fan was useful / to sleep better / in order to drink water]].
+3. He practised every evening [[*so that he felt sure / in order to the sister / for sleep]].
+## Exercise 2: Before or on the day?
+1. write a short script [[*before / on the day]]
+2. arrive early [[*on the day / before]]
+3. practise in front of a mirror [[*before / on the day]]
+## Exercise 3: Your reason
+1. Why do you practise your talk aloud? [[write: I practise aloud so that I can hear which sentences are too long.]]
+
+# Speaking Task =
+
+# Case Study: The Launch With No Light
+You are at the launch of a solar fan. After two minutes the power in the hotel goes off. No light, no microphone, 80 customers in the dark. The fan has a small battery.
+1. What do you say in the first ten seconds?
+2. How can you use the moment for your product?
+3. What do you do about the microphone?
+[[write: I say loudly, "Please stay in your seats. This is exactly why we made our fan!" I switch it on, and people can feel the air. Then I ask them to come closer in order to hear me, and we use the lights of our phones. It becomes the best part of the launch.]]
+
+# Writing: Tips For A New Colleague
+Write an email to a colleague who gives a first talk next week. Give four tips with reasons (to, in order to, so that). Write 80 to 100 words.
+[[write: Dear Bisma, I heard that you will present our new lamp on Tuesday. Congratulations! Here are four tips that helped me. Write only five points on a card, so that you can look at the people. Practise aloud in order to find the long sentences. Visit the room one day before to test the microphone. On the day, arrive early so that you have time for a cup of tea. And remember: everybody in the room wants you to do well. If you like, we can practise together on Monday. Good luck! Kamran]]
+**Check your writing:** four tips / so that / in order to / a friendly end.
+
+# Professional Tip
+Nervous energy and happy energy feel almost the same. Say to yourself, "I'm excited," and not, "I'm afraid." Your voice will believe you.
+
+=roleplay
+A colleague is very nervous before a talk.
+* Take three slow breaths. You are well prepared. = Kind and useful.
+- Don't be nervous! = It never helps.
+- I hope that you don't forget everything. = Oh no!
+
+You forget your next point.
+* I smile, look at my card and go on. = Nobody will notice.
+- I say sorry five times. = Now everybody notices.
+- I leave the room. = They came to hear you.
+
+You want to show why the fan is useful.
+* Let me tell you about a family with long power cuts. = A story stays in the mind.
+- It has 14 watts and 3 blades. = Facts are good, but later.
+- It's useful because it's useful. = This is not a reason.
+
+Why do you visit the hall one day before?
+* In order to check the microphone and the screen. = Correct and smart.
+- For check the microphone. = Say "to check".
+- So that to sit there. = "So that" needs a person and a verb.
+
+=order
+Put Kamran's preparation in order.
+He wrote a short script.
+He practised every evening.
+He visited the hotel hall.
+He arrived early on Friday.
+He took three slow breaths.
+He smiled and began.
+
+Make the sentence.
+He arrived
+early
+so that
+he had
+time
+to relax.
+
+Make the sentence.
+She wrote
+a script
+in order
+to
+organise
+her ideas.
+
+=mistake
+He went there *for check* the screen. = to check | Purpose: "to" + verb.
+I speak slowly so that *to understand you* me. = you understand | "So that" + person + verb.
+In order *organise* my ideas, I write a list. = to organise | "In order to".
+He had never *spoke* in public before. = spoken | Speak, spoke, spoken.
+His heart was *beat* fast. = beating | "Was" + -ing.
+He *feel* calmer after a minute. = felt | Past: felt.
+
+=race
+auto
+
+=sort
+groups: Helps | Doesn't Help
+Helps: five points on a card
+Helps: three slow breaths
+Helps: arriving early
+Helps: practising aloud
+Doesn't Help: no sleep
+Doesn't Help: ten cups of coffee
+Doesn't Help: reading 20 pages aloud
+Doesn't Help: thinking about every mistake
+
+=gaps Fill The Tips
+Write a short script in [[order]] to organise your ideas. Keep only five points so [[that]] people can follow you.
+[[Practise]] in front of a mirror. Visit the hall [[to]] check the microphone. On the day, [[arrive]] early and take three slow [[breaths]].
+extra: for, breathe, late
+
+@id 751
+@replaced Practice: polite disagreement
+@can
+I can say if I prefer slides or talking, and why.
+I can support my view with an example.
+I can turn a rude sentence into a polite one.
+I can suggest a middle way.
+
+# Lead In
+The presenter clicks. It is slide 31 of 58. Your neighbour has closed his eyes.
+1. What makes you tired in a presentation?
+2. What was the last talk that you really liked?
+3. Do you read slides or listen to the speaker?
+
+# Debate Question = Discussion question
+# Points For And Against = For and against
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| slide deck | all the slides of a presentation | a short slide deck
+| handout | a paper with information for the listeners | give out a handout
+| detailed | with a lot of information | a detailed report
+| confident | sure of yourself | sound confident
+| point | one idea in a talk | make a clear point
+| fluently | easily and without stops | speak fluently
+| eye contact | looking at people's eyes | keep eye contact
+| bore | make somebody tired and not interested | bore the audience
+
+# Useful Phrases =
+
+# Listening: Forty Slides
+> Tania: Asad, how many slides do you have for tomorrow?
+> Asad: Forty-two. I have twenty minutes.
+> Tania: That's less than thirty seconds for each slide!
+> Asad: But the director wants all the details.
+> Tania: I see your point. He wants them, but does he want them on the wall?
+> Asad: What do you suggest?
+> Tania: Show six slides, and put the rest in a handout. He can read it in the evening.
+> Asad: Six! And what do I do with my hands?
+> Tania: Talk with them, Asad. Like you are doing now.
+
+1. How many slides does Asad have? [[*42 / 20 / 6]]
+2. How long is his talk? [[*20 minutes / 42 minutes / 30 seconds]]
+3. What does Tania suggest? [[*Six slides and a handout / No slides / More slides]]
+4. What does the director want? [[*All the details / A short nap / Fewer details]]
+
+# Reading: The Teacher With The Mango
+Professor Idrees taught economics in Multan for thirty-five years, and he never used a single slide. When the university bought projectors for all rooms, he put his umbrella on his.
+One June morning he came in with a mango. He put it on the table and said nothing. The students waited. "How much is it worth?" he asked at last. "Fifty rupees," somebody said.
+"Here, yes," said the professor. "Now you are in London, and it is December." The price went up to a thousand. "Now you have eaten nine mangoes, and this is the tenth." It fell to zero, and everybody laughed. "Now it is the last one from your grandfather's tree, and the tree is gone."
+Nobody said a price. The room was very quiet.
+"Good," he said. "Today we have learned everything about value." Then he cut the mango into small pieces and gave everyone a bite.
+One of his students runs a bank today. "I have seen perhaps nine thousand slides in my life," she says. "I remember none of them. I remember the mango."
+1. What did he do with the projector? [[*He put his umbrella on it / He sold it / He broke it]]
+2. What was the lesson about? [[*Value / Fruit / London]]
+3. When was the price zero? [[*After nine mangoes / In December / In the morning]]
+4. What does the student remember? [[*The mango / 9,000 slides / The umbrella]]
+
+# Grammar In Context: Fewer And Less
+**fewer** + things you can count: fewer slides. **less** + things you can't count: less text, less time.
+1. We need [[*fewer / less / little]] slides.
+2. There should be [[*less / fewer / few]] text on each slide.
+3. We have [[*less / fewer / many]] time than I thought.
+4. I made [[fewer]] mistakes today. (mistakes: you can count them)
+
+# Practice
+## Exercise 1: For fewer or for more slides?
+1. "The audience listens to you, not to the screen." [[*fewer slides / more slides]]
+2. "People can read them again later." [[*more slides / fewer slides]]
+3. "You look confident and natural." [[*fewer slides / more slides]]
+## Exercise 2: Polite Disagreement
+Make each sentence more polite. Use a phrase from the table.
+1. You are wrong. Slides must have a lot of text. [[write: I see your point, but I think slides do not need a lot of text.]]
+2. That is a bad idea. [[write: I understand that, however I am not sure it will work.]]
+3. No, I do not agree. [[write: With respect, I do not agree, because many people prefer to listen.]]
+4. Nobody reads short slides. [[write: I see your point, but many people prefer to listen when the slides are short.]]
+5. That is not true for our company. [[write: I understand that, however in our company the situation is different.]]
+
+# One Minute Speech Plan = Speaking task: 1-minute speech plan
+
+# Case Study: Two Audiences, One Talk
+You speak to 60 people. Half of them are engineers, who love details. The other half are shop owners, who are tired after a long day. You have 25 minutes.
+1. What do you show on the screen?
+2. What do you do for the engineers?
+3. How do you begin?
+[[write: I show eight slides with big photos and one number each. I begin with the story of one shop owner who saved 20,000 rupees a month. For the engineers I have a detailed handout with all the technical numbers, and I offer them ten extra minutes at the end.]]
+
+# Writing: Your Opinion
+Should presentations use fewer slides and more talking? Write 80 to 100 words with two reasons, an example and a middle way.
+[[write: In my view, presentations should use fewer slides and more talking. The main reason is that people cannot read and listen at the same time. For example, in our last meeting there were 40 slides, and nobody remembered the main point. Another reason is that a speaker without a wall of text looks more confident and keeps eye contact. Some people say that details are important. That is a fair point, so I suggest a middle way: ten short slides and a two-page handout. To sum up, the screen should help the speaker, not replace him.]]
+**Check your writing:** In my view / The main reason / For example / a middle way.
+
+# Professional Tip
+Press the letter B during a slide show. In most programs the screen goes black, and all eyes come back to you.
+
+=roleplay
+A colleague shows you a slide with 200 words.
+* It's very detailed. Could we put some of it in a handout? = Friendly, with a solution.
+- I can't read that! = True, but not helpful.
+- It's fine. = The audience will suffer.
+
+Somebody says: "Slides must have a lot of text."
+* I see your point, but people can't read and listen at once. = Polite, with a strong reason.
+- You are wrong. = Too direct.
+- With respect, no. = Give a reason too.
+
+You have ten minutes less than planned.
+* I'll show only the three most important slides. = Flexible and professional.
+- I'll speak twice as fast. = Nobody can follow.
+- I'll cancel the talk. = Not necessary.
+
+The projector breaks down.
+* No problem. Let me tell you the main idea. = You are the presentation!
+- Sorry, then I can't speak. = You know your topic.
+- (You repair it for 15 minutes.) = The audience leaves.
+
+=order
+Put the speech in order.
+In my view, presentations should use fewer slides.
+The main reason is that people can't read and listen at once.
+For example, nobody remembers our 40 slides from last week.
+Some people say that details are important.
+So I suggest ten slides and a short handout.
+
+Make the sentence.
+With respect,
+I do not
+agree,
+because
+short slides
+are clearer.
+
+Make the sentence.
+There should be
+less
+text
+on
+each
+slide.
+
+=mistake
+We need *less* slides. = fewer | "Fewer" + things you can count.
+There is too *many* text on it. = much | "Much" + things you can't count.
+I *am agree* with you. = agree | "Agree" is a verb.
+Short slides are *more clear* than long ones. = clearer | Clear, clearer, clearest.
+The main reason *is because* people are tired. = is that | "The reason is that ...".
+He speaks *fluent*. = fluently | Adverb after a verb.
+
+=race
+vocab
+
+=sort
+groups: On The Screen | In The Handout
+On The Screen: one big photo
+On The Screen: a short title
+On The Screen: one number
+On The Screen: three words
+In The Handout: a table with 60 numbers
+In The Handout: the full contract terms
+In The Handout: all addresses
+In The Handout: two pages of details
+
+=gaps Fill The Opinion
+In my [[view]], presentations should use [[fewer]] slides. The main [[reason]] is that people cannot read and listen at the same time.
+Some people say that details are important. That is a [[fair]] point, so I suggest a short [[handout]] with all the details.
+extra: less, mango, unfair
+
+@id 769
+@can
+I can explain why a project is over budget.
+I can use words like overspend, forecast and cut costs.
+I can suggest an action and name the risk.
+I can ask my manager for approval.
+
+# Lead In
+You planned a family wedding for 500,000 rupees. One week before the day you have spent 480,000, and the food is not paid.
+1. What do you do?
+2. Who do you tell?
+3. What could you have done earlier?
+
+# The Situation =
+# Vocabulary And Collocations = Key vocabulary
+Useful collocations: **stay within** budget, **go over** budget, **cut** costs, **make** a forecast, **increase** the profit margin.
+
+# Discussion Questions =
+# Useful Phrases = Useful phrases for opinions and suggestions
+
+# Pronunciation: Big Numbers
+Say big numbers in groups: 1,700,000 = one **MIL**lion | seven **HUN**dred **THOU**sand. 15% = fif**TEEN** per**CENT**.
+1. 1,700,000 is [[*one million seven hundred thousand / seventeen million / one hundred seventy thousand]].
+2. In "fifteen" the strong part is [[*TEEN / FIF]], in "fifty" it is "FIF".
+
+# Listening: Sidra And Mr. Khalid
+> Sidra: Mr. Khalid, do you have ten minutes? It's about the box project.
+> Mr. Khalid: Of course. Is it bad news?
+> Sidra: We have a problem, and I have a plan. We have spent 1.7 million, and we are only 60 percent finished.
+> Mr. Khalid: What went wrong?
+> Sidra: Two things. Cardboard is 15 percent more expensive, and the machine broke down.
+> Mr. Khalid: And your plan?
+> Sidra: I suggest that we stop the fast delivery and finish one week later. That saves 150,000 rupees.
+> Mr. Khalid: Did you ask the customer?
+> Sidra: I called them this morning. One week later is fine for them.
+> Mr. Khalid: Good. You have my approval. And thank you for coming early.
+
+1. How much money have they spent? [[*1.7 million / 60 percent / 150,000]]
+2. What are the two reasons? [[*Cardboard prices and the machine / The customer and the rain / Salaries and rent]]
+3. How much does Sidra's plan save? [[*150,000 rupees / 1.7 million rupees / Nothing]]
+4. What had she already done? [[*Called the customer / Bought a new machine / Stopped the work]]
+
+# Reading: The House With No Stairs
+Rashid built his own house in Mirpur Khas. He was a careful man, and he had a notebook with every price: bricks, doors, windows, paint. The total was 3.2 million rupees. He had 3.3 million. "Perfect," he said.
+Then the price of steel went up. His wife wanted a bigger kitchen. His uncle said that no gentleman lives without a marble floor. Each change was small. "It's only 40,000," said Rashid. He said that eleven times.
+In March the money was finished. The house had a marble floor, a wonderful kitchen, and an upper floor with three bedrooms. It did not have any stairs.
+For seven months the family looked up at their bedrooms and slept downstairs. The children thought that it was funny. Rashid did not.
+Today he helps other people in his town to plan their houses. He asks each of them the same question: "What must you have on the first night?" They write it down, and this list is paid first. "And then," he says, "take one tenth of your money, put it in an envelope, and write on it: Stairs."
+1. How much more money than the plan did he have at first? [[*100,000 rupees / 40,000 rupees / Nothing]]
+2. How often did he say, "It's only 40,000"? [[*Eleven times / Once / Three times]]
+3. What was missing in the house? [[*Stairs / A kitchen / A floor]]
+4. What is in the envelope "Stairs"? [[*Extra money for problems / A plan / Photos]]
+
+# Grammar In Context: Higher Than Planned
+To compare the plan and the reality: The costs are **higher than planned**. It took **longer than expected**.
+1. Our expenses are [[*higher than / high than / more high than]] the budget.
+2. The work took [[*longer than expected / long than expected / more long]].
+3. We have spent [[*more / much / most]] than we planned.
+4. The price went [[up]] by 15 percent.
+
+# Practice
+## Exercise 1: Can the team control it?
+1. The price of cardboard goes up. [[*no / yes]]
+2. The team pays extra for fast delivery. [[*yes / no]]
+3. Nobody checks the machine for a year. [[*yes / no]]
+## Exercise 2: Choose the word
+1. We have [[*overspent / overtaken / overslept]] by 200,000 rupees.
+2. The [[*forecast / fork / foreign]] for next month is better.
+3. We must [[*cut / break / kill]] costs.
+## Exercise 3: Tell your manager
+1. The project is over budget. Give the problem and your plan in two sentences. [[write: Our expenses are higher than the budget because the cardboard price rose by 15 percent. I suggest that we compare two new suppliers this week.]]
+
+# Case Study: Over Budget = Decision task
+# Present Your Solution = Speaking task: present your solution
+
+# Writing: An Email To Mr. Khalid
+Explain the problem, give two reasons, suggest one action and ask for approval. Write 80 to 100 words.
+[[write: Dear Mr. Khalid, I am writing about the box project. Our budget was 2,000,000 rupees, and our expenses are now 1,700,000, but the work is only 60 percent complete. There are two reasons. The price of cardboard went up by 15 percent, and we paid extra for fast delivery. I suggest that we stop the fast delivery and finish one week later. The benefit is that we save about 150,000 rupees. The customer has already agreed. I would like your approval by tomorrow. Kind regards, Sidra Anwar]]
+**Check your writing:** the numbers / two reasons / I suggest that we / approval.
+
+# Professional Tip
+Look at the budget every Friday, not at the end. A small hole on Friday is a big hole in two months.
+
+=roleplay
+The project is over budget. You see it first.
+* I tell my manager today and bring a plan. = Early news is good news.
+- I wait until the end. = Then nobody can help.
+- I change the numbers a little. = This is dishonest and dangerous.
+
+Mr. Khalid asks: "What went wrong?"
+* There are two reasons: the cardboard price and the machine. = Short, clear facts.
+- Everything! = Not exact.
+- It was the driver. = Blame doesn't save money.
+
+A colleague wants to use cheaper, thinner cardboard.
+* The risk is that the boxes break. Let's test a few first. = You name the risk and suggest a test.
+- Great, cheap is cheap! = And the biscuits?
+- No. = Give a reason.
+
+You want your manager's yes.
+* I would like your approval to change the delivery. = Professional and clear.
+- Approve me. = The words are wrong.
+- I did it already. = Ask before, not after.
+
+=order
+Put the talk in order.
+Our budget was two million rupees.
+Our expenses are higher than planned.
+The main reasons are the cardboard price and the machine.
+I suggest that we stop the fast delivery.
+The benefit is that we save 150,000 rupees.
+I would like your approval.
+
+Make the sentence.
+Our expenses
+are
+higher
+than
+the
+budget.
+
+Make the sentence.
+I suggest
+that we
+look for
+another
+supplier.
+
+=mistake
+We have *overspend* by 200,000 rupees. = overspent | "Have" + third form.
+The price went up *with* 15 percent. = by | "Go up by".
+Our costs are *more high* than planned. = higher | High, higher.
+I suggest that we *to cut* costs. = cut | "Suggest that we" + verb.
+The work is only 60 percent *completely*. = complete | "Is" + adjective.
+I would like your *approve*. = approval | "Approval" is the noun.
+
+=race
+auto
+
+=sort
+groups: Saves Money | Costs More
+Saves Money: compare three suppliers
+Saves Money: plan the delivery early
+Saves Money: check the machine every month
+Saves Money: ask for a discount
+Costs More: order everything at the last minute
+Costs More: use fast delivery every week
+Costs More: change the plan eleven times
+Costs More: repair the same machine again and again
+
+=gaps Fill The Report
+Our [[budget]] was 2,000,000 rupees, but our [[expenses]] are higher than planned. We have [[overspent]] because the price of cardboard went up [[by]] 15 percent.
+I [[suggest]] that we look for another [[supplier]].
+extra: stairs, with, overspend
+
+@id 781
+@can
+I can hear and say the strong part of business words.
+I can say "increase" as a noun and as a verb.
+I can sound clear and natural in a presentation.
+I can speak about my company for one minute.
+
+# Lead In
+You say "de-VE-lop-MENT" on the phone. The client asks, "Sorry, what?" You say it again, louder.
+1. Does louder help?
+2. Which business word is hard for you to say?
+3. Do people ask you to repeat words?
+
+# Pronunciation: Word Stress = Pronunciation focus: word stress
+# Tips For Pakistani Learners = Tips for Pakistani learners
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| profit | the money left after all costs | make a profit
+| market | the people who may buy a product | enter a new market
+| result | what you get at the end | a good result
+| management | the people who lead a company | the senior management
+| competitive | as good or cheap as others | a competitive price
+| employee | a person who works for a company | a new employee
+| negotiate | talk to agree on a price | negotiate a contract
+| opportunity | a good chance | a great opportunity
+
+# Stress Table = Stress table
+# Useful Phrases = Shadowing script
+# Tongue Twister = Tongue twister
+
+# Listening: The Strong Part
+> Trainer: Good morning. Say this word: "manager".
+> Faiza: Ma-NA-ger.
+> Trainer: Almost. The first part is the strong one: MAN-ager. Clap when you say it.
+> Faiza: MAN-ager. MAN-ager. Oh, it feels like a drum!
+> Trainer: Exactly. Now "report".
+> Faiza: RE-port?
+> Trainer: This time it's the second part: re-PORT.
+> Faiza: So on Monday the MAN-ager wants the re-PORT.
+> Trainer: Wonderful. I understood every word.
+
+1. Which part is strong in "manager"? [[*The first / The second / The third]]
+2. Which part is strong in "report"? [[*The second / The first]]
+3. What helps Faiza? [[*Clapping / Shouting / Writing]]
+4. What does the manager want on Monday? [[*The report / A drum / A trainer]]
+
+# Reading: The Desert Mistake
+Waleed sells sweets from Bahawalpur to hotels in the Gulf. His English is good, and he speaks fast. But for a year he had a small problem that he did not know about.
+In every call he said proudly, "Our company has the best DE-sert." He made the first part strong. The buyers were polite. "Yes," they said, "we have a very good one here too."
+They were talking about sand.
+One day a buyer from Muscat could not stop himself. "Mr. Waleed," he said, "please forgive me. Do you want to sell me a desert? We have enough of it." There was a silence. Then both men laughed for a full minute.
+de-SSERT, with a strong second part, is the sweet thing after dinner. DE-sert is the place with camels. It is one small beat, and it is a very different business.
+Now Waleed keeps a list of words next to his phone, with the strong part in red. His new box has a camel on it with a piece of cake in its mouth. It is his best seller.
+1. What does Waleed sell? [[*Sweets / Sand / Camels]]
+2. What did the buyers think he said? [[*A dry place with sand / A sweet dish / A hotel]]
+3. Which part is strong in the sweet "dessert"? [[*The second / The first]]
+4. What is on his new box? [[*A camel with cake / A phone / A red word]]
+
+# Grammar In Context: Noun Or Verb?
+Some words are both. Noun = first part strong: an **IN**crease. Verb = second part strong: to in**CREASE**.
+1. "We signed the CONtract." Here it is a [[*noun / verb]].
+2. "Prices will inCREASE." Here it is a [[*verb / noun]].
+3. "They exPORT rice." Here it is a [[*verb / noun]].
+4. "Our EXports are growing." Here it is a [[*noun / verb]].
+
+# Practice
+## Exercise 1: Find the strong part
+1. customer [[*CUS / TO / MER]]
+2. result [[*SULT / RE]]
+3. economy [[*CON / E / MY]]
+4. employee [[*PLOY / EM / EE]]
+5. company [[*COM / PA / NY]]
+## Exercise 2: First or second?
+1. profit [[*first / second]]
+2. accept [[*second / first]]
+3. product [[*first / second]]
+4. market [[*first / second]]
+## Exercise 3: Your own words
+1. Write two words from your job and put the strong part in capital letters. [[write: DElivery is not right, it is deLIVery. My second word is INvoice.]]
+
+# Speaking Task = Speaking task: 60-second fluency challenge
+
+# Case Study: The Call Nobody Understands
+Your colleague Naveed knows a lot, but foreign clients often say, "Could you send that by email?" after two minutes on the phone. He thinks that they don't like him.
+1. What may be the real reason?
+2. How do you tell him kindly?
+3. What can he practise in ten minutes a day?
+[[write: Maybe the clients don't hear the strong parts of his words. I would say, "Naveed, you explain things so well. I did a course about word stress, and it helped me a lot. Shall we practise together?" Every day we can take five words, clap them and record one minute on the phone.]]
+
+# Writing: Your Company In Words
+Write 60 to 80 words about your company or a company that you know. Use at least six words from the stress table. Then read it aloud and clap.
+[[write: I work for a small company in Sialkot. We produce leather gloves, and we export them to eleven countries. Our product is strong, and our price is competitive. We have forty employees, and every customer is important to us. Last year our profit was a little higher than before. The management wants to enter a new market in Africa. I think that this is a great opportunity, because the economy there is growing.]]
+**Check your writing:** six words / read aloud / clap the strong parts.
+
+# Professional Tip
+When somebody doesn't understand a word, don't say it louder. Say it slower, with one strong part, and then use it in a sentence.
+
+=roleplay
+A client says: "Sorry, what was that word?"
+* conTRACT, no, sorry: CONtract. The paper that we sign. = You correct the stress and explain the word.
+- CONTRACT!!! = Louder doesn't help.
+- Forget it. = The word was important.
+
+You read "to increase" in your speech. It is a verb.
+* inCREASE = Verb: second part strong.
+- INcrease = This is the noun.
+- in-crease, both the same = English needs one strong part.
+
+You want to learn a new long word.
+* I listen to it in a dictionary app and clap. = Eyes, ears and hands together.
+- I only read it. = You can't hear the stress.
+- I say it like in Urdu. = The rhythm is different.
+
+You are nervous and speak very fast.
+* I slow down and make the strong parts longer. = Now everybody can follow.
+- I speak faster to finish. = Nobody understands you.
+- I whisper. = They can't hear you.
+
+=order
+Put the steps in order.
+Listen to the word in a dictionary app.
+Find the strong part.
+Clap when you say it.
+Say it in a sentence.
+Record yourself and listen.
+
+Make the sentence.
+The MANager
+wants
+the rePORT
+on
+Monday.
+
+Make the sentence.
+We want
+to exPORT
+our PROducts
+to
+a new
+MARket.
+
+=mistake
+The strong part of "manager" is the *second* one. = first | MAN-ager.
+The strong part of "report" is the *first* one. = second | re-PORT.
+"To inCREASE" is a *noun*. = verb | Second part strong: verb.
+"A CONtract" is a *verb*. = noun | First part strong: noun.
+The strong part is *shorter* than the others. = longer | Longer, louder, higher.
+We want to enter *in* a new market. = (no "in") | "Enter a market".
+
+=race
+vocab
+
+=sort
+groups: First Part Strong | Second Part Strong
+First Part Strong: profit
+First Part Strong: market
+First Part Strong: product
+First Part Strong: company
+Second Part Strong: report
+Second Part Strong: result
+Second Part Strong: accept
+Second Part Strong: employee
+
+=gaps Fill The Speech
+Good morning. Our [[profit]] is up this quarter, and the report shows a good [[result]].
+The [[management]] wants to sell more in a new [[market]]. This is a great [[opportunity]] for our [[company]].
+extra: desert, camel, resulting
