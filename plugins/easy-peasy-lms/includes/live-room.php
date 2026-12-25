@@ -350,8 +350,23 @@ function epe_room_rest_state( WP_REST_Request $q ) {
 		$g = epe_get_group( (int) $q['group'] );
 		if ( ! epe_room_role( $g ) ) return epe_room_err( 'You are not in this class.' );
 	}
-	$r = epe_room_live( $g->id );
-	return array( 'room' => $r ? (int) $r->id : 0, 'teacher' => $r ? (int) $r->teacher_id : 0 );
+	$r   = epe_room_live( $g->id );
+	$out = array( 'room' => $r ? (int) $r->id : 0, 'teacher' => $r ? (int) $r->teacher_id : 0 );
+	$guest = '' !== (string) $q['g'];
+	$lead  = ! $guest && 'teacher' === epe_room_role( $g );
+	if ( $q['wait'] && ! $r && ! $lead ) { // a child sits in the waiting room; only the teacher is told who, never another child
+		$key  = $guest ? 'g' . md5( substr( (string) $q['d'], 0, 40 ) ) : 'u' . get_current_user_id();
+		$name = $guest ? substr( trim( sanitize_text_field( (string) $q['name'] ) ), 0, 40 ) : epe_name( get_current_user_id() );
+		$list = epe_room_waiting( $g->id );
+		if ( '' !== $name && ( isset( $list[ $key ] ) || count( $list ) < 30 ) ) { $list[ $key ] = array( $name, time() ); set_transient( 'epe_rw_' . (int) $g->id, $list, 120 ); }
+	}
+	if ( $lead ) $out['waiting'] = array_values( array_map( function ( $w ) { return $w[0]; }, epe_room_waiting( $g->id ) ) );
+	return $out;
+}
+
+/** Children in the waiting room now: key => array( name, last seen ). */
+function epe_room_waiting( $gid ) {
+	return array_filter( (array) get_transient( 'epe_rw_' . (int) $gid ), function ( $w ) { return is_array( $w ) && $w[1] > time() - 45; } );
 }
 
 /** A student comes in: attendance "present" for today (a teacher's own mark is kept), and the teacher is told. */
@@ -605,6 +620,7 @@ function epe_room_page( $gid ) {
 		'ice'      => epe_room_ice(),
 		'portal'   => esc_url_raw( epe_portal_url() ),
 		'meet'     => esc_url_raw( $g->meet_link ),
+		'next'     => epe_class_next( $g ),
 	) );
 	return $back . '<div id="epe-room" class="epe-room" data-role="' . esc_attr( $role ) . '"><h2 class="epe-room-title">' . esc_html( epe_group_label( $g ) ) . '</h2><div class="epe-room-body"><p class="epe-muted">Loading the class room...</p></div></div>';
 }
@@ -663,6 +679,8 @@ function epe_room_guest_page( $token ) {
 	wp_add_inline_style( 'epe-room', epe_portal_font_css() );
 	wp_enqueue_script( 'epe-room', EPE_URL . 'assets/room.js', array(), EPE_VERSION, true );
 	$live = epe_room_live( $g->id );
+	$next = epe_class_next( $g );
+	if ( 'day' === $x->kind && $next && 'Today' !== $next['day'] ) $next = null; // a one-day link is for today, not for the next normal class
 	wp_localize_script( 'epe-room', 'EPE_ROOM', array(
 		'rest'        => esc_url_raw( rest_url( 'epe/v1/room/' ) ),
 		'nonce'       => '',
@@ -679,6 +697,7 @@ function epe_room_guest_page( $token ) {
 		'ice'         => epe_room_ice(),
 		'portal'      => esc_url_raw( home_url( '/' ) ),
 		'meet'        => '',
+		'next'        => $next,
 	) );
 	return '<div id="epe-room" class="epe-room" data-role="guest"><h2 class="epe-room-title">' . ( 'class' === $x->kind ? 'Easy Peasy English Class' : 'Easy Peasy English Trial Class' ) . '</h2><div class="epe-room-body"><p class="epe-muted">Loading the class room...</p></div></div>';
 }
@@ -695,7 +714,14 @@ add_action( 'template_redirect', function () {
 function epe_room_banner( $groups, $who = '', $can_join = true ) {
 	$h = '';
 	foreach ( (array) $groups as $g ) {
-		if ( ! $g || 'active' !== $g->status || ! epe_room_live( $g->id ) ) continue;
+		if ( ! $g || 'active' !== $g->status ) continue;
+		if ( ! epe_room_live( $g->id ) ) { // the teacher is not here yet: the child can already come in and check the microphone
+			$n = epe_class_next( $g );
+			if ( ! $n || 'Today' !== $n['day'] ) continue;
+			$h .= '<div class="epe-live"><div><p class="epe-kicker">' . ( $who ? esc_html( $who ) . '&rsquo;s class &middot; ' : '' ) . 'Class Today At ' . esc_html( $n['label'] ) . '</p><h3>' . esc_html( $g->name ) . '</h3><p>Your teacher has not started yet. ' . ( $can_join ? 'Come in early, check your microphone and camera, and wait for your teacher.' : 'Your child can come in early and check the microphone and camera.' ) . '</p></div>'
+				. ( $can_join ? '<a class="epe-btn epe-btn-big epe-btn-light" href="' . esc_url( epe_room_url( $g->id ) ) . '">Go To The Waiting Room</a>' : '' ) . '</div>';
+			continue;
+		}
 		$h .= '<div class="epe-live epe-live-on"><div><p class="epe-kicker">' . ( $who ? esc_html( $who ) . '&rsquo;s class &middot; ' : '' ) . 'Live now in the portal</p><h3>' . esc_html( epe_group_label( $g ) ) . '</h3><p>Your teacher has started the class.</p></div>'
 			. ( $can_join ? '<a class="epe-btn epe-btn-big epe-btn-live" href="' . esc_url( epe_room_url( $g->id ) ) . '">Join the class</a>' : '' ) . '</div>';
 	}

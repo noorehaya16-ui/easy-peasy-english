@@ -1,5 +1,13 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.19.1
+- **Hidden sections fixed:** headings such as "Key Vocabulary" or "Exercise 3: Choose The Best Answer" were treated as an answers section and hidden from students. Now only real answers sections (Answers, Answer Key, Model Answer) are.
+
+## 1.19.0
+- **Waiting room:** a student who is early can come in before the teacher. The page shows the class time and how long it takes, the own camera, a line that moves with the voice, and a test sound. Other waiting children are never shown. When the teacher starts, the child goes into the class by itself.
+- The student home shows "Class Today At ..." with Go To The Waiting Room.
+- The teacher sees before the start who is already waiting (names, only for the teacher).
+
 ## 1.18.1
 - **Class sounds for everybody:** joining, leaving and raising a hand each have their own sound. The children also see who joined or left. If ten children come at once there is one sound, not ten.
 - When the internet of a child stops for good, the class sees and hears it.

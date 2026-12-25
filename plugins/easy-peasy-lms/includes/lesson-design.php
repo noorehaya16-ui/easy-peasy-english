@@ -82,9 +82,10 @@ function epe_icon( $name, $size = 22 ) {
 
 /** Which icon and colour a section heading gets. */
 function epe_section_kind( $heading ) {
-	$h = strtolower( $heading );
+	$h = trim( strtolower( $heading ) );
+	// 1.19.1: only a real answers section is hidden from students, not "Key Vocabulary" or "Exercise 3: Choose The Best Answer"
+	if ( ! preg_match( '/^exercise\b[^:]*:/', $h ) && preg_match( '/\banswers\b|\banswer key\b|^key$|^(model|sample) answer\b/', $h ) ) return 'answers';
 	$map = array(
-		'answers'  => array( 'answer', 'key' ),
 		'homework' => array( 'homework' ),
 		'goal'     => array( 'goal', 'objective', 'aim' ),
 		'warm'     => array( 'warm' ),

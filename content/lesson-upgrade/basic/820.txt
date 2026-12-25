@@ -1,0 +1,199 @@
+@id 820
+@cefr A1 to A2 (Basic English)
+@replaced Practice: your turn
+@can
+I can read and understand the words on a form.
+I can write my name, date of birth, address and phone number correctly.
+I can ask for help with a form politely.
+I can check a form for mistakes.
+
+# Warm Up Questions
+1. Where do people ask you to fill in a form: bank, school, hospital?
+2. Which information do you write on almost every form?
+3. What is difficult when a form is in English?
+
+# The Task = The task
+
+# Step By Step Guide = Step-by-step guide
+
+# New Words: Form Words = Form words
+
+# Useful Phrases = Useful phrases
+
+# Example Form = Model answer
+
+# Learn It: Asking Politely
+| Direct | Polite
+| Give me a form. | Could I have a form, please?
+| Say it again. | Could you say that again, please?
+| Where I sign? | Where do I sign, please?
+**Tip:** "Could I have ...?" is for things. "Could you ...?" is for help from a person.
+
+# Pronunciation: Spelling Your Name
+On the phone or at a desk, people ask, "How do you spell that?" Say the letters slowly. Some letters are easy to mix up:
+- A sounds like "ay". E sounds like "ee". I sounds like "eye".
+- G sounds like "jee". J sounds like "jay".
+- For two of the same letter say "double": Hassan is H, A, double S, A, N.
+Choose the right answer.
+1. The letter E sounds like [[*"ee" / "ay" / "eye"]].
+2. The letter J sounds like [[*"jay" / "jee" / "zed"]].
+3. For SS we say [[*double S / two time S / S and S and]].
+
+# Dialogue
+| Speaker | Line
+| Receptionist | Good afternoon. How can I help you?
+| Ayesha | Good afternoon. Could I have a registration form, please?
+| Receptionist | Of course. Which course is it for?
+| Ayesha | The evening computer class.
+| Receptionist | Here you are. Please write in block letters.
+| Ayesha | Sorry, what are block letters?
+| Receptionist | They are capital letters, like on this sign.
+| Ayesha | Thank you. And what is an emergency contact?
+| Receptionist | It is a person we can call if there is a problem.
+| Ayesha | I see. I will write my mother's number. Where do I sign?
+| Receptionist | At the bottom, next to the date.
+
+# Listening: Check Your Understanding
+Listen to the dialogue again (use Listen or Listen Slowly above). Then choose the right answer.
+1. What does Ayesha ask for? [[*A registration form / A computer / A phone number]]
+2. When is her class? [[*In the evening / In the morning / At the weekend]]
+3. What are block letters? [[*Capital letters / Small letters / Numbers]]
+4. Whose number does she write as the emergency contact? [[*Her mother's / Her brother's / Her teacher's]]
+5. Where does she sign? [[*At the bottom / At the top / On another page]]
+
+# Reading: Notice At The Institute
+**City Computer Institute, Lahore: How To Register**
+Evening classes start on Monday, 4 January. Classes are from 5 p.m. to 7 p.m., Monday to Thursday. There are only twenty places in each class.
+To join, please fill in the registration form at the front desk. Write in block letters and use a blue or black pen. Do not use a pencil. Bring one photo and a copy of your ID card.
+Write a phone number that works. We will send you a message with your class room number. If you are under eighteen, your mother or father must also sign the form.
+The front desk is open from 10 a.m. to 6 p.m., Monday to Saturday. The last day to give in your form is Saturday, 2 January. If you need help with the form, please ask us. We are happy to help.
+Choose True or False.
+1. Classes are in the evening. [[*True / False]]
+2. You can write the form with a pencil. [[*False / True]]
+3. You must bring one photo. [[*True / False]]
+4. The front desk is open on Sunday. [[*False / True]]
+5. A parent must sign if you are sixteen. [[*True / False]]
+
+# Practice
+## Exercise 1: Match each label with the correct information
+1. Nationality [[*Pakistani / Teacher / 05/07/2001]]
+2. Date of birth [[*05/07/2001 / 0312 5558899 / Teacher]]
+3. Occupation [[*Teacher / Pakistani / Brother, 0333 1112233]]
+4. Mobile number [[*0312 5558899 / 05/07/2001 / Pakistani]]
+5. Emergency contact [[*Brother, 0333 1112233 / 0312 5558899 / Teacher]]
+## Exercise 2: Write the form word
+1. Your job or study: [[occupation]]
+2. Your name in your own handwriting: [[signature]]
+3. The country of your passport: [[nationality]]
+4. The day you were born: date of [[birth]]
+## Exercise 3: Which one is written correctly?
+1. Full name in block letters [[*SANA MALIK / sana malik / Sana malik]]
+2. Date (day, month, year) for 9 March 2001 [[*09/03/2001 / 03/09/2001 / 2001/09/03]]
+3. A city [[*Lahore / lahore / LahorE]]
+## Exercise 4: Fill in your own form (you can use made-up details)
+1. Full name: [[write: SANA MALIK]]
+2. Date of birth: [[write: 09/03/2001]]
+3. Nationality: [[write: Pakistani]]
+4. Mobile number: [[write: 0300 1234567]]
+5. Address: [[write: House 8, Street 2, Gulberg, Lahore]]
+6. Occupation: [[write: Shop assistant]]
+7. Emergency contact: [[write: Father, 0321 7654321]]
+**Checklist:** Did you use capital letters for names? Did you write the date as day/month/year? Does your phone number have 11 digits? Is your spelling correct? Did you sign and write the date?
+
+# Speaking Task
+Work with a partner. Student A is the receptionist and Student B is a new student.
+- Student A asks: What is your full name? How do you spell that? What is your date of birth? What is your phone number? What do you do?
+- Student A writes the answers on a form. Student B checks it.
+- Then change roles.
+**Your teacher listens for:** clear letters when you spell your name, one number at a time for the phone number, and please and thank you.
+
+# Writing: A Message To The Institute
+You made a mistake on your form: your phone number is wrong. Write a short message (30 to 40 words) to the institute.
+[[write: Good morning. My name is Sana Malik. I am in the evening computer class. My phone number on the form is not correct. The correct number is 0300 1234567. Could you change it, please? Thank you.]]
+**Check your message:** your name / what is wrong / the correct number / a polite question / thank you.
+
+# Real Life Tip
+Do not write your real ID card number or bank details on a form if you do not know the place. Ask first: "Why do you need this information?" It is polite, and it keeps you safe.
+
+# Homework = Homework idea
+
+=== Role-Play | roleplay
+You want a form at the front desk.
+* Could I have a registration form, please? = Polite and clear.
+- Give me form. = This sounds rude, and "a" is missing.
+- I am a form. = This is not correct.
+
+The receptionist says: "Please write in block letters." You do not understand.
+* Sorry, what are block letters? = You ask politely. That is a good idea.
+- Yes, yes. = If you do not understand, ask.
+- No, I do not like it. = This does not help you.
+
+She asks: "How do you spell your name?"
+* H, A, double S, A, N. = You say the letters slowly.
+- My name is Hassan. = She wants the letters.
+- Hassan is good. = This does not answer the question.
+
+She asks: "What is your occupation?"
+* I am a tailor. = Occupation is your job.
+- I am from Multan. = That is your city.
+- I am twenty-six. = That is your age.
+
+You finished the form. You want to know the place for your name.
+* Where do I sign, please? = A correct and polite question.
+- Where I sign? = The word "do" is missing.
+- Sign where you? = The words are not in the right order.
+
+=== Put It In Order | order
+Put the steps in the right order.
+Ask for a form at the desk.
+Read the whole form first.
+Write your name and details.
+Check your spelling.
+Sign and write the date.
+Give the form back.
+
+Put the address in the right order, from small to big.
+House 12,
+Street 4,
+Model Town,
+Lahore,
+Pakistan
+
+Make the question.
+Could
+I
+have
+a form,
+please?
+
+=== Find The Mistake | mistake
+Could I *has* a form, please? = have | After could we use the base verb.
+Where *I sign*? = do I sign | A question needs do.
+My *born date* is 14 March 1998. = date of birth | The form words are "date of birth".
+My occupation is *Pakistani*. = student | Occupation is a job or study. Pakistani is a nationality.
+I live in *lahore*. = Lahore | A city has a capital letter.
+How do you *spelling* that? = spell | After do you we use the base verb.
+
+=== Word Race | race
+full name = your first name and your family name
+date of birth = the day you were born
+nationality = the country of your passport
+occupation = your job or study
+emergency contact = a person to call if there is a problem
+signature = your name in your own handwriting
+block letters = CAPITAL LETTERS
+address = the house, street and city where you live
+receptionist = the person at the front desk
+register = put your name on a list to join
+
+=== Sort It | sort
+groups: Name | Address | Job
+Name: AYESHA KHAN
+Name: Bilal Ahmed
+Name: Sana Malik
+Address: House 12, Street 4
+Address: Model Town, Lahore
+Address: Flat 3, Gulshan, Karachi
+Job: Student
+Job: Shop assistant
+Job: Nurse

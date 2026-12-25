@@ -108,3 +108,6 @@ Games tab (pack games, 6 or 7): flashcards, listen_and_tap, memory_match, senten
 
 ### Pushing Live
 `tools/push-lesson-upgrade.py <file.json>`: needs LMS 1.11.0 or newer live (games follow their lesson to students). It saves a backup of each lesson first (`audits/backups/`), updates the lesson, then adds the new game lessons (skips any that exist). `--dry` shows what would change.
+
+### Batches (from 25 Dec 2026)
+Write each lesson as a text file `content/lesson-upgrade/<level>/<id>.txt` and build with `python3 -I content/lesson-upgrade/build_md.py content/lesson-upgrade/<level> <folder with the live lessons as id.json>`. The builder stops if an old section is not kept (or not listed under `@replaced`, for old exercises that were made interactive), if a needed section is missing, or if a heading has "answer" or "key" in it (live LMS below 1.19.1 hides such sections from students). Read live lessons one at a time, not many at once.
