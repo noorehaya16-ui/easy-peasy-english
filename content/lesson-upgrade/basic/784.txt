@@ -1,0 +1,160 @@
+@id 784
+@cefr A1 (Basic English)
+@replaced Practice
+@can
+I can ask questions with what, where and who.
+I can put the words of a question in the right order.
+I can answer simple questions about my name, home and job.
+I can find out three facts about a new person.
+
+# Warm Up Questions = Warm-up questions
+
+# New Words And Phrases = New words
+
+# Pronunciation: Question Words
+**What** starts with a soft "w" sound: "wot". **Where** sounds like "wair". **Who** starts with an "h" sound: "hoo". We do not say the w in who.
+The voice goes down at the end of these questions:
+- What is your name? (down)
+- Where do you live? (down)
+- Who is that man? (down)
+Choose the right answer.
+1. Who starts with the sound [[*h / w / k]].
+2. Where sounds the same as [[*wear / were / we]].
+3. In "Where do you live?" the voice goes [[*down / up]] at the end.
+
+# Learn It = Learn it
+
+# Dialogue = Dialogue
+
+# Listening: Check Your Understanding
+Listen to the dialogue again (use Listen or Listen Slowly above). Then choose the right answer.
+1. Where does Nadia live? [[*In Gujranwala / In Lahore / In Sialkot]]
+2. Where does Hamid live? [[*In Lahore, near the market / In Gujranwala / Near the school]]
+3. What is Hamid's job? [[*He is an engineer / He is a teacher / He is a doctor]]
+4. Who is Nadia's teacher? [[*Mr Saeed / Hamid / Miss Nida]]
+5. What does Nadia say about her teacher? [[*He is very kind / He is very tall / He is new]]
+
+# Reading: The New Neighbour
+There is a new family on our street. Today I meet the father at the shop. I ask, "What is your name?" He says, "My name is Adnan. What is yours?" I tell him, "I am Yasir. I live in house number nine."
+Mr Adnan is from Quetta. He is a cook, and he works in a restaurant near the park. "Who lives with you?" I ask. "My wife, my son and my mother," he says. His son is eight years old. His hobby is football, the same as my son's hobby!
+Then Mr Adnan asks me some questions. "Where is the nearest school?" "It is behind the mosque," I say. "And where do you buy fresh milk?" "At this shop, before eight o'clock."
+We walk home together. Good questions help you make a new friend quickly.
+Choose the right answer.
+1. Who is the new neighbour? [[*Mr Adnan / Yasir / a teacher]]
+2. Where is he from? [[*Quetta / Lahore / Karachi]]
+3. What is his job? [[*He is a cook / He is a shopkeeper / He is a driver]]
+4. Where is the nearest school? [[*Behind the mosque / Near the park / In the shop]]
+5. What is his son's hobby? [[*Football / Cooking / Reading]]
+
+# Practice
+## Exercise 1: Write what, where or who
+1. [[What]] is your phone number?
+2. [[Where]] is the hospital? (a place)
+3. [[Who]] is your neighbour? (a person)
+4. [[What]] is your favourite colour?
+## Exercise 2: Put the words in the right order
+1. is / name / your / what [[What is your name?]]
+2. live / where / you / do [[Where do you live?]]
+3. is / who / teacher / your [[Who is your teacher?]]
+4. job / what / is / her [[What is her job?]]
+## Exercise 3: Choose the best reply
+1. Where do you work? [[*In a bank. / A teacher. / At nine o'clock.]]
+2. Who is he? [[*He is my brother. / In Karachi. / Cricket.]]
+3. What is your hobby? [[*Reading. / In Sialkot. / My uncle.]]
+## Exercise 4: Write a question for each sentence
+1. I live in Sialkot. [[write: Where do you live?]]
+2. She is my sister. [[write: Who is she?]]
+3. My favourite food is biryani. [[write: What is your favourite food?]]
+
+# Speaking Task = Speaking task
+**Your teacher listens for:** the question word first, "do" in "Where do you live?", and a full answer.
+
+# Writing: Questions For A New Neighbour
+A new neighbour moves to your street. Write five questions you want to ask. Use what, where and who.
+[[write: What is your name? Where are you from? Where do you work? Who lives with you? What is your favourite food?]]
+**Check your writing:** a question word first / a capital letter at the start / a question mark (?) at the end.
+
+# Real Life Tip
+Too many questions together sound like a police interview. Ask one question, listen to the answer, and say something about yourself too: "Oh, you live in Lahore? I live near Lahore too."
+
+# Homework = Homework idea
+
+=== Role-Play | roleplay
+You want to know a person's name.
+* Excuse me, what is your name? = Polite and correct.
+- Who your name? = Name is a thing, so we use "what", and "is" is missing.
+- You name? = Too short and not polite.
+
+You want to know where your classmate lives.
+* Where do you live? = Correct order: where, do, you, live.
+- Where you live? = The word "do" is missing.
+- What do you live? = For a place we use "where".
+
+You see a man with your friend. You want to know about him.
+* Who is that man? = We use "who" for a person.
+- What is that man? = "What" asks about his job or a thing. It can sound rude.
+- Where that man? = This asks about a place, and "is" is missing.
+
+A person asks you: "What is your job?"
+* I am a shopkeeper. What about you? = You answer and ask back.
+- Near the market. = That is a place.
+- My name is Usman. = That is your name.
+
+A visitor asks: "Where is the bank?"
+* It is near the market. = It tells the place.
+- It is a bank. = That does not help the visitor.
+- He is my uncle. = That answers "who".
+
+=== Put It In Order | order
+Put the conversation in the right order.
+Hello! What is your name?
+My name is Nadia.
+Where do you live, Nadia?
+I live in Gujranwala.
+What is your job?
+I am a nurse.
+
+Make the question.
+Where
+do
+you
+work?
+
+Make the question.
+Who
+is
+your
+favourite
+teacher?
+
+=== Find The Mistake | mistake
+Where *you live*? = do you live | A question with "live" needs do.
+*Who* is your phone number? = What | A number is a thing, so we use what.
+*What* is that girl? She is my sister. = Who | For a person we use who.
+What *are* your job? = is | Job is one thing.
+Where *do* she live? = does | With she and he we use does.
+What *your name is*? = is your name | In a question, is comes before the name of the thing.
+
+=== Word Race | race
+question = a sentence you ask to get information
+answer = what you say after a question
+favourite = the one you like best
+address = the street and house where you live
+neighbour = a person who lives near you
+hobby = something you like to do in free time
+near = not far from
+colleague = a person you work with
+where = the question word for a place
+who = the question word for a person
+
+=== Sort It | sort
+groups: What | Where | Who
+What: ... is your name?
+What: ... is your hobby?
+What: ... is your phone number?
+Where: ... do you live?
+Where: ... is the bank?
+Where: ... do you work?
+Who: ... is your teacher?
+Who: ... are those children?
+Who: ... is that man?

@@ -1,0 +1,181 @@
+@id 844
+@cefr A1 to A2 (Basic English)
+@replaced Variation challenges
+@can
+I can buy a train ticket in English.
+I can ask about the time, the price and the platform.
+I can understand simple answers with times and prices.
+I can ask for help when there is a problem on a trip.
+
+# Warm Up Questions
+1. How do you travel to another city: by train, by bus or by car?
+2. What do you ask before you buy a ticket?
+3. What problems can happen at a railway station?
+
+# Situation = Situation
+
+# New Words
+| Word | Meaning in simple English | Example sentence
+| ticket | the paper you buy to travel | Please show your ticket.
+| platform | the place where you get on a train | The train is on platform 3.
+| journey | a trip from one place to another | It is a long journey.
+| seat | a place to sit | Is there a seat near the window?
+| economy | the cheaper kind of ticket | An economy ticket is cheaper.
+| return ticket | a ticket to go and come back | I want a return ticket to Karachi.
+| change | the money you get back | Here is your change.
+| delay | when something is late | There is a delay of one hour.
+
+# Dialogue = Model dialogue
+
+# Listening: Check Your Understanding
+Listen to the dialogue again (use Listen or Listen Slowly above). Then choose the right answer.
+1. Where does Rashid want to go? [[*To Rawalpindi / To Lahore / To Multan]]
+2. How many tickets does he buy? [[*Two / One / Three]]
+3. What time does his train leave? [[*8:30 / 10:15 / 6:00]]
+4. How much is one economy ticket? [[*Rs. 1,200 / Rs. 2,500 / Rs. 2,400]]
+5. Which platform is it? [[*Number 3 / Number 2 / Number 4]]
+6. How long is the journey? [[*About four hours / About two hours / About eight hours]]
+
+# Useful Phrases = Useful phrases
+
+# Learn It: Five Question Words For A Trip
+| Question word | We ask about | Example
+| When | the day | When do you want to travel?
+| What time | the hour | What time does the train leave?
+| How much | the price | How much is a ticket?
+| Which | one from a small group | Which platform is it?
+| How long | the number of hours | How long is the journey?
+**Tip:** After "What time" we use **does** with the train: What time **does** the train **leave**? Do not say "leaves" in the question.
+
+# Pronunciation: Times And Prices
+Say times with two numbers: 8:30 is "eight thirty", 10:15 is "ten fifteen", 6:00 is "six o'clock". Say Rs. 1,200 as "one thousand two hundred rupees" or "twelve hundred rupees".
+Choose the right answer.
+1. 9:45 is [[*nine forty-five / forty-five nine / nine four five]].
+2. Rs. 2,500 is [[*two thousand five hundred rupees / twenty-five rupees / two hundred fifty rupees]].
+3. 7:00 is [[*seven o'clock / seven zero / seven hundred]].
+
+# Reading: Platform Four
+Mehreen is at Multan station. It is a hot day, and she has two bags. Her train to Karachi leaves at 4:15 in the afternoon. She has a return ticket, because she wants to come back on Sunday.
+At four o'clock she is on platform two, but there is no train. She asks a man in uniform, "Excuse me, is this the right platform for Karachi?" He looks at her ticket. "No, madam. Your train is on platform four today. But do not worry. There is a delay of thirty minutes."
+Mehreen says thank you and walks to platform four. She buys a bottle of water and a newspaper. At 4:45 the train comes. Her seat is number 22, near the window.
+"Is this seat free?" asks an old woman. "Yes, please sit down," says Mehreen. The journey is long, but now she has a friend to talk to.
+Choose the right answer.
+1. Where is Mehreen going? [[*Karachi / Multan / Lahore]]
+2. When does she want to come back? [[*On Sunday / On Monday / On Friday]]
+3. Which platform is right? [[*Four / Two / Twenty-two]]
+4. How long is the delay? [[*Thirty minutes / Fifteen minutes / Two hours]]
+5. Where is her seat? [[*Near the window / Near the door / On the platform]]
+
+# Practice
+## Exercise 1: Choose the right question word
+1. [[*What time / Which / How much]] does the bus leave? At nine o'clock.
+2. [[*How much / How long / When]] is a ticket? Eight hundred rupees.
+3. [[*Which / What time / How much]] platform is it? Platform 2.
+4. [[*How long / When / Which]] is the journey? Five hours.
+## Exercise 2: What do you say?
+1. The train is full. [[*What time is the next train? / How much is lunch? / Goodbye.]]
+2. You want a ticket for a child. [[*Is there a half ticket for a child? / Which child is it? / Is the child late?]]
+3. You lost your ticket. [[*I lost my ticket. Can you help me, please? / Give me money. / Where is my journey?]]
+4. The train is late. [[*How long is the delay? / How much is the delay? / Who is late?]]
+## Exercise 3: Put the words in order
+1. leave / does / what time / the train [[What time does the train leave?]]
+2. ticket / is / how much / a [[How much is a ticket?]]
+3. I / two tickets / want / to Multan [[I want two tickets to Multan.]]
+## Exercise 4: Correct the sentence
+1. What time the train leaves? [[What time does the train leave?]]
+2. How many is a ticket? [[How much is a ticket?]]
+3. I want ticket to Lahore. [[I want a ticket to Lahore.]]
+
+# Speaking Task = Role cards
+**More challenges:** Play the role-play again with one problem: the train is full, the train is late, you lost your ticket, or you need a half ticket for a child.
+**Your teacher listens for:** a greeting, three different questions, please and thank you.
+
+# Writing: A Message About Your Trip
+You have your train ticket. Write a WhatsApp message (30 to 50 words) to your cousin. Tell the day, the time, the platform and how long the journey is.
+[[write: Hi Amna! I have my ticket to Rawalpindi. My train leaves tomorrow at 8:30 in the morning from platform 3. The journey is about four hours, so I will be there at 12:30. Can you meet me at the station? See you soon!]]
+**Check your message:** the day / the time / how long / one question / a friendly ending.
+
+# Real Life Tip
+Times and platforms can change. Repeat the important information to the clerk: "So, 8:30, platform 3. Is that right?" In the UK and other countries, people say "single" or "one way" for a ticket to go only, and "return" for a ticket to go and come back.
+
+# Homework = Homework idea
+
+=== Role-Play | roleplay
+The clerk says: "Good morning. How can I help you?"
+* Good morning. I want two tickets to Rawalpindi, please. = A greeting, the number, the city and please.
+- Rawalpindi. = Too short. How many tickets?
+- Where is Rawalpindi? = This does not help you buy a ticket.
+
+The clerk asks: "One way or return?"
+* A return ticket, please. I come back on Sunday. = Clear, with more information.
+- Yes. = Choose one: one way or return.
+- I am return. = Say "a return ticket".
+
+You want to know the time of the train.
+* What time does the train leave? = The correct question.
+- What time the train leaves? = We need does.
+- How much time is the train? = This is not the right question.
+
+The clerk says: "Sorry, this train is full."
+* I see. What time is the next train? = You stay polite and find another way.
+- That is your problem! = This is rude.
+- Ok, two seats please. = The train is full.
+
+The train is late. You see a man in uniform.
+* Excuse me, how long is the delay? = Polite and correct.
+- Hey, where is my train? = This sounds angry.
+- How much is the delay? = "How much" is for a price.
+
+=== Put It In Order | order
+Put the conversation in the right order.
+Good morning. I want a ticket to Multan, please.
+For which day?
+For tomorrow, please.
+What time do you want to travel?
+In the morning. How much is a ticket?
+It is Rs. 1,200.
+Here is the money. Thank you.
+
+Make the question.
+What time
+does
+the train
+leave?
+
+Put the trip in the right order.
+Buy a ticket.
+Go to the platform.
+Get on the train.
+Find your seat.
+Get off at your city.
+
+=== Find The Mistake | mistake
+What time does the train *leaves*? = leave | After does we use the base verb.
+How *many* is a ticket? = much | A price needs "how much".
+I want *ticket* to Karachi. = a ticket | One ticket needs a.
+*Who* platform is it? = Which | For one from a group we use which.
+How *much* is the journey? About four hours. = long | For time we use "how long".
+The train leaves *on* 8:30. = at | With a clock time we use at.
+
+=== Word Race | race
+ticket = the paper you buy to travel
+platform = the place where you get on a train
+journey = a trip from one place to another
+seat = a place to sit
+economy = the cheaper kind of ticket
+return ticket = a ticket to go and come back
+change = the money you get back
+delay = when something is late
+clerk = the person who sells tickets
+passenger = a person who travels on a train or bus
+
+=== Sort It | sort
+groups: The Traveller Says | The Clerk Says
+The Traveller Says: How much is a ticket?
+The Traveller Says: I want two tickets, please.
+The Traveller Says: Which platform is it?
+The Traveller Says: How long is the journey?
+The Clerk Says: For which day?
+The Clerk Says: Here is your change.
+The Clerk Says: One way or return?
+The Clerk Says: Your train leaves from platform 3.
