@@ -1,7 +1,7 @@
 <?php
 /**
  * Course content pages for parents: Pre A1, A1 and A2, each with its own address.
- * Peasy (the 3D guide) stands at the side and explains every part, with Roman Urdu captions.
+ * Peasy (the 3D guide) stands at the side of a page once all her lines for it have a recorded voice.
  *
  * The pages are normal WordPress pages (so they can go in the menu, or be set to draft to hide them),
  * but they are shown full screen with their own design, without the theme.

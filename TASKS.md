@@ -4,11 +4,12 @@
 ### 22 Dec (Night): LMS 1.12.0
 - Assigned Work page, no-repeat protection, Mark Taught, Guides in the portal (`docs/portal-manual/build.py` then `node pdf.js` builds the PDFs and `assets/guide`). **Whenever a portal feature changes: update build.py, retake the picture, run both, raise the plugin version.** Owner removes guide parts herself (Admin → Guides).
 - Live 22 Dec: 3 upgraded lessons (400, 406, 156) and 11 games (1159-1169). Next: `tools/push-games-v13.py`, then lesson batches.
-- LMS 1.14.0, Mascot 0.3.1, Games 1.5.0 live (23 Dec). WordPower abhi 0.3.2 live hai, 0.3.4 upload baqi.
-- WordPower 0.3.4 (sign up titles visible, email confirmation "Confirm My Email", clear wrong-password message) and LMS 1.13.0 (registration form: fee proof optional, photo or PDF): owner has to upload both, then test one sign up with a real email. Games 1.5.0: same email confirmation (shared user meta epw_confirm), titles visible, games page tabs All/Kids/Adults/Flashcards: owner has to upload it.
+- 24 Dec: LMS 1.15.1 is live and the relay (ExpressTURN) works. LMS **1.18.1** (join, leave and raised hand sounds for everybody; highlighter on the shared screen, screen and board together, all children on the side, raised hands in order with Lower Hand, React button; edit recording with automatic cutting of silence and internet breaks; More button: reactions, pick a student, picture on the board, locks, class report; phone fixes; everybody sees everybody in one class picture, holds on weak internet, admin can watch a live class, a running class cannot be taken over by accident): owner has to upload it.
+- 24 Dec (done): LMS **1.15.1** (one permanent class link, reconnect, early-join bug, relay settings with Test Relay; do not use the 1.15.0 zip): owner wants it fully free without a card. She has to upload it, make a free ExpressTURN account and paste address, username, password in Groups > Live class settings, then test with a phone on mobile data.
+- 23 Dec: live and checked: LMS 1.14.0, Games 1.5.0, Mascot 0.3.1, course pages, guides and PDFs. WordPower 0.4.0 is live (clay theme and email confirmation checked). Small update 0.4.1 (edge spacing) is still to upload. Owner still has to test one sign up with a real email.
 - Live main menu changed 22 Dec: Blogs > English Blogs, Urdu Blogs; English Games > All English Games, Kids Games, Adults Games, Flashcards. Old copy: audits/backups/main-menu-22dec.json.
 
-Last updated: 23 December 2026. Claude updates this file after every piece of work.
+Last updated: 25 December 2026. Claude updates this file after every piece of work.
 
 
 
@@ -64,6 +65,9 @@ Last updated: 23 December 2026. Claude updates this file after every piece of wo
 - [x] Live class room: guest link (1.9.3)
 - [x] Live class room: screen share ke saath awaz (1.9.3)
 - [ ] Public games (easy-peasy-games): phonics aur chhote bachon ke games mein sounds (sh waghera) aur pictures nahi. 21 Dec owner ne bataya. Audit aur fix karna
+
+- [x] 25 Dec: LMS **v1.18.2**: course pages se Peasy ka side guide awaz aane tak chhupaya (owner ka kehna). Take a Tour par Peasy (awaz ke saath) waisi hi hai
+- [ ] Awaz banne ke baad: mp3 `content/course-page/voice/<pre|a1|a2>/` mein, phir `python3 build.py` aur `build.py plugin`: jis level ki saari lines ki awaz ho us par Peasy khud wapas aa jati hai
 
 ## Mascot (Peasy)
 - [x] 3D Peasy, welcome awaz (Urdu aur English), guided tour, tap karne par bolna, link dabane par chup hona

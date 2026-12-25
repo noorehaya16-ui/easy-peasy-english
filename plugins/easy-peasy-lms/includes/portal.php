@@ -87,6 +87,7 @@ add_shortcode( 'epe_portal', function () {
 	if ( ! $tabs ) {
 		return '<div class="epe-app alignwide"><div class="epe-notice">This account does not have an Easy Peasy English portal. <a href="' . esc_url( wp_logout_url( epe_portal_url() ) ) . '">Log out</a></div></div>';
 	}
+	if ( isset( $_GET['epe_rec'] ) ) return '<div class="epe-app alignwide">' . epe_rec_edit_page( (int) $_GET['epe_rec'] ) . '</div>';
 	if ( isset( $_GET['epe_room'] ) ) return '<div class="epe-app alignwide">' . epe_room_page( (int) $_GET['epe_room'] ) . '</div>';
 	$tab = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : '';
 	if ( ! isset( $tabs[ $tab ] ) ) $tab = key( $tabs );

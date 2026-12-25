@@ -530,7 +530,7 @@
 	function gate() {
 		return '<svg class="epw-plant" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="70" rx="30" ry="8" fill="#a16207" opacity=".55"/>' +
 			'<g fill="#c08a4a" stroke="#7c4a24" stroke-width="1.2"><rect x="14" y="36" width="8" height="34" rx="1"/><rect x="58" y="36" width="8" height="34" rx="1"/><rect x="26" y="40" width="6" height="30"/><rect x="37" y="40" width="6" height="30"/><rect x="48" y="40" width="6" height="30"/><rect x="14" y="46" width="52" height="5"/><rect x="14" y="60" width="52" height="5"/></g>' +
-			'<g transform="translate(29 18)"><rect x="3" y="10" width="16" height="13" rx="3" fill="#682872"/><path d="M6 10V7a5 5 0 0 1 10 0v3" stroke="#682872" stroke-width="2.6" fill="none"/></g></svg>';
+			'<g transform="translate(29 18)"><rect x="3" y="10" width="16" height="13" rx="3" fill="#5b2a86"/><path d="M6 10V7a5 5 0 0 1 10 0v3" stroke="#5b2a86" stroke-width="2.6" fill="none"/></g></svg>';
 	}
 	function tree(x, y, s, town) {
 		var t = '<ellipse cx="' + x + '" cy="' + (y + 2) + '" rx="' + 18 * s + '" ry="' + 5 * s + '" fill="rgba(0,0,0,.15)"/><rect x="' + (x - 3 * s) + '" y="' + (y - 20 * s) + '" width="' + 6 * s + '" height="' + 22 * s + '" rx="2" fill="#8b5a2b"/>';

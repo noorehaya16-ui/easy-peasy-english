@@ -1,5 +1,45 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.18.1
+- **Class sounds for everybody:** joining, leaving and raising a hand each have their own sound. The children also see who joined or left. If ten children come at once there is one sound, not ten.
+- When the internet of a child stops for good, the class sees and hears it.
+- **More > Class Sounds** switches the sounds off for yourself only.
+
+## 1.18.0
+- **Highlighter button** in the class: marks directly on the shared screen, no white board needed. If nothing is shared yet it asks for the screen first.
+- **Screen And Board:** the white board opens next to the shared screen (above and below on a phone). Marks on the screen and on the board stay apart. Buttons: Screen, Screen And Board, Board.
+- **All children on the side:** while the teacher shares or writes, the squares get smaller so everybody is visible without scrolling. Tap a child for the buttons.
+- **Raised hands like in a meeting:** the children with a raised hand come first, with a number in the order they raised it. The orange button shows the names; the list has Ask To Speak, Lower Hand and Lower All Hands. Everybody sees the raised hands in the class picture.
+- **Raise Hand / Lower Hand:** the student's button changes to Lower Hand, and the own picture shows the number in the line.
+- **React button** for students and the teacher: Good, Love It, Well Done, Funny, Great, Yes, No, Help Me. The row stays open.
+- Lighter video for classes with more than 3 children, so an ordinary laptop can do it.
+
+## 1.17.0
+- **More button in the class:** reactions, Pick A Student, Show A Picture (on the board, also from a phone), Lock Microphones, Close Chat, change or turn around the camera, change the microphone. "Ask to speak" on every student.
+- **Class report** when the class ends: who came, for how long, stars, who was missing. Copy Report puts it on the clipboard. Pictures and the report are not saved on the website.
+- Green line around the student who is speaking, name card when a camera is off, class clock, small sounds for "joined", "raised a hand" and "your turn".
+- **Edit Recording:** silent parts (8 seconds or more) and internet breaks are cut by themselves after the class (can be switched off before the class). The teacher can cut more, bring parts back, find silent parts in older recordings, give the recording a name and hide it. The full recording always stays; students can only open the edited one. Recordings can now be moved forward and back.
+- **Fixed:** a phone's screen no longer goes dark in a class; the chat can be closed on a phone; the camera can be allowed later; the same person on two devices no longer cuts the class again and again; stars, drawing and stage stay after a break; a full board opens for a student who comes late; a page that was open for a day keeps working.
+
+## 1.16.1
+- **Everybody sees everybody:** students and the school now see all children of the class in one picture with their names. While a screen is shared it is a small window; tap it to make it bigger.
+- Weak internet: short breaks heal by themselves and the picture stays. A weak line gets a smaller picture before it breaks, the voice goes first, and the teacher sees "Weak Internet" on that student.
+
+## 1.16.0
+- **Watch The Live Class:** when a teacher is teaching, the admin's class card says "Live Now" and opens the class to watch and listen. The camera and microphone stay off and the teacher sees that the school joined.
+- The class cards change by themselves when a class starts or ends.
+- A second person can no longer break a running class by tapping Start. "Teach This Class Myself Instead" takes the class over on purpose.
+
+## 1.15.1
+- Relay settings are simpler: write the address as the relay company gives it, then tap Test Relay.
+
+## 1.15.0
+- **Class Link:** one link per class that never changes. All children can use it together and in every class. Each device has its own seat. "Make A New Link" stops the old one; a removed guest cannot come back that day with the same device.
+- **Class does not close when the internet drops:** it stays open for 15 minutes, and the teacher and students come back by themselves (also after the teacher reloads the page).
+- **Fixed:** a student who opened the class before the teacher got stuck on "Class not found".
+- **Relay for mobile data:** Live class settings has a place for a Cloudflare TURN key. Without a relay many mobile networks give no picture and no sound.
+- Sharper screen sharing, join without a microphone, "Tap To Hear Your Teacher" when a phone blocks the sound, microphone comes back after a call.
+
 ## 1.13.0
 - Registration form: the fee proof is optional, with two buttons: Photo / Screenshot and PDF File. The school sees "No Fee Proof Yet" when nothing was sent.
 

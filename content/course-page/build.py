@@ -2,7 +2,9 @@
 python3 build.py            pre-a1.html, a1.html, a2.html: one self-contained file each
 python3 build.py plugin     the same pages for the LMS plugin (data/course/*.php, assets/course/*)
 LINKS='{"pre":"https://...",...}' python3 build.py <outdir>   self-contained, links to other addresses
-Voice: put voice/<pre|a1|a2>/<line id>.mp3 here (line ids: script.js) and Peasy speaks that line."""
+Voice: put voice/<pre|a1|a2>/<line id>.mp3 here (line ids: script.js).
+Peasy, the side guide, is on a page only when that level has a voice file for every line (owner, 25 Dec 2026);
+PEASY=1 python3 build.py ... shows her anyway, with captions only."""
 import base64,glob,io,json,os,re,subprocess,sys,tempfile,urllib.parse
 from PIL import Image
 H=os.path.dirname(os.path.abspath(__file__));O=H+'/../course-outlines';OUT=sys.argv[1] if len(sys.argv)>1 else H
@@ -74,6 +76,11 @@ for k,p in P.items():
      nav=''.join(f'<a href="{LINK[x]}"{" aria-current=page" if x==k else ""}>{P[x]["name"]}</a>' for x in P),
      desc=f'{p["title"]} page for parents of an online English school. Tap a week to see words, skills and the illustrated poster, play a three-question mini game, and see what the learning portal gives parents and students. A pink 3D guide called Peasy stands at the side and explains each part with Roman Urdu captions. Bright glass buttons, cartoon style. Also called syllabus or curriculum page.')
     t=T
+    ids=json.loads(subprocess.run(['node','-e','const K=process.argv[1];'+SCRIPT+';console.log(JSON.stringify(PEASY.lines.map(l=>l[0])))',k],capture_output=True,text=True,check=True).stdout)
+    if not (os.environ.get('PEASY')=='1' or all(i in voice for i in ids)):
+        for pat in (r'<button class="btn g listen">.*?</button>',r'<aside id="pz".*?</aside>\n',r'\{\{script\}\}\n\{\{guide\}\}\n'):
+            t,n=re.subn(pat,'',t,flags=re.S);assert n==1,pat
+        v['desc']=re.sub(r' A pink 3D guide.*?captions\.','',v['desc'])
     for a,b in v.items(): t=t.replace('{{'+a+'}}',b)
     assert not re.search(r'\{\{\w+\}\}',t)
     if PL:

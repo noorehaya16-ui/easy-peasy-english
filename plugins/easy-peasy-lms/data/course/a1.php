@@ -92,7 +92,7 @@ dialog{border:0;padding:8px;background:none;max-width:min(96vw,760px);max-height
 @media(max-width:700px){#pz:not([data-m=idle]){left:8px;right:8px;bottom:8px;width:auto;display:block}#pz:not([data-m=idle]) #pz-c{position:absolute;left:2px;bottom:calc(100% - 100px);width:104px;height:116px;z-index:1}#pz-k{margin:0;padding:12px;border-radius:24px}#pz-t{min-height:88px;font-size:17px;margin-left:98px;text-align:left;justify-content:flex-start}#pz-r1{grid-template-columns:repeat(2,1fr)}#pz-r1 .btn{min-height:42px;font-size:15px}#pz-c{width:100px;height:112px}#pz[data-m=idle]{width:150px;right:4px;bottom:6px}#pz-h{font-size:14px;padding:7px 12px}.touring .end{padding-bottom:240px}}
 </style></head><body class="a1">
 <header class="band hero"><svg class="cl" style="--y:12%;--w:150px;--t:60s;--d:-8s" viewBox="0 0 100 50" aria-hidden="true"><path fill="currentColor" d="M22 48a17 17 0 0 1 0-33 24 24 0 0 1 45-3 18 18 0 0 1 12 36z"/></svg><svg class="cl" style="--y:30%;--w:100px;--t:80s;--d:-50s" viewBox="0 0 100 50" aria-hidden="true"><path fill="currentColor" d="M22 48a17 17 0 0 1 0-33 24 24 0 0 1 45-3 18 18 0 0 1 12 36z"/></svg><svg class="cl" style="--y:52%;--w:120px;--t:70s;--d:-30s" viewBox="0 0 100 50" aria-hidden="true"><path fill="currentColor" d="M22 48a17 17 0 0 1 0-33 24 24 0 0 1 45-3 18 18 0 0 1 12 36z"/></svg><div class="in"><div class="top"><a class="logo" href="%%HOME%%"><img src="%%A%%logo.webp" alt="Easy Peasy English"></a><nav class="lv" aria-label="Levels"><a href="%%PRE%%">Pre A1</a><a href="%%A1%%" aria-current=page>A1</a><a href="%%A2%%">A2</a></nav></div>
-<div class="hg"><div><span class="age">Ages 6 To 9</span><h1>From Words To Whole Sentences</h1><p>A 2-month course that builds speaking, reading, writing and grammar through stories, games and projects.</p><div class="row"><a class="btn go" href="%%ENROLL%%">Enroll Now</a><a class="btn p" href="https://wa.me/923162138218?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20book%20a%20trial%20class%20for%20the%20A1%20course%20%28Ages%206%20To%209%29.">Book A Trial Class</a><a class="btn w" href="#weeks">See The Weeks</a><button class="btn g listen">Peasy Se Sunein</button></div></div>
+<div class="hg"><div><span class="age">Ages 6 To 9</span><h1>From Words To Whole Sentences</h1><p>A 2-month course that builds speaking, reading, writing and grammar through stories, games and projects.</p><div class="row"><a class="btn go" href="%%ENROLL%%">Enroll Now</a><a class="btn p" href="https://wa.me/923162138218?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20book%20a%20trial%20class%20for%20the%20A1%20course%20%28Ages%206%20To%209%29.">Book A Trial Class</a><a class="btn w" href="#weeks">See The Weeks</a></div></div>
 <div class="sc"><img class="k" src="%%A%%art/a1-hero.webp" alt="" style="width:92%;left:4%;bottom:0"><img class="f" src="%%A%%art/abc.webp" alt="" style="width:21%;right:3%;top:2%"><div class="bub" style="left:6%;top:4%">This is my story!</div></div></div></div>
 <svg class="hills" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q240 0 560 46T1100 40T1440 56V120H0z" fill="var(--hill)"/><path d="M0 92Q360 40 760 84T1440 78V120H0z" fill="var(--hill2)"/></svg></header>
 <div class="band facts"><div class="in" id="facts"></div></div>
@@ -110,7 +110,6 @@ dialog{border:0;padding:8px;background:none;max-width:min(96vw,760px);max-height
 <section class="band"><div class="in"><h2 style="margin-bottom:20px">Questions Parents Ask</h2><div id="faq"></div></div></section>
 </main>
 <footer class="band end"><div class="in eg"><div><h2>Ready To Start A1?</h2><p>Enroll online, or message us on WhatsApp at +92 316 2138218 to book a trial class.</p><div class="row"><a class="btn go" href="%%ENROLL%%">Enroll Now</a><a class="btn p" href="https://wa.me/923162138218?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20book%20a%20trial%20class%20for%20the%20A1%20course%20%28Ages%206%20To%209%29.">Book A Trial Class</a></div><p class="mini">CEFR and Cambridge names are used as a level guide only.</p></div><img src="%%A%%art/party.webp" alt=""></div></footer>
-<aside id="pz" data-m="idle" data-three="%%A%%three.min.js" aria-label="Peasy, your guide"><button id="pz-c" aria-label="Peasy: tour shuru karein ya rokein"><img src="%%A%%art/peasy.webp" alt=""><canvas id="pz-cv" aria-hidden="true"></canvas></button><button id="pz-h"></button><div id="pz-k"><p id="pz-t"></p><div id="pz-l"><div id="pz-b"></div></div><div id="pz-r1"><button class="btn b" id="pz-p"></button><button class="btn g" id="pz-n"></button><button class="btn p" id="pz-r"></button><button class="btn" id="pz-x"></button></div></div></aside>
 <div id="cf" aria-hidden="true"></div>
 <dialog id="dlg" aria-label="Outline poster"><img id="big" alt=""><div class="row"><button class="btn b" id="pv">Previous</button><button class="btn g" id="nx">Next</button><button class="btn" id="cl">Close</button></div></dialog>
 <script data-no-optimize="1" data-no-defer="1" data-cfasync="false">{
@@ -181,166 +180,6 @@ g.querySelectorAll('.op button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
 if(q.s){const w=q.s.split(' ');if(a===w[put.length]){put.push(a);b.style.visibility='hidden';b.disabled=1;$('ln').innerHTML=map(put,x=>`<span>${x}</span>`);if(put.length===w.length){done(q.y);say(q.v)}}else{first=0;g.querySelector('.fb').textContent='Good try. Which word comes next?'}}
 else if(a===q.a){b.classList.add('ok');done(q.y);say(q.v)}else{no(b,q.n);if(q.pic)say(a)}})}
 draw();
-// Peasy's script for the course pages, in Roman Urdu. Change the words here, then run build.py.
-// [id, what to point at (CSS selector), words, element to press first]
-const PEASY=(()=>{
-const lv={
-pre:{hero:'Assalam o Alaikum! Main Peasy hoon. Chaliye, main aap ko Pre A1 course dikhati hoon. Ye 3 se 5 saal ke bachon ke liye hai.',
- facts:'Ye course 12 hafton ka hai. Har class live hoti hai, teacher ke saath. Level Pre A1 hai, jo Cambridge Starters se milta julta hai.',
- w:['Pehle do hafte: Hello, Bye, Please aur Thank You. Bacha a, e, i, o, u aur b, c, d, f, g ki awazein seekhta hai, aur tameez se jawab dena bhi.',
-  'Hafta 3 aur 4: Hat, Jar, Kite aur Lion jaise lafz. H se S tak ki awazein, letters trace karna, aur "Can I have that pencil?" poochna.',
-  'Hafta 5 aur 6: Fish aur Goat, Big aur Small. Alphabet mukammal hota hai, aur sh, ch, th jaisi mili hui awazein shuru hoti hain.',
-  'Hafta 7 aur 8: Jump, Run, Clap! Bacha awazein jor kar lafz banana shuru karta hai, jaise st, bl aur gr.',
-  'Hafta 9 aur 10: khane ki cheezein, aur Happy, Sad, Tired. Bacha chhote jumle bolne lagta hai, jaise "Are you hungry? Yes, I am."',
-  'Hafta 11 aur 12: school ki cheezein aur saari awazon ki dohrai. Aakhir mein bacha 30 second ka Show And Tell karta hai!'],
- game:'Ye chhoti si game bachay se khilwayen. Listen dabayen, phir sahi tasveer par tap karein.',
- can:['Listening: bacha aasaan lafz aur songs samajhta hai, aur do teen step wali hidayat follow karta hai.','Speaking: bacha salam karta hai, apna naam batata hai, aur tameez se cheez maangta hai.','Reading: bacha letters pehchanta hai aur un ki awazein nikalta hai.','Writing: bacha letters aur shapes trace karta hai, taake likhne ke liye tayyar ho jaye.'],
- upd:'Parents ko har hafte bachay ki 1 minute ki progress video milti hai.',s4:'Learning Through Play: class mein games, activities aur asal practice hoti hai.'},
-a1:{hero:'Assalam o Alaikum! Main Peasy hoon. Chaliye, main aap ko A1 course dikhati hoon. Ye 6 se 9 saal ke bachon ke liye hai.',
- facts:'Ye course 2 mahine ka hai. Hafte mein 4 din, Monday se Thursday, 60 minute ki live class. Level A1 hai, jo Cambridge Movers se milta julta hai.',
- w:['Pehle do hafte: ghar, family aur numbers. Bacha kehta hai "This is my brother", aur capital letter aur full stop lagana seekhta hai.',
-  'Hafta 3 aur 4: nouns, verbs aur adjectives, games ke saath. Body parts, kapray aur opposites bhi. Hafta 4 ke aakhir mein mid-term assessment hoti hai.',
-  'Hafta 5 aur 6: mera din, hafte ke din aur waqt. Bacha What, Where aur Who se sawal poochta hai, aur apna journal likhna shuru karta hai.',
-  'Hafta 7 aur 8: jaghon ke naam aur mausam. Bacha apni poori kahani likhta hai aur sab ke saamne sunata hai. Phir final assessment.'],
- game:'Listen dabayen, phir lafzon ko sahi order mein tap karein, aur jumla banayen. Capital letter se shuru, full stop par khatam.',
- can:['Listening: bacha ghar, family aur rozana ki aasaan baatein samajhta hai.','Speaking: bacha apni family ka taaruf karwata hai, aur aasaan sawal poochta aur jawab deta hai.','Reading: bacha chhote jumle aur aasaan kahaniyan parhta hai, tasveeron ki madad se.','Writing: bacha chhote jumle aur ek aasaan kahani likhta hai.'],
- upd:'Parents ko har hafte bachay ki feedback milti hai.',s4:'Learning Through Play: class mein games, activities aur asal practice hoti hai.'},
-a2:{hero:'Assalam o Alaikum! Main Peasy hoon. Chaliye, main aap ko A2 course dikhati hoon. Ye 10 se 13 saal ke bachon ke liye hai.',
- facts:'Ye course 8 hafton ka hai. Har class live hoti hai, teacher ke saath. Level A2 hai, jo Cambridge Flyers se milta julta hai.',
- w:['Pehle do hafte: lambe jumle, naye lafz aur saaf pronunciation. Bacha "because" ke saath apni raye deta hai, aur 5 se 7 jumlon ka paragraph likhta hai.',
-  'Hafta 3 aur 4: present, past aur future. Bacha teeno tenses mein bolta hai, aur My Weekend Diary likhta hai.',
-  'Hafta 5 aur 6: idioms, chhoti debates aur role-play. Bacha 30 second tak bina ruke bolta hai.',
-  'Hafta 7 aur 8: camera par 1 minute ki speech, essay, aur class newsletter. Yahan bacha apna hunar dikhata hai!'],
- game:'Ye tense challenge try karein. Waqt batane wala lafz dekhein, aur sahi verb chunein.',
- can:['Listening: bacha baaton aur kahaniyon ke main points samajhta hai, aur notes leta hai.','Speaking: bacha past, present aur future mein baat karta hai, aur apni raye ki wajah batata hai.','Reading: bacha chhote articles samajhta hai, aur main idea nikalta hai.','Writing: bacha jure hue paragraphs aur ek chhota essay likhta hai.'],
- upd:'Parents ko har Sunday bachay ki progress ka WhatsApp voice note milta hai.',s4:'Urdu Support: beginners ko mushkil baat Urdu mein bhi samjhai jati hai.'}}[K];
-const L=[['hero','header .hg>div',lv.hero],['facts','#facts',lv.facts]];
-lv.w.forEach((t,i)=>L.push(['w'+i,'#wp'+i,t,'#w'+i]));
-L.push(['game','#try .game',lv.game]);
-lv.can.forEach((t,i)=>L.push(['can'+i,`#can>div:nth-child(${i+1})`,t]));
-L.push(['portal','#portal .sw','Ye hai hamara Learning Portal. Lessons, homework aur progress, sab ek hi jagah. Parents aur student, dono ka apna login hota hai.','#t0']);
-['Own Parent Login: aap ka apna login, jahan sirf aap ke apne bachay nazar aate hain.','Progress At A Glance: kitne lessons ho gaye, kitna homework bheja, aur kitna baqi hai.','Skills Report: har skill ke marks, taake pata chale bacha kahan acha hai aur kahan mehnat chahiye.','Monthly Report: har mahine ki report, jis mein skills, naye lafz, class ki aadatein aur attendance sab hai. Isay print bhi kar sakte hain.','Attendance: bacha kis class mein aaya, kab late hua, aur kaun si class miss hui.','Teacher Feedback: har homework par teacher ka comment.','Class Recordings: jo class record hui ho, wo portal mein kuch din tak dobara dekh sakte hain.','Class Day Notice: aaj class hai ya nahi, aur class live kab hai, sab portal par nazar aata hai.'].forEach((t,i)=>L.push(['par'+i,`#p0 .ft>div:nth-child(${i+1})`,t,'#t0']));
-['Ab students ke liye! Live Class Room: bacha portal ke andar se hi class join karta hai.','Step By Step Lessons: teacher har lesson tarteeb se kholti hain.','Homework: likh kar, photo ya PDF bhej kar, ya video bana kar.','Quizzes And Games: har skill ki practice, aur score usi waqt.','My Scorecard: stars, best scores aur badges, sab ek jagah.','Phone App: portal ko phone ki home screen par app ki tarah laga lein.','Extra Practice: website par WordPower aur English Games bhi hain. Ye practice ke liye hain, class nahi.'].forEach((t,i)=>L.push(['stu'+i,`#p1 .ft>div:nth-child(${i+1})`,t,'#t1']));
-L.push(['bd','#bd','Har quiz aur game par 3 stars tak milte hain. Stars barhte hain to badge bhi barhta hai: Bronze, Silver, Gold, aur phir Diamond Champion!']);
-L.push(['gal','#gal','Ye course outline ke saare posters hain. Kisi bhi poster par tap karein, wo bara khul jayega.']);
-['Live Online Classes: har class mein asli teacher, Pakistan mein bhi aur bahar bhi.','Small Groups: ek group mein sirf 10 students tak. One-on-one class bhi mil sakti hai.','Female Teachers: hamari teachers pyaar se, step by step samjhati hain.','Regular Updates: '+lv.upd,lv.s4,'E-Certificate: course mukammal hone par bachay ko e-certificate milta hai.'].forEach((t,i)=>L.push(['sg'+i,`#sg>div:nth-child(${i+1})`,t]));
-L.push(['faq','#faq','Yahan parents ke aam sawal hain. Sawal par tap karein, jawab khul jayega.']);
-L.push(['end','.end .eg>div','Bas, itna aasaan! Enroll Now dabayen, ya WhatsApp par trial class book karein. Main aap ka intezaar karungi!']);
-return{lines:L,ok:'Shabash! Bilkul sahi jawab.',no:'Koi baat nahi, dobara koshish karein.',hi:'Mujhe tap karein, main sab samjhaungi!',bye:'Dobara sunna ho to mujhe tap karein.'};
-})();
-
-window.EPE_VOICE={};
-// Peasy at the side: guided tour + tap anything to hear about it. Words show under her; when
-// VOICE has a file for a line ({id:url}), she speaks it and the words follow the sound.
-{
-const G=PEASY.lines,VOICE=window.EPE_VOICE||{},$g=i=>document.getElementById(i),dock=$g('pz'),cap=$g('pz-t'),aud=new Audio();
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let i=-1,tour=false,play=false,text='',words=[],tm=[],total=0,pos=0,ph=[],shown=-1,el=null,quiet=false,wait=null,extra=false,jump=-9;
-const mode=m=>{dock.dataset.m=m;document.body.classList.toggle('touring',m==='tour');ui()};
-const svg={play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',pause:'<path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/>',next:'<path d="M4 5l9 7-9 7zM15 5h4v14h-4z" fill="currentColor"/>',re:'<path d="M12 5a7 7 0 1 1-6.600 4.700" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round"/><path d="M4 3v7h7z" fill="currentColor"/>',x:'<rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/>'};
-const btn=(id,ic,t)=>{const b=$g(id),h=`<svg viewBox="0 0 24 24" aria-hidden="true">${svg[ic]}</svg><span>${t}</span>`;if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}};
-function ui(){btn('pz-p',play?'pause':'play',play?'Rok Dein':'Suniye');btn('pz-n','next',tour?'Aage':'Poora Tour');btn('pz-r','re',tour?'Shuru Se':'Dobara');btn('pz-x','x','Band Karein');$g('pz-b').style.width=tour?100*(i+1)/G.length+'%':'0'}
-function set(t){text=t;words=t.split(' ');tm=[];total=0;ph=[];let c=[];words.forEach((w,k)=>{tm.push(total);total+=.2+w.length*.036+(/[.!?]"?$/.test(w)?.55:/[,:]$/.test(w)?.25:0);c.push(k);if((/[.!?]"?$/.test(w)&&c.length>2)||(/[,:]$/.test(w)&&c.length>11)||k===words.length-1){ph.push(c);c=[]}});pos=0;shown=-1;draw()}
-function draw(){let k=0;while(k<words.length-1&&tm[k+1]<=pos)k++;const p=ph.findIndex(a=>a.includes(k));if(p!==shown){shown=p;cap.innerHTML='';ph[p].forEach(n=>{const s=document.createElement('span');s.textContent=words[n];s.dataset.k=n;cap.append(s,' ')})}
-  cap.querySelectorAll('span').forEach(s=>{const n=+s.dataset.k;s.className=n===k&&play?'on':n<=k?'was':''})}
-function mark(n){if(el)el.classList.remove('pz-hl');el=n;if(n)n.classList.add('pz-hl')}
-function bring(n){const r=n.getBoundingClientRect(),wide=innerWidth>=1180,av=innerHeight-(wide||dock.dataset.m==='idle'?0:dock.offsetHeight+16),t=scrollY+r.top-Math.max(14,(av-r.height)/2);window.scrollTo({top:Math.max(0,t),behavior:calm?'auto':'smooth'})}
-async function start(k,isTour){clearTimeout(wait);extra=false;quiet=false;i=k;tour=isTour;const[id,sel,t,pre]=G[k];
-  if(pre){const b=document.querySelector(pre);if(b&&b.getAttribute('aria-selected')!=='true')b.click()}
-  aud.pause();play=true;set(t);mode(isTour?'tour':'say');jump=performance.now();const n=document.querySelector(sel);mark(n);
-  if(isTour)requestAnimationFrame(()=>requestAnimationFrame(()=>bring(n)));
-  if(VOICE[id]){aud.src=VOICE[id];try{await aud.play()}catch(e){}}ui()}
-function say(t){extra=true;aud.pause();clearTimeout(wait);play=true;set(t);tour=false;mode('say');jump=performance.now()}
-function done(){play=false;pos=total;draw();ui();if(tour&&i<G.length-1)wait=setTimeout(()=>start(i+1,true),700);
-  else if(tour)wait=setTimeout(()=>stop(true),3500);else wait=setTimeout(()=>{if(!play){mark(null);if(extra)stop(true)}},2600)}
-function stop(soft){clearTimeout(wait);aud.pause();play=false;tour=false;mark(null);quiet=!soft;mode('idle');$g('pz-h').textContent=PEASY.bye}
-function toggle(){if(play){play=false;aud.pause()}else{clearTimeout(wait);if(pos>=total)return start(tour&&i<G.length-1?i+1:Math.max(i,0),tour);play=true;if(aud.src&&VOICE[G[i][0]]&&!extra)aud.play().catch(()=>{})}draw();ui()}
-$g('pz-p').onclick=toggle;$g('pz-n').onclick=()=>start((i+1)%G.length,true);$g('pz-r').onclick=()=>start(tour||i<0?0:i,tour||i<0);$g('pz-x').onclick=()=>stop(false);
-$g('pz-c').onclick=()=>dock.dataset.m==='idle'?start(0,true):toggle();$g('pz-h').onclick=()=>start(0,true);
-document.querySelectorAll('.listen').forEach(b=>b.onclick=()=>start(0,true));
-// tap a part of the page: Peasy explains just that part
-const find=t=>{const wk=t.closest('#wk [role=tab],#wk [data-w]');if(wk)return'w'+(wk.dataset.w??wk.id.slice(1));if(t.closest('#t0'))return'portal';if(t.closest('#t1'))return'stu0';
-  if(t.closest('dialog,a,#pz,#game,summary,[data-p]'))return null;let best=null;for(const[id,sel]of G){const n=document.querySelector(sel);if(n&&n.contains(t)&&!n.closest('[hidden]'))best=id}return best};
-document.addEventListener('click',e=>{if(!e.isTrusted&&!e.detail)return;if(e.target.closest('#pz'))return;
-  if(e.target.closest('a[href^=http],[data-p]')){if(play)toggle();return}
-  if(quiet)return;const id=find(e.target);if(id)setTimeout(()=>start(G.findIndex(g=>g[0]===id),false),30)});
-document.addEventListener('peasy',e=>{if(!quiet&&!tour)say(e.detail?PEASY.ok:PEASY.no)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&dock.dataset.m!=='idle')stop(false)});
-$g('pz-h').textContent=PEASY.hi;mode('idle');if(location.hash==='#peasy')setTimeout(()=>start(0,true),900);
-let last=performance.now();
-function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(play){if(!aud.paused&&aud.duration)pos=aud.currentTime/aud.duration*total;else pos+=dt;draw();if(aud.src&&!aud.paused?aud.ended:pos>=total)done()}requestAnimationFrame(tick)}
-aud.onended=()=>{if(play)done()};requestAnimationFrame(tick);
-// ---------- 3D Peasy (same model as the homepage guide) ----------
-const go3d=()=>{const THREE=window.THREE;if(!THREE)return;const cv=$g('pz-cv');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;const reduce=true,T={},S=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1.250,1.250,1.750,-1,-50,50);cam.position.z=10;
-S.add(new THREE.HemisphereLight(0xffffff,0xf3c6d8,.78));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(.4,.7,1);S.add(dl);const dl2=new THREE.DirectionalLight(0xffb3d1,.35);dl2.position.set(-1,.3,-.5);S.add(dl2);
-const M=c=>{const m=new THREE.MeshStandardMaterial({color:c,roughness:.5,metalness:0});m.color.convertSRGBToLinear();return m};
-const peasy=new THREE.Group();S.add(peasy);T.peasy=peasy;
-const rig=new THREE.Group();peasy.add(rig);T.rig=rig;
-// head
-const head=new THREE.Group();head.position.y=.72;rig.add(head);T.head=head;
-head.add(new THREE.Mesh(new THREE.SphereGeometry(.68,40,32),M(0xe07aa8)));
-const N=reduce?700:1300,fur=new THREE.InstancedMesh(new THREE.SphereGeometry(.075,8,6),new THREE.MeshStandardMaterial({roughness:.9}),N);
-const d=new THREE.Object3D(),col=new THREE.Color(),cT=new THREE.Color(0xf7a8cb),cB=new THREE.Color(0xb24f98),cW=new THREE.Color(0xffd3e6);let n=0;
-for(let i=0;i<N*1.7&&n<N;i++){const y=1-(i+.5)/(N*1.7)*2,r=Math.sqrt(1-y*y),th=i*2.39996,v=new THREE.Vector3(Math.cos(th)*r,y,Math.sin(th)*r);
-  if(v.z>.5&&v.y>-.7&&v.y<.6&&Math.abs(v.x)<.8)continue;
-  d.position.copy(v).multiplyScalar(.67+Math.random()*.03);const s=.8+Math.random()*.5;d.scale.set(s,s,s*1.8);d.lookAt(v.clone().multiplyScalar(3));d.updateMatrix();fur.setMatrixAt(n,d.matrix);
-  col.copy(cB).lerp(cT,(y+1)/2);if(Math.random()<.3)col.lerp(cW,.5);col.convertSRGBToLinear();fur.setColorAt(n,col);n++}
-fur.count=n;head.add(fur);
-const fp=new THREE.Mesh(new THREE.SphereGeometry(.56,36,28),M(0xffeaf2));fp.position.set(0,-.02,.3);fp.scale.set(1,.9,.7);head.add(fp);
-const face=new THREE.Group();head.add(face);
-function eye(x){const g=new THREE.Group();g.position.set(x,.03,.67);
-  const w=new THREE.Mesh(new THREE.SphereGeometry(.15,28,20),M(0xffffff));w.scale.set(.9,1.12,.45);g.add(w);
-  const ir=new THREE.Mesh(new THREE.SphereGeometry(.115,28,20),M(0x682872));ir.position.set(0,-.012,.045);ir.scale.set(.9,1.05,.4);g.add(ir);
-  const p=new THREE.Mesh(new THREE.SphereGeometry(.06,20,14),M(0x1d0620));p.position.set(0,-.02,.075);p.scale.z=.4;g.add(p);
-  const hm=new THREE.MeshBasicMaterial({color:0xffffff});const a=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),hm);a.position.set(.035,.045,.1);g.add(a);const b=new THREE.Mesh(new THREE.SphereGeometry(.017,8,6),hm);b.position.set(-.035,-.055,.1);g.add(b);
-  const sg=Math.sign(x);[0,1,2].forEach(k=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(.008,.014,.1,6),M(0x2a0a2c));const q=(.4+k*.32)*sg;l.position.set(Math.sin(q)*.145,Math.cos(q)*.17,.03);l.rotation.z=-q;g.add(l)});
-  face.add(g);return g}
-T.eyes=[eye(-.21),eye(.21)];
-[-.36,.36].forEach(x=>{const c=new THREE.Mesh(new THREE.SphereGeometry(.08,16,12),new THREE.MeshStandardMaterial({color:0xff6fa3,transparent:true,opacity:.55}));c.position.set(x,-.14,.66);c.scale.set(1.25,.7,.3);face.add(c)});
-T.brows=[-.21,.21].map(x=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(.013,.013,.12,6),M(0x8a3f96));b.rotation.z=Math.PI/2+(x<0?-.25:.25);b.position.set(x*1.05,.25,.66);face.add(b);return b});
-const nose=new THREE.Mesh(new THREE.SphereGeometry(.028,10,8),M(0xe0709f));nose.position.set(0,-.1,.76);face.add(nose);
-const mouth=new THREE.Group();mouth.position.set(0,-.24,.72);face.add(mouth);T.mouth=mouth;
-const mi=new THREE.Mesh(new THREE.SphereGeometry(.08,22,14),M(0x4a0f35));mi.scale.set(1,.22,.35);mouth.add(mi);
-const lips=new THREE.Mesh(new THREE.TorusGeometry(.08,.017,8,28),M(0xd6336f));lips.scale.set(1,.22,1);mouth.add(lips);
-T.tongue=new THREE.Mesh(new THREE.SphereGeometry(.045,14,10),M(0xff8fb5));T.tongue.position.set(0,-.02,.02);T.tongue.scale.set(1,.45,.5);mouth.add(T.tongue);
-[-1,1].forEach(s=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.19,20,16),M(0xe880b4));e.position.set(.48*s,.55,.05);e.scale.set(.85,1.05,.6);e.rotation.z=-.5*s;head.add(e);const i=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),M(0xffc2da));i.position.set(.5*s,.55,.18);i.scale.set(.7,.9,.3);i.rotation.z=-.5*s;head.add(i)});
-const bow=new THREE.Group();bow.position.set(-.3,.55,.45);bow.rotation.set(.35,0,.35);head.add(bow);T.bow=bow;const bm=M(0xbc3265);
-[-1,1].forEach(s=>{const l=new THREE.Mesh(new THREE.SphereGeometry(.16,20,14),bm);l.position.x=.16*s;l.scale.set(1.1,.75,.45);l.rotation.z=.35*s;bow.add(l);const t=new THREE.Mesh(new THREE.SphereGeometry(.07,12,8),bm);t.position.set(.08*s,-.15,0);t.scale.set(.6,1.4,.4);t.rotation.z=.4*s;bow.add(t);const dd=new THREE.Mesh(new THREE.SphereGeometry(.025,8,6),M(0xffffff));dd.position.set(.18*s,.03,.07);bow.add(dd)});
-const kn=new THREE.Mesh(new THREE.SphereGeometry(.07,14,10),M(0x8c2149));kn.scale.z=.6;bow.add(kn);
-// body: little dress
-const dress=new THREE.Mesh(new THREE.CylinderGeometry(.2,.44,.72,32),M(0xbc3265));dress.position.y=-.02;rig.add(dress);
-const hem=new THREE.Mesh(new THREE.TorusGeometry(.44,.035,10,40),M(0xffc2da));hem.rotation.x=Math.PI/2;hem.position.y=-.38;rig.add(hem);
-const collar=new THREE.Mesh(new THREE.TorusGeometry(.19,.045,10,32),M(0xffffff));collar.rotation.x=Math.PI/2;collar.position.y=.33;rig.add(collar);
-[.16,0].forEach(y=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.03,10,8),M(0xffffff));b.position.set(0,y,.27+(.16-y)*.3);rig.add(b)});
-// arms with hands
-function arm(s){const g=new THREE.Group();g.position.set(.24*s,.24,.08);
-  const sl=new THREE.Mesh(new THREE.SphereGeometry(.09,14,10),M(0xbc3265));g.add(sl);
-  const up=new THREE.Mesh(new THREE.CylinderGeometry(.065,.056,.48,12),M(0xe880b4));up.position.y=-.27;g.add(up);
-  const hand=new THREE.Group();hand.position.y=-.54;g.add(hand);
-  const palm=new THREE.Mesh(new THREE.SphereGeometry(.1,16,12),M(0xffd3e3));palm.scale.set(.9,1.05,.75);hand.add(palm);
-  const th=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),M(0xffd3e3));th.position.set(-.07*s,.02,.03);th.scale.set(1,1.5,1);th.rotation.z=.5*s;hand.add(th);
-  const fi=new THREE.Mesh(new THREE.CylinderGeometry(.028,.024,.13,8),M(0xffd3e3));fi.position.set(0,-.13,.02);hand.add(fi);g.userData.finger=fi;
-  rig.add(g);return g}
-T.aL=arm(-1);T.aR=arm(1);
-[-.13,.13].forEach(x=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(.045,.04,.34,10),M(0xe880b4));l.position.set(x,-.52,0);rig.add(l);const sh=new THREE.Mesh(new THREE.SphereGeometry(.1,16,12),M(0x682872));sh.position.set(x,-.72,.05);sh.scale.set(1,.6,1.4);rig.add(sh)});
-// shadow
-const sc=document.createElement('canvas');sc.width=sc.height=128;const sx=sc.getContext('2d');const gr=sx.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(104,40,114,.35)');gr.addColorStop(1,'rgba(104,40,114,0)');sx.fillStyle=gr;sx.fillRect(0,0,128,128);
-T.shadow=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));T.shadow.position.set(0,-.8,-.5);peasy.add(T.shadow);
-
-let sz=0,blink=2,open=0,pt=0,t0=performance.now(),lt=t0;dock.classList.add('ready');
-function loop(now){requestAnimationFrame(loop);if(document.hidden||(!play&&now-lt<32))return;const dt=Math.min(.05,(now-lt)/1000);lt=now;const w=cv.clientWidth;if(!w)return;if(w!==sz){sz=w;R.setSize(w,cv.clientHeight,false)}
-  const t=(now-t0)/1000,k=calm?.25:1,j=(now-jump)/1000,hop=!calm&&j>0&&j<.6?Math.sin(j/.6*Math.PI)*.28:0;
-  peasy.position.y=Math.sin(t*1.6*k)*.04+hop;open+=((play?.35+.45*Math.abs(Math.sin(t*9)*Math.sin(t*5.300)):0)-open)*.35;
-  T.mouth.scale.set(1+open*.3,1+open*4.200,1);T.tongue.visible=open>.12;blink-=dt;let b=1;if(blink<0){b=Math.max(.08,Math.abs(blink*8+1)*.9);if(blink<-.25)blink=2+Math.random()*3}T.eyes.forEach(e=>e.scale.y=b);
-  T.bow.rotation.z=.35+Math.sin(t*2.400*k)*.08;T.head.rotation.x=Math.sin(t*1.300*k)*.04;
-  const point=dock.dataset.m!=='idle'&&el;pt+=((point?1:0)-pt)*.1;T.rig.rotation.y=-.32*pt;T.rig.rotation.z=play&&!calm?Math.sin(t*2.600)*.05:0;
-  const L=point?-1.750+Math.sin(t*5)*.06:-.22-(play?Math.sin(t*3)*.12:0),A=!point&&!calm&&(t%6)<2.500?2.600+Math.sin(t*8)*.4:play?.5+Math.sin(t*4)*.25:.22;
-  T.aL.rotation.z+=(L-T.aL.rotation.z)*.15;T.aR.rotation.z+=(A-T.aR.rotation.z)*.15;T.aL.userData.finger.visible=!!point;T.aR.userData.finger.visible=false;R.render(S,cam)}
-requestAnimationFrame(loop)};
-const sc=document.createElement('script');sc.src=dock.dataset.three;sc.onload=go3d;(window.requestIdleCallback||setTimeout)(()=>document.body.append(sc));
-}
-
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rv');io.unobserve(e.target)}}));
 document.querySelectorAll('.can div,#p0 .ft div,.bd div,.gal button,.sg>div,details,.game,main h2').forEach(e=>{const i=[...e.parentElement.children].indexOf(e);if(!e.matches('h2,.game'))e.style.setProperty('--w',Math.min(i,6)*.07+'s');io.observe(e);e.addEventListener('animationend',x=>{if(x.animationName==='rv')e.classList.remove('rv')})});
 }</script></body></html>
