@@ -96,7 +96,7 @@ Last updated: 23 December 2026. Claude updates this file after every piece of wo
 - [x] 25 Dec: True/False games 4078 aur 4172 mein 12 naye sawal, har ek ke saath English + Urdu reason (content/games-tf-reasons/tf-reasons.json)
 - [x] 25 Dec: "10 new games daily" wala scheduled task dobara chalu (14 Dec se band tha); prompt mein Title Case aur har True/False line mein reason zaroori
 - [x] 25 Dec: 17 Pre A1 games ka naya content live (tools/push-games-v13.py), pages bina error ke khulte hain
-- [ ] 25 Dec: "Idioms In Pictures 1, 2, 3" (4281, 4283, 4285) dobara banaye, abhi DRAFT: har sawal par owner ke apne poster ka cartoon usi idiom ka, idiom + example + 4 matlab. 36 idioms, covers lage. Owner preview dekh kar haan kahe to Publish. Build: content/idioms/games/build_idiom_games.py. Note: bohat se posters ke cartoons idiom nahi dikhate (sirf character), aur kuch posters par ek hi cartoon (114=146, 122=127), is liye "picture dekh kar idiom pehchano" wala game theek nahi
+- [x] 25 Dec: "Idioms In Pictures 1, 2, 3" (4281, 4283, 4285) owner ki haan ke baad PUBLISH (pages aur /games/ par check kiye): har sawal par owner ke apne poster ka cartoon usi idiom ka, idiom + example + 4 matlab. 36 idioms, covers lage. Build: content/idioms/games/build_idiom_games.py. Note: bohat se posters ke cartoons idiom nahi dikhate (sirf character), aur kuch posters par ek hi cartoon (114=146, 122=127), is liye "picture dekh kar idiom pehchano" wala game theek nahi
 
 ## WordPower
 - [x] v0.1.0 live: /wordpower/ chal raha hai, REST theek hai
