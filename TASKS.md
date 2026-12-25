@@ -109,6 +109,8 @@ Last updated: 23 December 2026. Claude updates this file after every piece of wo
 - [x] 22 Dec: ghar ki 5 photos (table, lamp, clock, cup, spoon) aur 10 shapes ke cards add kiye (v0.3.2 mein jayenge, abhi release nahi)
 - [x] 22 Dec: v0.3.2 banaya: bachon ke 115 words par pictures (85 real photos + colours/numbers/shapes ke cards). Abhi bina picture: family, feelings, actions, body, aur kuch words (milk, yogurt, sandwich, chicken, cloud, wind, rainbow, park, shop, market, zoo, pilot, baker, motorbike, kite, cap, blocks, robot, mango, lemon, guava, fan, mirror waghera)
 - [ ] Agli baar lagani hain: door, window, bed ki photos (wordpower-data/photos-pending/)
+- [ ] 25 Dec: owner ne flat drawings ki jagah 3D ya apne idiom cartoons kahe. 20 words ke cards idiom cartoons se tayyar (wordpower-data/photos-pending/idiom-cartoons/), owner ko sample bheja; haan ke baad plugin mein lagane hain. Pngtree watermark wale cartoons (115, 118, 154) istemal nahi karne
+- [ ] Baqi 21 logon wale words (body 9, family 9, jump, clap, sleepy) 3D mein banane hain: ElevenLabs image taqreeban 190 credits har ek, credits 11 Jan ko reset. Pehle owner se poochna
 - [ ] Baqi bachon ke words (body, mango, orange, lemon, guava, kite, teddy, shoes, sweater, cap, house ki cheezen aur 110 naye words) ki photos: Wikimedia rate limit ki wajah se dheere. v0.3.1 live hone ke baad ye Media Library mein upload karke import "img" se lag sakti hain (plugin dobara upload ki zaroorat nahi)
 - [ ] Baron ke words ki photos baad mein (isi Media Library tareeqe se)
 - [ ] v0.3.1 upload ke baad phone par dobara check karna
