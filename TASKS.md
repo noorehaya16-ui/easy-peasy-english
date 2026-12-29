@@ -140,7 +140,7 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 
 ## Blogs
 - Rozana ek storytelling draft khud banta hai. Owner parh kar khud Publish karti hain.
-- [x] 29 Dec owner: SEO ke liye blogs mein games aur courses ke links. 70 posts (31 published + 39 drafts, English aur Urdu) ke aakhir mein "Keep Learning With Easy Peasy English" section lagaya: post ke topic ke mutabiq course links (bachon wali posts: Pre A1, A1, A2; job: Business, Spoken, One-On-One; baqi: Basic, Spoken, One-On-One) + English Games + WordPower + All Courses / Enroll Now. Live par check kiya. Trash wale 4 drafts (3332, 3398, 3424, 3643) nahi chhede. Rules: docs/BLOG-LINKS.md, purana text: content/blog-backups/2026-12-29/
+- [x] 29 Dec owner: SEO ke liye blogs mein games aur courses ke links. 70 posts (39 published + 31 drafts, English aur Urdu) ke aakhir mein "Keep Learning With Easy Peasy English" section lagaya: post ke topic ke mutabiq course links (bachon wali posts: Pre A1, A1, A2; job: Business, Spoken, One-On-One; baqi: Basic, Spoken, One-On-One) + English Games + WordPower + All Courses / Enroll Now. Live par check kiya. Trash wale 4 drafts (3332, 3398, 3424, 3643) nahi chhede. Rules: docs/BLOG-LINKS.md, purana text: content/blog-backups/2026-12-29/
 - [ ] Rozana wala "Daily SEO blog" task is session se badla nahi ja sakta: owner us ki apni chat mein kahein "har post mein docs/BLOG-LINKS.md wale links daalo", ya routine khud edit karein
 
 - [x] 21 Dec owner: pink/purple gradient kahin nahi. Games, LMS (portal, report, live room, blogs list) aur WordPower ke saare pink/purple gradients hata diye; games aur LMS ab Midnight navy (#16213e) + gold (#c9a24a), solid rang. WordPower solid plum (0.3.1). Upload: games 1.3.0, lms 1.10.0, wordpower 0.3.1
