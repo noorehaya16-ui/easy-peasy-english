@@ -36,7 +36,8 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] Poori website ka SEO audit (205 pages), sirf dekha, website par kuch nahi badla: docs/seo/SEO-PLAN.md. Check tool: `python3 -I tools/seo-audit.py`
 - [ ] Owner: Site Kit mein Google permission poori karna (Search Console aur PageSpeed ka data "missing_required_scopes" deta hai)
 - [x] 29 Dec, owner ki haan: 8 pages ke naye Google titles aur descriptions (Home, Courses, Spoken, Basic, Business, One-on-One, Games, WordPower) Yoast Bulk Editor route `yoast/v1/bulk_editor/update_search` se. Page content aur Elementor data waisa hi (check kiya). Purani copy: audits/backups/seo-meta-29dec-before.json
-- [ ] Owner: LiteSpeed Purge All (Courses, Spoken, Basic, One-on-One, Games par purana title cache mein hai), phir live check
+- [x] 8 naye titles live check kiye: sab nazar aa rahe hain
+- [ ] Supermetrics connector jur gaya (trial 12 Jan 2027 tak), lekin us mein Google Ads aur Search Console ka login baqi (owner)
 - [ ] Google Ads (29 Dec): owner ne chuna Kids course, Rs 500 rozana, Pakistan, WhatsApp. Poora ad draft: docs/ads/KIDS-GOOGLE-AD.md. Baqi: owner ka account aur billing, ad text par haan
 - [x] 29 Dec: LMS **v1.20.0** (1.19.4 ke upar; pehle wale sab zips chhor dein): course pages par Site Kit ka Analytics code, WhatsApp aur Enroll ke taps ki ginti (`whatsapp_click`, `enroll_click`, poori public website par), schema, poora text HTML mein. Naya course page `epe_course_page_list()` mein dalne se ye sab khud lagta hai (includes/course-seo.php, content/course-page/prerender.js)
 - [ ] Owner: v1.20.0 upload, phir LiteSpeed Purge All; phir Claude live check
