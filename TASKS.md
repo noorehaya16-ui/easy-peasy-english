@@ -107,6 +107,8 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 29 Dec owner: "idioms ki full picture q nahi". Saare 13 idiom games mein ab POORA poster (idiom, Urdu, cartoon, example) lagta hai; covers bhi 3 poore posters se. Sawal ab sirf 'What does "X" mean?'. Files: content/idioms/games/poster-media.json
 - [ ] Owner upload kare: easy-peasy-games **v1.5.1** (lambi picture jaise poster ab 640px tak bari dikhti hai; 1.5.0 mein sirf 220px). Upload ke baad live check
 - [ ] 29 Dec: rozana games (26-29 Dec, 40 games) bina cover ke: Openverse aur Wikimedia cloud se 429 (too many requests) de rahe hain. Sample "branded cover" (tools/game-cover.py: title + level tag + plugin ki 3D pictures) owner ko dikhaya; haan ho to 40 games par lagana aur rozana task ka Step 4 badalna
+- [x] 29 Dec owner ka naya rule: "Every game should focus on solving a problem one is having while learning English." docs/GAME-PROBLEMS.md (problem bank) banaya; rozana games task ab problem se shuru karta hai: title problem/fix batata hai, description "Problem: ... This game helps you ...", har item usi problem par. Openverse 429 par 1 dafa ruk kar dobara, phir report
+- [ ] Purane ~106 games: har game ki description "Problem: ... This game helps you ..." mein likhna, aur jo sirf topic wale hain unhein kisi problem se jorna (owner ki haan ka intezar)
 
 ## WordPower
 - [x] v0.1.0 live: /wordpower/ chal raha hai, REST theek hai
