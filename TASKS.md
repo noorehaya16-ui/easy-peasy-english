@@ -1,5 +1,10 @@
 # Kaam Ki List
 
+### 29 Dec: Easy Peasy Teachers v1.0.0 (Naya Plugin)
+- [ ] Owner ek dafa `easy-peasy-teachers-v1.0.0.zip` upload aur Activate kare. Page /become-a-teacher/ aur menu link (About Us ke neeche) khud ban jate hain. Agle versions: zip Media Library mein (admin), WordPress khud laga leta hai (local test pass).
+- Owner ke faisle: degree zaroori nahi magar documents zaroori; TEFL/TESOL ho to acha, warna teaching ke dauran; pay interview mein; video zaroori (record, file ya link); sirf Pakistan se.
+- [ ] Upload ke baad live check: page, form, video, emails (Settings > Send A Test Email), menu link.
+
 
 ### 22 Dec (Night): LMS 1.12.0
 - Assigned Work page, no-repeat protection, Mark Taught, Guides in the portal (`docs/portal-manual/build.py` then `node pdf.js` builds the PDFs and `assets/guide`). **Whenever a portal feature changes: update build.py, retake the picture, run both, raise the plugin version.** Owner removes guide parts herself (Admin → Guides).
