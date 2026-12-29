@@ -11,7 +11,7 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
   - [ ] easy-peasy-wordpower **v0.3.0** (0.1.1 aur 0.2.0 ki jagah seedha ye): "My Words" box, Mastered ki wazahat. Real photos wala v0.3.1 aa raha hai
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
-- [ ] **Planner plugin**: v1.7.0 live hai (private, lock check ho gaya). easy-peasy-planner **v1.7.1** upload karein (Plugins > Add New > Upload > Replace Current)
+- [ ] **Planner plugin**: v1.7.0 live hai (private, lock check ho gaya). easy-peasy-planner **v1.7.2** upload karein (Plugins > Add New > Upload > Replace Current)
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
 
@@ -70,7 +70,7 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
 - [x] v0.3.0: Urdu har jagah: adults ke daily tasks, mission, tiers, steps, lesson intro, can-do; kids ke tasks, har word ka Urdu matlab, parent guide, menu. Kids planner rangeen (alag rang har card, button, din aur sticker). Adults ke lesson rules aur library ki Urdu abhi English hi hai
 - [x] v0.4.0: Urdu font Jameel Noori Nastaleeq (site ki apni file + halka 6.8 MB woff2 plugin ke saath). Kids ke rang ice-cream pastel, har din ki type ka apna rang
 - [x] v0.4.0: Kids ki tasveeron ke liye jagah: WordPress admin > English Planner > Kids Pictures mein bulk upload (file ka naam word ho, jaise mango.jpg). Claude bhi REST route epp/v1/pics se tasveer laga sakta hai. Tasveerain sirf CC0 / Public Domain, koi suar nahi, asli aurat/larki ki photo nahi
-- [ ] Kids ke 197 words ki tasveerain: 85 words ki pictures WordPower ke manzoor set (origin/main, assets/pics, CREDITS.txt) se mil gayi hain. 10 ka sample 29 Dec ko owner ko bheja, "haan" ke baad lagani hain. Baqi 112 ki photos dhoondni hain (Openverse/Wikimedia rate limit). Behtar chahiye: banana (kachay hare), door, onion, hospital, table, bed
+- [ ] Kids ke 197 words ki tasveerain: 79 lag gayi (v1.7.2, owner ki haan 29 Dec). Baqi 118 ki photos dhoondni hain (CC0 / Public Domain, Openverse/Wikimedia rate limit), in mein banana, door, onion, hospital, table, bed bhi hain (WordPower wali photos kamzor thin)
 - [x] v0.4.1: Today's Words mein rang wale words (red, blue, green, yellow...) ab apne asli rang mein
 - [x] v0.5.0: Kids planner mein characters: Peasy, Minty (khargosh), Blu (chidiya), Honey (chuza), Lulu (hijab wali cartoon larki), 15 jagahon par bolte hain (Urdu + English bubble). Admin > English Planner > Characters se har jagah ka character badal sakte hain, ya apni picture upload. Claude bhi REST route epp/v1/chars se laga sakta hai
 - [ ] Characters ke naam (Minty, Blu, Honey) abhi mere rakhe hue hain, owner chahe to badal de. Characters ki awaz (ElevenLabs) abhi nahi, script pehle dikhani hogi
@@ -112,4 +112,5 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
 - [x] v1.6.1: Shuru ka theme ab Baby Pink (adults aur kids). Jis ne khud theme chuna hai us ka wahi rehta hai
 - [x] v1.7.0: Private mode (shuru mein on): pages, menu item aur data sirf admin ko. Header/footer menu mein Planner (Adults, Kids). Owner ka apna code khud lagta hai. Planner ka data LiteSpeed cache se bahar. Tour ki offer/done awaz aur adults tour ki awaz ka rasta theek
 - [x] v1.7.1: "free to try" / "مفت" hata kar "The first week is open" (no free trial rule); Urdu font 6.8 MB se 0.6 MB (715 lines ki shakal bilkul wahi); kids ki tasveerain poori 4:3 mein
+- [x] v1.7.2: Kids ke 79 words par pictures (WordPower ka manzoor set, assets/pics, CREDITS.txt)
 - [ ] Kids ki glass planner ka Pre A1 level mobile par jaanch live site par
