@@ -3,7 +3,7 @@ Contributors: easypeasyenglish
 Requires at least: 6.2
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.4.2
+Stable tag: 0.5.0
 License: GPLv2 or later
 
 Writers make their own illustrated story book or e-book, page by page, in their own words. It opens like an app and can be installed on a phone or computer.
@@ -24,6 +24,14 @@ Writers make their own illustrated story book or e-book, page by page, in their 
 * Fonts: Baloo 2, Nunito, Lora, Patrick Hand, Atkinson Hyperlegible, Noto Nastaliq Urdu: SIL Open Font License.
 
 == Changelog ==
+= 0.5.0 =
+* For authors: copyright page with edition and ISBN, novel size 6 x 9 inch, printed novel letters and paragraphs, curly quotes and real dashes.
+* Bring My Own Text: opens a Word or text file, or a pasted text, and makes chapters and pages.
+* Words flow from page to page. No words are lost when the letters, the shape or the text changes.
+* Print files for a printing house (3 mm for cutting, room in the middle, right and left pages), and a Word manuscript for an editor.
+* The e-book runs on inside a chapter, and its cover is the cover the writer chose.
+* Check The Whole Book. The page check no longer marks correct sentences, and knows many more common mistakes.
+* Prologue, Epilogue and other named parts have no chapter number.
 = 0.4.2 =
 * Write It Step By Step has correct ready answers for most gaps.
 * The app chooses He, She, It or They from the words for the hero, also when the writer types them, and keeps a name the writer typed.

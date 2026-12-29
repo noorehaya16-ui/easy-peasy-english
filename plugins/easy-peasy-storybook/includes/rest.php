@@ -103,6 +103,7 @@ function epsb_clean_page( $d ) {
 		'pic'  => epsb_clean_pic( $d['pic'] ?? null ),
 		'pic2' => epsb_clean_pic( $d['pic2'] ?? null ),
 	);
+	if ( in_array( $d['cont'] ?? '', array( 's', 'p', 'g' ), true ) ) $out['cont'] = $d['cont']; // goes on from the page before
 	if ( ! empty( $d['other'] ) ) $out['other'] = epsb_text( $d['other'], 6000 );
 	return $out;
 }
@@ -127,11 +128,11 @@ function epsb_clean_pic( $p ) {
 /** Book details: only known keys, limited sizes. */
 function epsb_clean_meta( $m ) {
 	$m = (array) $m; $o = array();
-	foreach ( array( 'title' => 160, 'subtitle' => 160, 'author' => 80, 'about' => 800, 'blurb' => 800, 'dedication' => 300, 'topic' => 120, 'level' => 8, 'genre' => 24, 'who' => 8, 'size' => 12, 'font' => 12, 'text' => 4, 'cover' => 12, 'c1' => 7, 'c2' => 7, 'target' => 4, 'created' => 20 ) as $k => $max ) {
+	foreach ( array( 'title' => 160, 'subtitle' => 160, 'author' => 80, 'about' => 800, 'blurb' => 800, 'dedication' => 300, 'topic' => 120, 'level' => 8, 'genre' => 24, 'who' => 8, 'size' => 12, 'font' => 12, 'text' => 4, 'cover' => 12, 'c1' => 7, 'c2' => 7, 'holder' => 80, 'isbn' => 24, 'edition' => 60, 'para' => 6, 'target' => 4, 'created' => 20 ) as $k => $max ) {
 		if ( isset( $m[ $k ] ) ) $o[ $k ] = epsb_text( $m[ $k ], $max );
 	}
 	$o['pic'] = epsb_clean_pic( $m['pic'] ?? null );
-	$o['toc'] = ! empty( $m['toc'] ); $o['nums'] = ! isset( $m['nums'] ) || ! empty( $m['nums'] ); $o['done'] = ! empty( $m['done'] );
+	$o['toc'] = ! empty( $m['toc'] ); $o['nums'] = ! isset( $m['nums'] ) || ! empty( $m['nums'] ); $o['done'] = ! empty( $m['done'] ); $o['rights'] = ! isset( $m['rights'] ) || ! empty( $m['rights'] );
 	$plan = array();
 	foreach ( array_slice( (array) ( $m['plan'] ?? array() ), 0, 40 ) as $k => $v ) if ( is_scalar( $v ) ) $plan[ sanitize_key( $k ) ] = epsb_text( $v, 200 );
 	$o['plan'] = (object) $plan;

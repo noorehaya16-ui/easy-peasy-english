@@ -3,7 +3,7 @@
 (function () {
 'use strict';
 var A = window.EPSB_ART, X = window.EPSB_STORE, B = window.EPSB_BOOK = {};
-B.sizes = [['book', 'Tall Book', 148, 210], ['square', 'Square Book', 210, 210], ['wide', 'Wide Book', 297, 210]];
+B.sizes = [['book', 'Tall Book (A5)', 148, 210], ['novel', 'Novel (6 x 9 Inch)', 152.4, 228.6], ['square', 'Square Book', 210, 210], ['wide', 'Wide Book', 297, 210]];
 B.fonts = [['lora', 'Classic Story'], ['nunito', 'Friendly'], ['patrick', 'Handwriting'], ['baloo', 'Round And Big'], ['atkinson', 'Easy To Read']];
 B.layouts = [['story', 'Words In The Picture'], ['top', 'Picture On Top'], ['bottom', 'Picture Below'], ['side', 'Picture At The Side'], ['full', 'Big Picture'], ['pic', 'Only A Picture'], ['two', 'Two Pictures'], ['text', 'Only Words'], ['chapter', 'New Chapter'], ['poem', 'Poem']];
 B.covers = [['scene', 'Whole Picture'], ['poster', 'Poster'], ['frame', 'Frame'], ['band', 'Band'], ['panel', 'Big Picture'], ['plain', 'Classic']];
@@ -15,7 +15,16 @@ function hex(v, d) { return /^#[0-9a-f]{6}$/i.test(v || '') ? v : d; }
 B.ink = function (c) { var n = parseInt(c.slice(1), 16); return ((n >> 16) * 299 + (n >> 8 & 255) * 587 + (n & 255) * 114) / 1000 > 150 ? '#1f1534' : '#ffffff'; };
 
 /* ---------- text: # heading, - list, * * * line, **bold**, *italic* ---------- */
-function inline(s) { return esc(s).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*\n]*)\*/g, '$1<i>$2</i>'); }
+/* Marks as in a printed book: curly quotes, a real dash, one sign for three dots. */
+B.typoRaw = function (s) {
+	s = String(s == null ? '' : s); if (!/[A-Za-z]/.test(s)) return s;
+	return s.replace(/\.{3}/g, '…').replace(/([A-Za-z,;.!?"'”’]) ?(?:--|\u2013) ?(?=[A-Za-z"“'])/g, function (a, c) { return / /.test(a.slice(1)) ? c + ' \u2013 ' : c + '\u2014'; }).replace(/--/g, '\u2014')
+		.replace(/(^|[\s([{\u2014\u2013\-‘“*])"(?=\S)/g, '$1“').replace(/"/g, '”')
+		.replace(/(^|[\s([{\u2014“*])'(?=(?:tis|twas|em|cause|til|round|bout)\b|\d\d)/gi, '$1’').replace(/(^|[\s([{\u2014\u2013“*])'(?=\S)/g, '$1‘').replace(/'/g, '’');
+};
+B.typo = function (s) { return esc(B.typoRaw(s)); };
+var tp = B.typo;
+function inline(s) { return tp(s).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*\n]*)\*/g, '$1<i>$2</i>'); }
 B.html = function (t, poem) {
 	var o = '', list = 0, gap = 0;
 	String(t || '').split('\n').forEach(function (l) {
@@ -58,10 +67,12 @@ B.hydrate = function (el, token) {
 /* ---------- pages ---------- */
 function shell(b, cls, inner, style, under) {
 	var m = b.meta, z = B.size(m);
-	return '<div class="pg z-' + z[0] + ' f-' + known(B.fonts, m.font, 'lora') + ' t-' + (/^[sml]$/.test(m.text) ? m.text : 'm') + ' ' + cls + '" style="--c1:' + hex(m.c1, '#5b2a86') + ';--c2:' + hex(m.c2, '#fdf3dc') + ';--i1:' + B.ink(hex(m.c1, '#5b2a86')) + ';--i2:' + B.ink(hex(m.c2, '#fdf3dc')) + ';' + (style || '') + '">' + (under || '') + '<div class="pi">' + inner + '</div></div>';
+	return '<div class="pg z-' + z[0] + (m.para === 'book' ? ' bk-p' : '') + ' f-' + known(B.fonts, m.font, 'lora') + ' t-' + (/^[snml]$/.test(m.text) ? m.text : 'm') + ' ' + cls + '" style="--c1:' + hex(m.c1, '#5b2a86') + ';--c2:' + hex(m.c2, '#fdf3dc') + ';--i1:' + B.ink(hex(m.c1, '#5b2a86')) + ';--i2:' + B.ink(hex(m.c2, '#fdf3dc')) + ';' + (style || '') + '">' + (under || '') + '<div class="pi">' + inner + '</div></div>';
 }
+/* Does the next page go on with the same sentence or paragraph? */
+function m2(b, d) { if (b.meta.para !== 'book' || !b.order || !d.text) return false; var k = -1; b.order.some(function (i, n) { if (b.pages[i] && b.pages[i].d === d) { k = n; return true; } return false; }); var q = k >= 0 && b.pages[b.order[k + 1]]; return !!(q && q.d.cont === 's'); }
 B.page = function (b, d, n) {
-	var lay = known(B.layouts, d.lay, 'text'), poem = lay === 'poem', head = d.head ? '<h3 dir="auto">' + esc(d.head) + '</h3>' : '', text = '<div class="tx"><div class="ti">' + B.html(d.text, poem) + '</div></div>', p = B.pic(d.pic), cap = d.cap ? '<p class="cap" dir="auto">' + esc(d.cap) + '</p>' : '', o;
+	var lay = known(B.layouts, d.lay, 'text'), poem = lay === 'poem', head = d.head ? '<h3 dir="auto">' + tp(d.head) + '</h3>' : '', text = '<div class="tx' + (d.cont ? ' c-' + d.cont : '') + (m2(b, d) ? ' brk' : '') + '"><div class="ti">' + B.html(d.text, poem) + '</div></div>', p = B.pic(d.pic), cap = d.cap ? '<p class="cap" dir="auto">' + tp(d.cap) + '</p>' : '', o;
 	var fig = p ? '<figure>' + p + cap + '</figure>' : '';
 	if (lay === 'story' && d.pic) return shell(b, 'l-story haspic' + (!d.pic.img && A.dark(d.pic) ? ' dk' : '') + (d.pic.img ? ' ph' : ''), (d.text || d.head ? '<div class="box"><div class="tx"><div class="ti">' + head + B.html(d.text) + '</div></div></div>' : '') + (n && b.meta.nums !== false ? '<div class="no">' + n + '</div>' : ''), '', B.whole(b.meta, d.pic));
 	if (lay === 'text' || lay === 'story') o = head + text;
@@ -71,33 +82,45 @@ B.page = function (b, d, n) {
 	else if (lay === 'full') o = fig + (d.text || d.head ? '<div class="box">' + head + text + '</div>' : '');
 	else if (lay === 'pic') o = head + fig;
 	else if (lay === 'two') o = head + '<div class="duo">' + fig + (d.pic2 ? '<figure>' + B.pic(d.pic2) + '</figure>' : '') + '</div>' + text;
-	else if (lay === 'chapter') o = '<div class="chh">' + (B.chapterNo(b, d) ? '<span>Chapter ' + B.chapterNo(b, d) + '</span>' : '') + (head || '<h3>New Chapter</h3>') + '<i></i></div>' + fig + text;
+	else if (lay === 'chapter') o = '<div class="chh">' + (B.chapterNo(b, d) ? '<span>Chapter ' + B.chapterNo(b, d) + '</span>' : '') + (head || (B.chapterNo(b, d) ? '' : '<h3>New Chapter</h3>')) + '<i></i></div>' + fig + text;
 	else o = head + text + fig;
 	return shell(b, 'l-' + lay + (p ? ' haspic' : ''), o + (n && b.meta.nums !== false ? '<div class="no">' + n + '</div>' : ''));
 };
-B.chapterNo = function (b, d) { var n = 0, r = 0; b.order.some(function (i) { var q = b.pages[i] && b.pages[i].d; if (q && q.lay === 'chapter') { n++; if (q === d) { r = n; return true; } } return false; }); return r; };
+/* These parts of a book have a name but no number. */
+B.FRONT = /^(prologue|epilogue|introduction|foreword|preface|afterword|conclusion|interlude|acknowledge?ments?|author['’]?s note|note from the author)\b/i;
+B.label = function (no, h) { return no ? 'Chapter ' + no + (h ? ': ' + h : '') : h || ''; };
+B.chapterNo = function (b, d) { var n = 0, r = 0; if (B.FRONT.test(d.head || '')) return 0; b.order.some(function (i) { var q = b.pages[i] && b.pages[i].d; if (q && q.lay === 'chapter' && !B.FRONT.test(q.head || '')) { n++; if (q === d) { r = n; return true; } } return false; }); return r; };
 function tsize(t, a) { var n = String(t || '').length; return n > 60 ? a * .55 : n > 38 ? a * .68 : n > 22 ? a * .82 : a; }
 B.cover = function (b) {
 	var m = b.meta, c = known(B.covers, m.cover, 'poster'), t = m.title || 'My Story Book', p = B.pic(m.pic, 'cp');
-	var ti = '<h1 dir="auto" style="font-size:calc(' + tsize(t, c === 'plain' ? 12 : 11).toFixed(2) + ' * var(--u))">' + esc(t) + '</h1>' + (m.subtitle ? '<p class="sub" dir="auto">' + esc(m.subtitle) + '</p>' : ''), au = '<p class="au" dir="auto"><small>Written By</small>' + esc(m.author || 'Me') + '</p>';
+	var ti = '<h1 dir="auto" style="font-size:calc(' + tsize(t, c === 'plain' ? 12 : 11).toFixed(2) + ' * var(--u))">' + tp(t) + '</h1>' + (m.subtitle ? '<p class="sub" dir="auto">' + tp(m.subtitle) + '</p>' : ''), au = '<p class="au" dir="auto"><small>Written By</small>' + esc(m.author || 'Me') + '</p>';
 	if (c === 'scene' && m.pic) return shell(b, 'cv cv-scene haspic' + (!m.pic.img && A.dark(m.pic) ? ' dk' : ''), '<div class="bd">' + ti + '</div>' + au, '', B.whole(m, m.pic));
 	return shell(b, 'cv cv-' + c + (p ? ' haspic' : ''), c === 'band' ? (p || '<div class="pc cp none"></div>') + '<div class="bd">' + ti + au + '</div>' : c === 'panel' ? p + '<div class="bd">' + ti + '</div>' + au : '<div class="bd">' + ti + '</div>' + p + au);
 };
-B.back = function (b) { var m = b.meta; return shell(b, 'cv back', (m.blurb ? '<div class="blurb">' + B.html(m.blurb) + '</div>' : '<h2 dir="auto">' + esc(m.title || '') + '</h2>') + '<p class="au" dir="auto">' + esc(m.author || '') + '</p><p class="made">Made With Easy Peasy Story Book</p>'); };
+B.back = function (b) { var m = b.meta; return shell(b, 'cv back', (m.blurb ? '<div class="blurb">' + B.html(m.blurb) + '</div>' : '<h2 dir="auto">' + tp(m.title || '') + '</h2>') + '<p class="au" dir="auto">' + esc(m.author || '') + '</p>' + (m.isbn ? '<p class="isbn">ISBN ' + esc(m.isbn) + '</p>' : '') + '<p class="made">Made With Easy Peasy Story Book</p>'); };
 
-/* The whole book in reading order: cover, title page, words for somebody, contents, the writer's pages, about the writer, back cover. */
+B.year = function (b) { var d = new Date(+b.meta.created || Date.now()), y = d.getFullYear(); return y > 2000 ? y : new Date().getFullYear(); };
+B.isbnOk = function (v) { v = String(v || '').replace(/[^0-9Xx]/g, '').toUpperCase(); var n = 0, i; if (v.length === 13) { for (i = 0; i < 13; i++) n += +v[i] * (i % 2 ? 3 : 1); return n % 10 === 0; } if (v.length === 10) { for (i = 0; i < 10; i++) n += (v[i] === 'X' ? 10 : +v[i]) * (10 - i); return n % 11 === 0; } return false; };
+/* The words on the copyright page. */
+B.rights = function (b) {
+	var m = b.meta, g = (window.EPSB_GUIDE ? window.EPSB_GUIDE.genres : []).filter(function (q) { return q.id === m.genre; })[0], who = m.holder || m.author || '';
+	return '<p><b>' + tp(m.title || 'My Story Book') + '</b></p><p>Copyright © ' + B.year(b) + ' ' + esc(who) + '</p><p>All rights reserved. Please ask the writer before you copy, share or sell any part of this book.</p>' + (g && g.shape === 'story' ? '<p>This is a work of fiction. The names, people, places and events come from the writer’s imagination or are used as part of the story.</p>' : '') + (m.edition ? '<p>' + tp(m.edition) + '</p>' : '') + (m.isbn ? '<p>ISBN ' + esc(m.isbn) + '</p>' : '');
+};
+
+/* The whole book in reading order: cover, title page, copyright, words for somebody, contents, the writer's pages, about the writer, back cover. */
 B.all = function (b) {
 	var m = b.meta, o = [{ k: 'cover', name: 'Cover', html: function () { return B.cover(b); } }], n = 0;
-	o.push({ k: 'title', name: 'Title Page', html: function () { return shell(b, 'ttl', '<h2 dir="auto">' + esc(m.title || 'My Story Book') + '</h2>' + (m.subtitle ? '<p class="sub" dir="auto">' + esc(m.subtitle) + '</p>' : '') + '<i></i><p class="au" dir="auto"><small>Written By</small>' + esc(m.author || '') + '</p>'); } });
+	o.push({ k: 'title', name: 'Title Page', html: function () { return shell(b, 'ttl', '<h2 dir="auto">' + tp(m.title || 'My Story Book') + '</h2>' + (m.subtitle ? '<p class="sub" dir="auto">' + tp(m.subtitle) + '</p>' : '') + '<i></i><p class="au" dir="auto"><small>Written By</small>' + esc(m.author || '') + '</p>'); } });
+	if (m.rights !== false) o.push({ k: 'rights', name: 'Copyright', html: function () { return shell(b, 'cpy', B.rights(b)); } });
 	if (m.dedication) o.push({ k: 'ded', name: 'For Somebody', html: function () { return shell(b, 'ded', '<div>' + B.html(m.dedication, 1) + '</div>'); } });
-	var toc = m.toc ? B.toc(b) : [], per = B.size(m)[0] === 'book' ? 16 : 11, i;
-	for (i = 0; i < toc.length; i += per) (function (part, first) { o.push({ k: 'toc', name: 'Contents', html: function () { return shell(b, 'toc', (first ? '<h2>Contents</h2>' : '') + part.map(function (t) { return '<p><span dir="auto">' + esc(t[0]) + '</span><b>' + t[1] + '</b></p>'; }).join('')); } }); })(toc.slice(i, i + per), !i);
+	var toc = m.toc ? B.toc(b) : [], per = /^(book|novel)$/.test(B.size(m)[0]) ? 16 : 11, i;
+	for (i = 0; i < toc.length; i += per) (function (part, first) { o.push({ k: 'toc', name: 'Contents', html: function () { return shell(b, 'toc', (first ? '<h2>Contents</h2>' : '') + part.map(function (t) { return '<p><span dir="auto">' + tp(t[0]) + '</span><b>' + t[1] + '</b></p>'; }).join('')); } }); })(toc.slice(i, i + per), !i);
 	b.order.forEach(function (id) { var p = b.pages[id]; if (!p) return; var k = ++n; o.push({ k: 'page', id: id, n: k, name: 'Page ' + k, html: function () { return B.page(b, p.d, k); } }); });
 	if (m.about) o.push({ k: 'about', name: 'About The Writer', html: function () { return shell(b, 'about', '<h2>About The Writer</h2><div class="tx"><div class="ti">' + B.html(m.about) + '</div></div>'); } });
 	o.push({ k: 'back', name: 'Back Cover', html: function () { return B.back(b); } });
 	return o;
 };
-B.toc = function (b) { var o = [], ch = b.order.some(function (i) { return b.pages[i] && b.pages[i].d.lay === 'chapter'; }); b.order.forEach(function (i, n) { var d = b.pages[i] && b.pages[i].d; if (d && (ch ? d.lay === 'chapter' : d.head)) o.push([d.head || 'New Chapter', n + 1]); }); return o; };
+B.toc = function (b) { var o = [], ch = b.order.some(function (i) { return b.pages[i] && b.pages[i].d.lay === 'chapter'; }); b.order.forEach(function (i, n) { var d = b.pages[i] && b.pages[i].d; if (d && (ch ? d.lay === 'chapter' : d.head)) o.push([d.lay === 'chapter' ? B.label(B.chapterNo(b, d), d.head) || 'New Chapter' : d.head, n + 1]); }); return o; };
 
 /* ---------- does the text fit? ---------- */
 var lab = null;
@@ -115,23 +138,32 @@ B.split = function (b, d) {
 	var t = d.text, cuts = [], re = /\n+|[.!?…]["'”’)]*\s+|\s+/g, m, lo = 0, hi, mid;
 	while ((m = re.exec(t))) cuts.push([m.index + m[0].length, m[0].indexOf('\n') >= 0 ? 3 : /[.!?…]/.test(m[0]) ? 2 : 1]);
 	hi = cuts.length;
-	while (lo < hi) { mid = (lo + hi) >> 1; if (measure(b, d, t.slice(0, cuts[mid][0])) <= 1) lo = mid + 1; else hi = mid; }
+	while (lo < hi) { mid = (lo + hi) >> 1; if (measure(b, d, t.slice(0, cuts[mid][0])) <= .995) lo = mid + 1; else hi = mid; }
 	if (!lo) return null;
 	var best = lo - 1, i, last = cuts[best][0];
-	for (i = lo - 1; i >= 0 && cuts[i][0] > last * .7; i--) if (cuts[i][1] >= 2) { best = i; break; }
-	return [t.slice(0, cuts[best][0]).replace(/\s+$/, ''), t.slice(cuts[best][0]).replace(/^\s+/, '')];
+	if (b.meta.para !== 'book') for (i = lo - 1; i >= 0 && cuts[i][0] > last * .7; i--) if (cuts[i][1] >= 2) { best = i; break; }
+	return [t.slice(0, cuts[best][0]).replace(/\s+$/, ''), t.slice(cuts[best][0]).replace(/^\s+/, ''), cuts[best][1] < 3 ? 's' : /\n\s*\n/.test((/\s*$/.exec(t.slice(0, cuts[best][0])) || [''])[0]) ? 'g' : 'p'];
 };
 
 /* ---------- on paper, or Save As PDF ---------- */
-B.print = function (b, token) {
-	var z = B.size(b.meta), box = document.createElement('div'), css = document.createElement('style');
-	box.id = 'paper'; box.innerHTML = B.all(b).map(function (p) { return p.html(); }).join('');
-	css.textContent = '@page{size:' + z[2] + 'mm ' + z[3] + 'mm;margin:0}#paper .pg{width:' + z[2] + 'mm;height:' + z[3] + 'mm;--u:' + z[2] / 100 + 'mm}';
+/* what: 'all' = everything, 'inside' = the pages for a printing house, 'cover' = front and back cover for a printing house.
+   A printing house needs 3 mm more on every side for cutting, white paper, and room at the back where the pages are joined. */
+B.sheets = function (b, what) {
+	var l = B.all(b), z = B.size(b.meta)[0], blank = '<div class="pg z-' + z + '"><div class="pi"></div></div>', o = [], add = function (h) { o.push('<div class="ed ' + (o.length % 2 ? 'vs' : 'rc') + '">' + h + '</div>'); };
+	if (what === 'cover') { l.filter(function (p) { return p.k === 'cover' || p.k === 'back'; }).forEach(function (p) { o.push('<div class="ed">' + p.html() + '</div>'); }); return o; }
+	if (what !== 'inside') return l.map(function (p) { return p.html(); });
+	l.filter(function (p) { return p.k !== 'cover' && p.k !== 'back'; }).forEach(function (p) { if (p.n === 1 && o.length % 2) add(blank); add(p.html()); });
+	if (o.length % 2) add(blank); return o;
+};
+B.print = function (b, token, what) {
+	var z = B.size(b.meta), pro = what === 'inside' || what === 'cover', k = pro ? 3 : 0, box = document.createElement('div'), css = document.createElement('style'), W = z[2] + 2 * k, H = z[3] + 2 * k;
+	box.id = 'paper'; box.className = pro ? 'pro' : ''; box.innerHTML = B.sheets(b, what).join('');
+	css.textContent = '@page{size:' + W + 'mm ' + H + 'mm;margin:0}#paper .pg{width:' + W + 'mm;height:' + H + 'mm;--u:' + z[2] / 100 + 'mm}';
 	document.head.appendChild(css); document.body.appendChild(box);
 	var pics = [].map.call(box.querySelectorAll('image'), function (i) { return new Promise(function (ok) { var m = new Image(); m.onload = m.onerror = ok; m.src = i.getAttribute('href'); }); });
 	return Promise.all([B.hydrate(box, token), document.fonts.ready].concat(pics)).then(function () { return new Promise(function (ok) { setTimeout(ok, 120); }); }).then(function () {
 		var t = document.title, done = function () { window.removeEventListener('afterprint', done); document.title = t; box.remove(); css.remove(); };
-		document.title = b.meta.title || 'My Story Book'; window.addEventListener('afterprint', done);
+		document.title = (b.meta.title || 'My Story Book') + (what === 'inside' ? ' - Inside Pages' : what === 'cover' ? ' - Cover' : ''); window.addEventListener('afterprint', done);
 		window.print();
 	});
 };
@@ -139,7 +171,7 @@ B.print = function (b, token) {
 /* ---------- e-book file (EPUB 3) ---------- */
 var CRC = null;
 function crc(a) { var c, n, k; if (!CRC) { CRC = []; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; CRC[n] = c >>> 0; } } c = 0xffffffff; for (n = 0; n < a.length; n++) c = CRC[(c ^ a[n]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
-function zip(files) {
+function zip(files, type) {
 	var parts = [], dir = [], at = 0, enc = new TextEncoder(), now = new Date(), tm = now.getHours() << 11 | now.getMinutes() << 5, dt = (now.getFullYear() - 1980) << 9 | (now.getMonth() + 1) << 5 | now.getDate();
 	files.forEach(function (f) {
 		var nm = enc.encode(f[0]), data = typeof f[1] === 'string' ? enc.encode(f[1]) : f[1], c = crc(data), h = new DataView(new ArrayBuffer(30)), e = new DataView(new ArrayBuffer(46));
@@ -149,9 +181,9 @@ function zip(files) {
 	});
 	var size = dir.reduce(function (n, d) { return n + d.byteLength; }, 0), z = new DataView(new ArrayBuffer(22));
 	z.setUint32(0, 0x06054b50, true); z.setUint16(8, files.length, true); z.setUint16(10, files.length, true); z.setUint32(12, size, true); z.setUint32(16, at, true);
-	return new Blob(parts.concat(dir, z.buffer), { type: 'application/epub+zip' });
+	return new Blob(parts.concat(dir, z.buffer), { type: type || 'application/zip' });
 }
-function jpeg(cv) { return new Promise(function (ok) { cv.toBlob(function (b) { b.arrayBuffer().then(function (a) { ok(new Uint8Array(a)); }); }, 'image/jpeg', .88); }); }
+function jpeg(cv) { return new Promise(function (ok) { cv.toBlob(function (b) { b.arrayBuffer().then(function (a) { ok(new Uint8Array(a)); }); }, 'image/jpeg', .9); }); }
 function toImage(blob) { return new Promise(function (ok) { var u = URL.createObjectURL(blob), i = new Image(); i.onload = function () { ok(i); URL.revokeObjectURL(u); }; i.onerror = function () { ok(null); }; i.src = u; }); }
 /* A scene, photo or drawing as a canvas. */
 B.canvas = function (p, w, token) {
@@ -163,56 +195,6 @@ B.canvas = function (p, w, token) {
 		g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(i, 0, 0, c.width, c.height); return c;
 	});
 };
-B.coverCanvas = function (b, w, token) {
-	var m = b.meta, h = Math.round(w * 1.42), c = document.createElement('canvas'), g = c.getContext('2d'), c1 = hex(m.c1, '#5b2a86'), ink = B.ink(c1), F = { lora: 'Lora', nunito: 'Nunito', patrick: 'Patrick Hand', baloo: 'Baloo 2', atkinson: 'Atkinson Hyperlegible' }[known(B.fonts, m.font, 'lora')];
-	c.width = w; c.height = h;
-	return Promise.all([document.fonts.load('700 40px "' + F + '"').catch(function () {}), B.canvas(m.pic, Math.round(w * .84), token)]).then(function (r) {
-		var p = r[1], y = h * .11, lines = [], size = w * .115, max = w * .84;
-		g.fillStyle = c1; g.fillRect(0, 0, w, h); g.fillStyle = ink; g.textAlign = 'center';
-		function lay() { g.font = '700 ' + size + 'px "' + F + '", "Noto Nastaliq Urdu", serif'; lines = []; var q = ''; (m.title || 'My Story Book').split(/\s+/).forEach(function (x) { if (q && g.measureText(q + ' ' + x).width > max) { lines.push(q); q = x; } else q = (q + ' ' + x).trim(); }); lines.push(q); }
-		lay(); while ((lines.length > 3 || lines.some(function (l) { return g.measureText(l).width > max; })) && size > w * .035) { size *= .92; lay(); }
-		lines.forEach(function (l) { y += size * 1.05; g.fillText(l, w / 2, y); });
-		if (m.subtitle) { g.font = '400 ' + w * .042 + 'px "' + F + '", serif'; y += w * .07; g.fillText(m.subtitle, w / 2, y, max); }
-		if (p) { var top = y + w * .07, room = h * .86 - top, k = Math.min(max / p.width, room / p.height); if (k > 0) g.drawImage(p, (w - p.width * k) / 2, top + (room - p.height * k) / 2, p.width * k, p.height * k); }
-		g.font = '700 ' + w * .055 + 'px "' + F + '", "Noto Nastaliq Urdu", serif'; g.fillText(m.author || '', w / 2, h * .945, max);
-		return c;
-	});
-};
-B.epub = function (b, token, step) {
-	var m = b.meta, x = esc, id = 'urn:easypeasy:' + b.uid, files = [['mimetype', 'application/epub+zip'], ['META-INF/container.xml', '<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>']], man = [], spine = [], nav = [], pics = 0;
-	var title = m.title || 'My Story Book', author = m.author || 'Unknown Writer';
-	function doc(name, t, body, cls) {
-		files.push(['OEBPS/' + name + '.xhtml', '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en"><head><title>' + x(t) + '</title><link rel="stylesheet" type="text/css" href="book.css"/></head><body class="' + cls + '">' + body + '</body></html>']);
-		man.push('<item id="' + name + '" href="' + name + '.xhtml" media-type="application/xhtml+xml"/>'); spine.push('<itemref idref="' + name + '"/>');
-	}
-	function image(p, alt) { return B.canvas(p, 1100, token).then(function (c) { if (!c) return ''; return jpeg(c).then(function (a) { var n = 'pic' + (++pics); files.push(['OEBPS/' + n + '.jpg', a]); man.push('<item id="' + n + '" href="' + n + '.jpg" media-type="image/jpeg"/>'); return '<div class="pic"><img src="' + n + '.jpg" alt="' + x(alt || '') + '"/></div>'; }); }); }
-	return B.coverCanvas(b, 1000, token).then(jpeg).then(function (a) {
-		files.push(['OEBPS/cover.jpg', a]); man.push('<item id="cover-image" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>');
-		doc('cover', 'Cover', '<div class="pic"><img src="cover.jpg" alt="' + x(title) + '"/></div>', 'cover');
-		doc('title', title, '<h1 dir="auto">' + x(title) + '</h1>' + (m.subtitle ? '<p class="sub">' + x(m.subtitle) + '</p>' : '') + '<p class="au">' + x(author) + '</p>', 'ttl');
-		if (m.dedication) doc('dedication', 'For Somebody', B.html(m.dedication, 1), 'ded');
-		var chap = b.order.some(function (i) { return b.pages[i] && b.pages[i].d.lay === 'chapter'; });
-		return b.order.reduce(function (pr, pid, n) {
-			return pr.then(function () {
-				var d = b.pages[pid] && b.pages[pid].d; if (!d) return;
-				if (step) step(n + 1, b.order.length);
-				var lay = d.lay, name = 'p' + (n + 1);
-				return image(lay === 'text' ? null : d.pic, d.cap).then(function (i1) { return image(lay === 'two' ? d.pic2 : null, '').then(function (i2) {
-					var no = lay === 'chapter' ? B.chapterNo(b, d) : 0, h = d.head || (no ? 'New Chapter' : ''), head = h ? '<h2 dir="auto">' + (no ? '<span class="cn">Chapter ' + no + '</span> ' : '') + x(h) + '</h2>' : '', cap = d.cap && i1 ? '<p class="cap">' + x(d.cap) + '</p>' : '', t = '<div class="tx">' + B.html(d.text, lay === 'poem') + '</div>';
-					doc(name, h || 'Page ' + (n + 1), lay === 'bottom' || lay === 'poem' ? head + t + i1 + cap : head + i1 + cap + i2 + t, 'page ' + (lay === 'poem' ? 'poem' : ''));
-					if (chap ? no : d.head || !n) nav.push([h || 'Page ' + (n + 1), name]);
-				}); });
-			});
-		}, Promise.resolve());
-	}).then(function () {
-		if (m.about) { doc('about', 'About The Writer', '<h2>About The Writer</h2>' + B.html(m.about), 'page'); nav.push(['About The Writer', 'about']); }
-		if (!nav.length) nav.push([title, 'title']);
-		files.push(['OEBPS/nav.xhtml', '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en"><head><title>Contents</title></head><body><nav epub:type="toc" id="toc"><h1>Contents</h1><ol>' + nav.map(function (n) { return '<li><a href="' + n[1] + '.xhtml">' + x(n[0]) + '</a></li>'; }).join('') + '</ol></nav></body></html>']);
-		files.push(['OEBPS/toc.ncx', '<?xml version="1.0" encoding="utf-8"?>\n<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head><meta name="dtb:uid" content="' + id + '"/></head><docTitle><text>' + x(title) + '</text></docTitle><navMap>' + nav.map(function (n, i) { return '<navPoint id="n' + (i + 1) + '" playOrder="' + (i + 1) + '"><navLabel><text>' + x(n[0]) + '</text></navLabel><content src="' + n[1] + '.xhtml"/></navPoint>'; }).join('') + '</navMap></ncx>']);
-		files.push(['OEBPS/book.css', 'body{margin:5%;line-height:1.55;font-family:serif}h1,h2,h4{line-height:1.2}h1,.ttl,.ded,.cap,.orn{text-align:center}.ttl,.ded{margin-top:28%}.cn{display:block;font-size:.6em;font-weight:normal}.pic{text-align:center;margin:0 0 1em}.pic img{max-width:100%;max-height:85vh}.cover{margin:0}.tx p{margin:0 0 .7em}.poem .tx p{margin:0}.poem .tx p.gap{margin-top:1em}.cap{font-style:italic;font-size:.9em}.sub{font-size:1.2em}.au{font-size:1.1em;font-weight:bold}']);
-		files.push(['OEBPS/content.opf', '<?xml version="1.0" encoding="utf-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bid" xml:lang="en"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="bid">' + id + '</dc:identifier><dc:title>' + x(title) + '</dc:title><dc:creator>' + x(author) + '</dc:creator><dc:language>en</dc:language>' + (m.blurb ? '<dc:description>' + x(m.blurb) + '</dc:description>' : '') + '<meta property="dcterms:modified">' + new Date().toISOString().replace(/\.\d+/, '') + '</meta><meta name="cover" content="cover-image"/></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/><item id="css" href="book.css" media-type="text/css"/>' + man.join('') + '</manifest><spine toc="ncx">' + spine.join('') + '</spine></package>']);
-		return zip(files);
-	});
-};
+B.zip = zip; B.jpeg = jpeg;
 B.fileName = function (b, ext) { return ((b.meta.title || 'my-story-book').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, '-').replace(/^-|-$/g, '') || 'my-story-book') + '.' + ext; };
 })();
