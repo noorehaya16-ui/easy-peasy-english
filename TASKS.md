@@ -158,7 +158,10 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 ## Social Media (Instagram, TikTok, Facebook)
 - [x] 29 Dec: "Viral Content Aur Sales Plan" doc banaya (plan, 28 din ka calendar 4 se 31 January, 12 scripts): https://claude.ai/artifact/DDUp9T8RPMzUuRqQdAG1k7
 - [x] 29 Dec: owner ne scripts manzoor kin (owner ki apni awaz ke liye; ElevenLabs ke liye Devanagari script alag se dikhani hogi)
-- [ ] Owner: pehli 6 videos record karein (3 January tak), aur batayen: camera par khud ya Peasy + awaz
+- [x] 29 Dec owner: camera par nahi, sab videos Peasy animation mein aur awaz ElevenLabs se. Script 1 ka bina awaz sample banaya (tools/reels)
+- [ ] Owner: sample ka style aur Script 1 ki Devanagari awaz script manzoor kare. Credits 8 bachay, 11 Jan 11:46 PKT ko reset; Script 1 = 297 credits
+- [ ] Owner chahti hai Claude saray accounts sambhale: Supermetrics connector ka sign in adhoora hai (claude.ai/customize/connectors). Doosra raasta Metricool
+- [ ] Owner se poochna: calendar 4 Jan ki jagah 18 Jan se (awaz 11 Jan ke baad)
 - [ ] Owner: website ka Instagram link abhi invite link hai (profile link chahiye), TikTok link homepage par nahi, purana YouTube link @easypeasyenglish3106 404 deta hai (sahi: @easypeasyenglish1)
 - [x] 29 Dec: YouTube ki 48 taza Shorts ka hisaab: filmon wali (11) median 949 views, baqi (37) median 207. Copyright ki wajah se film ki clip nahi, apni acting ya Peasy
 - [ ] Pehla digital product: Idioms PDF (pehle 17 Jan ke carousel se demand check; idiom Shorts par sirf 53 aur 57 views) (content/idioms, 186 alag idioms; watermark wale aur dohraye hue posters nahi). Owner se qeemat aur payment ka tareeqa poochna hai
