@@ -3,7 +3,7 @@ Contributors: easypeasyenglish
 Requires at least: 6.2
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.4.1
+Stable tag: 0.4.2
 License: GPLv2 or later
 
 Writers make their own illustrated story book or e-book, page by page, in their own words. It opens like an app and can be installed on a phone or computer.
@@ -24,6 +24,10 @@ Writers make their own illustrated story book or e-book, page by page, in their 
 * Fonts: Baloo 2, Nunito, Lora, Patrick Hand, Atkinson Hyperlegible, Noto Nastaliq Urdu: SIL Open Font License.
 
 == Changelog ==
+= 0.4.2 =
+* Write It Step By Step has correct ready answers for most gaps.
+* The app chooses He, She, It or They from the words for the hero, also when the writer types them, and keeps a name the writer typed.
+* Better grammar for stories with more than one hero, and for stories in the writer's own voice.
 = 0.4.1 =
 * Write It Step By Step: ready answers are only shown when they make a correct sentence.
 = 0.4.0 =

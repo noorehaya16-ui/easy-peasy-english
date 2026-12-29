@@ -56,6 +56,9 @@ function fill(t, b) {
 	var name = me ? pro : p.hero || gap, place = (p.place || '').trim(), many = /[^su]s$/i.test((p.topic || '').trim());
 	var one = { him: P[1], his: P[2], himself: P[3], kind: article(p.kind) || gap, 'in place': place ? (PREP.test(place) ? place : 'in ' + place) : 'in ' + gap, place: place.replace(/^(in|on|at|under|inside|near|behind|by|beside)\s+/i, '') || gap, object: article(p.object) || gap, want: p.want || gap, problem: p.problem || gap, lesson: p.lesson || gap, topic: p.topic || m.topic || gap, reader: p.reader || gap, goal: p.goal || gap };
 	if (me) t = t.replace(/((?:want|about|This is) )\{hero\}/g, '$1' + P[1]).replace(/, \{hero\}(?=[,!])/g, ', ' + (p.hero || 'my friend'));
+	if (me) t = t.replace(/(["”]\s*)(said|asked|shouted|cried|whispered|answered|replied) \{hero\}/g, '$1' + pro + ' $2');
+	if (pro === 'they') t = t.replace(/\{(his)\} name was/gi, '{$1} names were').replace(/\{(his)\} name is/gi, '{$1} names are').replace(/\{(his)\} names (were|are) ____/i, function (a, h, v) { return p.hero ? '{' + h + '} names ' + v + ' {hero}' : a; });
+	if (/^(two|three|four|five|many|some)\b/i.test(p.kind || '')) t = t.replace(/\b(there) was \{kind\}/gi, '$1 were {kind}').replace(/\b(there) is \{kind\}/gi, '$1 are {kind}');
 	if (!me && p.hero) t = t.replace(/\{(his)\} name (was|is) ____/i, '{$1} name $2 {hero}');
 	return t.replace(/\{([A-Za-z]+)(?: ([a-z]+|_+))?\}/g, function (a, k, v) {
 		var c = /^[A-Z]/.test(k) && k !== 'I', q = k.toLowerCase(), r;
@@ -179,11 +182,17 @@ function keepScroll(f) { var y = window.scrollY; f(); window.scrollTo(0, y); }
 ACT.nset = function (v) { if ($('.veil')) close(1); var k = v.split(':')[0], x = v.slice(k.length + 1); N[k] = k === 'n' ? +x : x; if (k === 'genre') { N.show = {}; N.pic = null; N.plan = { pro: G.genres && genre(x).shape === 'life' ? 'I' : N.plan.pro }; } if (k === 'who' || k === 'level' || k === 'genre') { N.step++; wizard(); window.scrollTo(0, 0); } else keepScroll(wizard); };
 ACT.nstep = function (v) { CV.turn = 0; CV.old = []; CV.find = ''; N.step = Math.max(1, Math.min(6, N.step + +v)); wizard(); window.scrollTo(0, 0); };
 ACT.npro = function (v) { if ((NAMES[N.plan.pro] || []).indexOf(N.plan.hero) >= 0) N.plan.hero = ''; N.plan.pro = v; keepScroll(wizard); };
-ACT.nidea = function (v) { var k = v.split(':')[0], x = v.slice(k.length + 1); N.plan[k] = x; if (k === 'kind' && N.plan.pro !== 'I') { var p = /girl|woman|princess|queen|mother|aunt|grandmother|sister|lady/.test(x) ? 'she' : /boy|man|prince|king|father|uncle|grandfather|brother/.test(x) ? 'he' : /cat|dog|bird|goat|rabbit|lion|elephant|mouse|fox|bear|horse|parrot|robot|tree|cloud|star|dragon|monkey|turtle|duck|fish|camel/.test(x) ? 'it' : /two|twins|friends|children|brothers|sisters/.test(x) ? 'they' : N.plan.pro; if (p !== N.plan.pro) { N.plan.pro = p; N.plan.hero = ''; } } keepScroll(wizard); };
+/* he, she, it or they? The words the writer chose for the hero decide (the writer can change it) */
+function proOf(k, now) {
+	var t = ' ' + String(k || '').toLowerCase().replace(/ (who|with|from|by|that|in|on|of) .*$/, '') + ' ', h = function (r) { return new RegExp('[^a-z](?:' + r + ')(?! rider)[^a-z]').test(t); }; if (now === 'I' || now === 'we') return now;
+	return h('two|three|four|five|twins|friends|children|brothers|sisters|cousins|couple|family|team|boys|girls') ? 'they' : h('girl|woman|princess|queen|mother|aunt|grandmother|sister|lady|daughter|widow|witch|wife|actress') ? 'she' : h('boy|man|prince|king|father|uncle|grandfather|brother|son|husband|wizard|policeman|fisherman|woodcutter') ? 'he' : h('cat|kitten|dog|puppy|bird|crow|owl|goat|rabbit|lion|tiger|elephant|mouse|fox|bear|horse|parrot|robot|tree|cloud|star|moon|river|dragon|monkey|turtle|duck|fish|camel|cow|ant|bee|deer|wolf|penguin|dolphin|sheep') ? 'it' : now;
+}
+function setKind(x) { var p = N.plan, q = proOf(x, p.pro); p.kind = x; if (q !== p.pro) { if ((NAMES[p.pro] || []).indexOf(p.hero) >= 0) p.hero = ''; p.pro = q; } }
+ACT.nidea = function (v) { var k = v.split(':')[0], x = v.slice(k.length + 1); if (k === 'kind') setKind(x); else N.plan[k] = x; keepScroll(wizard); };
 ACT.nmore = function (k) { var g = genre(N.genre), f = FIELDS[g.shape].filter(function (q) { return q[0] === k; })[0], l = ideas(f, g), old = N.show[k]; N.show[k] = shuffle(l.filter(function (t) { return old.indexOf(t) < 0; })).concat(shuffle(old)).slice(0, 5); keepScroll(wizard); };
 ACT.surprise = function () { var g = genre(N.genre); FIELDS[g.shape].forEach(function (f) { if (f[0] === 'hero') return; var l = ideas(f, g); if (l.length) { if (f[0] === 'kind') { var keep = N.step; ACT.nidea('kind:' + pick(l)); N.step = keep; } else N.plan[f[0]] = pick(l); } }); if (g.shape === 'story' && N.plan.pro !== 'I') N.plan.hero = pick(NAMES[N.plan.pro]); keepScroll(wizard); };
 ACT.ntitle = function (v) { N.title = v; keepScroll(wizard); };
-INP.np = function (v, el) { N.plan[el.dataset.v] = v; }; INP.nt = function (v, el) { N[el.dataset.v] = v; cvShow(); clearTimeout(CV.t); CV.t = setTimeout(function () { if (N && N.step === 6) cvFill(); }, 700); };
+INP.np = function (v, el) { if (el.dataset.v !== 'kind') { N.plan[el.dataset.v] = v; return; } setKind(v); $$('.pro .chip').forEach(function (c) { c.classList.toggle('on', c.dataset.v === N.plan.pro); }); }; INP.nt = function (v, el) { N[el.dataset.v] = v; cvShow(); clearTimeout(CV.t); CV.t = setTimeout(function () { if (N && N.step === 6) cvFill(); }, 700); };
 INP.nn = function (v) { N.n = Math.max(1, Math.min(X.max, parseInt(v, 10) || 1)); };
 function draftMeta() {
 	var l = G.levels[lvl(N.level)] || G.levels[0], g = genre(N.genre), kid = N.who === 'child', p = N.plan, shape = kid ? 'square' : 'tall', m;
@@ -503,7 +512,7 @@ function stepWords(id) {
 	var cur = WZ.rec.indexOf(id) >= 0 ? id : WZ.rec[0] || 'feelings', tabs = (WZ.rec.length ? WZ.rec : ['feelings']).slice(0, 6);
 	var more = '<div class="chips gs">' + tabs.map(function (t) { var q = WG.filter(function (x) { return x.id === t; })[0]; return q ? '<button type="button" class="chip' + (t === cur ? ' on' : '') + '" data-a="stepgroup" data-v="' + t + '">' + E(q.n) + '</button>' : ''; }).join('') + '</div>' + wordChips(pick(cur), 'stepmore');
 	$('#sw').innerHTML = sl ? '<p class="lab2">' + E(sl.k) + '</p>' + (sl.l.length ? '<div class="chips rd">' + sl.l.map(function (t) { return '<button type="button" class="chip" data-a="stepword" data-v="' + E(t) + '">' + E(t) + '</button>'; }).join('') + '</div>' : '') + (sl.g ? wordChips(pick(sl.g), 'stepword') : '') + '<details' + (id ? ' open' : '') + '><summary>Words For Your Own Answer</summary>' + more + '</details>'
-		: '<p class="lab2">Write This Part In Your Own Words</p>' + ur('یہاں اپنے الفاظ میں لکھیں۔ نیچے دیے گئے الفاظ سے مدد لیں، یا دوسرا جملہ چنیں۔') + more;
+		: '<p class="lab2">Write This Part In Your Own Words</p>' + ur('یہاں اپنے الفاظ میں لکھیں۔ نیچے دیے گئے الفاظ سے مدد لیں، یا دوسرا جملہ چنیں۔ شامل کرنے سے پہلے پورا جملہ ایک بار پڑھ لیں۔') + more;
 }
 ACT.stepgroup = stepWords;
 ACT.stepword = function (v) { var x = $$('#ln .sl'), i = x[WZ.at]; if (!i) return; i.value = v; gapSize(i); var e = x.filter(function (y) { return !y.value.trim(); })[0]; if (e) stepFocus(x.indexOf(e)); else $$('#sw [data-a=stepword]').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); }); };
