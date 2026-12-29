@@ -22,7 +22,7 @@ All of these work from WordPress admin (English Planner menu) and from the REST 
   - `set` `{audio, image, note, task, task_ur}` (empty string removes one). `task` and `task_ur` replace that day's task text.
   - `clear` removes everything at that scope.
 - Links on scope `all` also appear in the Resources list (More page, and Library for adults).
-- Extras on a locked day (after the free first week) reach the student only with a valid code.
+- Extras on a locked day (after the open first week) reach the student only with a valid code.
 - `GET /extras` (admin) lists everything.
 
 Example, a listening source on every Listening Day of Month 2:
@@ -35,3 +35,5 @@ The 180 days of text live in `plugins/easy-peasy-planner/data/` and are built by
 - Default: har mukammal din par Peasy aur doston ka ek sticker (built in).
 - Apne sticker: WordPress admin > English Planner > Kids Stickers > upload (PNG/SVG/WebP). Upload hone par wo built-in ki jagah din ba din lagte hain. Hatane ke liye Remove.
 - Claude se: REST `epp/v1/stickers` (POST `{url}` add, `{remove:index}` delete).
+
+- Urdu font: `assets/fonts/jameel-noori-nastaleeq-planner.woff2` is made by `tools/planner-build/build_font.py` from the full font (in git history: `git show ac86ff1:plugins/easy-peasy-planner/assets/fonts/jameel-noori-nastaleeq-subset.woff2`). Run it again after adding a lot of new Urdu text. New words still join correctly without it.

@@ -40,7 +40,7 @@ function epp_urdu_font_url() {
 }
 function epp_urdu_font_face() {
 	$url = epp_urdu_font_url();
-	$src = "local('Jameel Noori Nastaleeq'),url('" . esc_url_raw( EPP_URL . 'assets/fonts/jameel-noori-nastaleeq-subset.woff2' ) . "') format('woff2')" . ( $url ? ",url('" . esc_url_raw( $url ) . "') format('truetype')" : '' );
+	$src = "local('Jameel Noori Nastaleeq'),url('" . esc_url_raw( EPP_URL . 'assets/fonts/jameel-noori-nastaleeq-planner.woff2' ) . "') format('woff2')" . ( $url ? ",url('" . esc_url_raw( $url ) . "') format('truetype')" : '' );
 	return "@font-face{font-family:'EPP Urdu';src:" . $src . ";font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}";
 }
 
