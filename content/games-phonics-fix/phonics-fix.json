@@ -1,0 +1,30 @@
+{
+ "4528": {
+  "type": "groupsort",
+  "content": "snd:ee: pic:bee, pic:tree, pic:sheep, pic:cheese, pic:feet, pic:jeans\nsnd:oo: pic:moon, pic:spoon, pic:tooth, pic:boots",
+  "description": "Problem: Young children mix up the long ee sound (bee) and the oo sound (moon). This game helps them listen to each sound and sort the pictures."
+ },
+ "4508": {
+  "type": "groupsort",
+  "content": "snd:i: pic:fish, pic:pin, pic:bin, pic:lip, pic:milk, pic:ring\nsnd:a: pic:cat, pic:hat, pic:bag, pic:van, pic:map, pic:fan\nsnd:o: pic:dog, pic:box, pic:fox, pic:pot, pic:sock, pic:clock",
+  "description": "Problem: Young children mix up the short i sound with short a and short o. This game helps them listen and sort the pictures by their vowel sound."
+ },
+ "4518": {
+  "type": "anagram",
+  "content": "ROCK = pico:rock\nSOCK = pico:sock\nDUCK = pico:duck\nCHICK = pico:chick\nTRUCK = pico:truck\nCLOCK = pico:clock",
+  "description": "Problem: Young children write \"duk\" or \"sok\" because they do not know the ck ending. This game helps them spell short words that end in ck from a picture."
+ },
+ "4498": {
+  "type": "anagram",
+  "content": "NEST = pico:nest\nSTAR = pico:star\nFROG = pico:frog\nCRAB = pico:crab\nFLAG = pico:flag\nDRUM = pico:drum",
+  "description": "Problem: Young children know the letter sounds but cannot join them into a word. This game helps them blend the sounds and spell the word for each picture."
+ },
+ "4529": {
+  "type": "memory",
+  "content": "pico:apple = apple\npico:banana = banana\npico:milk = milk\npico:water = water\npico:egg = egg\npico:bread = bread\npico:rice = rice\npico:juice = juice\npico:tea = tea\npico:cake = cake\npico:cheese = cheese\npico:pizza = pizza"
+ },
+ "4519": {
+  "type": "flashcards",
+  "content": "pico:bath = bath\npico:water = water\npico:brush = brush\npico:tooth = tooth\npico:duck = duck\npico:cup = cup"
+ }
+}
