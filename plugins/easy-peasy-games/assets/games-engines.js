@@ -27,7 +27,7 @@
 					if (left <= 0) answer(null, null);
 				}, 100);
 			}
-			if (q.img) { var im = el('img', 'ezg-q-img'); im.src = q.img; im.alt = ''; wrap.appendChild(im); }
+			if (q.img) { var im = el('img', 'ezg-q-img'); im.onload = function () { if (im.naturalHeight > im.naturalWidth * 1.1) im.classList.add('ezg-q-poster'); }; im.src = q.img; im.alt = ''; wrap.appendChild(im); }
 			if (q.snd) {
 				var lb = btn('ezg-listen', '', function () { EPG.play(q.snd); lb.classList.remove('ezg-playing'); void lb.offsetWidth; lb.classList.add('ezg-playing'); });
 				lb.appendChild(EPG.svg('sound', 34)); lb.appendChild(el('span', 'ezg-listen-t', 'Listen'));

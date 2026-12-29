@@ -1,4 +1,7 @@
 
+## 1.5.1
+- Tall quiz pictures (like the idiom posters) are shown big enough to read (up to 640px high), instead of 220px.
+
 ## 1.5.0
 - New players get an email with a "Confirm My Email" button; log in opens after the email is confirmed (link works for 2 days, can be sent again). Shared with WordPower: one confirmed email works for both. Old players are not changed.
 - A wrong password shows a clear message. Sign-up titles show again.
