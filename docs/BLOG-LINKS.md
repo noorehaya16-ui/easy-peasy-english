@@ -28,3 +28,10 @@ There is no IELTS course page yet; link One-On-One Classes for IELTS.
 
 ## Undo
 The original text of each post (before 29 Dec 2026) is in `content/blog-backups/2026-12-29/<post id>.html`. WordPress also keeps a revision.
+
+## SEO Checklist For Every Post (30 Dec 2026)
+- One focus keyword that no other post uses; it is in the SEO title, the first paragraph and one H2.
+- SEO title (Yoast) under 60 characters, Title Case for English.
+- Meta description under 155 characters, unique, with the keyword.
+- Short English slug (Urdu posts end with -urdu). Never change a published slug without checking the old link redirects (WordPress does 301 for posts).
+- Featured image with English alt text.
