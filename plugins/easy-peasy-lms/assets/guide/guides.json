@@ -634,8 +634,8 @@
     "sub": "Hath uthana, React aur More ke buttons.",
     "steps": [
      "Hath uthane wale bachay <b>number ke sath sab se pehle</b> aate hain. Orange button mein <b>Lower Hand</b> hai.",
-     "<b>React</b>: Good, Well Done, Yes, No jaise nishan. Bachay bhi bhej sakte hain. Bachay khelne lagein to <b>More</b> mein <b>Turn Reactions Off</b> dabayein.",
-     "<b>More</b> mein: <b>Pick A Student</b>, <b>Show A Picture</b>, <b>Lock Microphones</b> aur <b>Class Sounds</b>.",
+     "<b>React</b>: Good, Well Done, Yes, No jaise nishan. Bachay bhi bhej sakte hain.",
+     "<b>More</b> mein: <b>Pick A Student</b>, <b>Show A Picture</b>, <b>Lock Microphones</b>, <b>Turn Reactions Off</b>.",
      "Class ke baad <b>Copy Report</b>: kaun aya, kitni dair raha."
     ],
     "tip": "Class Link se aane wale bachon ki haaziri My Classes mein khud lagayein.",

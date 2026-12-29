@@ -3,15 +3,15 @@
 
 ### 22 Dec (Night): LMS 1.12.0
 - Assigned Work page, no-repeat protection, Mark Taught, Guides in the portal (`docs/portal-manual/build.py` then `node pdf.js` builds the PDFs and `assets/guide`). **Whenever a portal feature changes: update build.py, retake the picture, run both, raise the plugin version.** Owner removes guide parts herself (Admin → Guides).
-- **Lessons in the final format:** 25 Dec: 586 of 659 lessons LIVE: all Kids units, all Phonics (49), all Basic (32), all Spoken (73), all Business (72) and 10 B1 lessons (592 616 625 634 673 682 691 700 757 766, in format A). Read back from the website: every Spoken and Business lesson is the same as the built file. LEFT: the other B1 lessons (63: 403 412 421 430 436 445 454 466 475 481 493 502 511 520 529 538 547 556 565 574 583 601 610 643 652 661 709 718 727 736 745 778 799 802 808 826 838 853 865 877 886 898 913 925 937 943 958 970 982 994 1003 1015 1027 1039 1051 1063 1075 1087 1099 1111 1123 1135 1147) and the 10 loose lessons (1150-1158, 1170: 1150-1158 are empty; ask the owner what they are for). How: LESSON-RULES.md, Batches.
-- LMS **1.19.1** zip (waiting room + hidden "Key ..." sections fixed) sent 25 Dec, replaces all earlier zips. Live is 1.18.1 (owner uploaded, seen 25 Dec).
+- **Lessons in the final format:** 29 Dec: 649 of 659 lessons LIVE: all Kids units, all Phonics (49), all Basic (32), all Spoken (73), all Business (72) and all B1 (73). Read back from the website: every Spoken, Business and B1 lesson is the same as the built file. LEFT: only the 10 loose lessons (1150-1158, 1170: 1150-1158 are empty; ask the owner what they are for). How: LESSON-RULES.md, Batches.
+- LMS **1.19.3** zip (teacher can turn students' reactions off in the live class; also everything from 1.19.0 to 1.19.2) sent 29 Dec, replaces all earlier zips. Live is 1.18.1 (seen 29 Dec). Owner uploads it, then LiteSpeed Purge All.
 - Live 22 Dec: 3 upgraded lessons (400, 406, 156) and 11 games (1159-1169). Next: `tools/push-games-v13.py`, then lesson batches.
 - 24 Dec: LMS 1.15.1 is live and the relay (ExpressTURN) works. LMS **1.19.0** (waiting room before the teacher starts; join, leave and raised hand sounds for everybody; highlighter on the shared screen, screen and board together, all children on the side, raised hands in order with Lower Hand, React button; edit recording with automatic cutting of silence and internet breaks; More button: reactions, pick a student, picture on the board, locks, class report; phone fixes; everybody sees everybody in one class picture, holds on weak internet, admin can watch a live class, a running class cannot be taken over by accident): owner has to upload it.
 - 24 Dec (done): LMS **1.15.1** (one permanent class link, reconnect, early-join bug, relay settings with Test Relay; do not use the 1.15.0 zip): owner wants it fully free without a card. She has to upload it, make a free ExpressTURN account and paste address, username, password in Groups > Live class settings, then test with a phone on mobile data.
 - 23 Dec: live and checked: LMS 1.14.0, Games 1.5.0, Mascot 0.3.1, course pages, guides and PDFs. WordPower 0.4.0 is live (clay theme and email confirmation checked). Update 0.4.2 (edge spacing and 23 more kids pictures) is still to upload. Owner still has to test one sign up with a real email.
 - Live main menu changed 22 Dec: Blogs > English Blogs, Urdu Blogs; English Games > All English Games, Kids Games, Adults Games, Flashcards. Old copy: audits/backups/main-menu-22dec.json.
 
-Last updated: 23 December 2026. Claude updates this file after every piece of work.
+Last updated: 29 December 2026. Claude updates this file after every piece of work.
 
 
 
