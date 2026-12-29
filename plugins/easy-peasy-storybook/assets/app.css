@@ -76,7 +76,7 @@ form label,.fld{display:block;margin:12px 0}form label input,.fld input,.fld sel
 .opt{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;line-height:1.35}.opt:hover{border-color:#b993d8}.opt.on{border-color:var(--p);background:var(--ps)}
 .opt>.ic{width:32px;height:32px;color:var(--rose)}.opt strong{display:block;font:700 18px/1.25 "Baloo 2"}.opt small{display:block;color:var(--mute);font-size:14.5px}
 .lb{min-width:62px;height:52px;border-radius:14px;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font:700 18px "Baloo 2"}
-.num .opt{flex-direction:column;gap:0;text-align:center}.num b{font:700 32px/1.1 "Baloo 2";color:var(--p)}
+.num .opt{flex-direction:column;gap:0;text-align:center;position:relative}.num .opt.lock{background:#f6f2f8;border-style:dashed}.num .opt.lock b,.num .opt.lock small{color:#6f6480}.num .opt.lock .ic{position:absolute;top:8px;right:8px;width:20px;height:20px;color:var(--p)}.num b{font:700 32px/1.1 "Baloo 2";color:var(--p)}
 .idea{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #d9c6ea;background:#fff;color:var(--ink);border-radius:12px;padding:7px 13px;min-height:40px;line-height:1.25;text-align:left}.chip:hover{background:var(--ps)}.chip.on{background:var(--p);border-color:var(--p);color:#fff}.chip.more{color:var(--p);font-weight:700;border-style:dashed}.chip .ic{width:18px;height:18px}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0}
