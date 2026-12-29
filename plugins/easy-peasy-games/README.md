@@ -1,4 +1,7 @@
 
+## 1.6.1
+- 22 new built-in pictures: numbers one to twelve except ten (counting stars, our own design; ten keeps its old picture) and actions run, walk, swim, clap, sleep, dance, wave, write, ride, climb, play (Fluent Emoji 3D, MIT licence). Use them as pic:three or pico:run.
+
 ## 1.5.1
 - Tall quiz pictures (like the idiom posters) are shown big enough to read (up to 640px high), instead of 220px.
 

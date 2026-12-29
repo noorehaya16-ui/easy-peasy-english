@@ -70,6 +70,8 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] Live class room: guest link (1.9.3)
 - [x] Live class room: screen share ke saath awaz (1.9.3)
 - [x] Public games (easy-peasy-games): phonics aur chhote bachon ke games mein sounds (sh waghera) aur pictures nahi. 21 Dec owner ne bataya. Audit aur fix karna — 29 Dec: 4 phonics games (4528 ee/oo, 4508 short i, 4518 ck, 4498 blends) mein asli awazein aur pictures; 4529 food aur 4519 bath time mein pictures (content/games-phonics-fix/). Rozana task ko rule diya: har Pre A1 game mein awaz/pictures. Numbers (4499) aur Action Words (4509) ke liye plugin mein pictures nahi, wo text hi hain
+- [x] 29 Dec: Numbers (4499) aur Action Words (4509) ki pictures: 1-12 stars wale number cards (apna design) aur 11 action pictures (Fluent 3D, MIT). Media library se dono games mein lag gayi
+- [ ] Owner upload kare: easy-peasy-games **v1.6.1** (22 nayi built-in pictures). Upload ke baad rozana task ki picture list mein ye naam daalna: one two three four five six seven eight nine eleven twelve run walk swim clap sleep dance wave write ride climb play
 
 - [x] 25 Dec: LMS **v1.19.4** (1.19.3 par bana; dono 1.19.2 zips chhor dein): course pages se Peasy ka side guide awaz aane tak chhupaya (owner ka kehna). Take a Tour par Peasy (awaz ke saath) waisi hi hai
 - [ ] Awaz banne ke baad: mp3 `content/course-page/voice/<pre|a1|a2>/` mein, phir `python3 build.py` aur `build.py plugin`: jis level ki saari lines ki awaz ho us par Peasy khud wapas aa jati hai
