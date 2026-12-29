@@ -59,6 +59,7 @@ function epso_get( $id ) {
 		'id' => (int) $id, 'title' => $p->post_title, 'caption' => (string) ( $d['caption'] ?? '' ), 'link' => (string) ( $d['link'] ?? '' ),
 		'media' => $media, 'card' => $d['card'] ?? null, 'targets' => (array) ( $d['targets'] ?? array() ),
 		'state' => get_post_meta( $id, '_epso_state', true ) ?: 'draft', 'at' => (int) get_post_meta( $id, '_epso_at', true ),
+		'plan' => (int) get_post_meta( $id, '_epso_plan', true ), // Auto Pilot: the day it is meant for
 		'results' => (object) epso_results( $id ), 'source' => (string) ( $d['source'] ?? '' ),
 	);
 }

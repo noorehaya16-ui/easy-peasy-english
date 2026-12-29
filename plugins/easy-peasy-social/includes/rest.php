@@ -14,6 +14,10 @@ function epso_routes() {
 		array( 'POST', '/posts/(?P<id>\d+)/unschedule', 'epso_r_unschedule' ),
 		array( 'POST', '/posts/(?P<id>\d+)/publish', 'epso_r_publish' ),
 		array( 'POST', '/posts/(?P<id>\d+)/retry', 'epso_r_retry' ),
+		array( 'POST', '/posts/(?P<id>\d+)/approve', 'epso_r_approve' ),
+		array( 'GET', '/autopilot', 'epso_r_auto_get' ),
+		array( 'POST', '/autopilot', 'epso_r_auto_post' ),
+		array( 'POST', '/autopilot/settings', 'epso_r_auto_set' ),
 		array( 'POST', '/ai', 'epso_r_ai' ),
 		array( 'POST', '/settings', 'epso_r_settings' ),
 		array( 'POST', '/connect', 'epso_r_connect' ),
@@ -28,6 +32,7 @@ function epso_state() {
 		'account' => epso_account(), 'choices' => epso_account() ? array() : epso_page_choices(), 'reconnect' => (bool) get_option( 'epso_reconnect' ),
 		'app_id' => (string) get_option( 'epso_app_id', '' ), 'config_id' => (string) get_option( 'epso_config_id', '' ),
 		'has_secret' => '' !== epso_secret( 'app_secret' ), 'has_ai' => '' !== epso_secret( 'ai_key' ),
+		'auto' => epso_auto(),
 		'last_tick' => (int) get_option( 'epso_last_tick', 0 ), 'redirect' => epso_studio_url(),
 	);
 }
@@ -75,8 +80,9 @@ function epso_ready( $id ) {
 }
 
 function epso_r_schedule( $req ) {
-	$id = (int) $req['id'];
-	$at = (int) ( epso_body( $req )['at'] ?? 0 );
+	return epso_schedule( (int) $req['id'], (int) ( epso_body( $req )['at'] ?? 0 ) );
+}
+function epso_schedule( $id, $at ) {
 	if ( $at < time() + 60 ) return new WP_Error( 'epso_past', 'Choose a time in the future.', array( 'status' => 400 ) );
 	$p = epso_ready( $id );
 	if ( is_wp_error( $p ) ) return $p;
@@ -121,14 +127,7 @@ function epso_r_ai( $req ) {
 	$b     = epso_body( $req );
 	$posts = epso_ai_write( mb_substr( sanitize_textarea_field( $b['topic'] ?? '' ), 0, 600 ), sanitize_key( $b['language'] ?? 'mix' ), max( 1, min( 7, (int) ( $b['count'] ?? 3 ) ) ), sanitize_key( $b['audience'] ?? 'all' ) );
 	if ( is_wp_error( $posts ) ) return $posts;
-	$colors = array( 'purple', 'blush', 'pink', 'cream' );
-	$out    = array();
-	foreach ( $posts as $i => $x ) {
-		$tags = implode( ' ', array_filter( array_map( function ( $h ) { $h = preg_replace( '/[^\p{L}\p{N}_]/u', '', $h ); return $h ? "#$h" : ''; }, (array) $x['hashtags'] ) ) );
-		$id   = epso_save( array( 'title' => $x['title'], 'caption' => trim( $x['caption'] . "\n\n" . $tags ), 'source' => 'claude', 'card' => $x + array( 'color' => $colors[ $i % 4 ], 'size' => 'portrait' ) ) );
-		if ( ! is_wp_error( $id ) ) $out[] = epso_full( $id );
-	}
-	return $out;
+	return epso_store_written( $posts, 'claude' );
 }
 
 function epso_r_settings( $req ) {

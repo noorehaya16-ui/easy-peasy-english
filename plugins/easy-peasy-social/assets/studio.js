@@ -59,7 +59,7 @@
 	function copy(text) { return navigator.clipboard.writeText(text).then(function () { note('Copied.', 'good'); }, function () { note('Copy did not work here. Select the text and copy it by hand.'); }); }
 
 	/* ---- Frame ---- */
-	var TABS = { calendar: 'Calendar', create: 'Create', posts: 'Posts', ideas: 'Ready Ideas', accounts: 'Accounts' };
+	var TABS = { calendar: 'Calendar', approve: 'Approve', create: 'Create', posts: 'Posts', ideas: 'Ready Ideas', accounts: 'Accounts' };
 	function go(v) {
 		if (dirty && view === 'create' && v !== 'create') {
 			ask('Leave This Post?', 'Your last changes are not saved.', 'Leave Without Saving').then(function (y) { if (y) { dirty = false; E = null; go(v); } });
@@ -77,9 +77,9 @@
 		app.replaceChildren(
 			h('header', { class: 'top' }, h('div', { class: 'top-in' }, h('div', { class: 'brand' }, 'Social Studio'),
 				h('nav', { class: 'nav', 'aria-label': 'Studio' }, Object.keys(TABS).map(function (k) {
-					return h('button', { type: 'button', 'aria-current': k === view ? 'page' : null, onclick: function () { if (k === 'create') fresh(); else go(k); } }, TABS[k]);
+					return h('button', { type: 'button', 'aria-current': k === view ? 'page' : null, onclick: function () { if (k === 'create') fresh(); else go(k); } }, TABS[k] + (k === 'approve' && waiting().length ? ' (' + waiting().length + ')' : ''));
 				})))), main);
-		({ calendar: calendar, create: editor, posts: list, ideas: ideas, accounts: accounts })[view](main);
+		({ calendar: calendar, approve: approve, create: editor, posts: list, ideas: ideas, accounts: accounts })[view](main);
 	}
 	function alerts(main) {
 		if (S.reconnect) main.append(h('div', { class: 'note bad', style: 'margin-bottom:18px' }, 'Facebook has ended the connection. Open Accounts and connect again. '));
@@ -89,6 +89,8 @@
 	/* ---- Calendar ---- */
 	function calendar(main) {
 		alerts(main);
+		var w = waiting().length;
+		if (w) main.append(h('div', { class: 'note good', style: 'margin-bottom:18px' }, w + (w === 1 ? ' new post is ' : ' new posts are ') + 'ready for you. ', btn('See And Approve', function () { go('approve'); }, 'small')));
 		var y = month.getFullYear(), m = month.getMonth(), first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
 		function step(n) { return function () { month = new Date(y, m + n, 1); draw(); }; }
 		main.append(h('div', { class: 'head' }, h('h1', {}, month.toLocaleString('en-GB', { month: 'long', year: 'numeric' })),
@@ -105,7 +107,7 @@
 					new Date(p.at * 1000).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }) + ' ' + p.title); })));
 		})(new Date(y, m, 1 - first + i));
 		main.append(g);
-		var dr = posts.filter(function (p) { return p.state === 'draft'; }).length;
+		var dr = posts.filter(function (p) { return p.state === 'draft' && !p.plan; }).length;
 		main.append(h('p', { class: 'muted', style: 'margin-top:14px' }, 'Press a date to make a post for that day. ', dr ? h('a', { href: '#posts', onclick: function (e) { e.preventDefault(); filter = 'todo'; go('posts'); } }, dr + (dr === 1 ? ' Draft Is Waiting' : ' Drafts Are Waiting')) : ''));
 	}
 
@@ -124,14 +126,16 @@
 			return h('p', { class: 'muted' }, n + ': getting ready');
 		});
 	}
+	/* Auto Pilot drafts have their own page. */
+	function inside(p, f) { return f[1].indexOf(p.state) > -1 && !(f[2] && p.plan); }
 	function list(main) {
 		alerts(main);
-		var F = { todo: ['Drafts', ['draft']], scheduled: ['Scheduled', ['scheduled', 'publishing']], problem: ['Need Attention', ['failed', 'partly']], done: ['Published', ['published']] };
+		var F = { todo: ['Drafts', ['draft'], true], scheduled: ['Scheduled', ['scheduled', 'publishing']], problem: ['Need Attention', ['failed', 'partly']], done: ['Published', ['published']] };
 		main.append(h('div', { class: 'head' }, h('h1', {}, 'Posts'), Object.keys(F).map(function (k) {
-			var n = posts.filter(function (p) { return F[k][1].indexOf(p.state) > -1; }).length;
+			var n = posts.filter(function (p) { return inside(p, F[k]); }).length;
 			return btn(F[k][0] + ' (' + n + ')', function () { filter = k; draw(); }, 'small' + (k === filter ? ' main' : ''));
 		})));
-		var show = posts.filter(function (p) { return F[filter][1].indexOf(p.state) > -1; }).sort(function (a, b) { return filter === 'scheduled' ? a.at - b.at : (b.at || b.id) - (a.at || a.id); });
+		var show = posts.filter(function (p) { return inside(p, F[filter]); }).sort(function (a, b) { return filter === 'scheduled' ? a.at - b.at : (b.at || b.id) - (a.at || a.id); });
 		if (!show.length) return main.append(h('div', { class: 'panel stack' }, h('p', {}, 'Nothing here yet.'), h('div', { class: 'row' }, btn('Open Ready Ideas', function () { go('ideas'); }, 'main'))));
 		main.append(h('div', { class: 'grid' }, show.map(function (p) {
 			var edit = ['draft', 'scheduled', 'failed'].indexOf(p.state) > -1;
@@ -152,6 +156,38 @@
 		});
 	}
 
+	/* ---- Auto Pilot: approve a week at once ---- */
+	function waiting() { return posts.filter(function (p) { return p.state === 'draft' && p.plan; }).sort(function (a, b) { return a.plan - b.plan; }); }
+	function yes(p) {
+		var c = JSON.parse(JSON.stringify(p));
+		return store(c).then(function (s) { keep(s); return api('POST', 'epso/v1/posts/' + p.id + '/approve'); }).then(function (s) { keep(s); });
+	}
+	function ready() { if (S.account && !S.reconnect) return true; note('Connect Facebook and Instagram in Accounts first. Your posts stay here until then.'); }
+	function approve(main) {
+		alerts(main);
+		var all = waiting(), good = all.filter(function (p) { return !p.warnings.length; });
+		main.append(h('div', { class: 'head' }, h('h1', {}, 'Approve'), good.length ? btn('Approve All (' + good.length + ')', function (e) {
+			if (!ready()) return;
+			var b = e.target;
+			ask('Approve ' + good.length + (good.length === 1 ? ' Post?' : ' Posts?'), 'Each one is published by itself on its day, on Facebook and Instagram. You can still change or stop it before that.', 'Approve All').then(function (y) {
+				if (!y) return;
+				var done = 0;
+				app.querySelectorAll('main button').forEach(function (x) { x.disabled = true; });
+				good.reduce(function (q, p) { return q.then(function () { b.textContent = 'Approving ' + (done + 1) + ' Of ' + good.length; return yes(p).then(function () { done++; }); }); }, Promise.resolve()).then(function () {
+					var left = waiting().length; if (left) draw(); else go('calendar');
+					note(done + (done === 1 ? ' post is' : ' posts are') + ' in the calendar.' + (left ? ' Please check the ones that are left.' : ''), 'good');
+				}, function (x) { draw(); note('Approved: ' + done + ' of ' + good.length + '. Then it stopped: ' + x.message); });
+			});
+		}, 'main') : null));
+		if (!all.length) return main.append(h('div', { class: 'panel stack' }, h('p', {}, S.auto.on ? 'Nothing is waiting. Auto Pilot brings new posts every Friday, one for each day of the next week.' : 'Auto Pilot is off. You can switch it on in Accounts.')));
+		main.append(h('p', { class: 'muted', style: 'margin:-8px 0 18px' }, 'Nothing is published until you approve it. If a day passes, the post moves to the next free day.'), h('div', { class: 'grid' }, all.map(function (p) {
+			return h('article', { class: 'item' }, picture(p),
+				h('div', { class: 'body' }, h('h3', {}, p.plan * 1000 > Date.now() ? when(p.plan) : 'Next Free Day'), p.warnings.map(function (w) { return h('div', { class: 'note' }, w); }), h('div', { class: 'words' }, p.caption)),
+				h('div', { class: 'foot' }, btn('Approve', function (e) { if (ready()) busy(e.target, 'Approving', function () { return yes(p).then(function () { draw(); note('Approved.', 'good'); }); }); }, 'small main'),
+					btn('Change', function () { open(p); }, 'small'), btn('Delete', function (e) { remove(p, e.target); }, 'small bad')));
+		})));
+	}
+
 	/* ---- Ready ideas ---- */
 	function ideas(main) {
 		var cats = []; B.ideas.forEach(function (i) { if (cats.indexOf(i.cat) < 0) cats.push(i.cat); });
@@ -170,7 +206,7 @@
 		return { id: 0, title: '', caption: '', link: '', targets: ['facebook', 'instagram'], media: [], state: 'draft', at: 0, results: {}, warnings: [],
 			card: { style: 'bold', color: 'purple', size: 'portrait', tag: 'English Tip', headline: '', sub: '', points: [], on: true, media: 0 } };
 	}
-	function open(p) { E = JSON.parse(JSON.stringify(p)); if (!E.card) E.card = Object.assign(blank().card, { on: false }); if (!E.at && E.state === 'draft') E.at = 0; dirty = false; go('create'); }
+	function open(p) { E = JSON.parse(JSON.stringify(p)); if (!E.card) E.card = Object.assign(blank().card, { on: false }); if (E.state === 'draft') E.at = E.plan || 0; dirty = false; go('create'); }
 
 	function upload(file) {
 		if (file.size > B.maxUpload) return Promise.reject(new Error('This file is too big for the website. The limit is ' + Math.floor(B.maxUpload / 1048576) + ' MB.'));
@@ -181,7 +217,7 @@
 		});
 	}
 	/* Turn the design into a picture in the post, or take the old one away. */
-	function settleCard() {
+	function settleCard(E) {
 		var c = E.card, at = E.media.findIndex(function (m) { return m.id === c.media; }), want = c.on && c.headline;
 		if (!want) { if (at > -1) E.media.splice(at, 1); c.media = 0; return Promise.resolve(); }
 		if (at > -1 && !c.changed) return Promise.resolve();
@@ -190,11 +226,14 @@
 			c.media = m.id; c.changed = false;
 		});
 	}
-	function save() {
-		return settleCard().then(function () {
+	function store(E) {
+		return settleCard(E).then(function () {
 			var c = Object.assign({}, E.card); delete c.changed;
 			return api('POST', 'epso/v1/posts' + (E.id ? '/' + E.id : ''), { title: E.title, caption: E.caption, link: E.link, targets: E.targets, card: c, media: E.media.map(function (m) { return m.id; }) });
-		}).then(function (p) { keep(p); var at = E.at; open(p); if (!E.at || E.state === 'draft') E.at = at; draw(); return p; });
+		});
+	}
+	function save() {
+		return store(E).then(function (p) { keep(p); var at = E.at; open(p); if (!E.at || E.state === 'draft') E.at = at; draw(); return p; });
 	}
 
 	function editor(main) {
@@ -257,7 +296,7 @@
 			h('div', { class: 'row' }, btn('Add This And Design Another', function (e) {
 				if (!c.headline) return note('Write a headline first.');
 				if (E.media.length > 9) return note('A post can have 10 pictures at most.');
-				busy(e.target, 'Adding', function () { return settleCard().then(function () {
+				busy(e.target, 'Adding', function () { return settleCard(E).then(function () {
 					var m = E.media.splice(E.media.findIndex(function (x) { return x.id === c.media; }), 1)[0]; E.media.push(m);
 					Object.assign(c, { media: 0, headline: '', sub: '', points: [], changed: true }); touch(); draw(); note('Added. Now write the next picture. The new design will be the first picture.', 'good'); }); });
 			}, 'small')));
@@ -338,7 +377,7 @@
 	function accounts(main) {
 		var v = { app_id: S.app_id, config_id: S.config_id }, key = {};
 		function inp(label, k, o, type, ph) { return field(label, h('input', { type: type || 'text', value: o[k] || '', placeholder: ph || '', autocomplete: 'off', oninput: function (e) { o[k] = e.target.value; } })); }
-		function store(body, msg) { return api('POST', 'epso/v1/settings', body).then(function (s) { S = s; draw(); note(msg, 'good'); }); }
+		function keepSettings(body, msg) { return api('POST', 'epso/v1/settings', body).then(function (s) { S = s; draw(); note(msg, 'good'); }); }
 		function connect(e) { busy(e.target, 'Opening Facebook', function () { return api('POST', 'epso/v1/connect').then(function (r) { location.href = r.url; return new Promise(function () {}); }); }); }
 		var a = S.account, set = S.app_id && S.has_secret, waiting = posts.some(function (p) { return p.state === 'scheduled'; });
 		main.append(h('div', { class: 'head' }, h('h1', {}, 'Accounts')));
@@ -363,19 +402,25 @@
 			h('li', {}, 'Pehle test post ke baad app ko Live (Publish) karein; Facebook is ke liye website ki Privacy Policy ka link mangta hai. Jab tak app Development mode mein hai, posts sirf aap ko nazar aati hain.')),
 			h('div', { class: 'two' }, inp('App ID', 'app_id', v), inp('App Secret', 'app_secret', v, 'password', S.has_secret ? 'Saved. Type only to change it' : '')),
 			inp('Configuration ID (Only For Facebook Login For Business)', 'config_id', v),
-			h('div', { class: 'row' }, btn('Save Setup', function (e) { var b = { app_id: v.app_id, config_id: v.config_id }; if (v.app_secret) b.app_secret = v.app_secret; busy(e.target, 'Saving', function () { return store(b, 'Saved. Now press Connect Facebook And Instagram.'); }); }, 'main'))));
+			h('div', { class: 'row' }, btn('Save Setup', function (e) { var b = { app_id: v.app_id, config_id: v.config_id }; if (v.app_secret) b.app_secret = v.app_secret; busy(e.target, 'Saving', function () { return keepSettings(b, 'Saved. Now press Connect Facebook And Instagram.'); }); }, 'main'))));
 		steps.open = !set;
 
 		var ai = h('section', { class: 'panel stack' }, h('h2', {}, 'Claude'), h('p', {}, S.has_ai ? 'The key is saved. "Write With Claude" is ready on the Create page.' : 'Ye optional hai. Claude aap ke topic par posts likhta hai. Is ke liye Claude Console ki API key chahiye, jis ka bill alag se use ke hisaab se aata hai.'),
 			h('p', {}, h('a', { href: 'https://platform.claude.com/settings/keys', target: '_blank', rel: 'noopener' }, 'Get An API Key')),
 			inp('Claude API Key', 'ai_key', key, 'password', S.has_ai ? 'Saved. Type only to change it' : ''),
-			h('div', { class: 'row' }, btn('Save Key', function (e) { if (!key.ai_key) return note('Paste the key first.'); busy(e.target, 'Saving', function () { return store(key, 'Saved.'); }); }, 'main'), S.has_ai ? btn('Remove Key', function (e) { busy(e.target, 'Removing', function () { return store({ ai_key: '' }, 'Removed.'); }); }, 'bad') : null));
+			h('div', { class: 'row' }, btn('Save Key', function (e) { if (!key.ai_key) return note('Paste the key first.'); busy(e.target, 'Saving', function () { return keepSettings(key, 'Saved.'); }); }, 'main'), S.has_ai ? btn('Remove Key', function (e) { busy(e.target, 'Removing', function () { return keepSettings({ ai_key: '' }, 'Removed.'); }); }, 'bad') : null));
+
+		var auto = { on: S.auto.on, time: S.auto.time };
+		var pilot = h('section', { class: 'panel stack' }, h('h2', {}, 'Auto Pilot'), h('p', {}, 'Claude har Friday agle hafte ki posts likhta hai, roz ki ek. Aap Approve page par dekh kar "Approve All" dabati hain. Is ke liye API key nahi chahiye.'),
+			h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: auto.on, onchange: function (e) { auto.on = e.target.checked; } }), 'Auto Pilot On'),
+			field('Publish Every Day At (Pakistan Time)', h('input', { type: 'time', value: auto.time, onchange: function (e) { auto.time = e.target.value; } })),
+			h('div', { class: 'row' }, btn('Save', function (e) { busy(e.target, 'Saving', function () { return api('POST', 'epso/v1/autopilot/settings', auto).then(refresh).then(function () { draw(); note('Saved.', 'good'); }); }); }, 'main')));
 
 		var late = !S.last_tick || Date.now() / 1000 - S.last_tick > 1800;
 		var clock = h('section', { class: 'panel stack' }, h('h2', {}, 'Automatic Publishing'), h('p', {}, 'Last check: ' + (S.last_tick ? when(S.last_tick) : 'not yet') + '. The website looks for due posts about every 5 minutes, when someone visits it.'),
 			late && waiting ? h('div', { class: 'note' }, 'The last check was a while ago, so posts may go out late.') : null,
 			h('p', { class: 'muted' }, 'Waqt ki pakki pabandi ke liye Hostinger > Advanced > Cron Jobs mein har 5 minute par ye command lagayein:'), h('code', {}, 'wget -q -O /dev/null "' + S.redirect.replace('social-studio/', '') + 'wp-cron.php?doing_wp_cron"'));
-		main.append(h('div', { class: 'stack' }, fb, steps, ai, clock));
+		main.append(h('div', { class: 'stack' }, fb, steps, pilot, ai, clock));
 	}
 
 	/* ---- Start ---- */

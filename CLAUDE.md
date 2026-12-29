@@ -41,4 +41,5 @@ When a plugin changes: raise its version number, build a zip named `<plugin>-v<v
 - Daily blog (09:47 PKT): one storytelling post with SEO (focus keyword, meta description, slug) and course/games/WordPower links, published automatically (owner asked on 29 Dec 2026). Links: `docs/BLOG-LINKS.md`.
 - Easy Peasy Games: 10 new games daily with photos (12:47 PKT).
 - WordPower: 3 new word batches daily (14:13 PKT).
+- Social Auto Pilot (Fridays 16:41 PKT): one social post for every day of the next week, as drafts for the owner to approve in Social Studio. Never approves or publishes.
 - LMS lessons: batches of lessons with quizzes and games, with a day summary (19:23 PKT).

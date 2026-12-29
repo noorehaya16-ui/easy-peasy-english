@@ -1,11 +1,12 @@
 # Kaam Ki List
 
-### 29 Dec (Night): Easy Peasy Social 0.1.0 (New)
+### 29 Dec (Night): Easy Peasy Social 0.2.0 (New)
+- **Auto Pilot (owner asked):** a Friday task (16:41 PKT) writes one post for every day of the coming week; the owner opens Approve and presses Approve All. Never publish or approve for her. Default time 6 pm, on/off in Accounts. After two good weeks she may want it fully automatic.
 - Social Studio at /social-studio/ (admins only): Calendar, Create (picture maker), Posts, 28 Ready Ideas, Accounts. Publishes to the Facebook Page and Instagram, now or at a set time. WhatsApp, TikTok, YouTube and LinkedIn are shared by hand.
-- Tested on a local WordPress with all plugins in this repo and a pretend Meta (72 server checks, browser run). **Not tested with the real Facebook yet**: Meta's documentation could not be opened from the cloud session.
-- [ ] Owner: upload the zip, do the One-Time Facebook Setup (Accounts page), send one test post
+- Tested on a local WordPress with all plugins in this repo and a pretend Meta (96 server checks, browser run). **Not tested with the real Facebook yet**: Meta's documentation could not be opened from the cloud session.
+- [ ] Owner: upload the 0.2.0 zip (not 0.1.0), do the One-Time Facebook Setup (Accounts page), send one test post
 - [ ] Owner (optional): Claude API key for "Write With Claude"; Hostinger cron job for exact times
-- [ ] Claude, after the upload: check /social-studio/ and the other pages on the live site
+- [ ] Claude, after the upload: check /social-studio/ and the other pages on the live site, then run the Auto Pilot task once so the first posts are there
 
 
 ### 22 Dec (Night): LMS 1.12.0
