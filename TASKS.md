@@ -30,6 +30,12 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - Zips to upload (live versions in brackets, checked 22 Dec): LMS 1.11.0 (1.10.0), Games 1.4.0 (1.3.0), WordPower 0.3.2 (0.3.1, rebuilt with 115 kids pictures). Mascot 0.3.0 is already live.
 - Lessons: 3 samples ready (Spoken, Business, Kids), about 700 left; push needs live LMS 1.11.0.
 
+## SEO (29 Dec)
+- [x] Poori website ka SEO audit (205 pages), sirf dekha, website par kuch nahi badla: docs/seo/SEO-PLAN.md. Check tool: `python3 -I tools/seo-audit.py`
+- [ ] Owner: Site Kit mein Google permission poori karna (Search Console aur PageSpeed ka data "missing_required_scopes" deta hai)
+- [ ] Owner ka jawab: naye titles aur descriptions (Section 3), purane Kids Level 1/2 pages, Spoken/Kids ka "60 minutes" text, IELTS page
+- Rule: SEO ki koi bhi tabdeeli owner ki haan ke baghair nahi
+
 ## Aap Ke Zimme (Owner)
 - [ ] LMS → Lessons → Course Updates: Kids aur Phonics ka "Update" dabana (15 Dec tak nahi dabaya)
 - [ ] Peasy: test page par `[easy_peasy_mascot]`, phir homepage hero mein
