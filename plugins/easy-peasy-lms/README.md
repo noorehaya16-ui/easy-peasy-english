@@ -1,5 +1,8 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.19.3
+- **Live class, reactions switch:** the teacher can turn the students' reactions off and on (More, Class Rules). The teacher can still send reactions. A student who comes back after a lost connection keeps the rule.
+
 ## 1.19.2
 - Course update for Kids and Phonics keeps games that were added on the site later (they stay behind the course games).
 

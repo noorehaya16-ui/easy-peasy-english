@@ -324,7 +324,7 @@
 	function fast() { pollWait = 700; clearTimeout(fast.t); fast.t = setTimeout(function () { pollWait = baseWait(); }, 20000); }
 
 	/* ================= TEACHER ================= */
-	var T = { peers: {}, memo: {}, log: {}, rules: { mic: false, chat: false }, bag: [], marks: [], recBase: 0, recT0: 0, recN: 0, quiet: null, gone: null, ac: null, micSrc: null, recDest: null, screen: null, screenAudio: null, screenSrc: null, spot: 0, rec: null, recQ: [], recSeq: 0, recSending: false, recStart: 0, pid: 0 };
+	var T = { peers: {}, memo: {}, log: {}, rules: { mic: false, chat: false, react: false }, bag: [], marks: [], recBase: 0, recT0: 0, recN: 0, quiet: null, gone: null, ac: null, micSrc: null, recDest: null, screen: null, screenAudio: null, screenSrc: null, spot: 0, rec: null, recQ: [], recSeq: 0, recSending: false, recStart: 0, pid: 0 };
 
 	function startTeacher() {
 		if (!T.ac) T.ac = new (window.AudioContext || window.webkitAudioContext)(); // made inside the tap, so the browser lets the sound run
@@ -494,7 +494,7 @@
 				for (var n = 400; n < it.p.length; n += 400) dcSend(p, { t: 'bpts', id: it.id, p: it.p.slice(n, n + 400) });
 			});
 			if (B.pic) sendPic(p);
-			dcSend(p, { t: 'rules', mic: T.rules.mic, chat: T.rules.chat });
+			dcSend(p, { t: 'rules', mic: T.rules.mic, chat: T.rules.chat, react: T.rules.react });
 			if (p.stars) dcSend(p, { t: 'star', n: p.stars, quiet: 1 }); if (p.draw) dcSend(p, { t: 'drawok', on: true, quiet: 1 });
 			if (timerLeft()) dcSend(p, { t: 'timer', s: timerLeft() });
 			if (Q) dcSend(p, { t: 'poll', id: Q.id, q: Q.q, o: Q.o });
@@ -587,7 +587,7 @@
 		if (d.t === 'bye') return dropPeer(uid, true);
 		if (d.t === 'chat' && (!T.rules.chat || p.watch)) { var m = { t: 'chat', from: p.name, text: String(d.text || '').slice(0, 500) }; addChat(m); each(function (o) { dcSend(o, m); }); }
 		if (d.t === 'hand') { if (!!d.up === p.hand) return; p.hand = !!d.up; p.handAt = Date.now(); flags(uid); if (p.hand) { toast(p.name + ' raised a hand'); tell('hand', p, uid); } }
-		if (d.t === 'react' && REACT[d.k] && Date.now() - (p.reacted || 0) > 700) { p.reacted = Date.now(); reactShow(d.k, p.name); each(function (o) { dcSend(o, { t: 'react', k: d.k, from: p.name }); }); }
+		if (d.t === 'react' && !T.rules.react && REACT[d.k] && Date.now() - (p.reacted || 0) > 700) { p.reacted = Date.now(); reactShow(d.k, p.name); each(function (o) { dcSend(o, { t: 'react', k: d.k, from: p.name }); }); }
 		if (d.t === 'state') { p.mic = !!d.mic; p.cam = !!d.cam; flags(uid); }
 		if (d.t === 'vote' && !p.watch && Q && d.id === Q.id && +d.i >= 0 && +d.i < Q.o.length) { Q.votes[uid] = +d.i; if (!$('.epe-room-pop').hidden) pollResults(); }
 		if (/^b(new|pts|undo)$/.test(d.t) && p.draw && bApply(d, uid)) bSend(d, uid); // a student allowed to draw: pass it on to the others
@@ -784,7 +784,7 @@
 			if (k === 'mic') { if (micTrack && micTrack.readyState !== 'ended') setMic(!micTrack.enabled); else reMic().catch(function () { toast('Please allow the microphone (lock icon near the address bar).'); }); }
 			if (k === 'cam') camButton();
 			if (k === 'more') morePop();
-			if (k === 'react') reactRow();
+			if (k === 'react') { if (S.noReact) toast('Your teacher has turned reactions off for now.'); else reactRow(); }
 			if (k === 'hand') { if (!sd({ t: 'hand', up: !S.hand })) { toast('Not sent. Please try again in a moment.'); return; } S.hand = !S.hand; handBtn(); if (S.hand) chime('hand'); toast(S.hand ? 'Your hand is up. Tap again to lower it.' : 'Your hand is down.'); }
 			if (k === 'chat') toggleChat();
 			if (k === 'full') fullScreen();
@@ -860,7 +860,8 @@
 			$('.epe-room-onstage').hidden = !d.me;
 			S.share = !!d.share; if ('tcam' in d) $('.epe-room-tface').hidden = d.tcam; layout();
 		}
-		if (d.t === 'rules') { if (d.mic && !S.lock && micTrack && micTrack.enabled && !IS_W) { setMic(false); toast('Your teacher has locked the microphones.'); } S.lock = !!d.mic; S.noChat = !!d.chat; }
+		if (d.t === 'rules') { if (d.mic && !S.lock && micTrack && micTrack.enabled && !IS_W) { setMic(false); toast('Your teacher has locked the microphones.'); } S.lock = !!d.mic; S.noChat = !!d.chat;
+			if (!!d.react !== !!S.noReact) { S.noReact = !!d.react; var rb = $('[data-b="react"]'); if (rb) rb.classList.toggle('is-locked', S.noReact); if (S.noReact && $('.epe-room-rrow')) reactRow(); toast(S.noReact ? 'Your teacher has turned reactions off.' : 'Reactions are on again.'); } }
 		if (d.t === 'talk') { S.lock = false; if (micTrack && micTrack.enabled) toast('Your teacher wants to hear you. Please speak.'); else { toast('Your teacher wants to hear you. Tap the mic and speak.'); var mb = $('[data-b="mic"]'); mb.classList.add('is-ask'); setTimeout(function () { mb.classList.remove('is-ask'); }, 8000); } beep([660, 880]); }
 		if (d.t === 'react' && REACT[d.k]) reactShow(d.k, d.from);
 		if (d.t === 'turn') turnShow(d.name, !!d.me);
@@ -1247,7 +1248,7 @@
 	function moreHTML() {
 		var m = $('.epe-room-more'); m.setAttribute('data-v', 'more');
 		m.innerHTML = (IS_T ? '<h4>Class Tools</h4><div class="epe-room-pre"><button type="button" data-m="pick">' + I.star + 'Pick A Student</button><button type="button" data-m="pic">' + I.pic + 'Show A Picture</button></div>' +
-				'<h4>Class Rules</h4><div class="epe-room-pre"><button type="button" data-m="lmic" class="' + (T.rules.mic ? 'is-on' : '') + '">' + I.micOff + (T.rules.mic ? 'Unlock Microphones' : 'Lock Microphones') + '</button><button type="button" data-m="lchat" class="' + (T.rules.chat ? 'is-on' : '') + '">' + I.chat + (T.rules.chat ? 'Open Chat' : 'Close Chat') + '</button></div>' : '') +
+				'<h4>Class Rules</h4><div class="epe-room-pre"><button type="button" data-m="lmic" class="' + (T.rules.mic ? 'is-on' : '') + '">' + I.micOff + (T.rules.mic ? 'Unlock Microphones' : 'Lock Microphones') + '</button><button type="button" data-m="lchat" class="' + (T.rules.chat ? 'is-on' : '') + '">' + I.chat + (T.rules.chat ? 'Open Chat' : 'Close Chat') + '</button><button type="button" data-m="lreact" class="' + (T.rules.react ? 'is-on' : '') + '">' + I.smile + (T.rules.react ? 'Turn Reactions On' : 'Turn Reactions Off') + '</button></div>' : '') +
 			(IS_W ? '' : '<h4>Camera And Microphone</h4><div class="epe-room-devs"></div>') + '<h4>Class Sounds</h4><div class="epe-room-pre"><button type="button" data-m="snd" class="' + (soundsOn() ? 'is-on' : '') + '">' + (soundsOn() ? 'Sounds Are On' : 'Sounds Are Off') + '</button></div><div class="epe-room-poprow"><button type="button" data-m="x">Close</button></div>';
 		m.hidden = false; $('.epe-room-chat').hidden = true; if ($('.epe-room-pop')) $('.epe-room-pop').hidden = true; if (!IS_W) devices();
 	}
@@ -1274,9 +1275,9 @@
 			if (k === 'pic') pickPic();
 			if (k === 'flip') { reCam({ deviceId: undefined, facingMode: root.classList.contains('is-back') ? 'user' : 'environment' }).catch(function () { barState(); toast('The camera could not be opened.'); }); }
 			if (k === 'snd') { var on = !soundsOn(); chime.off = !on; try { localStorage.setItem('epeSounds', on ? 'on' : 'off'); } catch (e) {} if (on) { chimeAt.join = 0; chime('join'); } moreHTML(); return; }
-			if (k === 'lmic' || k === 'lchat') {
-				var f = k === 'lmic' ? 'mic' : 'chat'; T.rules[f] = !T.rules[f]; each(function (p) { dcSend(p, { t: 'rules', mic: T.rules.mic, chat: T.rules.chat }); });
-				toast(f === 'mic' ? (T.rules.mic ? 'Microphones are locked. Use "Ask to speak" on a student.' : 'Students can use their microphones.') : (T.rules.chat ? 'The chat is closed for students.' : 'The chat is open.')); moreHTML(); return;
+			if (k === 'lmic' || k === 'lchat' || k === 'lreact') {
+				var f = { lmic: 'mic', lchat: 'chat', lreact: 'react' }[k]; T.rules[f] = !T.rules[f]; each(function (p) { dcSend(p, { t: 'rules', mic: T.rules.mic, chat: T.rules.chat, react: T.rules.react }); });
+				toast(f === 'react' ? (T.rules.react ? 'Reactions are off for students. You can still send them.' : 'Students can send reactions again.') : f === 'mic' ? (T.rules.mic ? 'Microphones are locked. Use "Ask to speak" on a student.' : 'Students can use their microphones.') : (T.rules.chat ? 'The chat is closed for students.' : 'The chat is open.')); moreHTML(); return;
 			}
 			m.hidden = true;
 		});
