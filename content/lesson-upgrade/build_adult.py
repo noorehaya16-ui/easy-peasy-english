@@ -4,6 +4,7 @@ Same text rules as build_md.py, plus short forms:
   > Ali: Hello        a dialogue line (speaker table with Listen buttons)
   auto: Old Name [| skip]   the old exercise with its answers from the live Answers section, made interactive (list items or "(1) ____" gaps)
   | a | b | c   table lines, the first one is the header; in a Vocabulary section a line "vocab" in race takes word = meaning from it
+  @drop4 Quick check   takes an h4 part out of a kept section (write it again as fields)
   =roleplay =order =mistake =race =sort =gaps   the games; a line "auto" in race takes the words and meanings of the live tables, in mistake the Wrong / Right table
 Goal, Self Check, Homework, Answers and the small instructions are added by the builder.
 Run: python3 -I build_adult.py <text file> <folder with live lessons as id.json> <out folder>"""
@@ -91,6 +92,11 @@ def build(raw, live, out):
     ID = meta['id']; old = json.load(open('%s/%s.json' % (live, ID))); can = [c.strip() for c in can if c.strip()]; assert len(can) >= 3, ID
     lev = 'business' if 'business' in old['level'] else old['level']; P = {}
     for a, b in re.findall(r'<h3>(.*?)</h3>(.*?)(?=<h3>|$)', old['content'], re.S): P[norm(a)] = b.strip()
+    for x in [y for y in meta.get('drop4', '').split(' ; ') if y]:  # an h4 part that is written again as interactive fields
+        n0 = sum(len(v) for v in P.values())
+        for k in P:
+            if k != 'answers': P[k] = re.sub(r'<h4>[^<]*' + re.escape(x) + r'[^<]*</h4>.*?(?=<h4>|$)', '', P[k], flags=re.S | re.I)
+        assert sum(len(v) for v in P.values()) < n0, (ID, 'drop4', x)
     ans = P.get('answers', ''); used = {'goal', 'answers'}; seen = {}
     if not any(s[0].startswith('Homework') for s in secs): secs.append(['Homework', 'homework idea' if 'homework idea' in P else 'homework', []])
     clist = '<ul>' + ''.join('<li>%s</li>' % c for c in can) + '</ul>'; html_, al = ['<h3>Goal</h3>\n<p><strong>CEFR level: %s.</strong> After this lesson you can say:</p>\n%s' % (meta.get('cefr', CEFR[lev]), clist)], ''
@@ -109,7 +115,7 @@ def build(raw, live, out):
             if tbl and not l.startswith('| '): h += mktable(tbl); tbl = []
             if l.startswith('| '):
                 if not tbl: h += flush()
-                tbl.append([x.strip() for x in l[2:].split(' | ')]); assert len(tbl[-1]) == len(tbl[0]), (ID, l); vocab += [tbl[-1]] if len(tbl) > 1 and n.startswith('Vocabulary') else []
+                tbl.append([x.strip() for x in l[2:].split(' | ')]); assert len(tbl[-1]) == len(tbl[0]), (ID, l); vocab += [tbl[-1]] if len(tbl) > 1 and n.startswith(('Vocabulary', 'New Words')) else []
             elif l.startswith('> '):
                 if not dlg: h += flush() + '<p>Listen to the conversation. Use Listen or Listen Slowly.</p>\n'
                 dlg.append(l[2:].split(': ', 1)); assert len(dlg[-1]) == 2, (ID, l)
