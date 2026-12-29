@@ -117,13 +117,14 @@ function epta_draw_file( $k, $x ) {
 
 function epta_faq() {
 	return array(
-		array( 'Do I Need A Degree?', 'No degree is compulsory. But please share the documents you have, such as your last certificate, marksheet or degree, and your CV.' ),
-		array( 'Do I Need A TEFL Or TESOL Certificate?', 'It is good if you have one. If you do not, you can also do it during your teaching.' ),
-		array( 'I Have Never Taught Before. Can I Apply?', 'Yes. Tell us that you are new, and show us in your video how you would teach one English word.' ),
-		array( 'How Much Is The Pay?', 'We talk about pay in the interview. You can write the pay you expect in the form.' ),
-		array( 'Can I Apply From Outside Pakistan?', 'Right now we only take teachers who live in Pakistan.' ),
-		array( 'Who Can See My Video And Documents?', 'Only our own team. They are never shown on the website.' ),
-		array( 'Can I Finish The Form Later?', 'Yes. Your answers are saved on your own phone or computer, and you can come back within a week. Please use the same phone or computer and the same browser.' ),
+		array( 'Do I need a degree?', 'We look for teachers with a relevant degree, such as English, Linguistics or Education. Please add your degree or your latest marksheet, and your CV.' ),
+		array( 'Do I need a TEFL or TESOL certificate?', 'It is good if you have one. If you do not, you can also do it during your teaching.' ),
+		array( 'I have never taught before. Can I apply?', 'You can apply. Every applicant goes through the same steps: we check the documents, meet online and watch a sample lesson before we decide.' ),
+		array( 'Can I teach on my phone?', 'No. We look for teachers with a relevant degree, such as English, Linguistics or Education. You need a laptop or computer with a camera, and headphones with a mic. You can still fill in this form on your phone.' ),
+		array( 'How much is the pay?', 'We talk about pay in the interview. You can write the pay you expect in the form.' ),
+		array( 'Can I apply from outside Pakistan?', 'Right now we only take teachers who live in Pakistan.' ),
+		array( 'Who can see my video and documents?', 'Only our own team. They are never shown on the website.' ),
+		array( 'Can I finish the form later?', 'Yes. Your answers are saved on your own phone or computer, and you can come back within a week. Please use the same phone or computer and the same browser.' ),
 	);
 }
 
@@ -134,7 +135,7 @@ function epta_apply_page() {
 	$ld    = '';
 	if ( $open && epta_opt( 'open_since' ) ) {
 		$job = array( '@context' => 'https://schema.org', '@type' => 'JobPosting', 'title' => 'Online English Teacher', 'datePosted' => epta_opt( 'open_since' ), 'directApply' => true, 'jobLocationType' => 'TELECOMMUTE',
-			'description' => '<p>Teach live online English classes from home in Pakistan with Easy Peasy English. Classes are one-on-one or in small groups of up to 10 students, for kids, teens and adults.</p><p>No degree is compulsory. A TEFL or TESOL certificate is good to have and can also be done while teaching. Please share your CV, your education documents and a 1 to 2 minute intro video. Pay is discussed in the interview.</p>',
+			'description' => '<p>Teach live online English classes from home in Pakistan with Easy Peasy English. Classes are one-on-one or in small groups of up to 10 students, for kids, teens and adults.</p><p>We look for teachers with a relevant degree, such as English, Linguistics or Education. You need a laptop or computer with a camera, headphones with a mic and steady internet. A TEFL or TESOL certificate is good to have and can also be done while teaching. Please share your CV, your education documents and a 1 to 2 minute intro video. Pay is discussed in the interview.</p>',
 			'applicantLocationRequirements' => array( '@type' => 'Country', 'name' => 'Pakistan' ),
 			'hiringOrganization' => array( '@type' => 'Organization', 'name' => 'Easy Peasy English', 'sameAs' => home_url( '/' ), 'logo' => EPTA_URL . 'assets/logo.webp' ) );
 		$ld = '<script type="application/ld+json">' . wp_json_encode( $job, JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>';
@@ -145,12 +146,12 @@ function epta_apply_page() {
 		. ( $open ? '' : '<p class="closed">' . esc_html( epta_opt( 'closed_msg' ) ) . '</p>' )
 		. '<div class="acts">' . $apply . '<a class="btn ghost" href="#how">How It Works</a></div><p class="mine"><a href="#find">Already Applied? Get Your Link</a></p></div>'
 		. '<div class="room" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><b>Live Class</b><em>12:45</em></div><div class="board"><p>Say It With Me</p><div class="cards"><span>sh<u>i</u>p</span><span>sh<u>ee</u>p</span></div><svg viewBox="0 0 300 60"><path d="M12 42 C60 8 96 58 140 30 S230 12 286 36" fill="none" stroke="#ffb52e" stroke-width="7" stroke-linecap="round"/></svg></div><div class="tiles"><span class="t1">You<small>Teacher</small></span><span class="t2">Ali</span><span class="t3">Sara<b>Hand Up</b></span><span class="t4">Omar</span></div></div></div></section>';
-	$why = array( array( 'live', 'Live Online Classes', 'All classes are live and online, so you teach from home with your laptop, camera and mic.' ), array( 'group', 'Small Groups Or One-On-One', 'Groups have up to 10 students. IELTS and Business English are taught one-on-one.' ), array( 'book', 'Lessons Are Ready', 'Our lesson library gives you lessons with practice, quizzes and games.' ), array( 'portal', 'One Portal For Everything', 'Your live class room, lessons, homework and attendance are together in one place.' ) );
+	$why = array( array( 'live', 'Live Online Classes', 'All classes are live and online, so you teach from home on your laptop or computer, with headphones.' ), array( 'group', 'Small Groups Or One-On-One', 'Groups have up to 10 students. IELTS and Business English are taught one-on-one.' ), array( 'book', 'Lessons Are Ready', 'Our lesson library gives you lessons with practice, quizzes and games.' ), array( 'portal', 'One Portal For Everything', 'Your live class room, lessons, homework and attendance are together in one place.' ) );
 	$h .= '<section class="sec"><div class="in"><h2>What Teaching Here Is Like</h2><div class="why">';
 	foreach ( $why as $w ) $h .= '<div>' . epta_icon( $w[0] ) . '<h3>' . $w[1] . '</h3><p>' . $w[2] . '</p></div>';
 	$h .= '</div></div></section>';
-	$h .= '<section class="sec tint"><div class="in two"><div><h2>Who We Are Looking For</h2><p>Someone who speaks clear English, is kind to learners and makes them talk. New teachers are welcome to apply.</p></div><ul class="need">';
-	foreach ( array( 'You are 18 or older and live in Pakistan', 'You speak and write good English', 'You have a computer, a camera, a mic and steady internet', 'You can share your CV and education documents', 'A TEFL or TESOL certificate is good to have. If you do not have it, you can do it while teaching' ) as $n ) $h .= '<li>' . epta_icon( 'check' ) . esc_html( $n ) . '</li>';
+	$h .= '<section class="sec tint"><div class="in two"><div><h2>Who We Are Looking For</h2><p>Qualified teachers who speak clear English, are kind to learners and make them talk. We choose with care: we check the documents, hold an interview and watch a sample lesson before anyone teaches our students.</p></div><ul class="need">';
+	foreach ( array( 'You are 18 or older and live in Pakistan', 'You have a relevant degree, such as English, Linguistics or Education', 'You speak and write good English', 'You have a laptop or computer with a camera, and steady internet', 'You have headphones with a mic', 'You can share your CV and education documents', 'A TEFL or TESOL certificate is good to have. If you do not have it, you can do it while teaching' ) as $n ) $h .= '<li>' . epta_icon( 'check' ) . esc_html( $n ) . '</li>';
 	$h .= '</ul></div></section>';
 	$h .= '<section class="sec" id="how"><div class="in"><h2>How It Works</h2><ol class="steps">';
 	foreach ( array( array( 'Apply Online', 'Fill in the form, add your documents and record a 1 to 2 minute video.' ), array( 'We Read It', 'Our team looks at your answers and watches your video. You can follow it on your private page.' ), array( 'Interview', 'You choose a time that suits you and we meet online. We also talk about pay.' ), array( 'Sample Lesson', 'You teach a short lesson for our team.' ), array( 'Start Teaching', 'You get your teacher account and your first class.' ) ) as $s ) $h .= '<li><h3>' . $s[0] . '</h3><p>' . $s[1] . '</p></li>';
