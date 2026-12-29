@@ -162,3 +162,6 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 29 Dec: YouTube ki 48 taza Shorts ka hisaab: filmon wali (11) median 949 views, baqi (37) median 207. Copyright ki wajah se film ki clip nahi, apni acting ya Peasy
 - [ ] Pehla digital product: Idioms PDF (pehle 17 Jan ke carousel se demand check; idiom Shorts par sirf 53 aur 57 views) (content/idioms, 186 alag idioms; watermark wale aur dohraye hue posters nahi). Owner se qeemat aur payment ka tareeqa poochna hai
 - [ ] Accounts ke andar ke numbers: Supermetrics connector 29 Dec ko network ki wajah se nahi juda
+- Social links (owner, 29 Dec): instagram.com/easypeasyenglish_1, facebook.com/EasyPeasyEnglish2, youtube.com/@easypeasyenglish1. TikTok link abhi nahi mila. Instagram aur Facebook bina login ke nahi khulte: numbers ke liye owner ke screenshots chahiyen
+- [ ] Owner: 2 reviews website par do alag naamon se hain. "ASSALAM O ALAIKUM This spoken English course...": About par Sumaira Saood, Testimonials par Ayesha Shah. "Easy peasy English is a best platform...": About par Qurratulain Saba, Testimonials par Ayesha Shah. Sahi naam batayen
+- [ ] Owner: 5 video reviews (Testimonials page) social media par lagane ki students se ijazat
