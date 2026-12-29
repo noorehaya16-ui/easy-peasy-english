@@ -1,0 +1,165 @@
+@id 892
+@cefr A1 (Basic English)
+@replaced Practice ; Exercise A: Write the correct verb ; Exercise B: Make negative sentences ; Exercise C: Make questions
+@can
+I can talk about my habits with the present simple.
+I can add -s or -es after he, she and it.
+I can say what people do not do.
+I can ask questions with Do and Does.
+
+# Warm Up Questions = Warm-up questions
+
+# New Words And Phrases = New words
+
+# Pronunciation: The Three -S Sounds
+The -s at the end of a verb has three sounds.
+| /s/ like snake | /z/ like zoo | /iz/ one more part
+| works, drinks | plays, goes | watches, finishes
+| eats, helps | reads, studies | teaches, washes
+Say the last sound clearly. "He work" sounds wrong to an English ear.
+Choose the right answer.
+1. The -s in "works" sounds like [[*s / z / iz]].
+2. The -s in "plays" sounds like [[*z / s / iz]].
+3. "Watches" has [[*two / one]] parts.
+
+# Learn It = Learn it
+
+# Dialogue = Dialogue
+
+# Listening: Check Your Understanding
+Listen to the dialogue again (use Listen or Listen Slowly above). Then choose the right answer.
+1. What time does Nadia get up? [[*At six / At eight / At nine]]
+2. Who makes the paratha? [[*Her husband / Nadia / Ali]]
+3. When does her husband leave for work? [[*At eight / At six / At nine]]
+4. Where does he eat lunch? [[*Not at home / At home]]
+5. What is Nadia's job? [[*She is a teacher / She is a doctor / She is a cook]]
+
+# Reading: The Baker Of Our Street
+Uncle Rafiq has a small bakery in our street. He gets up at three in the morning and starts work at four. He makes bread, rusks and biscuits. The whole street smells of fresh bread.
+His son Daniyal helps him, but he does not get up at three! He goes to college in the morning and works in the shop in the evening. He takes the orders and counts the money.
+Uncle Rafiq closes the shop at nine. He never sells old bread. Every night he gives it to a man who keeps chickens.
+People ask him, "Do you ever take a holiday?" He laughs and says, "Yes. The shop does not open on the first day of Eid."
+Choose the right answer.
+1. When does Uncle Rafiq start work? [[*At four / At three / At nine]]
+2. Who helps him? [[*His son / His brother / His wife]]
+3. When does Daniyal work in the shop? [[*In the evening / In the morning / At three]]
+4. What does he do with old bread? [[*He gives it away / He sells it / He eats it]]
+5. When does the shop not open? [[*On the first day of Eid / On Sundays / In the evening]]
+
+# Practice
+## Exercise 1: Write the correct verb
+1. She (work) [[works]] in a hospital.
+2. They (play) [[play]] cricket on Friday.
+3. He (go) [[goes]] to the market every Sunday.
+4. My mother (watch) [[watches]] the news at nine.
+5. The shop (open) [[opens]] at ten.
+## Exercise 2: Make negative sentences
+1. Ali drinks coffee. Now say no: [[Ali does not drink coffee.|Ali doesn't drink coffee.]]
+2. We eat late. Now say no: [[We do not eat late.|We don't eat late.]]
+## Exercise 3: Choose Do or Does
+1. [[*Do / Does]] you live in Karachi?
+2. [[*Does / Do]] she study at night?
+3. [[*Does / Do]] the class start at nine?
+4. [[*Do / Does]] your friends play cricket?
+## Exercise 4: Put the words in order
+1. she / Does / tea / drink [[Does she drink tea?]]
+2. not / do / I / late / sleep [[I do not sleep late.]]
+## Exercise 5: Write about your family
+1. What does your father or mother do every morning? [[write: My mother makes tea every morning.]]
+2. What does your friend not like? [[write: My friend does not like coffee.]]
+
+# Speaking Task = Speaking task
+**Your teacher listens for:** the last -s after he and she, "does not" with the simple verb, Do or Does in questions.
+
+# Writing: A Person I Know Well
+Write six sentences about the habits of one person. Use he or she.
+[[write: My brother works in a mobile shop. He gets up at nine and has tea. He goes to work by motorbike. He does not eat lunch at home. In the evening he plays cricket with his friends. He always comes home before ten.]]
+**Check your writing:** -s or -es after he and she / "does not" + simple verb / a full stop.
+
+# Real Life Tip
+When you talk about he, she or it, think of one "s" for one person. She works. It opens. In a question the "s" jumps into "does": Does she work? The verb is free again.
+
+# Homework = Homework idea
+
+=== Role-Play | roleplay
+Your neighbour asks: "Does your brother work here?"
+* Yes, he does. = A short and correct answer.
+- Yes, he do. = With he we say "does".
+- Yes, he works do. = We do not say both.
+
+You want to know about a friend's sister.
+* Does she study at college? = "Does" + she + simple verb.
+- Does she studies at college? = After "does" the verb has no -s.
+- Do she study at college? = With she we say "does".
+
+A guest asks: "Do you drink coffee?" You do not like it.
+* No, I don't. I drink tea. = Polite and clear.
+- No, I not drink. = We need "do not".
+- No, I doesn't. = With I we say "don't".
+
+A shopkeeper asks: "What do you need?" You want to know the time the shop closes.
+* What time does the shop close? = A correct question about time.
+- What time the shop closes? = A question needs "does".
+- What time is close shop? = The words are not in order.
+
+Your teacher asks: "What does your father do?"
+* He drives a taxi. = "He drives" with -s.
+- He drive a taxi. = With he we add -s.
+- He is drive a taxi. = We do not use "is" with a habit.
+
+=== Put It In Order | order
+Make the sentence.
+My mother
+watches
+the news
+at nine
+every night.
+
+Make the question.
+Does
+your father
+work
+in a shop?
+
+Make the sentence.
+He
+does not
+eat
+lunch
+at home.
+
+Put Nadia's day in order.
+She gets up at six.
+She makes tea.
+Her husband leaves at eight.
+She starts work at nine.
+
+=== Find The Mistake | mistake
+She *work* in a bank. = works | With she we add -s.
+He *don't* drink coffee. = doesn't | With he we say "doesn't".
+Does she *lives* here? = live | After "does" we use the simple verb.
+My brother *studys* at night. = studies | Change y to ies.
+*Do* he play cricket? = Does | With he we ask with "Does".
+They *plays* football on Sunday. = play | With they there is no -s.
+
+=== Word Race | race
+habit = something you do again and again
+every day = each day
+usually = most of the time
+sometimes = not always
+never = not at any time
+starts = begins
+finishes = ends
+studies = learns by reading
+watches = looks at something for a time
+
+=== Sort It | sort
+groups: Do | Does
+Do: I
+Do: you
+Do: we
+Do: they
+Does: he
+Does: she
+Does: my sister
+Does: the shop

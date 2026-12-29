@@ -1,0 +1,144 @@
+{
+ "lesson_id": 148,
+ "level": "pre-a1",
+ "title": "Big Review And Show: Story Time Special",
+ "content": "<h3>Goal</h3>\n<p><strong>CEFR level: Pre A1 (Kids).</strong></p>\n<ul>\n<li>I can understand the last story of Pre A1.</li>\n<li>I can put the story in the right order.</li>\n<li>I can tell my favourite story again.</li>\n</ul>\n<p class=\"epe-urdu\">آج ہم اس کورس کی آخری کہانی پڑھیں گے اور اپنی پسندیدہ کہانی دوبارہ سنائیں گے۔</p>\n\n<h3>Warm Up</h3>\n<p>Which stories do you remember? Say one name.</p>\n<p class=\"epe-urdu\">آپ کو کون سی کہانیاں یاد ہیں؟ ایک کا نام بتائیں۔</p>\n<ul>\n<li>Who Ate the Fruit?</li>\n<li>Ali's Shape House</li>\n<li>Ten Mangoes</li>\n<li>Twenty Balloons</li>\n<li>Mr. Lemon Needs Help</li>\n</ul>\n\n<h3>Listen To The Story: Mr. Lemon's Big Day</h3>\n<p>Listen to the story. Then read it with your teacher.</p>\n<p class=\"epe-urdu\">کہانی سنیں، پھر ٹیچر کے ساتھ پڑھیں۔</p>\n<p>Mr. Lemon wakes up. \"Good morning! Today is my big day!\"</p>\n<p>He wears his best cap and eats an egg. \"Yummy!\"</p>\n<p>He goes to school by rickshaw and sees his friends. \"Hello, Ali! Hello, Ayesha!\"</p>\n<p>The teacher gives him a certificate. \"Well done, Mr. Lemon!\"</p>\n<p>\"I can speak English! Easy peasy, lemon squeezy!\" Everyone claps.</p>\n\n<h3>Story Questions</h3>\n<p>Tap the right one.</p>\n<p class=\"epe-urdu\">صحیح جواب پر ٹیپ کریں۔</p>\n<ol>\n<li>What does Mr. Lemon eat?<br>[[*An egg / A mango / Rice]]</li>\n<li>How does he go to school?<br>[[*By rickshaw / By bus / By bike]]</li>\n<li>What does the teacher give him?<br>[[*A certificate / A cap / A ball]]</li>\n<li>What happens first?<br>[[*Mr. Lemon wakes up. \"Good morning! Today is my big day!\" / He goes to school by rickshaw and sees his friends. \"Hello, Ali! Hello, Ayesha!\"]]</li>\n<li>What happens at the end?<br>[[*\"I can speak English! Easy peasy, lemon squeezy!\" Everyone claps. / He wears his best cap and eats an egg. \"Yummy!\"]]</li>\n</ol>\n\n<h3>Practice</h3>\n<p>What happens next? Tap it.</p>\n<p class=\"epe-urdu\">اس کے بعد کیا ہوتا ہے؟ ٹیپ کریں۔</p>\n<ol>\n<li>Mr. Lemon wakes up. \"Good morning! Today is my big day!\"<br>[[*He wears his best cap and eats an egg. \"Yummy!\" / The teacher gives him a certificate. \"Well done, Mr. Lemon!\"]]</li>\n<li>He wears his best cap and eats an egg. \"Yummy!\"<br>[[*He goes to school by rickshaw and sees his friends. \"Hello, Ali! Hello, Ayesha!\" / \"I can speak English! Easy peasy, lemon squeezy!\" Everyone claps.]]</li>\n<li>He goes to school by rickshaw and sees his friends. \"Hello, Ali! Hello, Ayesha!\"<br>[[*The teacher gives him a certificate. \"Well done, Mr. Lemon!\" / Mr. Lemon wakes up. \"Good morning! Today is my big day!\"]]</li>\n</ol>\n\n<h3>Speaking Task: Tell Your Favourite Story</h3>\n<p>Choose one story from this level. Tell it to your group in three or four sentences.</p>\n<p class=\"epe-urdu\">اس کورس کی ایک کہانی چنیں اور اپنے گروپ کو تین چار جملوں میں سنائیں۔</p>\n<p>First, ___. Then ___. At the end, ___.</p>\n\n<h3>Speak And Record</h3>\n<p>Open the Games tab, tap the microphone and record for your teacher.</p>\n<p class=\"epe-urdu\">گیمز میں مائیک دبا کر ریکارڈ کریں تاکہ ٹیچر سن سکیں۔</p>\n\n<h3>Parent Corner</h3>\n<p class=\"epe-urdu\">والدین کے لیے: آج بچے نے اس کورس کی آخری کہانی پڑھی۔ گھر میں 5 منٹ: بچے سے اس کی پسندیدہ کہانی انگریزی میں سنیں۔</p>\n\n<h3>Homework</h3>\n<p>Practise your speech two times. Record it for your teacher. Then play all the games for this lesson.</p>\n<p class=\"epe-urdu\">اپنی تقریر کی دو بار مشق کریں اور ٹیچر کے لیے ریکارڈ کریں۔ پھر اس سبق کی تمام گیمز کھیلیں۔</p>\n\n<h3>Answers</h3>\n<ul>\n<li><strong>Story Questions:</strong> 1. An egg; 2. By rickshaw; 3. A certificate; 4. Mr. Lemon wakes up. \"Good morning! Today is my big day!\"; 5. \"I can speak English! Easy peasy, lemon squeezy!\" Everyone claps</li>\n<li><strong>Practice:</strong> 1. He wears his best cap and eats an egg. \"Yummy!\"; 2. He goes to school by rickshaw and sees his friends. \"Hello, Ali! Hello, Ayesha!\"; 3. The teacher gives him a certificate. \"Well done, Mr. Lemon!\"</li>\n</ul>\n",
+ "add_games": [
+  {
+   "game_type": "reading_quiz",
+   "title": "Read: Mr. Lemon's Big Day",
+   "instructions": "Read the story (or tap Listen). Then answer the questions.",
+   "text": "Mr. Lemon wakes up. \"Good morning! Today is my big day!\" He wears his best cap and eats an egg. \"Yummy!\" He goes to school by rickshaw and sees his friends. \"Hello, Ali! Hello, Ayesha!\" The teacher gives him a certificate. \"Well done, Mr. Lemon!\" \"I can speak English! Easy peasy, lemon squeezy!\" Everyone claps.",
+   "questions": [
+    {
+     "question": "What does Mr. Lemon eat?",
+     "answer": "An egg",
+     "options": [
+      "A mango",
+      "Rice",
+      "An egg"
+     ]
+    },
+    {
+     "question": "How does he go to school?",
+     "answer": "By rickshaw",
+     "options": [
+      "By bus",
+      "By rickshaw",
+      "By bike"
+     ]
+    },
+    {
+     "question": "What does the teacher give him?",
+     "answer": "A certificate",
+     "options": [
+      "A ball",
+      "A cap",
+      "A certificate"
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "sentence_builder",
+   "title": "Build The Sentence",
+   "instructions": "Listen, then put the words in the right order.",
+   "sentences": [
+    {
+     "audio_text": "The sun is yellow.",
+     "answer_words": [
+      "The",
+      "sun",
+      "is",
+      "yellow."
+     ]
+    },
+    {
+     "audio_text": "I see a star at night.",
+     "answer_words": [
+      "I",
+      "see",
+      "a",
+      "star",
+      "at",
+      "night."
+     ]
+    },
+    {
+     "audio_text": "I have two eyes.",
+     "answer_words": [
+      "I",
+      "have",
+      "two",
+      "eyes."
+     ]
+    },
+    {
+     "audio_text": "The sheep is white.",
+     "answer_words": [
+      "The",
+      "sheep",
+      "is",
+      "white."
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "memory_match",
+   "title": "Memory Match",
+   "instructions": "Turn over two cards. Find the picture and the word that match.",
+   "pairs": [
+    {
+     "word": "girl",
+     "image_key": "girl",
+     "urdu": "لڑکی"
+    },
+    {
+     "word": "eyes",
+     "image_key": "eyes",
+     "urdu": "آنکھیں"
+    },
+    {
+     "word": "yellow",
+     "image_key": "yellow",
+     "urdu": "پیلا"
+    },
+    {
+     "word": "star",
+     "image_key": "star",
+     "urdu": "ستارہ"
+    },
+    {
+     "word": "two",
+     "image_key": "two",
+     "urdu": "دو"
+    },
+    {
+     "word": "sheep (baa)",
+     "image_key": "sheep",
+     "urdu": "بھیڑ"
+    }
+   ]
+  },
+  {
+   "game_type": "trace",
+   "title": "Trace It",
+   "instructions": "Trace with your finger.",
+   "letters": [
+    "yellow",
+    "star",
+    "two",
+    "sheep"
+   ]
+  },
+  {
+   "game_type": "speak_and_record",
+   "title": "Say It",
+   "instructions": "Tap the microphone and speak. Your teacher will listen.",
+   "prompts": [
+    "My favourite story is about ___. First, ___. At the end, ___."
+   ]
+  }
+ ]
+}

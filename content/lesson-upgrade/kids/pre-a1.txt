@@ -1,0 +1,203 @@
+@ 1
+U: سلام دعا اور اپنا تعارف
+W: Wave to your teacher. What do you say when you meet a friend? = ٹیچر کو ہاتھ ہلائیں۔ جب آپ دوست سے ملتے ہیں تو کیا کہتے ہیں؟
+S: *Hello*! I am Ali. / *Hi*! I am Ayesha. / *Bye*, Mr. Lemon! / My *name* is Ali. / I am a *boy*. / I am a *girl*. / *Yes*, I am Ali. / *No*, I am not Ali.
+D: Ali: Hello! I am Ali. What is your name? / Ayesha: Hi! I am Ayesha. / Ali: Are you a girl? / Ayesha: Yes, I am a girl. / Ali: I am a boy. / Ayesha: Bye, Ali! See you!
+Q: Where does Ali go? = To the park | To school | To the shop / Who does Ali meet? = Ayesha | His mother | A teacher / Is Mr. Lemon a boy? = No, he is a lemon | Yes, he is a boy | No, he is a girl
+L: h: hello, hat, house / b: boy, bye, ball
+@ 6
+U: جسم کے حصے
+W: Touch your head. Touch your nose. What is this in English? = اپنے سر کو ہاتھ لگائیں، پھر ناک کو۔ انگریزی میں اسے کیا کہتے ہیں؟
+S: This is my *head*. / These are my *eyes*. / These are my *ears*. / This is my *nose*. / This is my *mouth*. / These are my *hands*. / These are my *feet*. / This is my *hair*.
+D: Teacher: Where is your nose, Ali? / Ali: Here! This is my nose. / Teacher: Very good! And your eyes? / Ali: These are my eyes. / Teacher: What do you do with your hands? / Ali: I clap my hands!
+Q: Where does Mr. Lemon put his hat first? = On his feet | On his head | On his hands / Where do the glasses go? = On the eyes | On the nose | On the ears / Where do the gloves go? = On the hands | On the feet | On the head
+L: h: head, hair, hands / n: nose, nine, neck
+@ 11
+U: رنگ
+W: Look at your shirt. What colour is it? = اپنی قمیض دیکھیں۔ یہ کس رنگ کی ہے؟
+S: The apple is *red*. / The sky is *blue*. / The sun is *yellow*. / The grass is *green*. / The flower is *pink*. / The carrot is *orange*. / My hair is *black*. / The milk is *white*.
+D: Ayesha: What colour is your ball? / Ali: It is red. / Ayesha: I like blue. / Ali: Is your kite blue? / Ayesha: No, my kite is yellow. / Ali: Yellow like Mr. Lemon!
+Q: What colour is the kite first? = White | Red | Blue / Who has the paints? = Ali | Ayesha | Mama / Who adds yellow? = Mr. Lemon | Ali | The teacher
+L: r: red, rain, run / g: green, goat, girl
+@ 16
+U: شکلیں
+W: Look around the room. Can you see something round? = کمرے میں دیکھیں۔ کیا آپ کو کوئی گول چیز نظر آتی ہے؟
+S: The ball is a *circle*. / The window is a *square*. / The roof is a *triangle*. / I see a *star* at night. / I draw a red *heart*. / The elephant is *big*. / The ant is *small*.
+D: Ali: What is this shape? / Ayesha: It is a circle. / Ali: Is it big or small? / Ayesha: It is a big circle. / Ali: I have a small star. / Ayesha: Let us make a picture!
+Q: What does Ali want to build? = A house | A car | A boat / What is the triangle? = The roof | The door | The sun / Who adds the yellow circle? = Mr. Lemon | Ayesha | Nana
+L: s: square, star, sun / t: triangle, ten, table
+@ 21
+U: ایک سے دس تک گنتی
+W: Show me five fingers. Can you count them? = مجھے پانچ انگلیاں دکھائیں۔ کیا آپ انہیں گن سکتے ہیں؟
+S: I have *one* nose. / I have *two* eyes. / I have *three* balls. / The cat has *four* legs. / I have *five* fingers. / I see *six* birds. / There are *seven* days. / The spider has *eight* legs. / I have *nine* crayons. / I have *ten* toes.
+D: Ayesha: How many mangoes do you have? / Ali: I have five mangoes. / Ayesha: Can I have two, please? / Ali: Yes! Here you are. / Ayesha: Thank you. Now you have three. / Ali: Let us eat them together!
+Q: How many mangoes does Ali have first? = Ten | Five | Two / How many does Ayesha get? = Two | Ten | Seven / How many mangoes does Ali have at the end? = Five | Eight | Seven
+L: f: four, five, fish / t: two, ten, toes
+@ 26
+U: فارم کے جانور
+W: Which animal says "moo"? Can you make the sound? = کون سا جانور "مو" کی آواز نکالتا ہے؟ آپ بھی آواز نکالیں۔
+S: The *cow* says moo. / The *goat* eats grass. / The *hen* has an egg. / The *duck* can swim. / The *horse* runs fast. / The *sheep* is white. / The *cat* says meow. / The *dog* says woof.
+D: Nani: Look, Ali! What is this? / Ali: It is a cow. / Nani: What does it say? / Ali: It says moo! / Nani: And what is that? / Ali: It is a duck. Quack, quack!
+Q: Where does Ali go? = To the village | To the zoo | To school / What does the goat eat? = Ali's hat | An egg | A mango / Who gives the hat back? = Nani | The cow | Ayesha
+L: c: cow, cat, cap / d: duck, dog, door
+@ 31
+U: جنگلی جانور
+W: Which animal is very big and has a long nose? = کون سا جانور بہت بڑا ہے اور اس کی ناک لمبی ہے؟
+S: The *lion* says roar. / The *tiger* is orange and black. / The *elephant* is very big. / The *monkey* eats a banana. / The *bear* is brown. / The *zebra* is black and white. / The *giraffe* is tall.
+D: Ayesha: I see a big animal. / Ali: Is it a lion? / Ayesha: No. It has a long nose. / Ali: It is an elephant! / Ayesha: Yes! What do you see? / Ali: I see a monkey in the tree.
+Q: Where do they go? = To the zoo | To the beach | To the farm / Who takes Mr. Lemon? = The monkey | The lion | The bear / Who helps Mr. Lemon? = The elephant | The zebra | The tiger
+L: l: lion, lemon, leg / m: monkey, mango, moon
+@ 36
+U: پھل
+W: What fruit do you like? What colour is it? = آپ کو کون سا پھل پسند ہے؟ وہ کس رنگ کا ہے؟
+S: I eat a red *apple*. / The *mango* is sweet. / The *banana* is yellow. / I like *orange* juice. / I like green *grapes*. / The *watermelon* is big. / The *guava* is green.
+D: Mama: Do you like apples? / Ali: Yes, I like apples. / Mama: Do you like bananas? / Ali: No, I like mangoes! / Mama: Here is a mango for you. / Ali: Thank you, Mama. Yummy!
+Q: What does Mama put on the table? = Fruit | Toys | Books / Where is Mr. Lemon? = Under the table | In the bed | At school / What does Mama give everyone? = Grapes | Milk | Cake
+L: a: apple, ant, animal / w: watermelon, water, window
+@ 41
+U: سبزیاں
+W: What vegetables do you eat at home? = آپ گھر میں کون سی سبزیاں کھاتے ہیں؟
+S: The *potato* is brown. / The *carrot* is orange. / The *tomato* is red. / Mama cuts an *onion*. / I eat green *peas*. / The *cucumber* is long.
+D: Ayesha: What is in the soup? / Mama: Carrots and peas. / Ayesha: I like carrots. / Mama: Do you like onions? / Ayesha: No! Onions make me cry. / Mama: Here is your soup. Eat it all!
+Q: What do Ali and Nana grow? = A potato | A carrot | A tree / Who helps after Ayesha? = Mr. Lemon | Mama | The teacher / What does Nana make? = Aloo paratha | Soup | Cake
+L: p: potato, peas, pencil / c: carrot, cucumber, cat
+@ 46
+U: کھانا پینا
+W: What do you eat and drink in the morning? = آپ صبح کیا کھاتے اور پیتے ہیں؟
+S: I drink *milk* in the morning. / I want *water*, please. / I like mango *juice*. / I eat *roti* with daal. / I eat *rice* with chicken. / I want an *egg*, please. / I eat a *biscuit* with milk.
+D: Mama: What do you want, Ayesha? / Ayesha: I want rice, please. / Mama: Here you are. / Ayesha: Thank you, Mama. / Mama: Do you want juice? / Ayesha: No, thank you. I want water, please.
+Q: What does Mr. Lemon want? = Milk | Rice | An egg / Which word does he forget? = Please | Milk | Hello / What does Mama say at the end? = Here you are | Go to bed | Good night
+L: j: juice, jump, jacket / m: milk, mango, mama
+@ 51
+U: میرا خاندان
+W: Who lives in your house? Count the people. = آپ کے گھر میں کون کون رہتا ہے؟ لوگوں کو گنیں۔
+S: This is my *mother*. / My *father* is tall. / My *sister* has a doll. / My *brother* likes cricket. / The *baby* is small. / My *grandma* makes kheer. / My *grandpa* tells stories.
+D: Ali: Who is this? / Ayesha: This is my mother. / Ali: And who is this? / Ayesha: This is my baby brother. / Ali: He is so cute! / Ayesha: Yes! I love my family.
+Q: What day is it? = Sunday | Monday | Friday / What does Grandma bring? = Kheer | Mangoes | A cake / Who says "Ba ba ba"? = The baby cousin | Grandpa | Mr. Lemon
+L: m: mother, me, my / f: father, family, five
+@ 56
+U: میرا گھر
+W: Where do you sleep? Where does Mama cook? = آپ کہاں سوتے ہیں؟ امی کہاں کھانا پکاتی ہیں؟
+S: This is my *house*. / Open the *door*, please. / I look out of the *window*. / I sleep in my *bed*. / Mama is in the *kitchen*. / I wash my hands in the *bathroom*. / I play in my *room*.
+D: Ali: Where is my ball? / Mama: Is it in your room? / Ali: No, it is not in my room. / Mama: Is it in the kitchen? / Ali: Yes! It is in the kitchen. / Mama: Please take it to your room.
+Q: Who is lost? = Mr. Lemon | Ali | Mama / What is in the bathroom? = Only the soap | A cat | Mr. Lemon / Where is Mr. Lemon? = In the bed | In the kitchen | At school
+L: k: kitchen, kite, king / d: door, doll, dog
+@ 61
+U: میرے کھلونے
+W: What is your favourite toy? = آپ کا پسندیدہ کھلونا کون سا ہے؟
+S: I kick the *ball*. / My *doll* has a pink dress. / The *car* goes zoom. / My *kite* is in the sky. / I sleep with my *teddy*. / I play with my *blocks*. / The red *balloon* goes up.
+D: Ayesha: What do you have, Ali? / Ali: I have a kite. / Ayesha: I have a doll. / Ali: Can I see your doll? / Ayesha: Yes. Can I fly your kite? / Ali: Yes! Let us share.
+Q: What colour is the kite? = Red | Blue | Green / Why is Ayesha sad? = She has no kite | She is hungry | She is tired / What does Mr. Lemon say? = Share, Ali | Go home | Good night
+L: b: ball, balloon, blocks / k: kite, kitchen, king
+@ 66
+U: کپڑے
+W: What are you wearing today? = آج آپ نے کیا پہنا ہوا ہے؟
+S: I wear a white *shirt*. / My *shoes* are black. / I wear warm *socks*. / Mr. Lemon has a big *hat*. / Ayesha wears a pink *dress*. / Ali wears a blue *cap*. / It is cold. I wear a *jacket*.
+D: Mama: It is cold today, Ali. / Ali: I wear a jacket. / Mama: Good! And your socks? / Ali: Yes, I wear socks and shoes. / Mama: Where is your cap? / Ali: Here it is! I am ready.
+Q: Why does Mr. Lemon say "Brrr"? = He is cold | He is hot | He is hungry / What does he wear when it is cold? = A jacket | A dress | A towel / What does he wear when it is hot? = A cap and a shirt | A jacket | Socks and shoes
+L: sh: shirt, shoes, sheep / h: hat, head, hot
+@ 71
+U: موسم
+W: Look out of the window. Is it hot or cold? = کھڑکی سے باہر دیکھیں۔ گرمی ہے یا سردی؟
+S: It is *sunny* today. / It is *rainy*. Take an umbrella. / It is *windy*. Let us fly a kite. / It is *hot* in June. / It is *cold* in December. / I see a white *cloud*. / The *rain* is wet.
+D: Ali: What is the weather today? / Ayesha: It is rainy today. / Ali: Oh no! I want to play cricket. / Ayesha: Let us play inside. / Ali: Look! Now it is sunny. / Ayesha: Hooray! Let us go out.
+Q: Where do Ali and Ayesha play? = In the park | At school | In the house / Why does Mr. Lemon fly away? = It is windy | He has a kite | He is a bird / What does Ayesha open? = Her umbrella | The door | A box
+L: r: rain, rainy, red / w: windy, water, window
+@ 76
+U: سواریاں
+W: How do you go to school: by bus, by car or on foot? = آپ سکول کیسے جاتے ہیں؟ بس، گاڑی یا پیدل؟
+S: The *bus* is big and yellow. / Baba has a white *car*. / I ride my *bike*. / The *train* says choo choo. / The *plane* is in the sky. / The *rickshaw* goes bump, bump. / The *boat* is on the water.
+D: Teacher: How do you go to school, Ali? / Ali: I go by bus. / Teacher: And you, Ayesha? / Ayesha: I go by rickshaw. / Teacher: How do we go over the sea? / Ayesha: By boat or by plane!
+Q: Where does Mr. Lemon want to go? = To the sea | To school | To the zoo / Which one is too slow? = The rickshaw | The train | The plane / What is in the sky? = A plane | A boat | A bus
+L: b: bus, bike, boat / t: train, taxi, table
+@ 81
+U: میرا سکول
+W: What is in your school bag? = آپ کے سکول بیگ میں کیا کیا ہے؟
+S: My *bag* is heavy. / I read my *book*. / I write with a *pencil*. / I have a red *crayon*. / My *teacher* is kind. / I sit on a *chair*. / The book is on the *table*.
+D: Teacher: Good morning, class! / Ayesha: Good morning, teacher! / Teacher: Open your book, please. / Ayesha: Here is my book. / Teacher: Do you have a pencil? / Ayesha: Yes, I have a pencil and a crayon.
+Q: How does Mr. Lemon feel first? = Scared | Angry | Hungry / Who has a book? = Ayesha | The cat | Mama / What does Mr. Lemon say at the end? = I like school | I am tired | Bye, school
+L: ch: chair, chicken, cheese / p: pencil, pen, pink
+@ 86
+U: احساسات
+W: Show me a happy face. Now show me a sad face. = مجھے خوش چہرہ دکھائیں۔ اب اداس چہرہ دکھائیں۔
+S: I am *happy*. It is my birthday. / Ali is *sad*. His toy is broken. / Baba is *angry*. The room is dirty. / I am *tired*. Good night! / The cat is *scared* of the dog. / I am *hungry*. I want roti.
+D: Mama: How are you, Ali? / Ali: I am sad. / Mama: Why are you sad? / Ali: My balloon is gone. / Mama: Here is a new balloon. / Ali: Thank you! Now I am happy.
+Q: What does Mama give Ali? = An egg | A ball | A cap / Why is Ali sad? = He drops his ice cream | He is at school | It is rainy / Who gives him a hug? = Mr. Lemon | The dog | The teacher
+L: h: happy, hungry, hat / s: sad, sun, six
+@ 91
+U: کام اور حرکتیں
+W: Stand up! Can you jump three times? = کھڑے ہو جائیں! کیا آپ تین بار اچھل سکتے ہیں؟
+S: I can *run* fast. / I can *jump* high. / I can *clap* my hands. / I can *sing* a song. / I can *dance* with my sister. / I *walk* to school. / Please *sit* on the chair.
+D: Ali: Can you jump? / Ayesha: Yes, I can jump. Look! / Ali: Wow! Can you sing? / Ayesha: Yes! La la la! / Ali: Can Mr. Lemon run? / Ayesha: No, but he can roll!
+Q: What can Mr. Lemon do? = He can roll | He can fly | He can swim / Who falls down? = Ali | Ayesha | The teacher / What does Ayesha say? = Let's teach each other | Go away | I am hungry
+L: r: run, roll, red / j: jump, juice, jacket
+@ 96
+U: ہفتے کے دن
+W: What day is it today? Which day do you like? = آج کون سا دن ہے؟ آپ کو کون سا دن پسند ہے؟
+S: On *Monday*, I go to school. / On *Tuesday*, I play cricket. / On *Wednesday*, I paint. / On *Thursday*, I visit Nani. / On *Friday*, I go to the mosque. / On *Saturday*, I go to the park. / On *Sunday*, I sleep late.
+D: Teacher: What day is it today? / Ali: Today is Monday. / Teacher: What day is tomorrow? / Ali: Tomorrow is Tuesday. / Teacher: Do we have school on Sunday? / Ali: No! Sunday is a holiday.
+Q: Where does Mr. Lemon go on Monday? = To school | To the park | To Nani / What does he play on Tuesday? = Cricket | Football | Music / What does he do on Sunday? = He sleeps | He paints | He goes to school
+L: m: Monday, moon, milk / f: Friday, fish, five
+@ 101
+U: الٹ معنی والے الفاظ
+W: Is an elephant big or small? Is an ant big or small? = ہاتھی بڑا ہے یا چھوٹا؟ چیونٹی بڑی ہے یا چھوٹی؟
+S: The elephant is *big*. The ant is small. / My hair is *long*. Ali's hair is short. / The tea is *hot*. The ice is cold. / The kite goes *up* and comes down. / *Open* your book. Close your bag.
+D: Ali: Is the box big? / Ayesha: No, it is small. / Ali: Is the tea hot? / Ayesha: Yes, it is very hot. / Ali: Is the milk hot too? / Ayesha: No, the milk is cold.
+Q: What is in the big box? = A small ball | A long ribbon | A cat / What is in the small box? = A long ribbon | A big ball | An egg / Who opens the big box? = Ali | Ayesha | Mama
+L: b: big, box, ball / h: hot, hat, hen
+@ 106
+U: سمندری جانور
+W: What animals live in the sea? = سمندر میں کون سے جانور رہتے ہیں؟
+S: The *fish* swims in the sea. / The *shark* has big teeth. / The *whale* is very big. / The *crab* walks sideways. / The *turtle* is slow. / The *octopus* has eight arms.
+D: Ayesha: Look! A crab! / Ali: Where is it? / Ayesha: It is on the sand. / Ali: I see it! It is red. / Ayesha: Look! A turtle! / Ali: It is so slow. Hello, turtle!
+Q: Where are Ali and Ayesha? = At the beach | At the zoo | At home / Who walks sideways too? = Ali | The whale | Mama / Who helps Mr. Lemon? = The whale | The crab | The turtle
+L: sh: shark, ship, shoes / f: fish, five, fan
+@ 111
+U: کیڑے اور پرندے
+W: Can you fly like a bird? Move your arms! = کیا آپ پرندے کی طرح اڑ سکتے ہیں؟ بازو ہلائیں!
+S: The *bee* says buzz. / The *butterfly* is pretty. / The *ant* is very small. / The *parrot* is green. / The *crow* is black. / The *sparrow* sits in the tree.
+D: Ali: What can fly? / Ayesha: A parrot can fly. / Ali: Can an ant fly? / Ayesha: No, it can't fly. It can walk. / Ali: Can a bee fly? / Ayesha: Yes! Buzz, buzz!
+Q: What does the ant want? = To fly | To eat | To sleep / Who takes the ant up? = The butterfly | The crow | Ali / Who says hello in the sky? = The parrot | The bee | The cat
+L: b: bee, butterfly, bird / p: parrot, park, pen
+@ 116
+U: پارک میں
+W: What do you do at the park? = آپ پارک میں کیا کرتے ہیں؟
+S: Let's play on the *swing*. / I go down the *slide*. / The bird is in the *tree*. / This is a red *flower*. / The *grass* is green. / Baba sits on the *bench*.
+D: Ali: Let's play on the swing! / Ayesha: Yes! My turn first, please. / Ali: OK. I push you. / Ayesha: Wow! So high! / Ali: Now it is my turn. / Ayesha: Yes, sit here, Ali.
+Q: How many swings are there? = One | Two | Ten / What is Mr. Lemon's idea? = Count to ten, then change | Go home | Buy a swing / Where do they go at the end? = On the slide | To school | To the shop
+L: s: swing, sun, sit / t: tree, tiger, two
+@ 121
+U: نہانا اور سونے کا وقت
+W: What do you do before you sleep? = آپ سونے سے پہلے کیا کرتے ہیں؟
+S: I *brush* my teeth. / I wash my hands with *soap*. / My *towel* is blue. / I take a *bath*. / My *pillow* is soft. / I *sleep* at nine.
+D: Mama: It is time for bed, Ayesha. / Ayesha: I want to play, Mama! / Mama: Brush your teeth first. / Ayesha: OK. Look, my teeth are white! / Mama: Very good. Good night! / Ayesha: Good night, Mama!
+Q: What does Mr. Lemon want to do? = Play | Eat | Read / What is in the bath? = Bubbles | A cat | A book / Where does Mr. Lemon put his head? = On the pillow | On the chair | On the soap
+L: b: bath, bed, bubbles / t: towel, teeth, two
+@ 126
+U: گیارہ سے بیس تک گنتی
+W: How many children are in your class? Let us count. = آپ کی کلاس میں کتنے بچے ہیں؟ آئیں گنتے ہیں۔
+S: I have *eleven* crayons. / There are *twelve* eggs in the box. / I see *thirteen* stars. / There are *fourteen* books. / I have *fifteen* toffees. / My sister is *sixteen*. / I count *seventeen* cars. / There are *eighteen* children. / I see *nineteen* balloons. / I have *twenty* fingers and toes.
+D: Ayesha: How many balls are there? / Ali: One, two, three... twelve! / Ayesha: How many cars? / Ali: Fifteen cars. / Ayesha: And how many crayons? / Ali: Twenty crayons! That is a lot.
+Q: Whose party is it? = Ayesha's | Ali's | Mama's / How many balloons are there first? = Twenty | Nineteen | Eleven / How many balloons are there after one pop? = Nineteen | Seventeen | Twelve
+L: t: twelve, twenty, ten / s: sixteen, seventeen, sun
+@ 131
+U: عید اور خوشی کے دن
+W: What do you do on Eid? What do you wear? = آپ عید پر کیا کرتے ہیں؟ کیا پہنتے ہیں؟
+S: Today is *Eid*. Eid Mubarak! / This *gift* is for you. / I like chocolate *cake*. / There is one *candle* on the cake. / We have a *party* today. / I wear *new clothes* on Eid.
+D: Ali: Eid Mubarak, Ayesha! / Ayesha: Eid Mubarak, Ali! / Ali: This gift is for you. / Ayesha: Thank you! What is it? / Ali: Open it and see. / Ayesha: A doll! I like it. Thank you!
+Q: Why is Mr. Lemon sad? = He has no new clothes | He is hungry | It is cold / What does Ayesha give him? = A tiny cap | A cake | A ball / What do they eat? = Sheer khurma | Pizza | Eggs
+L: g: gift, girl, goat / c: cake, candle, cat
+@ 136
+U: ہماری مدد کرنے والے لوگ
+W: Who helps you when you are sick? = جب آپ بیمار ہوتے ہیں تو کون آپ کی مدد کرتا ہے؟
+S: The *doctor* helps sick people. / The *police officer* keeps us safe. / The *farmer* grows our food. / The *driver* drives the bus. / The *cook* makes daal chawal. / The *teacher* helps us learn.
+D: Teacher: Who is this man? / Ali: He is a farmer. / Teacher: What does he do? / Ali: He grows our food. / Teacher: And who is this woman? / Ali: She is a doctor. She helps sick people.
+Q: Who helps Mr. Lemon after he falls? = The doctor | The cook | The farmer / Where is he lost? = In the market | At school | In the park / What does the cook make? = Daal chawal | A cake | Tea
+L: d: doctor, driver, door / f: farmer, food, fish
+@ 141
+U: سال کے موسم
+W: Which season is very hot? What do you eat then? = کون سا موسم بہت گرم ہوتا ہے؟ تب آپ کیا کھاتے ہیں؟
+S: I eat mangoes in *summer*. / It is cold in *winter*. / I see flowers in *spring*. / Leaves fall in *autumn*. / The *sun* is hot. / The *snow* is white and cold.
+D: Ayesha: I like winter. / Ali: Why do you like winter? / Ayesha: I like the snow. / Ali: I like summer. / Ayesha: But summer is very hot! / Ali: Yes, but I eat mangoes and swim.
+Q: What does Mr. Lemon see in spring? = Flowers | Snow | Leaves / What does he eat in summer? = Mangoes | Soup | Eggs / What does he make in winter? = A snow-lemon | A cake | A kite
+L: s: summer, sun, sit / w: winter, windy, water

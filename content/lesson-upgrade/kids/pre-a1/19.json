@@ -1,0 +1,199 @@
+{
+ "lesson_id": 19,
+ "level": "pre-a1",
+ "title": "Shapes: Phonics And Song",
+ "content": "<h3>Goal</h3>\n<p><strong>CEFR level: Pre A1 (Kids).</strong></p>\n<ul>\n<li>I can hear and say these sounds: s, t.</li>\n<li>I can sing the song with actions.</li>\n<li>I can write the letters.</li>\n</ul>\n<p class=\"epe-urdu\">آج ہم حروف کی آوازیں سنیں گے اور بولیں گے: s, t۔ پھر گانا گائیں گے۔</p>\n\n<h3>Warm Up</h3>\n<p>Listen to your teacher. Say the sound, not the name of the letter.</p>\n<p class=\"epe-urdu\">ٹیچر کو سنیں۔ حرف کا نام نہیں، اس کی آواز بولیں۔</p>\n\n<h3>New Sounds</h3>\n<table><tr><th>Letter</th><th>Words With This Sound</th></tr>\n<tr><td><strong>S s</strong></td><td>square, star, sun</td></tr>\n<tr><td><strong>T t</strong></td><td>triangle, ten, table</td></tr>\n</table>\n<p>Say the sound three times. Then say each word slowly and listen to the first sound.</p>\n<p class=\"epe-urdu\">آواز تین بار بولیں۔ پھر ہر لفظ آہستہ بولیں اور پہلی آواز سنیں۔</p>\n\n<h3>Practice</h3>\n<p>Tap the right word.</p>\n<p class=\"epe-urdu\">صحیح لفظ پر ٹیپ کریں۔</p>\n<ol>\n<li>Which word starts with <strong>s</strong>? [[*square / triangle]]</li>\n<li>Which word starts with <strong>s</strong>? [[*star / ten]]</li>\n<li>Which word starts with <strong>s</strong>? [[*sun / table]]</li>\n<li>Which word starts with <strong>t</strong>? [[*triangle / star]]</li>\n<li>Which word starts with <strong>t</strong>? [[*ten / sun]]</li>\n</ol>\n<p>Look at the word. Write its first sound: s or t.</p>\n<p class=\"epe-urdu\">لفظ دیکھیں اور اس کی پہلی آواز لکھیں۔</p>\n<ol>\n<li>square: [[s]]quare</li>\n<li>star: [[s]]tar</li>\n<li>sun: [[s]]un</li>\n<li>triangle: [[t]]riangle</li>\n<li>ten: [[t]]en</li>\n<li>table: [[t]]able</li>\n</ol>\n\n<h3>Listen And Sing: Shapes Around Me</h3>\n<p>Tap Listen. Clap your hands and say it with your teacher.</p>\n<p class=\"epe-urdu\">Listen دبائیں۔ تالی بجائیں اور ٹیچر کے ساتھ بولیں۔</p>\n<p>The circle goes round and round<br>\nThe square has four sides<br>\nThe triangle points up high<br>\nThe star shines bright!</p>\n\n<h3>Song Actions</h3>\n<p>Sing again and do the actions.</p>\n<p class=\"epe-urdu\">دوبارہ گائیں اور ساتھ اشارے کریں۔</p>\n<table><tr><th>Line</th><th>Action</th></tr>\n<tr><td>The circle goes round and round</td><td>Draw a circle in the air</td></tr>\n<tr><td>The square has four sides</td><td>Count on fingers</td></tr>\n<tr><td>The triangle points up high</td><td>Hands make a point</td></tr>\n<tr><td>The star shines bright!</td><td>Open and close hands</td></tr>\n</table>\n\n<h3>Trace And Write</h3>\n<p>Open the Games tab and trace the words with your finger. Then copy this sentence in your notebook and here.</p>\n<p class=\"epe-urdu\">گیمز والے حصے میں انگلی سے الفاظ لکھیں۔ پھر یہ جملہ کاپی میں اور یہاں لکھیں۔</p>\n<p><strong>The window is a square.</strong></p>\n<p>[[write: The window is a square.]]</p>\n\n<h3>Speak And Record</h3>\n<p>Say it with your own words. Then open the Games tab, tap the microphone and record it for your teacher.</p>\n<p class=\"epe-urdu\">یہ جملہ اپنے الفاظ کے ساتھ بولیں۔ پھر گیمز میں مائیک دبا کر ریکارڈ کریں تاکہ ٹیچر سن سکیں۔</p>\n<p><strong>It is a ___.</strong></p>\n\n<h3>Parent Corner</h3>\n<p class=\"epe-urdu\">والدین کے لیے: آج بچے نے ان حروف کی آوازیں سیکھیں: s, t۔ گھر میں 5 منٹ: گھر میں ایسی 3 چیزیں ڈھونڈیں جن کا انگریزی نام ان آوازوں سے شروع ہو۔ پھر بچے کے ساتھ گانا گائیں۔</p>\n\n<h3>Homework</h3>\n<p>Sing the song with actions for your family. Write each letter five times. Then play all the games for this lesson.</p>\n<p class=\"epe-urdu\">گھر والوں کو اشاروں کے ساتھ گانا سنائیں۔ ہر حرف پانچ بار لکھیں۔ پھر اس سبق کی تمام گیمز کھیلیں۔</p>\n\n<h3>Answers</h3>\n<ul>\n<li><strong>Practice:</strong> 1. square; 2. star; 3. sun; 4. triangle; 5. ten; 6. s; 7. s; 8. s; 9. t; 10. t; 11. t</li>\n</ul>\n",
+ "add_games": [
+  {
+   "game_type": "trace",
+   "title": "Trace It",
+   "instructions": "Trace with your finger.",
+   "letters": [
+    "s",
+    "S",
+    "t",
+    "T"
+   ]
+  },
+  {
+   "game_type": "memory_match",
+   "title": "Memory Match",
+   "instructions": "Turn over two cards. Find the picture and the word that match.",
+   "pairs": [
+    {
+     "word": "circle",
+     "image_key": "circle",
+     "urdu": "دائرہ"
+    },
+    {
+     "word": "square",
+     "image_key": "square",
+     "urdu": "چوکور"
+    },
+    {
+     "word": "triangle",
+     "image_key": "triangle",
+     "urdu": "تکون"
+    },
+    {
+     "word": "star",
+     "image_key": "star",
+     "urdu": "ستارہ"
+    },
+    {
+     "word": "heart",
+     "image_key": "heart",
+     "urdu": "دل"
+    },
+    {
+     "word": "big",
+     "image_key": "big",
+     "urdu": "بڑا"
+    }
+   ]
+  },
+  {
+   "game_type": "listen_and_tap",
+   "title": "Listen and tap",
+   "instructions": "Listen to the word and tap the right picture.",
+   "questions": [
+    {
+     "audio_text": "circle",
+     "answer": "circle",
+     "options": [
+      "big",
+      "square",
+      "small",
+      "circle"
+     ],
+     "option_image_keys": [
+      "big",
+      "square",
+      "small",
+      "circle"
+     ]
+    },
+    {
+     "audio_text": "square",
+     "answer": "square",
+     "options": [
+      "triangle",
+      "small",
+      "circle",
+      "square"
+     ],
+     "option_image_keys": [
+      "triangle",
+      "small",
+      "circle",
+      "square"
+     ]
+    },
+    {
+     "audio_text": "triangle",
+     "answer": "triangle",
+     "options": [
+      "triangle",
+      "big",
+      "circle",
+      "star"
+     ],
+     "option_image_keys": [
+      "triangle",
+      "big",
+      "circle",
+      "star"
+     ]
+    },
+    {
+     "audio_text": "star",
+     "answer": "star",
+     "options": [
+      "star",
+      "heart",
+      "big",
+      "circle"
+     ],
+     "option_image_keys": [
+      "star",
+      "heart",
+      "big",
+      "circle"
+     ]
+    },
+    {
+     "audio_text": "heart",
+     "answer": "heart",
+     "options": [
+      "big",
+      "heart",
+      "square",
+      "small"
+     ],
+     "option_image_keys": [
+      "big",
+      "heart",
+      "square",
+      "small"
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "sentence_builder",
+   "title": "Build The Sentence",
+   "instructions": "Listen, then put the words in the right order.",
+   "sentences": [
+    {
+     "audio_text": "The ball is a circle.",
+     "answer_words": [
+      "The",
+      "ball",
+      "is",
+      "a",
+      "circle."
+     ]
+    },
+    {
+     "audio_text": "The window is a square.",
+     "answer_words": [
+      "The",
+      "window",
+      "is",
+      "a",
+      "square."
+     ]
+    },
+    {
+     "audio_text": "The roof is a triangle.",
+     "answer_words": [
+      "The",
+      "roof",
+      "is",
+      "a",
+      "triangle."
+     ]
+    },
+    {
+     "audio_text": "I see a star at night.",
+     "answer_words": [
+      "I",
+      "see",
+      "a",
+      "star",
+      "at",
+      "night."
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "speak_and_record",
+   "title": "Say It",
+   "instructions": "Tap the microphone and speak. Your teacher will listen.",
+   "prompts": [
+    "It is a ___."
+   ]
+  }
+ ]
+}

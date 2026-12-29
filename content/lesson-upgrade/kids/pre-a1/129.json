@@ -1,0 +1,197 @@
+{
+ "lesson_id": 129,
+ "level": "pre-a1",
+ "title": "Numbers 11 To 20: Phonics And Song",
+ "content": "<h3>Goal</h3>\n<p><strong>CEFR level: Pre A1 (Kids).</strong></p>\n<ul>\n<li>I can hear and say these sounds: t, s.</li>\n<li>I can sing the song with actions.</li>\n<li>I can write the letters.</li>\n</ul>\n<p class=\"epe-urdu\">آج ہم حروف کی آوازیں سنیں گے اور بولیں گے: t, s۔ پھر گانا گائیں گے۔</p>\n\n<h3>Warm Up</h3>\n<p>Listen to your teacher. Say the sound, not the name of the letter.</p>\n<p class=\"epe-urdu\">ٹیچر کو سنیں۔ حرف کا نام نہیں، اس کی آواز بولیں۔</p>\n\n<h3>New Sounds</h3>\n<table><tr><th>Letter</th><th>Words With This Sound</th></tr>\n<tr><td><strong>T t</strong></td><td>twelve, twenty, ten</td></tr>\n<tr><td><strong>S s</strong></td><td>sixteen, seventeen, sun</td></tr>\n</table>\n<p>Say the sound three times. Then say each word slowly and listen to the first sound.</p>\n<p class=\"epe-urdu\">آواز تین بار بولیں۔ پھر ہر لفظ آہستہ بولیں اور پہلی آواز سنیں۔</p>\n\n<h3>Practice</h3>\n<p>Tap the right word.</p>\n<p class=\"epe-urdu\">صحیح لفظ پر ٹیپ کریں۔</p>\n<ol>\n<li>Which word starts with <strong>t</strong>? [[*twelve / sixteen]]</li>\n<li>Which word starts with <strong>t</strong>? [[*twenty / seventeen]]</li>\n<li>Which word starts with <strong>t</strong>? [[*ten / sun]]</li>\n<li>Which word starts with <strong>s</strong>? [[*sixteen / twenty]]</li>\n<li>Which word starts with <strong>s</strong>? [[*seventeen / ten]]</li>\n</ol>\n<p>Look at the word. Write its first sound: t or s.</p>\n<p class=\"epe-urdu\">لفظ دیکھیں اور اس کی پہلی آواز لکھیں۔</p>\n<ol>\n<li>twelve: [[t]]welve</li>\n<li>twenty: [[t]]wenty</li>\n<li>ten: [[t]]en</li>\n<li>sixteen: [[s]]ixteen</li>\n<li>seventeen: [[s]]eventeen</li>\n<li>sun: [[s]]un</li>\n</ol>\n\n<h3>Listen And Sing: Count To Twenty</h3>\n<p>Tap Listen. Clap your hands and say it with your teacher.</p>\n<p class=\"epe-urdu\">Listen دبائیں۔ تالی بجائیں اور ٹیچر کے ساتھ بولیں۔</p>\n<p>Ten fingers, ten toes<br>\nCount them all, here it goes!<br>\nEleven, twelve, thirteen, fourteen<br>\nFifteen, sixteen, seventeen, eighteen<br>\nNineteen, twenty, hooray!</p>\n\n<h3>Song Actions</h3>\n<p>Sing again and do the actions.</p>\n<p class=\"epe-urdu\">دوبارہ گائیں اور ساتھ اشارے کریں۔</p>\n<table><tr><th>Line</th><th>Action</th></tr>\n<tr><td>Ten fingers, ten toes</td><td>Wiggle</td></tr>\n<tr><td>Count them all, here it goes!</td><td>Point</td></tr>\n<tr><td>Eleven, twelve, thirteen, fourteen</td><td>Touch toes one by one</td></tr>\n<tr><td>Nineteen, twenty, hooray!</td><td>Jump</td></tr>\n</table>\n\n<h3>Trace And Write</h3>\n<p>Open the Games tab and trace the words with your finger. Then copy this sentence in your notebook and here.</p>\n<p class=\"epe-urdu\">گیمز والے حصے میں انگلی سے الفاظ لکھیں۔ پھر یہ جملہ کاپی میں اور یہاں لکھیں۔</p>\n<p><strong>There are twelve eggs in the box.</strong></p>\n<p>[[write: There are twelve eggs in the box.]]</p>\n\n<h3>Speak And Record</h3>\n<p>Say it with your own words. Then open the Games tab, tap the microphone and record it for your teacher.</p>\n<p class=\"epe-urdu\">یہ جملہ اپنے الفاظ کے ساتھ بولیں۔ پھر گیمز میں مائیک دبا کر ریکارڈ کریں تاکہ ٹیچر سن سکیں۔</p>\n<p><strong>How many? ___.</strong></p>\n\n<h3>Parent Corner</h3>\n<p class=\"epe-urdu\">والدین کے لیے: آج بچے نے ان حروف کی آوازیں سیکھیں: t, s۔ گھر میں 5 منٹ: گھر میں ایسی 3 چیزیں ڈھونڈیں جن کا انگریزی نام ان آوازوں سے شروع ہو۔ پھر بچے کے ساتھ گانا گائیں۔</p>\n\n<h3>Homework</h3>\n<p>Sing the song with actions for your family. Write each letter five times. Then play all the games for this lesson.</p>\n<p class=\"epe-urdu\">گھر والوں کو اشاروں کے ساتھ گانا سنائیں۔ ہر حرف پانچ بار لکھیں۔ پھر اس سبق کی تمام گیمز کھیلیں۔</p>\n\n<h3>Answers</h3>\n<ul>\n<li><strong>Practice:</strong> 1. twelve; 2. twenty; 3. ten; 4. sixteen; 5. seventeen; 6. t; 7. t; 8. t; 9. s; 10. s; 11. s</li>\n</ul>\n",
+ "add_games": [
+  {
+   "game_type": "trace",
+   "title": "Trace It",
+   "instructions": "Trace with your finger.",
+   "letters": [
+    "t",
+    "T",
+    "s",
+    "S"
+   ]
+  },
+  {
+   "game_type": "memory_match",
+   "title": "Memory Match",
+   "instructions": "Turn over two cards. Find the picture and the word that match.",
+   "pairs": [
+    {
+     "word": "eleven",
+     "image_key": "eleven",
+     "urdu": "گیارہ"
+    },
+    {
+     "word": "twelve",
+     "image_key": "twelve",
+     "urdu": "بارہ"
+    },
+    {
+     "word": "thirteen",
+     "image_key": "thirteen",
+     "urdu": "تیرہ"
+    },
+    {
+     "word": "fourteen",
+     "image_key": "fourteen",
+     "urdu": "چودہ"
+    },
+    {
+     "word": "fifteen",
+     "image_key": "fifteen",
+     "urdu": "پندرہ"
+    },
+    {
+     "word": "sixteen",
+     "image_key": "sixteen",
+     "urdu": "سولہ"
+    }
+   ]
+  },
+  {
+   "game_type": "listen_and_tap",
+   "title": "Listen and tap",
+   "instructions": "Listen to the word and tap the right picture.",
+   "questions": [
+    {
+     "audio_text": "eleven",
+     "answer": "eleven",
+     "options": [
+      "seventeen",
+      "sixteen",
+      "eleven",
+      "nineteen"
+     ],
+     "option_image_keys": [
+      "seventeen",
+      "sixteen",
+      "eleven",
+      "nineteen"
+     ]
+    },
+    {
+     "audio_text": "twelve",
+     "answer": "twelve",
+     "options": [
+      "nineteen",
+      "twelve",
+      "fourteen",
+      "fifteen"
+     ],
+     "option_image_keys": [
+      "nineteen",
+      "twelve",
+      "fourteen",
+      "fifteen"
+     ]
+    },
+    {
+     "audio_text": "thirteen",
+     "answer": "thirteen",
+     "options": [
+      "nineteen",
+      "seventeen",
+      "fourteen",
+      "thirteen"
+     ],
+     "option_image_keys": [
+      "nineteen",
+      "seventeen",
+      "fourteen",
+      "thirteen"
+     ]
+    },
+    {
+     "audio_text": "fourteen",
+     "answer": "fourteen",
+     "options": [
+      "eleven",
+      "seventeen",
+      "fourteen",
+      "thirteen"
+     ],
+     "option_image_keys": [
+      "eleven",
+      "seventeen",
+      "fourteen",
+      "thirteen"
+     ]
+    },
+    {
+     "audio_text": "fifteen",
+     "answer": "fifteen",
+     "options": [
+      "eighteen",
+      "fifteen",
+      "twenty",
+      "seventeen"
+     ],
+     "option_image_keys": [
+      "eighteen",
+      "fifteen",
+      "twenty",
+      "seventeen"
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "sentence_builder",
+   "title": "Build The Sentence",
+   "instructions": "Listen, then put the words in the right order.",
+   "sentences": [
+    {
+     "audio_text": "I have eleven crayons.",
+     "answer_words": [
+      "I",
+      "have",
+      "eleven",
+      "crayons."
+     ]
+    },
+    {
+     "audio_text": "There are twelve eggs in the box.",
+     "answer_words": [
+      "There",
+      "are",
+      "twelve",
+      "eggs",
+      "in",
+      "the",
+      "box."
+     ]
+    },
+    {
+     "audio_text": "I see thirteen stars.",
+     "answer_words": [
+      "I",
+      "see",
+      "thirteen",
+      "stars."
+     ]
+    },
+    {
+     "audio_text": "There are fourteen books.",
+     "answer_words": [
+      "There",
+      "are",
+      "fourteen",
+      "books."
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "speak_and_record",
+   "title": "Say It",
+   "instructions": "Tap the microphone and speak. Your teacher will listen.",
+   "prompts": [
+    "How many? ___."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "lesson_id": 346,
+ "level": "a2",
+ "title": "A2 Graduation Project: Big Word Review",
+ "content": "<h3>Goal</h3>\n<p><strong>CEFR level: A2 (Kids).</strong></p>\n<ul>\n<li>I know the words of 10 units.</li>\n<li>I can put words into groups.</li>\n<li>I can say a sentence with every word.</li>\n</ul>\n<p class=\"epe-urdu\">آج ہم پچھلے اسباق کے الفاظ دہرائیں گے اور ہر لفظ سے ایک جملہ بولیں گے۔</p>\n\n<h3>Warm Up</h3>\n<p>Think of three English words you like. Say them to your class. Who has a new word?</p>\n<p class=\"epe-urdu\">اپنی پسند کے تین انگریزی الفاظ سوچیں اور کلاس کو بتائیں۔ کس کے پاس نیا لفظ ہے؟</p>\n\n<h3>Words From Many Units</h3>\n<p>Read each row. Can you say one more word for each topic?</p>\n<p class=\"epe-urdu\">ہر لائن پڑھیں۔ کیا آپ ہر موضوع کا ایک اور لفظ بتا سکتے ہیں؟</p>\n<table><tr><th>Topic</th><th>Words</th></tr>\n<tr><td>Introducing Myself Confidently</td><td>introduce, enjoy, interested in, good at</td></tr>\n<tr><td>Yesterday And Last Week</td><td>went, ate, saw, played</td></tr>\n<tr><td>Telling A Story</td><td>first, then, after that, suddenly</td></tr>\n<tr><td>Comparing Things</td><td>bigger, faster, better, more interesting</td></tr>\n<tr><td>Future Plans</td><td>going to, will, plan, weekend</td></tr>\n<tr><td>Technology And Games</td><td>tablet, app, online, video game</td></tr>\n<tr><td>Our Environment</td><td>recycle, plastic, pollution, plant trees</td></tr>\n<tr><td>Food And Recipes</td><td>cut, mix, boil, fry</td></tr>\n<tr><td>Giving Directions</td><td>go straight, turn left, turn right, opposite</td></tr>\n<tr><td>Health And Body</td><td>headache, fever, cough, stomach ache</td></tr>\n</table>\n\n<h3>Practice</h3>\n<p>Which word belongs to the topic?</p>\n<p class=\"epe-urdu\">کون سا لفظ اس موضوع کا ہے؟ اس پر ٹیپ کریں۔</p>\n<ol>\n<li>Topic: <strong>Introducing Myself Confidently</strong><br>[[*introduce / recycle / app]]</li>\n<li>Topic: <strong>Yesterday And Last Week</strong><br>[[*saw / recipe / medicine]]</li>\n<li>Topic: <strong>Telling A Story</strong><br>[[*after that / corner / screen time]]</li>\n<li>Topic: <strong>Comparing Things</strong><br>[[*the highest / first / turn right]]</li>\n<li>Topic: <strong>Future Plans</strong><br>[[*next year / goal / turn right]]</li>\n<li>Topic: <strong>Technology And Games</strong><br>[[*screen time / mix / next year]]</li>\n</ol>\n<p>Write the missing word.</p>\n<p class=\"epe-urdu\">خالی جگہ میں صحیح لفظ لکھیں۔</p>\n<ol>\n<li>My [[goal]] is to become a doctor. (مقصد)</li>\n<li>Yesterday we [[ate]] fish and chips. (کھایا)</li>\n<li>[[Finally]], the crow drank the water. (آخرکار)</li>\n<li>My mother is [[the best]] cook in the world. (سب سے اچھا)</li>\n<li>I am [[going to]] visit my grandparents. (جا رہا ہوں / ارادہ ہے)</li>\n</ol>\n\n<h3>Speaking Task: Mystery Bag</h3>\n<p>Your teacher says a topic. Say one word and one sentence. Then you choose a topic for a friend.</p>\n<p class=\"epe-urdu\">ٹیچر ایک موضوع بتائیں گے۔ آپ ایک لفظ اور ایک جملہ بولیں۔ پھر آپ دوست کے لیے موضوع چنیں۔</p>\n<ul>\n<li>My goal is to become a doctor.</li>\n<li>Yesterday we ate fish and chips.</li>\n<li>Finally, the crow drank the water.</li>\n<li>My mother is the best cook in the world.</li>\n</ul>\n\n<h3>Speak And Record</h3>\n<p>Open the Games tab, tap the microphone and record for your teacher.</p>\n<p class=\"epe-urdu\">گیمز میں مائیک دبا کر ریکارڈ کریں تاکہ ٹیچر سن سکیں۔</p>\n\n<h3>Parent Corner</h3>\n<p class=\"epe-urdu\">والدین کے لیے: آج بچے نے پچھلے الفاظ دہرائے۔ گھر میں 5 منٹ: آپ ایک موضوع بتائیں، بچہ اس کے تین انگریزی الفاظ بولے۔</p>\n\n<h3>Homework</h3>\n<p>Choose one topic. Write five words and draw them. Then play all the games for this lesson.</p>\n<p class=\"epe-urdu\">ایک موضوع چنیں۔ پانچ الفاظ لکھیں اور تصویریں بنائیں۔ پھر اس سبق کی تمام گیمز کھیلیں۔</p>\n\n<h3>Answers</h3>\n<ul>\n<li><strong>Practice:</strong> 1. introduce; 2. saw; 3. after that; 4. the highest; 5. next year; 6. screen time; 7. goal; 8. ate; 9. Finally; 10. the best; 11. going to</li>\n</ul>\n",
+ "add_games": [
+  {
+   "game_type": "sentence_builder",
+   "title": "Build The Sentence",
+   "instructions": "Listen, then put the words in the right order.",
+   "sentences": [
+    {
+     "audio_text": "My goal is to become a doctor.",
+     "answer_words": [
+      "My",
+      "goal",
+      "is",
+      "to",
+      "become",
+      "a",
+      "doctor."
+     ]
+    },
+    {
+     "audio_text": "Yesterday we ate fish and chips.",
+     "answer_words": [
+      "Yesterday",
+      "we",
+      "ate",
+      "fish",
+      "and",
+      "chips."
+     ]
+    },
+    {
+     "audio_text": "Finally, the crow drank the water.",
+     "answer_words": [
+      "Finally,",
+      "the",
+      "crow",
+      "drank",
+      "the",
+      "water."
+     ]
+    },
+    {
+     "audio_text": "My mother is the best cook in the world.",
+     "answer_words": [
+      "My",
+      "mother",
+      "is",
+      "the",
+      "best",
+      "cook",
+      "in",
+      "the",
+      "world."
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "trace",
+   "title": "Trace It",
+   "instructions": "Trace with your finger.",
+   "letters": [
+    "goal",
+    "ate",
+    "finally",
+    "recipe"
+   ]
+  },
+  {
+   "game_type": "speak_and_record",
+   "title": "Say It",
+   "instructions": "Tap the microphone and speak. Your teacher will listen.",
+   "prompts": [
+    "My goal is to become a doctor. Yesterday we ate fish and chips."
+   ]
+  }
+ ]
+}

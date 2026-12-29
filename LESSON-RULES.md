@@ -111,3 +111,12 @@ Games tab (pack games, 6 or 7): flashcards, listen_and_tap, memory_match, senten
 
 ### Batches (from 25 Dec 2026)
 Write each lesson as a text file `content/lesson-upgrade/<level>/<id>.txt` and build with `python3 -I content/lesson-upgrade/build_md.py content/lesson-upgrade/<level> <folder with the live lessons as id.json>`. The builder stops if an old section is not kept (or not listed under `@replaced`, for old exercises that were made interactive), if a needed section is missing, or if a heading has "answer" or "key" in it (live LMS below 1.19.1 hides such sections from students). Read live lessons one at a time, not many at once.
+
+Kids and Phonics are built from short specs plus what the live lesson already has (words, story, song, plan):
+- `build_kids.py <level> <live folder> <out>`: spec `kids/<level>.txt`, 5 lessons per unit. `build_kids_review.py <live folder> <out>`: the 15 review and graduation lessons. `build_phonics.py <live folder> <out>`: spec `kids/phonics.txt`.
+- Pictures only where the picture is clear (lists STORYPIC and CLEAR); for sound questions the wrong word must not hold the same sound (list SAME).
+- `tools/push-lessons-bulk.py <folder> all` puts them live, 3 at a time. It stops for a lesson with another title or with content already, and keeps the old versions in `audits/backups/bulk-*.jsonl`.
+
+Adults and Business (Spoken, Business, B1) are built from compact text files:
+- `cd content/lesson-upgrade; python3 -I build_adult.py business/part08.txt <folder with the live lessons as id.json> business` (or `spoken/part01.txt ... spoken`). Many lessons per file, each starts with `@id`. The parts in `spoken/` and `business/` are the examples for the syntax. The builder stops if an old section is not used, a required section or game is missing, or a heading would be hidden from students (a heading must not contain "answer" or the word "key").
+- `bash tools/push-adult-lessons.sh <spoken|business> <log file>` from the repo root puts all built lessons live that are not in the log yet; old versions go to `audits/backups/`.

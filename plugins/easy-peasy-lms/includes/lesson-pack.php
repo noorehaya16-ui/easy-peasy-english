@@ -115,6 +115,10 @@ function epe_import_pack( $raw ) {
 		if ( $old ) {
 			// Only the course material (words, games, teacher plan, speaking pattern, unit) comes from the pack.
 			// Title, description, order, picture, teacher's content, file and video stay as they are on the site.
+			// Games added on the site after the import stay, behind the course games.
+			$types = array_column( $games, 'game_type' );
+			$extra = array_filter( (array) json_decode( (string) $old['games'], true ), function ( $g ) use ( $types ) { return is_array( $g ) && ! empty( $g['game_type'] ) && ! in_array( $g['game_type'], $types, true ); } );
+			if ( $extra ) $row['games'] = wp_json_encode( array_merge( $games, array_values( $extra ) ) );
 			$set = array();
 			foreach ( array( 'topic', 'pattern', 'words', 'games', 'plan' ) as $col ) {
 				if ( (string) $old[ $col ] !== (string) $row[ $col ] ) $set[ $col ] = $row[ $col ];

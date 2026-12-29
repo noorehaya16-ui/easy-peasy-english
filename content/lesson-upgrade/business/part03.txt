@@ -1,0 +1,1437 @@
+@id 541
+@can
+I can open a meeting and thank people for coming.
+I can stop two people who talk at the same time.
+I can move on to the next point.
+I can sum up and close a meeting.
+
+# Lead In
+Your manager says, "I'm travelling on Monday. Could you lead the meeting?"
+1. How do you feel?
+2. What do you prepare on Sunday evening?
+3. What can go wrong?
+
+# Reading: Asif's First Meeting = 📖 Story: Asif's First Meeting
+Choose the right answer.
+1. How many points were on the agenda? [[*Four / Two / Ten]]
+2. Who gave the sales figures? [[*Mariam / Farhan / Naveed]]
+3. When did the meeting finish? [[*Five minutes early / On time / Late]]
+4. Who will update the price list? [[*Naveed / Mariam / Asif]]
+
+# Vocabulary And Collocations = 📚 Word table
+Useful collocations: **lead** a meeting, **prepare** an agenda, **take** notes, **share** an idea, **move on** to the next point.
+
+# Comprehension Questions = ❓ Comprehension questions
+# Useful Phrases = 💡 Language focus: phrases for leading a meeting
+
+# Pronunciation: The Voice Of A Leader
+Start a little lower and slower than usual: "Let's get STARted. | THANK you all for COMing." Then wait one second before the first point.
+1. "Let's get started" sounds strong when your voice goes [[*down / up]] at the end.
+
+# Listening: The Second Meeting
+> Asif: Good morning, everyone. Let's get started. We have three points today.
+> Farhan: Before we begin, the customer from last week sent us a cake!
+> Asif: Great news! Let's enjoy it at the end. Mariam, could you tell us what happened?
+> Mariam: I called him on Monday. He only wanted a new bill, and I sent it the same day.
+> Asif: Well done. Shall we move on to the price list?
+> Naveed: It's ready. I'll email it to everybody by noon.
+> Asif: Perfect. To sum up: the customer is happy, and the new prices come today. Any questions?
+> Farhan: Yes. Who has a knife for the cake?
+
+1. How many points are on the agenda? [[*Three / Four / One]]
+2. What did the customer send? [[*A cake / A bill / A complaint]]
+3. What did the customer want? [[*A new bill / A lower price / A visit]]
+4. When will the price list arrive? [[*By noon / On Monday / Tomorrow]]
+
+# Grammar In Context: Let's And Shall We
+**Let's** + verb and **Shall we** + verb guide a group: Let's **start**. Shall we **move** on?
+1. Let's [[*get / to get / getting]] started.
+2. Shall we [[*move / moving / to move]] on to the next point?
+3. [[*Let's / Let / Let we]] hear from Farhan first.
+4. [[Shall]] we begin?
+
+# Practice
+## Exercise 1: Opening, controlling or closing?
+1. "Thank you all for coming." [[*opening / controlling / closing]]
+2. "One person at a time, please." [[*controlling / opening / closing]]
+3. "To sum up, ..." [[*closing / opening / controlling]]
+## Exercise 2: Complete the leader's words
+1. Sorry to [[interrupt]], but we only have ten minutes.
+2. Farhan, please go [[ahead]].
+3. Does anyone have any [[questions]]?
+## Exercise 3: What do you say?
+1. The team talks about lunch, not about the sales. [[write: That sounds delicious, but shall we come back to the sales figures?]]
+
+# Speaking Task: Retell The Story = 🎤 Retell the story
+
+# Case Study: The Quiet And The Loud
+You lead a meeting with six people. Omar speaks for ten minutes without a stop. Nida raises her hand two times and then gives up. There are twenty minutes left and three points.
+1. How do you stop Omar politely?
+2. How do you bring Nida back?
+3. What do you do with the three points?
+[[write: I say, "Thank you, Omar. That's very useful. Let's hear some other ideas too." Then I turn to Nida: "Nida, you wanted to say something. Please go ahead." I choose the two most important points for today and move the third one to next Monday.]]
+
+# Writing: An Agenda By Email
+Write a short email with an agenda for a team meeting. Give the day, the time, the length and three points. Write 50 to 70 words.
+[[write: Dear all, Our weekly meeting is on Monday at ten o'clock in Room 2. It will take 45 minutes. These are our points: 1. Sales figures for March (Mariam). 2. The complaint from Hotel Shalimar (Farhan). 3. Any other business. Mariam, could you please bring the figures? If you would like to add a point, write to me by Friday. See you on Monday! Asif]]
+**Check your writing:** day, time, room / three points / names.
+
+# Professional Tip
+Write the closing sentence before the meeting: "To sum up, X will ..., Y will ..., and we meet again on ..." Then you only have to fill the gaps.
+
+=roleplay
+It is ten o'clock, and everybody is talking.
+* Good morning, everyone. Let's get started. = Friendly and clear.
+- Silence! = You are not a police officer.
+- Maybe we could possibly start, or not? = It sounds unsure.
+
+Two people talk at the same time.
+* One person at a time, please. Farhan, go ahead. = Fair, and it gives an order.
+- Stop it, both! = Too hard.
+- (You wait.) = It will take ten minutes.
+
+The talk leaves the agenda.
+* Shall we move on? We can talk about this after the meeting. = Polite, and nothing is lost.
+- That's not important. = It is important for somebody.
+- Let's go on to talk about it. = Then the agenda is lost.
+
+The meeting ends.
+* To sum up, Mariam will call the customer today. Any questions? = Who does what, and space for questions.
+- OK, bye. = Who does what?
+- That was long. = Not a good last sentence.
+
+=order
+Put the meeting in order.
+Let's get started. Thank you all for coming.
+Today we have four points on the agenda.
+Mariam, could you give us the sales figures?
+Shall we move on to the next point?
+To sum up, Mariam will call the customer.
+Does anyone have any questions?
+
+Make the question.
+Shall we
+move on
+to
+the next
+point?
+
+Make the sentence.
+Sorry to
+interrupt,
+but
+let's hear
+one person
+at a time.
+
+=mistake
+Let's *to start* the meeting. = start | "Let's" + simple verb.
+Shall we *moving* on? = move | "Shall we" + simple verb.
+Does anyone *has* any questions? = have | After "does" use "have".
+Today we have four points *in* the agenda. = on | "On the agenda".
+*For* sum up, we agree on the price. = To | "To sum up".
+Thank you all for *come*. = coming | "Thank you for" + -ing.
+
+=race
+auto
+
+=sort
+groups: Opening | Controlling | Closing
+Opening: Let's get started.
+Opening: Thank you all for coming.
+Opening: Shall we begin?
+Controlling: One person at a time, please.
+Controlling: Shall we move on?
+Controlling: Farhan, please go ahead.
+Closing: To sum up, ...
+Closing: Does anyone have any questions?
+Closing: See you next Monday.
+
+=gaps Fill The Meeting
+Good morning. Let's get [[started]]. Today we have four points on the [[agenda]].
+Mariam, could you give us the sales [[figures]]? Thank you. Shall we [[move]] on to the next point?
+To [[sum]] up, Naveed will update the price list. Does anyone have any [[questions]]?
+extra: starting, jump, menu
+
+@id 550
+@can
+I can explain a delivery problem to my team.
+I can compare options by cost and time.
+I can tell a customer about a delay politely.
+I can suggest how to avoid the problem next time.
+
+# Lead In
+You run a small bakery. Tomorrow you need 300 cakes, and the flour has not arrived.
+1. What do you do in the next hour?
+2. Who do you call first?
+3. Do you tell the customer?
+
+# The Situation =
+# Discussion Questions =
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| deliver | bring goods to a customer | deliver on time
+| production | making goods in a factory | stop production
+| affect | change something, often in a bad way | affect the whole team
+| extra cost | money that you did not plan to pay | an extra cost of 15 percent
+| backup | a second plan or person if the first one fails | a backup supplier
+| reputation | what people think about a company | a good reputation
+| quantity | how much or how many | a small quantity
+| guarantee | promise that something is certain | guarantee a delivery date
+
+# Useful Phrases = 🔑 Expressions for opinions and suggestions
+
+# Listening: Three Phone Calls
+> Sana: Good morning, this is Sana from Crescent Sports. Our boxes were due on Monday, and today is Thursday.
+> Zafar Packaging: I'm very sorry. The machine is still broken. Maybe on Saturday.
+> Sana: Can you guarantee Saturday?
+> Zafar Packaging: To be honest, no.
+> Sana: Thank you for being honest. I'll call you back in an hour.
+> Noor Packaging: Noor Packaging, good morning.
+> Sana: Hello. I need 2,000 boxes by Saturday morning. Is that possible?
+> Noor Packaging: Yes, but the price is 15 percent higher.
+> Sana: That's fine for this order. Could you confirm it by email now, please?
+
+1. When were the boxes due? [[*On Monday / On Thursday / On Saturday]]
+2. Can Zafar Packaging guarantee Saturday? [[*No / Yes]]
+3. How many boxes does Sana order from Noor? [[*2,000 / 5,000 / 15]]
+4. What does she ask for at the end? [[*An email confirmation / A discount / A new machine]]
+
+# Reading: The Ice Men Of Hyderabad
+Mr. Yousuf has sold ice in Hyderabad for forty years. In June a hospital, two hotels and half of the fish market wait for his truck every morning at five.
+One morning the truck did not start. Mr. Yousuf did not shout. He took an old notebook from his pocket and made one call. Twenty minutes later his biggest competitor, Mr. Latif, drove into the yard with a truck full of ice.
+People were surprised. "Is he not your enemy?" they asked. "In February, maybe," said Mr. Yousuf. "In June we both need a friend."
+Eleven years ago the two men made an agreement over a cup of tea. If one of them has a problem, the other one delivers, at the normal price. It has happened nine times: five times for Yousuf and four times for Latif. The hospital has never waited for ice.
+"A house with one key is dangerous," he tells his grandson. "One day you will lose it. Give the second key to someone you trust, before you need it."
+1. What went wrong? [[*The truck didn't start / The ice melted / The hospital closed]]
+2. Who helped? [[*His competitor / His grandson / A hotel]]
+3. How often has the agreement been used? [[*Nine times / Four times / Never]]
+4. What is the "second key"? [[*A backup plan / A key for the truck / A new house]]
+
+# Grammar In Context: Was Supposed To
+For a plan that did not happen: **was / were supposed to** + verb: The boxes **were supposed to arrive** on Monday.
+1. The boxes [[*were supposed to / was suppose to / are supposing to]] arrive on Monday.
+2. The driver was supposed to [[*call / called / calling]] us.
+3. We were [[supposed]] to finish today.
+4. The delivery [[*was / were / did]] supposed to be here at nine.
+
+# Practice
+## Exercise 1: Which option is it?
+1. "Low cost, but no sure date." [[*wait for Zafar / order from Noor]]
+2. "Two days, but 15 percent more." [[*order from Noor / wait for Zafar]]
+## Exercise 2: Choose the word
+1. The delay will [[*affect / effect / infect]] the whole factory.
+2. We need a [[*backup / backpack / background]] supplier.
+3. Can you [[*guarantee / guess / guard]] the date?
+## Exercise 3: Tell the customer
+1. The customer in Dubai is waiting. Write two or three sentences. [[write: Dear Mr. Hadi, there is a small delay with our boxes. We have already found a second supplier, and your order will leave Sialkot on Sunday. I will send you the tracking number on the same day.]]
+
+# Case Study: Wait Or Change = 🎯 Decision task
+# Present Your Solution =
+
+# Writing: An Email To The Late Supplier
+Write to Zafar Packaging. Say what was promised, what happened, and what you want. Stay polite. Write 70 to 90 words.
+[[write: Dear Mr. Zafar, I am writing about our order for 5,000 boxes. They were supposed to arrive on Monday, but today is Thursday, and our production has stopped. I understand that your machine is broken. However, we had to buy 2,000 boxes from another company at a higher price. Could you please deliver the other 3,000 by next Wednesday? We would also like to talk about the extra cost. We have worked together for years and hope to find a fair solution. Kind regards, Sana Malik]]
+**Check your writing:** the promise / the result / a clear date / a polite end.
+
+# Professional Tip
+Call your second supplier once a month, even when everything is fine. In a crisis people help the voice that they know.
+
+=roleplay
+The boxes are three days late.
+* They were supposed to arrive on Monday. Can you guarantee a new date? = Facts and a clear question.
+- Where are my boxes?! = Anger doesn't repair a machine.
+- No problem, take your time. = Your customer is waiting!
+
+The supplier says: "Maybe on Saturday."
+* Is that certain? I need to tell my customer today. = You ask for a clear answer.
+- OK, maybe. = "Maybe" is not a plan.
+- You always lie. = This hurts the relationship.
+
+A colleague wants to wait because it is cheaper.
+* I see your point, but losing the customer costs more. = Polite, with a strong reason.
+- Cheap is cheap. = This is not an argument.
+- You don't understand business. = This is an insult.
+
+You call the customer in Dubai.
+* There is a small delay, and here is our plan. = The problem and the solution together.
+- It's the supplier's fault. = The customer wants the kits, not a story.
+- (You don't call.) = He will find out anyway.
+
+=order
+Put the solution in order.
+Call the supplier and ask for the facts.
+Look for another supplier.
+Compare the cost and the time.
+Decide with your team.
+Tell the customer the new date.
+Plan a backup for next time.
+
+Make the sentence.
+The boxes
+were
+supposed to
+arrive
+on
+Monday.
+
+Make the question.
+Why don't
+we
+call
+Noor Packaging
+today?
+
+=mistake
+The boxes were *suppose* to arrive on Monday. = supposed | "Supposed to" has a "d".
+We cannot wait *no* longer. = any | "Not ... any longer".
+The delay will *effect* our customer. = affect | "Affect" is the verb.
+Why don't we *calling* them? = call | "Why don't we" + simple verb.
+I suggest that we *to order* 2,000 boxes. = order | "Suggest that we" + simple verb.
+The price is 15 percent *more high*. = higher | High, higher, highest.
+
+=race
+vocab
+
+=sort
+groups: Do In A Crisis | Do Before A Crisis
+Do In A Crisis: call the customer
+Do In A Crisis: ask for the exact date
+Do In A Crisis: order a small quantity elsewhere
+Do In A Crisis: decide quickly with the team
+Do Before A Crisis: find a second supplier
+Do Before A Crisis: order one week earlier
+Do Before A Crisis: keep some extra boxes
+Do Before A Crisis: write the date in the contract
+
+=gaps Fill The Email
+Dear Mr. Zafar,
+Our boxes were [[supposed]] to arrive on Monday, but today is Thursday, and our [[production]] has stopped.
+Could you please [[deliver]] 3,000 boxes by next Wednesday? Can you [[guarantee]] this date?
+We would also like to talk about the [[extra]] cost. Kind regards, Sana Malik
+extra: suppose, football, forget
+
+@id 559
+@can
+I can compare online and face-to-face negotiation.
+I can support my opinion with two examples.
+I can disagree politely.
+I can manage a bad connection in a video call.
+
+# Lead In
+You are discussing a price by video. Suddenly the other person's face freezes, with one eye closed.
+1. What do you say?
+2. What is easier online? What is harder?
+3. Would you sign a big contract with somebody you have never met?
+
+# Debate Question =
+# Points For And Against =
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| negotiation | a talk to agree on a price or plan | a long negotiation
+| build trust | make people believe in you | build trust slowly
+| body language | what your face, hands and body say | read body language
+| connection | the internet line between two people | a bad connection
+| share a screen | show your computer to others | share your screen
+| in person | in the same place, not online | meet in person
+| contract | a written agreement | sign a contract
+| on mute | with the microphone off | You are on mute.
+
+# Useful Phrases = 🔑 Language for agreeing, disagreeing and giving reasons
+
+# Listening: You're On Mute
+> Buyer: Good morning, Ms. Saeed. Can you hear me? I think you're on mute.
+> Ms. Saeed: Sorry! Is that better? I was talking to myself for two minutes.
+> Buyer: Much better. I have your price list on my screen. The price for 1,000 towels is a bit high.
+> Ms. Saeed: I understand. Let me share my screen. This is the price for 2,000.
+> Buyer: Interesting. But I'd like to touch the towels first. I can't do that on a screen.
+> Ms. Saeed: You're right. I'll send you three samples today, and we can talk again on Friday.
+> Buyer: Good. And if we agree, I'd like to visit your factory in Karachi.
+> Ms. Saeed: You are always welcome. The tea is better in person too!
+
+1. What was the first problem? [[*She was on mute / He was late / The price was wrong]]
+2. What does the buyer want to do before he buys? [[*Touch the towels / See her face / Read a contract]]
+3. What will she send? [[*Three samples / 2,000 towels / Tea]]
+4. What would he like to do later? [[*Visit the factory / Cancel the order / Call every day]]
+
+# Reading: Six Months Of Screens
+For six months Bushra, who sells leather bags in Karachi, and Mr. Lindqvist, who has shops in Sweden, met every second Tuesday on a screen. They agreed on colours, prices and dates. Everything was perfect, and everything was cold.
+"He never smiled," says Bushra. "I thought that he did not like my work."
+In spring she flew to Stockholm for a fair, and they met in a small restaurant. Mr. Lindqvist stood up. He was almost two metres tall. "You are so small!" he said, and then his face went red. She laughed. "On the screen everybody has the same size," she said.
+During the soup he told her that his English teacher at school had always laughed at his accent. "So I speak little, and I look angry," he said. "I am only looking for words."
+They still meet on the screen every second Tuesday. Nothing in the contract has changed. But now, when he is silent, Bushra waits, because she knows that he is looking for a word. And last week he smiled first.
+1. How often did they meet online? [[*Every second Tuesday / Every day / Once]]
+2. What did Bushra think? [[*He didn't like her work / He was too tall / He was funny]]
+3. Why did he speak so little? [[*He was shy about his English / He was angry / He was busy]]
+4. What does the story show? [[*Meeting in person helps people to understand each other / Never use video calls / Sweden is cold]]
+
+# Grammar In Context: As ... As
+**as good as** = the same · **not as good as** = less good: A video call is **not as warm as** a visit.
+1. Is a video call as [[*good / better / best]] as a meeting?
+2. The screen is not as clear [[*as / than / like]] a real sample.
+3. Online meetings are not [[*as expensive as / as expensive than / expensive as]] flights.
+4. She is as experienced [[as]] her brother.
+
+# Practice
+## Exercise 1: Online or in person?
+1. "You save travel time." [[*online / in person]]
+2. "You can shake hands." [[*in person / online]]
+3. "You can meet somebody abroad in one minute." [[*online / in person]]
+## Exercise 2: Fix the call
+1. You can't hear the other person. [[*I think you're on mute. / Speak!]]
+2. The picture is frozen. [[*I'm afraid you're frozen. Shall we call again? / Why don't you move?]]
+3. There is a loud noise. [[*Could you mute for a moment, please? / Be quiet there!]]
+## Exercise 3: Reply politely
+1. "WhatsApp messages are enough for a big contract." [[write: I'm not sure I agree, because a big contract needs clear details and a signature. Messages are fine for small questions.]]
+
+# Polite Disagreement Practice =
+# One Minute Speech Plan = 🗣️ One-minute speech plan
+
+# Case Study: One Flight, Three Clients
+Your company can pay for one trip this year. Client A in Dubai has bought from you for eight years. Client B in London is new and wants a very big order. Client C in Lahore is unhappy with the last delivery.
+1. Who do you visit in person, and why?
+2. What do you offer to the other two?
+[[write: I would fly to London, because a very big first order needs trust. I would invite the client in Dubai to a video call and send a small gift, because we know each other well. Lahore is close, so I can go by bus. An unhappy client needs a person, not a screen.]]
+
+# Writing: Your Opinion
+Is online negotiation as good as meeting in person? Write 80 to 100 words with two reasons and one example.
+[[write: In my opinion, online negotiation is very useful, but it is not as good as meeting face to face for a big contract. The first reason is trust. When two people drink tea together, they understand each other better. Another reason is body language, because on a small screen you cannot see if somebody is worried. For example, my uncle lost an order because he did not notice that the buyer was unhappy. Some people say that video calls are cheaper. That's true, so I would use them for the small steps and travel for the big one.]]
+**Check your writing:** not as ... as / two reasons / an example / the other side.
+
+# Professional Tip
+In a video call, look at the camera when you say your price, not at the face on the screen. For the other person it feels like eye contact.
+
+=roleplay
+The other person is speaking, but you hear nothing.
+* I'm sorry, I think you're on mute. = The classic sentence, friendly and quick.
+- Louder! = It's the microphone, not the voice.
+- (You nod.) = You don't know what you say yes to!
+
+The picture freezes.
+* I'm afraid you're frozen. Shall we call again? = You name the problem and offer a solution.
+- Are you sleeping? = Not professional.
+- Goodbye. = The price is not agreed yet.
+
+A colleague says: "Never trust someone online."
+* I'm not sure I agree. We can check their work and ask for samples. = Polite, with a solution.
+- You are afraid of computers. = This is personal.
+- Yes, never. = Then you lose good clients.
+
+You want to show your price list.
+* Let me share my screen. Can you see it? = You check that it works.
+- Look here! = The client sees nothing.
+- I share you my screen. = The words are wrong.
+
+=order
+Put the video call in order.
+Test your camera and microphone.
+Greet the client and check the sound.
+Share your screen.
+Discuss the price.
+Repeat what you agreed.
+Send the details by email.
+
+Make the sentence.
+A video call
+is not
+as warm
+as
+a visit.
+
+Make the sentence.
+I see
+your point,
+but
+trust
+is
+important.
+
+=mistake
+Online is not *as good than* in person. = as good as | "As ... as".
+It is *more easier* to meet online. = easier | Easy, easier, easiest.
+Can you *listen* me? = hear | "Can you hear me?"
+Let me *to share* my screen. = share | No "to" after "let me".
+We met *by* person last year. = in | "In person".
+You are *in* mute. = on | "On mute".
+
+=race
+vocab
+
+=sort
+groups: Better Online | Better In Person
+Better Online: a quick question
+Better Online: a client far away
+Better Online: showing a price list
+Better Online: a talk with no travel budget
+Better In Person: signing a very big contract
+Better In Person: touching a sample
+Better In Person: visiting a factory
+Better In Person: calming an unhappy client
+
+=gaps Fill The Opinion
+Online [[negotiation]] saves time and money, but it is not as good [[as]] meeting in [[person]] for a big contract.
+It is easier to build [[trust]] when you sit together. On a small screen you cannot read the other person's body [[language]].
+extra: than, mute, soup
+
+@id 568
+@can
+I can talk about payment terms.
+I can make an offer with a condition.
+I can ask for a compromise politely.
+I can put an agreement in writing.
+
+# Lead In
+A shop wants to buy 400 pieces from you, but it wants to pay after two months.
+1. Is this a good order?
+2. How do you pay your workers in these two months?
+3. What can you suggest?
+
+# Reading: Hina's Big Order = 📖 Story: Hina's Big Order
+Choose the right answer.
+1. How many pieces does Mr. Kamran want? [[*400 / 60 / 10]]
+2. What discount do they agree on? [[*5% / 10% / 30%]]
+3. When does he want to pay at first? [[*After 60 days / After 30 days / Now]]
+4. How much does he pay now in the end? [[*One third / Half / Nothing]]
+
+# Vocabulary And Collocations = 📚 Word table
+Useful collocations: **agree on** payment terms, **offer** a discount, **reach** a compromise, **pay** in advance, **put** it in writing.
+
+# Comprehension Questions = ❓ Comprehension questions
+# Useful Phrases = 💡 Language focus
+
+# Pronunciation: Thirds, Halves And Percent
+1/2 = "a HALF" (the "l" is silent), 1/3 = "one THIRD", 5% = "five perCENT".
+1. The letter "l" in "half" is [[*silent / clear]].
+2. "One third" is [[*1/3 / 3/1 / 1.3]].
+
+# Listening: The Payment Is Late
+> Hina: Hello, Mr. Kamran. How are the bedsheets selling?
+> Mr. Kamran: Very well, thank you! I have sold more than half.
+> Hina: Wonderful. I'm calling about the second payment. It was due on Monday.
+> Mr. Kamran: Oh, you're right. I'm so sorry. Our accountant is on leave.
+> Hina: I understand. When can we expect it?
+> Mr. Kamran: Could we pay half today and the rest on Friday?
+> Hina: That works for us, if you confirm it by email.
+> Mr. Kamran: I'll do it now. And I'd like to order another 200 pieces.
+
+1. How are the bedsheets selling? [[*Very well / Badly / Not at all]]
+2. When was the payment due? [[*On Monday / On Friday / Today]]
+3. Why is it late? [[*The accountant is on leave / The shop is closed / He is unhappy]]
+4. What is Hina's condition? [[*An email confirmation / A discount / A new contract]]
+
+# Grammar In Context: Offers With If And Unless
+We can offer five percent **if** you order 400 pieces. We can't start **unless** you pay one third now. (**unless** = if not)
+1. We can offer free delivery [[*if / unless / so]] you pay today.
+2. We can't start [[*unless / if / because]] you pay one third in advance.
+3. If you [[*order / will order / ordering]] more, the price will go down.
+4. We [[will]] send the goods if you confirm by email.
+
+# Practice
+## Exercise 1: Buyer or seller?
+1. "Could you give me a better price?" [[*buyer / seller]]
+2. "Sixty days is too long for us." [[*seller / buyer]]
+3. "What price did you have in mind?" [[*seller / buyer]]
+## Exercise 2: Quick maths
+1. The order costs 600,000 rupees. One third is [[200,000|200000]] rupees.
+2. Five percent of 600,000 is [[30,000|30000]] rupees.
+## Exercise 3: Complete the deal
+1. Could we [[meet]] in the middle?
+2. That [[works]] for us.
+3. I would like to put it in [[writing]].
+
+# Speaking Task: Retell The Story = 🎤 Retell the story
+
+# Case Study: The New Client Who Wants Credit
+A new shop orders goods for 900,000 rupees. The owner says, "I'll pay everything in 90 days. Trust me!" You have never worked with him. Your cotton costs 400,000 rupees.
+1. What is the risk?
+2. What payment terms do you offer?
+3. What do you say if he refuses?
+[[write: The risk is that he does not pay, and then I lose the cotton and three months. I offer: half in advance, which covers the cotton, and the rest after 30 days. If he refuses, I can offer a smaller first order of 100 pieces, so we can learn to trust each other.]]
+
+# Writing: Put It In Writing
+Write the email that Hina sends on the same evening. Include the quantity, the discount and the payment terms. Write 70 to 90 words.
+[[write: Dear Mr. Kamran, It was a pleasure to meet you today. I would like to confirm what we agreed. You will order 400 handmade bedsheets, and we will give you a discount of five percent. You will pay one third of the price now and the rest 30 days after delivery. We will deliver the bedsheets to your shop in Islamabad by 15 April. Could you please confirm these terms by email? We are looking forward to working with you. Kind regards, Hina Tariq]]
+**Check your writing:** quantity / discount / payment / delivery / Could you confirm?
+
+# Professional Tip
+Never give something for nothing. When you go down with the price, ask for a bigger order, a faster payment or a longer contract. Use the word "if".
+
+=roleplay
+The buyer says: "Your price is too high."
+* I understand. What price did you have in mind? = You learn his number first.
+- No, it isn't. = The talk stops.
+- OK, half price! = Too fast. You lose money.
+
+He wants ten percent off.
+* We can offer five percent if you order 400 pieces. = An offer with a condition.
+- Ten? Never. = There is no other idea.
+- OK, ten, and twenty next time. = You have no profit left.
+
+He wants to pay after 60 days.
+* Sixty days is too long for us. How about half now and half in 30 days? = A clear middle way.
+- Pay now or go. = You may lose your biggest order.
+- Sixty is fine. = And who pays your workers?
+
+You agree on everything.
+* Great. I'll put it in writing this evening. = It protects both sides.
+- We don't need paper. We are friends. = Friends also forget.
+- Now I want more. = After "yes" you don't start again.
+
+=order
+Put the negotiation in order.
+Listen to what the buyer wants.
+Ask what price he has in mind.
+Offer a discount with a condition.
+Agree on the payment terms.
+Put everything in writing.
+
+Make the sentence.
+We can
+offer
+five percent
+if you
+order
+400 pieces.
+
+Make the question.
+What price
+did you
+have
+in
+mind?
+
+=mistake
+We can offer 5% if you *will order* 400. = order | No "will" after "if".
+Could we meet *on* the middle? = in | "Meet in the middle".
+How about *pay* half now? = paying | "How about" + -ing.
+We can't start unless you *don't pay*. = pay | "Unless" already means "if not".
+I want to put it *on* writing. = in | "In writing".
+They *made* a compromise yesterday, after an hour. = reached | "Reach a compromise".
+
+=race
+auto
+
+=sort
+groups: Good For The Seller | Good For The Buyer
+Good For The Seller: payment in advance
+Good For The Seller: a bigger order
+Good For The Seller: a higher price
+Good For The Seller: a long contract
+Good For The Buyer: payment after 60 days
+Good For The Buyer: a big discount
+Good For The Buyer: free delivery
+Good For The Buyer: free samples
+
+=gaps Fill The Email
+Dear Mr. Kamran,
+I would like to [[confirm]] what we agreed today. You will order 400 bedsheets, and we will give you a [[discount]] of five percent.
+You will pay one [[third]] now and the [[rest]] 30 days after delivery.
+Could you please confirm these [[terms]] by email? Kind regards, Hina Tariq
+extra: middle, unless, trains
+
+@id 577
+@can
+I can write clear meeting minutes.
+I can report decisions with "It was agreed that ...".
+I can write action points: who, what, by when.
+I can listen for the main points of a meeting.
+
+# Lead In
+One week after a meeting your manager asks, "So who calls the client?" Everybody looks at everybody.
+1. What was missing?
+2. Did you ever take notes for a group?
+3. What do you write down, and what do you leave out?
+
+# Your Task = 🧩 The task
+# Step By Step Guide = 📋 Step-by-step guide
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| minutes | the written notes of a meeting | take or send the minutes
+| action point | a job that someone must do after a meeting | a list of action points
+| decision | a choice that a group makes | make a decision
+| present | in the room, at the meeting | people present
+| attend | go to a meeting | attend a meeting
+| chair | the person who leads the meeting | the chair of the meeting
+| below | under this line | see below
+| by Friday | on Friday or before | finish it by Friday
+
+# Useful Phrases = 📚 Useful language
+# Model Minutes = 📝 Model answer
+
+# Listening: Take The Minutes
+> Hira: Good morning. Omar, Sadia, Aliya, thank you for coming. Let's plan the office party.
+> Omar: How about Friday, 14 March, at six?
+> Sadia: Perfect. The garden is free.
+> Hira: Agreed: the garden, 14 March, six o'clock. How many people?
+> Sadia: Thirty. I'll send the invitations by 5 March.
+> Omar: And I'll book the food by 1 March. What is our budget?
+> Hira: I don't know yet. I'll ask the manager by Monday.
+> Omar: Can we have a cricket match before dinner?
+> Hira: Let's talk about that next time. Aliya, did you get everything?
+
+1. When is the party? [[*14 March / 5 March / 1 March]]
+2. Who will book the food? [[*Omar / Sadia / Hira]]
+3. What will Hira do by Monday? [[*Ask about the budget / Send invitations / Book the garden]]
+4. Was the cricket match decided? [[*No / Yes]]
+
+# Reading: Eleven Pages
+Adeel was very proud of his first minutes. They were eleven pages long. He had written every word: who coughed, who laughed, and that Mr. Sheikh wanted more sugar.
+Nobody read them. On Thursday two people did the same job, and nobody did the most important one.
+His manager, Ms. Kiran, did not say, "This is bad." She gave him a small yellow paper, no bigger than a hand. "Next time," she said, "please write the minutes on this."
+Adeel thought that it was a joke. In the next meeting he listened differently. When people told stories, he waited. When somebody said "I will" or "we agree", his pen moved. At the end there were five lines on the yellow paper: one decision, three names with three dates, and the day of the next meeting.
+He sent it in ten minutes. By Friday everything was done. "The first time you wrote what we said," said Ms. Kiran. "The second time you wrote what we must do."
+1. How long were his first minutes? [[*Eleven pages / Five lines / One page]]
+2. What did his manager give him? [[*A small yellow paper / A new pen / More sugar]]
+3. When did his pen move? [[*When people said "I will" or "we agree" / All the time / When people laughed]]
+4. What were the results the second time? [[*Everything was done / Nobody read it / Two people did the same job]]
+
+# Grammar In Context: It Was Agreed That
+In minutes the decision is more important than the person: **It was agreed that** we will buy a new system. **It was noted that** customers wait too long.
+1. It [[*was agreed / agreed / is agree]] that the party will be on Friday.
+2. It was [[*noted / note / noting]] that the system is slow.
+3. The budget was [[*discussed / discuss / discussing]].
+4. Farhan [[will]] prepare a list by 20 January.
+
+# Practice
+## Exercise 1: In the minutes or not?
+1. "Omar will book the food by 1 March." [[*in / not in]]
+2. "Sadia was wearing a blue scarf." [[*not in / in]]
+3. "It was agreed that the party is in the garden." [[*in / not in]]
+## Exercise 2: Discussion, decision or action point?
+1. "Customers wait too long." [[*discussion / decision / action point]]
+2. "We will buy a new system." [[*decision / discussion / action point]]
+3. "Iqra will ask three companies by Friday." [[*action point / decision / discussion]]
+## Exercise 3: Make an action point
+1. "Hmm, I can maybe call the client this week." (Bilal) [[write: Bilal will call the client by Friday.]]
+
+# Case Study: Two Versions Of The Truth
+After a meeting, Kashif says, "We agreed on 500 pieces." Rida says, "No, it was 300." Nobody took minutes. The factory starts tomorrow morning.
+1. What do you do today?
+2. What do you write in the email?
+3. How can the team stop this in the future?
+[[write: I call everybody who was in the meeting for five minutes and ask for the number. Then I send one line: "Decision of today: 400 pieces. Please reply yes by six." In future one person takes the minutes, reads the decisions aloud at the end and sends them on the same day.]]
+
+# Writing: Your Turn = ✍️ Your turn
+[[write: Subject: Minutes: Office Party Planning Meeting. Dear all, Thank you for attending today's meeting. Please find the minutes below. Present: Hira (chair), Omar, Sadia, Aliya (minutes). Decisions: It was agreed that the party for 30 staff will be on Friday, 14 March, at 6 p.m. in the office garden. Action points: 1. Omar will book the food by 1 March. 2. Sadia will send the invitations by 5 March. 3. Hira will ask the manager about the budget by Monday. Please let me know if I missed anything. Kind regards, Aliya]]
+
+# Professional Tip
+Send the minutes on the same day. After two days everybody remembers a different meeting.
+
+=roleplay
+At the end of the meeting you are not sure who does what.
+* Can I check? Omar books the food by 1 March. Is that right? = You check before people leave.
+- I'll write something. = Then nobody knows.
+- It's not my problem. = You take the minutes, so it is!
+
+Somebody says: "I'll do it soon."
+* Great. Shall I write "by Friday"? = An action point needs a date.
+- OK, "soon". = "Soon" is not a day.
+- You never do it. = This is rude.
+
+You finish your email with the minutes.
+* Please let me know if I missed anything. = Open for corrections.
+- These minutes are perfect. = Everybody can make a mistake.
+- Don't write back. = Corrections are useful.
+
+What do you do with a joke from the meeting?
+* I leave it out. = Minutes are for decisions and actions.
+- I write it at the top. = Not professional.
+- I explain it on two pages. = Remember the yellow paper!
+
+=order
+Put the minutes in order.
+Subject: Minutes: Customer-Support Meeting
+Date, time and people present
+Main points that we discussed
+Decisions
+Action points: who, what, by when
+Date of the next meeting
+
+Make the sentence.
+It was
+agreed that
+we will
+buy
+a new
+system.
+
+Make the sentence.
+Iqra
+will ask
+three companies
+for prices
+by
+Friday.
+
+=mistake
+It was *agree* that we will meet again. = agreed | "It was" + third form.
+Please find the minutes *under*. = below | "Please find the minutes below".
+Iqra will call them *until* Friday. = by | "By" = not later than.
+We discussed *about* the budget. = (no "about") | "Discuss something".
+Thank you all for *attend*. = attending | "Thank you for" + -ing.
+Omar will *books* the food. = book | "Will" + simple verb.
+
+=race
+vocab
+
+=sort
+groups: Write It Down | Leave It Out
+Write It Down: decisions
+Write It Down: names and dates
+Write It Down: the next meeting
+Write It Down: who was present
+Leave It Out: jokes
+Leave It Out: who was tired
+Leave It Out: every word
+Leave It Out: the colour of the tea cups
+
+=gaps Fill The Minutes
+Dear all, thank you for [[attending]] today's meeting. Please find the [[minutes]] below.
+It was [[noted]] that the old system is slow. It was [[agreed]] that we will buy a new one.
+Action point: Iqra will ask three companies for prices [[by]] Friday. The [[next]] meeting is on Monday, 27 January.
+extra: until, hours, last
+
+@id 586
+@can
+I can say when an email or a call is better.
+I can give reasons with "The main reason is that ...".
+I can partly agree with a colleague.
+I can use both email and phone in one good plan.
+
+# Lead In
+Your phone rings. It is your manager: "Did you read the email that I sent one minute ago?"
+1. Do you prefer calls or emails at work? Why?
+2. When was a call faster than ten emails?
+3. When did you need a written record?
+
+# Debate Question And Points = 💭 Debate question
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| record | written information that you keep | a written record
+| voice note | a short recorded message | send a voice note
+| reply | an answer | wait for a reply
+| misunderstanding | when someone gets the wrong idea | avoid a misunderstanding
+| attach | add a file to an email | attach a document
+| matter | a topic or problem | an urgent matter
+| copy someone in | send the same email to another person too | copy your manager in
+| inbox | the place where new emails arrive | a full inbox
+
+# Useful Phrases = 🔑 Language for the debate
+
+# Listening: Seventeen Emails
+> Waqar: I can't believe it. Seventeen emails about one delivery address!
+> Nadia: Why don't you just call them?
+> Waqar: Because I need a written record. Last time they said that I had given the wrong street.
+> Nadia: I see what you mean, but one call can solve it in two minutes.
+> Waqar: And tomorrow they will forget it.
+> Nadia: So do both. Call first, and then write one short email: "As we agreed on the phone ..."
+> Waqar: Hmm. That's one call and one email, not seventeen.
+> Nadia: Exactly. And you can go home at five.
+
+1. What are the emails about? [[*A delivery address / A price / A holiday]]
+2. Why doesn't Waqar like to call? [[*He needs a written record / He is shy / His phone is broken]]
+3. What does Nadia suggest? [[*A call and then one email / Only emails / A visit]]
+4. How does the short email start? [[*As we agreed on the phone ... / Dear all, urgent! / Hello again]]
+
+# Reading: The Day Without Email
+On the first Wednesday of every month nobody at a small design company in Lahore may send an email to a colleague. It was the idea of the owner, Mrs. Zehra, after she saw two people write to each other for a whole afternoon. Their desks were three metres apart.
+"The first Wednesday was terrible," she says. "People were walking around like lost sheep." Then they started to knock on doors. A problem with a logo, four days old, was solved in six minutes. Two people who had worked together for a year learned each other's children's names.
+Of course there were mistakes. In April somebody agreed on a price in the corridor, and nobody wrote it down. It cost the company 40,000 rupees. So Mrs. Zehra added a rule: talk on Wednesday, and write down the result on Thursday morning.
+"Email is a cupboard," she says. "It keeps things. But nobody ever had a good idea inside a cupboard."
+1. Where did the two people sit? [[*Three metres apart / In two cities / On two floors]]
+2. How long did it take to solve the logo problem? [[*Six minutes / Four days / An afternoon]]
+3. What went wrong in April? [[*A price was not written down / The logo was lost / Nobody came]]
+4. Why is email like a cupboard? [[*It keeps things / It is heavy / It is always open]]
+
+# Grammar In Context: While And Whereas
+Use **while** or **whereas** to compare: Emails make a record, **whereas** calls are faster.
+1. Emails are good for details, [[*whereas / because / so]] calls are good for feelings.
+2. A call is quick, [[*while / unless / until]] an email can wait.
+3. Calls are faster [[*than / then / as]] emails.
+4. Emails can be read later, [[whereas|while]] a call needs both people now.
+
+# Practice
+## Exercise 1: Email or call?
+1. You must send a contract. [[*email / call]]
+2. The driver is at the wrong gate now. [[*call / email]]
+3. A client is very upset. [[*call / email]]
+4. You need a record of a price. [[*email / call]]
+## Exercise 2: Choose the word
+1. Please [[*attach / attack / attend]] the price list to the email.
+2. I'll [[*copy / paste / print]] my manager in.
+3. We need a written [[*record / recording / reporter]].
+## Exercise 3: After the call
+1. You agreed on 200 chairs for Friday by phone. Write the short email. [[write: Dear Mr. Aslam, As we agreed on the phone, you will deliver 200 chairs on Friday at 10 a.m. Could you please confirm? Kind regards, Waqar]]
+
+# Polite Disagreement Practice =
+# One Minute Speech Plan = 🗣️ One-minute speech plan
+
+# Case Study: The Email That Started A Fight
+Rafay wrote to a colleague: "Where is the report? I have been waiting since Monday." He copied the director in. The colleague was in hospital with her son. Now she does not speak to him.
+1. What was wrong with the email?
+2. What should Rafay do now: write or call?
+3. What can he do differently next time?
+[[write: The email sounded angry, and he copied the director in too early. He should call her or go to her desk and say, "I'm so sorry. I didn't know about your son. How is he?" Next time he can call first and ask, "Is everything OK? Do you need more time?"]]
+
+# Writing: Your Opinion
+Write 80 to 100 words: should email replace phone calls at work? Give two reasons, one example and the other side.
+[[write: In my opinion, email should not replace phone calls, because we need both. The main reason is that a call is faster for urgent matters. For example, if a driver is at the wrong gate, an email does not help. Another reason is that a voice shows feelings, so there are fewer misunderstandings. Some people say that email is better because it makes a written record. That is a good point. Therefore, I would call first and then send a short email with the result. To sum up: talk to solve it and write to keep it.]]
+**Check your writing:** two reasons / For example / the other side / To sum up.
+
+# Professional Tip
+After three emails about the same problem, stop and pick up the phone. The fourth email will not be better.
+
+=roleplay
+A client writes an angry email.
+* I call him and say, "I'm sorry to hear that. May I ask what happened?" = A calm voice works better than a text.
+- I write an angry answer. = Now there are two angry people.
+- I delete it. = The problem stays.
+
+You agreed on a price by phone.
+* I send a short email: "As we agreed on the phone ..." = Now you have a record.
+- I remember it. = Until tomorrow, maybe.
+- I send a voice note with music. = Not professional.
+
+A colleague says: "Phone calls waste time."
+* I see what you mean, but one call can replace ten emails. = You partly agree and give a reason.
+- You waste time. = This is personal.
+- I'm not agree. = Say "I don't agree".
+
+You ask for a report. It is two days late.
+* Hi Saima, is everything OK with the report? Do you need help? = Kind, and it opens a talk.
+- Where is it??? = Three question marks sound like shouting.
+- (You copy the director in.) = Talk to your colleague first.
+
+=order
+Put the good plan in order.
+Call the client.
+Discuss the problem.
+Agree on a solution.
+Send a short email with the result.
+Ask the client to confirm.
+
+Make the sentence.
+Emails
+make
+a record,
+whereas
+calls
+are faster.
+
+Make the sentence.
+As we
+agreed
+on the phone,
+you will
+deliver
+on Friday.
+
+=mistake
+I will *replay* to your email today. = reply | "Replay" = play again.
+Please find the *attach* file. = attached | "The attached file".
+We agreed it *in* the phone. = on | "On the phone".
+I am waiting *your* reply. = for your | "Wait for something".
+A call is *more fast* than an email. = faster | Fast, faster, fastest.
+The main reason is that we *needs* a record. = need | "We need".
+
+=race
+vocab
+
+=sort
+groups: Send An Email | Make A Call
+Send An Email: a contract
+Send An Email: a price list
+Send An Email: the minutes of a meeting
+Send An Email: a list of ten questions
+Make A Call: an accident
+Make A Call: an upset client
+Make A Call: a change in ten minutes
+Make A Call: a difficult apology
+
+=gaps Fill The Email
+Dear Mr. Aslam,
+As we [[agreed]] on the phone, you will [[deliver]] 200 chairs on Friday at 10 a.m.
+I have [[attached]] the address and a map. If there is any problem, please [[call]] me, because this matter is [[urgent]].
+Could you please send me a short [[reply]]? Kind regards, Waqar
+extra: replay, attacked, cupboard
+
+@id 595
+@can
+I can start a report with its purpose.
+I can give facts with "According to the records ...".
+I can recommend a solution.
+I can retell how Rabia wrote her report.
+
+# Lead In
+Your manager says, "I need a short report by tomorrow." You have never written one.
+1. What is the first thing that you do?
+2. What is the difference between a story and a report?
+3. How long is "short"?
+
+# Reading: Rabia's First Report = 📖 Story: Rabia's First Report
+Choose the right answer.
+1. What was the report about? [[*Customer complaints / Holidays / New furniture]]
+2. How many customers complained about late delivery? [[*Twelve / Five / Seventeen]]
+3. Who helped Rabia? [[*Sana / Mr. Tariq / A customer]]
+4. What did she do before she sent it? [[*Read it aloud / Printed ten copies / Called the customers]]
+
+# Vocabulary And Collocations = 📚 Word table
+Useful collocations: **write** a report, **make** a complaint, **check** the records, **give** a recommendation, **reduce** complaints.
+
+# Comprehension Questions = ❓ Comprehension questions
+# Useful Phrases = 💡 Language focus
+
+# Listening: Mr. Tariq Asks Questions
+> Mr. Tariq: Rabia, I read your report twice. It's very clear.
+> Rabia: Thank you, sir. I was a little nervous.
+> Mr. Tariq: One question. Twelve complaints about late delivery. How many deliveries did we have in March?
+> Rabia: According to the records, ninety-six.
+> Mr. Tariq: So one in eight was late. Please add that number. It makes the problem easier to see.
+> Rabia: I will. Should I also add the cities?
+> Mr. Tariq: Good idea. Which city had the most?
+> Rabia: Multan, with seven.
+> Mr. Tariq: Then we know where to start.
+
+1. How many deliveries were there in March? [[*96 / 12 / 80]]
+2. How many were late? [[*One in eight / One in two / All]]
+3. Which city had the most late deliveries? [[*Multan / Sialkot / Lahore]]
+4. What will Rabia add? [[*The number and the cities / Photos / Her opinion about Multan]]
+
+# Grammar In Context: Recommend And Suggest
+**I recommend that we** + verb: I recommend that we **check** every item. Or: I recommend **checking** every item. Not: I recommend to check.
+1. I recommend that we [[*tell / to tell / telling]] customers the date.
+2. I recommend [[*checking / to check / check]] every item.
+3. The purpose of this report is [[*to explain / explaining to / explain]] the complaints.
+4. [[*According to / Accord / According]] the records, 12 customers waited.
+
+# Practice
+## Exercise 1: Where does it go in a report?
+1. "The purpose of this report is to ..." [[*opening / facts / ending]]
+2. "According to the records, ..." [[*facts / opening / ending]]
+3. "In summary, ..." [[*ending / opening / facts]]
+## Exercise 2: Fact or opinion?
+1. "Five items arrived damaged." [[*fact / opinion]]
+2. "Our drivers are lazy." [[*opinion / fact]]
+3. "Seven complaints came from Multan." [[*fact / opinion]]
+## Exercise 3: Complete the report
+1. The [[main]] problem is late delivery.
+2. In [[addition]], we should check every item.
+3. In [[summary]], better checking will reduce complaints.
+
+# Speaking Task: Retell The Story = 🎤 Retell the story
+
+# Case Study: The Report Nobody Will Like
+You check the numbers for a report. Most complaints are about one team, and your best friend leads it. The director wants the report tomorrow.
+1. Do you write the real numbers?
+2. Do you talk to your friend first? What do you say?
+3. How can the report be honest and kind?
+[[write: Yes, I write the real numbers, because a report must be true. Before I send it, I talk to my friend: "I found something, and I want you to know it first. What is the reason?" In the report I write facts, not names: "The Multan team had seven late deliveries. They have only one truck. I recommend a second one."]]
+
+# Writing: A Short Report
+Write a report of 80 to 100 words. Your office kitchen: in one month 9 cups were broken, and 14 people said that it was dirty. Explain the problem and recommend two solutions.
+[[write: The purpose of this report is to explain the problems in the office kitchen in May. The main problem is that the kitchen is often dirty. According to our survey, 14 of 30 people are unhappy with it. In addition, nine cups were broken in one month. I recommend that we make a simple plan: each week two people are responsible for the kitchen. I also recommend buying strong steel cups. In summary, a clear plan and better cups will solve most of the problems at a low cost.]]
+**Check your writing:** purpose / facts with numbers / I recommend / In summary.
+
+# Professional Tip
+Write the summary first. If you can't say the main point in two sentences, you are not ready to write the report.
+
+=roleplay
+You start your report.
+* The purpose of this report is to explain the complaints in March. = Clear from the first line.
+- Once upon a time there was a customer. = That's a story, not a report.
+- I don't know why I must write this. = Not professional!
+
+You give a number.
+* According to the records, 12 customers waited more than a week. = A fact with its source.
+- Many, many people were angry. = How many?
+- I think 12, or 20. = Check the file.
+
+You want to give advice.
+* I recommend that we check every item before delivery. = Correct and polite.
+- I recommend to check. = "Recommend" is not followed by "to".
+- Somebody must do something! = This is not a solution.
+
+You have five minutes before you send it.
+* I read it aloud once and check the names. = You will hear the mistakes.
+- I make the letters bigger. = This doesn't help the reader.
+- I send it at once. = One spelling mistake can hurt your good work.
+
+=order
+Put the report in order.
+Say the purpose of the report.
+Explain the main problem.
+Give the facts and numbers.
+Recommend a solution.
+Finish with a short summary.
+
+Make the sentence.
+The purpose
+of
+this report
+is
+to explain
+the complaints.
+
+Make the sentence.
+I recommend
+that we
+check
+every item
+before
+delivery.
+
+=mistake
+I recommend *to check* every item. = checking | "Recommend" + -ing.
+*According the* records, 12 were late. = According to the | Don't forget "to".
+Rabia *make* a complaint yesterday. = made | "Yesterday" needs the past.
+In *additional*, we need more staff. = addition | "In addition".
+The main problem is the *lately* delivery. = late | "Late" is the adjective.
+Five items arrived *damage*. = damaged | "Damaged" = broken.
+
+=race
+auto
+
+=sort
+groups: Report | Story
+Report: The purpose of this report is ...
+Report: According to the records, ...
+Report: I recommend that we ...
+Report: In summary, ...
+Story: One rainy evening ...
+Story: Suddenly the door opened.
+Story: She felt very afraid.
+Story: And they lived happily.
+
+=gaps Fill The Report
+The [[purpose]] of this report is to explain the main complaints in March. The [[main]] problem is late delivery.
+According [[to]] the records, 12 customers waited more than a week.
+I [[recommend]] that we tell customers the date clearly. In [[addition]], we should check every item. In [[summary]], this will reduce complaints.
+extra: from, suddenly, propose
+
+@id 604
+@can
+I can write a polite payment reminder.
+I can give the invoice number, amount and date.
+I can ask for payment without sounding angry.
+I can offer help if there is a problem.
+
+# Lead In
+A good customer has not paid you for ten days.
+1. Why could the payment be late? Think of three reasons.
+2. How do you feel when you must ask for money?
+3. What should you not write?
+
+# Your Task = 🧩 Task
+# Step By Step Guide = 📋 Step-by-step guide
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| invoice | a paper that says how much you must pay | send an invoice
+| due | must be paid on this day | due on 15 March
+| overdue | late, after the due date | an overdue payment
+| amount | how much money | the full amount
+| reminder | a message that helps you to remember | a friendly reminder
+| arrange | make something happen | arrange the payment
+| ignore | do nothing about it | please ignore this email
+| cooperation | working together | Thank you for your cooperation.
+
+# Useful Phrases = 📚 Useful language
+# Model Email = 📝 Model answer
+
+# Listening: Ten Days Later
+> Ayesha: Good morning, Mr. Malik. This is Ayesha Raza from Noor Printers.
+> Mr. Malik: Oh, Ms. Raza! I know why you're calling. Invoice 204.
+> Ayesha: Yes. Is there any problem with it?
+> Mr. Malik: To be honest, we have a small problem with cash this month. A big customer paid us late.
+> Ayesha: I understand. Would it help to pay in two parts?
+> Mr. Malik: That would be wonderful. Forty-five thousand today and forty thousand on 15 April?
+> Ayesha: That's fine. I'll send you an email with the two dates.
+> Mr. Malik: Thank you for being so understanding.
+
+1. What is the call about? [[*Invoice 204 / A new order / A complaint]]
+2. Why is Mr. Malik late? [[*A customer paid him late / He forgot / He is angry]]
+3. How much will he pay today? [[*45,000 rupees / 40,000 rupees / 85,000 rupees]]
+4. What will Ayesha send? [[*An email with two dates / A new invoice / A lawyer]]
+
+# Reading: The Kindest Reminder In Sialkot
+Mrs. Naseem makes football nets, and she hates to ask for money. For years she waited and waited. In 2021 seventeen customers owed her more than one million rupees. "I was polite," she says, "and I was nearly broke."
+Her nephew wrote an email for her. It began: "PAY NOW OR ELSE." She sent it to one customer. He paid on the same day and never ordered again.
+So she sat down and made her own system. Three days before the date, she sends a photo of the finished nets: "They are ready, and so is invoice 88!" On the day itself, one line: "A friendly reminder: your payment is due today." After one week, she calls, and she never begins with money. She begins with, "Is everything all right?"
+Once a customer answered, "No. My father died." She waited three months for that one. He still buys all his nets from her.
+Today only two customers owe her money. "I am not less polite now," says Mrs. Naseem. "I am only polite earlier."
+1. What was her problem in 2021? [[*Customers owed her a lot / She had no nets / Her nephew left]]
+2. What happened after the angry email? [[*The customer paid and never came back / He didn't pay / He laughed]]
+3. When does she send the first message now? [[*Before the date / One week later / Never]]
+4. How does she start her calls? [[*Is everything all right? / Pay now! / Where is my money?]]
+
+# Grammar In Context: Have Not Received Yet
+For something that should have happened: **have not + third form + yet**: We **have not received** your payment **yet**.
+1. We [[*have not received / did not received / have not receive]] the payment yet.
+2. The invoice [[*was sent / sent / is send]] on 1 March.
+3. If you have already [[*paid / payed / pay]], please ignore this message.
+4. We have not heard from you [[yet]].
+
+# Practice
+## Exercise 1: Polite or angry?
+1. "Could you please arrange the payment by 30 March?" [[*polite / angry]]
+2. "You never pay on time!" [[*angry / polite]]
+3. "If there is any problem, please let me know." [[*polite / angry]]
+## Exercise 2: Complete the reminder
+1. I am writing to [[remind]] you about invoice INV-204.
+2. The payment was [[due]] on 15 March.
+3. We would be [[grateful]] if you could pay by Friday.
+## Exercise 3: Make it polite
+1. "Send my 42,500 now!" [[write: Could you please arrange the payment of Rs. 42,500 by Friday? If there is any problem, please let me know.]]
+
+# Case Study: The Third Reminder
+You have sent two polite emails and called once. The client says, "Tomorrow, tomorrow." It has been 45 days. The amount is 120,000 rupees. He wants to place a new order today.
+1. What do you answer about the new order?
+2. What can you offer?
+3. How do you stay polite and strong?
+[[write: I would say, "Thank you for the new order. We will be happy to start as soon as invoice 51 is paid." I can offer two payments: half today and half next week. For the new order I ask for half of the money in advance. I use facts and dates, not angry words.]]
+
+# Writing: Your Turn = ✍️ Your turn
+[[write: Subject: Payment reminder: Invoice INV-318. Dear Ms. Hashmi, I hope you are well. I am writing to remind you about invoice INV-318 for Rs. 42,500. Our records show that the payment was due on 10 April, and we have not received it yet. Could you please arrange the payment by 27 April? If there is any problem with the invoice, please let me know. If you have already made the payment, please ignore this message. Thank you for your cooperation. Kind regards, Bilal Zain, Zain Trading]]
+
+# Professional Tip
+Write the due date in the subject line of the invoice email itself: "Invoice INV-204, due 15 March". Most people are not bad. They only forget.
+
+=roleplay
+The payment is ten days late.
+* I am writing to remind you about invoice INV-204. = Friendly, with the exact number.
+- Where is my money? = This sounds like an attack.
+- Maybe you forgot, maybe not ... = Not clear.
+
+You are not sure if the money is on its way.
+* If you have already paid, please ignore this message. = It avoids an embarrassing moment.
+- I know that you didn't pay. = Maybe you are wrong!
+- Pay again to be safe. = This is a strange idea.
+
+The client has a problem with cash.
+* Would it help to pay in two parts? = You help, and you get your money.
+- Not my problem. = You may lose the client.
+- Then don't pay. = You need the money too!
+
+You call after one week.
+* Good morning. Is everything all right with our invoice? = A soft start.
+- Hello. Money. = Too direct.
+- I'm calling for no reason. = Say the reason politely.
+
+=order
+Put the reminder in order.
+Subject: Payment reminder: Invoice INV-204
+Dear Mr. Malik, I hope you are well.
+I am writing to remind you about invoice INV-204.
+Could you please arrange the payment by 30 March?
+If you have already paid, please ignore this message.
+Kind regards, Ayesha Raza
+
+Make the sentence.
+The payment
+was due
+on
+15 March.
+
+Make the sentence.
+We have
+not received
+your
+payment
+yet.
+
+=mistake
+We *did not received* the payment yet. = have not received | "Have not" + third form + yet.
+The payment was due *in* 15 March. = on | "On" with a date.
+I am writing to *remember* you about the invoice. = remind | "Remind someone".
+Could you please *to arrange* the payment? = arrange | No "to" after "could you please".
+If you have already *payed*, ignore this. = paid | Pay, paid, paid.
+Please *ignored* this email. = ignore | "Please" + simple verb.
+
+=race
+vocab
+
+=sort
+groups: Write This | Never Write This
+Write This: I hope you are well.
+Write This: Could you please arrange the payment?
+Write This: Please let me know if there is a problem.
+Write This: Thank you for your cooperation.
+Never Write This: Pay now or else!
+Never Write This: You are a thief.
+Never Write This: MONEY!!!
+Never Write This: I will tell everybody.
+
+=gaps Fill The Reminder
+Dear Mr. Malik,
+I am writing to [[remind]] you about [[invoice]] INV-204 for Rs. 85,000.
+Our records show that the payment was [[due]] on 15 March, and we have not [[received]] it yet.
+Could you please [[arrange]] the payment by 30 March? If you have already paid, please [[ignore]] this message.
+extra: remember, receive, angry
+
+@id 613
+@can
+I can say when emojis are fine at work and when not.
+I can give two reasons with examples.
+I can choose the more polite reply.
+I can choose the right tone for different readers.
+
+# Lead In
+You tell a client that the delivery is late. He answers only with a thumbs-up picture.
+1. Is he happy, angry or just busy?
+2. Do you use small smiley pictures in messages to your boss?
+3. Which one can be misunderstood?
+
+# Debate Question =
+# Points For And Against = ➕/➖ Points for and against
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| emoji | a small picture that shows a feeling | use an emoji
+| tone | the feeling of a text or voice | a friendly tone
+| unprofessional | not right for work | look unprofessional
+| senior | with a higher position in a company | a senior manager
+| misunderstand | get the wrong meaning | misunderstand a message
+| appropriate | right for the situation | an appropriate style
+| recipient | the person who gets a message | the recipient of the email
+| impression | what people think about you at first | make a good impression
+
+# Useful Phrases = 🔑 Language for agreeing, disagreeing and giving reasons
+
+# Listening: The Crying Face
+> Mrs. Durrani: Hassan, why did you send Mr. Gul a crying face? He lost his biggest customer!
+> Hassan: It wasn't crying! It was the one with tears of laughter. Oh no. I pressed the wrong one.
+> Mrs. Durrani: So he told you bad news, and you laughed at him?
+> Hassan: I wanted the sad face. They are so small on my phone!
+> Mrs. Durrani: Call him now, before he reads it again.
+> Hassan: And what do I say?
+> Mrs. Durrani: The truth. And next time, use words. "I'm very sorry to hear that" has never made anybody angry.
+> Hassan: You're right. I'm calling him now.
+
+1. What was Mr. Gul's news? [[*He lost a customer / He won a prize / He is moving]]
+2. What did Hassan send by mistake? [[*A laughing face / A sad face / A flower]]
+3. What should he do now? [[*Call Mr. Gul / Send another picture / Wait]]
+4. What is Mrs. Durrani's advice? [[*Use words / Buy a bigger phone / Never write]]
+
+# Reading: One Small Yellow Face
+A hotel in Murree tested two emails. Both of them said the same thing: "Your room is ready from 2 p.m. We look forward to welcoming you." In the second one there was a small yellow smile at the end.
+Four hundred guests got the first email, and four hundred got the second one. After their stay, all of them were asked: "How friendly was our team?"
+Young guests who were on holiday liked the smile. For them the hotel was "warm" and "fun". Business guests did not. "It looked like a message from my niece," wrote a lawyer from Karachi. One guest asked if the hotel was a school.
+So the hotel did not say yes or no. Now the booking form has one question: "Holiday or work?" The holiday guests get the smile, and the business guests get one more line of information about the internet and the meeting room.
+"A smile is like sugar," says the manager. "You don't put it into every cup. First you ask."
+1. What was different in the second email? [[*A small smile / The time / The price]]
+2. Who liked it? [[*Holiday guests / Business guests / Nobody]]
+3. What did the lawyer think? [[*It was not professional / It was funny / It was too long]]
+4. What does the hotel do now? [[*It uses the smile only for holiday guests / It uses no emails / It sends sugar]]
+
+# Grammar In Context: Can Be Used, Should Be Avoided
+Rules often use **can / should + be + third form**: Emojis **can be used** with colleagues. They **should be avoided** with clients.
+1. Emojis should [[*be avoided / avoid / avoided]] in formal emails.
+2. They can [[*be misunderstood / misunderstood / be misunderstand]].
+3. A complaint should be [[*answered / answer / answering]] with words.
+4. The email must [[be]] checked before you send it.
+
+# Practice
+## Exercise 1: The more polite reply
+1. "Emojis are always unprofessional." [[*I see your point, but they can help in quick messages to friends. / You are wrong.]]
+2. "We should use a smile in every email." [[*I am afraid I do not agree. A formal email needs a serious tone. / That is silly.]]
+3. "Phone calls are better than emails." [[*That is a good point, but emails give us a written record. / No, never.]]
+## Exercise 2: Emoji or not?
+1. An email to a new client [[*no / yes]]
+2. A chat with a colleague about lunch [[*yes / no]]
+3. A message about a death in the family [[*no / yes]]
+## Exercise 3: Use words
+1. Your colleague passed an exam. Write one line without any picture. [[write: Congratulations, Nida! You worked so hard for this, and we are all very happy for you.]]
+
+# Polite Disagreement Practice = 🤝 Polite disagreement practice
+# One Minute Speech Plan = 🗣️ Your one-minute speech plan
+
+# Case Study: A Style Guide For The Team
+Your company has ten young people in customer service. They answer emails and chat messages from schools, parents and big companies. Some write "Heyyy!" with five smileys, and some write like a lawyer.
+1. Which readers need a formal style?
+2. Where can a friendly smile be used?
+3. Write three rules for the team.
+[[write: Big companies and schools need a formal style, and in a quick chat with parents a small smile can be used. Our rules: 1. Never use pictures in the first message. 2. Look at the customer's style and follow it one step behind. 3. Bad news is always written in words only.]]
+
+# Writing: Your Opinion
+Should emojis be used in work emails? Write 80 to 100 words with two reasons and one example.
+[[write: In my opinion, emojis are fine in short messages to close colleagues, but they should be avoided in emails to clients. The main reason is that people understand them in different ways. For example, one person reads a thumbs-up as "yes", and another reads it as "I don't care". Another reason is the first impression. A new client does not know us, so our words must look professional. Some people say that emojis make an email warmer. That is true, but a sentence like "Thank you for your patience" is also warm. So, I believe that words are the safer choice.]]
+**Check your writing:** should be avoided / two reasons / For example / So, I believe.
+
+# Professional Tip
+Follow the client's style, but stay one step behind. If they write a smile, you may send one. Never be the first.
+
+=roleplay
+You write to a senior manager for the first time.
+* Dear Mr. Haq, thank you for your message. = Clean and professional.
+- Heyyy with three smileys = Not for a first message.
+- A thumbs-up picture only = He may think that you don't care.
+
+A client tells you bad news.
+* I'm very sorry to hear that. How can we help? = Words show real feeling.
+- A sad face = Too little for serious news.
+- LOL = A terrible mistake!
+
+A colleague says: "Emojis are always unprofessional."
+* I see your point, but in a quick chat they are friendly. = Polite, with a clear limit.
+- You are old. = This is an insult.
+- Always, always, always! = This is not a reason.
+
+A client sends you a smile at the end of a message.
+* I answer in a friendly way, and one smile is OK. = You follow the client's style.
+- I send twenty hearts. = Far too much!
+- I ask, "Why are you laughing?" = It was only a friendly sign.
+
+=order
+Put the speech in order.
+In my opinion, emojis are fine only with close colleagues.
+The main reason is that people understand them differently.
+For example, a thumbs-up can look cold.
+Some people say that they make emails warmer.
+So, I believe that words are the safer choice.
+
+Make the sentence.
+Emojis
+should be
+avoided
+in emails
+to
+clients.
+
+Make the sentence.
+I am afraid
+I do not
+agree,
+because
+a client
+may not understand.
+
+=mistake
+Emojis should *avoided* in formal emails. = be avoided | "Should be" + third form.
+It looks *unprofessionally*. = unprofessional | "Look" + adjective.
+I see *you* point, but words are safer. = your | "Your point".
+They can be *misunderstand*. = misunderstood | Third form: misunderstood.
+We want to *do* a good impression. = make | "Make an impression".
+The tone of the email is very *friend*. = friendly | "Friendly" is the adjective.
+
+=race
+vocab
+
+=sort
+groups: A Smile Is Fine | Use Only Words
+A Smile Is Fine: lunch plans with a colleague
+A Smile Is Fine: "Happy birthday!" in the team chat
+A Smile Is Fine: a joke from your desk neighbour
+A Smile Is Fine: thanks to a close colleague
+Use Only Words: a complaint
+Use Only Words: a contract
+Use Only Words: the first email to a client
+Use Only Words: very sad news
+
+=gaps Fill The Style Guide
+In emails to clients, emojis should be [[avoided]], because they can be [[misunderstood]]. Please use a polite and friendly [[tone]].
+In a quick chat with a colleague, one smile is [[appropriate]]. Remember: the first email makes the first [[impression]].
+extra: tears, misunderstand, impress

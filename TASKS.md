@@ -3,15 +3,16 @@
 
 ### 22 Dec (Night): LMS 1.12.0
 - Assigned Work page, no-repeat protection, Mark Taught, Guides in the portal (`docs/portal-manual/build.py` then `node pdf.js` builds the PDFs and `assets/guide`). **Whenever a portal feature changes: update build.py, retake the picture, run both, raise the plugin version.** Owner removes guide parts herself (Admin → Guides).
-- **Lessons in the final format:** 25 Dec: Basic Week 1 done and LIVE (760, 772, 784, 790, 811, 820, 832, 844, 859, 871 + 50 games, ids 1171-1220). In all 13 of 659 lessons live. Next: Basic Weeks 2-4 (22), then Spoken, Business, B1, Kids, Phonics. How: LESSON-RULES.md, Batches.
-- LMS **1.19.1** zip (waiting room + hidden "Key ..." sections fixed) sent 25 Dec, replaces all earlier zips. Live is 1.18.1 (owner uploaded, seen 25 Dec).
+- **Lessons in the final format:** 29 Dec: 649 of 659 lessons LIVE: all Kids units, all Phonics (49), all Basic (32), all Spoken (73), all Business (72) and all B1 (73). Read back from the website: every Spoken, Business and B1 lesson is the same as the built file. LEFT: only the 10 loose lessons (1150-1158, 1170: 1150-1158 are empty; ask the owner what they are for). How: LESSON-RULES.md, Batches.
+- LMS **1.19.3** zip (teacher can turn students' reactions off in the live class; also everything from 1.19.0 to 1.19.2) sent 29 Dec, replaces all earlier zips. Live is 1.18.1 (seen 29 Dec). Owner uploads it, then LiteSpeed Purge All.
 - Live 22 Dec: 3 upgraded lessons (400, 406, 156) and 11 games (1159-1169). Next: `tools/push-games-v13.py`, then lesson batches.
 - 24 Dec: LMS 1.15.1 is live and the relay (ExpressTURN) works. LMS **1.19.0** (waiting room before the teacher starts; join, leave and raised hand sounds for everybody; highlighter on the shared screen, screen and board together, all children on the side, raised hands in order with Lower Hand, React button; edit recording with automatic cutting of silence and internet breaks; More button: reactions, pick a student, picture on the board, locks, class report; phone fixes; everybody sees everybody in one class picture, holds on weak internet, admin can watch a live class, a running class cannot be taken over by accident): owner has to upload it.
 - 24 Dec (done): LMS **1.15.1** (one permanent class link, reconnect, early-join bug, relay settings with Test Relay; do not use the 1.15.0 zip): owner wants it fully free without a card. She has to upload it, make a free ExpressTURN account and paste address, username, password in Groups > Live class settings, then test with a phone on mobile data.
-- 23 Dec: live and checked: LMS 1.14.0, Games 1.5.0, Mascot 0.3.1, course pages, guides and PDFs. WordPower 0.4.0 is live (clay theme and email confirmation checked). Small update 0.4.1 (edge spacing) is still to upload. Owner still has to test one sign up with a real email.
+- 23 Dec: live and checked: LMS 1.14.0, Games 1.5.0, Mascot 0.3.1, course pages, guides and PDFs. WordPower 0.4.0 is live (clay theme and email confirmation checked). Update 0.4.2 (edge spacing and 23 more kids pictures) is still to upload. Owner still has to test one sign up with a real email.
 - Live main menu changed 22 Dec: Blogs > English Blogs, Urdu Blogs; English Games > All English Games, Kids Games, Adults Games, Flashcards. Old copy: audits/backups/main-menu-22dec.json.
 
 Last updated: 25 December 2026. Claude updates this file after every piece of work.
+Last updated: 29 December 2026. Claude updates this file after every piece of work.
 
 
 
@@ -68,7 +69,7 @@ Last updated: 25 December 2026. Claude updates this file after every piece of wo
 - [x] Live class room: screen share ke saath awaz (1.9.3)
 - [ ] Public games (easy-peasy-games): phonics aur chhote bachon ke games mein sounds (sh waghera) aur pictures nahi. 21 Dec owner ne bataya. Audit aur fix karna
 
-- [x] 25 Dec: LMS **v1.19.2** (1.19.1 par bana): course pages se Peasy ka side guide awaz aane tak chhupaya (owner ka kehna). Take a Tour par Peasy (awaz ke saath) waisi hi hai
+- [x] 25 Dec: LMS **v1.19.4** (1.19.3 par bana; dono 1.19.2 zips chhor dein): course pages se Peasy ka side guide awaz aane tak chhupaya (owner ka kehna). Take a Tour par Peasy (awaz ke saath) waisi hi hai
 - [ ] Awaz banne ke baad: mp3 `content/course-page/voice/<pre|a1|a2>/` mein, phir `python3 build.py` aur `build.py plugin`: jis level ki saari lines ki awaz ho us par Peasy khud wapas aa jati hai
 
 ## Mascot (Peasy)
@@ -102,6 +103,7 @@ Last updated: 25 December 2026. Claude updates this file after every piece of wo
 - [x] 25 Dec: "10 new games daily" wala scheduled task dobara chalu (14 Dec se band tha); prompt mein Title Case aur har True/False line mein reason zaroori
 - [x] 25 Dec: 17 Pre A1 games ka naya content live (tools/push-games-v13.py), pages bina error ke khulte hain
 - [x] 25 Dec: "Idioms In Pictures 1, 2, 3" (4281, 4283, 4285) owner ki haan ke baad PUBLISH (pages aur /games/ par check kiye): har sawal par owner ke apne poster ka cartoon usi idiom ka, idiom + example + 4 matlab. 36 idioms, covers lage. Build: content/idioms/games/build_idiom_games.py. Note: bohat se posters ke cartoons idiom nahi dikhate (sirf character), aur kuch posters par ek hi cartoon (114=146, 122=127), is liye "picture dekh kar idiom pehchano" wala game theek nahi
+- [x] 25 Dec: baqi cartoons se "Idioms In Pictures 4-13" (4477-4486) PUBLISH: 124 idioms, 4-9 Adults B1 > Idioms, 10-13 Adults B2 > Idioms, covers lage, har page check kiya. Ek game mein milte julte cartoons ya milte julte matlab nahi. Nahi liye: slang (Big Yikes, Touch Grass, Hit Different waghera), nuqsan wale (Stab Someone In The Back, Throw Under The Bus, Rope To Hang), ghalat idioms (Throw In A Word, Not Riff Raff, Like Father Like Child), aur 114/127 (cartoon doosre idiom jaisa). Files: content/idioms/games/ (more_meanings.py, build_more_idiom_games.py, more-idiom-games.json, idiom-media.json)
 
 ## WordPower
 - [x] v0.1.0 live: /wordpower/ chal raha hai, REST theek hai
@@ -115,14 +117,15 @@ Last updated: 25 December 2026. Claude updates this file after every piece of wo
 - [x] 21 Dec: v0.3.1 banaya: 3D pictures hata di; bachon ke 30 words par real photos (Wikimedia Commons, CC0/Public Domain, list assets/pics/CREDITS.txt), 1 se 10 numbers ke counting cards, colours ke rang wahi. Jin words ki photo abhi nahi, un par koi picture nahi dikhti
 - [x] 22 Dec: ghar ki 5 photos (table, lamp, clock, cup, spoon) aur 10 shapes ke cards add kiye (v0.3.2 mein jayenge, abhi release nahi)
 - [x] 22 Dec: v0.3.2 banaya: bachon ke 115 words par pictures (85 real photos + colours/numbers/shapes ke cards). Abhi bina picture: family, feelings, actions, body, aur kuch words (milk, yogurt, sandwich, chicken, cloud, wind, rainbow, park, shop, market, zoo, pilot, baker, motorbike, kite, cap, blocks, robot, mango, lemon, guava, fan, mirror waghera)
-- [ ] Agli baar lagani hain: door, window, bed ki photos (wordpower-data/photos-pending/)
-- [ ] 25 Dec: owner ne flat drawings ki jagah 3D ya apne idiom cartoons kahe. 20 words ke cards idiom cartoons se tayyar (wordpower-data/photos-pending/idiom-cartoons/), owner ko sample bheja; haan ke baad plugin mein lagane hain. Pngtree watermark wale cartoons (115, 118, 154) istemal nahi karne
+- [x] 25 Dec: owner ne flat drawings ki jagah apne idiom cartoons kahe, 20 words ka sample manzoor. **v0.4.2** banaya: ye 20 + door, window, bed = 138 kids words par picture. Pngtree watermark wale cartoons (115, 118, 154) istemal nahi karne
+- [ ] easy-peasy-wordpower **v0.4.2** upload karna hai (0.4.1 ki jagah seedha ye), phir live check
 - [ ] Baqi 21 logon wale words (body 9, family 9, jump, clap, sleepy) 3D mein banane hain: ElevenLabs image taqreeban 190 credits har ek, credits 11 Jan ko reset. Pehle owner se poochna
 - [ ] Baqi bachon ke words (body, mango, orange, lemon, guava, kite, teddy, shoes, sweater, cap, house ki cheezen aur 110 naye words) ki photos: Wikimedia rate limit ki wajah se dheere. v0.3.1 live hone ke baad ye Media Library mein upload karke import "img" se lag sakti hain (plugin dobara upload ki zaroorat nahi)
 - [ ] Baron ke words ki photos baad mein (isi Media Library tareeqe se)
 - [ ] v0.3.1 upload ke baad phone par dobara check karna
 - [x] 21 Dec (owner ke kehne par): website par naye words dale: adult batches 3 se 10 (800 words), sab 18 topic packs bhar diye (15 har ek), bachon ke sab 20 stations bhar diye (10 har ek). Ab 1272 adult + 200 kids words. Copy: wordpower-data/
 - [x] 21 Dec: rozana wala WordPower task dobara chala diya (14:13 PKT, 3 batches roz). Kids words ko dobara bhejne se wo station badal leta hai, ye hifazati rule task mein dal diya
+- [x] 25 Dec (owner ke kehne par): adult batches 23 se 27 live (500 words), dobara parh kar check kiye. Ab 2972 adult + 200 kids words. Copy: wordpower-data/2026-12-25-batch23..27.json. Rozana task batch 28 se chalega
 - [ ] Kids map ke baqi worlds (Story City, Explorer Hills, Thinker Island, Master Mountain) mein abhi koi station nahi; naye stations ke liye plugin mein naam dalne honge
 
 ## Blogs

@@ -1,0 +1,152 @@
+@ 251
+U: اعتماد سے اپنا تعارف
+W: What are you good at? Tell the class one thing. = آپ کس کام میں اچھے ہیں؟ کلاس کو ایک بات بتائیں۔
+S: Let me *introduce* myself. / I *enjoy* playing football. / I am *interested in* science. / I am *good at* drawing. / My *goal* is to become a doctor. / I feel *confident* today.
+D: Mr. Lemon: Please introduce yourself. / Bilal: Hello, I'm Bilal. I'm from Quetta. / Mr. Lemon: What are you interested in, Bilal? / Bilal: I'm interested in chess and science. / Mr. Lemon: Great! What is your goal? / Bilal: My goal is to become a chess champion.
+Q: Where is Bilal from? = Quetta | Lahore | Karachi / What is Bilal good at? = Chess | Cricket | Singing / What does Ali ask Bilal? = To teach him chess | To go home | To play football
+C: Stand up tall and say your name, / Tell us your favourite sport or game. / What are you good at? What is your goal? / Speak with your heart and a confident soul!
+M: Introduce yourself in 5 sentences. Say your name, your city, what you enjoy, what you are good at and your goal. = Hello, I'm Hira. I'm from Faisalabad. I enjoy reading stories. I'm good at maths. My goal is to become an engineer.
+@ 256
+U: کل اور پچھلا ہفتہ
+W: What did you do yesterday evening? = آپ نے کل شام کیا کیا؟
+S: Last week I *went* to Murree. / Yesterday we *ate* fish and chips. / I *saw* a big elephant at the zoo. / Ali *played* cricket after school. / We *visited* my aunt on Sunday. / I *watched* a match with Baba.
+D: Sara: What did you do on Sunday, Ali? / Ali: I went to the zoo with my cousins. / Sara: Did you see the lions? / Ali: Yes, I did. They were sleeping! / Sara: Did you eat ice cream? / Ali: No, I didn't. We ate corn.
+Q: Why did Ali wake up late? = His alarm didn't ring | He was sick | It was Sunday / What did he forget? = His homework | His lunch | His shoes / Who shared a sandwich with him? = Mr. Lemon | Sara | The teacher
+C: Yesterday I played, yesterday I ran, / Last week I went to see my gran. / I ate and I watched and I saw the sea, / What did you do? Tell it to me!
+M: Write a diary for last Sunday. Write 5 sentences in the past. = Last Sunday was a good day. In the morning, I visited my grandparents. We ate biryani for lunch. In the evening, I played cricket. I went to bed at nine o'clock.
+@ 261
+U: کہانی سنانا
+W: What is your favourite story? Who is in it? = آپ کی پسندیدہ کہانی کون سی ہے؟ اس میں کون کون ہے؟
+S: *First*, the crow saw a pot. / *Then* it dropped stones into the pot. / *After that*, the water came up. / *Suddenly*, we heard a loud noise. / *Finally*, the crow drank the water. / *Once upon a time*, there was a clever crow.
+D: Teacher: Who can tell a story? / Ayesha: I can! Once upon a time, there was a lion. / Teacher: What happened first? / Ayesha: First, the lion went to sleep. Then a mouse ran over him. / Teacher: What happened after that? / Ayesha: Suddenly, the lion woke up!
+Q: What disappeared? = The trophy | The ball | The bus / Who found footprints? = Sara | Ali | The principal / What was Mr. Lemon doing? = Painting the trophy | Sleeping | Playing cricket
+C: Once upon a time, my friend, / Every story has an end! / First and then and after that, / Suddenly, a big black cat!
+M: Write a short story in 5 sentences. Use First, Then, Suddenly and Finally. = Once upon a time, a boy found a little cat. First, he gave it milk. Then he took it home. Suddenly, his mother came in. Finally, she smiled and said yes.
+@ 266
+U: چیزوں کا موازنہ
+W: Which is faster, a horse or a car? = کون زیادہ تیز ہے، گھوڑا یا گاڑی؟
+S: An elephant is *bigger* than a horse. / A plane is *faster* than a bus. / My new pen is *better* than my old pen. / This book is *more interesting* than that one. / My mother is *the best* cook in the world. / K2 is *the highest* mountain in Pakistan.
+D: Ali: I think football is better than cricket. / Sara: No! Cricket is more interesting. / Ali: Football is faster. / Sara: That is true. But cricket is the most popular sport here. / Ali: OK. Which team is the best? / Sara: Our school team, of course!
+Q: Who is the fastest at the start? = Ali | Bilal | Sara / What happens to Ali? = He falls into a puddle | He wins the race | He goes home / Who finishes first? = Bilal | Mr. Lemon | Ali
+C: Big, bigger, the biggest tree, / Fast, faster, faster than me! / Good and better and best of all, / Tall, taller, ten feet tall!
+M: Compare two animals or two cities in 5 sentences. = A cheetah is faster than an elephant. An elephant is bigger than a cheetah. A cheetah is more dangerous. An elephant is heavier. I think the elephant is the best animal.
+@ 271
+U: مستقبل کے منصوبے
+W: What are you going to do this weekend? = آپ اس ہفتے کے آخر میں کیا کرنے والے ہیں؟
+S: I am *going to* visit my grandparents. / I think it *will* rain tomorrow. / We have a *plan* for the party. / I play cricket at the *weekend*. / We are going to Skardu for the *holiday*. / I will be in Class 7 *next year*.
+D: Bilal: What are you going to do in the holidays? / Ayesha: I'm going to visit my cousins in Karachi. / Bilal: How are you going to go? / Ayesha: We're going to go by train. / Bilal: I think it will be fun! / Ayesha: Yes! I will send you a photo.
+Q: What is the club going to do? = Put on a play | Go to the zoo | Play a match / Who is going to write the script? = Sara | Bilal | Ali / Why does Ali forget his lines? = He doesn't practise | He is sick | He is asleep
+C: What will you do? Where will you go? / I'm going to see the mountains and snow! / I will read and I will play, / I have a plan for every day!
+M: Write to a friend about your holiday plans. Write 5 sentences. = Dear Ali, next month I'm going to visit Swat. We're going to go by car. I think it will be cold there. I'm going to take many photos. What are you going to do?
+@ 276
+U: ٹیکنالوجی اور گیمز
+W: Do you play games on a phone or a tablet? How long? = کیا آپ فون یا ٹیبلٹ پر گیمز کھیلتے ہیں؟ کتنی دیر؟
+S: I read stories on my *tablet*. / This *app* helps me learn English. / We have an *online* class on Monday. / My brother plays a *video game*. / One hour of *screen time* is enough. / Never share your *password*.
+D: Mama: Ayesha, how long is your screen time today? / Ayesha: One hour, Mama. / Mama: What are you doing on the tablet? / Ayesha: I'm using an app to learn English. / Mama: Good. Did you share your password? / Ayesha: No, Mama. I never share it!
+Q: Who sends Ayesha a message? = A stranger | Sara | Her teacher / What does the stranger ask? = Her school's name | Her favourite colour | The time / What does Ayesha do? = She tells her mother | She sends the name | She shares her password
+C: Tablet, app and video game, / Never share your school or name! / One hour on, then go and play, / Keep your password safe each day!
+M: Is screen time good or bad? Write 5 sentences with your reasons. = I think screen time is good in small amounts. I use my tablet to learn English. But too much screen time is bad for our eyes. One hour a day is enough. After that, we should play outside.
+@ 281
+U: ہمارا ماحول
+W: What can you do to keep your street clean? = اپنی گلی صاف رکھنے کے لیے آپ کیا کر سکتے ہیں؟
+S: We should *recycle* old paper. / Don't throw *plastic* in the river. / Smoke from cars makes *pollution*. / Let's *plant trees* in our school. / Turn off the tap and *save* water. / Don't *waste* food.
+D: Sara: Look at this river! It's full of plastic. / Ali: That's terrible. The fish can't live here. / Sara: What should we do? / Ali: We should clean it together. / Sara: If we ask our friends, we will finish quickly. / Ali: Great idea! Let's go on Saturday.
+Q: What is in the river? = Plastic bottles | Boats | Trees / How many people come to help? = 50 | 5 | 500 / What does the sign say? = Please don't throw plastic | No swimming | Welcome
+C: Recycle the paper, recycle the tin, / Put all your rubbish inside the bin! / Plant a tree and watch it grow, / Clean air, clean water, that's how we go!
+M: Write 5 rules for a clean and green school. = We should put rubbish in the bin. We should plant trees. We should turn off the lights. We shouldn't waste water. If we work together, our school will be cleaner.
+@ 286
+U: کھانا بنانا اور ترکیبیں
+W: What food can you make? Who cooks with you? = آپ کون سا کھانا بنا سکتے ہیں؟ آپ کے ساتھ کون پکاتا ہے؟
+S: *Cut* the mangoes into small pieces. / *Mix* the flour and the water. / *Boil* the eggs for ten minutes. / *Fry* the onions in a pan. / This is my grandma's *recipe* for kheer. / The *ingredients* are milk, rice and sugar.
+D: Ayesha: What are we making today, Mama? / Mama: Aloo paratha. First, boil the potatoes. / Ayesha: OK. What do I do then? / Mama: Then mix them with salt and spices. / Ayesha: Can I add chilli? / Mama: Yes, but only a little!
+Q: What do Ayesha and Sara make? = Aloo paratha | Pizza | Kheer / What does Mr. Lemon add? = Too much chilli | Too much sugar | An egg / What do they make to cool it? = Yoghurt raita | Mango juice | Tea
+C: Cut and mix and boil and fry, / Cooking dinner, you and I! / Add some sugar, add some spice, / Mmm, this recipe is nice!
+M: Write a simple recipe. Write the ingredients and 4 steps. = Fruit Salad. Ingredients: one apple, two bananas and some grapes. First, wash the fruit. Then cut it into small pieces. After that, mix it in a bowl. Finally, serve it cold.
+@ 291
+U: راستہ بتانا
+W: How do you go from your house to the market? = آپ اپنے گھر سے بازار کیسے جاتے ہیں؟
+S: *Go straight* along this road. / *Turn left* at the bank. / *Turn right* at the traffic lights. / The school is *opposite* the park. / The shop is on the *corner*. / The bakery is *between* the bank and the mosque.
+D: Woman: Excuse me, where is the post office? / Bilal: Go straight and turn right at the traffic lights. / Woman: Is it near the bank? / Bilal: Yes, it's opposite the bank. / Woman: Is it far from here? / Bilal: No, it's five minutes on foot.
+Q: Where does Mr. Lemon find the map? = In the library | In the park | At home / Where does the map start? = At the main gate | At the canteen | At the market / What is the second treasure? = A cake | Gold | A book
+C: Go straight, go straight, then turn to the right, / Stop at the corner, the red traffic light! / Turn to the left, it's opposite me, / Between the bank and the tall mango tree!
+M: Tell a friend how to get from the school to your house. Write 5 sentences. = From the school, go straight along the main road. Turn left at the bakery. Walk past the mosque. My house is on the right. It is opposite a small park.
+@ 296
+U: صحت اور جسم
+W: What do you do when you have a fever? = جب آپ کو بخار ہو تو آپ کیا کرتے ہیں؟
+S: I have a *headache*. The music is too loud. / Bilal has a *fever*. He feels very hot. / She has a bad *cough*. / I ate too much. I have a *stomach ache*. / Take this *medicine* after dinner. / You are tired. You should *rest*.
+D: Doctor: Hello, Bilal. What's the matter? / Bilal: I have a fever and a headache. / Doctor: Do you have a cough too? / Bilal: No, I don't. / Doctor: You should rest and drink a lot of water. / Bilal: Thank you, doctor. Can I play chess in bed?
+Q: What does Bilal have on Thursday? = A fever | A cough | A new book / What does his mother say? = You should rest | You should practise | Go to school / What happens on Saturday? = He wins the match | He goes to hospital | He sleeps all day
+C: What's the matter? What is wrong? / Rest in bed the whole day long! / Take your medicine, drink your tea, / Soon you'll be as well as me!
+M: Your friend has a cold. Write a message with 4 pieces of advice. = Dear Ali, I am sorry you have a cold. You should rest at home. You should drink warm water with honey. You shouldn't eat ice cream. Get well soon!
+@ 301
+U: پاکستان اور دنیا
+W: What is Pakistan famous for? = پاکستان کس چیز کے لیے مشہور ہے؟
+S: Pakistan is a beautiful *country*. / Islamabad is the *capital* of Pakistan. / Pakistan is *famous* for its high mountains. / Our *culture* has colourful clothes and music. / Urdu is our national *language*. / Our *flag* is green and white.
+D: Emma: Hi, Sara! What is the capital of Pakistan? / Sara: It's Islamabad. What is the capital of the UK? / Emma: It's London. What language do you speak? / Sara: I speak Urdu, Punjabi and English. / Emma: Wow! What is Pakistan famous for? / Sara: It's famous for K2 and colourful trucks.
+Q: Where is Emma from? = The UK | Turkey | China / What does Emma say about the weather? = It rains almost every day | It is very hot | It snows every day / What photo does Sara send? = A photo of biryani | A photo of a truck | A photo of her cat
+C: Green and white, our flag flies high, / Snowy mountains touch the sky! / Many a language, one big heart, / Pakistan, you're a work of art!
+M: Write to a pen pal about Pakistan. Write 5 sentences. = Dear Emma, I live in Pakistan. The capital is Islamabad. We speak Urdu and many other languages. Pakistan is famous for K2. I hope you will visit my country one day!
+@ 306
+U: خریداری اور پیسے
+W: Do you save money? What do you want to buy? = کیا آپ پیسے بچاتے ہیں؟ آپ کیا خریدنا چاہتے ہیں؟
+S: This shirt is not my *size*. / The gold watch is very *expensive*. / These pencils are *cheap*. They are only ten rupees. / There is a 20% *discount* on shoes. / Can I *try on* this jacket? / I *save* fifty rupees every week.
+D: Sara: Excuse me. Can I try on these shoes? / Shopkeeper: Of course. What size are you? / Sara: Size 36, please. How much are they? / Shopkeeper: They are 2,000 rupees. / Sara: That's expensive. Is there a discount? / Shopkeeper: Yes, today there is a 10% discount.
+Q: How much is the bat? = 4,000 rupees | 200 rupees | 400 rupees / How much does Ali save every week? = 200 rupees | 20 rupees | 1,000 rupees / Why does he have money left? = There is a discount | He finds money | Baba pays for it
+C: Is it cheap or is it dear? / Is there any discount here? / Try it on, then look and see, / Save your money, just like me!
+M: Write about something you want to buy. How much is it? How will you save? Write 5 sentences. = I want to buy a new school bag. It costs 1,500 rupees. That is expensive for me. I'm going to save 100 rupees every week. After 15 weeks, I will buy the bag.
+@ 311
+U: مشورہ دینا
+W: It is Saturday. What can we do together? = آج ہفتہ ہے۔ ہم مل کر کیا کر سکتے ہیں؟
+S: *Let's* go to the park. / *Why don't we* watch a film? / *How about* visiting the museum? / That's a *good idea*! / It's hot. Let's go swimming *instead*. / I *agree* with you.
+D: Ali: It's a holiday tomorrow. What can we do? / Sara: Why don't we go to the zoo? / Ali: It's too hot. How about the swimming pool? / Sara: Hmm, I can't swim. / Ali: OK, let's go to the library instead. / Sara: That's a good idea!
+Q: What does Ali want for the party? = A cricket match | A film | Cooking / What does Sara say? = Why don't we vote? | Let's go home | I am hungry / What do they do at the end? = A little of everything | Nothing | Only a film
+C: Let's go here and let's go there, / Why don't we visit the city fair? / How about a game or two? / That's a good idea! I'm coming too!
+M: Write a group chat about plans for Saturday. Write 5 lines. = Ali: Let's meet on Saturday. Sara: Good idea! Why don't we go to the park? Bilal: It's very hot. How about the museum instead? Ayesha: I agree. Ali: Great! Let's meet at ten.
+@ 316
+U: احساسات اور مسائل
+W: What do you do when you feel sad? = جب آپ اداس ہوتے ہیں تو کیا کرتے ہیں؟
+S: I am *worried* about my exam. / Sara was *upset* because she lost her pen. / I feel *confident* when I practise. / Baba is *stressed* because he has a lot of work. / Let's *solve* this problem together. / Good friends *support* you.
+D: Mr. Lemon: What's wrong, Ayesha? / Ayesha: I feel upset. Sara isn't talking to me. / Mr. Lemon: Why don't you talk to her? / Ayesha: I'm worried. Maybe she is angry. / Mr. Lemon: Say sorry and tell her how you feel. / Ayesha: You're right. I will talk to her today.
+Q: What do Ayesha and Sara argue about? = A school project | A toy | A film / How does Ayesha feel? = Upset | Proud | Hungry / What do they do at the end? = Finish the project together | Stop talking | Change schools
+C: When you're worried, when you're sad, / Talk to a friend and you'll feel glad! / Every problem, big or small, / We can solve it, one and all!
+M: A friend writes: "I am worried about my exam." Write an answer with advice in 5 sentences. = Dear Friend, don't worry. Why don't you make a study plan? You should study a little every day. You should sleep early too. I know you can do it!
+@ 321
+U: زندگی کے تجربات
+W: Have you ever seen snow? Where? = کیا آپ نے کبھی برف دیکھی ہے؟ کہاں؟
+S: Have you *ever* seen snow? / I have *never* ridden a camel. / I have *already* finished my homework. / I have *tried* gol gappay. / I have *been to* Murree two times. / I have *met* a famous player.
+D: Bilal: Have you ever been to Hunza, Sara? / Sara: No, I haven't. Have you? / Bilal: Yes, I have. It's beautiful! / Sara: Have you ever ridden a horse? / Bilal: Yes, but I fell off! / Sara: Oh no! I've never tried it.
+Q: What is a bucket list? = Things he wants to do | Things to buy | A shopping bag / Where does Ali take him? = To Clifton Beach | To a farm | To Hunza / What happens on the horse? = He falls off | He sleeps | He sings
+C: Have you ever climbed a tree? / Have you ever seen the sea? / Yes, I have and no, I haven't, / Let's go on a big adventure!
+M: Write your own bucket list: 2 things you have done and 3 things you have never done. = I have been to Lahore Fort. I have tried mango lassi. I have never seen snow. I have never ridden a camel. I have never flown in a plane.
+@ 326
+U: سکول اور گھر کے اصول
+W: What rules do you have at home? = آپ کے گھر میں کون سے اصول ہیں؟
+S: You *must* wash your hands before lunch. / We *mustn't* run in the corridor. / I *have to* wake up early on Monday. / Phones are not *allowed* in class. / The first *rule* is: listen to others. / My school *uniform* is blue and white.
+D: Teacher: Welcome! Let's talk about our rules. / Ali: Do we have to wear a uniform? / Teacher: Yes, you must wear it every day. / Ali: Can we use phones in class? / Teacher: No, you mustn't. Phones are not allowed. / Ali: OK, teacher. I understand.
+Q: What does Mr. Lemon become for a day? = Headteacher | Doctor | Cook / What happens in the corridor? = Someone falls | They dance | They sing / What does Mr. Lemon learn? = Rules keep us safe | Rules are bad | Lunch is late
+C: Must and mustn't, have to too, / Rules are good for me and you! / Walk, don't run, and wait in line, / Then our school day will be fine!
+M: Write 5 rules for your classroom. Use must, mustn't and have to. = We must listen to the teacher. We mustn't run in class. We have to wear our uniform. We mustn't eat in class. We must be kind to everyone.
+@ 331
+U: مشہور لوگ
+W: Who is your hero? Why? = آپ کا ہیرو کون ہے؟ کیوں؟
+S: Edhi was *born* in 1928. / She is *famous* for her poems. / Zara *invented* a water cart. / Our team *won* the match. / Edhi *founded* a home for children. / My grandmother is my *hero*.
+D: Teacher: Who is your hero, Bilal? / Bilal: My hero is Abdul Sattar Edhi. / Teacher: When was he born? / Bilal: He was born in 1928. / Teacher: What did he do? / Bilal: He founded the Edhi Foundation and helped poor people.
+Q: How old is Zara? = 12 | 20 | 8 / What is the problem in her village? = Water is far away | There is no school | It is cold / What does she invent? = A cart with big wheels | A phone | A bridge
+C: Who was born and where and when? / Tell me about them once again! / They helped, they built, they won, they tried, / Heroes always walk with pride!
+M: Write about your hero in 5 sentences. = My hero is my grandfather. He was born in a small village. He was a teacher for forty years. He helped many poor children. I want to be kind like him.
+@ 336
+U: اپنی رائے دینا
+W: Which is better, a cat or a dog? Why? = بلی بہتر ہے یا کتا؟ کیوں؟
+S: *I think* reading is fun. / *I agree* with your idea. / *I disagree*. Homework is useful. / I like cats *because* they are quiet. / *In my opinion*, uniforms are a good idea. / Give me one good *reason*.
+D: Bilal: I think cats are better pets than dogs. / Ayesha: Why do you think so? / Bilal: Because they are clean and quiet. / Ayesha: I see your point, but dogs protect the house. / Bilal: That's true. Dogs are loyal too. / Ayesha: In my opinion, both are great!
+Q: What is the debate about? = Cats and dogs | School uniforms | Football / Why does Bilal like cats? = They are clean and quiet | They are big | They are loyal / Who rings a bell? = Mr. Lemon | Sara | Ali
+C: I think this and you think that, / You like a dog and I like a cat! / Tell me why, give reasons too, / I listen to me, I listen to you!
+M: Should students have homework every day? Write your opinion in 5 sentences. = In my opinion, students should have a little homework every day. It helps us remember the lesson. But too much homework makes us tired. We need time to play too. So I think thirty minutes is enough.
+@ 341
+U: پریزنٹیشن دینا
+W: Have you ever talked in front of a class? How did you feel? = کیا آپ نے کبھی کلاس کے سامنے بات کی ہے؟ کیسا لگا؟
+S: Ali has a *presentation* today. / The *topic* is why we need trees. / My *first point* is that trees give us oxygen. / *Secondly*, trees keep our cities cool. / In *conclusion*, we should plant more trees. / Look at the *audience* and smile.
+D: Sara: Are you ready for your presentation, Ali? / Ali: Not really. I'm nervous. / Sara: What is your topic? / Ali: Cricket. What if I forget everything? / Sara: Practise in front of a mirror. Look at the audience and smile. / Ali: Thank you, Sara. I will try!
+Q: What is Ali's topic? = Cricket | Trees | Animals / Where does Sara tell him to practise? = In front of a mirror | In the park | On the bus / How does Ali feel at the end? = It was fun | He is angry | He is sick
+C: Stand up straight and take a breath, / Say your topic, right and left! / First point, second, then the end, / Thank you for listening, every friend!
+M: Write a short presentation about your favourite animal: a greeting, two points and an ending. = Good morning, everyone. Today I'm going to talk about elephants. My first point is that elephants are very clever. Secondly, they live in big families. To sum up, elephants are amazing animals. Thank you for listening.

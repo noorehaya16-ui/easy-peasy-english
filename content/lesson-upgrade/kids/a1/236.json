@@ -1,0 +1,113 @@
+{
+ "lesson_id": 236,
+ "level": "a1",
+ "title": "Polite English: New Words",
+ "content": "<h3>Goal</h3>\n<p><strong>CEFR level: A1 (Kids).</strong></p>\n<ul>\n<li>I can say 6 words: please, thank you, sorry, excuse me, may I, welcome.</li>\n<li>I can say: Can I have some water, please?</li>\n<li>I can write the new words.</li>\n</ul>\n<p class=\"epe-urdu\">آج کا موضوع: اخلاق والے الفاظ۔ ہم 6 نئے انگریزی الفاظ سیکھیں گے اور ان سے چھوٹے جملے بولیں گے۔</p>\n\n<h3>Warm Up</h3>\n<p>What do you say when someone helps you?</p>\n<p class=\"epe-urdu\">جب کوئی آپ کی مدد کرے تو آپ کیا کہتے ہیں؟</p>\n\n<h3>New Words</h3>\n<p>Tap each word card below to hear it. Say the word two times. Then say the sentence.</p>\n<p class=\"epe-urdu\">نیچے ہر لفظ پر ٹیپ کریں اور سنیں۔ لفظ دو بار بولیں، پھر جملہ بولیں۔</p>\n<table><tr><th>Word</th><th>Say It</th></tr>\n<tr><td><strong>please</strong></td><td>Can I have some water, please?</td></tr>\n<tr><td><strong>thank you</strong></td><td>Thank you for the gift.</td></tr>\n<tr><td><strong>sorry</strong></td><td>I am sorry I am late.</td></tr>\n<tr><td><strong>excuse me</strong></td><td>Excuse me, where is the bakery?</td></tr>\n<tr><td><strong>may I</strong></td><td>May I come in?</td></tr>\n<tr><td><strong>welcome</strong></td><td>You are welcome.</td></tr>\n</table>\n\n<h3>Listen And Sing: Polite English Chant</h3>\n<p>Tap Listen. Clap your hands and say it with your teacher.</p>\n<p class=\"epe-urdu\">Listen دبائیں۔ تالی بجائیں اور ٹیچر کے ساتھ بولیں۔</p>\n<p>Please and thank you, sorry too,<br>\nMagic words for me and you!<br>\nExcuse me, may I, yes, you can,<br>\nBe polite, my little friend!</p>\n\n<h3>Practice</h3>\n<p>Tap the right word.</p>\n<p class=\"epe-urdu\">صحیح لفظ پر ٹیپ کریں۔</p>\n<ol>\n<li>[[*Thank you / please / sorry]] for the gift. (شکریہ)</li>\n<li>I am [[*sorry / Thank you / welcome]] I am late. (معاف کیجیے)</li>\n<li>[[*Excuse me / Thank you / please]], where is the bakery? (سنیے / معاف کیجیے)</li>\n<li>[[*May I / please / Excuse me]] come in? (کیا میں)</li>\n<li>You are [[*welcome / May I / sorry]]. (خوش آمدید / کوئی بات نہیں)</li>\n</ol>\n<p>Write the missing word.</p>\n<p class=\"epe-urdu\">خالی جگہ میں صحیح لفظ لکھیں۔</p>\n<ol>\n<li>Can I have some water, [[please]]? (براہ مہربانی)</li>\n<li>[[Thank you]] for the gift. (شکریہ)</li>\n<li>I am [[sorry]] I am late. (معاف کیجیے)</li>\n</ol>\n\n<h3>Trace And Write</h3>\n<p>Open the Games tab and trace the words with your finger. Then copy this sentence in your notebook and here.</p>\n<p class=\"epe-urdu\">گیمز والے حصے میں انگلی سے الفاظ لکھیں۔ پھر یہ جملہ کاپی میں اور یہاں لکھیں۔</p>\n<p><strong>Can I have some water, please?</strong></p>\n<p>[[write: Can I have some water, please?]]</p>\n\n<h3>Speak And Record</h3>\n<p>Say it with your own words. Then open the Games tab, tap the microphone and record it for your teacher.</p>\n<p class=\"epe-urdu\">یہ جملہ اپنے الفاظ کے ساتھ بولیں۔ پھر گیمز میں مائیک دبا کر ریکارڈ کریں تاکہ ٹیچر سن سکیں۔</p>\n<p><strong>Can I ___, please? May I ___? Excuse me. I'm sorry.</strong></p>\n\n<h3>Parent Corner</h3>\n<p class=\"epe-urdu\">والدین کے لیے: آج کا موضوع: اخلاق والے الفاظ۔ بچے نے 6 نئے انگریزی الفاظ سیکھے۔ گھر میں 5 منٹ: بچے کو الفاظ والے کارڈ سنائیں، بچہ لفظ دہرائے اور ایک چھوٹا جملہ بولے۔ غلطی ہو تو ڈانٹیں نہیں، صحیح لفظ دوبارہ بول کر سنا دیں۔</p>\n\n<h3>Homework</h3>\n<p>Draw 4 pictures for the new words. Write the English word under each picture. Then play all the games for this lesson.</p>\n<p class=\"epe-urdu\">نئے الفاظ کی 4 تصویریں بنائیں اور ہر تصویر کے نیچے انگریزی لفظ لکھیں۔ پھر اس سبق کی تمام گیمز کھیلیں۔</p>\n\n<h3>Answers</h3>\n<ul>\n<li><strong>Practice:</strong> 1. Thank you; 2. sorry; 3. Excuse me; 4. May I; 5. welcome; 6. please; 7. Thank you; 8. sorry</li>\n</ul>\n",
+ "add_games": [
+  {
+   "game_type": "memory_match",
+   "title": "Memory Match",
+   "instructions": "Turn over two cards. Find the picture and the word that match.",
+   "pairs": [
+    {
+     "word": "please",
+     "image_key": "please",
+     "urdu": "براہ مہربانی"
+    },
+    {
+     "word": "thank you",
+     "image_key": "thank-you",
+     "urdu": "شکریہ"
+    },
+    {
+     "word": "sorry",
+     "image_key": "sorry",
+     "urdu": "معاف کیجیے"
+    },
+    {
+     "word": "excuse me",
+     "image_key": "excuse-me",
+     "urdu": "سنیے / معاف کیجیے"
+    },
+    {
+     "word": "may I",
+     "image_key": "may-i",
+     "urdu": "کیا میں"
+    },
+    {
+     "word": "welcome",
+     "image_key": "welcome",
+     "urdu": "خوش آمدید / کوئی بات نہیں"
+    }
+   ]
+  },
+  {
+   "game_type": "sentence_builder",
+   "title": "Build The Sentence",
+   "instructions": "Listen, then put the words in the right order.",
+   "sentences": [
+    {
+     "audio_text": "Can I have some water, please?",
+     "answer_words": [
+      "Can",
+      "I",
+      "have",
+      "some",
+      "water,",
+      "please?"
+     ]
+    },
+    {
+     "audio_text": "Thank you for the gift.",
+     "answer_words": [
+      "Thank",
+      "you",
+      "for",
+      "the",
+      "gift."
+     ]
+    },
+    {
+     "audio_text": "I am sorry I am late.",
+     "answer_words": [
+      "I",
+      "am",
+      "sorry",
+      "I",
+      "am",
+      "late."
+     ]
+    },
+    {
+     "audio_text": "Excuse me, where is the bakery?",
+     "answer_words": [
+      "Excuse",
+      "me,",
+      "where",
+      "is",
+      "the",
+      "bakery?"
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "trace",
+   "title": "Trace It",
+   "instructions": "Trace with your finger.",
+   "letters": [
+    "please",
+    "sorry",
+    "welcome"
+   ]
+  },
+  {
+   "game_type": "speak_and_record",
+   "title": "Say It",
+   "instructions": "Tap the microphone and speak. Your teacher will listen.",
+   "prompts": [
+    "Can I ___, please? May I ___? Excuse me. I'm sorry."
+   ]
+  }
+ ]
+}

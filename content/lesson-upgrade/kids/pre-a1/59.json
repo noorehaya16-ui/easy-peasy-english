@@ -1,0 +1,197 @@
+{
+ "lesson_id": 59,
+ "level": "pre-a1",
+ "title": "My Home: Phonics And Song",
+ "content": "<h3>Goal</h3>\n<p><strong>CEFR level: Pre A1 (Kids).</strong></p>\n<ul>\n<li>I can hear and say these sounds: k, d.</li>\n<li>I can sing the song with actions.</li>\n<li>I can write the letters.</li>\n</ul>\n<p class=\"epe-urdu\">آج ہم حروف کی آوازیں سنیں گے اور بولیں گے: k, d۔ پھر گانا گائیں گے۔</p>\n\n<h3>Warm Up</h3>\n<p>Listen to your teacher. Say the sound, not the name of the letter.</p>\n<p class=\"epe-urdu\">ٹیچر کو سنیں۔ حرف کا نام نہیں، اس کی آواز بولیں۔</p>\n\n<h3>New Sounds</h3>\n<table><tr><th>Letter</th><th>Words With This Sound</th></tr>\n<tr><td><strong>K k</strong></td><td>kitchen, kite, king</td></tr>\n<tr><td><strong>D d</strong></td><td>door, doll, dog</td></tr>\n</table>\n<p>Say the sound three times. Then say each word slowly and listen to the first sound.</p>\n<p class=\"epe-urdu\">آواز تین بار بولیں۔ پھر ہر لفظ آہستہ بولیں اور پہلی آواز سنیں۔</p>\n\n<h3>Practice</h3>\n<p>Tap the right word.</p>\n<p class=\"epe-urdu\">صحیح لفظ پر ٹیپ کریں۔</p>\n<ol>\n<li>Which word starts with <strong>k</strong>? [[*kitchen / door]]</li>\n<li>Which word starts with <strong>k</strong>? [[*kite / doll]]</li>\n<li>Which word starts with <strong>k</strong>? [[*king / dog]]</li>\n<li>Which word starts with <strong>d</strong>? [[*door / kite]]</li>\n<li>Which word starts with <strong>d</strong>? [[*doll / king]]</li>\n</ol>\n<p>Look at the word. Write its first sound: k or d.</p>\n<p class=\"epe-urdu\">لفظ دیکھیں اور اس کی پہلی آواز لکھیں۔</p>\n<ol>\n<li>kitchen: [[k]]itchen</li>\n<li>kite: [[k]]ite</li>\n<li>king: [[k]]ing</li>\n<li>door: [[d]]oor</li>\n<li>doll: [[d]]oll</li>\n<li>dog: [[d]]og</li>\n</ol>\n\n<h3>Listen And Sing: This Is My House</h3>\n<p>Tap Listen. Clap your hands and say it with your teacher.</p>\n<p class=\"epe-urdu\">Listen دبائیں۔ تالی بجائیں اور ٹیچر کے ساتھ بولیں۔</p>\n<p>Here is the door, knock knock knock<br>\nHere is the window, look!<br>\nHere is the kitchen, here is my bed<br>\nThis is my house!</p>\n\n<h3>Song Actions</h3>\n<p>Sing again and do the actions.</p>\n<p class=\"epe-urdu\">دوبارہ گائیں اور ساتھ اشارے کریں۔</p>\n<table><tr><th>Line</th><th>Action</th></tr>\n<tr><td>Here is the door, knock knock knock</td><td>Knock</td></tr>\n<tr><td>Here is the window, look!</td><td>Hands as a window</td></tr>\n<tr><td>Here is the kitchen, here is my bed</td><td>Stir, then sleep</td></tr>\n<tr><td>This is my house!</td><td>Arms make a roof</td></tr>\n</table>\n\n<h3>Trace And Write</h3>\n<p>Open the Games tab and trace the words with your finger. Then copy this sentence in your notebook and here.</p>\n<p class=\"epe-urdu\">گیمز والے حصے میں انگلی سے الفاظ لکھیں۔ پھر یہ جملہ کاپی میں اور یہاں لکھیں۔</p>\n<p><strong>Open the door, please.</strong></p>\n<p>[[write: Open the door, please.]]</p>\n\n<h3>Speak And Record</h3>\n<p>Say it with your own words. Then open the Games tab, tap the microphone and record it for your teacher.</p>\n<p class=\"epe-urdu\">یہ جملہ اپنے الفاظ کے ساتھ بولیں۔ پھر گیمز میں مائیک دبا کر ریکارڈ کریں تاکہ ٹیچر سن سکیں۔</p>\n<p><strong>It is in the ___.</strong></p>\n\n<h3>Parent Corner</h3>\n<p class=\"epe-urdu\">والدین کے لیے: آج بچے نے ان حروف کی آوازیں سیکھیں: k, d۔ گھر میں 5 منٹ: گھر میں ایسی 3 چیزیں ڈھونڈیں جن کا انگریزی نام ان آوازوں سے شروع ہو۔ پھر بچے کے ساتھ گانا گائیں۔</p>\n\n<h3>Homework</h3>\n<p>Sing the song with actions for your family. Write each letter five times. Then play all the games for this lesson.</p>\n<p class=\"epe-urdu\">گھر والوں کو اشاروں کے ساتھ گانا سنائیں۔ ہر حرف پانچ بار لکھیں۔ پھر اس سبق کی تمام گیمز کھیلیں۔</p>\n\n<h3>Answers</h3>\n<ul>\n<li><strong>Practice:</strong> 1. kitchen; 2. kite; 3. king; 4. door; 5. doll; 6. k; 7. k; 8. k; 9. d; 10. d; 11. d</li>\n</ul>\n",
+ "add_games": [
+  {
+   "game_type": "trace",
+   "title": "Trace It",
+   "instructions": "Trace with your finger.",
+   "letters": [
+    "k",
+    "K",
+    "d",
+    "D"
+   ]
+  },
+  {
+   "game_type": "memory_match",
+   "title": "Memory Match",
+   "instructions": "Turn over two cards. Find the picture and the word that match.",
+   "pairs": [
+    {
+     "word": "house",
+     "image_key": "house",
+     "urdu": "گھر"
+    },
+    {
+     "word": "door",
+     "image_key": "door",
+     "urdu": "دروازہ"
+    },
+    {
+     "word": "window",
+     "image_key": "window",
+     "urdu": "کھڑکی"
+    },
+    {
+     "word": "bed",
+     "image_key": "bed",
+     "urdu": "بستر"
+    },
+    {
+     "word": "kitchen",
+     "image_key": "kitchen",
+     "urdu": "باورچی خانہ / کچن"
+    },
+    {
+     "word": "bathroom",
+     "image_key": "bathroom",
+     "urdu": "غسل خانہ"
+    }
+   ]
+  },
+  {
+   "game_type": "listen_and_tap",
+   "title": "Listen and tap",
+   "instructions": "Listen to the word and tap the right picture.",
+   "questions": [
+    {
+     "audio_text": "house",
+     "answer": "house",
+     "options": [
+      "bed",
+      "house",
+      "bathroom",
+      "door"
+     ],
+     "option_image_keys": [
+      "bed",
+      "house",
+      "bathroom",
+      "door"
+     ]
+    },
+    {
+     "audio_text": "door",
+     "answer": "door",
+     "options": [
+      "kitchen",
+      "door",
+      "window",
+      "bathroom"
+     ],
+     "option_image_keys": [
+      "kitchen",
+      "door",
+      "window",
+      "bathroom"
+     ]
+    },
+    {
+     "audio_text": "window",
+     "answer": "window",
+     "options": [
+      "bed",
+      "window",
+      "kitchen",
+      "bathroom"
+     ],
+     "option_image_keys": [
+      "bed",
+      "window",
+      "kitchen",
+      "bathroom"
+     ]
+    },
+    {
+     "audio_text": "bed",
+     "answer": "bed",
+     "options": [
+      "door",
+      "bed",
+      "window",
+      "house"
+     ],
+     "option_image_keys": [
+      "door",
+      "bed",
+      "window",
+      "house"
+     ]
+    },
+    {
+     "audio_text": "kitchen",
+     "answer": "kitchen",
+     "options": [
+      "window",
+      "kitchen",
+      "bathroom",
+      "house"
+     ],
+     "option_image_keys": [
+      "window",
+      "kitchen",
+      "bathroom",
+      "house"
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "sentence_builder",
+   "title": "Build The Sentence",
+   "instructions": "Listen, then put the words in the right order.",
+   "sentences": [
+    {
+     "audio_text": "This is my house.",
+     "answer_words": [
+      "This",
+      "is",
+      "my",
+      "house."
+     ]
+    },
+    {
+     "audio_text": "Open the door, please.",
+     "answer_words": [
+      "Open",
+      "the",
+      "door,",
+      "please."
+     ]
+    },
+    {
+     "audio_text": "I look out of the window.",
+     "answer_words": [
+      "I",
+      "look",
+      "out",
+      "of",
+      "the",
+      "window."
+     ]
+    },
+    {
+     "audio_text": "I sleep in my bed.",
+     "answer_words": [
+      "I",
+      "sleep",
+      "in",
+      "my",
+      "bed."
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "speak_and_record",
+   "title": "Say It",
+   "instructions": "Tap the microphone and speak. Your teacher will listen.",
+   "prompts": [
+    "It is in the ___."
+   ]
+  }
+ ]
+}

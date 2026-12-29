@@ -1,0 +1,111 @@
+{
+ "lesson_id": 336,
+ "level": "a2",
+ "title": "Opinions: New Words",
+ "content": "<h3>Goal</h3>\n<p><strong>CEFR level: A2 (Kids).</strong></p>\n<ul>\n<li>I can say 6 words: I think, I agree, I disagree, because, in my opinion, reason.</li>\n<li>I can say: I think reading is fun.</li>\n<li>I can write the new words.</li>\n</ul>\n<p class=\"epe-urdu\">آج کا موضوع: اپنی رائے دینا۔ ہم 6 نئے انگریزی الفاظ سیکھیں گے اور ان سے چھوٹے جملے بولیں گے۔</p>\n\n<h3>Warm Up</h3>\n<p>Which is better, a cat or a dog? Why?</p>\n<p class=\"epe-urdu\">بلی بہتر ہے یا کتا؟ کیوں؟</p>\n\n<h3>New Words</h3>\n<p>Tap each word card below to hear it. Say the word two times. Then say the sentence.</p>\n<p class=\"epe-urdu\">نیچے ہر لفظ پر ٹیپ کریں اور سنیں۔ لفظ دو بار بولیں، پھر جملہ بولیں۔</p>\n<table><tr><th>Word</th><th>Say It</th></tr>\n<tr><td><strong>I think</strong></td><td>I think reading is fun.</td></tr>\n<tr><td><strong>I agree</strong></td><td>I agree with your idea.</td></tr>\n<tr><td><strong>I disagree</strong></td><td>I disagree. Homework is useful.</td></tr>\n<tr><td><strong>because</strong></td><td>I like cats because they are quiet.</td></tr>\n<tr><td><strong>in my opinion</strong></td><td>In my opinion, uniforms are a good idea.</td></tr>\n<tr><td><strong>reason</strong></td><td>Give me one good reason.</td></tr>\n</table>\n\n<h3>Listen And Sing: Opinions Chant</h3>\n<p>Tap Listen. Clap your hands and say it with your teacher.</p>\n<p class=\"epe-urdu\">Listen دبائیں۔ تالی بجائیں اور ٹیچر کے ساتھ بولیں۔</p>\n<p>I think this and you think that,<br>\nYou like a dog and I like a cat!<br>\nTell me why, give reasons too,<br>\nI listen to me, I listen to you!</p>\n\n<h3>Practice</h3>\n<p>Tap the right word.</p>\n<p class=\"epe-urdu\">صحیح لفظ پر ٹیپ کریں۔</p>\n<ol>\n<li>[[*I agree / because / In my opinion]] with your idea. (میں متفق ہوں)</li>\n<li>[[*I disagree / reason / I think]]. Homework is useful. (میں متفق نہیں)</li>\n<li>I like cats [[*because / reason / I agree]] they are quiet. (کیونکہ)</li>\n<li>[[*In my opinion / reason / I disagree]], uniforms are a good idea. (میری رائے میں)</li>\n<li>Give me one good [[*reason / because / I think]]. (وجہ)</li>\n</ol>\n<p>Write the missing word.</p>\n<p class=\"epe-urdu\">خالی جگہ میں صحیح لفظ لکھیں۔</p>\n<ol>\n<li>[[I think]] reading is fun. (میرا خیال ہے)</li>\n<li>[[I agree]] with your idea. (میں متفق ہوں)</li>\n<li>[[I disagree]]. Homework is useful. (میں متفق نہیں)</li>\n</ol>\n\n<h3>Trace And Write</h3>\n<p>Open the Games tab and trace the words with your finger. Then copy this sentence in your notebook and here.</p>\n<p class=\"epe-urdu\">گیمز والے حصے میں انگلی سے الفاظ لکھیں۔ پھر یہ جملہ کاپی میں اور یہاں لکھیں۔</p>\n<p><strong>I think reading is fun.</strong></p>\n<p>[[write: I think reading is fun.]]</p>\n\n<h3>Speak And Record</h3>\n<p>Say it with your own words. Then open the Games tab, tap the microphone and record it for your teacher.</p>\n<p class=\"epe-urdu\">یہ جملہ اپنے الفاظ کے ساتھ بولیں۔ پھر گیمز میں مائیک دبا کر ریکارڈ کریں تاکہ ٹیچر سن سکیں۔</p>\n<p><strong>I think ___ because ___. I agree with you. I see your point, but ___. In my opinion, ___.</strong></p>\n\n<h3>Parent Corner</h3>\n<p class=\"epe-urdu\">والدین کے لیے: آج کا موضوع: اپنی رائے دینا۔ بچے نے 6 نئے انگریزی الفاظ سیکھے۔ گھر میں 5 منٹ: بچے کو الفاظ والے کارڈ سنائیں، بچہ لفظ دہرائے اور ایک چھوٹا جملہ بولے۔ غلطی ہو تو ڈانٹیں نہیں، صحیح لفظ دوبارہ بول کر سنا دیں۔</p>\n\n<h3>Homework</h3>\n<p>Draw 4 pictures for the new words. Write the English word under each picture. Then play all the games for this lesson.</p>\n<p class=\"epe-urdu\">نئے الفاظ کی 4 تصویریں بنائیں اور ہر تصویر کے نیچے انگریزی لفظ لکھیں۔ پھر اس سبق کی تمام گیمز کھیلیں۔</p>\n\n<h3>Answers</h3>\n<ul>\n<li><strong>Practice:</strong> 1. I agree; 2. I disagree; 3. because; 4. In my opinion; 5. reason; 6. I think; 7. I agree; 8. I disagree</li>\n</ul>\n",
+ "add_games": [
+  {
+   "game_type": "memory_match",
+   "title": "Memory Match",
+   "instructions": "Turn over two cards. Find the picture and the word that match.",
+   "pairs": [
+    {
+     "word": "I think",
+     "image_key": "i-think",
+     "urdu": "میرا خیال ہے"
+    },
+    {
+     "word": "I agree",
+     "image_key": "i-agree",
+     "urdu": "میں متفق ہوں"
+    },
+    {
+     "word": "I disagree",
+     "image_key": "i-disagree",
+     "urdu": "میں متفق نہیں"
+    },
+    {
+     "word": "because",
+     "image_key": "because",
+     "urdu": "کیونکہ"
+    },
+    {
+     "word": "in my opinion",
+     "image_key": "in-my-opinion",
+     "urdu": "میری رائے میں"
+    },
+    {
+     "word": "reason",
+     "image_key": "reason",
+     "urdu": "وجہ"
+    }
+   ]
+  },
+  {
+   "game_type": "sentence_builder",
+   "title": "Build The Sentence",
+   "instructions": "Listen, then put the words in the right order.",
+   "sentences": [
+    {
+     "audio_text": "I think reading is fun.",
+     "answer_words": [
+      "I",
+      "think",
+      "reading",
+      "is",
+      "fun."
+     ]
+    },
+    {
+     "audio_text": "I agree with your idea.",
+     "answer_words": [
+      "I",
+      "agree",
+      "with",
+      "your",
+      "idea."
+     ]
+    },
+    {
+     "audio_text": "I disagree. Homework is useful.",
+     "answer_words": [
+      "I",
+      "disagree.",
+      "Homework",
+      "is",
+      "useful."
+     ]
+    },
+    {
+     "audio_text": "I like cats because they are quiet.",
+     "answer_words": [
+      "I",
+      "like",
+      "cats",
+      "because",
+      "they",
+      "are",
+      "quiet."
+     ]
+    }
+   ]
+  },
+  {
+   "game_type": "trace",
+   "title": "Trace It",
+   "instructions": "Trace with your finger.",
+   "letters": [
+    "because",
+    "reason"
+   ]
+  },
+  {
+   "game_type": "speak_and_record",
+   "title": "Say It",
+   "instructions": "Tap the microphone and speak. Your teacher will listen.",
+   "prompts": [
+    "I think ___ because ___. I agree with you. I see your point, but ___. In my opinion, ___."
+   ]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 === Easy Peasy WordPower ===
-Stable tag: 0.4.1
+Stable tag: 0.4.2
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -17,6 +17,9 @@ Word order uses wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq), da
 Meanings, Urdu and examples are written by Easy Peasy English.
 
 == Changelog ==
+= 0.4.2 =
+* 23 more kids words have a picture: feelings, actions, family, ear and teacher (cartoons from the school's idiom posters), and photos for door, window and bed. 138 of 200 kids words now have one.
+
 = 0.4.1 =
 * The page title and the app no longer touch the edge of a phone screen.
 

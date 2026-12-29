@@ -1,0 +1,353 @@
+@id 739
+@can
+I can write a polite email to book a room.
+I can give the date, the time and the number of people.
+I can ask for equipment in a short list.
+I can ask for a confirmation politely.
+
+# Lead In
+Your presentation is tomorrow at ten. At five to ten you find out that another team is sitting in your room.
+1. What do you need for a good presentation?
+2. What can go wrong with a projector?
+3. Who books rooms in your office or school?
+
+# Your Task = The task
+# Step By Step Guide = Step-by-step guide
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| book | arrange to use a room or a seat | book a room
+| equipment | the things you need for a job | order equipment
+| participant | a person who takes part | ten participants
+| available | free to use | The room is available.
+| confirm | say that something is certain | confirm a booking
+| arrange | plan and prepare | arrange a projector
+| flipchart | big sheets of paper on a stand | write on a flipchart
+| training session | a meeting where you learn a skill | hold a training session
+
+# Useful Phrases =
+# Model Email = Model answer
+
+# Pronunciation: Equipment Words
+- pro-JEC-tor, MI-cro-phone, WHITE-board, e-QUIP-ment, con-FIRM, con-fir-MA-tion
+- Dates: "the seventeenth of March" or "March the seventeenth". We write 17 March, but we say "the" and "of".
+1. "Projector" is strong [[*in the middle / at the start / at the end]].
+2. "17 March" is said [[*the seventeenth of March / seventeen March]].
+
+# Listening: A Call From The Administrator
+> Ms Rehman: Hello, Mr Ahmed. I got your email about the room.
+> Faisal: Thank you for calling. Is everything OK?
+> Ms Rehman: The large room is not free on Wednesday morning. Can I offer you the small one on the third floor?
+> Faisal: How many people can sit there?
+> Ms Rehman: Eight. It has a screen and a whiteboard, but I need to bring a projector.
+> Faisal: That's perfect. We are seven people.
+> Ms Rehman: And do you need tea?
+> Faisal: Yes, please, at eleven. Could you confirm that by email?
+> Ms Rehman: Of course. I'll send it in ten minutes.
+
+1. What is the problem? [[*The large room is not free / The projector is broken / The date is wrong]]
+2. Where is the small room? [[*On the third floor / On the second floor / On the ground floor]]
+3. How many people can sit there? [[*Eight / Seven / Eleven]]
+4. What will Ms Rehman bring? [[*A projector / A whiteboard / A screen]]
+5. When will they have tea? [[*At eleven / At ten / After ten minutes]]
+
+# Reading: The Cable
+On the morning of his big presentation, Kamran was ready. He had thirty slides, a new tie and a glass of water. The room was full. He opened his laptop, took the projector cable and stopped. The cable had the wrong end. It did not fit.
+For five minutes three people looked for another cable. The managers looked at their watches. Then Kamran closed his laptop and picked up a marker. "I have thirty slides," he said, "but only one idea." He drew one big circle on the whiteboard and explained the plan in ten minutes.
+At the end the director stood up. "That was the best presentation this year," she said. "Please lose your cable more often."
+Kamran still writes "one laptop cable (HDMI)" in every room booking. But he also asks for two markers.
+1. What was the problem? [[*The cable didn't fit / The laptop was broken / The room was wrong]]
+2. How many slides did he have? [[*Thirty / Ten / One]]
+3. What did he use in the end? [[*A whiteboard / A microphone / A phone]]
+4. Why does he ask for two markers now? [[*He may need to draw again / He lost one / The director wants one]]
+
+# Grammar In Context: At, On And By
+**at** + clock time: at 10:00. **on** + day or date: on Wednesday, on 17 March. **by** + deadline: by Tuesday. **from ... to**: from 10:00 to 11:30.
+1. The meeting is [[*on / at / in]] Wednesday.
+2. It will start [[*at / on / by]] ten o'clock.
+3. Please confirm the booking [[*by / until / on the]] Tuesday.
+4. We need the room from ten [[to]] eleven thirty.
+
+# Practice
+## Exercise 1: Complete the email
+1. I am writing [[to]] book a meeting room.
+2. The meeting will start [[at]] 10:00 am.
+3. There will [[be]] seven people.
+4. Could you please [[*arrange / arranging / to arrange]] a projector?
+5. I look forward to your [[reply]].
+## Exercise 2: Choose the best subject line
+1. [[*Room booking request: Friday 9 April, 2:00 pm / Hello / Important!!!]]
+## Exercise 3: What is it?
+1. You write on it with a marker. [[*whiteboard / cable / screen]]
+2. It makes your voice louder. [[*microphone / projector / flipchart]]
+3. It shows your slides on the wall. [[*projector / marker / cable]]
+
+# Case Study: Two Teams, One Room
+You booked Room 4 for 10 o'clock and have a confirmation by email. At 9:55 the sales team is sitting there with a client from Dubai. Your seven guests are in the lift.
+1. Who has the right to the room?
+2. Who can move more easily?
+3. What do you say to the sales team and to your guests?
+[[write: We have the confirmation, but the sales team has a client in the room. I say quietly, "I have a booking for ten. I can see that you have a guest. Is there another free room?" We take the small room on the third floor. To my guests I say, "We have a quieter room for you today." After the meeting I talk to the administrator.]]
+
+# Writing: Your Turn = Practice: your turn
+[[write: Subject: Training room request: Friday 9 April, 2:00 pm. Dear Mr Siddiqui, I would like to book a small room for a training session on Friday, 9 April, from 2:00 to 3:00 pm. Nine people will attend, including me. Could you please arrange a projector, a flipchart and a microphone? Please confirm the booking by Wednesday. Thank you for your help. Kind regards, Ayesha Malik, Team Leader]]
+
+# Speaking Task: Book It By Phone
+Work with a partner. Student A needs a room. Student B is the administrator.
+- Student A: say the day, the time, the number of people and two things you need.
+- Student B: one thing is a problem (the room, the time or the projector). Offer another idea.
+Change roles.
+**Your teacher listens for:** clear dates and times, "Could you please ...?", repeating the details at the end.
+
+# Professional Tip
+Go to the room the day before and try the projector with your own laptop. Five minutes on Tuesday can save the first five minutes on Wednesday, and those are the most important ones.
+
+=roleplay
+You need a room for Friday. You write to the administrator.
+* I would like to book a room for Friday, 9 April. = Clear and polite.
+- I want room Friday. = The words are not complete, and it is not polite.
+- Give me the room on Friday. = This is an order.
+
+The large room is not free.
+* No problem. A smaller room is fine too. = Flexible and friendly.
+- This is very bad service. = It does not help you.
+- Cancel the people. = That is not possible!
+
+You need an answer before Tuesday.
+* Could you please confirm the booking by Tuesday? = "By" gives the last time.
+- Could you please confirm until Tuesday? = Use "by" for a deadline.
+- Confirm it fast. = Not polite.
+
+The projector does not work.
+* Could someone help me with the projector, please? = Calm and clear.
+- Who broke it? = This is not useful now.
+- I can't present. = Try to find a solution first.
+
+=order
+Put the email in order.
+Dear Ms Rehman,
+I am writing to book a meeting room.
+The meeting is on 17 March from 10:00 to 11:30.
+Could you please arrange a projector?
+Thank you for your help.
+Kind regards,
+
+Make the question.
+Could you
+please
+confirm
+the booking
+by Tuesday?
+
+Make the sentence.
+There will be
+seven
+people,
+including
+me.
+
+=mistake
+I am writing *for* book a room. = to | "Writing to" + verb.
+The meeting will start *in* 10 am. = at | We say "at" with times.
+There will *seven* people. = be seven | "There will be".
+Could you please *arranging* a projector? = arrange | "Could you" + simple verb.
+Please confirm *until* Tuesday. = by | "By" = not later than.
+I look forward *your* reply. = to your | "Look forward to".
+
+=race
+book = arrange to use a room or seat
+equipment = the things you need for a job
+projector = a machine that shows slides on a wall
+whiteboard = a white board you write on with markers
+flipchart = big sheets of paper on a stand
+participant = a person who takes part
+confirm = say that something is certain
+available = free to use
+training session = a meeting where you learn a skill
+
+=sort
+groups: Equipment | People
+Equipment: projector
+Equipment: cable
+Equipment: microphone
+Equipment: marker
+People: administrator
+People: manager
+People: participant
+People: team leader
+
+=gaps Fill The Booking Email
+Dear Ms. Rehman,
+I am writing to [[book]] a meeting room. The meeting is [[on]] Wednesday, 17 March, [[from]] 10:00 to 11:30.
+There will be seven [[participants]]. Could you please [[arrange]] a projector? Please [[confirm]] the booking by Tuesday.
+extra: until, cable, participate
+
+@id 748
+@can
+I can follow feedback about a presentation.
+I can find the good points and the points to improve.
+I can use "Try to ..." and "That way, ...".
+I can summarise feedback in about 60 seconds.
+
+# Lead In
+You have practised your talk in front of your team leader. She puts down her pen and says, "Well ..."
+1. What do you want to hear?
+2. What do you need to hear?
+3. Who gives you honest feedback?
+
+# Before You Listen: Predict = Before listening: predict
+
+# Vocabulary And Collocations
+| Word Or Phrase | Meaning | Collocation
+| feedback | comments that help you to do better | give feedback
+| audience | the people who listen to a talk | look at the audience
+| introduction | the first part of a talk | a clear introduction
+| conclusion | the last part of a talk | a strong conclusion
+| pause | stop for a short time | pause after each number
+| improve | make better | improve your slides
+| chart | a picture that shows numbers | use a chart
+| cut down | make shorter | cut the text down
+
+# Dialogue: Feedback From The Team Leader = Listening: teacher reads aloud
+# Useful Phrases = Phrases to notice
+
+# Pronunciation: Try To, Cut It Down
+- "Try to" = "try-tuh": the word "to" is weak.
+- "Cut‿it down" = "cu-tit-DOWN".
+- "Let us" is usually "let's" when we speak.
+1. In "Try to pause", the word "to" is [[*weak / strong]].
+2. In "Cut it down", the strong word is [[*down / cut / it]].
+
+# Listening: Check Your Understanding = Listening questions
+Now check your answers.
+1. Omar's introduction was not clear. [[*False / True]]
+2. Omar looked at the audience. [[*True / False]]
+3. Omar spoke too slowly in the middle. [[*False / True]]
+4. Slide four has about sixty words. [[*True / False]]
+5. His conclusion was too long. [[*False / True]]
+6. He must send the new slides by tomorrow at noon. [[*True / False]]
+
+# Reading: The Feedback Sandwich
+Many teachers and managers use the "feedback sandwich". It has three layers. The first piece of bread is something good: "Your introduction was clear." In the middle is the thing to improve: "The slides had too many words." The second piece of bread is good again: "I'm sure Thursday will be great."
+The sandwich is polite, and people feel less hurt. But it has a problem. Some people eat only the bread! They go home happy and forget the middle.
+Shazia manages a team of nine people in Islamabad. She likes the sandwich, but she adds one question at the end: "So, what will you change?" If the person can say it in their own words, the feedback worked. If not, she explains the middle again, slowly, and with an example.
+"Good feedback is not about being nice," she says. "It is about being clear and kind at the same time."
+1. How many layers does the sandwich have? [[*Three / Two / Nine]]
+2. What is in the middle? [[*The thing to improve / Something good / A question]]
+3. What is the problem with the sandwich? [[*People can forget the middle / It is rude / It takes too long]]
+4. What does Shazia ask at the end? [[*What will you change? / Are you happy? / Who are you?]]
+
+# Grammar In Context: Try To And That Way
+Kind advice: **Try to** + verb. The result: **That way,** + sentence. Try to pause. That way, people have time to think.
+1. Try [[*to look / look / looking]] at the audience.
+2. Use a chart. [[*That way / This away / By way]], there are fewer words.
+3. Slide four has too [[*many / much / lot of]] words.
+4. Remember [[to]] breathe and smile.
+
+# Practice
+## Exercise 1: Choose the right words
+1. [[*Try to / Try / Trying]] pause after each number.
+2. Slide four has [[*too many / too much / too]] words.
+3. Cut it [[*down to / off to / up]] five lines.
+4. You spoke quite [[*fast / fastly]].
+## Exercise 2: Match the advice and the result
+1. Pause for two seconds. That way, [[*people have time to understand. / the slide is shorter.]]
+2. Use a chart. That way, [[*there are fewer words. / you speak faster.]]
+## Exercise 3: Make it kinder
+1. "Your slides are terrible." [[write: Your ideas are good, but the slides have a lot of words. Try to use a chart. That way, people can see the point quickly.]]
+
+# Case Study: Feedback In Front Of Everybody
+Your manager says in front of twelve people, "Omar, that was the worst slide of the year!" Everybody laughs. Omar smiles, but his ears are red. His next talk is on Monday.
+1. How does Omar feel?
+2. What could the manager have said?
+3. What can you do for Omar after the meeting?
+[[write: Omar feels ashamed, although he smiles. The manager could have told him alone, "Your idea is strong. Try to use fewer words on slide four. That way, people will see it at once." After the meeting I go to Omar and say, "I liked your introduction. Shall we look at slide four together tomorrow?"]]
+
+# Speaking Task: Summarise What You Heard = Speaking task: summarise what you heard
+**Your teacher listens for:** first, second, also, finally, two good points, two things to improve.
+
+# Writing: Feedback From My Boss
+Imagine you gave a practice presentation. Write 6 to 8 sentences with your boss's feedback: one good point, two things to improve and one next step.
+[[write: First, the good news. Your examples were very clear, and everyone listened. There are two things to improve. Try to look at the whole room, not only at me. Also, your last slide had too many numbers. Cut it down to three. That way, people will remember them. Let's do one more practice on Monday.]]
+**Check your writing:** good point first / Try to / That way / next step.
+
+# Professional Tip
+When someone gives you feedback, do not explain or defend yourself. Say "Thank you. Can you give me an example?" You will learn more, and people will give you honest feedback again.
+
+=roleplay
+Your boss says: "You spoke too fast."
+* I see. I'll practise pausing. Thank you. = You accept it and say what you will do.
+- No, I didn't. = You close the door to help.
+- You speak fast too. = This is defensive.
+
+A friend asks: "How was my talk?" The slides were too full.
+* Your voice was great. Try to use fewer words on the slides. = Good point + one tip.
+- The slides were a disaster. = This hurts.
+- It was OK. = This does not help.
+
+You don't understand the feedback.
+* Could you give me an example, please? = A smart and polite question.
+- What? = Too short.
+- I think you are wrong. = You don't understand it yet!
+
+Your colleague is nervous before the big day.
+* Just remember to breathe and smile. You'll do well. = Short and kind.
+- Don't make mistakes! = This makes the fear bigger.
+- Remember to breathing. = Say "remember to breathe".
+
+=order
+Put the feedback in order.
+First, the good news. Your introduction was clear.
+There are two things to improve.
+The first is your speed.
+The second is your slides.
+Let's do one more practice tomorrow.
+
+Make the sentence.
+Try to
+pause
+for two seconds
+after
+each number.
+
+Make the sentence.
+That way,
+people
+have
+time
+to understand.
+
+=mistake
+You spoke quite *fastly*. = fast | "Fast" has no -ly form.
+Slide four has too *much* words. = many | "Words" can be counted.
+Try *pause* after each number. = to pause | "Try to" + verb.
+Cut it *down in* five lines. = down to | The phrase is "cut it down to".
+Your introduction was *clearly*. = clear | "Was" + adjective.
+Let us *to do* one more practice. = do | No "to" after "let us".
+
+=race
+feedback = comments that help you do better
+audience = the people who listen to a talk
+introduction = the first part of a talk
+conclusion = the last part of a talk
+slide = one page of a presentation
+chart = a picture that shows numbers
+pause = stop for a short time
+improve = make better
+approve = say yes to a plan
+boardroom = a big room for important meetings
+
+=sort
+groups: Good Points | Things To Improve
+Good Points: a clear introduction
+Good Points: looking at the audience
+Good Points: a warm voice
+Good Points: good examples
+Things To Improve: too many words on a slide
+Things To Improve: speaking too fast
+Things To Improve: a very short conclusion
+Things To Improve: reading from the screen
+
+=gaps Fill The Feedback
+First, the good news. Your [[introduction]] was very clear, and you looked at the [[audience]].
+There are two things to [[improve]]. Try to [[pause]] for two seconds after each number. Slide four has too [[many]] words. Cut it down to five lines. That [[way]], people have time to understand.
+extra: much, fastly, sandwich

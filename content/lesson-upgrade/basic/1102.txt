@@ -1,0 +1,162 @@
+@id 1102
+@cefr A1 (Basic English)
+@replaced Listening questions
+@can
+I can understand a short phone call.
+I can hear who does what from the pronouns.
+I can say who is bringing what.
+I can tell a plan again in my own words.
+
+# Before Listening: Predict = Before listening: predict
+
+# Listening: A Sunday Picnic = Listening
+Listen two times. Then choose True or False.
+1. The picnic is on Saturday. [[*False / True]]
+2. Maryam's mother is making biryani. [[*True / False]]
+3. Maryam will bring the cricket bat. [[*False / True]]
+4. Father is working until two o'clock. [[*True / False]]
+5. Uncle Tariq's wife will bring the fruit. [[*True / False]]
+6. Maryam will ask Aunt Zara for her small chairs. [[*True / False]]
+
+# Phrases To Notice = Phrases to notice
+
+# Pronunciation: Words That Join
+When one word ends with a consonant and the next starts with a vowel, we join them.
+- pick us up sounds like "pi-ku-sup"
+- set an alarm sounds like "se-ta-na-larm"
+- ask her sounds like "as-ker"
+Choose the right answer.
+1. "Pick us up" sounds like [[*pi-ku-sup / pick, us, up with stops]].
+2. In "ask her" the sound we lose is [[*h / k / r]].
+3. We join words when the next word starts with a [[*vowel / consonant]].
+
+# Reading: The Family Group Chat
+**Maryam:** Good morning! Today is the picnic. Is everyone ready?
+**Aunt Zara:** Almost! I have six chairs. They are in the car.
+**Uncle Tariq:** We have a small problem. My wife cut the fruit, but our son ate it!
+**Maryam:** All of it?
+**Uncle Tariq:** He left one banana for us.
+**Usman:** Tell him he can't play in my team!
+**Mother:** Don't worry. I will buy some oranges. Usman, did you take the bat and the ball?
+**Usman:** They are in my bag. I also have my cap.
+**Father:** I finished work early. I will pick you up at two, not at three. Please be ready.
+**Maryam:** Great! See you all at the park.
+Choose the right answer.
+1. How many chairs does Aunt Zara have? [[*Six / Two / Three]]
+2. Who ate the fruit? [[*Uncle Tariq's son / Usman / Maryam]]
+3. What will Mother buy? [[*Oranges / Bananas / Chairs]]
+4. Where are the bat and the ball? [[*In Usman's bag / In the car / In his room]]
+5. When will Father pick them up? [[*At two / At three / At half past three]]
+
+# Practice
+## Exercise 1: Who or what is it?
+1. "**She** is bringing the rice cooker." She = [[*Mother / Aunt Zara / Maryam]]
+2. "**They** are in my room." They = [[*the bat and the ball / the cousins / the car keys]]
+3. "He has **them**." Them = [[*the car keys / the plates / the chairs]]
+4. "**He** will pick us up at three." He = [[*Father / Uncle Tariq / Usman]]
+5. "I will ask **her**." Her = [[*Aunt Zara / Mother / Uncle Tariq's wife]]
+## Exercise 2: Who is bringing what?
+Write one word: Mother, Maryam, Usman or Tariq.
+1. the cold drinks: [[Maryam]]
+2. the biryani: [[Mother]]
+3. the bat and the ball: [[Usman]]
+4. the plates: Uncle [[Tariq]]
+## Exercise 3: Fill the pronoun
+1. Our cousins are coming. [[They]] want to play cricket.
+2. Father is at work. I will call [[him]].
+3. We need the chairs. Please bring [[them]].
+4. Mother is in the kitchen. [[She]] is making biryani.
+## Exercise 4: Write
+Your family is going to a picnic. Who is bringing what? Write two sentences. [[write: My brother is bringing the ball. I am bringing the juice and the cups.]]
+
+# Speaking Task: Summarise What You Heard = Speaking task: summarise what you heard
+**Your teacher listens for:** he, she and they for the right person, "is bringing", the day and the time.
+
+# Writing: A Plan For The Family
+Write a message to your family about a plan. Say where and when, and who will bring what.
+[[write: Hello everyone! We are going to the lake on Friday. Father will drive us, and we will leave at nine. Mother is making sandwiches. Aunt Sadia is bringing tea. Please call Grandmother and tell her the time. Don't forget your caps!]]
+**Check your writing:** the day, time and place / a person for each thing / correct pronouns.
+
+# Real Life Tip
+When you listen to a phone call and hear "he", "she" or "they", ask in your head: "Who?" If you are not sure, ask politely: "Sorry, who is bringing the plates?"
+
+# Homework = Homework idea
+
+=== Role-Play | roleplay
+On the phone your aunt says: "He will bring them." You did not understand.
+* Sorry, who will bring what? = A polite way to check.
+- What he them? = This is not a question.
+- OK, bye. = Now you do not know the plan!
+
+Your cousin asks: "Who is bringing the food?"
+* My mother is. She is making biryani. = "She" for your mother.
+- My mother is. He is making biryani. = For a mother we say "she".
+- My mother is. They is making. = One person: "she is".
+
+You need the car keys. Father has them.
+* Father, do you have the keys? I need them. = Keys are more than one: "them".
+- Father, do you have the keys? I need it. = For keys we use "them".
+- Father, he keys? = This is not clear.
+
+Your uncle asks: "When will you pick us up?"
+* I will pick you up at three. = Pick + you + up.
+- I will pick up you at three. = We say "pick you up".
+- I will pick at three you. = The words are not in order.
+
+Your friend cannot hear you on the phone.
+* Can you hear me now? = "Me" after the verb.
+- Can you hear I now? = After a verb we use "me".
+- Can hear? = "You" and "me" are missing.
+
+=== Put It In Order | order
+Put the call in order.
+Hello, Usman. It is Maryam.
+What is the plan for Sunday?
+We are going to the park.
+Who is bringing the food?
+Mother is making biryani.
+See you on Sunday!
+
+Make the sentence.
+He
+will
+pick us up
+at three
+o'clock.
+
+Make the sentence.
+I
+will call them
+tonight
+and tell them
+the time.
+
+=== Find The Mistake | mistake
+The keys are here. Take *it*. = them | Keys are more than one.
+I will ask *she* tonight. = her | After a verb we use "her".
+Our cousins are coming. *He* love cricket. = They | More than one person: they.
+Father will pick *we* up. = us | After a verb we use "us".
+Mother is busy. *He* is cooking. = She | For a mother we use "she".
+Please call Uncle Tariq and tell *he* the time. = him | After "tell" we use "him".
+
+=== Word Race | race
+picnic = a meal outside, in a park
+bring = come with something
+cousin = the child of your uncle or aunt
+pick up = go and take a person by car
+alarm = a sound that wakes you up
+plates = you put food on them
+cap = a hat for the sun
+sunny = with a lot of sun
+until = up to that time
+
+=== Sort It | sort
+groups: One | More Than One
+One: he
+One: she
+One: him
+One: her
+More Than One: they
+More Than One: them
+More Than One: we
+More Than One: us
