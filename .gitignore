@@ -7,3 +7,4 @@ content/course-outlines/src/*.html
 content/course-outlines/src/sheet.*
 __pycache__/
 content/course-outlines/edit/out/
+dist/whatsapp/
