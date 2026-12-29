@@ -188,7 +188,7 @@ function epta_form_html() {
 		if ( 'send' === $s ) $h .= '<div class="f wide" id="review"></div>' . $draw( $g['consent'] );
 		$h .= '</div></section>';
 	}
-	$h .= '<p class="err big" id="formerr" role="alert" hidden></p><div class="nav"><button type="button" class="btn line" id="back">Back</button><button type="submit" class="btn" id="next">Next</button></div><p class="small"><button type="button" class="txt" id="leave">Save And Leave</button> <button type="button" class="txt" id="reset">Clear The Form</button></p></form>'
+	$h .= '<p class="err big" id="formerr" role="alert" hidden></p><div class="nav"><button type="button" class="btn line" id="back">Back</button><button type="submit" class="btn" id="next">Next</button></div><p class="small"><button type="button" class="txt" id="leave">Save And Leave</button> <button type="button" class="txt" id="startover">Clear The Form</button></p></form>'
 		. '<section id="done" class="in slim done" hidden><div class="ok">' . epta_icon( 'check' ) . '</div><h2 tabindex="-1">Your Application Is Sent</h2><p>Your application number is <b id="dref"></b>. <span id="dmail"></span></p><p>Please save your private link. With it you can follow your application and choose your interview time.</p><div class="copy"><input id="durl" readonly aria-label="Your Private Link"><button type="button" class="btn sm line" id="dcopy">Copy Link</button></div><p><a class="btn" id="dgo" href="#">See My Application</a></p></section></div>';
 	return $h;
 }

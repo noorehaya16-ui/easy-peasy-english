@@ -137,11 +137,11 @@ function applyPage() {
 	function route() { if (location.hash === '#apply') { if (box.hidden) open(); } else if (!box.hidden && $('#done').hidden) { save(true); close(); var t = location.hash.length > 1 && D.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); } }
 	$$('[data-apply]').forEach(function (a) { a.addEventListener('click', function () { if (location.hash === '#apply') open(); }); });
 	$('#leave').onclick = function () { save(); location.hash = '#top'; };
-	$('#reset').onclick = function () {
+	$('#startover').onclick = function () {
 		if (!confirm('Clear everything you wrote and start again?')) return;
 		files.forEach(function (f) { post('/file-remove', { key: key, id: f.id }).catch(function () {}); });
 		try { localStorage.removeItem(SAVE); } catch (e) {}
-		form.reset(); S = {}; files = []; key = ''; $('#saved').textContent = ''; $$('.bad').forEach(function (x) { x.classList.remove('bad'); }); $$('.err', form).forEach(function (x) { show(x, ''); });
+		clearTimeout(tm); form.reset(); S = {}; files = []; key = ''; $('#saved').textContent = ''; $$('.bad').forEach(function (x) { x.classList.remove('bad'); }); $$('.err', form).forEach(function (x) { show(x, ''); });
 		tab('rec'); resetCam(); start(true).catch(function () {}); go(0, true);
 	};
 
