@@ -1,6 +1,6 @@
 """Branded game cover without outside photos: soft pink page, white card with the game title,
 level tag, and up to 3 of the plugin's own 3D pictures on white tiles.
-Run: python3 -I tools/game-cover.py <font.ttf> <out.webp> '<json spec>'
+Run: python3 -I tools/game-cover.py <font.ttf> <out.webp> '<json spec>' [pics folder]
 spec = {"title": "...", "tag": "Adults B1", "pics": ["duck", "sock", "clock"]}"""
 import json, os, sys, textwrap
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 PICS = os.path.join(HERE, '..', 'plugins', 'easy-peasy-games', 'assets', 'pics')
 FONT, OUT, spec = sys.argv[1], sys.argv[2], json.loads(sys.argv[3])
+if len(sys.argv) > 4: PICS = sys.argv[4]
 W, H = 1200, 675
 PINK, PURPLE, ROSE, GOLD, INK = (253, 231, 239), (91, 42, 134), (188, 50, 101), (201, 162, 74), (40, 22, 52)
 
@@ -31,7 +32,7 @@ left_w = 640 if pics else 1080
 size = 78
 while size > 40:
     f = font(size, 800)
-    lines = textwrap.wrap(spec['title'], width=max(8, int(left_w / (size * 0.58))))
+    lines = textwrap.wrap(spec['title'], width=max(8, int(left_w / (size * 0.58))), break_on_hyphens=False)
     if len(lines) <= 4 and max(f.getlength(l) for l in lines) <= left_w: break
     size -= 4
 tag = spec.get('tag', '')

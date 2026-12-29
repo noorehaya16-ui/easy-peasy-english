@@ -4,14 +4,16 @@
 ### 22 Dec (Night): LMS 1.12.0
 - Assigned Work page, no-repeat protection, Mark Taught, Guides in the portal (`docs/portal-manual/build.py` then `node pdf.js` builds the PDFs and `assets/guide`). **Whenever a portal feature changes: update build.py, retake the picture, run both, raise the plugin version.** Owner removes guide parts herself (Admin → Guides).
 - **Lessons in the final format:** 29 Dec: 649 of 659 lessons LIVE: all Kids units, all Phonics (49), all Basic (32), all Spoken (73), all Business (72) and all B1 (73). Read back from the website: every Spoken, Business and B1 lesson is the same as the built file. LEFT: only the 10 loose lessons (1150-1158, 1170: 1150-1158 are empty; ask the owner what they are for). How: LESSON-RULES.md, Batches.
-- LMS **1.19.3** zip (teacher can turn students' reactions off in the live class; also everything from 1.19.0 to 1.19.2) sent 29 Dec, replaces all earlier zips. Live is 1.18.1 (seen 29 Dec). Owner uploads it, then LiteSpeed Purge All.
+- LMS **1.19.4** is live (29 Dec). LMS 1.19.3 (teacher can turn students' reactions off in the live class; also everything from 1.19.0 to 1.19.2) sent 29 Dec, replaces all earlier zips.
 - Live 22 Dec: 3 upgraded lessons (400, 406, 156) and 11 games (1159-1169). The 17 games from `tools/push-games-v13.py` are live too (checked 29 Dec).
 - 24 Dec: LMS 1.15.1 is live and the relay (ExpressTURN) works. LMS **1.19.0** (waiting room before the teacher starts; join, leave and raised hand sounds for everybody; highlighter on the shared screen, screen and board together, all children on the side, raised hands in order with Lower Hand, React button; edit recording with automatic cutting of silence and internet breaks; More button: reactions, pick a student, picture on the board, locks, class report; phone fixes; everybody sees everybody in one class picture, holds on weak internet, admin can watch a live class, a running class cannot be taken over by accident): owner has to upload it.
 - 24 Dec (done): LMS **1.15.1** (one permanent class link, reconnect, early-join bug, relay settings with Test Relay; do not use the 1.15.0 zip): owner wants it fully free without a card. She has to upload it, make a free ExpressTURN account and paste address, username, password in Groups > Live class settings, then test with a phone on mobile data.
-- 23 Dec: live and checked: LMS 1.14.0, Games 1.5.0, Mascot 0.3.1, course pages, guides and PDFs. WordPower 0.4.0 is live (clay theme and email confirmation checked). WordPower 0.5.0 and Games 1.6.0 (phone app) are still to upload. Owner still has to test one sign up with a real email.
+- 23 Dec: live and checked: LMS 1.14.0, Games 1.5.0, Mascot 0.3.1, course pages, guides and PDFs. WordPower 0.4.0 is live (clay theme and email confirmation checked). WordPower 0.5.1 (never 0.5.0, it stops the website) and Games 1.6.0 (phone app) are live since 29 Dec. Owner still has to test one sign up with a real email.
 - Live main menu changed 22 Dec: Blogs > English Blogs, Urdu Blogs; English Games > All English Games, Kids Games, Adults Games, Flashcards. Old copy: audits/backups/main-menu-22dec.json.
 
-Last updated: 25 December 2026. Claude updates this file after every piece of work.
+- **Before any plugin zip is sent: load WordPress with ALL plugins active and open the pages. `php -l` alone does not find two functions with the same name.**
+
+Last updated: 29 December 2026. Claude updates this file after every piece of work.
 Last updated: 29 December 2026. Claude updates this file after every piece of work.
 
 
@@ -55,7 +57,7 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [x] Purane "Idioms In Pictures" drafts trash ki jagah naye content aur sahi pictures ke saath dobara banaye (25 Dec)
 - [x] 19 Dec: Enroll form emails theek (WP Mail SMTP Gmail token dobara allow kiya). 7-10 din baad dobara check karna
-- [ ] Idiom cartoons: website par lagane se pehle owner ko sample dikhana (19 Dec: random lagane par owner naraz, sab hata diya)
+- [x] (25-29 Dec ho gaya: 13 idiom games, owner ne sample dekh kar haan ki) Idiom cartoons: website par lagane se pehle owner ko sample dikhana (19 Dec: random lagane par owner naraz, sab hata diya)
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
 
 ## Course Outlines (Kids)
@@ -74,12 +76,14 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [ ] 20 Dec: 2 sample lessons banaye (`lesson-samples/index.html`, artifact "Sample lessons"): Kids A1 "My Daily Routine" aur Basic "Ordering Tea And Snacks At A Dhaba". Owner ki approval ka intezar, phir LMS plugin mein ye format banana aur baqi lessons convert karna
 - [x] 21 Dec: LMS 1.10.0 mein lesson aur games alag pages (Lesson | Games tabs, "Play The Games" box). Lessons ka content naye format mein batches mein badalna abhi baqi (Kids pehle, phir Basic, Spoken, Business)
 - [x] 21 Dec: Monthly Report For Parents LMS 1.10.0 mein bana (skills + pichla mahina, vocabulary, writing rubric, class habits, attendance, homework, 3 mahine, teacher notes, share + email, print/PDF)
-- [ ] Owner upload kare: easy-peasy-lms-v1.10.0.zip (1.9.1, 1.9.2, 1.9.3 sab is mein shamil) aur easy-peasy-games-v1.3.0.zip, phir LiteSpeed Purge All
+- [x] (purana; ab LMS 1.19.4 aur Games 1.6.0 live) Owner upload kare: easy-peasy-lms-v1.10.0.zip (1.9.1, 1.9.2, 1.9.3 sab is mein shamil) aur easy-peasy-games-v1.3.0.zip, phir LiteSpeed Purge All
 - [x] 29 Dec: checked, all 17 live games already have the new content and it is the same as the file (no push needed). 21 Dec owner ne games sample approve kiya. 17 live Pre A1 games (phonics + vocabulary) ka naya content tayyar aur local test pass: content/games-v13/phonics-and-vocab-update.json. Owner games 1.3.0 upload kare, phir `python3 -I tools/push-games-v13.py` chalana (1.2.0 par khud ruk jata hai). Phir live check
 - [ ] Live class room (1.9.0 se live): asli teacher, phones aur mobile data par test (checklist artifact "Live class test checklist", file `live-room-test/index.html`; owner results paste karegi)
 - [x] Live class room: guest link (1.9.3)
 - [x] Live class room: screen share ke saath awaz (1.9.3)
-- [ ] Public games (easy-peasy-games): phonics aur chhote bachon ke games mein sounds (sh waghera) aur pictures nahi. 21 Dec owner ne bataya. Audit aur fix karna
+- [x] Public games (easy-peasy-games): phonics aur chhote bachon ke games mein sounds (sh waghera) aur pictures nahi. 21 Dec owner ne bataya. Audit aur fix karna — 29 Dec: 4 phonics games (4528 ee/oo, 4508 short i, 4518 ck, 4498 blends) mein asli awazein aur pictures; 4529 food aur 4519 bath time mein pictures (content/games-phonics-fix/). Rozana task ko rule diya: har Pre A1 game mein awaz/pictures. Numbers (4499) aur Action Words (4509) ke liye plugin mein pictures nahi, wo text hi hain
+- [x] 29 Dec: Numbers (4499) aur Action Words (4509) ki pictures: 1-12 stars wale number cards (apna design) aur 11 action pictures (Fluent 3D, MIT). Media library se dono games mein lag gayi
+- [ ] Owner upload kare: easy-peasy-games **v1.6.2** (1.6.1 ki jagah; 22 nayi pictures + har page par "Get The App" button, neeche baayein, phone aur computer dono par). Upload ke baad: live check, aur rozana task ki picture list mein ye naam daalna: one two three four five six seven eight nine eleven twelve run walk swim clap sleep dance wave write ride climb play
 
 - [x] 25 Dec: LMS **v1.19.4** (1.19.3 par bana; dono 1.19.2 zips chhor dein): course pages se Peasy ka side guide awaz aane tak chhupaya (owner ka kehna). Take a Tour par Peasy (awaz ke saath) waisi hi hai
 - [ ] Awaz banne ke baad: mp3 `content/course-page/voice/<pre|a1|a2>/` mein, phir `python3 build.py` aur `build.py plugin`: jis level ki saari lines ki awaz ho us par Peasy khud wapas aa jati hai
@@ -117,10 +121,11 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 25 Dec: "Idioms In Pictures 1, 2, 3" (4281, 4283, 4285) owner ki haan ke baad PUBLISH (pages aur /games/ par check kiye): har sawal par owner ke apne poster ka cartoon usi idiom ka, idiom + example + 4 matlab. 36 idioms, covers lage. Build: content/idioms/games/build_idiom_games.py. Note: bohat se posters ke cartoons idiom nahi dikhate (sirf character), aur kuch posters par ek hi cartoon (114=146, 122=127), is liye "picture dekh kar idiom pehchano" wala game theek nahi
 - [x] 25 Dec: baqi cartoons se "Idioms In Pictures 4-13" (4477-4486) PUBLISH: 124 idioms, 4-9 Adults B1 > Idioms, 10-13 Adults B2 > Idioms, covers lage, har page check kiya. Ek game mein milte julte cartoons ya milte julte matlab nahi. Nahi liye: slang (Big Yikes, Touch Grass, Hit Different waghera), nuqsan wale (Stab Someone In The Back, Throw Under The Bus, Rope To Hang), ghalat idioms (Throw In A Word, Not Riff Raff, Like Father Like Child), aur 114/127 (cartoon doosre idiom jaisa). Files: content/idioms/games/ (more_meanings.py, build_more_idiom_games.py, more-idiom-games.json, idiom-media.json)
 - [x] 29 Dec owner: "idioms ki full picture q nahi". Saare 13 idiom games mein ab POORA poster (idiom, Urdu, cartoon, example) lagta hai; covers bhi 3 poore posters se. Sawal ab sirf 'What does "X" mean?'. Files: content/idioms/games/poster-media.json
-- [ ] Owner upload kare: easy-peasy-games **v1.5.1** (lambi picture jaise poster ab 640px tak bari dikhti hai; 1.5.0 mein sirf 220px). Upload ke baad live check
-- [ ] 29 Dec: rozana games (26-29 Dec, 40 games) bina cover ke: Openverse aur Wikimedia cloud se 429 (too many requests) de rahe hain. Sample "branded cover" (tools/game-cover.py: title + level tag + plugin ki 3D pictures) owner ko dikhaya; haan ho to 40 games par lagana aur rozana task ka Step 4 badalna
+- [x] (1.6.0 mein live) Owner upload kare: easy-peasy-games **v1.5.1** (lambi picture jaise poster ab 640px tak bari dikhti hai; 1.5.0 mein sirf 220px). Upload ke baad live check
+- [x] 29 Dec: 40 rozana games (26-29 Dec) par owner ka approved "branded cover" laga (pink, level tag, title, 3D pictures; tools/game-cover.py). Ab koi live game bina cover ke nahi. Rozana task ab Openverse nahi, yehi cover khud banata hai (pictures live site se)
 - [x] 29 Dec owner ka naya rule: "Every game should focus on solving a problem one is having while learning English." docs/GAME-PROBLEMS.md (problem bank) banaya; rozana games task ab problem se shuru karta hai: title problem/fix batata hai, description "Problem: ... This game helps you ...", har item usi problem par. Openverse 429 par 1 dafa ruk kar dobara, phir report
-- [ ] Purane ~106 games: har game ki description "Problem: ... This game helps you ..." mein likhna, aur jo sirf topic wale hain unhein kisi problem se jorna (owner ki haan ka intezar)
+- [x] 29 Dec: saare 106 live games (93 + 13 idiom) ki description ab "Problem: ... This game helps you ..." (content/games-problems/old-games-problems.json). Titles aur sawal wahi; topic wale vocabulary games ko "English naam nahi aata" wali mushkil se joda. Agar owner chahe to titles bhi mushkil ke naam par badal sakte hain
+- [x] 29 Dec owner: titles bhi problem ke hisaab se. Saare 106 games ke naye titles (content/games-problems/new-titles.json; purane: old-titles-backup.json), links (URL) wahi. 40 branded covers naye title ke saath dobara bane aur lage. Idiom games ab "Idioms Confusing? Learn Them In Pictures 1-13"
 
 ## WordPower
 - [x] v0.1.0 live: /wordpower/ chal raha hai, REST theek hai
@@ -136,7 +141,7 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 22 Dec: v0.3.2 banaya: bachon ke 115 words par pictures (85 real photos + colours/numbers/shapes ke cards). Abhi bina picture: family, feelings, actions, body, aur kuch words (milk, yogurt, sandwich, chicken, cloud, wind, rainbow, park, shop, market, zoo, pilot, baker, motorbike, kite, cap, blocks, robot, mango, lemon, guava, fan, mirror waghera)
 - [x] 25 Dec: owner ne flat drawings ki jagah apne idiom cartoons kahe, 20 words ka sample manzoor. **v0.4.2** banaya: ye 20 + door, window, bed = 138 kids words par picture. Pngtree watermark wale cartoons (115, 118, 154) istemal nahi karne
 - [x] 29 Dec: phone app (PWA): WordPower **v0.5.0** aur Games **v1.6.0**. "Install App" card, apna icon, app ke andar website ka menu chhupa hua. Dono ki includes/app.php tools/make-app-files.py se banti hai
-- [ ] Owner upload kare: easy-peasy-wordpower **v0.5.0** (0.4.1, 0.4.2 is mein shamil) aur easy-peasy-games **v1.6.0** (1.5.1 is mein shamil), phir LiteSpeed Purge All; phir asli Android aur iPhone par install check
+- [x] 29 Dec: owner ne upload kiya, Claude ne live check kiya (LMS 1.19.4, Games 1.6.0, WordPower 0.5.1; home, login, games, WordPower, course pages theek, Peasy chhupi hui). Baqi: asli phone par app install. Owner upload kare: easy-peasy-lms **v1.19.4**, easy-peasy-wordpower **v0.5.1** (**0.5.0 KABHI UPLOAD NA KAREIN: poori website band ho jati**, ek naam ke do functions; 0.4.1, 0.4.2 is mein shamil) aur easy-peasy-games **v1.6.0** (1.5.1 is mein shamil), phir LiteSpeed Purge All; phir asli Android aur iPhone par install check
 - [ ] Baad mein: Play Store app (Google developer account chahiye), owner se poochna
 - [ ] Baqi 21 logon wale words (body 9, family 9, jump, clap, sleepy) 3D mein banane hain: ElevenLabs image taqreeban 190 credits har ek, credits 11 Jan ko reset. Pehle owner se poochna
 - [ ] Baqi bachon ke words (body, mango, orange, lemon, guava, kite, teddy, shoes, sweater, cap, house ki cheezen aur 110 naye words) ki photos: Wikimedia rate limit ki wajah se dheere. v0.3.1 live hone ke baad ye Media Library mein upload karke import "img" se lag sakti hain (plugin dobara upload ki zaroorat nahi)
@@ -149,6 +154,10 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 
 ## Blogs
 - Rozana ek storytelling draft khud banta hai. Owner parh kar khud Publish karti hain.
+- [x] 29 Dec owner: SEO ke liye blogs mein games aur courses ke links. 70 posts (39 published + 31 drafts, English aur Urdu) ke aakhir mein "Keep Learning With Easy Peasy English" section lagaya: post ke topic ke mutabiq course links (bachon wali posts: Pre A1, A1, A2; job: Business, Spoken, One-On-One; baqi: Basic, Spoken, One-On-One) + English Games + WordPower + All Courses / Enroll Now. Live par check kiya. Trash wale 4 drafts (3332, 3398, 3424, 3643) nahi chhede. Rules: docs/BLOG-LINKS.md, purana text: content/blog-backups/2026-12-29/
+- [x] 29 Dec owner: "sary drafts (4 trash wali chhor kar) aaj raat 1 baje schedule karo". 31 drafts schedule kiye, 30 Dec 01:00 se 01:30 PKT (Urdu pehle, phir English; nayi storytelling posts sab se upar). Har post ka English slug, Yoast focus keyword aur alag meta description (content/blog-seo-2026-12-30.json, list: content/blog-schedule-2026-12-30.json). 3298 se "مفت ٹرائلز" hataya. 30 Dec 01:45 par check kiya: 31 ki 31 live (publish), sample links 200.
+- [x] 29 Dec owner: rozana post khud publish ho, links aur SEO ke saath. "Easy Peasy daily blog" task (09:47 PKT) dobara on kiya, ab woh focus keyword, meta description, slug, andar ke links aur aakhir ka links section ke saath post publish karta hai.
+- [x] 29 Dec owner ne kaha band karo: purana "Daily SEO blog" task (09:45, sirf Claude Doc banata tha) band kar diya. Ab sirf "Easy Peasy daily blog" (09:47) chalta hai
 
 - [x] 21 Dec owner: pink/purple gradient kahin nahi. Games, LMS (portal, report, live room, blogs list) aur WordPower ke saare pink/purple gradients hata diye; games aur LMS ab Midnight navy (#16213e) + gold (#c9a24a), solid rang. WordPower solid plum (0.3.1). Upload: games 1.3.0, lms 1.10.0, wordpower 0.3.1
 - [x] 21 Dec owner ne kaha "emojis ki jagah icons jahan ho sakein". Website ke apne UI mein emoji nahi (sirf students ke asli reviews mein, wo nahi chhedne). Games ki 3D pictures vs line icons ka muqabla owner ko bheja (pictures-vs-icons.png); owner ka faisla: 3D pictures hi rakhni hain (line icons nahi). Tabler Icons (MIT) mein 223 mein se sirf 80 words milte hain

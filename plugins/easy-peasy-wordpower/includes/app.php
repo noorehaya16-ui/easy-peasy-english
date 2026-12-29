@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 /** Path of the page the app opens (always starts with the scope below). */
 function epw_app_start() { return (string) apply_filters( 'epw_app_start', (string) wp_parse_url( home_url( '/wordpower/' ), PHP_URL_PATH ) ); }
 function epw_app_scope() { return (string) apply_filters( 'epw_app_scope', (string) wp_parse_url( home_url( '/wordpower/' ), PHP_URL_PATH ) ); }
-function epw_app_url( $what ) { return add_query_arg( 'epw_app', $what, home_url( '/' ) ); }
+function epw_app_link( $what ) { return add_query_arg( 'epw_app', $what, home_url( '/' ) ); }
 function epw_app_icon( $file ) { return EPW_URL . 'assets/app/' . $file . '.png?v=' . EPW_VERSION; }
 
 /** True on the pages that belong to the app. */
@@ -84,7 +84,7 @@ add_filter( 'site_icon_meta_tags', function ( $tags ) {
 
 add_action( 'wp_head', function () {
 	if ( ! epw_app_here() ) return;
-	echo "\n" . '<link rel="manifest" href="' . esc_url( epw_app_url( 'manifest' ) ) . '">' . "\n";
+	echo "\n" . '<link rel="manifest" href="' . esc_url( epw_app_link( 'manifest' ) ) . '">' . "\n";
 	echo '<link rel="apple-touch-icon" href="' . esc_url( epw_app_icon( 'apple-touch-icon' ) ) . '">' . "\n";
 	echo '<meta name="theme-color" content="#682872">' . "\n";
 	echo '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">' . "\n";
@@ -121,7 +121,7 @@ add_action( 'wp_footer', function () {
 </div>
 <script data-no-optimize="1" data-no-defer="1">
 (function(){
-	var sw=<?php echo wp_json_encode( epw_app_url( 'sw' ) ); ?>,scope=<?php echo wp_json_encode( epw_app_scope() ); ?>;
+	var sw=<?php echo wp_json_encode( epw_app_link( 'sw' ) ); ?>,scope=<?php echo wp_json_encode( epw_app_scope() ); ?>;
 	if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register(sw,{scope:scope}).catch(function(){});});
 	var card=document.getElementById('epw-inst');
 	if(!card||document.documentElement.classList.contains('epw-isapp'))return;
