@@ -3,7 +3,7 @@ Contributors: easypeasyenglish
 Tags: games, quiz, education, english, esl
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 1.6.0
 License: GPLv2 or later
 
 22 kinds of learning games for any WordPress site: Quiz, Quiz Show, True or False, Match Up, Memory Cards, Find the Match, Flash Cards, Balloon Pop, Pop-Up Moles, Anagram, Save the Balloons, Type the Answer, Word Search, Crossword, Make the Sentence, Missing Word, Group Sort, Speed Sort, Put in Order, Spin the Wheel, Open the Box and Speaking Cards.
@@ -23,6 +23,9 @@ POST /wp-json/epg/v1/games/<id>  (change a game)
 New games are only data, so adding games never needs a plugin update.
 
 == Changelog ==
+
+= 1.6.0 =
+* All games can be installed on a phone as one app, "English Games", with its own icon and full screen. New games appear in it without an app update.
 
 = 1.2.0 =
 * Updates from the Media Library: upload easy-peasy-games-vX.Y.Z.zip as an admin and WordPress offers the update.
