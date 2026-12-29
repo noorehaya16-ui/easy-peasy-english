@@ -108,7 +108,7 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [ ] Owner upload kare: easy-peasy-games **v1.5.1** (lambi picture jaise poster ab 640px tak bari dikhti hai; 1.5.0 mein sirf 220px). Upload ke baad live check
 - [ ] 29 Dec: rozana games (26-29 Dec, 40 games) bina cover ke: Openverse aur Wikimedia cloud se 429 (too many requests) de rahe hain. Sample "branded cover" (tools/game-cover.py: title + level tag + plugin ki 3D pictures) owner ko dikhaya; haan ho to 40 games par lagana aur rozana task ka Step 4 badalna
 - [x] 29 Dec owner ka naya rule: "Every game should focus on solving a problem one is having while learning English." docs/GAME-PROBLEMS.md (problem bank) banaya; rozana games task ab problem se shuru karta hai: title problem/fix batata hai, description "Problem: ... This game helps you ...", har item usi problem par. Openverse 429 par 1 dafa ruk kar dobara, phir report
-- [ ] Purane ~106 games: har game ki description "Problem: ... This game helps you ..." mein likhna, aur jo sirf topic wale hain unhein kisi problem se jorna (owner ki haan ka intezar)
+- [x] 29 Dec: saare 106 live games (93 + 13 idiom) ki description ab "Problem: ... This game helps you ..." (content/games-problems/old-games-problems.json). Titles aur sawal wahi; topic wale vocabulary games ko "English naam nahi aata" wali mushkil se joda. Agar owner chahe to titles bhi mushkil ke naam par badal sakte hain
 
 ## WordPower
 - [x] v0.1.0 live: /wordpower/ chal raha hai, REST theek hai
