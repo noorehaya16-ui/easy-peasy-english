@@ -1,5 +1,5 @@
 === Easy Peasy WordPower ===
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -17,6 +17,9 @@ Word order uses wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq), da
 Meanings, Urdu and examples are written by Easy Peasy English.
 
 == Changelog ==
+= 0.5.1 =
+* Fixed: 0.5.0 stopped the whole website (two functions with the same name). Do not use the 0.5.0 zip.
+
 = 0.5.0 =
 * WordPower can be installed on a phone like an app, with its own icon and full screen, from a small "Install App" card on the page. iPhone and Android steps are shown in English and Urdu. New words arrive without an app update.
 

@@ -4,14 +4,16 @@
 ### 22 Dec (Night): LMS 1.12.0
 - Assigned Work page, no-repeat protection, Mark Taught, Guides in the portal (`docs/portal-manual/build.py` then `node pdf.js` builds the PDFs and `assets/guide`). **Whenever a portal feature changes: update build.py, retake the picture, run both, raise the plugin version.** Owner removes guide parts herself (Admin → Guides).
 - **Lessons in the final format:** 29 Dec: 649 of 659 lessons LIVE: all Kids units, all Phonics (49), all Basic (32), all Spoken (73), all Business (72) and all B1 (73). Read back from the website: every Spoken, Business and B1 lesson is the same as the built file. LEFT: only the 10 loose lessons (1150-1158, 1170: 1150-1158 are empty; ask the owner what they are for). How: LESSON-RULES.md, Batches.
-- LMS **1.19.3** zip (teacher can turn students' reactions off in the live class; also everything from 1.19.0 to 1.19.2) sent 29 Dec, replaces all earlier zips. Live is 1.18.1 (seen 29 Dec). Owner uploads it, then LiteSpeed Purge All.
+- LMS **1.19.4** is the newest zip. LMS 1.19.3 (teacher can turn students' reactions off in the live class; also everything from 1.19.0 to 1.19.2) sent 29 Dec, replaces all earlier zips. Live is 1.18.1 (seen 29 Dec). Owner uploads it, then LiteSpeed Purge All.
 - Live 22 Dec: 3 upgraded lessons (400, 406, 156) and 11 games (1159-1169). The 17 games from `tools/push-games-v13.py` are live too (checked 29 Dec).
 - 24 Dec: LMS 1.15.1 is live and the relay (ExpressTURN) works. LMS **1.19.0** (waiting room before the teacher starts; join, leave and raised hand sounds for everybody; highlighter on the shared screen, screen and board together, all children on the side, raised hands in order with Lower Hand, React button; edit recording with automatic cutting of silence and internet breaks; More button: reactions, pick a student, picture on the board, locks, class report; phone fixes; everybody sees everybody in one class picture, holds on weak internet, admin can watch a live class, a running class cannot be taken over by accident): owner has to upload it.
 - 24 Dec (done): LMS **1.15.1** (one permanent class link, reconnect, early-join bug, relay settings with Test Relay; do not use the 1.15.0 zip): owner wants it fully free without a card. She has to upload it, make a free ExpressTURN account and paste address, username, password in Groups > Live class settings, then test with a phone on mobile data.
-- 23 Dec: live and checked: LMS 1.14.0, Games 1.5.0, Mascot 0.3.1, course pages, guides and PDFs. WordPower 0.4.0 is live (clay theme and email confirmation checked). WordPower 0.5.0 and Games 1.6.0 (phone app) are still to upload. Owner still has to test one sign up with a real email.
+- 23 Dec: live and checked: LMS 1.14.0, Games 1.5.0, Mascot 0.3.1, course pages, guides and PDFs. WordPower 0.4.0 is live (clay theme and email confirmation checked). WordPower 0.5.1 (never 0.5.0, it stops the website) and Games 1.6.0 (phone app) are still to upload. Owner still has to test one sign up with a real email.
 - Live main menu changed 22 Dec: Blogs > English Blogs, Urdu Blogs; English Games > All English Games, Kids Games, Adults Games, Flashcards. Old copy: audits/backups/main-menu-22dec.json.
 
-Last updated: 25 December 2026. Claude updates this file after every piece of work.
+- **Before any plugin zip is sent: load WordPress with ALL plugins active and open the pages. `php -l` alone does not find two functions with the same name.**
+
+Last updated: 29 December 2026. Claude updates this file after every piece of work.
 Last updated: 29 December 2026. Claude updates this file after every piece of work.
 
 
@@ -124,7 +126,7 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 22 Dec: v0.3.2 banaya: bachon ke 115 words par pictures (85 real photos + colours/numbers/shapes ke cards). Abhi bina picture: family, feelings, actions, body, aur kuch words (milk, yogurt, sandwich, chicken, cloud, wind, rainbow, park, shop, market, zoo, pilot, baker, motorbike, kite, cap, blocks, robot, mango, lemon, guava, fan, mirror waghera)
 - [x] 25 Dec: owner ne flat drawings ki jagah apne idiom cartoons kahe, 20 words ka sample manzoor. **v0.4.2** banaya: ye 20 + door, window, bed = 138 kids words par picture. Pngtree watermark wale cartoons (115, 118, 154) istemal nahi karne
 - [x] 29 Dec: phone app (PWA): WordPower **v0.5.0** aur Games **v1.6.0**. "Install App" card, apna icon, app ke andar website ka menu chhupa hua. Dono ki includes/app.php tools/make-app-files.py se banti hai
-- [ ] Owner upload kare: easy-peasy-wordpower **v0.5.0** (0.4.1, 0.4.2 is mein shamil) aur easy-peasy-games **v1.6.0** (1.5.1 is mein shamil), phir LiteSpeed Purge All; phir asli Android aur iPhone par install check
+- [ ] Owner upload kare: easy-peasy-lms **v1.19.4**, easy-peasy-wordpower **v0.5.1** (**0.5.0 KABHI UPLOAD NA KAREIN: poori website band ho jati**, ek naam ke do functions; 0.4.1, 0.4.2 is mein shamil) aur easy-peasy-games **v1.6.0** (1.5.1 is mein shamil), phir LiteSpeed Purge All; phir asli Android aur iPhone par install check
 - [ ] Baad mein: Play Store app (Google developer account chahiye), owner se poochna
 - [ ] Baqi 21 logon wale words (body 9, family 9, jump, clap, sleepy) 3D mein banane hain: ElevenLabs image taqreeban 190 credits har ek, credits 11 Jan ko reset. Pehle owner se poochna
 - [ ] Baqi bachon ke words (body, mango, orange, lemon, guava, kite, teddy, shoes, sweater, cap, house ki cheezen aur 110 naye words) ki photos: Wikimedia rate limit ki wajah se dheere. v0.3.1 live hone ke baad ye Media Library mein upload karke import "img" se lag sakti hain (plugin dobara upload ki zaroorat nahi)
