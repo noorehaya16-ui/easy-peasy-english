@@ -160,6 +160,10 @@ function applyPage() {
 	}
 	$('#back').onclick = function () { go(cur - 1, true); };
 	form.addEventListener('input', function (e) { clearTimeout(tm); tm = setTimeout(save, 400); var f = e.target.closest('.f'); if (f && f.classList.contains('bad')) mark(f, valid(f)); if (e.target.tagName === 'TEXTAREA') count(e.target); });
+	/* The page is closed, refreshed or put away: keep the last answers too. */
+	function keep() { if (!box.hidden && !form.hidden) { clearTimeout(tm); save(true); } }
+	window.addEventListener('pagehide', keep);
+	D.addEventListener('visibilitychange', function () { if (D.visibilityState === 'hidden') keep(); });
 	form.addEventListener('change', function (e) { var f = e.target.closest('.f'); if (f && e.target.type !== 'file' && ['text', 'email', 'phone', 'area'].indexOf(f.dataset.t) > -1 && f.dataset.k) mark(f, valid(f)); if (e.target.name === 'tefl') needTefl(); });
 	form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault(); });
 	function count(t) { var f = t.closest('.f'), c = $('[data-count]', f), n = t.value.trim().length, m = +f.dataset.min || 0; if (c) c.textContent = n >= m ? n + ' letters' : (m - n) + ' more letters needed'; }
@@ -211,7 +215,7 @@ function applyPage() {
 		sending = true; b.disabled = true; b.textContent = 'Sending'; show($('#formerr'), '');
 		needKey().then(function () { return post('/send', { key: key, data: v, quiz: q, video_link: of('video').length ? '' : $('#vlink').value.trim(), website: form.website.value }); }).then(function (j) {
 			try { localStorage.removeItem(SAVE); } catch (e) {}
-			S = {}; form.hidden = true; $('.prog').hidden = true;
+			clearTimeout(tm); S = {}; form.hidden = true; $('.prog').hidden = true;
 			$('#dref').textContent = j.ref; $('#durl').value = j.url; $('#dgo').href = j.url;
 			$('#dmail').textContent = j.mailed === false ? 'We could not send you an email, so please copy the link below.' : 'We have also sent you an email. Please check your spam folder if you do not see it.';
 			$('#done').hidden = false; scrollTo(0, 0); $('#done h2').focus();
