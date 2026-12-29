@@ -26,7 +26,7 @@ When a plugin changes: raise its version number, build a zip named `<plugin>-v<v
 4. No emojis in lessons, games or the website UI. Original designs only: never copy a specific existing game or website.
 5. No fake testimonials, statistics, prices, results or guarantees.
 6. Pictures: no pig imagery, no real photos of girls or women (cartoon girls in hijab are fine). Stock photos only CC0 or Public Domain. Do not use Canva AI.
-7. Only make live changes that cannot break the existing website. Never publish blog posts, and never edit or delete published posts, pages, users or plugins unless the owner asks. Do not edit Elementor pages through the REST API.
+7. Only make live changes that cannot break the existing website. Never publish blog posts yourself (only the daily blog task publishes its own new post, by the owner's choice), and never edit or delete published posts, pages, users or plugins unless the owner asks. Do not edit Elementor pages through the REST API.
 8. Never ask for passwords in chat. The network proxy adds the admin login for easypeasyeng.net; never print it.
 9. Keep the owner's personal email private.
 
@@ -37,7 +37,7 @@ When a plugin changes: raise its version number, build a zip named `<plugin>-v<v
 - Free plan: 10,000 credits a month. Credits reset around the 11th of each month.
 
 ## Scheduled Tasks (Run In The Cloud)
-- Daily storytelling blog draft (09:47 PKT, saved as draft only).
+- Daily blog (09:47 PKT): one storytelling post with SEO (focus keyword, meta description, slug) and course/games/WordPower links, published automatically (owner asked on 29 Dec 2026). Links: `docs/BLOG-LINKS.md`.
 - Easy Peasy Games: 10 new games daily with photos (12:47 PKT).
 - WordPower: 3 new word batches daily (14:13 PKT).
 - LMS lessons: batches of lessons with quizzes and games, with a day summary (19:23 PKT).
