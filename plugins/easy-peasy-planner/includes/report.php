@@ -6,6 +6,8 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
+/** Midnight of today in Pakistan, as the students see it. */
+function epp_today() { return strtotime( ( new DateTime( 'now', new DateTimeZone( 'Asia/Karachi' ) ) )->format( 'Y-m-d' ) . ' 00:00:00 UTC' ); }
 function epp_subs() { $o = get_option( 'epp_subs', array() ); return is_array( $o ) ? $o : array(); }
 function epp_sub_key( $type, $code ) { return md5( $type . '|' . strtoupper( $code ) ); }
 function epp_sub_mask( $email ) { $p = explode( '@', $email ); return substr( $p[0], 0, 2 ) . '***@' . ( $p[1] ?? '' ); }
@@ -75,14 +77,18 @@ function epp_report_data( $sub ) {
 	$t = $sub['type']; $meta = epp_data( $t . '-meta' ); $total = (int) $meta['units'] * (int) $meta['unit_days'];
 	$st = get_option( 'epp_state_' . $t . '_' . md5( $sub['code'] ) );
 	$state = $st && ! empty( $st['json'] ) ? json_decode( $st['json'], true ) : array(); $days = isset( $state['days'] ) && is_array( $state['days'] ) ? $state['days'] : array();
-	$done = 0; $mins = 0; $words = 0; $wmins = 0; $wdone = 0; $wwords = 0; $moods = array(); $dates = array(); $from = gmdate( 'Y-m-d', strtotime( '-6 days' ) );
+	$done = 0; $mins = 0; $words = 0; $wmins = 0; $wdone = 0; $wwords = 0; $moods = array(); $dates = array(); $from = gmdate( 'Y-m-d', epp_today() - 6 * DAY_IN_SECONDS );
 	foreach ( $days as $n => $d ) {
 		if ( empty( $d['done'] ) ) continue; $done++; $m = (int) ( $d['mins'] ?? 0 ); $mins += $m;
 		$w = 0; if ( ! empty( $d['words'] ) && is_array( $d['words'] ) ) foreach ( $d['words'] as $x ) if ( ! empty( $x['w'] ) ) $w++; $words += $w;
 		$dt = $d['dt'] ?? ''; if ( $dt ) $dates[ $dt ] = 1;
 		if ( $dt && $dt >= $from ) { $wdone++; $wmins += $m; $wwords += $w; if ( ! empty( $d['mood'] ) ) $moods[] = (int) $d['mood']; }
 	}
-	$streak = 0; $c = strtotime( gmdate( 'Y-m-d' ) ); if ( empty( $dates[ gmdate( 'Y-m-d', $c ) ] ) ) $c = strtotime( '-1 day', $c );
+	if ( 'kids' === $t ) { // children tick words or learn them on cards
+		$kw = array(); foreach ( (array) ( $state['unit'] ?? array() ) as $u ) foreach ( (array) ( $u['kw'] ?? array() ) as $w => $on ) if ( $on ) $kw[ strtolower( $w ) ] = 1;
+		foreach ( (array) ( $state['rev'] ?? array() ) as $w => $v ) if ( ( $v['box'] ?? 0 ) >= 1 ) $kw[ $w ] = 1; $words = count( $kw );
+	}
+	$streak = 0; $c = epp_today(); if ( empty( $dates[ gmdate( 'Y-m-d', $c ) ] ) ) $c = strtotime( '-1 day', $c );
 	while ( ! empty( $dates[ gmdate( 'Y-m-d', $c ) ] ) ) { $streak++; $c = strtotime( '-1 day', $c ); }
 	$last = $dates ? max( array_keys( $dates ) ) : '';
 	return array( 'total' => $total, 'done' => $done, 'mins' => $mins, 'words' => $words, 'wdone' => $wdone, 'wmins' => $wmins, 'wwords' => $wwords, 'wmood' => $moods ? round( array_sum( $moods ) / count( $moods ), 1 ) : 0, 'streak' => $streak, 'last' => $last, 'pct' => $total ? round( 100 * $done / $total ) : 0, 'name' => $state['profile']['name'] ?? $sub['name'], 'has' => ! empty( $days ) );
@@ -102,9 +108,9 @@ function epp_report_html( $sub, $d ) {
 	elseif ( $d['wdone'] >= 5 ) $msg = 'A very strong week: ' . $d['wdone'] . ' days of practice. This is how fluency is built.';
 	elseif ( $d['wdone'] >= 2 ) $msg = 'A good week with ' . $d['wdone'] . ' days of practice. A few more days next week will make a real difference.';
 	else $msg = 'This was a quiet week. One short page tomorrow is enough to start again. Small steps count.';
-	$cells = '<table role="presentation" width="100%" cellspacing="8"><tr>' . epp_stat_cell( $d['wdone'], 'Days This Week', '#fbeff4' ) . epp_stat_cell( $d['wmins'], 'Minutes This Week', '#fff3c4' ) . epp_stat_cell( $d['wwords'], 'New Words', '#d9f6ea' ) . epp_stat_cell( $d['streak'], 'Day Streak', '#e0eeff' ) . '</tr></table>';
+	$cells = '<table role="presentation" width="100%" cellspacing="8"><tr>' . epp_stat_cell( $d['wdone'], 'Days This Week', '#fbeff4' ) . epp_stat_cell( $d['wmins'], 'Minutes This Week', '#fff3c4' ) . ( $kids ? epp_stat_cell( $d['words'], 'Words Known', '#d9f6ea' ) : epp_stat_cell( $d['wwords'], 'New Words', '#d9f6ea' ) ) . epp_stat_cell( $d['streak'], 'Day Streak', '#e0eeff' ) . '</tr></table>';
 	$bar = '<div style="margin:18px 0 6px;font:12px Arial;letter-spacing:.06em;text-transform:uppercase;color:#7a6a80">Whole Journey: ' . (int) $d['done'] . ' Of ' . (int) $d['total'] . ' Days (' . (int) $d['pct'] . '%)</div><div style="height:12px;background:#efe4da;border-radius:99px;overflow:hidden"><div style="height:12px;width:' . max( 2, (int) $d['pct'] ) . '%;background:#bc3265;border-radius:99px"></div></div>';
-	$extra = '<p style="margin:16px 0 4px">Total practice so far: <b>' . (int) $d['mins'] . ' minutes</b> and <b>' . (int) $d['words'] . ' words</b> saved.' . ( $d['wmood'] ? ' Average feeling this week: <b>' . esc_html( $d['wmood'] ) . ' / 5</b>.' : '' ) . ( $d['last'] ? ' Last practice: <b>' . esc_html( $d['last'] ) . '</b>.' : '' ) . '</p>';
+	$extra = '<p style="margin:16px 0 4px">Total practice so far: <b>' . (int) $d['mins'] . ' minutes</b> and <b>' . (int) $d['words'] . ' words</b> ' . ( $kids ? 'known' : 'saved' ) . '.' . ( $d['wmood'] ? ' Average feeling this week: <b>' . esc_html( $d['wmood'] ) . ' / 5</b>.' : '' ) . ( $d['last'] ? ' Last practice: <b>' . esc_html( $d['last'] ) . '</b>.' : '' ) . '</p>';
 	$btn = '<p style="margin:22px 0"><a href="' . esc_url( $link ) . '" style="background:#682872;color:#fff;padding:13px 22px;border-radius:12px;text-decoration:none;font-weight:700">Open The Planner</a></p>';
 	$stop = add_query_arg( array( 'epp_report' => 'stop', 't' => $sub['token'], 'k' => epp_sub_key( $sub['type'], $sub['code'] ) ), home_url( '/' ) );
 	$foot = '<p style="color:#7a6a80;font-size:12px;margin-top:24px">You get this report because you asked for it. <a href="' . esc_url( $stop ) . '" style="color:#bc3265">Stop these emails</a>.</p>';
@@ -112,7 +118,7 @@ function epp_report_html( $sub, $d ) {
 }
 
 function epp_mail( $to, $subject, $html ) {
-	$h = array( 'Content-Type: text/html; charset=UTF-8', 'From: Easy Peasy English <' . get_option( 'admin_email' ) . '>' );
+	$h = array( 'Content-Type: text/html; charset=UTF-8' ); // sender comes from the site's mail settings, so the owner's own address is not shown
 	return wp_mail( $to, $subject, $html, $h );
 }
 

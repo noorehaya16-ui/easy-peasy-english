@@ -11,7 +11,7 @@ add_shortcode( 'easy_peasy_planner', function ( $atts ) {
 		'type' => $t, 'rest' => esc_url_raw( rest_url( 'epp/v1/' ) ), 'meta' => $m, 'home' => get_permalink(),
 		'wa' => preg_replace( '/\D/', '', $s['whatsapp'] ), 'sw' => esc_url_raw( home_url( '/?epp_sw=1' ) ),
 		'manifest' => esc_url_raw( home_url( '/?epp_manifest=' . $t ) ), 'swscope' => trailingslashit( wp_parse_url( get_permalink(), PHP_URL_PATH ) ),
-		'v' => EPP_VERSION,
+		'v' => EPP_VERSION, 'site' => esc_url_raw( home_url( '/' ) ),
 	);
 	if ( ! epp_public() ) $cfg['key'] = epp_private_key();
 	if ( current_user_can( 'manage_options' ) ) { epp_no_cache(); $cfg['owner'] = epp_owner_code(); }
@@ -51,6 +51,10 @@ add_action( 'rest_api_init', function () {
 		return array( 'ok' => true, 'library' => epp_data( 'adults-library' ) );
 	} ) );
 } );
+
+function epp_page_type( $post ) { return $post && has_shortcode( $post->post_content, 'easy_peasy_planner' ) ? ( preg_match( '/type=["\']?kids/', $post->post_content ) ? 'kids' : 'adults' ) : ''; }
+add_filter( 'show_admin_bar', function ( $on ) { return ! is_admin() && did_action( 'wp' ) && is_singular( 'page' ) && epp_page_type( get_post() ) ? false : $on; } ); // the bar would cover the top of the planner
+add_filter( 'template_include', function ( $tpl ) { return is_singular( 'page' ) && epp_can_see() && epp_page_type( get_post() ) ? EPP_DIR . 'includes/app-page.php' : $tpl; }, 9999 );
 
 add_action( 'wp_head', function () {
 	if ( ! is_singular() ) return;

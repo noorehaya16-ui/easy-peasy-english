@@ -77,15 +77,18 @@ function epp_rest_meta( $t, $code ) {
 function epp_rest_state( $r ) {
 	$t = epp_req_type( $r ); $code = strtoupper( trim( (string) epp_req_code( $r ) ) );
 	if ( ! epp_check_code( $code, $t, epp_req_dev( $r ) ) ) return new WP_REST_Response( array( 'ok' => false ), 403 );
-	if ( ! epp_throttle( 'state', 60 ) ) return new WP_REST_Response( array( 'ok' => false ), 429 );
+	if ( ! epp_throttle( 'state' . $code, 60 ) ) return new WP_REST_Response( array( 'ok' => false ), 429 );
 	$key = 'epp_state_' . $t . '_' . md5( $code );
 	if ( $r->get_method() === 'POST' ) {
-		$body = $r->get_json_params(); $st = isset( $body['state'] ) ? $body['state'] : null;
+		$body = json_decode( $r->get_body() ); $st = isset( $body->state ) ? $body->state : null; // kept as objects: an empty group must not become a list
 		$json = wp_json_encode( $st );
-		if ( ! is_array( $st ) || strlen( $json ) > 600000 ) return new WP_REST_Response( array( 'ok' => false, 'msg' => 'Too large' ), 413 );
-		update_option( $key, array( 'at' => time(), 'json' => $json ), false );
-		return array( 'ok' => true, 'at' => time() );
+		if ( ! is_object( $st ) || strlen( $json ) > 600000 ) return new WP_REST_Response( array( 'ok' => false, 'msg' => 'Too large' ), 413 );
+		$old = get_option( $key ); $at = time();
+		if ( isset( $body->base ) && $old && (int) $old['at'] > (int) $body->base ) return array( 'ok' => false, 'conflict' => true, 'at' => (int) $old['at'], 'state' => json_decode( $old['json'] ) ); // another device saved first
+		if ( $old && (int) $old['at'] >= $at ) $at = (int) $old['at'] + 1;
+		update_option( $key, array( 'at' => $at, 'json' => $json ), false );
+		return array( 'ok' => true, 'at' => $at );
 	}
 	$s = get_option( $key );
-	return array( 'ok' => true, 'at' => $s ? $s['at'] : 0, 'state' => $s ? json_decode( $s['json'], true ) : null );
+	return array( 'ok' => true, 'at' => $s ? $s['at'] : 0, 'state' => $s ? json_decode( $s['json'] ) : null );
 }

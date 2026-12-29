@@ -368,3 +368,20 @@
 @media(max-width:719px){.dash .epp-heat{grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}}
 .dgl{display:flex;align-items:center;gap:8px;margin:4px 0 0}.dgl i{width:26px;border-top:2px dashed #ffe38a}
 .epp-glass .epp-dock button.on .epp-ur{color:var(--mag)!important}
+
+/* 1.8.0: things that stay on the screen, and tidy text */
+.epp-glass{overflow:clip}
+.epp-glass>.epp-fab{position:fixed}
+.epp-glass:has(.epp-sticky)>.epp-fab{bottom:168px}
+.epp-glass .epp-ur{font-family:"EPP Urdu",var(--f-body)}
+.epp-glass .epp-head .epp-ur{direction:ltr;text-align:left;margin:0;line-height:1.7}
+.epp-glass .epp-head .epp-muted{margin:2px 0 0}
+.epp-cabinet .readnow>.epp-muted{color:rgba(255,240,225,.88);grid-column:1/-1}
+.epp-glass[data-shelf=ivory] .epp-cabinet .readnow>.epp-muted,.epp-glass[data-shelf=oak] .epp-cabinet .readnow>.epp-muted{color:#4a2a1a}
+.epp-glass.epp-kids .epp-chips:has(.wp) .epp-chip:not(.wp){flex-direction:column;justify-content:center;border-radius:22px;padding:12px 8px;gap:4px;text-align:center}
+.epp-glass .epp-daynav{justify-content:space-between;margin-top:12px}
+@media(min-width:900px){.epp-glass>.epp-fab{bottom:28px;right:28px}.epp-glass:has(.epp-sticky)>.epp-fab{bottom:104px}}
+@media(max-width:520px){.epp-cal .ev{min-height:92px!important;display:flex;align-items:center;justify-content:center;padding:4px 0}.ev b{writing-mode:vertical-rl;font-size:.72rem;white-space:nowrap}}
+.epp-glass .epp-daynav{margin-bottom:6px}
+@media(max-width:899px){.epp-glass{padding-bottom:34px}.epp-glass .epp-sticky{bottom:106px}.epp-glass:has(.epp-sticky)>.epp-fab{bottom:178px}}
+@media(min-width:900px){.epp-side{max-height:calc(100vh - 36px);overflow-y:auto;scrollbar-width:thin}}
