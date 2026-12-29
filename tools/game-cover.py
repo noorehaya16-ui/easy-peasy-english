@@ -32,7 +32,7 @@ left_w = 640 if pics else 1080
 size = 78
 while size > 40:
     f = font(size, 800)
-    lines = textwrap.wrap(spec['title'], width=max(8, int(left_w / (size * 0.58))))
+    lines = textwrap.wrap(spec['title'], width=max(8, int(left_w / (size * 0.58))), break_on_hyphens=False)
     if len(lines) <= 4 and max(f.getlength(l) for l in lines) <= left_w: break
     size -= 4
 tag = spec.get('tag', '')

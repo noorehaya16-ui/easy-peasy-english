@@ -111,6 +111,7 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 29 Dec: 40 rozana games (26-29 Dec) par owner ka approved "branded cover" laga (pink, level tag, title, 3D pictures; tools/game-cover.py). Ab koi live game bina cover ke nahi. Rozana task ab Openverse nahi, yehi cover khud banata hai (pictures live site se)
 - [x] 29 Dec owner ka naya rule: "Every game should focus on solving a problem one is having while learning English." docs/GAME-PROBLEMS.md (problem bank) banaya; rozana games task ab problem se shuru karta hai: title problem/fix batata hai, description "Problem: ... This game helps you ...", har item usi problem par. Openverse 429 par 1 dafa ruk kar dobara, phir report
 - [x] 29 Dec: saare 106 live games (93 + 13 idiom) ki description ab "Problem: ... This game helps you ..." (content/games-problems/old-games-problems.json). Titles aur sawal wahi; topic wale vocabulary games ko "English naam nahi aata" wali mushkil se joda. Agar owner chahe to titles bhi mushkil ke naam par badal sakte hain
+- [x] 29 Dec owner: titles bhi problem ke hisaab se. Saare 106 games ke naye titles (content/games-problems/new-titles.json; purane: old-titles-backup.json), links (URL) wahi. 40 branded covers naye title ke saath dobara bane aur lage. Idiom games ab "Idioms Confusing? Learn Them In Pictures 1-13"
 
 ## WordPower
 - [x] v0.1.0 live: /wordpower/ chal raha hai, REST theek hai
