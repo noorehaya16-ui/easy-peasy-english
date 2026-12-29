@@ -154,3 +154,10 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [ ] LMS 1.11.0 upload ke baad: 3 samples live (`python3 -I tools/push-lesson-upgrade.py <json> --dry`, phir asli), check, phir batches: har level ke saare lessons (~700) isi format mein, roz ki LMS lesson task ke zariye
 - [x] 22 Dec owner: teacher khud group bana sake. LMS 1.11.0 mein: My Classes → Create A Group, Edit Group, Add/Remove Students, khali group delete. Admin sab groups dekh/badal sakti hai.
 - [x] 22 Dec owner: student side recheck + highlight. Live theme CSS ke saath sab student pages (phone + laptop), hover/tap/check answers, har game khel kar check. Theek: Hello naam, table headings, Lessons done tile, Log out, active tab hover, phone par page chaurai, Lessons done sirf asal lessons gine. Eman ka 0/1: us ko 'My Body: Phonics And Song' release hua hai.
+
+## Social Media (Instagram, TikTok, Facebook)
+- [x] 29 Dec: "Viral Content Aur Sales Plan" doc banaya (plan, 28 din ka calendar 4 se 31 January, 12 scripts): https://claude.ai/artifact/DDUp9T8RPMzUuRqQdAG1k7
+- [ ] Owner: pehli 6 scripts manzoor karein, phir record
+- [ ] Owner: website ka Instagram link abhi invite link hai (profile link chahiye), TikTok link homepage par nahi, do YouTube channels ke link hain
+- [ ] Pehla digital product: Idioms PDF (content/idioms, 186 alag idioms; watermark wale aur dohraye hue posters nahi). Owner se qeemat aur payment ka tareeqa poochna hai
+- [ ] Accounts ke andar ke numbers: Supermetrics connector 29 Dec ko network ki wajah se nahi juda
