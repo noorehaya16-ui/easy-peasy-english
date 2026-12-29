@@ -33,7 +33,10 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 ## SEO (29 Dec)
 - [x] Poori website ka SEO audit (205 pages), sirf dekha, website par kuch nahi badla: docs/seo/SEO-PLAN.md. Check tool: `python3 -I tools/seo-audit.py`
 - [ ] Owner: Site Kit mein Google permission poori karna (Search Console aur PageSpeed ka data "missing_required_scopes" deta hai)
-- [ ] Owner ka jawab: naye titles aur descriptions (Section 3), purane Kids Level 1/2 pages, Spoken/Kids ka "60 minutes" text, IELTS page
+- [x] 29 Dec, owner ki haan: 8 pages ke naye Google titles aur descriptions (Home, Courses, Spoken, Basic, Business, One-on-One, Games, WordPower) Yoast Bulk Editor route `yoast/v1/bulk_editor/update_search` se. Page content aur Elementor data waisa hi (check kiya). Purani copy: audits/backups/seo-meta-29dec-before.json
+- [ ] Owner: LiteSpeed Purge All (Courses, Spoken, Basic, One-on-One, Games par purana title cache mein hai), phir live check
+- [ ] Owner ne Google Ads ka poocha (29 Dec): account aur billing wo khud banayengi; budget, course aur shehar/mulk ka jawab baqi
+- [ ] Owner ka jawab: purane Kids Level 1/2 pages, Spoken/Kids ka "60 minutes" text, IELTS page
 - Rule: SEO ki koi bhi tabdeeli owner ki haan ke baghair nahi
 
 ## Aap Ke Zimme (Owner)

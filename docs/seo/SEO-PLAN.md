@@ -1,6 +1,6 @@
 # Easy Peasy English: SEO Plan
 
-29 December 2026. **Website par abhi kuch nahi badla.** Neeche har cheez sirf tajweez hai; har step owner ki "haan" ke baad hoga.
+29 December 2026. **Section 3 ke 8 titles aur descriptions owner ki haan ke baad lag gaye** (purani copy: `audits/backups/seo-meta-29dec-before.json`). Baqi har cheez abhi sirf tajweez hai; har step owner ki "haan" ke baad hoga.
 
 ## 1. Audit Ka Natija
 
@@ -49,7 +49,7 @@ Usool: **ek topic, ek page.** Ye andaza courses aur Google results se hai; Searc
 
 Google par in searches mein British Council, Preply, italki aur Fiverr samne aate hain. Seedha "learn English" par larne ke bajaye **bachon ki phonics, Urdu mein samjhane wale blogs aur one-on-one** se shuru karna behtar hai.
 
-## 3. Naye Google Titles Aur Descriptions (Manzoori Ke Liye)
+## 3. Naye Google Titles Aur Descriptions (29 Dec Ko Lag Gaye)
 
 | Page | Abhi Ka Title | Naya Title | Nayi Description |
 |---|---|---|---|
@@ -69,7 +69,7 @@ Pre A1, A1 aur A2 ke titles pehle se theek hain. Games ke liye plugin se khud de
 | Step | Kaam | Kaun |
 |---|---|---|
 | 1 | Site Kit mein Google permission poori karna | Owner |
-| 2 | Section 3 ke titles aur descriptions lagana (pehle purani copy save) | Claude, haan ke baad |
+| 2 | Section 3 ke titles aur descriptions lagana (pehle purani copy save) | Ho gaya (29 Dec) |
 | 3 | Basic, Kids aur Spoken pages ka ghalat text theek karna (Elementor) | Claude text likh kar dega, owner lagayengi |
 | 4 | Plugins: games ki descriptions, alag category titles; Pre A1, A1, A2 ka content seedha HTML mein aur schema | Claude zip banayega, owner upload karengi |
 | 5 | IELTS page ka draft | Claude likhega, owner publish karengi |
