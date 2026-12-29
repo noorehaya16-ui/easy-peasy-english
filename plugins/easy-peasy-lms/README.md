@@ -1,5 +1,8 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.21.0
+- **IELTS page:** /ielts-preparation-course/ with the test drawn to time, Academic or General Training, the 6-week plan, a practice question and a band calculator.
+
 ## 1.20.0
 - **Course pages and Google:** Pre A1, A1 and A2 carry the Analytics code from Site Kit, course information (schema), and their whole text in the page itself, not only drawn by the script.
 - **WhatsApp and Enroll taps** are counted in Analytics (`whatsapp_click`, `enroll_click`) on every public page. Never in the portal, and no phone number or message is sent.

@@ -1,6 +1,6 @@
 <?php
 /**
- * Course content pages for parents: Pre A1, A1 and A2, each with its own address.
+ * Course content pages: Pre A1, A1 and A2 for parents, and IELTS, each with its own address.
  * Peasy (the 3D guide) stands at the side of a page once all her lines for it have a recorded voice.
  *
  * The pages are normal WordPress pages (so they can go in the menu, or be set to draft to hide them),
@@ -10,7 +10,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 /**
- * Key => title, address, Google title, Google description, ages.
+ * Key => title, address, Google title, Google description, ages, sharing picture, fonts to load first (the last two only when they differ from the kids pages).
  * A new course goes here (and in build.py): its page, Analytics code, click counting and course information then come by themselves.
  */
 function epe_course_page_list() {
@@ -18,6 +18,7 @@ function epe_course_page_list() {
 		'pre-a1' => array( 'Pre A1 Course', 'pre-a1-course', 'Pre A1 English And Phonics Course For Ages 3 To 5', 'See the full 12-week Pre A1 course content for ages 3 to 5: phonics, first words and speaking, week by week, in live online classes.', '3-5' ),
 		'a1'     => array( 'A1 Course', 'a1-course', 'A1 English Course For Ages 6 To 9', 'See the full 2-month A1 course content for ages 6 to 9: speaking, reading, writing and grammar, week by week, in live online classes.', '6-9' ),
 		'a2'     => array( 'A2 Course', 'a2-course', 'A2 English Fluency Course For Ages 10 To 13', 'See the full 8-week A2 course content for ages 10 to 13: fluency, tenses, creative writing and speeches, week by week, in live online classes.', '10-13' ),
+		'ielts'  => array( 'IELTS Preparation Course', 'ielts-preparation-course', 'Online IELTS Preparation, One-On-One', 'A 6-week one-on-one online IELTS preparation course for Academic and General Training: weekly plan, band calculator and a practice question.', '', 'ielts/share.jpg', array( 'ielts/figtree.woff2' ) ),
 	);
 }
 
@@ -58,7 +59,7 @@ function epe_course_html( $key ) {
 	$other = function ( $k ) use ( $home ) { $u = epe_course_url( $k ); return esc_url( $u ? $u : $home ); };
 	$title = $list[ $key ][2] . ' | Easy Peasy English';
 	$self  = epe_course_url( $key );
-	$pic   = EPE_URL . 'assets/course/posters/' . ( 'pre-a1' === $key ? 'pre' : $key ) . '-01.webp';
+	$pic   = EPE_URL . 'assets/course/' . ( empty( $list[ $key ][5] ) ? 'posters/' . ( 'pre-a1' === $key ? 'pre' : $key ) . '-01.webp' : $list[ $key ][5] );
 	$meta  = '<title>' . esc_html( $title ) . '</title>' . "\n"
 		. '<meta name="description" content="' . esc_attr( $list[ $key ][3] ) . '">' . "\n"
 		. ( $self ? '<link rel="canonical" href="' . esc_url( $self ) . '">' . "\n" : '' )
@@ -68,13 +69,15 @@ function epe_course_html( $key ) {
 		. ( $self ? epe_course_schema( $list[ $key ][2], $list[ $key ][3], $self, $pic, isset( $list[ $key ][4] ) ? $list[ $key ][4] : '' ) : '' )
 		. epe_google_tag_html();
 	// Fonts first, so the headings do not jump when the font arrives.
-	foreach ( array( 500, 700, 800 ) as $w ) $meta .= '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url( EPE_URL . 'assets/course/baloo-' . $w . '.woff2' ) . '">' . "\n";
+	foreach ( empty( $list[ $key ][6] ) ? array( 'baloo-500.woff2', 'baloo-700.woff2', 'baloo-800.woff2' ) : $list[ $key ][6] as $w ) $meta .= '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url( EPE_URL . 'assets/course/' . $w ) . '">' . "\n";
 	return ltrim( strtr( $html, array(
 		'%%META%%'   => $meta,
 		'%%A%%'      => esc_url( EPE_URL . 'assets/course/' ),
 		'%%HOME%%'   => esc_url( $home ),
 		'%%ENROLL%%' => esc_url( home_url( '/enroll/' ) ),
 		'%%LOGIN%%'  => esc_url( $login ? get_permalink( $login ) : home_url( '/lms-login/' ) ),
+		'%%SITE%%'   => esc_url( $home ),
+		'%%WA%%'     => esc_url( 'https://wa.me/923162138218?text=' . rawurlencode( 'Assalam o Alaikum! I want to book a trial class for the ' . $list[ $key ][0] . '.' ) ),
 		'%%PRE%%'    => $other( 'pre-a1' ),
 		'%%A1%%'     => $other( 'a1' ),
 		'%%A2%%'     => $other( 'a2' ),
