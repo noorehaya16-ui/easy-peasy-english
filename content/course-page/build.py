@@ -89,3 +89,4 @@ for k,p in P.items():
         os.makedirs(LMS+'/data/course',exist_ok=True);open(f'{LMS}/data/course/{FILE[k][:-5]}.php','w').write("<?php if ( ! defined( 'ABSPATH' ) ) exit; // Made by content/course-page/build.py ?>\n"+t)
     else: open(f'{OUT}/{FILE[k]}','w').write(t)
     print(k,len(t)//1024,'KB')
+if PL: subprocess.run(['node',H+'/prerender.js']+[f'{LMS}/data/course/{f[:-5]}.php' for f in FILE.values()],check=True)

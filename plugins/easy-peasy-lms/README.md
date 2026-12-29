@@ -1,5 +1,10 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.20.0
+- **Course pages and Google:** Pre A1, A1 and A2 carry the Analytics code from Site Kit, course information (schema), and their whole text in the page itself, not only drawn by the script.
+- **WhatsApp and Enroll taps** are counted in Analytics (`whatsapp_click`, `enroll_click`) on every public page. Never in the portal, and no phone number or message is sent.
+- A new course page gets all of this by itself.
+
 ## 1.19.3
 - **Live class, reactions switch:** the teacher can turn the students' reactions off and on (More, Class Rules). The teacher can still send reactions. A student who comes back after a lost connection keeps the rule.
 

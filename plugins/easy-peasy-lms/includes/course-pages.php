@@ -9,11 +9,15 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
+/**
+ * Key => title, address, Google title, Google description, ages.
+ * A new course goes here (and in build.py): its page, Analytics code, click counting and course information then come by themselves.
+ */
 function epe_course_page_list() {
 	return array(
-		'pre-a1' => array( 'Pre A1 Course', 'pre-a1-course', 'Pre A1 English And Phonics Course For Ages 3 To 5', 'See the full 12-week Pre A1 course content for ages 3 to 5: phonics, first words and speaking, week by week, in live online classes.' ),
-		'a1'     => array( 'A1 Course', 'a1-course', 'A1 English Course For Ages 6 To 9', 'See the full 2-month A1 course content for ages 6 to 9: speaking, reading, writing and grammar, week by week, in live online classes.' ),
-		'a2'     => array( 'A2 Course', 'a2-course', 'A2 English Fluency Course For Ages 10 To 13', 'See the full 8-week A2 course content for ages 10 to 13: fluency, tenses, creative writing and speeches, week by week, in live online classes.' ),
+		'pre-a1' => array( 'Pre A1 Course', 'pre-a1-course', 'Pre A1 English And Phonics Course For Ages 3 To 5', 'See the full 12-week Pre A1 course content for ages 3 to 5: phonics, first words and speaking, week by week, in live online classes.', '3-5' ),
+		'a1'     => array( 'A1 Course', 'a1-course', 'A1 English Course For Ages 6 To 9', 'See the full 2-month A1 course content for ages 6 to 9: speaking, reading, writing and grammar, week by week, in live online classes.', '6-9' ),
+		'a2'     => array( 'A2 Course', 'a2-course', 'A2 English Fluency Course For Ages 10 To 13', 'See the full 8-week A2 course content for ages 10 to 13: fluency, tenses, creative writing and speeches, week by week, in live online classes.', '10-13' ),
 	);
 }
 
@@ -59,7 +63,12 @@ function epe_course_html( $key ) {
 		. '<meta name="description" content="' . esc_attr( $list[ $key ][3] ) . '">' . "\n"
 		. ( $self ? '<link rel="canonical" href="' . esc_url( $self ) . '">' . "\n" : '' )
 		. '<meta property="og:title" content="' . esc_attr( $title ) . '"><meta property="og:description" content="' . esc_attr( $list[ $key ][3] ) . '"><meta property="og:type" content="website"><meta property="og:image" content="' . esc_url( $pic ) . '">' . "\n"
-		. ( function_exists( 'get_site_icon_url' ) && get_site_icon_url( 192 ) ? '<link rel="icon" href="' . esc_url( get_site_icon_url( 192 ) ) . '">' . "\n" : '' );
+		. ( function_exists( 'get_site_icon_url' ) && get_site_icon_url( 192 ) ? '<link rel="icon" href="' . esc_url( get_site_icon_url( 192 ) ) . '">' . "\n" : '' )
+		. '<meta name="robots" content="index, follow, max-image-preview:large">' . "\n"
+		. ( $self ? epe_course_schema( $list[ $key ][2], $list[ $key ][3], $self, $pic, isset( $list[ $key ][4] ) ? $list[ $key ][4] : '' ) : '' )
+		. epe_google_tag_html();
+	// Fonts first, so the headings do not jump when the font arrives.
+	foreach ( array( 500, 700, 800 ) as $w ) $meta .= '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url( EPE_URL . 'assets/course/baloo-' . $w . '.woff2' ) . '">' . "\n";
 	return ltrim( strtr( $html, array(
 		'%%META%%'   => $meta,
 		'%%A%%'      => esc_url( EPE_URL . 'assets/course/' ),
