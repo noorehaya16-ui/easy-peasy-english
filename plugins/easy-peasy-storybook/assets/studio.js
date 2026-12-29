@@ -22,13 +22,13 @@ ACT.quit = function () { if (hist && hist.length > 1 && !el.dataset.sure) { el.d
 
 /* ---------- first question ---------- */
 function choose() {
-	hist = null; var p = O.pic;
-	el.innerHTML = top(p ? 'Change The Picture' : 'Add A Picture') + '<main class="wrap narrow">' + (p ? '<div class="now">' + B.pic(p) + '</div>' : '') + '<div class="opts">' +
+	hist = null; var p = O.pic, rd = O.ready ? O.ready(O.ar || 'wide') : []; O.list = rd;
+	el.innerHTML = top(p ? 'Change The Picture' : 'Add A Picture') + '<main class="wrap narrow">' + (p ? '<div class="now">' + B.pic(p) + '</div>' : '') + (rd.length ? '<h3>Ready Pictures For Your Story</h3><p class="hint">Tap one. Then you can move and change everything in it.</p><div class="rdy">' + rd.map(function (q, n) { return '<button type="button" data-s="ready" data-v="' + n + '" aria-label="Ready Picture ' + (n + 1) + '">' + B.pic(q) + '</button>'; }).join('') + '</div><h3>Or Make Your Own</h3>' : '') + '<div class="opts">' +
 	big('new', 'Make A 3D Scene', 'Choose a place, add people, animals and things, and let them speak.', 'layers') + big('photo', 'Use My Own Picture', 'A photo or a picture from your phone or computer.', 'camera') + big('draw', p && p.img ? 'Draw On This Picture' : 'Draw It Myself', 'Draw with your finger, a pen or the mouse.', 'brush') + '</div>' + (p ? '<div class="acts">' + b('Remove The Picture', 'none', null, 'trash', 'text warn') + '</div>' : '') + '<input type="file" accept="image/*" hidden id="pf"><p class="hint">Use only pictures that are yours, or that you are allowed to use.</p></main>';
 	B.hydrate(el); $('#pf').onchange = function () { if (this.files[0]) photo(this.files[0]); };
 }
 function big(a, n, l, icon) { return '<button type="button" class="opt" data-s="' + a + '">' + ic(icon) + '<span><strong>' + n + '</strong><small>' + l + '</small></span></button>'; }
-ACT.choose = choose; ACT.none = function () { finish(null); }; ACT.photo = function () { $('#pf').click(); }; ACT.new = function () { scene({ bg: O.bg, ar: O.ar || 'wide', col: '', items: [] }); };
+ACT.choose = choose; ACT.ready = function (n) { scene(O.list[n]); hist.unshift(''); }; ACT.none = function () { finish(null); }; ACT.photo = function () { $('#pf').click(); }; ACT.new = function () { scene({ bg: O.bg, ar: O.ar || 'wide', col: '', items: [] }); };
 function store(cv) { return new Promise(function (ok, no) { cv.toBlob(function (z) { if (!z) { no(new Error('This picture could not be saved.')); return; } X.addImage(O.book.uid, z).then(function (id) { ok({ img: id }); }, no); }, 'image/jpeg', .88); }); }
 /* A photo gets smaller and loses its hidden data (place, phone) before it is kept. */
 function photo(f) {
@@ -98,7 +98,7 @@ function options() {
 	var h = '<div class="tools">' + OUT.map(function (t) { return i(t[1], t[0], null, t[2]); }).join('') + '</div>';
 	if (it.t === 'c') { var c = it.id.split('-'), my = me(it.id); if (my.p.length > 1) h += '<div class="poses">' + my.p.map(function (p) { return '<button type="button" class="' + (p[0] === c[1] ? 'on' : '') + '" data-s="cpose" data-v="' + p[0] + '" aria-label="' + (MOOD[p[0]] || p[0]) + '"><img src="' + A.castUrl(c[0] + '-' + p[0]) + '" alt="" loading="lazy" draggable="false"><small>' + (MOOD[p[0]] || p[0]) + '</small></button>'; }).join('') + '</div>'; }
 	if (it.t === 'p') h += maker(it);
-	if (it.t === 'b') h += '<label class="fld">What Do They Say?<input data-t="say" maxlength="120" value="' + E(it.text) + '" placeholder="Write the words"></label><div class="chips">' + [['say', 'Speaking'], ['think', 'Thinking']].map(function (k) { return '<button type="button" class="chip' + (it.kind === k[0] ? ' on' : '') + '" data-s="kind" data-v="' + k[0] + '">' + k[1] + '</button>'; }).join('') + '</div>';
+	if (it.t === 'b') h += '<label class="fld">What Do They Say?<input data-t="say" maxlength="120" value="' + E(it.text) + '" placeholder="Write the words"></label><div class="chips">' + (it.kind === 'think' ? window.EPSB_HELP.thinks : window.EPSB_HELP.says).map(function (t) { return '<button type="button" class="chip" data-s="saythis" data-v="' + E(t) + '">' + E(t) + '</button>'; }).join('') + '</div><div class="chips">' + [['say', 'Speaking'], ['think', 'Thinking']].map(function (k) { return '<button type="button" class="chip' + (it.kind === k[0] ? ' on' : '') + '" data-s="kind" data-v="' + k[0] + '">' + k[1] + '</button>'; }).join('') + '</div>';
 	o.innerHTML = h;
 }
 var MOOD = { happy: 'Happy', shrug: 'Unsure', puzzled: 'Puzzled', smile: 'Smiling', grin: 'Big Smile', shock: 'Shocked', panic: 'In Panic', scared: 'Scared', cry: 'Crying', worry: 'Worried', upset: 'Upset', tired: 'Tired', cross: 'Cross', proud: 'Proud', kind: 'Kind', calm: 'Calm', think: 'Thinking', look: 'Looking Back', plain: 'Quiet', like: 'Thumbs Up', point: 'Pointing', doubt: 'In Doubt', joy: 'Full Of Joy', laugh: 'Laughing', win: 'Winning', go: 'Ready To Go', draw: 'Drawing', bored: 'Bored', listen: 'Listening', cake: 'With Cake', smell: 'With A Rose', iron: 'Ironing', cook: 'Cooking', plan: 'Choosing', rope: 'With A Rope', poor: 'Poor', magic: 'Doing Magic' };
@@ -117,6 +117,7 @@ ACT.front = function () { var it = sc.items.splice(sel, 1)[0]; sc.items.push(it)
 ACT.del = function () { if (sel < 0) return; sc.items.splice(sel, 1); sel = -1; keep(); draw(); };
 INP.say = function (v) { var it = sc.items[sel]; if (!it) return; var z = A.itemSize(it), k = it.w / z[0]; it.text = v; it.w = A.itemSize(it)[0] * k; $('#sv').innerHTML = A.scene(sc); ring(); keep(); };
 
+ACT.saythis = function (v) { var x = $('[data-t=say]'); if (x) x.value = v; INP.say(v); };
 ACT.grp = function (v) { group = v; panel(); };
 ACT.tab = function (v) { tab = v; panel(); };
 function panel() {

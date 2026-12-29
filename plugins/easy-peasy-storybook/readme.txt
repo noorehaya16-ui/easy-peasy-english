@@ -3,7 +3,7 @@ Contributors: easypeasyenglish
 Requires at least: 6.2
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.3.1
+Stable tag: 0.4.0
 License: GPLv2 or later
 
 Writers make their own illustrated story book or e-book, page by page, in their own words. It opens like an app and can be installed on a phone or computer.
@@ -24,6 +24,9 @@ Writers make their own illustrated story book or e-book, page by page, in their 
 * Fonts: Baloo 2, Nunito, Lora, Patrick Hand, Atkinson Hyperlegible, Noto Nastaliq Urdu: SIL Open Font License.
 
 == Changelog ==
+= 0.4.0 =
+* The cover picture now follows the title and the plan of the story (a kitchen story gets a kitchen). Ready covers, and simple tools to change the place, the people and the things.
+* Help everywhere: Write It Step By Step for every page, ready pictures for every page, ideas on every box, title ideas from the writer's own plan, guided words for the extra pages, Find My Level.
 = 0.3.1 =
 * Book sizes that need the Full Writer Pass show a lock in New Book.
 = 0.3.0 =

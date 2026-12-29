@@ -1,7 +1,7 @@
 /* Easy Peasy Story Book: the app. The writer does the writing; the app only asks questions and offers words, sentences and pictures. */
 (function () {
 'use strict';
-var A = window.EPSB_ART, X = window.EPSB_STORE, B = window.EPSB_BOOK, G = window.EPSB_GUIDE, T = window.EPSB_TOOLS, W = window.EPSB_WORDS;
+var A = window.EPSB_ART, X = window.EPSB_STORE, B = window.EPSB_BOOK, G = window.EPSB_GUIDE, T = window.EPSB_TOOLS, HP = window.EPSB_HELP, W = window.EPSB_WORDS;
 var app = document.getElementById('app'), ACT = {}, INP = {}, E = B.esc, ic = A.icon, S = { tab: 'idea' }, LV = G.levels.map(function (l) { return l.id; });
 var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
 function $(q, r) { return (r || document).querySelector(q); }
@@ -56,6 +56,7 @@ function fill(t, b) {
 	var name = me ? pro : p.hero || gap, place = (p.place || '').trim(), many = /[^su]s$/i.test((p.topic || '').trim());
 	var one = { him: P[1], his: P[2], himself: P[3], kind: article(p.kind) || gap, 'in place': place ? (PREP.test(place) ? place : 'in ' + place) : 'in ' + gap, place: place.replace(/^(in|on|at|under|inside|near|behind|by|beside)\s+/i, '') || gap, object: article(p.object) || gap, want: p.want || gap, problem: p.problem || gap, lesson: p.lesson || gap, topic: p.topic || m.topic || gap, reader: p.reader || gap, goal: p.goal || gap };
 	if (me) t = t.replace(/((?:want|about|This is) )\{hero\}/g, '$1' + P[1]).replace(/, \{hero\}(?=[,!])/g, ', ' + (p.hero || 'my friend'));
+	if (!me && p.hero) t = t.replace(/\{(his)\} name (was|is) ____/i, '{$1} name $2 {hero}');
 	return t.replace(/\{([A-Za-z]+)(?: ([a-z]+|_+))?\}/g, function (a, k, v) {
 		var c = /^[A-Z]/.test(k) && k !== 'I', q = k.toLowerCase(), r;
 		if (q === 'in' && v === 'place') r = one['in place']; else if (one[q] != null) r = one[q] + (v ? ' ' + (q === 'topic' && v === 'is' && many ? 'are' : v) : '');
@@ -148,23 +149,23 @@ var N = null, NAMES = { he: ['Ali', 'Bilal', 'Hamza', 'Omar', 'Zain', 'Adam', 'L
 var FIELDS = { story: [['kind', 'Who Is Your Hero?', 'k', 'کہانی کا مرکزی کردار کون ہے؟'], ['hero', 'What Is The Name?', 0, 'نام کیا ہے؟'], ['place', 'Where Does It Happen?', 'p', 'کہانی کہاں ہوتی ہے؟'], ['want', 'What Does The Hero Want?', 'w', 'وہ کیا چاہتا ہے؟'], ['problem', 'What Goes Wrong?', 'x', 'کیا مسئلہ پیش آتا ہے؟'], ['friend', 'Who Helps?', 'f', 'کون مدد کرتا ہے؟'], ['object', 'An Important Thing', 'o', 'کوئی اہم چیز'], ['lesson', 'What Do We Learn?', 'l', 'ہم کیا سیکھتے ہیں؟']], info: [['topic', 'What Is Your Book About?', 'topic', 'کتاب کس بارے میں ہے؟'], ['reader', 'Who Is It For?', 'reader', 'یہ کس کے لیے ہے؟'], ['goal', 'What Does The Reader Want?', 'goal', 'پڑھنے والا کیا چاہتا ہے؟']], life: [['place', 'Where Does It Begin?', 0, 'آغاز کہاں سے ہوتا ہے؟'], ['lesson', 'What Did Life Teach You?', 0, 'زندگی نے کیا سکھایا؟']] };
 var SPARE = { place: ['in a small village', 'in a busy city', 'in my grandmother\'s house', 'near the sea'], lesson: ['patience wins in the end', 'family comes first', 'it is never too late to begin'], k: ['a brave girl', 'a kind boy', 'a clever cat', 'an old teacher', 'a young doctor'], p: ['in a small village', 'in a big city', 'in a dark forest', 'by the sea'], w: ['to go home', 'to help a friend', 'to win the prize', 'to learn the truth'], x: ['everything goes wrong', 'somebody tells a lie', 'the road is closed', 'an important thing is lost'], f: ['a funny neighbour', 'a wise grandmother', 'a small bird', 'an old friend'], o: ['an old key', 'a letter', 'a red umbrella', 'a broken watch'], l: ['kindness is strong', 'the truth is always better', 'friends make hard things easy'] };
 function wizard() {
-	stop(); if (!N) N = { step: 1, who: '', level: '', genre: '', plan: { pro: 'he' }, n: X.full() ? 12 : X.free, title: '', author: X.user ? X.user.name : (localStorage.getItem('epsb-author') || ''), c1: pick(B.colors.slice(0, 10)), cover: 'scene' };
+	stop(); S.book = null; X.setCurrent(null); if (!N) N = { step: 1, who: '', level: '', genre: '', plan: { pro: 'he' }, n: X.full() ? 12 : X.free, title: '', author: X.user ? X.user.name : (localStorage.getItem('epsb-author') || ''), c1: pick(B.colors.slice(0, 10)), cover: 'scene' };
 	var g = N.genre && genre(N.genre), i = lvl(N.level), body = '', names = ['Who Is Writing?', 'Choose Your Level', 'What Kind Of Book?', 'Your Idea', 'How Many Pages?', 'Title And Cover'], ok = true;
 	if (N.step === 1) body = '<div class="opts three">' + [['child', 'A Child', 'Big letters and simple steps.', 'smile'], ['teen', 'A Teenager', 'Stories, poems and more.', 'users'], ['adult', 'An Adult', 'Novels, guides and e-books.', 'feather']].map(function (w) { return opt('who', w[0], w[1], w[2], w[3]); }).join('') + '</div>';
-	if (N.step === 2) body = '<div class="opts lv">' + G.levels.map(function (l) { return '<button type="button" class="opt' + (N.level === l.id ? ' on' : '') + '" data-a="nset" data-v="level:' + l.id + '"><b class="lb">' + E(l.name) + '</b><span><strong>' + E(l.title) + '</strong><small>' + E(l.can) + '</small><small>' + l.words[0] + ' to ' + l.words[1] + ' words on a page</small></span></button>'; }).join('') + '</div><p class="hint">Not sure? Choose the level that feels a little easy. You can change it later.</p>';
+	if (N.step === 2) body = '<div class="opts lv">' + G.levels.map(function (l) { return '<button type="button" class="opt' + (N.level === l.id ? ' on' : '') + '" data-a="nset" data-v="level:' + l.id + '"><b class="lb">' + E(l.name) + '</b><span><strong>' + E(l.title) + '</strong><small>' + E(l.can) + '</small><small>' + l.words[0] + ' to ' + l.words[1] + ' words on a page</small></span></button>'; }).join('') + '</div><p class="hint">Not sure? Choose the level that feels a little easy. You can change it later.</p><div class="acts">' + btn('Find My Level', 'whichlevel', null, 'line', 'help') + '</div>';
 	if (N.step === 3) { var gs = G.genres.filter(function (q) { return !(q.adult && N.who !== 'adult') && (q.min || 0) <= i; }); if (N.who === 'adult') gs = gs.filter(function (q) { return q.adult || q.shape !== 'story'; }).concat(gs.filter(function (q) { return !q.adult && q.shape === 'story'; })); body = '<div class="opts gen">' + gs.map(function (q) { return opt('genre', q.id, q.name, q.line, q.icon); }).join('') + '</div>'; }
 	if (N.step === 4) {
 		var fs = FIELDS[g.shape] || [];
-		body = fs.length ? '<div class="acts">' + btn('Surprise Me', 'surprise', null, 'main', 'dice') + '<span class="hint">Choose an idea, change it, or write your own. You can leave boxes empty.</span></div>' + fs.map(function (f) { return field(f, g); }).join('') : '<p>Good choice! This book needs no plan. Every page gives you a new idea.</p><label class="fld">What Is It About?<input data-i="np" data-v="topic" value="' + E(N.plan.topic || '') + '" maxlength="120" placeholder="my days, my city, my family..."></label>';
+		body = fs.length ? '<div class="acts">' + btn('Surprise Me', 'surprise', null, 'main', 'dice') + '<span class="hint">Choose an idea, change it, or write your own. You can leave boxes empty.</span></div>' + fs.map(function (f) { return field(f, g); }).join('') : '<p>Good choice! This book needs no plan. Every page gives you a new idea.</p>' + fw('What Is It About?', '<input data-i="np" data-v="topic" value="' + E(N.plan.topic || '') + '" maxlength="120" placeholder="my days, my city, my family...">', 'plan:topic');
 	}
 	if (N.step === 5) {
 		var lim = X.limit(), ch = [3, 5, 8, 12, 16, 24, 48, 100, 200].filter(function (n) { return n <= X.max; }); if (ch.indexOf(X.free) < 0) ch.unshift(X.free);
 		N.n = Math.max(1, Math.min(lim, N.n || 1));
 		body = '<div class="opts num">' + ch.map(function (n) { var no = n > lim; return '<button type="button" class="opt' + (N.n === n ? ' on' : '') + (no ? ' lock' : '') + '" data-a="' + (no ? 'nlock' : 'nset') + '" data-v="n:' + n + '"' + (no ? ' aria-label="' + n + ' Pages, Opens With The Full Writer Pass"' : '') + '>' + (no ? ic('lock') : '') + '<b>' + n + '</b><small>' + (n <= 5 ? 'Short Story' : n <= 16 ? 'Story Book' : n <= 48 ? 'Chapter Book' : 'Long Book') + '</small></button>'; }).join('') + '</div><label class="fld small">Another Number<input type="number" min="1" max="' + lim + '" data-i="nn" value="' + N.n + '"></label>' + (lim < X.max ? '<p class="hint box">' + ic('lock') + ' You can write ' + plural(lim, 'page') + '. Bigger books, up to ' + X.max + ' pages, open with the <a href="#/pass">Full Writer Pass</a>.</p>' : '') + '<p class="hint">You can add or delete pages at any time.</p>';
 	}
-	if (N.step === 6) body = '<div class="two"><div><label class="fld">Book Title<input data-i="nt" data-v="title" maxlength="160" value="' + E(N.title) + '" placeholder="The name of your book"></label><div class="chips">' + (g.t || []).map(function (t) { return '<button type="button" class="chip" data-a="ntitle" data-v="' + E(t) + '">' + E(t) + '</button>'; }).join('') + '</div><label class="fld">Your Name (The Writer)<input data-i="nt" data-v="author" maxlength="80" value="' + E(N.author) + '" placeholder="Your name on the cover"></label><p class="lab2">Cover Colour</p><div class="cols">' + B.colors.map(function (c) { return '<button type="button" class="col' + (N.c1 === c ? ' on' : '') + '" style="background:' + c + '" data-a="nset" data-v="c1:' + c + '" aria-label="Colour ' + c + '"></button>'; }).join('') + '</div></div><div class="cvp" id="ncv">' + B.cover({ meta: draftMeta() }) + '</div></div>';
+	if (N.step === 6) body = '<div class="two s6"><div class="s6a"><label class="fld">Book Title<input data-i="nt" data-v="title" maxlength="160" value="' + E(N.title) + '" placeholder="The name of your book"></label>' + titleChips('ntitle', '') + '<label class="fld">Your Name (The Writer)<input data-i="nt" data-v="author" maxlength="80" value="' + E(N.author) + '" placeholder="Your name on the cover"></label><p class="lab2">Cover Colour</p><div class="cols">' + B.colors.map(function (c) { return '<button type="button" class="col' + (N.c1 === c ? ' on' : '') + '" style="background:' + c + '" data-a="nset" data-v="c1:' + c + '" aria-label="Colour ' + c + '"></button>'; }).join('') + '</div></div><div class="cvp"><div class="cvlive"></div></div>' + cvTools() + '</div>';
 	if (N.step === 1) ok = N.who; if (N.step === 2) ok = N.level; if (N.step === 3) ok = N.genre;
-	app.innerHTML = bar('New Book', '#/') + '<main class="wrap wiz"><div class="prog" role="img" aria-label="Step ' + N.step + ' of 6">' + names.map(function (x, k) { return '<i class="' + (k < N.step ? 'on' : '') + '"></i>'; }).join('') + '</div><h2>' + names[N.step - 1] + '</h2>' + body + '<div class="nav">' + (N.step > 1 ? btn('Back', 'nstep', -1, 'line', 'back') : '<span></span>') + (N.step < 6 ? btn('Next', 'nstep', 1, 'main', 'next', ok ? '' : 'disabled') : btn('Start Writing', 'ncreate', null, 'main big', 'pencil')) + '</div></main>';
+	app.innerHTML = bar('New Book', '#/') + '<main class="wrap wiz"><div class="prog" role="img" aria-label="Step ' + N.step + ' of 6">' + names.map(function (x, k) { return '<i class="' + (k < N.step ? 'on' : '') + '"></i>'; }).join('') + '</div><h2>' + names[N.step - 1] + '</h2>' + body + '<div class="nav">' + (N.step > 1 ? btn('Back', 'nstep', -1, 'line', 'back') : '<span></span>') + (N.step < 6 ? btn('Next', 'nstep', 1, 'main', 'next', ok ? '' : 'disabled') : btn('Start Writing', 'ncreate', null, 'main big', 'pencil')) + '</div></main>'; if (N.step === 6) cvFill();
 	return Promise.resolve();
 }
 function opt(k, v, name, line, icon) { return '<button type="button" class="opt' + (N[k] === v ? ' on' : '') + '" data-a="nset" data-v="' + k + ':' + v + '">' + ic(icon) + '<span><strong>' + E(name) + '</strong><small>' + E(line) + '</small></span></button>'; }
@@ -175,18 +176,19 @@ function field(f, g) {
 	return '<div class="fld idea"><label>' + f[1] + (f[0] === 'hero' && N.plan.pro === 'I' ? ' (You)' : '') + '<input data-i="np" data-v="' + f[0] + '" maxlength="120" value="' + E(N.plan[f[0]] || '') + '" placeholder="Write your own idea"></label>' + (N.level && lvl(N.level) < 4 ? ur(f[3]) : '') + (f[0] === 'kind' ? '<div class="chips pro" role="group" aria-label="He, she or I">' + [['he', 'He'], ['she', 'She'], ['it', 'It (An Animal Or A Thing)'], ['they', 'They (More Than One)'], ['I', 'I (My Own Voice)']].map(function (p) { return '<button type="button" class="chip' + (N.plan.pro === p[0] ? ' on' : '') + '" data-a="npro" data-v="' + p[0] + '">' + p[1] + '</button>'; }).join('') + '</div>' : '') + '<div class="chips">' + sh.map(function (t) { return '<button type="button" class="chip' + (N.plan[f[0]] === t ? ' on' : '') + '" data-a="nidea" data-v="' + f[0] + ':' + E(t) + '">' + E(t) + '</button>'; }).join('') + (l.length > sh.length ? '<button type="button" class="chip more" data-a="nmore" data-v="' + f[0] + '">' + ic('dice') + 'More Ideas</button>' : '') + '</div></div>';
 }
 function keepScroll(f) { var y = window.scrollY; f(); window.scrollTo(0, y); }
-ACT.nset = function (v) { var k = v.split(':')[0], x = v.slice(k.length + 1); N[k] = k === 'n' ? +x : x; if (k === 'genre') { N.show = {}; N.plan = { pro: G.genres && genre(x).shape === 'life' ? 'I' : N.plan.pro }; } if (k === 'who' || k === 'level' || k === 'genre') { N.step++; wizard(); window.scrollTo(0, 0); } else keepScroll(wizard); };
-ACT.nstep = function (v) { N.step = Math.max(1, Math.min(6, N.step + +v)); wizard(); window.scrollTo(0, 0); };
+ACT.nset = function (v) { if ($('.veil')) close(1); var k = v.split(':')[0], x = v.slice(k.length + 1); N[k] = k === 'n' ? +x : x; if (k === 'genre') { N.show = {}; N.pic = null; N.plan = { pro: G.genres && genre(x).shape === 'life' ? 'I' : N.plan.pro }; } if (k === 'who' || k === 'level' || k === 'genre') { N.step++; wizard(); window.scrollTo(0, 0); } else keepScroll(wizard); };
+ACT.nstep = function (v) { CV.turn = 0; CV.old = []; CV.find = ''; N.step = Math.max(1, Math.min(6, N.step + +v)); wizard(); window.scrollTo(0, 0); };
 ACT.npro = function (v) { if ((NAMES[N.plan.pro] || []).indexOf(N.plan.hero) >= 0) N.plan.hero = ''; N.plan.pro = v; keepScroll(wizard); };
 ACT.nidea = function (v) { var k = v.split(':')[0], x = v.slice(k.length + 1); N.plan[k] = x; if (k === 'kind' && N.plan.pro !== 'I') { var p = /girl|woman|princess|queen|mother|aunt|grandmother|sister|lady/.test(x) ? 'she' : /boy|man|prince|king|father|uncle|grandfather|brother/.test(x) ? 'he' : /cat|dog|bird|goat|rabbit|lion|elephant|mouse|fox|bear|horse|parrot|robot|tree|cloud|star|dragon|monkey|turtle|duck|fish|camel/.test(x) ? 'it' : /two|twins|friends|children|brothers|sisters/.test(x) ? 'they' : N.plan.pro; if (p !== N.plan.pro) { N.plan.pro = p; N.plan.hero = ''; } } keepScroll(wizard); };
 ACT.nmore = function (k) { var g = genre(N.genre), f = FIELDS[g.shape].filter(function (q) { return q[0] === k; })[0], l = ideas(f, g), old = N.show[k]; N.show[k] = shuffle(l.filter(function (t) { return old.indexOf(t) < 0; })).concat(shuffle(old)).slice(0, 5); keepScroll(wizard); };
 ACT.surprise = function () { var g = genre(N.genre); FIELDS[g.shape].forEach(function (f) { if (f[0] === 'hero') return; var l = ideas(f, g); if (l.length) { if (f[0] === 'kind') { var keep = N.step; ACT.nidea('kind:' + pick(l)); N.step = keep; } else N.plan[f[0]] = pick(l); } }); if (g.shape === 'story' && N.plan.pro !== 'I') N.plan.hero = pick(NAMES[N.plan.pro]); keepScroll(wizard); };
 ACT.ntitle = function (v) { N.title = v; keepScroll(wizard); };
-INP.np = function (v, el) { N.plan[el.dataset.v] = v; }; INP.nt = function (v, el) { N[el.dataset.v] = v; var c = $('#ncv'); if (c) c.innerHTML = B.cover({ meta: draftMeta() }); };
+INP.np = function (v, el) { N.plan[el.dataset.v] = v; }; INP.nt = function (v, el) { N[el.dataset.v] = v; cvShow(); clearTimeout(CV.t); CV.t = setTimeout(function () { if (N && N.step === 6) cvFill(); }, 700); };
 INP.nn = function (v) { N.n = Math.max(1, Math.min(X.max, parseInt(v, 10) || 1)); };
 function draftMeta() {
-	var l = G.levels[lvl(N.level)] || G.levels[0], g = genre(N.genre), kid = N.who === 'child', bg = (g.bg || ['park'])[0], p = N.plan, who = p.pro === 'she' ? 'flower-run' : 'blue-stand', shape = kid ? 'square' : 'tall', it = g.shape === 'story' && N.who !== 'adult' && p.pro !== 'it' && p.pro !== 'they' ? [A.stand(who, 50, .55, shape)].filter(Boolean) : [];
-	return { title: N.title, author: N.author, level: N.level, genre: N.genre, who: N.who, size: kid ? 'square' : 'book', font: kid ? 'nunito' : 'lora', text: l.text, cover: N.cover, c1: N.c1, c2: '#fdf3dc', target: String(N.n), created: String(Date.now()), pic: { bg: bg, ar: shape, col: '', items: it }, toc: N.n > 16, nums: true, done: false, plan: Object.assign({}, p), topic: p.topic || '', cast: p.hero && p.pro !== 'I' ? [{ name: p.hero, who: p.kind || '', look: '', want: p.want || '' }] : [], words: [], notes: '' };
+	var l = G.levels[lvl(N.level)] || G.levels[0], g = genre(N.genre), kid = N.who === 'child', p = N.plan, shape = kid ? 'square' : 'tall', m;
+	m = { title: N.title, author: N.author, level: N.level, genre: N.genre, who: N.who, size: kid ? 'square' : 'book', font: kid ? 'nunito' : 'lora', text: l.text, cover: N.cover, c1: N.c1, c2: '#fdf3dc', target: String(N.n), created: String(Date.now()), pic: null, toc: N.n > 16, nums: true, done: false, plan: Object.assign({}, p), topic: p.topic || '', cast: p.hero && p.pro !== 'I' ? [{ name: p.hero, who: p.kind || '', look: '', want: p.want || '' }] : [], words: [], notes: '' };
+	m.pic = N.pic || HP.cover(m, shape, g.bg); return m; // the picture follows the title and the plan until the writer chooses one
 }
 ACT.nlock = function (v) { sheet('This Size Is Locked', '<p>A book with ' + v.slice(2) + ' pages opens with the Full Writer Pass. ' + rule() + '</p><div class="acts">' + btn('Not Now', 'close', null, 'line') + btn('See The Full Writer Pass', 'go', '#/pass', 'main', 'book') + '</div>', 'small'); };
 ACT.ncreate = function () {
@@ -203,7 +205,7 @@ function desk(uid, pid) {
 	stop();
 	return (S.book && S.book.uid === uid ? Promise.resolve(S.book) : X.open(uid)).then(function (b) {
 		if (!b) { toast('This book was not found.', 1); location.hash = '#/'; return; }
-		S.book = b; X.setCurrent(b); if (pid === 'cover') return details();
+		S.book = b; X.setCurrent(b); if (pid === 'cover') { CV.turn = 0; CV.old = []; CV.find = ''; return details(); }
 		if (!b.order.length) { addPage(0, 1); }
 		S.pid = b.pages[pid] ? pid : b.pages[b.last] && b.order.indexOf(b.last) >= 0 ? b.last : b.order.filter(function (i) { return b.pages[i] && !b.pages[i].d.text; })[0] || b.order[0]; b.last = S.pid;
 		drawDesk();
@@ -232,9 +234,9 @@ function drawWork() {
 	w.innerHTML = '<div class="wk">' +
 	(p.wait ? '<div class="alert">' + ic('lock') + '<span>This page is safe on this device. It goes to your account when your Full Writer Pass is open.</span>' + btn('See The Pass', 'go', '#/pass', 'line') + '</div>' : '') +
 	(d.other ? '<div class="alert">' + ic('merge') + '<span>This page was also changed on another device. Choose the text you want.</span>' + btn('Look At Both', 'both', null, 'line') + '</div>' : '') +
-	'<section class="task"><div class="tk"><span class="pgn">Page ' + (n + 1) + ' Of ' + b.order.length + '</span><h2>' + title + '</h2></div><p>' + E(askT) + '</p>' + (urdu && q.b ? ur(q.b.ur) : '') + '<div class="acts">' + ibtn('Hear The Question', 'say', askT, 'speak') + btn('Help Me Start', 'tab', 'idea', 'line', 'bulb') + btn('See An Example', 'example', null, 'line', 'eye') + '</div></section>' +
+	'<section class="task"><div class="tk"><span class="pgn">Page ' + (n + 1) + ' Of ' + b.order.length + '</span><h2>' + title + '</h2></div><p>' + E(askT) + '</p>' + (urdu && q.b ? ur(q.b.ur) : '') + '<div class="acts">' + ibtn('Hear The Question', 'say', askT, 'speak') + btn('Write It Step By Step', 'steps', null, 'line', 'pencil') + btn('More Ideas', 'tab', 'idea', 'line', 'bulb') + btn('See An Example', 'example', null, 'line', 'eye') + '</div></section>' +
 	'<div class="seg" role="tablist"><button type="button" role="tab" class="' + (S.see ? '' : 'on') + '" data-a="see" data-v="0">' + ic('pencil') + 'Write</button><button type="button" role="tab" class="' + (S.see ? 'on' : '') + '" data-a="see" data-v="1">' + ic('book') + 'See The Page</button></div>' +
-	'<section class="paper" id="write"' + (S.see ? ' hidden' : '') + '><div class="picrow" id="picrow">' + picRow(d) + '</div><input class="ph" data-i="head" maxlength="120" value="' + E(d.head) + '" placeholder="' + (d.lay === 'chapter' ? 'Name Of The Chapter' : 'Page Heading (If You Want One)') + '" aria-label="Page Heading" dir="auto"><div class="fmt">' + ibtn('Bold', 'fmt', '**', 'bold') + ibtn('Italic', 'fmt', '*', 'italic') + ibtn('Small Heading', 'line', '# ', 'head') + ibtn('List', 'line', '- ', 'list') + '<span class="grow"></span>' + ibtn('Hear My Page', 'hear', null, 'speak') + ibtn('Delete This Page', 'delpage', null, 'trash') + '</div><textarea id="tx" class="f-' + E(b.meta.font || 'lora') + '" data-i="text" maxlength="6000" dir="auto" spellcheck="true" autocapitalize="sentences" placeholder="Write here in your own words..." aria-label="Page Text">' + E(d.text) + '</textarea><div id="gap"></div><div class="meter" id="meter"></div></section>' +
+	'<section class="paper" id="write"' + (S.see ? ' hidden' : '') + '><div class="picrow" id="picrow">' + picRow(d) + '</div><div class="fw"><div class="fl"><input class="ph" data-i="head" maxlength="120" value="' + E(d.head) + '" placeholder="' + (d.lay === 'chapter' ? 'Name Of The Chapter' : 'Page Heading (If You Want One)') + '" aria-label="Page Heading" dir="auto">' + btn('Ideas', 'ideas', 'head', 'idb', 'bulb', 'aria-expanded="false"') + '</div><div class="idx" hidden></div></div><div class="fmt">' + ibtn('Bold', 'fmt', '**', 'bold') + ibtn('Italic', 'fmt', '*', 'italic') + ibtn('Small Heading', 'line', '# ', 'head') + ibtn('List', 'line', '- ', 'list') + '<span class="grow"></span>' + ibtn('Hear My Page', 'hear', null, 'speak') + ibtn('Delete This Page', 'delpage', null, 'trash') + '</div><textarea id="tx" class="f-' + E(b.meta.font || 'lora') + '" data-i="text" maxlength="6000" dir="auto" spellcheck="true" autocapitalize="sentences" placeholder="Write here in your own words..." aria-label="Page Text">' + E(d.text) + '</textarea><div id="gap"></div><div class="meter" id="meter"></div></section>' +
 	'<section class="look" id="look"' + (S.see ? '' : ' hidden') + '></section>' +
 	'<div class="nav">' + (n ? btn('Page ' + n, 'turn', -1, 'line', 'back') : '<span></span>') + ibtn('Page Tools', 'pagetools', null, 'gear') + (n < b.order.length - 1 ? btn('Page ' + (n + 2), 'turn', 1, 'main', 'next') : btn('Add A Page', 'addpage', null, 'main', 'plus')) + '</div></div>';
 	B.hydrate(w); grow(); meter(); if (S.see) see();
@@ -243,7 +245,7 @@ function drawWork() {
 }
 function picRow(d) {
 	var L = B.layouts.filter(function (x) { return x[0] === d.lay; })[0] || B.layouts[6], p = d.lay !== 'text' && d.pic, two = d.lay === 'two' && d.pic2;
-	return (p ? '<button type="button" class="tpic" data-a="pic" data-v="pic" aria-label="Change The Picture">' + B.pic(d.pic) + '</button>' : '') + (two ? '<button type="button" class="tpic" data-a="pic" data-v="pic2" aria-label="Change The Second Picture">' + B.pic(d.pic2) + '</button>' : '') + '<div class="pr">' + btn(p ? 'Change Picture' : 'Add A Picture', 'pic', 'pic', p ? 'line' : 'soft', 'image') + (d.lay === 'two' && !two ? btn('Add The Second Picture', 'pic', 'pic2', 'soft', 'image') : '') + btn(L[1], 'layout', null, 'line', 'grid') + '</div>' + (p ? '<input class="pcap" data-i="cap" maxlength="200" value="' + E(d.cap) + '" placeholder="Words Under The Picture (If You Want)" aria-label="Words Under The Picture" dir="auto">' : '');
+	return (p ? '<button type="button" class="tpic" data-a="pic" data-v="pic" aria-label="Change The Picture">' + B.pic(d.pic) + '</button>' : '') + (two ? '<button type="button" class="tpic" data-a="pic" data-v="pic2" aria-label="Change The Second Picture">' + B.pic(d.pic2) + '</button>' : '') + '<div class="pr">' + btn(p ? 'Change Picture' : 'Add A Picture', 'pic', 'pic', p ? 'line' : 'soft', 'image') + (d.lay === 'two' && !two ? btn('Add The Second Picture', 'pic', 'pic2', 'soft', 'image') : '') + btn(L[1], 'layout', null, 'line', 'grid') + '</div>' + (p ? '<div class="fw pcw"><div class="fl"><input class="pcap" data-i="cap" maxlength="200" value="' + E(d.cap) + '" placeholder="Words Under The Picture (If You Want)" aria-label="Words Under The Picture" dir="auto">' + btn('Ideas', 'ideas', 'cap', 'idb', 'bulb', 'aria-expanded="false"') + '</div><div class="idx" hidden></div></div>' : '');
 }
 function grow() { var t = $('#tx'); if (!t) return; var y = window.scrollY, w = $('#work'), z = w && w.scrollTop; t.style.height = 'auto'; t.style.height = Math.max(small() ? 170 : 230, t.scrollHeight + 4) + 'px'; window.scrollTo(0, y); if (w) w.scrollTop = z; }
 var mt = null;
@@ -252,7 +254,7 @@ function meter() {
 		var el = $('#meter'), d = S.book && P() && P().d; if (!el || !d) return;
 		var n = X.count(d.text), l = G.levels[lvl(S.book.meta.level)], f = B.fill(S.book, d), full = f > 1, gaps = d.text.split('____').length - 1;
 		el.innerHTML = '<div class="mb"><i style="width:' + Math.min(100, f * 100) + '%" class="' + (full ? 'full' : '') + '"></i></div><p><b>' + plural(n, 'Word') + '</b> <span>' + (n < l.words[0] ? 'Your level: ' + l.words[0] + ' to ' + l.words[1] + ' words' : n > l.words[1] ? 'More than enough for this level' : 'Great length for ' + l.name) + '</span></p>' + (full ? '<div class="alert">' + ic('book') + '<span>' + (d.lay === 'pic' ? 'This page shows only a picture. Choose another page style to show your words.' : 'This page is full.') + '</span>' + (d.lay === 'pic' ? btn('Page Style', 'layout', null, 'line') : btn('Move The Rest To A New Page', 'overflow', null, 'main')) + '</div>' : '');
-		$('#gap').innerHTML = gaps ? btn(gaps === 1 ? 'Fill The Gap' : 'Fill The Next Gap (' + gaps + ')', 'gap', null, 'soft', 'pencil') : '';
+		$('#gap').innerHTML = gaps ? btn(gaps === 1 ? 'Fill The Gap' : 'Fill The Next Gap (' + gaps + ')', 'gap', null, 'soft', 'pencil') : d.text.trim() ? '' : '<div class="stuckbox">' + ur('سمجھ نہیں آ رہا کہ کیا لکھیں؟ یہ بٹن دبائیں، ہم ایک ایک جملہ مل کر بنائیں گے۔') + btn('Not Sure What To Write? Tap Here', 'steps', null, 'main', 'bulb') + '</div>';
 	}, 260);
 }
 function see() { var l = $('#look'), d = P().d; if (!l) return; l.innerHTML = B.page(S.book, d, S.book.order.indexOf(S.pid) + 1); B.hydrate(l); }
@@ -420,7 +422,7 @@ ACT.showit = function (i) { var f = S.fix[i], x = $('#tx'), n = f.was.replace(/\
 var PF = [['hero', 'Hero'], ['kind', 'Who Is It?'], ['place', 'Place'], ['want', 'The Hero Wants'], ['problem', 'The Problem'], ['friend', 'Helper'], ['object', 'Important Thing'], ['lesson', 'The Lesson'], ['topic', 'Topic'], ['reader', 'Reader'], ['goal', 'The Reader Wants']];
 HELP.plan = function () {
 	var m = S.book.meta, sh = genre(m.genre).shape, pf = PF.filter(function (f, i) { return sh === 'info' ? i > 7 : sh === 'story' ? i < 8 : f[0] === 'topic' || (sh === 'life' && (f[0] === 'place' || f[0] === 'lesson')); });
-	return '<h3>My Plan</h3>' + pf.map(function (f) { return '<label class="fld">' + f[1] + '<input data-i="plan" data-v="' + f[0] + '" maxlength="200" value="' + E(m.plan[f[0]] || '') + '"></label>'; }).join('') + '<h3>My Characters</h3>' + (m.cast || []).map(function (c, i) { return '<details class="cast"><summary>' + E(c.name || 'New Character') + '</summary>' + [['name', 'Name'], ['who', 'Who Is It?'], ['look', 'What Do We See?'], ['want', 'What Does This Person Want?']].map(function (k) { return '<label class="fld">' + k[1] + '<input data-i="cast" data-v="' + i + ':' + k[0] + '" value="' + E(c[k[0]] || '') + '" maxlength="' + (k[0] === 'name' ? 60 : 200) + '"></label>'; }).join('') + btn('Remove', 'delcast', i, 'text warn', 'trash') + '</details>'; }).join('') + btn('Add A Character', 'addcast', null, 'soft', 'plus') + '<h3>My Notes</h3><textarea class="notes" data-i="notes" maxlength="6000" placeholder="Ideas for later. Only you can see them.">' + E(m.notes || '') + '</textarea><h3>My Level</h3><select data-i="level">' + G.levels.map(function (l) { return '<option value="' + l.id + '"' + (l.id === m.level ? ' selected' : '') + '>' + l.name + ': ' + E(l.title) + '</option>'; }).join('') + '</select>';
+	return '<h3>My Plan</h3>' + pf.map(function (f) { return fw(f[1], '<input data-i="plan" data-v="' + f[0] + '" maxlength="200" value="' + E(m.plan[f[0]] || '') + '">', 'plan:' + f[0]); }).join('') + '<h3>My Characters</h3>' + (m.cast || []).map(function (c, i) { return '<details class="cast"><summary>' + E(c.name || 'New Character') + '</summary>' + [['name', 'Name'], ['who', 'Who Is It?'], ['look', 'What Do We See?'], ['want', 'What Does This Person Want?']].map(function (k) { return fw(k[1], '<input data-i="cast" data-v="' + i + ':' + k[0] + '" value="' + E(c[k[0]] || '') + '" maxlength="' + (k[0] === 'name' ? 60 : 200) + '">', 'cast:' + k[0]); }).join('') + btn('Remove', 'delcast', i, 'text warn', 'trash') + '</details>'; }).join('') + btn('Add A Character', 'addcast', null, 'soft', 'plus') + '<h3>My Notes</h3><textarea class="notes" data-i="notes" maxlength="6000" placeholder="Ideas for later. Only you can see them.">' + E(m.notes || '') + '</textarea><h3>My Level</h3><select data-i="level">' + G.levels.map(function (l) { return '<option value="' + l.id + '"' + (l.id === m.level ? ' selected' : '') + '>' + l.name + ': ' + E(l.title) + '</option>'; }).join('') + '</select>';
 };
 INP.plan = function (v, el) { S.book.meta.plan[el.dataset.v] = v; touchBook(); }; INP.notes = function (v) { S.book.meta.notes = v; touchBook(); };
 INP.cast = function (v, el) { var k = el.dataset.v.split(':'); S.book.meta.cast[k[0]][k[1]] = v; if (k[1] === 'name') $('summary', el.closest('details')).textContent = v || 'New Character'; touchBook(); };
@@ -428,16 +430,150 @@ INP.level = function (v) { S.book.meta.level = v; S.sl = null; touchBook(); draw
 ACT.addcast = function () { if (S.book.meta.cast.length >= 30) return; S.book.meta.cast.push({ name: '', who: '', look: '', want: '' }); touchBook(); S.drawn = ''; drawHelp(); var d = $$('.cast').pop(); d.open = true; $('input', d).focus(); };
 ACT.delcast = function (i) { S.book.meta.cast.splice(+i, 1); touchBook(); S.drawn = ''; drawHelp(); };
 
+
+/* ---------- help for one box: ready ideas open under it ---------- */
+function fw(label, input, key, note) { return '<div class="fw"><div class="fl"><label class="fld">' + label + input + '</label>' + btn('Ideas', 'ideas', key, 'idb', 'bulb', 'aria-expanded="false"') + '</div><div class="idx" hidden></div>' + (note || '') + '</div>'; }
+function useMeta() { return S.book ? S.book.meta : draftMeta(); }
+function planIdeas(k, m) {
+	var g = genre(m.genre), f = null, pl = m.plan || {}; Object.keys(FIELDS).forEach(function (s) { FIELDS[s].forEach(function (q) { if (q[0] === k && (!f || s === g.shape)) f = q; }); });
+	if (k === 'hero') return [NAMES[pl.pro] || NAMES.he.concat(NAMES.she), f && f[3]];
+	if (k === 'topic' && !(g.topic || []).length) return [HP.topics[g.shape] || HP.topics.diary, f && f[3]];
+	return [(f && f[2] && g[f[2]]) || SPARE[(f && f[2]) || k] || SPARE[k] || [], f && f[3]];
+}
+/* [ideas, short Urdu explanation] */
+function ideasFor(key) {
+	var m = useMeta(), k = key.split(':'), d, q, g = genre(m.genre), l;
+	if (k[0] === 'plan') return planIdeas(k[1], m);
+	if (k[0] === 'cast') return { name: [shuffle(NAMES.he.concat(NAMES.she)).slice(0, 12), 'کردار کا نام کیا ہے؟'], who: [(g.k || SPARE.k).concat(g.f || SPARE.f), 'یہ کون ہے؟'], look: [HP.look, 'یہ دیکھنے میں کیسا ہے؟'], want: [g.w || SPARE.w, 'یہ کیا چاہتا ہے؟'] }[k[1]];
+	if (k[0] === 'head') { d = P().d; q = beatOf(d); l = [q.b && q.b.name].concat(m.plan && m.plan.hero && m.plan.pro !== 'I' ? ['Meet ' + m.plan.hero] : [], HP.titles(m).slice(0, 3), HP.heads); return [l.filter(function (x, i) { return x && l.indexOf(x) === i; }), 'صفحے کا چھوٹا سا عنوان۔ نہ لکھنا چاہیں تو خالی چھوڑ دیں۔']; }
+	if (k[0] === 'cap') return [HP.caps.map(function (t) { return fill(t, S.book); }).filter(function (t) { return t.indexOf('____') < 0; }), 'تصویر میں کیا ہو رہا ہے؟ ایک چھوٹا جملہ لکھیں۔'];
+	if (k[0] === 'subtitle') return [HP.subs, 'بڑے عنوان کے نیچے ایک چھوٹی سطر۔ ضروری نہیں ہے۔'];
+	return [[], ''];
+}
+ACT.ideas = function (key, el) {
+	var box = $('.idx', el.closest('.fw')), on = box.hidden, r; el.setAttribute('aria-expanded', on); box.hidden = !on; if (!on) return;
+	r = ideasFor(key); box.innerHTML = ur(r[1]) + '<div class="chips">' + r[0].map(function (t) { return '<button type="button" class="chip" data-a="useidea" data-v="' + E(t) + '">' + E(t) + '</button>'; }).join('') + '</div>';
+};
+ACT.useidea = function (v, el) { var x = $('input,textarea', el.closest('.fw')); x.value = v.slice(0, x.maxLength > 0 ? x.maxLength : 9999); x.dispatchEvent(new Event('input', { bubbles: true })); $$('.chip', el.parentNode).forEach(function (c) { c.classList.toggle('on', c === el); }); };
+
+/* title ideas made from the writer's own plan */
+function titleChips(act, pre) { var m = useMeta(), mine = HP.titles(m), g = genre(m.genre); function row(l) { return '<div class="chips">' + l.map(function (t) { return '<button type="button" class="chip" data-a="' + act + '" data-v="' + E(pre + t) + '">' + E(t) + '</button>'; }).join('') + '</div>'; } return ur('عنوان چھوٹا رکھیں اور اس میں ہیرو، جگہ یا کوئی خاص چیز لائیں۔') + (mine.length ? '<p class="lab2">From Your Own Plan</p>' + row(mine) : '') + (g.t ? '<p class="lab2">More Title Ideas</p>' + row(g.t) : ''); }
+
+/* guided writing for the extra pages: choose answers, get sentences, change them */
+var GF = null;
+ACT.guided = function (k) {
+	var m = S.book.meta, f = k === 'blurb' ? HP.blurb(genre(m.genre).shape) : HP.forms[k], a = {}; GF = { k: k, f: f, a: a };
+	f.ask.forEach(function (q) { if (typeof q[3] === 'string' && m.plan[q[3]]) a[q[0]] = m.plan[q[3]]; }); if (k === 'about' && m.author) a.name = m.author;
+	sheet(f.name, ur(f.ur) + f.ask.map(function (q, n) { var l = typeof q[3] === 'string' ? planIdeas(q[3], m)[0] : q[3]; return '<div class="fw gq"><label class="fld">' + (n + 1) + '. ' + q[1] + '<input data-i="gf" data-v="' + q[0] + '" maxlength="120" value="' + E(a[q[0]] || '') + '" placeholder="Choose below, or write your own"></label>' + ur(q[2]) + '<div class="chips">' + l.map(function (t) { return '<button type="button" class="chip' + (a[q[0]] === t ? ' on' : '') + '" data-a="useidea" data-v="' + E(t) + '">' + E(t) + '</button>'; }).join('') + '</div></div>'; }).join('') + '<div class="gp"><p class="lab2">Your Words</p><p id="gp"></p><div class="acts">' + btn('Use These Words', 'gfuse', null, 'main', 'check') + '<span class="hint">You can change every word later.</span></div></div>', 'guide');
+	gfDraw();
+};
+function gfText() {
+	var f = GF.f, a = GF.a, m = S.book.meta, p, t; Object.keys(a).forEach(function (k) { a[k] = String(a[k]).trim().replace(/[.!]+$/, ''); });
+	if (!f.story) return f.make(a, lvl(m.level) > 3);
+	p = Object.assign({}, m.plan, { kind: a.kind || '', place: a.place || '', want: a.want || '', problem: a.problem || '' }); t = f.line(a, p.pro === 'I'); if (!p.hero && p.pro !== 'I') t = t.replace('{Hero is} {kind}.', 'This is the story of {kind}.');
+	return fill(t, { meta: Object.assign({}, m, { plan: p }) });
+}
+function gfDraw() { var t = gfText(); $('#gp').textContent = t || 'Answer one question to begin.'; $('[data-a=gfuse]').disabled = !t; }
+INP.gf = function (v, el) { GF.a[el.dataset.v] = v; gfDraw(); };
+ACT.gfuse = function () { var m = S.book.meta, t = gfText(), old = (m[GF.k] || '').trim(), x; m[GF.k] = (old && old !== t ? old + '\n' + t : t).slice(0, GF.k === 'dedication' ? 300 : 800); touchBook(); close(1); x = $('[data-i=meta][data-v=' + GF.k + ']'); if (x) { x.value = m[GF.k]; x.focus(); } toast('Added. Now read it and make it yours.'); };
+
+/* step by step: one sentence at a time, with words to tap for every gap */
+var WZ = null;
+ACT.steps = function () {
+	var b = S.book, d = P().d, i = lvl(b.meta.level), q = beatOf(d), sh = G.shapes[genre(b.meta.genre).shape] || G.shapes.story, bt = q.b || (genre(b.meta.genre).shape === 'story' ? BEAT.cAct : sh.beats[0]), l = bt.s[i].concat(i ? bt.s[i - 1] : [], bt.s[i + 1] && i < 2 ? bt.s[i + 1] : []);
+	WZ = { b: bt, l: l.filter(function (t, n) { return l.indexOf(t) === n; }), n: 0, add: 0, rec: (bt.w || []).concat(genre(b.meta.genre).g || []).filter(function (x, n, a) { return a.indexOf(x) === n; }), own: !q.b }; stepDraw();
+};
+function stepDraw() {
+	var t = fill(WZ.l[WZ.n], S.book), band = lvl(S.book.meta.level), parts = t.split(/_{3,}/); band = band < 2 ? 0 : band < 4 ? 1 : 2; WZ.t = t; WZ.g = null;
+	var html = parts.map(function (x, n) { return E(x).replace(/\n/g, '<br>') + (n < parts.length - 1 ? '<input class="sl" data-i="stepgap" data-v="' + n + '" maxlength="80" placeholder="tap a word" aria-label="Gap ' + (n + 1) + '" autocomplete="off">' : ''); }).join('');
+	var body = '<p class="bigq">' + E(WZ.own ? 'What happens on this page?' : fill(WZ.b.ask[band], S.book)) + '</p>' + (WZ.own ? '' : ur(WZ.b.ur)) + '<div class="stp"><span class="pgn">Sentence ' + (WZ.n + 1) + ' Of ' + WZ.l.length + (WZ.add ? ' · ' + plural(WZ.add, 'Sentence') + ' On Your Page' : '') + '</span><p class="ln" id="ln">' + html + '</p><div class="acts">' + btn('Add To My Page', 'stepadd', null, 'main', 'plus') + btn('Another Sentence', 'stepnext', null, 'line', 'dice') + ibtn('Hear', 'say', t.replace(/_+/g, '...'), 'speak') + '</div></div><div id="sw"></div><div class="acts">' + btn(WZ.add ? 'I Am Done' : 'Close', 'close', null, 'soft', 'check') + '</div>';
+	var v = $('.veil.steps'); if (v) { $('.shb', v).innerHTML = body; $('.shb', v).scrollTop = 0; } else sheet('Write It Step By Step', body, 'steps');
+	if (parts.length > 1) stepFocus(0);
+}
+function stepFocus(n) {
+	var x = $$('#ln .sl'), i = x[n]; if (!i) return; WZ.at = n; x.forEach(function (y) { y.classList.toggle('now', y === i); }); if (!touch) i.focus();
+	var parts = WZ.t.split(/_{3,}/), rec = HP.group(parts[n], parts[n + 1] || '', WZ.rec); stepWords(rec);
+}
+function stepWords(id) {
+	var i = lvl(S.book.meta.level), g = WG.filter(function (x) { return x.id === id; })[0] || WG[0], l = g.w.filter(function (w) { return lvl(w[1]) <= i + 1; }), tabs = [g.id].concat(WZ.rec.filter(function (x) { return x !== g.id; })).slice(0, 6);
+	$('#sw').innerHTML = '<p class="lab2">Tap A Word For The Pink Box</p><div class="chips gs">' + tabs.map(function (t) { var q = WG.filter(function (x) { return x.id === t; })[0]; return q ? '<button type="button" class="chip' + (t === g.id ? ' on' : '') + '" data-a="stepgroup" data-v="' + t + '">' + E(q.n) + '</button>' : ''; }).join('') + '</div><div class="wg">' + l.slice(0, 24).map(function (w) { return '<button type="button" data-a="stepword" data-v="' + E(w[0]) + '"><b>' + E(w[0]) + '</b><em lang="ur" dir="rtl">' + E(w[3]) + '</em></button>'; }).join('') + '</div>';
+}
+ACT.stepgroup = stepWords;
+ACT.stepword = function (v) { var x = $$('#ln .sl'), i = x[WZ.at]; if (!i) return; i.value = v; gapSize(i); var e = x.filter(function (y) { return !y.value.trim(); })[0]; if (e) stepFocus(x.indexOf(e)); };
+INP.stepgap = function (v, el) { gapSize(el); };
+function gapSize(i) { i.style.width = Math.max(9, i.value.length + 3) + 'ch'; }
+document.addEventListener('focusin', function (e) { if (e.target.dataset && e.target.dataset.i === 'stepgap' && WZ && WZ.at !== +e.target.dataset.v) stepFocus(+e.target.dataset.v); });
+ACT.stepnext = function () { WZ.n = (WZ.n + 1) % WZ.l.length; stepDraw(); };
+ACT.stepadd = function () {
+	var x = $$('#ln .sl'), e = x.filter(function (y) { return !y.value.trim(); })[0], n = 0; if (e) { stepFocus(x.indexOf(e)); toast('Fill the pink box first. Tap a word below.'); return; }
+	var t = WZ.t.replace(/_{3,}/g, function () { return x[n++].value.trim(); }).replace(/([.!?])\1+/g, function (a, c) { return a === '...' ? a : c; }), y = $('#tx').value; S.caret = [y.length, y.length]; insert(t); WZ.add++; WZ.n = (WZ.n + 1) % WZ.l.length; toast('Added to your page.'); stepDraw();
+};
+
+/* ---------- the cover: ready covers for this story, and simple tools to change them ---------- */
+var CV = { turn: 0, old: [], find: '' };
+function cvMeta() { return S.book ? S.book.meta : draftMeta(); }
+function cvAr() { return B.ar(cvMeta()); }
+function cvCast() { var l = []; if (S.book) S.book.order.forEach(function (i) { var q = S.book.pages[i].d; [q.pic, q.pic2].forEach(function (p) { ((p && p.items) || []).forEach(function (t) { if (t.t === 'c' && l.indexOf(t.id) < 0) l.push(t.id); }); }); }); return l; }
+function cvScenes() { var m = cvMeta(); return HP.scenes(m, cvAr(), { usual: genre(m.genre).bg, turn: CV.turn, keep: cvCast().slice(0, 3) }); }
+function cvSet(pic, style) {
+	var m = cvMeta(); CV.old.push([m.pic, m.cover]); if (CV.old.length > 30) CV.old.shift();
+	if (S.book) { m.pic = pic; touchBook(); } else N.pic = pic;
+	if (style || m.cover === 'plain') { if (S.book) m.cover = 'scene'; else N.cover = 'scene'; }
+	cvShow(); cvMarks();
+}
+function cvShow() { var b = S.book || { meta: draftMeta() }; $$('.cvlive').forEach(function (c) { c.innerHTML = B.cover(b); B.hydrate(c); }); var u = $('[data-a=cvundo]'); if (u) u.disabled = !CV.old.length; }
+function cvNow() { var p = cvMeta().pic; return p && !p.img ? A.shape(p, cvAr()) : null; }
+function cvTools() {
+	return '<section class="cvt"><h3>Make The Cover Match Your Story</h3>' + ur('سرورق کی تصویر کہانی سے ملتی جلتی ہونی چاہیے۔ نیچے سے تیار سرورق چنیں، یا جگہ، لوگ اور چیزیں خود بدلیں۔') + '<div class="cvm"><div class="cvlive"></div>' + btn('Undo', 'cvundo', null, 'line', 'undo', CV.old.length ? '' : 'disabled') + '</div><p class="lab2">1. Ready Covers For Your Story</p><div id="cvg"></div><div class="acts">' + btn('Show Me More', 'cvmore', null, 'soft', 'dice') + '</div><p class="lab2">2. Change The Place</p><div class="hs" id="cvb"></div><p class="lab2">3. Change The People <small>(Up To 3)</small></p><div class="hs" id="cvp2"></div><p class="lab2">4. Add Things <small>(Up To 4)</small></p><div class="find">' + ic('search') + '<input data-i="cvfind" type="search" placeholder="Search, For Example: Cake" aria-label="Search Things"></div><div class="hs st" id="cvs"></div>' + (S.book ? '<div class="acts">' + btn('Move And Change Everything', 'pic', 'cover', 'line', 'layers') + '</div>' : '<p class="hint">Later you can also move things, draw, or use your own photo: open Cover And Book Details.</p>') + '</section>';
+}
+function cvFill() {
+	if (!$('#cvg')) return; var m = cvMeta(), b = S.book || { meta: m }, sc = CV.list = cvScenes(), bg = HP.bgs(m, '', genre(m.genre).bg).all, now = cvNow();
+	$('#cvg').innerHTML = sc.map(function (p, i) { return '<button type="button" data-a="cvpick" data-v="' + i + '" aria-label="Cover ' + (i + 1) + '">' + B.cover({ meta: Object.assign({}, m, { pic: p, cover: 'scene' }), order: [], pages: {} }) + '</button>'; }).join('');
+	$('#cvb').innerHTML = A.bgs.filter(function (g) { return g.id !== 'plain'; }).sort(function (x, y) { var a = bg.indexOf(x.id), c = bg.indexOf(y.id); return (a < 0 ? 99 : a) - (c < 0 ? 99 : c); }).map(function (g) { return '<button type="button" data-a="cvbg" data-v="' + g.id + '"><img src="' + A.bgUrl(g.id) + '" alt="" loading="lazy"><small>' + g.name + '</small></button>'; }).join('');
+	var ppl = HP.people(m, now ? now.bg : bg[0]), all = window.EPSB_CAST.map(function (c) { return c.id + '-' + c.p[0][0]; }); (now ? now.items : []).forEach(function (i) { if (i.t === 'c') ppl.unshift(i.id); });
+	ppl = ppl.concat(all.filter(function (i) { return ppl.indexOf(i) < 0; })).filter(function (x, i, a) { return a.indexOf(x) === i; });
+	$('#cvp2').innerHTML = ppl.map(function (i) { var c = window.EPSB_CAST.filter(function (q) { return q.id === i.split('-')[0]; })[0]; return '<button type="button" data-a="cvwho" data-v="' + i + '"><img src="' + A.castUrl(i) + '" alt="" loading="lazy"><small>' + E(c.name) + '</small></button>'; }).join('');
+	cvThings(); cvShow(); cvMarks(); void b;
+}
+function cvThings() {
+	var m = cvMeta(), now = cvNow(), l, q = CV.find.trim().toLowerCase().replace(/[^a-z ]/g, '').replace(/s$/, ''), all = [], on = now ? now.items.filter(function (i) { return i.t === 's'; }).map(function (i) { return i.id; }) : [];
+	window.EPSB_STICKERS.groups.forEach(function (g) { all = all.concat(g[1]); });
+	l = q ? HP.things(q).concat(all.filter(function (s) { return s.replace(/-/g, ' ').indexOf(q) >= 0; })) : on.concat(HP.suggestThings(m, now ? now.bg : 'plain')); l = l.filter(function (x, i) { return l.indexOf(x) === i; }).slice(0, 40);
+	$('#cvs').innerHTML = l.map(function (s) { return '<button type="button" data-a="cvthing" data-v="' + s + '">' + A.sticker(s) + '<small>' + E(s.replace(/-/g, ' ').replace(/(^| )[a-z]/g, function (c) { return c.toUpperCase(); })) + '</small></button>'; }).join('') || '<p class="hint">Nothing found. Try another word.</p>'; cvMarks();
+}
+function cvMarks() {
+	var now = cvNow(), on = {}; if (now) now.items.forEach(function (i) { if (i.id) on[i.id] = 1; }); function mark(q, f) { $$(q).forEach(function (x) { var y = !!f(x.dataset.v); x.classList.toggle('on', y); x.setAttribute('aria-pressed', y); }); }
+	mark('#cvb button', function (v) { return now && now.bg === v; }); mark('#cvp2 button', function (v) { return on[v]; }); mark('#cvs button', function (v) { return on[v]; });
+	var js = JSON.stringify(now); mark('#cvg button', function (v) { return CV.list && JSON.stringify(A.clean(CV.list[v])) === js; });
+}
+/* Tools change a scene. A photo or drawing is only replaced after a question. */
+function cvEdit(f, style) {
+	var m = cvMeta(), go = function (p) { f(p); cvSet(A.clean(p), style); };
+	if (m.pic && m.pic.img) { ask('Change Your Own Picture?', 'A new cover picture takes the place of your photo or drawing. You can tap Undo to bring it back.', 'Change It').then(function (y) { if (y) go(HP.cover(m, cvAr(), genre(m.genre).bg)); }); return; }
+	go(cvNow() || HP.cover(m, cvAr(), genre(m.genre).bg));
+}
+ACT.cvpick = function (i) { var p = CV.list[i]; cvEdit(function (o) { o.bg = p.bg; o.items = JSON.parse(JSON.stringify(p.items)); o.col = ''; }, 1); };
+ACT.cvmore = function () { CV.turn++; if (CV.turn > 4) CV.turn = 0; cvFill(); };
+ACT.cvbg = function (v) { cvEdit(function (o) { o.bg = v; }); };
+ACT.cvwho = function (v) { var c = cvNow(), l = c ? c.items.filter(function (i) { return i.t === 'c'; }) : [], on = l.some(function (i) { return i.id === v; }); if (!on && l.length > 2) { toast('A cover can have 3 people. Tap one of them to take it away first.'); return; } cvEdit(function (o) { if (on) o.items = o.items.filter(function (i) { return i.id !== v; }); else o.items.push({ t: 'c', id: v }); keepBig(o); HP.put(o, 1); }); };
+ACT.cvthing = function (v) { var c = cvNow(), l = c ? c.items.filter(function (i) { return i.t === 's' && i.w < 30; }) : [], on = c && c.items.some(function (i) { return i.id === v; }); if (!on && l.length > 3) { toast('That is enough for one cover. Tap a thing to take it away first.'); return; } cvEdit(function (o) { if (on) o.items = o.items.filter(function (i) { return i.id !== v; }); else o.items.push({ t: 's', id: v, w: 20 }); keepBig(o); HP.put(o, 1); }); };
+function keepBig(o) { o.items.forEach(function (i) { if (i.t === 's' && i.w >= 28) i.hero = 1; }); }
+ACT.cvundo = function () { var o = CV.old.pop(); if (!o) return; if (S.book) { S.book.meta.pic = o[0]; S.book.meta.cover = o[1]; touchBook(); } else { N.pic = o[0]; N.cover = o[1]; } cvShow(); cvMarks(); };
+INP.cvfind = function (v) { CV.find = v; cvThings(); };
+
+/* which level? the writer reads one example of every level and chooses */
+ACT.whichlevel = function () { sheet('Find My Level', ur('ہر لیول کی مثال پڑھیں۔ جو آپ آسانی سے خود لکھ سکتے ہیں، وہی آپ کا لیول ہے۔') + G.levels.map(function (l) { var m = (T.models[l.id] || [])[0]; return m ? '<div class="ex"><h3>' + E(l.name) + ': ' + E(l.title) + '</h3><p>' + E(m[1]).replace(/\n/g, '<br>') + '</p>' + btn('I Can Write Like This', 'nset', 'level:' + l.id, 'soft', 'check') + '</div>' : ''; }).join('')); };
+
 /* ---------- cover and details ---------- */
 function details() {
 	var b = S.book, m = b.meta, g = genre(m.genre), sel = function (k, l) { return '<div class="chips">' + l.map(function (x) { return '<button type="button" class="chip' + (m[k] === x[0] ? ' on' : '') + '" data-a="mset" data-v="' + k + ':' + x[0] + '">' + E(x[1]) + '</button>'; }).join('') + '</div>'; }, col = function (k, n) { return '<p class="lab2">' + n + '</p><div class="cols">' + B.colors.map(function (c) { return '<button type="button" class="col' + (m[k] === c ? ' on' : '') + '" style="background:' + c + '" data-a="mset" data-v="' + k + ':' + c + '" aria-label="' + n + ' ' + c + '"></button>'; }).join('') + '</div>'; }, inp = function (k, n, max, area, ph) { return '<label class="fld">' + n + (area ? '<textarea data-i="meta" data-v="' + k + '" maxlength="' + max + '" placeholder="' + (ph || '') + '" dir="auto">' + E(m[k] || '') + '</textarea>' : '<input data-i="meta" data-v="' + k + '" maxlength="' + max + '" value="' + E(m[k] || '') + '" placeholder="' + (ph || '') + '" dir="auto">') + '</label>'; };
-	app.innerHTML = bar('Cover And Book Details', '#/b/' + b.uid, '<span id="st">' + stateHtml() + '</span>') + '<main class="wrap two dt"><div class="cvp" id="cvp">' + B.cover(b) + '<div class="acts">' + btn(m.pic ? 'Change The Picture' : 'Add A Picture', 'pic', 'cover', 'main', 'image') + (m.pic ? btn('No Picture', 'nopic', 'cover', 'text') : '') + '</div></div><div class="card">' +
-	inp('title', 'Book Title', 160) + (g.t ? '<div class="chips">' + g.t.map(function (t) { return '<button type="button" class="chip" data-a="mset" data-v="title:' + E(t) + '">' + E(t) + '</button>'; }).join('') + '</div>' : '') + inp('subtitle', 'Smaller Title', 160, 0, 'If you want one') + inp('author', 'Written By', 80) +
-	'<h3>Cover</h3>' + sel('cover', B.covers) + col('c1', 'Main Colour') + col('c2', 'Second Colour') + '<h3>Inside The Book</h3><p class="lab2">Shape</p>' + sel('size', B.sizes) + '<p class="lab2">Letters</p>' + sel('font', B.fonts) + '<p class="lab2">Letter Size</p>' + sel('text', [['s', 'Small'], ['m', 'Medium'], ['l', 'Big']]) +
-	'<label class="ck"><input type="checkbox" data-i="flag" data-v="toc"' + (m.toc ? ' checked' : '') + '> Show A Contents Page</label><label class="ck"><input type="checkbox" data-i="flag" data-v="nums"' + (m.nums !== false ? ' checked' : '') + '> Show Page Numbers</label>' + '<h3>Extra Pages</h3>' + inp('dedication', 'This Book Is For', 300, 1, 'For my mother, who tells the best stories.') + inp('about', 'About The Writer', 800, 1, 'My name is ... I live in ... I like ...') + inp('blurb', 'Words On The Back Cover', 800, 1, 'Tell the reader a little about the story. Do not tell the ending.') + '</div></main>';
-	B.hydrate(app); return Promise.resolve();
+	app.innerHTML = bar('Cover And Book Details', '#/b/' + b.uid, '<span id="st">' + stateHtml() + '</span>') + '<main class="wrap two dt"><div class="cvp" id="cvp"><div class="cvlive"></div><div class="acts">' + btn(m.pic ? 'Change The Picture' : 'Add A Picture', 'pic', 'cover', 'main', 'image') + (m.pic ? btn('No Picture', 'nopic', 'cover', 'text') : '') + '</div></div><div class="card">' +
+	inp('title', 'Book Title', 160) + '<details><summary>Help Me With The Title</summary>' + titleChips('mset', 'title:') + '</details>' + fw('Smaller Title', '<input data-i="meta" data-v="subtitle" maxlength="160" value="' + E(m.subtitle || '') + '" placeholder="If you want one" dir="auto">', 'subtitle') + inp('author', 'Written By', 80) + cvTools() +
+	'<h3>Cover Style</h3>' + sel('cover', B.covers) + col('c1', 'Main Colour') + col('c2', 'Second Colour') + '<h3>Inside The Book</h3><p class="lab2">Shape</p>' + sel('size', B.sizes) + '<p class="lab2">Letters</p>' + sel('font', B.fonts) + '<p class="lab2">Letter Size</p>' + sel('text', [['s', 'Small'], ['m', 'Medium'], ['l', 'Big']]) +
+	'<label class="ck"><input type="checkbox" data-i="flag" data-v="toc"' + (m.toc ? ' checked' : '') + '> Show A Contents Page</label><label class="ck"><input type="checkbox" data-i="flag" data-v="nums"' + (m.nums !== false ? ' checked' : '') + '> Show Page Numbers</label>' + '<h3>Extra Pages</h3>' + inp('dedication', 'This Book Is For', 300, 1, 'For my mother, who tells the best stories.') + btn('Help Me Write This', 'guided', 'dedication', 'soft', 'bulb') + inp('about', 'About The Writer', 800, 1, 'My name is ... I live in ... I like ...') + btn('Help Me Write This', 'guided', 'about', 'soft', 'bulb') + inp('blurb', 'Words On The Back Cover', 800, 1, 'Tell the reader a little about the story. Do not tell the ending.') + btn('Help Me Write This', 'guided', 'blurb', 'soft', 'bulb') + '</div></main>';
+	B.hydrate(app); cvFill(); return Promise.resolve();
 }
-function redrawCover() { var c = $('#cvp .pg'); if (!c) return; c.outerHTML = B.cover(S.book); B.hydrate($('#cvp')); }
+function redrawCover() { cvShow(); clearTimeout(CV.t); CV.t = setTimeout(function () { if (S.book && $('#cvg')) cvFill(); }, 700); }
 INP.meta = function (v, el) { S.book.meta[el.dataset.v] = v; touchBook(); redrawCover(); }; INP.flag = function (v, el) { S.book.meta[el.dataset.v] = el.checked; touchBook(); };
 ACT.mset = function (v) { var k = v.split(':')[0]; S.book.meta[k] = v.slice(k.length + 1); touchBook(); keepScroll(details); };
 ACT.nopic = function () { S.book.meta.pic = null; touchBook(); details(); };
@@ -513,7 +649,7 @@ ACT.install = function () { if (S.install) { S.install.prompt(); S.install = nul
 ACT.pic = function (v) {
 	var b = S.book, cover = v === 'cover', d = cover ? null : P().d, now = cover ? b.meta.pic : d[v], pid = S.pid, people = {}, list = [];
 	b.order.forEach(function (i) { var q = b.pages[i].d; [q.pic, q.pic2].forEach(function (p) { if (p && p.items) p.items.forEach(function (t) { if (t.t === 'c') { var k = String(t.id).split('-')[0]; if (!people[k]) { people[k] = 1; list.push(k); } } }); }); });
-	close(1); window.EPSB_STUDIO({ ar: cover ? (b.meta.cover === 'scene' ? B.ar(b.meta) : '') : d.lay === 'story' ? B.ar(b.meta) : '', pic: now, bg: (genre(b.meta.genre).bg || ['park'])[0], book: b, cast: list, toast: toast, done: function (p) { if (cover) { b.meta.pic = p; touchBook(); details(); return; } var t = b.pages[pid]; if (!t) return; t.d[v] = p; if (p && t.d.lay === 'text') t.d.lay = b.meta.who === 'child' ? 'story' : 'top'; X.changed(b, pid); drawWork(); thumb(pid); } });
+	close(1); window.EPSB_STUDIO({ ar: cover ? (b.meta.cover === 'scene' ? B.ar(b.meta) : '') : d.lay === 'story' ? B.ar(b.meta) : '', pic: now, bg: HP.bgs(b.meta, cover ? '' : (d.head || '') + ' ' + (d.text || ''), genre(b.meta.genre).bg).all[0], ready: function (ar) { return HP.scenes(b.meta, ar, { n: 4, text: cover ? '' : (d.head || '') + ' ' + (d.text || ' '), usual: genre(b.meta.genre).bg, keep: cvCast().concat(b.meta.pic && b.meta.pic.items ? b.meta.pic.items.filter(function (i) { return i.t === 'c'; }).map(function (i) { return i.id; }) : []).filter(function (x, i, a) { return a.indexOf(x) === i; }).slice(0, 2) }); }, book: b, cast: list, toast: toast, done: function (p) { if (cover) { b.meta.pic = p; touchBook(); details(); return; } var t = b.pages[pid]; if (!t) return; t.d[v] = p; if (p && t.d.lay === 'text') t.d.lay = b.meta.who === 'child' ? 'story' : 'top'; X.changed(b, pid); drawWork(); thumb(pid); } });
 };
 
 /* ---------- start ---------- */
