@@ -4,20 +4,21 @@
 @font-face{font-family:Baloo;font-weight:800;src:url(../../content/course-page/fonts/baloo-2-latin-800.woff2)}
 *{box-sizing:border-box;margin:0}
 body{width:1080px;height:1920px;overflow:hidden;background:#fde9f1;font-family:Baloo;color:#4a1c52;position:relative}
-.dot{position:absolute;border-radius:50%;background:#fbd3e2}
-#logo{position:absolute;left:56px;top:70px;height:84px}
-#board{position:absolute;left:60px;right:60px;top:200px;height:650px;background:#fff;border:6px solid #682872;border-radius:52px;box-shadow:0 14px 0 #682872;overflow:hidden}
+#logo{position:absolute;left:44px;top:56px;height:112px;background:#fff;border-radius:26px;padding:15px 24px}
+.sc{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden}
+.sc svg.L{position:absolute;inset:0;width:1080px;height:1920px;transform-origin:50% 65%}
+#bg,#fg{position:absolute;inset:0;isolation:isolate;z-index:0}#c{z-index:1}#fg{z-index:2}#logo,#board,#cap{z-index:3}
+[data-a]{transform-box:fill-box;transform-origin:50% 100%}
+#board{position:absolute;left:60px;right:60px;top:200px;transform:scale(.82);transform-origin:50% 0;height:650px;background:#fff;border:6px solid #682872;border-radius:52px;box-shadow:0 14px 0 #682872;overflow:hidden}
 #scene>*{position:absolute}
-#cap{position:absolute;left:60px;right:60px;top:905px;text-align:center;font-weight:800;font-size:58px;line-height:1.12;height:135px;display:flex;align-items:center;justify-content:center}
-#cap span{background:#682872;color:#fff;border-radius:34px;padding:16px 38px 10px;display:inline-block}
+#cap{position:absolute;left:60px;right:60px;top:762px;text-align:center;font-weight:800;font-size:58px;line-height:1.12;height:135px;display:flex;align-items:center;justify-content:center}
+#cap span{box-shadow:0 8px 0 #3d1644;background:#682872;color:#fff;border-radius:34px;padding:16px 38px 10px;display:inline-block}
 canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
 .big{font-weight:800;line-height:1;white-space:nowrap}
 .chip{font-weight:800;font-size:78px;line-height:1;padding:26px 30px 16px;border-radius:28px;white-space:nowrap}
 .lab{font-weight:600;font-size:46px;white-space:nowrap}
 </style>
-<div class="dot" style="width:420px;height:420px;left:-150px;top:1050px"></div>
-<div class="dot" style="width:300px;height:300px;right:-90px;top:1330px"></div>
-<div class="dot" style="width:170px;height:170px;right:120px;top:30px"></div>
+<div id="bg"></div><canvas id="c" width="1080" height="1920"></canvas><div id="fg"></div>
 <img id="logo" src="../../mascot-preview/logo.png">
 <div id="board"><div id="scene"></div></div>
-<div id="cap"></div><canvas id="c" width="1080" height="1920"></canvas>
+<div id="cap"></div>
