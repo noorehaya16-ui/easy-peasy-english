@@ -485,27 +485,35 @@ ACT.steps = function () {
 };
 function stepDraw() {
 	var t = fill(WZ.l[WZ.n], S.book), band = lvl(S.book.meta.level), parts = t.split(/_{3,}/); band = band < 2 ? 0 : band < 4 ? 1 : 2; WZ.t = t; WZ.g = null;
-	var html = parts.map(function (x, n) { return E(x).replace(/\n/g, '<br>') + (n < parts.length - 1 ? '<input class="sl" data-i="stepgap" data-v="' + n + '" maxlength="80" placeholder="tap a word" aria-label="Gap ' + (n + 1) + '" autocomplete="off">' : ''); }).join('');
+	var html = parts.map(function (x, n) { return E(x).replace(/\n/g, '<br>') + (n < parts.length - 1 ? '<input class="sl" data-i="stepgap" data-v="' + n + '" maxlength="80" placeholder="..." aria-label="Gap ' + (n + 1) + '" autocomplete="off">' : ''); }).join('');
 	var body = '<p class="bigq">' + E(WZ.own ? 'What happens on this page?' : fill(WZ.b.ask[band], S.book)) + '</p>' + (WZ.own ? '' : ur(WZ.b.ur)) + '<div class="stp"><span class="pgn">Sentence ' + (WZ.n + 1) + ' Of ' + WZ.l.length + (WZ.add ? ' · ' + plural(WZ.add, 'Sentence') + ' On Your Page' : '') + '</span><p class="ln" id="ln">' + html + '</p><div class="acts">' + btn('Add To My Page', 'stepadd', null, 'main', 'plus') + btn('Another Sentence', 'stepnext', null, 'line', 'dice') + ibtn('Hear', 'say', t.replace(/_+/g, '...'), 'speak') + '</div></div><div id="sw"></div><div class="acts">' + btn(WZ.add ? 'I Am Done' : 'Close', 'close', null, 'soft', 'check') + '</div>';
 	var v = $('.veil.steps'); if (v) { $('.shb', v).innerHTML = body; $('.shb', v).scrollTop = 0; } else sheet('Write It Step By Step', body, 'steps');
 	if (parts.length > 1) stepFocus(0);
 }
 function stepFocus(n) {
 	var x = $$('#ln .sl'), i = x[n]; if (!i) return; WZ.at = n; x.forEach(function (y) { y.classList.toggle('now', y === i); }); if (!touch) i.focus();
-	var parts = WZ.t.split(/_{3,}/), rec = HP.group(parts[n], parts[n + 1] || '', WZ.rec); stepWords(rec);
+	stepWords();
 }
+/* the sentence before gap n, with the answers so far */
+function stepBefore(n) { var x = $$('#ln .sl'), t = WZ.t.split(/_{3,}/), o = t[0], k; for (k = 0; k < n; k++) o += (x[k].value.trim() || '____') + t[k + 1]; return o; }
+function wordChips(l, act) { return '<div class="wg">' + l.map(function (w) { return '<button type="button" data-a="' + act + '" data-v="' + E(w[0]) + '"><b>' + E(w[0]) + '</b><em lang="ur" dir="rtl">' + E(w[3]) + '</em></button>'; }).join('') + '</div>'; }
 function stepWords(id) {
-	var i = lvl(S.book.meta.level), g = WG.filter(function (x) { return x.id === id; })[0] || WG[0], l = g.w.filter(function (w) { return lvl(w[1]) <= i + 1; }), tabs = [g.id].concat(WZ.rec.filter(function (x) { return x !== g.id; })).slice(0, 6);
-	$('#sw').innerHTML = '<p class="lab2">Tap A Word For The Pink Box</p><div class="chips gs">' + tabs.map(function (t) { var q = WG.filter(function (x) { return x.id === t; })[0]; return q ? '<button type="button" class="chip' + (t === g.id ? ' on' : '') + '" data-a="stepgroup" data-v="' + t + '">' + E(q.n) + '</button>' : ''; }).join('') + '</div><div class="wg">' + l.slice(0, 24).map(function (w) { return '<button type="button" data-a="stepword" data-v="' + E(w[0]) + '"><b>' + E(w[0]) + '</b><em lang="ur" dir="rtl">' + E(w[3]) + '</em></button>'; }).join('') + '</div>';
+	var i = lvl(S.book.meta.level), n = WZ.at, sl = HP.slot(stepBefore(n), WZ.t.split(/_{3,}/)[n + 1] || '', S.book.meta), pick = function (k) { var g = WG.filter(function (x) { return x.id === k; })[0]; return g ? g.w.filter(function (w) { return lvl(w[1]) <= i + 1; }).slice(0, 24) : []; };
+	if (sl && !sl.l.length && !sl.g) sl = null;
+	var cur = WZ.rec.indexOf(id) >= 0 ? id : WZ.rec[0] || 'feelings', tabs = (WZ.rec.length ? WZ.rec : ['feelings']).slice(0, 6);
+	var more = '<div class="chips gs">' + tabs.map(function (t) { var q = WG.filter(function (x) { return x.id === t; })[0]; return q ? '<button type="button" class="chip' + (t === cur ? ' on' : '') + '" data-a="stepgroup" data-v="' + t + '">' + E(q.n) + '</button>' : ''; }).join('') + '</div>' + wordChips(pick(cur), 'stepmore');
+	$('#sw').innerHTML = sl ? '<p class="lab2">' + E(sl.k) + '</p>' + (sl.l.length ? '<div class="chips rd">' + sl.l.map(function (t) { return '<button type="button" class="chip" data-a="stepword" data-v="' + E(t) + '">' + E(t) + '</button>'; }).join('') + '</div>' : '') + (sl.g ? wordChips(pick(sl.g), 'stepword') : '') + '<details' + (id ? ' open' : '') + '><summary>Words For Your Own Answer</summary>' + more + '</details>'
+		: '<p class="lab2">Write This Part In Your Own Words</p>' + ur('یہاں اپنے الفاظ میں لکھیں۔ نیچے دیے گئے الفاظ سے مدد لیں، یا دوسرا جملہ چنیں۔') + more;
 }
 ACT.stepgroup = stepWords;
-ACT.stepword = function (v) { var x = $$('#ln .sl'), i = x[WZ.at]; if (!i) return; i.value = v; gapSize(i); var e = x.filter(function (y) { return !y.value.trim(); })[0]; if (e) stepFocus(x.indexOf(e)); };
+ACT.stepword = function (v) { var x = $$('#ln .sl'), i = x[WZ.at]; if (!i) return; i.value = v; gapSize(i); var e = x.filter(function (y) { return !y.value.trim(); })[0]; if (e) stepFocus(x.indexOf(e)); else $$('#sw [data-a=stepword]').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); }); };
+ACT.stepmore = function (v) { var i = $$('#ln .sl')[WZ.at]; if (!i) return; i.value = (i.value.trim() + ' ' + v).trim().slice(0, 80); gapSize(i); if (!touch) i.focus(); };
 INP.stepgap = function (v, el) { gapSize(el); };
 function gapSize(i) { i.style.width = Math.max(9, i.value.length + 3) + 'ch'; }
 document.addEventListener('focusin', function (e) { if (e.target.dataset && e.target.dataset.i === 'stepgap' && WZ && WZ.at !== +e.target.dataset.v) stepFocus(+e.target.dataset.v); });
 ACT.stepnext = function () { WZ.n = (WZ.n + 1) % WZ.l.length; stepDraw(); };
 ACT.stepadd = function () {
-	var x = $$('#ln .sl'), e = x.filter(function (y) { return !y.value.trim(); })[0], n = 0; if (e) { stepFocus(x.indexOf(e)); toast('Fill the pink box first. Tap a word below.'); return; }
+	var x = $$('#ln .sl'), e = x.filter(function (y) { return !y.value.trim(); })[0], n = 0; if (e) { stepFocus(x.indexOf(e)); toast('Fill the pink box first.'); return; }
 	var t = WZ.t.replace(/_{3,}/g, function () { return x[n++].value.trim(); }).replace(/([.!?])\1+/g, function (a, c) { return a === '...' ? a : c; }), y = $('#tx').value; S.caret = [y.length, y.length]; insert(t); WZ.add++; WZ.n = (WZ.n + 1) % WZ.l.length; toast('Added to your page.'); stepDraw();
 };
 

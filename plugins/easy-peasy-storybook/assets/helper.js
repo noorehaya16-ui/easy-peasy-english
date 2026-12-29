@@ -180,12 +180,93 @@ H.says = ['Hello!', 'Help me!', 'Come here!', 'Look at that!', 'Who are you?', '
 H.thinks = ['What is that?', 'I have an idea!', 'I am afraid.', 'I miss my home.', 'What should I do?', 'This is strange.', 'I can do it!', 'Is it true?'];
 H.topics = { diary: ['my days', 'my school year', 'my holidays', 'my family', 'my new city'], poem: ['nature', 'my family', 'rain', 'friendship', 'my country', 'dreams'], cook: ['my mother\u2019s recipes', 'easy snacks', 'sweet things', 'food for Eid', 'healthy lunches'] };
 
-/* Which word group fits a gap? Looks at the words just before and after it. */
-H.group = function (before, after, rec) {
-	var b = before.toLowerCase().slice(-46), a = after.toLowerCase().slice(0, 24), t = function (r) { return r.test(b); };
-	if (/^\s*(eyes|hair|face|smile)/.test(a)) return 'looks'; if (/^\s*(day|morning|evening|night|weather)/.test(a)) return 'weather'; if (/^\s*(place|room|house|village|city|street)/.test(a)) return 'size';
-	if (t(/(felt|feels?|feeling|seemed|looked|is so|was so|am so)\s*$/)) return 'feelings'; if (t(/(smell(?:s|ed)?|taste[sd]?|smell of)( like| of)?\s*$/)) return 'senses'; if (t(/(hear|heard|sound of)( a| the| an)?\s*$/)) return 'sounds'; if (t(/(can see|could see|saw|there (?:is|are|was|were))( a| an| the| many)?\s*$/)) return rec.indexOf('nature') >= 0 ? 'nature' : 'home';
-	if (t(/(eat|ate|eats|cook|cooked|drink|drank)( a| the| some)?\s*$/)) return 'food'; if (t(/(wearing|wore|wears)( a| an| the)?\s*$/)) return 'clothes'; if (t(/(went to|goes to|go to|arrived at|came to|reached|near|walked to)( a| an| the)?\s*$/)) return 'places'; if (t(/(holding|carried|has|had|found|finds|took|with)( a| an| the)\s*$/)) return 'object'; if (t(/(always|person|people (?:say|said).*|he is|she is|he was|she was|i am|i was|they are|they were)\s*$/)) return 'character'; if (t(/(because|that)\s*$/)) return 'body'; if (t(/(suddenly|then|and|he|she|they|i|we),?\s*$/)) return 'actions';
-	return rec[0] || 'feelings';
+/* ---------- gaps ----------
+   Ready answers for one gap. An answer is only offered when it makes a correct sentence.
+   When the rules cannot be sure, there are no ready answers and the writer uses own words. */
+var AN = /^[aeiou]/i, GOOD = /\b(happy|glad|proud|laugh(?:ed|s)?|smil(?:ed|ing)|friends?|love[ds]?|likes?|excited|favourite|best|thank(?:ed|ful)?|beautiful|fun)\b/i, BAD = /\b(sad|scared|afraid|worried|angry|cr(?:y|ied|ying)|lonely|alone|tired|hard|difficult|problem|not easy|lost|nervous)\b/i;
+function subj(t, m) {
+	var p = (m.plan || {}).pro, h = (m.plan || {}).hero, a = t.match(/\b(I|he|she|we|they|it)\b/gi) || [], x = (a.pop() || '').toLowerCase(), last = Math.max.apply(null, ['I', 'he', 'she', 'we', 'they', 'it', 'He', 'She', 'We', 'They', 'It'].map(function (w) { var r = new RegExp('\\b' + w + '\\b', 'g'), k = -1, q; while ((q = r.exec(t))) k = q.index; return k; }));
+	if (h && t.lastIndexOf(h) > last && /^(he|she|it|they)$/.test(p)) x = p; return x === 'i' ? 'I' : x;
+}
+/* Is this sentence about the past? */
+function pastOf(t) {
+	if (/\b(was|were|had|did|went|said|felt|ran|saw|knew|came|took|found|could|began|became|got|chose|sat|ate|told|stood|left|lost|understood)\b/i.test(t)) return true;
+	return !/\b(is|am|are|has|have|need|wants?|feels?|will|can)\b/i.test(t) && /\b(?!need\b|indeed\b|bed\b|red\b)\w{2,}ed\b/i.test(t);
+}
+function clause(t, past, m) {
+	var s = subj(t, m), g = GOOD.test(t), b = BAD.test(t), be, hv, l; if (/\bnot (?:happy|glad|fun)\b/i.test(t)) { b = true; g = false; }
+	if (!s || s === 'it' && !((m.plan || {}).pro === 'it' && (t.indexOf(m.plan.hero) >= 0 || /\bit (was|is) (so )?(happy|sad|scared|angry)\b/i.test(t)))) return past ? (b ? ['nobody came to help', 'the rain did not stop', 'the door was locked', 'something was wrong'] : g ? ['everyone was kind', 'a friend came to help', 'the sun was shining', 'something good happened'] : ['it was late', 'nobody knew the answer', 'the weather was bad', 'something was different']) : b ? ['it takes a lot of time', 'there is so much to learn'] : ['it helps people', 'it makes life easier', 'we can learn from it', 'everyone can enjoy it'];
+	be = past ? s === 'I' || s === 'he' || s === 'she' || s === 'it' ? 'was' : 'were' : s === 'I' ? 'am' : s === 'we' || s === 'they' ? 'are' : 'is'; hv = past ? 'had' : s === 'he' || s === 'she' || s === 'it' ? 'has' : 'have';
+	if (past) l = b ? ['S BE alone', 'S BE far from home', 'S had made a mistake', 'S could not find the way', 'nobody came to help'] : g ? ['S had a new friend', 'S found the answer', 'S BE not alone any more', 'S had done something good', 'everyone was kind'] : ['S had an idea', 'S wanted to know more', 'S BE late', 'S had to go home', 'S had a secret'];
+	else l = b ? ['S BE alone', 'S BE far from home', 'S cannot find the way', 'S HV no time'] : g ? ['S HV a good friend', 'S BE not alone', 'S HV something new', 'S can play all day'] : ['S HV an idea', 'S BE ready', 'S HV a lot to do', 'S can learn something new'];
+	return l.map(function (x) { return x.replace(/\bS\b/g, s).replace('BE', be).replace('HV', hv); });
+}
+
+var DO = ['find the key', 'go home', 'help a friend', 'open the door', 'learn something new', 'tell the truth', 'try again', 'run fast'], THINGADJ = ['strange', 'quiet', 'beautiful', 'dark', 'very small', 'very old', 'easy', 'wonderful'], HUGE = ['a big dog', 'an old house', 'a small box', 'a tall tree', 'a strange light', 'an open door'], SPOTS = ['the park', 'the old house', 'the market', 'the river', 'the school', 'the garden'], SOFT = ['flowers', 'warm bread', 'rain', 'fresh fruit', 'old books'];
+H.slot = function (before, after, m) {
+	var b = before.replace(/\s+/g, ' ').toLowerCase(), sent = before.split(/[.!?]\s+|\n/).pop(), low = sent.toLowerCase().replace(/^[\s"“]+/, ''), a = after.replace(/^[ ]/, ''), end = !after || /^\s*([.,!?;\n]|$)/.test(after), p = m.plan || {}, past = pastOf(sent), s = subj(before, m), f;
+	function t(r) { return r.test(low + (/\s$/.test(sent) && !/\s$/.test(low) ? ' ' : '')); }
+	function is(k, l, g) { return { k: k, l: uniq(l), g: g || '' }; }
+	/* before a noun */
+	if (/^eyes\b/.test(a)) return is('Which Word Tells How The Eyes Look?', ['brown', 'bright', 'kind', 'dark', 'sleepy']);
+	if (/^(hair|face|smile|voice)\b/.test(a)) return is('Which Word Describes It?', /^hair/.test(a) ? ['black', 'brown', 'short', 'long', 'curly'] : ['kind', 'warm', 'gentle', 'sad']);
+	if (/^(day|morning|evening|night|week|summer|idea|surprise|place|house|room|journey|story)\b/.test(a) && t(/\b(a|the|one)\s$/)) return is('Which Word Describes It?', ['quiet', 'long', 'strange', 'beautiful', 'wonderful']);
+	if (/^(days|weeks|minutes|people|cups|spoons|hours|years)\b/.test(a) && t(/(for|for about|\()\s$/) || /^(cups|spoons) of\b/.test(a)) return is('How Many?', ['two', 'three', 'five', 'ten']);
+	if (/^as\b/.test(a) && t(/\bas\s$/)) return is('Which Word Describes It?', ['big', 'small', 'quiet', 'fast', 'old']);
+	if (/^(said|asked|shouted|whispered|answered)\b/.test(a) && (/["”,]\s*$/.test(before) || !low.trim())) return is('Who Is Speaking?', !low.trim() ? ['The old man', 'My friend', 'A small voice'] : ['the old man', 'my friend', 'a small voice', 'the teacher']);
+	if (!end) return null;
+	/* speech */
+	if (/(^|\s)["“]\s*$/.test(before)) return is('What Do They Say?', /^[.,]/.test(after) ? H.says.filter(function (x) { return !/\?$/.test(x); }).map(function (x) { return x.replace(/[.!]$/, ''); }) : H.says);
+	if (t(/["”,]\s*(said|asked|shouted|cried|whispered|answered|says)\s$/) || /["”]\s*(said|asked|shouted|cried|whispered|answered|says)\s$/.test(b)) return is('Who Is Speaking?', ['the old man', 'my friend', 'a small voice', 'the teacher', 'the little girl']);
+	/* names and people */
+	if (t(/\bname (is|was)\s$/)) return is('Choose A Name', /my friend|friend/.test(low) ? ['Hamza', 'Zoya', 'Bilal', 'Amna'] : [p.hero && !/\bmy\b/.test(low) ? p.hero : '', 'Sara', 'Ali', 'Zoya', 'Bilal', 'Amna', 'Hamza']);
+	if (t(/\b(mother|father|sister|brother|grandmother|grandfather|best friend|teacher) (is|was)\s$/)) return is('What Is This Person Like?', ['kind', 'funny', 'brave', 'clever', 'patient'], 'character');
+	/* because, that ... */
+	if (t(/\bbecause\s$/)) return is('Why? Choose A Reason', clause(sent, past, m));
+	if (t(/\b(knew|learned|realised|thought|know|think|hope|felt|sure|believe|believed)\s+(that\s)?$/) && t(/\bthat\s$/)) return is('Finish The Thought', past ? ['nothing was impossible', 'home was not far away', 'someone was there', 'the answer was close'] : ['it is possible', 'good things take time', 'kind words help']);
+	/* there is, a, the */
+	if (t(/\bthere (was|is)\s$/) || t(/\b(saw|found|noticed|(?:could|can) see|i see|holding|carried|heard about|met)\s$/) || t(/^this is\s$/)) return is('What Is It?', t(/\bmet\s$|(once upon|long time ago).*was\s$/) ? ['an old man', 'a kind woman', 'a small boy', 'a strange cat'] : HUGE);
+	if (t(/\bthere (are|were)\s$/)) return is('What Is There?', ['many trees', 'two birds', 'many people', 'some old books', 'three children']);
+	if (t(/\b(hear|heard|hears)\s$/)) return is('What Is The Sound?', ['a loud noise', 'a soft voice', 'a song', 'footsteps', 'the wind'], '');
+	if (t(/\b(hear|heard|hears|voice of|sound of) an?\s$/)) return is('What Is The Sound?', ['loud noise', 'soft voice', 'strange song', 'bell']);
+	if (t(/\bsound of\s$/)) return is('What Is The Sound?', ['rain', 'the wind', 'birds', 'footsteps', 'soft music']);
+	if (t(/\b(smells?|smelled|smell) of\s$/) || t(/\bi (can )?smell\s$/)) return is('What Is The Smell?', SOFT);
+	if (t(/\b(i|and) (can )?tastes?\s$/) && t(/\bi (can )?taste\s$/)) return is('What Is The Taste?', ['honey', 'warm tea', 'salt', 'sweet mango']);
+	if (t(/\bi (can )?touch\s$/)) return is('What Do You Touch?', ['cold water', 'soft grass', 'an old wall', 'warm sand']);
+	if (t(/\b(smells|tastes|smelled|tasted)\s$/)) return is('Which Word Describes It?', ['sweet', 'fresh', 'delicious', 'strange'], '');
+	if (t(/\b(was|is|became|saw|see|see|met|found|be|has|had|have|like|really) an\s$/)) return is('What Is It?', t(/\b(be|became) an\s$/) ? ['artist', 'engineer', 'explorer'] : ['old key', 'empty box', 'open door', 'amazing secret']);
+	if (t(/\b(be|become|became) a\s$/)) return is('What?', ['teacher', 'doctor', 'writer', 'good friend', 'pilot']);
+	if (t(/\b(was|is|really|see|saw|found|met|has|had|have|and|in) a\s$/)) return is('What Is It?', t(/\bheat\b/) ? ['large pan', 'small pot', 'deep pan'] : t(/\bin a\s$/) ? ['small village', 'big city', 'quiet place', 'dark room', 'magic forest'] : t(/\b(he|she|i) (was|is|am) a\s$/) || p.hero && low.indexOf(p.hero.toLowerCase() + ' was a ') >= 0 ? ['good friend', 'brave child', 'quiet person', 'kind helper'] : ['big surprise', 'small secret', 'strange letter', 'golden key', 'little bird']);
+	if (t(/\ba big\s$/)) return is('What Is It?', ['house', 'box', 'dog', 'surprise', 'secret']);
+	if (t(/\ba little\s$/)) return is('Which Word?', past ? ['scared', 'sad', 'tired', 'strange'] : ['tired', 'shy', 'nervous']);
+	if (t(/\bopened the\s$/)) return is('What Was Opened?', ['door', 'box', 'letter', 'old book', 'window']);
+	if (t(/\bthe biggest\s$/)) return is('What?', ['city', 'river', 'animal', 'problem', 'surprise']);
+	/* prepositions */
+	if (t(/\b(full of|proud of|afraid of|lack of|careful with|dreamed of|afraid)\s$/)) return is('Choose Some Words', t(/full of\s$/) ? ['flowers', 'old books', 'light', 'people', 'surprises'] : t(/proud of\s$/) ? [s === 'I' ? 'my work' : '', s === 'I' ? 'my family' : '', 'this moment', 'the little team'] : t(/careful with\s$/) ? ['fire', 'hot water', 'sharp knives', 'your words'] : t(/lack of\s$/) ? ['time', 'practice', 'sleep', 'money'] : t(/dreamed of\s$/) ? ['the sea', 'a better day', 'home', 'the stars'] : ['the dark', 'loud noises', 'deep water', 'the storm']);
+	if (t(/\b(went|ran|walked|goes|go|came|got|run|hurried|moved)\s(back )?to\s$/) || t(/\breached\s$/) || t(/\bcame from\s$/)) return is('Which Place?', SPOTS);
+	if (t(/\b(born|lives?|lived|grew up|house was) in\s$/)) return is('Which Place?', ['Lahore', 'Karachi', 'a small village', 'a big city', 'the mountains']);
+	if (t(/\b(looks|looked|is|was|sounds|sounded|feels) like\s$/)) return is('What Is It Like?', ['a dream', 'a big cloud', 'an old friend', 'a small star', 'a quiet song']);
+	if (t(/\bis about\s$/) || t(/\b(thought|think|thinking|talk|talked|know) about\s$/)) return is('About What?', ['friendship', 'a long journey', 'my family', 'the future', 'a brave choice'].filter(function (x) { return s === 'I' || !/^my/.test(x); }));
+	if (t(/\bwith\s$/) && t(/\b(play|played|went|go|live|lives|lived|talk|talked|walked)\b/)) return is('With Who?', ['a good friend', 'the whole family', 'an old neighbour', 'a small dog']);
+	/* verbs */
+	if (t(/\b(try|tries|tried|want|wants|wanted|had|have|has|need|needs|needed|started|starts|began|begins|forget|like|likes|love|loves|hard|easy|better|able|decided|hoped|hope|learned|you|going|used|time)\s(not )?to\s$/) || t(/\b(could|can|will|shall|would|should|must|can also|will never|can now|do not|did not|could not|cannot|please)\s$/)) return is('What Is The Action?', t(/\bthank you to\s$/) ? [] : DO);
+	if (t(/\b(hero|and|then|suddenly|finally)?\W*\b(he|she|they|we|i)\s$/) && past) return is('What Happened? Choose An Action', ['opened the door', 'ran home', 'found a letter', 'laughed out loud', 'asked for help', 'closed the book']);
+	/* like, eat, play, need */
+	if (t(/\b(eat|ate|eats|cook|cooked)\s$/)) return is('What Food?', ['rice and lentils', 'warm bread', 'fresh fruit', 'soup', 'a mango']);
+	if (t(/\b(play|played|plays)\s$/)) return is('Which Game?', ['cricket', 'football', 'chess', 'games']);
+	if (t(/\bdraw\s$/)) return is('What?', ['a small house', 'a tall tree', 'a happy face']);
+	if (t(/\b(like|likes|love|loves|liked|loved|not like)\s$/) && !t(/\btastes like\s$/) && !t(/\b(is|was|looks|looked|felt|sounded|light|just|places) like\s$/)) return is('What?', t(/not like\s$/) ? ['loud noise', 'cold tea', 'long queues'] : ['books', 'cricket', 'music', 'animals', 'warm days']);
+	if (t(/\b(you|we|i|they) need\s$/)) return is('What Is Needed?', ['a pencil', 'some paper', 'some time', 'a little help']);
+	if (t(/\b(i|he|she|they) (got|made|bought)\s$/)) return is('What?', ['a new book', 'a small gift', 'a paper boat', 'a cake']);
+	/* describing words */
+	if (t(/\b(felt|feels?|feeling|feel so|felt so)\s$/)) return is('How Is The Feeling?', [], 'feelings');
+	if (t(/\b(today is|weather (is|was)|night was|morning was|day was)\s$/)) return is('What Is It Like?', ['sunny', 'cold', 'windy', 'warm', 'rainy']);
+	if (t(/\bsince i was\s$/)) return is('Since When?', ['a child', 'six years old', 'very young']);
+	if (t(/\btastes like\s$/)) return is('What Does It Taste Like?', ['honey', 'warm tea', 'salt', 'sweet mango']);
+	if (t(/\bif it is too\s$/)) return is('Which Word Describes It?', ['dry', 'thick', 'sour', 'spicy']);
+	if (t(/^i am\s$/) || t(/\bi was\s$/)) return is('Which Word Is True?', [], 'feelings');
+	if (p.hero && low.slice(-(p.hero.length + 5)) === p.hero.toLowerCase() + ' was ' || t(/\b(he|she) (was|is)\s$/) || t(/\bthey (were|are)\s$/)) return is('What Is The Person Like?', [], 'character');
+	if (t(/\b(house|it|place|room|garden|street|city|village|sky|thing) (is|was|looked|looks|seemed)( too| very| so| not)?\s$/) && !t(/(tip|best thing|first thing|problem|important thing|main thing) (is|was)\s$/) && !t(/one thing (is|was)\s$|tongue/)) return is('Which Word Describes It?', t(/thing (is|was)\s$/) ? [] : t(/(too|very|so)\s$/) ? ['big', 'cold', 'loud', 'dark', 'difficult'] : THINGADJ);
+	return null;
 };
 })();
