@@ -3,12 +3,14 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 const EPSB_MAX_PAGES = 200;
+const EPSB_MAX_BOOKS = 60;
 
 function epsb_t( $name ) { global $wpdb; return $wpdb->prefix . 'epsb_' . $name; }
 
 function epsb_settings() {
 	return wp_parse_args( get_option( 'epsb_settings', array() ), array(
 		'free_pages' => 3,
+		'free_books' => 1,
 		'students'   => 0,   // 1 = course students (LMS) write full books without a code
 		'price'      => '',  // shown on the unlock screen; empty = "ask on WhatsApp"
 		'whatsapp'   => '923162138218',
@@ -37,6 +39,16 @@ function epsb_is_staff( $uid ) {
 
 function epsb_page_limit( $uid ) {
 	return epsb_access( $uid )['full'] ? EPSB_MAX_PAGES : max( 1, min( EPSB_MAX_PAGES, (int) epsb_settings()['free_pages'] ) );
+}
+
+function epsb_book_limit( $uid ) {
+	return epsb_access( $uid )['full'] ? EPSB_MAX_BOOKS : max( 1, min( EPSB_MAX_BOOKS, (int) epsb_settings()['free_books'] ) );
+}
+
+/** Books on the writer's shelf (deleted books do not count). With $before: only books made before that one. */
+function epsb_book_count( $uid, $before = 0 ) {
+	global $wpdb; $t = epsb_t( 'books' );
+	return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $t WHERE user_id=%d AND deleted IS NULL AND (%d=0 OR id<%d)", $uid, $before, $before ) );
 }
 
 /** Opens full books for a user. $days 0 = no end date. Extra days are added after the current end date. */

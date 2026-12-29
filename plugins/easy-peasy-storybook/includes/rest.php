@@ -158,9 +158,11 @@ function epsb_rest_save( WP_REST_Request $req ) {
 		'genre' => sanitize_key( $meta['genre'] ?? '' ), 'meta' => wp_json_encode( $meta ), 'words' => min( 1000000, absint( $req['words'] ) ), 'updated' => $now,
 	);
 	if ( ! $b ) {
-		if ( (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $tb WHERE user_id=%d", $me ) ) >= 60 ) return epsb_err( 'many', 'Your shelf is full (60 books). Please delete a book first.', 403 );
+		if ( (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $tb WHERE user_id=%d", $me ) ) >= EPSB_MAX_BOOKS * 2 ) return epsb_err( 'many', 'Your shelf is full. Please delete a book first.', 403 );
 		if ( ! $wpdb->insert( $tb, $row + array( 'uid' => $uid, 'user_id' => $me, 'page_order' => '', 'created' => $now ) ) ) return epsb_err( 'save', 'Could not save. Please try again.', 500 );
 		$b = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $tb WHERE uid=%s", $uid ) );
+		// Counted after the insert, so two books sent in the same moment cannot both get in.
+		if ( epsb_book_count( $me, $b->id ) >= epsb_book_limit( $me ) ) { $wpdb->delete( $tb, array( 'id' => $b->id ) ); return epsb_books_full(); }
 	}
 
 	$have = array();
@@ -216,10 +218,13 @@ function epsb_rest_delete( WP_REST_Request $req ) {
 	return array( 'ok' => true );
 }
 
+function epsb_books_full() { return epsb_err( 'books', 'This book does not fit on your shelf. The Full Writer Pass opens more books.', 403 ); }
+
 function epsb_rest_restore( WP_REST_Request $req ) {
 	global $wpdb;
 	$b = epsb_my_book( $req['uid'], true );
 	if ( is_wp_error( $b ) ) return $b;
+	if ( $b->deleted && epsb_book_count( get_current_user_id() ) >= epsb_book_limit( get_current_user_id() ) ) return epsb_books_full();
 	$wpdb->query( $wpdb->prepare( "UPDATE " . epsb_t( 'books' ) . " SET deleted=NULL, updated=%s WHERE id=%d", current_time( 'mysql' ), $b->id ) );
 	return array( 'ok' => true );
 }

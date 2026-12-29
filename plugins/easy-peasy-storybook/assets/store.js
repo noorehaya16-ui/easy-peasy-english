@@ -3,7 +3,7 @@
 (function () {
 'use strict';
 var CFG = JSON.parse(document.getElementById('app').getAttribute('data-cfg'));
-var X = window.EPSB_STORE = { cfg: CFG, user: null, nonce: '', free: 3, max: 200, price: '', whatsapp: '', online: navigator.onLine !== false, state: 'saved' };
+var X = window.EPSB_STORE = { cfg: CFG, user: null, nonce: '', free: 3, max: 200, freeBooks: 1, maxBooks: 60, price: '', whatsapp: '', online: navigator.onLine !== false, state: 'saved' };
 var db = null, listeners = [];
 
 X.on = function (f) { listeners.push(f); };
@@ -51,16 +51,19 @@ X.api = function (path, method, body, again) {
 /* Who is logged in. Without internet the last known writer stays, so the shelf still opens. */
 X.session = function () {
 	return fetch(CFG.home + '?epsb=session', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (s) {
-		X.online = true; X.user = s.user; X.nonce = s.nonce; X.free = s.free; X.max = s.max; X.price = s.price; X.whatsapp = s.whatsapp;
-		try { localStorage.setItem('epsb-session', JSON.stringify({ user: s.user, free: s.free, max: s.max, price: s.price, whatsapp: s.whatsapp })); } catch (e) {}
+		X.online = true; X.user = s.user; X.nonce = s.nonce; X.free = s.free; X.max = s.max; X.freeBooks = s.books || 1; X.maxBooks = s.maxBooks || 60; X.price = s.price; X.whatsapp = s.whatsapp;
+		try { localStorage.setItem('epsb-session', JSON.stringify({ user: s.user, free: s.free, max: s.max, books: s.books, maxBooks: s.maxBooks, price: s.price, whatsapp: s.whatsapp })); } catch (e) {}
 	}).catch(function () {
 		X.online = false;
-		try { var s = JSON.parse(localStorage.getItem('epsb-session') || 'null'); if (s) { X.user = s.user; X.free = s.free; X.max = s.max; X.price = s.price; X.whatsapp = s.whatsapp; } } catch (e) {}
+		try { var s = JSON.parse(localStorage.getItem('epsb-session') || 'null'); if (s) { X.user = s.user; X.free = s.free; X.max = s.max; X.freeBooks = s.books || 1; X.maxBooks = s.maxBooks || 60; X.price = s.price; X.whatsapp = s.whatsapp; } } catch (e) {}
 	});
 };
 X.owner = function () { return X.user ? 'u' + X.user.id : 'guest'; };
 X.full = function () { var u = X.user; return !!(u && u.full && (!u.until || u.until >= new Date().toISOString().slice(0, 10))); };
 X.limit = function () { return X.full() ? X.max : X.free; };
+X.bookLimit = function () { return X.full() ? X.maxBooks : X.freeBooks; };
+/* How many more books fit on the shelf (deleted books do not count). */
+X.room = function () { return X.books().then(function (l) { return Math.max(0, X.bookLimit() - l.filter(function (b) { return !b.deleted; }).length); }); };
 
 /* ---------- books on the device ----------
    { uid, owner, meta, order[], pages{ id: { rev, dirty, d } }, gone[], dirty, updated, deleted, share, stub } */
@@ -87,7 +90,7 @@ X.sync = function (b) {
 	if (!X.user || b.owner !== X.owner() || b.stub) return Promise.resolve();
 	if (busy[b.uid]) { busy[b.uid] = 2; return Promise.resolve(); }
 	busy[b.uid] = 1;
-	return step().then(function () { X.state = 'saved'; }, function (e) { X.state = e.net ? 'device' : 'error'; X.error = e.message; if (e.status === 410) X.state = 'device'; }).then(function () { var more = busy[b.uid] === 2; busy[b.uid] = 0; tell('state'); if (more && X.state === 'saved') return X.sync(b); });
+	return step().then(function () { X.state = 'saved'; }, function (e) { X.state = e.net ? 'device' : 'error'; X.error = e.message; if (e.status === 410) X.state = 'device'; if (e.code === 'epsb_books') { X.state = 'device'; if (!b.over) { b.over = 1; put('books', b); tell('books'); } } }).then(function () { var more = busy[b.uid] === 2; busy[b.uid] = 0; tell('state'); if (more && X.state === 'saved') return X.sync(b); });
 
 	function step() {
 		var ids = b.order.filter(function (i) { return b.pages[i] && b.pages[i].dirty && !b.pages[i].wait; }).slice(0, 40), marks = {}, gone = b.gone.slice(), seq = b.seq;
@@ -99,6 +102,7 @@ X.sync = function (b) {
 			(r.refused || []).forEach(function (i) { if (b.pages[i]) b.pages[i].wait = 1; });
 			var unknown = (r.order || []).some(function (i) { return !b.pages[i] && b.gone.indexOf(i) < 0; });
 			if (b.seq === seq) b.dirty = 0;
+			b.over = 0;
 			return X.pushImages(b).then(function () { return put('books', b); }).then(function () {
 				if (unknown) return X.api('book/' + b.uid).then(function (s) { merge(b, s); return put('books', b); }).then(function () { tell('merged'); });
 			}).then(function () {
@@ -172,14 +176,17 @@ X.remove = function (b) {
 };
 X.restore = function (b) { return X.api('book/' + b.uid + '/restore', 'POST').then(function () { b.deleted = 0; return put('books', b); }); };
 
-/* Books written before logging in move to the account. */
+/* Books written before logging in move to the account, as many as fit. The others stay on this device. */
 X.guestBooks = function () { return all('books').then(function (l) { return l.filter(function (b) { return b.owner === 'guest'; }); }); };
 X.adopt = function () {
-	return X.guestBooks().then(function (l) { return Promise.all(l.map(function (b) { b.owner = X.owner(); b.dirty = 1; Object.keys(b.pages).forEach(function (i) { b.pages[i].dirty = 1; b.pages[i].rev = 0; }); return put('books', b).then(function () { return X.sync(b); }); })).then(function () { return l.length; }); });
+	return X.guestBooks().then(function (g) { return g.length ? X.pull() : null; }).then(function () { return Promise.all([X.guestBooks(), X.room()]); }).then(function (r) { var l = r[0].sort(function (a, b) { return b.updated - a.updated; }).slice(0, r[1]); X.left = r[0].length - l.length; return Promise.all(l.map(function (b) { b.owner = X.owner(); b.dirty = 1; Object.keys(b.pages).forEach(function (i) { b.pages[i].dirty = 1; b.pages[i].rev = 0; }); return put('books', b).then(function () { return X.sync(b); }); })).then(function () { return l.length; }); });
 };
 /* Log out: books that are safe on the website leave this device. */
 X.logout = function () {
 	return X.books().then(function (l) { return Promise.all(l.filter(function (b) { return b.dirty; }).map(X.sync)); }).then(X.books).then(function (l) {
+		// A book that did not fit in the account stays on this device.
+		return Promise.all(l.filter(function (b) { return b.over; }).map(function (b) { b.owner = 'guest'; b.over = 0; return put('books', b); }));
+	}).then(X.books).then(function (l) {
 		if (l.some(function (b) { return b.dirty && !b.stub; })) throw new Error('Some pages are not on the website yet. Please connect to the internet and try again.');
 		return X.api('logout', 'POST').then(function () { return all('images'); }).then(function (im) {
 			var ids = {}; l.forEach(function (b) { ids[b.uid] = 1; });

@@ -11,6 +11,7 @@ add_action( 'admin_init', function () {
 		$v = (array) $v;
 		return array(
 			'free_pages' => max( 1, min( EPSB_MAX_PAGES, absint( $v['free_pages'] ?? 3 ) ) ),
+			'free_books' => max( 1, min( EPSB_MAX_BOOKS, absint( $v['free_books'] ?? 1 ) ) ),
 			'students'   => empty( $v['students'] ) ? 0 : 1,
 			'price'      => sanitize_text_field( $v['price'] ?? '' ),
 			'whatsapp'   => preg_replace( '/\D/', '', (string) ( $v['whatsapp'] ?? '' ) ),
@@ -94,6 +95,7 @@ function epsb_admin_page() {
 	echo '<h2>Settings</h2><form method="post" action="options.php">';
 	settings_fields( 'epsb' );
 	echo '<table class="form-table">';
+	echo '<tr><th>Free Books For Each Writer</th><td><input type="number" min="1" max="' . (int) EPSB_MAX_BOOKS . '" name="epsb_settings[free_books]" value="' . (int) $s['free_books'] . '"> <span class="description">A deleted book does not count. The Full Writer Pass opens up to ' . (int) EPSB_MAX_BOOKS . ' books.</span></td></tr>';
 	echo '<tr><th>Free Pages In Each Book</th><td><input type="number" min="1" max="' . (int) EPSB_MAX_PAGES . '" name="epsb_settings[free_pages]" value="' . (int) $s['free_pages'] . '"> <span class="description">Full books can have up to ' . (int) EPSB_MAX_PAGES . ' pages.</span></td></tr>';
 	echo '<tr><th>Course Students</th><td><label><input type="checkbox" name="epsb_settings[students]" value="1"' . checked( $s['students'], 1, false ) . '> Learning Portal students write full books without a code</label></td></tr>';
 	echo '<tr><th>Price Text</th><td><input class="regular-text" name="epsb_settings[price]" value="' . esc_attr( $s['price'] ) . '"> <p class="description">Shown on the unlock screen. If it is empty, the app says: Ask us on WhatsApp for the price.</p></td></tr>';

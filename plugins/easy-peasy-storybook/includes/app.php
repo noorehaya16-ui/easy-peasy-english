@@ -55,6 +55,8 @@ function epsb_session() {
 		'user'     => $u->ID ? array( 'id' => $u->ID, 'name' => $u->display_name, 'staff' => epsb_is_staff( $u->ID ) ) + epsb_access( $u->ID ) : null,
 		'nonce'    => $u->ID ? wp_create_nonce( 'wp_rest' ) : '',
 		'free'     => (int) $s['free_pages'],
+		'books'    => (int) $s['free_books'],
+		'maxBooks' => EPSB_MAX_BOOKS,
 		'max'      => EPSB_MAX_PAGES,
 		'price'    => $s['price'],
 		'whatsapp' => $s['whatsapp'],
