@@ -45,7 +45,7 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [x] Purane "Idioms In Pictures" drafts trash ki jagah naye content aur sahi pictures ke saath dobara banaye (25 Dec)
 - [x] 19 Dec: Enroll form emails theek (WP Mail SMTP Gmail token dobara allow kiya). 7-10 din baad dobara check karna
-- [ ] Idiom cartoons: website par lagane se pehle owner ko sample dikhana (19 Dec: random lagane par owner naraz, sab hata diya)
+- [x] (25-29 Dec ho gaya: 13 idiom games, owner ne sample dekh kar haan ki) Idiom cartoons: website par lagane se pehle owner ko sample dikhana (19 Dec: random lagane par owner naraz, sab hata diya)
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
 
 ## Course Outlines (Kids)
@@ -64,7 +64,7 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [ ] 20 Dec: 2 sample lessons banaye (`lesson-samples/index.html`, artifact "Sample lessons"): Kids A1 "My Daily Routine" aur Basic "Ordering Tea And Snacks At A Dhaba". Owner ki approval ka intezar, phir LMS plugin mein ye format banana aur baqi lessons convert karna
 - [x] 21 Dec: LMS 1.10.0 mein lesson aur games alag pages (Lesson | Games tabs, "Play The Games" box). Lessons ka content naye format mein batches mein badalna abhi baqi (Kids pehle, phir Basic, Spoken, Business)
 - [x] 21 Dec: Monthly Report For Parents LMS 1.10.0 mein bana (skills + pichla mahina, vocabulary, writing rubric, class habits, attendance, homework, 3 mahine, teacher notes, share + email, print/PDF)
-- [ ] Owner upload kare: easy-peasy-lms-v1.10.0.zip (1.9.1, 1.9.2, 1.9.3 sab is mein shamil) aur easy-peasy-games-v1.3.0.zip, phir LiteSpeed Purge All
+- [x] (purana; ab LMS 1.19.4 aur Games 1.6.0 live) Owner upload kare: easy-peasy-lms-v1.10.0.zip (1.9.1, 1.9.2, 1.9.3 sab is mein shamil) aur easy-peasy-games-v1.3.0.zip, phir LiteSpeed Purge All
 - [x] 29 Dec: checked, all 17 live games already have the new content and it is the same as the file (no push needed). 21 Dec owner ne games sample approve kiya. 17 live Pre A1 games (phonics + vocabulary) ka naya content tayyar aur local test pass: content/games-v13/phonics-and-vocab-update.json. Owner games 1.3.0 upload kare, phir `python3 -I tools/push-games-v13.py` chalana (1.2.0 par khud ruk jata hai). Phir live check
 - [ ] Live class room (1.9.0 se live): asli teacher, phones aur mobile data par test (checklist artifact "Live class test checklist", file `live-room-test/index.html`; owner results paste karegi)
 - [x] Live class room: guest link (1.9.3)
