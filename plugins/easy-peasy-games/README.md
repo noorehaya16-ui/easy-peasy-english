@@ -1,4 +1,7 @@
 
+## 1.6.2
+- "Get The App" button on every page of the website (bottom left, phones and computers). On games pages it installs the English Games app or shows the steps (iPhone, Android, computer, with Urdu). On other pages it opens /games/ and shows the steps there. Hidden inside the app, on LMS and WordPower app pages, and after the small x (until the browser is closed).
+
 ## 1.6.1
 - 22 new built-in pictures: numbers one to twelve except ten (counting stars, our own design; ten keeps its old picture) and actions run, walk, swim, clap, sleep, dance, wave, write, ride, climb, play (Fluent Emoji 3D, MIT licence). Use them as pic:three or pico:run.
 
