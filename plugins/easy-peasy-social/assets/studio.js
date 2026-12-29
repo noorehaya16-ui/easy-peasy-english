@@ -1,0 +1,398 @@
+/* Easy Peasy Social: the studio page. */
+(function () {
+	'use strict';
+	var B = window.EPSO, S = B.state, posts = [], E = null, dirty = false, view = 'calendar', filter = 'todo', cat = '', timer;
+	var month = new Date(); month.setDate(1);
+	var STATE = { draft: 'Draft', scheduled: 'Scheduled', publishing: 'Publishing', published: 'Published', partly: 'Partly Published', failed: 'Not Published' };
+	var app = document.getElementById('app');
+
+	/* ---- Small helpers ---- */
+	function h(tag, a) {
+		var e = document.createElement(tag), k;
+		for (k in a || {}) {
+			if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), a[k]);
+			else if (k === 'value' || k === 'checked' || k === 'disabled' || k === 'selected' || k === 'muted') e[k] = a[k];
+			else if (a[k] != null && a[k] !== false) e.setAttribute(k, a[k]);
+		}
+		for (var i = 2; i < arguments.length; i++) [].concat(arguments[i]).forEach(function (c) { if (c != null && c !== false) e.append(c); });
+		return e;
+	}
+	function btn(text, fn, cls) { return h('button', { type: 'button', class: 'btn ' + (cls || ''), onclick: fn }, text); }
+	function field(label, input) { return h('label', { class: 'f' }, label, input); }
+	function select(opts, value, fn) {
+		return h('select', { onchange: function (e) { fn(e.target.value); } }, Object.keys(opts).map(function (k) { return h('option', { value: k, selected: k === value }, opts[k]); }));
+	}
+	function api(method, path, body, raw) {
+		var o = { method: method, credentials: 'same-origin', headers: { 'X-WP-Nonce': B.nonce } };
+		if (raw) { o.body = raw; } else if (body) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
+		var u = B.api + path;
+		return fetch(u, o).then(function (r) {
+			return r.json().catch(function () { throw new Error('The website gave no clear answer (' + r.status + '). Look at Posts before you try again.'); }).then(function (d) {
+				if (r.ok) return d;
+				if (d.code === 'rest_cookie_invalid_nonce') throw new Error('You were away for a long time. Copy your text, then reload this page.');
+				throw new Error(d.message || 'Something went wrong.');
+			});
+		});
+	}
+	function note(text, kind) {
+		var n = document.getElementById('notes');
+		n.replaceChildren(h('div', { class: 'note ' + (kind || 'bad'), role: 'status' }, text));
+		if (kind === 'good') setTimeout(function () { if (n.textContent === text) n.replaceChildren(); }, 5000);
+		else window.scrollTo({ top: 0, behavior: 'smooth' });
+	}
+	/* Run something slow from a button: no double clicks, errors shown. */
+	function busy(b, text, fn) {
+		var old = b.textContent; b.disabled = true; b.textContent = text;
+		return Promise.resolve().then(fn).catch(function (e) { note(e.message); }).then(function (x) { b.disabled = false; b.textContent = old; return x; });
+	}
+	function ask(title, text, yes) {
+		return new Promise(function (ok) {
+			var d = h('dialog', { onclose: function () { ok(d.returnValue === 'yes'); d.remove(); } },
+				h('div', { class: 'stack' }, h('h2', {}, title), h('p', {}, text), h('div', { class: 'row' }, btn(yes, function () { d.close('yes'); }, 'main'), btn('Go Back', function () { d.close(''); }))));
+			document.body.append(d); d.showModal();
+		});
+	}
+	function when(t) { return new Date(t * 1000).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }); }
+	function local(d) { return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); }
+	function keep(p) { var i = posts.findIndex(function (x) { return x.id === p.id; }); if (i < 0) posts.unshift(p); else posts[i] = p; }
+	function pill(s) { return h('span', { class: 'pill ' + s }, STATE[s]); }
+	function copy(text) { return navigator.clipboard.writeText(text).then(function () { note('Copied.', 'good'); }, function () { note('Copy did not work here. Select the text and copy it by hand.'); }); }
+
+	/* ---- Frame ---- */
+	var TABS = { calendar: 'Calendar', create: 'Create', posts: 'Posts', ideas: 'Ready Ideas', accounts: 'Accounts' };
+	function go(v) {
+		if (dirty && view === 'create' && v !== 'create') {
+			ask('Leave This Post?', 'Your last changes are not saved.', 'Leave Without Saving').then(function (y) { if (y) { dirty = false; E = null; go(v); } });
+			return;
+		}
+		view = v; history.replaceState(null, '', '#' + v); draw(); window.scrollTo(0, 0);
+	}
+	/* The Create tab always means a new post. */
+	function fresh() {
+		if (!dirty) { E = blank(); return go('create'); }
+		ask('Start A New Post?', 'Your last changes are not saved.', 'Start Without Saving').then(function (y) { if (y) { dirty = false; E = blank(); go('create'); } });
+	}
+	function draw() {
+		var main = h('main', {}, h('div', { id: 'notes' }));
+		app.replaceChildren(
+			h('header', { class: 'top' }, h('div', { class: 'top-in' }, h('div', { class: 'brand' }, 'Social Studio'),
+				h('nav', { class: 'nav', 'aria-label': 'Studio' }, Object.keys(TABS).map(function (k) {
+					return h('button', { type: 'button', 'aria-current': k === view ? 'page' : null, onclick: function () { if (k === 'create') fresh(); else go(k); } }, TABS[k]);
+				})))), main);
+		({ calendar: calendar, create: editor, posts: list, ideas: ideas, accounts: accounts })[view](main);
+	}
+	function alerts(main) {
+		if (S.reconnect) main.append(h('div', { class: 'note bad', style: 'margin-bottom:18px' }, 'Facebook has ended the connection. Open Accounts and connect again. '));
+		else if (!S.account) main.append(h('div', { class: 'note', style: 'margin-bottom:18px' }, 'Facebook and Instagram are not connected yet. You can already make and save posts. ', btn('Connect Now', function () { go('accounts'); }, 'small')));
+	}
+
+	/* ---- Calendar ---- */
+	function calendar(main) {
+		alerts(main);
+		var y = month.getFullYear(), m = month.getMonth(), first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+		function step(n) { return function () { month = new Date(y, m + n, 1); draw(); }; }
+		main.append(h('div', { class: 'head' }, h('h1', {}, month.toLocaleString('en-GB', { month: 'long', year: 'numeric' })),
+			btn('Previous', step(-1)), btn('Today', function () { month = new Date(); month.setDate(1); draw(); }), btn('Next', step(1)), btn('New Post', function () { E = blank(); go('create'); }, 'main')));
+		var g = h('div', { class: 'cal' }, ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function (d) { return h('div', { class: 'dow' }, d); }));
+		var total = Math.ceil((first + days) / 7) * 7;
+		for (var i = 0; i < total; i++) (function (d) {
+			var mine = posts.filter(function (p) { return p.at && p.state !== 'draft' && new Date(p.at * 1000).toDateString() === d.toDateString(); }).sort(function (a, b) { return a.at - b.at; });
+			g.append(h('div', { class: 'day' + (d.getMonth() !== m ? ' out' : '') + (d.toDateString() === new Date().toDateString() ? ' today' : '') + (mine.length ? '' : ' empty') },
+				h('button', { type: 'button', class: 'n', title: 'New Post On This Day', 'data-long': ' ' + d.toLocaleString('en-GB', { month: 'short', weekday: 'short' }), onclick: function () {
+					var t = new Date(d); t.setHours(18, 0, 0, 0); E = blank(); if (t > new Date()) E.at = t / 1000; go('create');
+				} }, String(d.getDate())),
+				mine.map(function (p) { return h('button', { type: 'button', class: 'chip ' + p.state, title: p.title + ' (' + STATE[p.state] + ')', onclick: function () { open(p); } },
+					new Date(p.at * 1000).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }) + ' ' + p.title); })));
+		})(new Date(y, m, 1 - first + i));
+		main.append(g);
+		var dr = posts.filter(function (p) { return p.state === 'draft'; }).length;
+		main.append(h('p', { class: 'muted', style: 'margin-top:14px' }, 'Press a date to make a post for that day. ', dr ? h('a', { href: '#posts', onclick: function (e) { e.preventDefault(); filter = 'todo'; go('posts'); } }, dr + (dr === 1 ? ' Draft Is Waiting' : ' Drafts Are Waiting')) : ''));
+	}
+
+	/* ---- Posts ---- */
+	function picture(p) {
+		if (p.media[0]) return p.media[0].thumb ? h('img', { class: 'pic', src: p.media[0].thumb, alt: '', loading: 'lazy' }) : h('video', { class: 'pic', src: p.media[0].url, muted: true, preload: 'metadata' });
+		var c = h('canvas', { class: 'pic', width: 4, height: 5 });
+		if (p.card && p.card.on !== false && p.card.headline) EPSOCard.draw(c, p.card, B.site);
+		return c;
+	}
+	function results(p) {
+		return Object.keys(p.results).map(function (t) {
+			var r = p.results[t], n = t === 'facebook' ? 'Facebook' : 'Instagram';
+			if (r.state === 'done') return h('p', {}, n + ': ', r.link ? h('a', { href: r.link, target: '_blank', rel: 'noopener' }, 'See The Post') : 'Published');
+			if (r.state === 'failed') return h('p', { class: 'err' }, n + ': ' + r.error);
+			return h('p', { class: 'muted' }, n + ': getting ready');
+		});
+	}
+	function list(main) {
+		alerts(main);
+		var F = { todo: ['Drafts', ['draft']], scheduled: ['Scheduled', ['scheduled', 'publishing']], problem: ['Need Attention', ['failed', 'partly']], done: ['Published', ['published']] };
+		main.append(h('div', { class: 'head' }, h('h1', {}, 'Posts'), Object.keys(F).map(function (k) {
+			var n = posts.filter(function (p) { return F[k][1].indexOf(p.state) > -1; }).length;
+			return btn(F[k][0] + ' (' + n + ')', function () { filter = k; draw(); }, 'small' + (k === filter ? ' main' : ''));
+		})));
+		var show = posts.filter(function (p) { return F[filter][1].indexOf(p.state) > -1; }).sort(function (a, b) { return filter === 'scheduled' ? a.at - b.at : (b.at || b.id) - (a.at || a.id); });
+		if (!show.length) return main.append(h('div', { class: 'panel stack' }, h('p', {}, 'Nothing here yet.'), h('div', { class: 'row' }, btn('Open Ready Ideas', function () { go('ideas'); }, 'main'))));
+		main.append(h('div', { class: 'grid' }, show.map(function (p) {
+			var edit = ['draft', 'scheduled', 'failed'].indexOf(p.state) > -1;
+			return h('article', { class: 'item' }, picture(p),
+				h('div', { class: 'body' }, h('div', {}, pill(p.state)), h('h3', {}, p.title), p.at && p.state !== 'draft' ? h('p', { class: 'muted' }, when(p.at)) : null, results(p)),
+				h('div', { class: 'foot' }, btn(edit ? 'Open' : 'View', function () { open(p); }, 'small main'), btn('Duplicate', function (e) { duplicate(p, e.target); }, 'small'),
+					p.state !== 'publishing' ? btn('Delete', function (e) { remove(p, e.target); }, 'small bad') : null));
+		})));
+	}
+	function duplicate(p, b) {
+		busy(b, 'Copying', function () {
+			return api('POST', 'epso/v1/posts', { title: p.title, caption: p.caption, link: p.link, targets: p.targets, card: p.card, media: p.media.map(function (m) { return m.id; }) }).then(function (n) { keep(n); open(n); });
+		});
+	}
+	function remove(p, b) {
+		ask('Delete This Post?', p.state === 'published' || p.state === 'partly' ? 'It goes away from this list only. The post on Facebook and Instagram stays.' : 'The post goes away from this studio.', 'Delete').then(function (y) {
+			if (y) busy(b, 'Deleting', function () { return api('DELETE', 'epso/v1/posts/' + p.id).then(function () { posts = posts.filter(function (x) { return x.id !== p.id; }); if (E && E.id === p.id) { E = null; dirty = false; go('posts'); } else draw(); note('Deleted.', 'good'); }); });
+		});
+	}
+
+	/* ---- Ready ideas ---- */
+	function ideas(main) {
+		var cats = []; B.ideas.forEach(function (i) { if (cats.indexOf(i.cat) < 0) cats.push(i.cat); });
+		main.append(h('div', { class: 'head' }, h('h1', {}, 'Ready Ideas'), [''].concat(cats).map(function (c) { return btn(c || 'All', function () { cat = c; draw(); }, 'small' + (c === cat ? ' main' : '')); })));
+		var used = posts.map(function (p) { return p.title; });
+		main.append(h('div', { class: 'grid' }, B.ideas.filter(function (i) { return !cat || i.cat === cat; }).map(function (i, n) {
+			var card = Object.assign({ color: ['purple', 'blush', 'pink', 'cream'][n % 4], size: 'portrait', on: true, media: 0 }, i.card), c = h('canvas', { class: 'pic', width: 4, height: 5, role: 'img', 'aria-label': i.title });
+			EPSOCard.draw(c, card, B.site);
+			return h('article', { class: 'item' }, c, h('div', { class: 'body' }, h('div', {}, h('span', { class: 'pill' }, i.cat), used.indexOf(i.title) > -1 ? h('span', { class: 'muted' }, ' Already Used') : null), h('h3', {}, i.title)),
+				h('div', { class: 'foot' }, btn('Use This Idea', function () { E = blank(); E.title = i.title; E.caption = i.caption; E.card = JSON.parse(JSON.stringify(card)); go('create'); dirty = true; }, 'small main')));
+		})));
+	}
+
+	/* ---- Create ---- */
+	function blank() {
+		return { id: 0, title: '', caption: '', link: '', targets: ['facebook', 'instagram'], media: [], state: 'draft', at: 0, results: {}, warnings: [],
+			card: { style: 'bold', color: 'purple', size: 'portrait', tag: 'English Tip', headline: '', sub: '', points: [], on: true, media: 0 } };
+	}
+	function open(p) { E = JSON.parse(JSON.stringify(p)); if (!E.card) E.card = Object.assign(blank().card, { on: false }); if (!E.at && E.state === 'draft') E.at = 0; dirty = false; go('create'); }
+
+	function upload(file) {
+		if (file.size > B.maxUpload) return Promise.reject(new Error('This file is too big for the website. The limit is ' + Math.floor(B.maxUpload / 1048576) + ' MB.'));
+		var f = new FormData(); f.append('file', file, file.name);
+		return api('POST', 'wp/v2/media', null, f).then(function (m) {
+			var s = m.media_details && m.media_details.sizes || {};
+			return { id: m.id, url: m.source_url, thumb: m.media_type === 'image' ? (s.medium || {}).source_url || m.source_url : '', type: m.mime_type.indexOf('video') === 0 ? 'video' : 'image' };
+		});
+	}
+	/* Turn the design into a picture in the post, or take the old one away. */
+	function settleCard() {
+		var c = E.card, at = E.media.findIndex(function (m) { return m.id === c.media; }), want = c.on && c.headline;
+		if (!want) { if (at > -1) E.media.splice(at, 1); c.media = 0; return Promise.resolve(); }
+		if (at > -1 && !c.changed) return Promise.resolve();
+		return EPSOCard.file(c, B.site).then(upload).then(function (m) {
+			if (at > -1) E.media[at] = m; else E.media.unshift(m);
+			c.media = m.id; c.changed = false;
+		});
+	}
+	function save() {
+		return settleCard().then(function () {
+			var c = Object.assign({}, E.card); delete c.changed;
+			return api('POST', 'epso/v1/posts' + (E.id ? '/' + E.id : ''), { title: E.title, caption: E.caption, link: E.link, targets: E.targets, card: c, media: E.media.map(function (m) { return m.id; }) });
+		}).then(function (p) { keep(p); var at = E.at; open(p); if (!E.at || E.state === 'draft') E.at = at; draw(); return p; });
+	}
+
+	function editor(main) {
+		if (!E) E = blank();
+		var locked = ['published', 'partly', 'publishing'].indexOf(E.state) > -1, c = E.card, cv = h('canvas', { role: 'img', 'aria-label': 'Picture preview' });
+		var stage = h('div'), cap = h('div', { class: 'cap' }), count = h('span', { class: 'muted' }), pointsBox = h('div', { class: 'stack', style: 'gap:8px' }), strip = h('div', { class: 'thumbs' });
+		function touch() { dirty = true; }
+
+		function preview() {
+			var own = E.media.filter(function (m) { return m.id !== c.media; }), design = c.on && c.headline && !locked;
+			if (design) { if (!cv.isConnected) stage.replaceChildren(cv); EPSOCard.draw(cv, c, B.site); }
+			else {
+				var m = locked ? E.media[0] : own[0];
+				stage.replaceChildren(m ? (m.type === 'video' ? h('video', { src: m.url, controls: '' }) : h('img', { src: m.url, alt: 'Picture in this post' })) : h('p', { class: 'muted', style: 'padding:40px 14px;text-align:center' }, 'No picture yet'));
+			}
+			cap.textContent = E.caption + (E.link && !E.media.length && !design ? '\n\n' + E.link : '');
+			var tags = (E.caption.match(/#[\p{L}\p{N}_]+/gu) || []).length;
+			count.textContent = Array.from(E.caption).length + ' of 2,200 characters, ' + tags + ' of 30 hashtags';
+		}
+		function changed() { c.changed = true; touch(); preview(); }
+		function text(label, key, obj, fn, attrs) { return field(label, h('input', Object.assign({ type: 'text', value: obj[key], oninput: function (e) { obj[key] = e.target.value; fn(); } }, attrs || {}))); }
+
+		function points() {
+			var style = c.style, labels = style === 'compare' ? ['Wrong Sentence', 'Right Sentence'] : style === 'word' ? ['Example Sentence'] : style === 'list' ? ['Point 1', 'Point 2', 'Point 3', 'Point 4', 'Point 5'] : [];
+			pointsBox.replaceChildren.apply(pointsBox, labels.map(function (l, i) {
+				return field(l, h('input', { type: 'text', value: c.points[i] || '', oninput: function (e) { while (c.points.length < i) c.points.push(''); c.points[i] = e.target.value; changed(); } }));
+			}));
+		}
+		function thumbs() {
+			strip.replaceChildren.apply(strip, E.media.map(function (m, i) {
+				if (m.id === c.media) return '';
+				return h('div', { class: 'thumb' }, m.thumb ? h('img', { src: m.thumb, alt: 'Picture ' + (i + 1) }) : h('div', { class: 'vid' }, 'Video'),
+					h('div', { class: 'row' }, i && E.media[i - 1].id !== c.media ? h('button', { type: 'button', onclick: function () { E.media.splice(i - 1, 0, E.media.splice(i, 1)[0]); touch(); thumbs(); preview(); } }, 'Earlier') : null,
+						h('button', { type: 'button', onclick: function () { E.media.splice(i, 1); touch(); thumbs(); preview(); } }, 'Remove')));
+			}));
+		}
+
+		/* Claude */
+		var ai = { topic: '', language: 'mix', audience: 'all', count: '3' };
+		var aiBox = h('details', { class: 'panel' }, h('summary', {}, 'Write With Claude'), S.has_ai ? h('div', { class: 'stack' },
+			field('What Should The Posts Be About?', h('textarea', { placeholder: 'For example: phonics tips for parents, or leave empty for a useful mix', oninput: function (e) { ai.topic = e.target.value; } })),
+			h('div', { class: 'three' }, field('For Whom', select({ all: 'Everyone', parents: 'Parents', adults: 'Teens And Adults', pros: 'Professionals', ielts: 'IELTS Students' }, 'all', function (v) { ai.audience = v; })),
+				field('Language', select({ mix: 'Roman Urdu And English', roman: 'Roman Urdu', urdu: 'Urdu', en: 'English' }, 'mix', function (v) { ai.language = v; })),
+				field('How Many Posts', select({ 1: '1', 3: '3', 5: '5', 7: '7' }, '3', function (v) { ai.count = v; }))),
+			h('div', { class: 'row' }, btn('Write Posts', function (e) {
+				busy(e.target, 'Writing, Up To 2 Minutes', function () {
+					return api('POST', 'epso/v1/ai', ai).then(function (n) { n.forEach(keep); filter = 'todo'; if (dirty) note('New drafts in Posts: ' + n.length + '.', 'good'); else { E = null; go('posts'); note('New drafts: ' + n.length + '. Read each one before you publish it.', 'good'); } });
+				});
+			}, 'main'), h('span', { class: 'muted' }, 'New posts are saved as drafts. Nothing is published by itself.'))
+		) : h('p', {}, 'Add your Claude API key in Accounts to use this. Ready Ideas work without a key. ', btn('Open Accounts', function () { go('accounts'); }, 'small')));
+
+		/* Picture */
+		var design = h('div', { class: 'stack' },
+			h('div', { class: 'three' },
+				field('Design', select({ bold: 'Big Message', list: 'List', compare: 'Wrong And Right', word: 'Word Of The Day', quote: 'Thought' }, c.style, function (v) { c.style = v; points(); changed(); })),
+				field('Colour', select({ purple: 'Purple', pink: 'Pink', blush: 'Baby Pink', cream: 'Cream' }, c.color, function (v) { c.color = v; changed(); })),
+				field('Size', select({ portrait: 'Portrait', square: 'Square', landscape: 'Landscape' }, c.size, function (v) { c.size = v; changed(); }))),
+			h('div', { class: 'two' }, text('Small Tag', 'tag', c, changed, { maxlength: 30 }), text('Headline', 'headline', c, changed, { maxlength: 90 })),
+			text('Line Under The Headline', 'sub', c, changed, { maxlength: 110 }), pointsBox,
+			h('div', { class: 'row' }, btn('Add This And Design Another', function (e) {
+				if (!c.headline) return note('Write a headline first.');
+				if (E.media.length > 9) return note('A post can have 10 pictures at most.');
+				busy(e.target, 'Adding', function () { return settleCard().then(function () {
+					var m = E.media.splice(E.media.findIndex(function (x) { return x.id === c.media; }), 1)[0]; E.media.push(m);
+					Object.assign(c, { media: 0, headline: '', sub: '', points: [], changed: true }); touch(); draw(); note('Added. Now write the next picture. The new design will be the first picture.', 'good'); }); });
+			}, 'small')));
+		design.hidden = !c.on;
+		var pic = h('section', { class: 'panel stack' }, h('h2', {}, 'Picture Or Video'),
+			h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: c.on, onchange: function (e) { c.on = e.target.checked; design.hidden = !c.on; changed(); } }), 'Design A Picture'), design,
+			h('div', { class: 'row' }, h('label', { class: 'btn small' }, 'Add My Photo Or Video', h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp,video/mp4,video/quicktime', multiple: '', style: 'position:absolute;opacity:0;width:1px;height:1px', onchange: function (e) {
+				var files = Array.from(e.target.files), i = e.target; note('Uploading.', '');
+				files.reduce(function (q, f) { return q.then(function () { return upload(f).then(function (m) {
+					if (m.type === 'video') { c.on = false; E.media = [m]; } else E.media.push(m);
+				}); }); }, Promise.resolve()).then(function () { touch(); draw(); note('Added.', 'good'); }).catch(function (x) { i.value = ''; thumbs(); preview(); note(x.message); });
+			} })), h('span', { class: 'muted' }, 'Up to 10 pictures, or 1 video.')), strip);
+
+		/* When */
+		var min = new Date(Date.now() + 5 * 6e4), start = E.at * 1000 > Date.now() ? new Date(E.at * 1000) : (function () { var t = new Date(); t.setHours(18, 0, 0, 0); if (t < min) t.setDate(t.getDate() + 1); return t; })();
+		var time = h('input', { type: 'datetime-local', value: local(start), min: local(min), onchange: function () { if (time.value) E.at = new Date(time.value) / 1000; } });
+		function places() { return E.targets.map(function (t) { return t === 'facebook' ? 'Facebook (' + S.account.page_name + ')' : 'Instagram (@' + S.account.ig_name + ')'; }).join(' and '); }
+		function send(path, body) { return api('POST', 'epso/v1/posts/' + E.id + '/' + path, body || {}).then(function (p) { keep(p); open(p); watch(); return p; }, function (x) { return refresh().then(function () { throw x; }, function () { throw x; }); }); }
+		function said(p) {
+			if (p.state === 'published') note('Published.', 'good');
+			else if (p.state === 'publishing') note('On its way. Instagram is getting the file ready; this page will show when it is live.', 'good');
+			else note('This post was not published everywhere. The reason is shown below.');
+		}
+		var needs = function () { if (S.account) return true; note('Connect Facebook and Instagram first. Your post can be saved as a draft.'); };
+		var unsure = Object.keys(E.results).some(function (t) { return E.results[t].unsure; });
+		var actions = h('section', { class: 'panel stack' }, h('h2', {}, locked ? STATE[E.state] : 'Publish'),
+			E.state !== 'draft' ? h('div', { class: 'row' }, pill(E.state), E.at ? h('span', { class: 'muted' }, when(E.at)) : null) : null, results(E),
+			(E.warnings || []).map(function (w) { return h('div', { class: 'note' }, w); }),
+			locked ? null : [h('div', { class: 'row' }, ['facebook', 'instagram'].map(function (t) {
+				return h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: E.targets.indexOf(t) > -1, onchange: function (e) { E.targets = E.targets.filter(function (x) { return x !== t; }); if (e.target.checked) E.targets.push(t); touch(); } }), t === 'facebook' ? 'Facebook' : 'Instagram');
+			})),
+			E.state === 'failed' ? null : field('Date And Time', time),
+			h('div', { class: 'row' },
+				E.state === 'failed' ? null : btn(E.state === 'scheduled' ? 'Save And Keep Scheduled' : 'Schedule', function (e) {
+					if (!needs()) return; var at = Math.floor(new Date(time.value) / 1000); if (!at) return note('Choose a date and time.');
+					busy(e.target, 'Scheduling', function () { return save().then(function () { return send('schedule', { at: at }); }).then(function (p) { note('Scheduled for ' + when(p.at) + '.', 'good'); }); });
+				}, 'main'),
+				E.state === 'failed' ? null : btn('Publish Now', function (e) {
+					if (!needs()) return; if (!E.targets.length) return note('Choose Facebook, Instagram or both.');
+					ask('Publish Now?', 'This post goes live for everyone on ' + places() + '.', 'Publish Now').then(function (y) { if (y) busy(e.target, 'Publishing', function () { return save().then(function () { return send('publish'); }).then(said); }); });
+				}),
+				btn(E.state === 'scheduled' ? 'Move Back To Drafts' : 'Save', function (e) {
+					busy(e.target, 'Saving', function () { return save().then(function () { return E.state === 'scheduled' ? send('unschedule') : 0; }).then(function () { note('Saved.', 'good'); }); });
+				}))],
+			['failed', 'partly'].indexOf(E.state) > -1 ? btn('Try Again', function (e) {
+				ask('Try Again?', (unsure ? 'First look at your page: the post may already be there, and then this would post it twice. ' : '') + 'Only the places that did not work are sent again.', 'Try Again').then(function (y) {
+					if (y) busy(e.target, 'Publishing', function () { return (E.state === 'failed' ? save() : Promise.resolve()).then(function () { return send('retry'); }).then(said); });
+				});
+			}, 'main') : null,
+			E.id ? h('div', { class: 'row' }, btn('Duplicate', function (e) { duplicate(E, e.target); }, 'small'), E.state !== 'publishing' ? btn('Delete', function (e) { remove(E, e.target); }, 'small bad') : null) : null);
+
+		/* Other apps */
+		function full() { return E.caption + (E.link ? '\n\n' + E.link : ''); }
+		var share = h('details', { class: 'panel' }, h('summary', {}, 'Share On WhatsApp, TikTok, YouTube Or LinkedIn'), h('div', { class: 'stack' },
+			h('p', { class: 'muted' }, 'These are posted by hand: copy the caption, save the picture, then open the app.'),
+			h('div', { class: 'row' }, btn('Copy Caption', function () { copy(full()); }, 'small'), btn('Save Picture', function (e) {
+				busy(e.target, 'Saving', function () {
+					var get = c.on && c.headline && !locked ? EPSOCard.file(c, B.site) : E.media[0] ? fetch(E.media[0].url).then(function (r) { return r.blob(); }) : Promise.reject(new Error('This post has no picture yet.'));
+					return get.then(function (f) { var u = URL.createObjectURL(f), a = h('a', { href: u, download: f.name || E.media[0].url.split('/').pop() }); document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 6e4); });
+				});
+			}, 'small')),
+			h('div', { class: 'row' }, btn('WhatsApp', function () { window.open('https://wa.me/?text=' + encodeURIComponent(full()), '_blank', 'noopener'); }, 'small'),
+				[['TikTok', 'https://www.tiktok.com/upload'], ['YouTube', 'https://studio.youtube.com/'], ['LinkedIn', 'https://www.linkedin.com/feed/']].map(function (x) { return h('a', { class: 'btn small', href: x[1], target: '_blank', rel: 'noopener' }, x[0]); }))));
+
+		var capIn = h('textarea', { rows: 11, value: E.caption, oninput: function (e) { E.caption = e.target.value; touch(); preview(); } });
+		main.append(h('div', { class: 'head' }, h('h1', {}, locked ? E.title : E.id ? 'Edit Post' : 'Create A Post'), btn('Ready Ideas', function () { go('ideas'); })),
+			h('div', { class: 'edit' },
+				locked ? h('div', { class: 'stack' }, actions, share) : h('div', { class: 'stack' }, aiBox,
+					h('section', { class: 'panel stack' }, h('h2', {}, 'Words'), text('Name In The Calendar', 'title', E, touch, { placeholder: 'Only you see this' }), field('Caption', capIn), count,
+						field('Link (Optional)', h('input', { type: 'url', value: E.link, placeholder: 'https://easypeasyeng.net/', oninput: function (e) { E.link = e.target.value; touch(); preview(); } })), h('span', { class: 'muted' }, 'The link is added on Facebook only. Links in Instagram captions cannot be pressed.')),
+					pic, actions, share),
+				h('div', { class: 'sticky' }, h('div', { class: 'post' }, h('div', { class: 'who' }, S.account ? S.account.page_name : 'Easy Peasy English'), stage, cap),
+					E.media.length + (c.on && c.headline && !c.media ? 1 : 0) > 1 ? h('p', { class: 'muted', style: 'margin-top:8px' }, 'This post has more than one picture. The first one is shown.') : null)));
+		points(); thumbs(); preview();
+	}
+
+	/* ---- Accounts ---- */
+	function accounts(main) {
+		var v = { app_id: S.app_id, config_id: S.config_id }, key = {};
+		function inp(label, k, o, type, ph) { return field(label, h('input', { type: type || 'text', value: o[k] || '', placeholder: ph || '', autocomplete: 'off', oninput: function (e) { o[k] = e.target.value; } })); }
+		function store(body, msg) { return api('POST', 'epso/v1/settings', body).then(function (s) { S = s; draw(); note(msg, 'good'); }); }
+		function connect(e) { busy(e.target, 'Opening Facebook', function () { return api('POST', 'epso/v1/connect').then(function (r) { location.href = r.url; return new Promise(function () {}); }); }); }
+		var a = S.account, set = S.app_id && S.has_secret, waiting = posts.some(function (p) { return p.state === 'scheduled'; });
+		main.append(h('div', { class: 'head' }, h('h1', {}, 'Accounts')));
+
+		var fb = h('section', { class: 'panel stack' }, h('h2', {}, 'Facebook And Instagram'));
+		if (a) fb.append(h('div', { class: 'stack' }, h('p', {}, h('strong', {}, 'Facebook Page: '), a.page_name), h('p', {}, h('strong', {}, 'Instagram: '), a.ig_name ? '@' + a.ig_name : 'Not linked to this Page yet. In Instagram, change to a professional account and link it to your Page, then press Connect Again.'),
+			S.reconnect ? h('div', { class: 'note bad' }, 'Facebook has ended the connection. Press Connect Again.') : null,
+			h('div', { class: 'row' }, btn('Connect Again', connect, S.reconnect ? 'main' : ''), btn('Disconnect', function (e) { ask('Disconnect?', 'Scheduled posts will not go out until you connect again.', 'Disconnect').then(function (y) { if (y) busy(e.target, 'Disconnecting', function () { return api('POST', 'epso/v1/disconnect').then(function (s) { S = s; draw(); }); }); }); }, 'bad'))));
+		else if (S.choices.length) fb.append(h('p', {}, 'Which Page is for the school?'), h('div', { class: 'row' }, S.choices.map(function (p) {
+			return btn(p.page_name + (p.ig_name ? ' (@' + p.ig_name + ')' : ''), function (e) { busy(e.target, 'Saving', function () { return api('POST', 'epso/v1/page', { page_id: p.page_id }).then(function (s) { S = s; draw(); note('Connected.', 'good'); }); }); });
+		})));
+		else fb.append(h('div', { class: 'stack' }, h('p', {}, set ? 'Setup is saved. Press the button, sign in to Facebook and tick your Page and Instagram account.' : 'Ye setup sirf ek dafa hota hai. Neeche ke steps karein, phir ek button se connect ho jayega.'), set ? h('div', { class: 'row' }, btn('Connect Facebook And Instagram', connect, 'main')) : null));
+
+		var steps = h('details', { class: 'panel' }, h('summary', {}, 'One-Time Facebook Setup'), h('div', { class: 'stack' }, h('ol', { class: 'steps' },
+			h('li', {}, 'Instagram app mein account ko Professional (Business ya Creator) karein aur usay apne Facebook Page se link karein.'),
+			h('li', {}, h('a', { href: 'https://developers.facebook.com/apps/', target: '_blank', rel: 'noopener' }, 'developers.facebook.com/apps'), ' kholein, usi Facebook account se jo Page chalata hai, aur Create App dabayein.'),
+			h('li', {}, 'Use cases mein "Manage everything on your Page" aur "Manage messaging & content on Instagram" chunein. Instagram ke liye "API setup with Facebook login" wala raasta lein.'),
+			h('li', {}, 'Permissions mein ye add karein: ', h('code', {}, 'pages_show_list, pages_read_engagement, pages_manage_posts, business_management, instagram_basic, instagram_content_publish')),
+			h('li', {}, 'Facebook Login ki settings mein "Valid OAuth Redirect URIs" mein ye address paste karein: ', h('code', {}, S.redirect), ' ', btn('Copy', function () { copy(S.redirect); }, 'small')),
+			h('li', {}, 'App settings > Basic se App ID aur App Secret copy karke neeche paste karein. App Secret kisi ko na bhejein, chat mein bhi nahi.'),
+			h('li', {}, 'Agar app "Facebook Login for Business" use karti hai to wahan ek Configuration banayein (User access token, upar wali permissions) aur us ka Configuration ID bhi paste karein.'),
+			h('li', {}, 'Pehle test post ke baad app ko Live (Publish) karein; Facebook is ke liye website ki Privacy Policy ka link mangta hai. Jab tak app Development mode mein hai, posts sirf aap ko nazar aati hain.')),
+			h('div', { class: 'two' }, inp('App ID', 'app_id', v), inp('App Secret', 'app_secret', v, 'password', S.has_secret ? 'Saved. Type only to change it' : '')),
+			inp('Configuration ID (Only For Facebook Login For Business)', 'config_id', v),
+			h('div', { class: 'row' }, btn('Save Setup', function (e) { var b = { app_id: v.app_id, config_id: v.config_id }; if (v.app_secret) b.app_secret = v.app_secret; busy(e.target, 'Saving', function () { return store(b, 'Saved. Now press Connect Facebook And Instagram.'); }); }, 'main'))));
+		steps.open = !set;
+
+		var ai = h('section', { class: 'panel stack' }, h('h2', {}, 'Claude'), h('p', {}, S.has_ai ? 'The key is saved. "Write With Claude" is ready on the Create page.' : 'Ye optional hai. Claude aap ke topic par posts likhta hai. Is ke liye Claude Console ki API key chahiye, jis ka bill alag se use ke hisaab se aata hai.'),
+			h('p', {}, h('a', { href: 'https://platform.claude.com/settings/keys', target: '_blank', rel: 'noopener' }, 'Get An API Key')),
+			inp('Claude API Key', 'ai_key', key, 'password', S.has_ai ? 'Saved. Type only to change it' : ''),
+			h('div', { class: 'row' }, btn('Save Key', function (e) { if (!key.ai_key) return note('Paste the key first.'); busy(e.target, 'Saving', function () { return store(key, 'Saved.'); }); }, 'main'), S.has_ai ? btn('Remove Key', function (e) { busy(e.target, 'Removing', function () { return store({ ai_key: '' }, 'Removed.'); }); }, 'bad') : null));
+
+		var late = !S.last_tick || Date.now() / 1000 - S.last_tick > 1800;
+		var clock = h('section', { class: 'panel stack' }, h('h2', {}, 'Automatic Publishing'), h('p', {}, 'Last check: ' + (S.last_tick ? when(S.last_tick) : 'not yet') + '. The website looks for due posts about every 5 minutes, when someone visits it.'),
+			late && waiting ? h('div', { class: 'note' }, 'The last check was a while ago, so posts may go out late.') : null,
+			h('p', { class: 'muted' }, 'Waqt ki pakki pabandi ke liye Hostinger > Advanced > Cron Jobs mein har 5 minute par ye command lagayein:'), h('code', {}, 'wget -q -O /dev/null "' + S.redirect.replace('social-studio/', '') + 'wp-cron.php?doing_wp_cron"'));
+		main.append(h('div', { class: 'stack' }, fb, steps, ai, clock));
+	}
+
+	/* ---- Start ---- */
+	function refresh() { return Promise.all([api('GET', 'epso/v1/posts'), api('GET', 'epso/v1/state')]).then(function (r) { posts = r[0]; S = r[1]; }); }
+	function watch() {
+		clearTimeout(timer);
+		if (!posts.some(function (p) { return p.state === 'publishing'; })) return;
+		timer = setTimeout(function () {
+			refresh().then(function () {
+				if (view === 'create') { var p = E && E.state === 'publishing' && posts.find(function (x) { return x.id === E.id; }); if (p && !dirty) open(p); } else if (view !== 'accounts') draw();
+				watch();
+			}, watch);
+		}, 15000);
+	}
+	window.addEventListener('beforeunload', function (e) { if (dirty) e.preventDefault(); });
+	var first = location.hash.slice(1).split('_')[0]; if (TABS[first]) view = first;
+	draw();
+	if (B.note) note(B.note[1], B.note[0]);
+	refresh().then(function () { if (view !== 'create' && view !== 'accounts') { var n = document.getElementById('notes').firstChild; draw(); if (n) document.getElementById('notes').append(n); } watch(); }, function (e) { note(e.message); });
+})();

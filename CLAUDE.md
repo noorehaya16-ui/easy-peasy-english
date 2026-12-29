@@ -13,6 +13,7 @@ Read this file, `FACTS.md`, `TASKS.md` and (for any lesson, quiz or game work) `
 | `plugins/easy-peasy-games/` | Public games plugin (free level, paid levels locked), CEFR categories, scorecard |
 | `plugins/easy-peasy-wordpower/` | WordPower: word learning game (page /wordpower/, shortcode `[easy_peasy_wordpower]`) |
 | `plugins/easy-peasy-mascot/` | Peasy, the talking 3D homepage guide (shortcode `[easy_peasy_mascot]`) |
+| `plugins/easy-peasy-social/` | Social Studio (page /social-studio/, admins only): makes posts and pictures, calendar, publishes to Facebook and Instagram |
 | `mascot-preview/` | Stand-alone preview page of Peasy (published as a claude.ai artifact) |
 | `audio-tests/` | Short ElevenLabs test lines for pronunciation checks |
 | `tools/figma-nav-plugin/` | Old Figma helper plugin |

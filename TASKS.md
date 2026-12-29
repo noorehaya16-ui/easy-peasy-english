@@ -1,5 +1,12 @@
 # Kaam Ki List
 
+### 29 Dec (Night): Easy Peasy Social 0.1.0 (New)
+- Social Studio at /social-studio/ (admins only): Calendar, Create (picture maker), Posts, 28 Ready Ideas, Accounts. Publishes to the Facebook Page and Instagram, now or at a set time. WhatsApp, TikTok, YouTube and LinkedIn are shared by hand.
+- Tested on a local WordPress with all plugins in this repo and a pretend Meta (72 server checks, browser run). **Not tested with the real Facebook yet**: Meta's documentation could not be opened from the cloud session.
+- [ ] Owner: upload the zip, do the One-Time Facebook Setup (Accounts page), send one test post
+- [ ] Owner (optional): Claude API key for "Write With Claude"; Hostinger cron job for exact times
+- [ ] Claude, after the upload: check /social-studio/ and the other pages on the live site
+
 
 ### 22 Dec (Night): LMS 1.12.0
 - Assigned Work page, no-repeat protection, Mark Taught, Guides in the portal (`docs/portal-manual/build.py` then `node pdf.js` builds the PDFs and `assets/guide`). **Whenever a portal feature changes: update build.py, retake the picture, run both, raise the plugin version.** Owner removes guide parts herself (Admin → Guides).
