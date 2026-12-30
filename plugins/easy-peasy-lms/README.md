@@ -1,5 +1,9 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.25.0
+- **Google, whole website** (`includes/site-seo.php`, text written in Yoast always wins): Urdu blogs say that they are in Urdu; pages without a sharing picture get the school's picture; the certificate pages, Take A Tour and the blog categories get a description; student certificate addresses are no longer listed in the sitemap (the links still work).
+- Pre A1 course page: shorter Google title.
+
 ## 1.24.0
 - **American And British English** in every lesson: a card with the words of that lesson that differ (another word, spelling or sound), each with an American and a British recording, how to say it and an example. "Which Accent Is It?" plays one and the student chooses. The word list is tools/listen-audio/accent-words.txt.
 

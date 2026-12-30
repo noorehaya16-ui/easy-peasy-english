@@ -1,6 +1,6 @@
 # Game Categories: Google Titles Aur Descriptions
 
-30 December 2026. **Owner ki manzoori ka intezar. Website par abhi kuch nahi badla.** Category ka naam aur games wahi rahenge.
+30 December 2026. **Games plugin 1.7.0 mein shamil. Upload ke baad live honge.** Category ka naam aur games wahi rahenge.
 
 Abhi Google mein in pages ke naam "Grammar Archives" jaise hain, aur 6 pages ka bilkul aik hi naam hai.
 

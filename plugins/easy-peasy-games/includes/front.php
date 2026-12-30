@@ -178,7 +178,7 @@ add_shortcode( 'epg_games', function ( $atts ) {
 		if ( $tops ) {
 			$cur    = $fcat ? get_term_by( 'slug', $fcat, 'epg_cat' ) : null;
 			$top    = $cur ? ( $cur->parent ? (int) $cur->parent : (int) $cur->term_id ) : 0;
-			$link   = function ( $slug ) { return esc_url( remove_query_arg( 'epg_p', $slug ? add_query_arg( 'epg_cat', $slug ) : ( $for ? add_query_arg( 'epg_for', $for, remove_query_arg( 'epg_cat' ) ) : remove_query_arg( 'epg_cat' ) ) ) ); };
+			$link   = function ( $slug ) use ( $for ) { return esc_url( remove_query_arg( 'epg_p', $slug ? add_query_arg( 'epg_cat', $slug ) : ( $for ? add_query_arg( 'epg_for', $for, remove_query_arg( 'epg_cat' ) ) : remove_query_arg( 'epg_cat' ) ) ) ); };
 			$h .= '<nav class="ezg-chips" aria-label="Game groups"><a class="ezg-chip' . ( $fcat ? '' : ' is-on' ) . '" href="' . $link( '' ) . '">All Levels</a>';
 			foreach ( $tops as $t ) {
 				if ( ! $t->count && empty( $kids[ $t->term_id ] ) ) continue;
@@ -208,5 +208,7 @@ add_shortcode( 'epg_games', function ( $atts ) {
 		}
 		$h .= '</nav>';
 	}
+	/* The whole list (not a search or one category): links to every category page. */
+	if ( 'no' !== $atts['filters'] && ! $atts['category'] && ! $fcat && ! $fs && ! $ftype ) $h .= epg_browse_html( $kids );
 	return $h . '</div>';
 } );

@@ -1,4 +1,13 @@
 
+## 1.7.0
+- **Google:** every category page has its own title, description, heading and sharing picture (before: "Grammar Archives" on 6 pages). A new category gets them by itself. Text written in Yoast always wins (`includes/seo.php`, `includes/seo-categories.php`).
+- Long game titles are no longer cut by the school name. A new game without a Google description uses its own "This game helps..." sentence.
+- **More Games Like This** under every game, and **Find Games By Level** under the list of all games.
+- Category pages show up to 60 games (before: 15, without a second page).
+- Kids Games and Adults Games: "All Levels" now stays inside kids or adults.
+- Phone: the page numbers under the games list no longer make the page wider than the screen.
+- Google learns that a game is a learning exercise, with its level (schema).
+
 ## 1.6.3
 - Speaking games (Spin The Wheel, Open The Box, Speaking Cards) help with the problems people have when they speak:
   Help Me Start (sentence starters, tap to use), Useful Words (tap to hear), Urdu Meaning of the question, Answer Plan (answer, reason, example),

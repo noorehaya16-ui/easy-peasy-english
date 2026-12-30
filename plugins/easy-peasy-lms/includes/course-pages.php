@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  */
 function epe_course_page_list() {
 	return array(
-		'pre-a1' => array( 'Pre A1 Course', 'pre-a1-course', 'Pre A1 English And Phonics Course For Ages 3 To 5', 'See the full 12-week Pre A1 course content for ages 3 to 5: phonics, first words and speaking, week by week, in live online classes.', '3-5' ),
+		'pre-a1' => array( 'Pre A1 Course', 'pre-a1-course', 'Pre A1 English And Phonics For Ages 3 To 5', 'See the full 12-week Pre A1 course content for ages 3 to 5: phonics, first words and speaking, week by week, in live online classes.', '3-5' ),
 		'a1'     => array( 'A1 Course', 'a1-course', 'A1 English Course For Ages 6 To 9', 'See the full 2-month A1 course content for ages 6 to 9: speaking, reading, writing and grammar, week by week, in live online classes.', '6-9' ),
 		'a2'     => array( 'A2 Course', 'a2-course', 'A2 English Fluency Course For Ages 10 To 13', 'See the full 8-week A2 course content for ages 10 to 13: fluency, tenses, creative writing and speeches, week by week, in live online classes.', '10-13' ),
 		'ielts'  => array( 'IELTS Preparation Course', 'ielts-preparation-course', 'One-On-One IELTS Preparation Course Online', 'A 6-week one-on-one online IELTS preparation course for the Academic and General Training tests, with a weekly plan and a band score calculator.', '', 'ielts/share.jpg', array( 'ielts/figtree.woff2' ) ),

@@ -674,3 +674,14 @@ body .ezg-wrap.ezg-wrap .ezg-filters input[type="search"]:not([type="button"]):n
 .ezg-say-more { margin-top: 10px; background: #f5edff; color: #4c1d95; border-radius: 12px; padding: 10px 12px; font-size: 16px; }
 .ezg-speak-count { text-align: center; font-weight: 800; color: var(--ezg-c1); margin: 10px 0 0; }
 .ezg-wrap.ezg-wrap .ezg-btn[hidden], .ezg-wrap .ezg-help-out[hidden], .ezg-wrap .ezg-talk-timer[hidden], .ezg-wrap .ezg-speak-count[hidden] { display: none !important; }
+
+/* 1.7.0: more games under a game, links to the category pages */
+.ezg-more { margin-top: 40px; }
+.ezg-browse { margin-top: 36px; }
+.ezg-wrap .ezg-more-title { margin: 0 0 16px; font-size: 24px; line-height: 1.3; color: var(--ezg-ink); }
+.ezg-wrap.ezg-more .ezg-chips { margin: 16px 0 0; }
+.ezg-wrap .ezg-browse .ezg-chips { margin: 0 0 12px; }
+.ezg-wrap.ezg-wrap .ezg-browse .ezg-chip:first-child { background: var(--ezg-c1); border-color: var(--ezg-c1); color: #fff; }
+.ezg-wrap .ezg-more-title { font-weight: 800; }
+/* 1.7.0: page numbers go to a second line on a phone (they made the page wider than the screen) */
+.ezg-wrap .ezg-pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
