@@ -45,7 +45,8 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 30 Dec: Spoken, Kids Level 1 aur 2, Basic pages ka sahi text: docs/seo/PAGE-TEXT.md (owner Elementor mein lagayengi)
 - [x] 30 Dec owner ki haan: 116 games ki Google description aur 13 idiom games ke Google titles LIVE (tools/games-seo.py, content/seo/games-meta.json; backup audits/backups/games-meta-20261230-*.json). Games ka naam, sawal aur text wahi. Rozana ki games task (STEP 4B) ab nayi games ki description aur grammar check khud karti hai
 - [ ] Owner: LiteSpeed Purge All, taake games ki nayi descriptions Google ko nazar aayen (cache 7 din tak purani copy dikhata hai)
-- [ ] SEO agla: game categories ki Google descriptions (30), phir certificate, tour aur blog category pages
+- [ ] 30 Dec: 30 game category pages ke Google titles aur descriptions likh diye (docs/seo/GAME-CATEGORIES-DESCRIPTIONS.md, content/seo/game-categories-meta.json). OWNER KI HAAN KA INTEZAR. REST se nahi lag sakte: Games plugin 1.6.1 mein lagane hain (nayi category ke liye khud ban jayen, Yoast mein haath se likha hua hamesha pehle)
+- [ ] SEO agla: certificate, tour aur blog category pages
 - [ ] Owner: IELTS ka 6-week plan dekh kar haan karein; v1.23.0 upload, phir LiteSpeed Purge All; phir Claude live check
 - [ ] IELTS page live hone ke baad (owner ki haan se): main menu > Courses mein link, docs/BLOG-LINKS.md mein IELTS ka link
 - [ ] Google Ads mein `whatsapp_click` ko conversion banana (account banne ke baad)
