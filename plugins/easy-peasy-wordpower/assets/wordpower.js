@@ -297,10 +297,10 @@
 	/* ---------- adults ---------- */
 	function setTile(x, title, sub) {
 		var done = x.known, n = x.count, guest = S.st.tier === 'guest';
-		if (!n) return '<div class="epw-tile is-soon"><strong>' + title + '</strong><span>' + sub + '</span><em>Coming Soon</em></div>';
-		if (!x.open) return '<button type="button" class="epw-tile is-locked" data-locked="' + (guest ? 'guest' : 'paid') + '"><span class="epw-blur"><strong>' + title + '</strong><span>' + sub + '</span></span><span class="epw-lock">' + ICON.lock + (guest ? 'Sign Up Free' : 'Course Students') + '</span></button>';
+		if (!n) return '<div class="epw-tile is-soon">' + (x.img ? '<img class="epw-cover" src="' + esc(x.img) + '" alt="" loading="lazy">' : '') + '<strong>' + title + '</strong><span>' + sub + '</span><em>Coming Soon</em></div>';
+		if (!x.open) return '<button type="button" class="epw-tile is-locked" data-locked="' + (guest ? 'guest' : 'paid') + '">' + (x.img ? '<img class="epw-cover" src="' + esc(x.img) + '" alt="" loading="lazy">' : '') + '<span class="epw-blur"><strong>' + title + '</strong><span>' + sub + '</span></span><span class="epw-lock">' + ICON.lock + (guest ? 'Sign Up Free' : 'Course Students') + '</span></button>';
 		var pc = Math.round(done * 100 / n);
-		return '<button type="button" class="epw-tile' + (pc >= 100 ? ' is-done' : '') + '" data-go="set:' + esc(x.key) + '"><strong>' + title + '</strong><span>' + sub + '</span>' +
+		return '<button type="button" class="epw-tile' + (pc >= 100 ? ' is-done' : '') + '" data-go="set:' + esc(x.key) + '">' + (x.img ? '<img class="epw-cover" src="' + esc(x.img) + '" alt="" loading="lazy">' : '') + '<strong>' + title + '</strong><span>' + sub + '</span>' +
 			'<div class="epw-bar"><i style="width:' + pc + '%"></i></div><small>' + done + ' / ' + n + ' known' + (x.best != null ? ' &middot; test ' + x.best + '%' : '') + '</small></button>';
 	}
 	root.addEventListener('click', function (e) {
@@ -321,9 +321,12 @@
 			html += '</div>';
 			if (st.tier === 'free') html += premiumBox();
 		} else if (tab === 'packs') {
-			html += '<p class="epw-tip">Words for real life, by topic. ' + ur('موضوع کے حساب سے الفاظ') + '</p><div class="epw-grid">';
-			st.packs.forEach(function (p) { html += setTile(p, esc(p.name), ur(p.ur)); });
-			html += '</div>';
+			html += '<p class="epw-tip">Choose your situation and learn the words you need for it. ' + ur('اپنی صورتِ حال چنیں اور اس کے الفاظ سیکھیں') + '</p>';
+			(st.groups || [{ name: 'Topic Packs', ur: '', packs: st.packs.map(function (p) { return p.slug; }) }]).forEach(function (g) {
+				html += '<h3 class="epw-h">' + esc(g.name) + '</h3><div class="epw-grid is-packs">';
+				g.packs.forEach(function (k) { var p = st.packs.filter(function (x) { return x.slug === k; })[0]; if (p) html += setTile(p, esc(p.name), ur(p.ur) + (p.say ? '<small class="epw-say">' + esc(p.say) + '</small>' : '')); });
+				html += '</div>';
+			});
 			if (st.tier === 'free') html += premiumBox();
 		} else return report();
 		show(html);
@@ -353,6 +356,7 @@
 	function setHome(key, words, info) {
 		var c = counts(words);
 		var html = topbar(info ? info.title : 'Words', key.indexOf('pack-') === 0 ? 'packs' : 'adults') +
+			(info && info.x && info.x.say ? '<div class="epw-situ">' + (info.x.img ? '<img src="' + esc(info.x.img) + '" alt="">' : '') + '<div><strong>Your Situation</strong><p>' + esc(info.x.say) + '</p>' + ur(info.x.say_ur) + '</div></div>' : '') +
 			'<p class="epw-tip"><button type="button" class="epw-link" data-how>How Words Become Mastered</button></p>' +
 			'<div class="epw-stats3"><div><b>' + c.fresh + '</b>New</div><div class="is-l"><b>' + c.learning + '</b>Learning</div><div class="is-k"><b>' + c.known + '</b>Known</div><div class="is-m"><b>' + c.mastered + '</b>Mastered</div></div>' +
 			'<div class="epw-actions">' +

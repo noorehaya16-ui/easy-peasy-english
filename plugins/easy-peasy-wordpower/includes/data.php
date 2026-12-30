@@ -27,13 +27,13 @@ function epw_packs() {
 		'daily'     => array( 'Daily Life', 'روزمرہ زندگی', true ),
 		'home'      => array( 'Home and Family', 'گھر اور خاندان', false ),
 		'food'      => array( 'Food and Cooking', 'کھانا اور پکانا', false ),
-		'shopping'  => array( 'Shopping and Money', 'خریداری اور پیسہ', false ),
-		'office'    => array( 'Office and Work', 'دفتر اور کام', false ),
+		'shopping'  => array( 'Shopping And Money', 'خریداری اور پیسہ', false ),
+		'office'    => array( 'Office And Work', 'دفتر اور کام', false ),
 		'interview' => array( 'Job Interview', 'نوکری کا انٹرویو', false ),
-		'business'  => array( 'Business and Meetings', 'کاروبار اور میٹنگز', false ),
-		'phone'     => array( 'Emails and Phone Calls', 'ای میل اور فون', false ),
-		'travel'    => array( 'Travel and Airport', 'سفر اور ایئرپورٹ', false ),
-		'health'    => array( 'Doctor and Health', 'ڈاکٹر اور صحت', false ),
+		'business'  => array( 'Business And Meetings', 'کاروبار اور میٹنگز', false ),
+		'phone'     => array( 'Emails And Phone Calls', 'ای میل اور فون', false ),
+		'travel'    => array( 'Travel And Airport', 'سفر اور ایئرپورٹ', false ),
+		'health'    => array( 'Doctor And Health', 'ڈاکٹر اور صحت', false ),
 		'bank'      => array( 'Bank', 'بینک', false ),
 		'weather'   => array( 'Weather', 'موسم', false ),
 		'feelings'  => array( 'Feelings', 'جذبات', false ),
@@ -41,6 +41,34 @@ function epw_packs() {
 		'phrasal'   => array( 'Phrasal Verbs', 'فریزل وربز', false ),
 		'mistakes'  => array( 'Common Mistakes', 'عام غلطیاں', false ),
 		'ielts'     => array( 'IELTS Words', 'آئلٹس کے الفاظ', false ),
+	) );
+}
+
+/** Topic packs grouped by when they are needed, and the situation each pack gets the learner ready for. */
+function epw_pack_groups() {
+	return apply_filters( 'epw_pack_groups', array(
+		array( 'At Home And With People', 'گھر اور لوگوں کے ساتھ', array(
+			'greetings' => array( 'You meet someone and want to be polite.', 'آپ کسی سے ملتے ہیں اور اچھے انداز میں بات کرنا چاہتے ہیں۔' ),
+			'daily'     => array( 'You talk about your day, from morning to night.', 'آپ صبح سے رات تک کے کاموں کی بات کرتے ہیں۔' ),
+			'home'      => array( 'You talk about your house and your family.', 'آپ اپنے گھر اور خاندان کے بارے میں بتاتے ہیں۔' ),
+			'food'      => array( 'You cook, eat or share a recipe.', 'آپ کھانا پکاتے، کھاتے یا ترکیب بتاتے ہیں۔' ),
+			'weather'   => array( 'You talk about the weather today.', 'آپ آج کے موسم کی بات کرتے ہیں۔' ),
+			'feelings'  => array( 'You tell someone how you feel.', 'آپ کسی کو بتاتے ہیں کہ آپ کیسا محسوس کر رہے ہیں۔' ) ) ),
+		array( 'When You Go Out', 'جب آپ باہر جائیں', array(
+			'shopping'  => array( 'You are in a shop and ask about prices.', 'آپ دکان میں ہیں اور قیمت پوچھتے ہیں۔' ),
+			'bank'      => array( 'You are at the bank counter.', 'آپ بینک کے کاؤنٹر پر ہیں۔' ),
+			'health'    => array( 'You are ill and visit a doctor.', 'آپ بیمار ہیں اور ڈاکٹر کے پاس جاتے ہیں۔' ),
+			'travel'    => array( 'You are at the airport with your bags.', 'آپ اپنے سامان کے ساتھ ایئرپورٹ پر ہیں۔' ) ) ),
+		array( 'At Work', 'کام پر', array(
+			'interview' => array( 'You sit in a job interview.', 'آپ نوکری کے انٹرویو میں بیٹھے ہیں۔' ),
+			'office'    => array( 'You talk to your manager and your team.', 'آپ اپنے مینیجر اور ٹیم سے بات کرتے ہیں۔' ),
+			'business'  => array( 'You plan a deal in a meeting.', 'آپ میٹنگ میں کاروباری بات کرتے ہیں۔' ),
+			'phone'     => array( 'You answer a call or write an email.', 'آپ فون پر بات کرتے یا ای میل لکھتے ہیں۔' ) ) ),
+		array( 'For Better English', 'بہتر انگلش کے لیے', array(
+			'opinions'  => array( 'You say what you think and why.', 'آپ اپنی رائے اور اس کی وجہ بتاتے ہیں۔' ),
+			'phrasal'   => array( 'You want to sound natural when you speak.', 'آپ قدرتی انداز میں انگلش بولنا چاہتے ہیں۔' ),
+			'mistakes'  => array( 'You want to stop making common mistakes.', 'آپ عام غلطیوں سے بچنا چاہتے ہیں۔' ),
+			'ielts'     => array( 'You are getting ready for the IELTS test.', 'آپ آئلٹس کے ٹیسٹ کی تیاری کر رہے ہیں۔' ) ) ),
 	) );
 }
 

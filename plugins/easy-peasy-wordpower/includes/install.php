@@ -131,7 +131,9 @@ function epw_img_url( $r ) {
 	$v = isset( $r->img ) ? (string) $r->img : '';
 	if ( preg_match( '#^https?://#i', $v ) ) return $v;
 	$slug = preg_replace( '/[^a-z0-9]+/', '-', strtolower( $r->word ) );
-	$try  = '' !== $v ? array( $v ) : array_filter( array( ! empty( $r->station ) ? $r->track . '-' . $r->station . '-' . $slug . '.webp' : '', $r->track . '-' . $slug . '.webp' ) );
+	/* A word with two meanings (change: verb and noun) can have a picture for one of them only: adult-change-noun.webp */
+	$pos  = empty( $r->pos ) ? '' : $r->track . '-' . $slug . '-' . sanitize_key( $r->pos ) . '.webp';
+	$try  = '' !== $v ? array( $v ) : array_filter( array( ! empty( $r->station ) ? $r->track . '-' . $r->station . '-' . $slug . '.webp' : '', $pos, $r->track . '-' . $slug . '.webp' ) );
 	foreach ( $try as $f ) {
 		if ( file_exists( EPW_DIR . 'assets/pics/' . $f ) ) return EPW_URL . 'assets/pics/' . rawurlencode( $f ) . '?v=' . EPW_VERSION;
 	}
