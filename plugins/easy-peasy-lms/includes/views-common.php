@@ -311,7 +311,7 @@ function epe_file_embed( $url, $name ) {
 function epe_render_lesson( $l ) {
 	$h  = '<article class="epe-lessonx">' . epe_lesson_hero( $l );
 	$h .= epe_video_embed( $l->video_url );
-	$h .= $l->content ? '<div class="epe-content epe-lesson-body">' . epe_format_lesson_html( wp_kses( wpautop( $l->content ), epe_lesson_kses() ) ) . '</div>' : '';
+	$h .= $l->content ? '<div class="epe-content epe-lesson-body">' . epe_accent_add( epe_format_lesson_html( wp_kses( wpautop( $l->content ), epe_lesson_kses() ) ), (string) $l->content, (string) $l->level ) . '</div>' : '';
 	$h .= $l->file_path ? epe_file_embed( epe_file_url( 'lesson', $l->id ), $l->file_name ) : '';
 	if ( ! empty( $l->image_credit ) ) $h .= '<p class="epe-credit">Photo: ' . esc_html( $l->image_credit ) . '</p>';
 	return $h . '</article>';

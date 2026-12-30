@@ -1508,3 +1508,18 @@ body .epe-app .epe-dmy select:nth-child(3) { flex-grow: 1.25; }
 .epe-accent { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
 body .epe-app button.epe-btn.epe-btn-light.epe-accent-btn.is-on, body button.epe-btn.epe-btn-light.epe-accent-btn.is-on { background: #4b2e83 !important; color: #fff !important; }
 .epe-accent-btn:focus-visible { outline: 3px solid #f59ab8; outline-offset: 2px; }
+
+/* 1.24.0: American And British English */
+.epe-ab-item { margin: 14px 0; }
+.epe-ab-rule { font-size: 15px; margin-bottom: 6px; }
+.epe-ab-rule strong { display: inline-block; background: #f3ecfa; color: #4b2e83; border-radius: 999px; padding: 2px 12px; margin-right: 4px; font-size: 13px; }
+.epe-ab-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.epe-ab-side { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; background: #fff; border: 1px solid #f3c6d5; border-radius: 18px; padding: 12px; }
+.epe-ab-name { font-size: 13px; font-weight: 700; color: #6b5a86; }
+.epe-ab-word { font-size: 20px; font-weight: 800; color: #2d1b4e; overflow-wrap: anywhere; line-height: 1.25; }
+.epe-ab-say { font-size: 15px; font-weight: 700; color: #b0305c; }
+.epe-ab-ex { font-size: 15px; line-height: 1.45; flex: 1; margin-bottom: 6px; }
+.epe-ab .is-playing { box-shadow: 0 0 0 2px #4b2e83 !important; }
+.epe-ab-quiz { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #f3c6d5; }
+.epe-ab-pick:disabled { opacity: .55; cursor: default; }
+.epe-ab-res { flex-basis: 100%; font-weight: 700; min-height: 1.5em; }
