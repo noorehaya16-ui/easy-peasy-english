@@ -156,7 +156,7 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 22 Dec owner: student side recheck + highlight. Live theme CSS ke saath sab student pages (phone + laptop), hover/tap/check answers, har game khel kar check. Theek: Hello naam, table headings, Lessons done tile, Log out, active tab hover, phone par page chaurai, Lessons done sirf asal lessons gine. Eman ka 0/1: us ko 'My Body: Phonics And Song' release hua hai.
 
 ## Social Media (Instagram, TikTok, Facebook)
-- **31 Dec: Social Studio 0.6.1** (aasan rasta): admin bar mein button, chhota address `/studio/`, phone aur laptop ke liye app icon. Owner ko upload karni hai.
+- **31 Dec: Social Studio 0.6.1** (aasan rasta) LIVE: admin bar mein button, chhota address `/studio/`, phone aur laptop ke liye app icon.
 - **31 Dec: Social Studio 0.6.0 LIVE** aur check ho gaya: Research ne 10 YouTube channels parh liye, timer chal raha hai, Team khali hai. Baqi (owner): Facebook/Instagram aur YouTube connect karna, manager add karna. My Plan calendar mein abhi nahi dala.
 - **31 Dec: 3 carousels tayyar** (`tools/carousels/` 01, 02, 03), owner ne "yes" kaha (style aur scripts samjha gaya); publish nahi hue. Agla: scripts 1, 2, 3 ki 3D videos, awaz 11 January ke baad. Live check: Social Studio abhi upload nahi hua.
 - **31 Dec: Social Studio 0.6.0, Team** (owner: manager ko add karna hai): Accounts > Team. Do darje: `epso_make` (posts banaye, owner approve kare) aur `epso_manage` (approve aur publish bhi). WordPress admin nahi milta; Accounts, keys aur Team sirf owner ke paas. Code: `includes/team.php`. 0.4.0 aur 0.5.0 ki jagah yehi zip upload karni hai.
