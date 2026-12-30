@@ -120,3 +120,15 @@ Kids and Phonics are built from short specs plus what the live lesson already ha
 Adults and Business (Spoken, Business, B1) are built from compact text files:
 - `cd content/lesson-upgrade; python3 -I build_adult.py business/part08.txt <folder with the live lessons as id.json> business` (or `spoken/part01.txt ... spoken`). Many lessons per file, each starts with `@id`. The parts in `spoken/` and `business/` are the examples for the syntax. The builder stops if an old section is not used, a required section or game is missing, or a heading would be hidden from students (a heading must not contain "answer" or the word "key").
 - `bash tools/push-adult-lessons.sh <spoken|business> <log file>` from the repo root puts all built lessons live that are not in the log yet; old versions go to `audits/backups/`.
+
+### Language Check Before A Lesson Goes Live (30 Dec 2026, owner found a mistake in lesson 418)
+Read every sentence once on its own and ask: is it right, and does it make sense?
+- Time words fit the tense: "so we finished **the next day**", never a past verb with "tomorrow". "since Monday" needs "has had / hasn't been able to".
+- A pronoun goes inside a phrasal verb: "pick **it** up", never "pick up it". In a gap exercise use a noun: "pick up the wallet".
+- The logic of the example is right: "However" needs a contrast ("She studied hard. However, she failed.").
+- "It would be better if everyone **paid**", "**on** the bus", "**on** the lawn", "**in** cash", "**hand luggage**", "**cannot**" (one word).
+- A sentence shown as wrong must really be wrong, and the answer must be the natural correction.
+- Quiz lines have exactly one "= answer". A second "=" shows the answer inside the question.
+- A stress lesson: check every word in capitals in a dictionary (laHORE, converSAtion, COMpany, afterNOON).
+- A dialogue table holds only spoken words. No instructions; stage directions only as (laughs), (quietly), (whispers): the audio skips them.
+- After changing a dialogue its recording must be made again (the audio belongs to the exact text).
