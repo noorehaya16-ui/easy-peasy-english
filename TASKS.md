@@ -36,10 +36,10 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 
 ## SEO (29 Dec)
 - [x] Poori website ka SEO audit (205 pages), sirf dekha, website par kuch nahi badla: docs/seo/SEO-PLAN.md. Check tool: `python3 -I tools/seo-audit.py`
-- [ ] Owner: Site Kit mein Google permission poori karna (Search Console aur PageSpeed ka data "missing_required_scopes" deta hai)
+- [ ] Owner: Site Kit mein "Sign in with Google" karna (31 Dec: Site Kit ek purane admin user, id 3, ne joda tha jo ab website par nahi; is waqt koi admin Google se juda nahi)
 - [x] 29 Dec, owner ki haan: 8 pages ke naye Google titles aur descriptions (Home, Courses, Spoken, Basic, Business, One-on-One, Games, WordPower) Yoast Bulk Editor route `yoast/v1/bulk_editor/update_search` se. Page content aur Elementor data waisa hi (check kiya). Purani copy: audits/backups/seo-meta-29dec-before.json
 - [x] 8 naye titles live check kiye: sab nazar aa rahe hain
-- [ ] Supermetrics connector jur gaya (trial 12 Jan 2027 tak), lekin us mein Google Ads aur Search Console ka login baqi (owner)
+- [ ] Supermetrics (trial 12 Jan 2027 tak): Search Console 31 Dec ko jur gaya, lekin Google "permission denied" deta hai kyun ke owner ka account is property ka verified malik nahi. Site Kit login ke baad data dobara dekhna. Google Ads ka login baqi
 - [ ] Google Ads (29 Dec): owner ne chuna Kids course, Rs 500 rozana, Pakistan, WhatsApp. Poora ad draft: docs/ads/KIDS-GOOGLE-AD.md. Baqi: owner ka account aur billing, ad text par haan
 - [x] 29 Dec: LMS v1.20.0 (ab 1.23.0 mein shamil): course pages par Site Kit ka Analytics code, WhatsApp aur Enroll ke taps ki ginti (`whatsapp_click`, `enroll_click`, poori public website par), schema, poora text HTML mein. Naya course page `epe_course_page_list()` mein dalne se ye sab khud lagta hai (includes/course-seo.php, content/course-page/prerender.js)
 - [x] 30 Dec: LMS **v1.23.0** (sirf ye upload karna hai): naya IELTS page /ielts-preparation-course/ (data/course/ielts.php, preview docs/course-preview/ielts.html). Upload hote hi page khud ban kar publish hota hai
