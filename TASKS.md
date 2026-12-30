@@ -11,7 +11,7 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
   - [ ] easy-peasy-wordpower **v0.3.0** (0.1.1 aur 0.2.0 ki jagah seedha ye): "My Words" box, Mastered ki wazahat. Real photos wala v0.3.1 aa raha hai
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
-- [ ] **Planner plugin**: v1.7.0 live hai (private, lock check ho gaya). easy-peasy-planner **v1.8.0** upload karein (Plugins > Add New > Upload > Replace Current). Students ko codes dene se pehle ye zaroor upload karein (v1.7.x mein backup ka masla hai).
+- [ ] **Planner plugin**: v1.7.0 live hai (private, lock check ho gaya). easy-peasy-planner **v1.8.1** upload karein (Plugins > Add New > Upload > Replace Current). Students ko codes dene se pehle ye zaroor upload karein (v1.7.x mein backup ka masla hai).
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
 
@@ -114,4 +114,5 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
 - [x] v1.7.1: "free to try" / "مفت" hata kar "The first week is open" (no free trial rule); Urdu font 6.8 MB se 0.6 MB (715 lines ki shakal bilkul wahi); kids ki tasveerain poori 4:3 mein
 - [x] v1.7.2: Kids ke 79 words par pictures (WordPower ka manzoor set, assets/pics, CREDITS.txt)
 - [x] v1.8.0: poora planner user ki nazar se recheck. Backup theek (blank page, naye phone par progress ka mitna, do phones ka milaap), aaj ka page khatam hone par "Today Is Done", timer screen band par bhi sahi, kids "My Words" tasveeron ke sath, neeche ka menu aur Peasy button screen par qaim, planner app ki tarah poori screen par (website header, footer aur WhatsApp button ke baghair), Previous/Next day, week plan student ke sath chalta hai.
+- [x] v1.8.1: Kids planner ke baqi 118 words ki tasveerein khud draw ki (original SVG, tools/planner-build/draw_pics.py). Ab har word par tasveer hai.
 - [ ] Kids ki glass planner ka Pre A1 level mobile par jaanch live site par

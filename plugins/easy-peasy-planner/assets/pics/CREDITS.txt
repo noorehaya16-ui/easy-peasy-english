@@ -1,5 +1,6 @@
 Photos from Wikimedia Commons, all CC0 or Public Domain.
 Colour, number and shape pictures were drawn for Easy Peasy English.
+All .svg pictures (118) were drawn for Easy Peasy English with tools/planner-build/draw_pics.py.
 Cartoon pictures come from the idiom posters of Easy Peasy English.
 
 apple.webp: https://commons.wikimedia.org/wiki/File:Micha%C5%82_Grosicki_2017-03-21_(Unsplash).jpg (CC0)

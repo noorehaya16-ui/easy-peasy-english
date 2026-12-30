@@ -184,7 +184,7 @@
 /* scene, tree, bookshelf */
 .t-scene{padding:0!important;overflow:hidden;min-height:150px;display:flex;align-items:flex-end}
 .epp-scene{position:absolute;inset:0;width:100%;height:100%}
-.t-scene .sc{position:relative;padding:18px 20px;background:linear-gradient(90deg,rgba(40,0,40,.55),transparent 80%);width:100%;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.t-scene .sc{position:relative;padding:18px 20px;background:linear-gradient(0deg,rgba(40,0,40,.5),rgba(40,0,40,.28) 60%,transparent);padding-top:44px;width:100%;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .t-scene h2{font-size:2rem;margin:2px 0}.t-scene p{margin:0}
 .epp-treecard{display:flex;gap:16px;align-items:center}.epp-tree{width:120px;flex:none}
 .epp-wood{border-radius:18px;padding:14px 14px 0;background:linear-gradient(180deg,#6b4429,#4a2c19);box-shadow:inset 0 3px 8px rgba(0,0,0,.5);position:relative;min-height:150px}
@@ -385,3 +385,6 @@
 .epp-glass .epp-daynav{margin-bottom:6px}
 @media(max-width:899px){.epp-glass{padding-bottom:34px}.epp-glass .epp-sticky{bottom:106px}.epp-glass:has(.epp-sticky)>.epp-fab{bottom:178px}}
 @media(min-width:900px){.epp-side{max-height:calc(100vh - 36px);overflow-y:auto;scrollbar-width:thin}}
+.epp-kids .epp-fc:has(.epp-wpic) .in{height:330px}.epp-kids .epp-fc .fb h3{font-size:2.2rem}
+.epp-kids .epp-fc .epp-wpic{width:168px;height:126px}
+@media(max-width:899px){.epp-app-page .epp-shell,.epp-app-page .epp-col{display:flex;flex-direction:column;flex:1}.epp-app-page .epp-glass{display:flex;flex-direction:column}.epp-app-page .epp-glass>*{width:100%;box-sizing:border-box}.epp-app-page .epp-glass>.epp-fab{width:62px}.epp-app-page .epp-glass>.epp-fx{width:auto}.epp-app-page .epp-dock{margin-top:auto;width:100%;box-sizing:border-box}}
