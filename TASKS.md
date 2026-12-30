@@ -3,6 +3,7 @@
 
 ### 22 Dec (Night): LMS 1.12.0
 - Assigned Work page, no-repeat protection, Mark Taught, Guides in the portal (`docs/portal-manual/build.py` then `node pdf.js` builds the PDFs and `assets/guide`). **Whenever a portal feature changes: update build.py, retake the picture, run both, raise the plugin version.** Owner removes guide parts herself (Admin → Guides).
+- LMS **1.20.0** zip sent 30 Dec, owner has to upload it (then Purge All): registration form has level and class time for every child (goes into the class by itself), groups can be hidden from the form (Edit Group), New Students card for teachers (name and level only, no family contacts), registrations card per child, every date box is day/month/year. After upload: owner hides the one-to-one groups from the form.
 - **Lessons in the final format:** 29 Dec: 649 of 659 lessons LIVE: all Kids units, all Phonics (49), all Basic (32), all Spoken (73), all Business (72) and all B1 (73). Read back from the website: every Spoken, Business and B1 lesson is the same as the built file. LEFT: only the 10 loose lessons (1150-1158, 1170: 1150-1158 are empty; ask the owner what they are for). How: LESSON-RULES.md, Batches.
 - LMS **1.19.4** is live (29 Dec). LMS 1.19.3 (teacher can turn students' reactions off in the live class; also everything from 1.19.0 to 1.19.2) sent 29 Dec, replaces all earlier zips.
 - Live 22 Dec: 3 upgraded lessons (400, 406, 156) and 11 games (1159-1169). The 17 games from `tools/push-games-v13.py` are live too (checked 29 Dec).

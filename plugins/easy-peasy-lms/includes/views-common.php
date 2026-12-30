@@ -429,6 +429,8 @@ function epe_view_student_detail( $sid, $editable = false ) {
 	$groups = array_map( 'epe_group_label', epe_student_groups( $sid ) );
 	$h .= $groups ? '<p class="epe-muted">Groups: ' . esc_html( implode( ', ', $groups ) ) . '</p>' : '';
 	$det = epe_is_staff() ? get_user_meta( $sid, 'epe_details', true ) : array();
+	// 1.20.0: teachers do not see the family's names, phone numbers or email.
+	if ( is_array( $det ) && ! epe_is_admin() ) $det = array_intersect_key( $det, array( 'Age' => 1, 'Job / study' => 1 ) );
 	if ( is_array( $det ) && $det ) {
 		$bits = array();
 		foreach ( $det as $k => $v ) $bits[] = esc_html( $k ) . ': <strong>' . esc_html( $v ) . '</strong>';

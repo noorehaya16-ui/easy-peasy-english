@@ -240,7 +240,7 @@ function epe_pay_modes() {
 function epe_register_fail( $code, $msg ) {
 	$data = array( 'msg' => $msg, 'old' => array() );
 	foreach ( array( 'parent_name', 'phone', 'email', 'pay_mode', 'pay_bank', 'pay_holder', 'start', 'months', 'adult_name', 'adult_age', 'adult_job', 'city' ) as $k ) $data['old'][ $k ] = epe_post_text( $k );
-	foreach ( array( 'child_names', 'child_phones' ) as $k ) $data['old'][ $k ] = array_map( 'sanitize_text_field', (array) epe_post( $k, array() ) );
+	foreach ( array( 'child_names', 'child_phones', 'child_levels', 'child_groups' ) as $k ) $data['old'][ $k ] = array_map( 'sanitize_text_field', (array) epe_post( $k, array() ) );
 	$token = wp_generate_password( 16, false );
 	set_transient( 'epe_reg_err_' . $token, $data, 10 * MINUTE_IN_SECONDS );
 	wp_safe_redirect( epe_register_url( array_filter( array( 'code' => $code, 'form' => $code ? '' : preg_replace( '/[^A-Za-z0-9]/', '', (string) epe_post( 'form' ) ), 'err' => $token ) ) ) );
@@ -300,10 +300,18 @@ function epe_handle_registration() {
 		$max    = $inv ? max( 1, (int) $inv->children ) : 10;
 		$names  = array_values( (array) epe_post( 'child_names', array() ) );
 		$phones = array_values( (array) epe_post( 'child_phones', array() ) );
+		$klv    = array_values( (array) epe_post( 'child_levels', array() ) );
+		$kgr    = array_values( (array) epe_post( 'child_groups', array() ) );
 		for ( $i = 0; $i < 10; $i++ ) {
 			$n = isset( $names[ $i ] ) ? substr( sanitize_text_field( $names[ $i ] ), 0, 60 ) : '';
 			if ( '' === $n ) continue;
-			$kids[] = array( 'name' => $n, 'phone' => isset( $phones[ $i ] ) ? substr( sanitize_text_field( $phones[ $i ] ), 0, 30 ) : '' );
+			$kid = array( 'name' => $n, 'phone' => isset( $phones[ $i ] ) ? substr( sanitize_text_field( $phones[ $i ] ), 0, 30 ) : '', 'level' => '', 'group' => 0 );
+			if ( $open ) { // 1.20.0: the family chooses the level and class time of each child
+				$c = epe_child_class_check( $n, isset( $klv[ $i ] ) ? sanitize_text_field( $klv[ $i ] ) : '', isset( $kgr[ $i ] ) ? sanitize_text_field( $kgr[ $i ] ) : '' );
+				if ( ! is_array( $c ) ) epe_register_fail( $code, $c );
+				list( $kid['level'], $kid['group'] ) = $c;
+			}
+			$kids[] = $kid;
 		}
 		if ( ! $kids ) epe_register_fail( $code, 'Please write the name of your child.' );
 		if ( count( $kids ) > $max ) epe_register_fail( $code, 'This link is for ' . $max . ' ' . ( $max > 1 ? 'children' : 'child' ) . ' only. Please contact Easy Peasy English to add more.' );
@@ -356,14 +364,15 @@ function epe_handle_registration() {
 	$password = epe_easy_password(); // one password for the whole family, sent by email
 	$created  = array();
 	$kid_ids  = array();
-	$student_meta = function ( $sid, $kphone ) use ( $inv, $fee, $phone, $as_admin ) {
-		update_user_meta( $sid, 'epe_level', $inv ? $inv->level : '' );
+	$student_meta = function ( $sid, $kphone, $klevel = '', $kgroup = 0 ) use ( $inv, $fee, $phone, $as_admin ) {
+		update_user_meta( $sid, 'epe_level', $inv ? $inv->level : $klevel );
 		update_user_meta( $sid, 'epe_start', $inv ? ( $inv->start_date ? $inv->start_date : epe_today() ) : $fee['start'] );
 		update_user_meta( $sid, 'epe_expiry', $inv ? (string) $inv->expiry : $fee['expiry'] );
 		update_user_meta( $sid, 'epe_status', 'active' ); // lessons open straight away; the fee screenshot is kept for the record
 		update_user_meta( $sid, 'epe_source', $fee ? ( $fee['file'] ? 'registration form (fee proof sent)' : 'registration form (no fee proof yet)' ) : ( $as_admin ? 'registration link (filled by admin)' : 'registration link' ) );
 		update_user_meta( $sid, 'epe_phone', $kphone ? $kphone : $phone );
 		if ( $inv && $inv->group_id ) epe_add_to_group( $inv->group_id, $sid );
+		if ( ! $inv && $kgroup ) epe_add_to_group( $kgroup, $sid );
 	};
 	$undo = function ( $msg ) use ( $inv, $wpdb, $code ) {
 		if ( $inv ) $wpdb->update( epe_table( 'invites' ), array( 'status' => 'active', 'used_at' => null ), array( 'id' => $inv->id ) );
@@ -398,7 +407,7 @@ function epe_handle_registration() {
 			$cu = epe_unique_username( $k['name'] );
 			$r  = epe_create_user( 'epe_student', $cu, $k['name'], '', $password );
 			if ( is_wp_error( $r ) ) continue;
-			$student_meta( $r[0], $k['phone'] );
+			$student_meta( $r[0], $k['phone'], $k['level'], $k['group'] );
 			update_user_meta( $r[0], 'epe_details', array_filter( array( 'Parent' => $name, 'Parent WhatsApp' => $phone, 'Own WhatsApp' => $k['phone'], 'Parent email' => $email ) ) );
 			$wpdb->replace( epe_table( 'parent_child' ), array( 'parent_id' => $main, 'student_id' => $r[0] ) );
 			$kid_ids[] = $r[0];
@@ -429,10 +438,10 @@ function epe_handle_registration() {
 	if ( is_email( $admin_mail ) && ! $as_admin ) {
 		$txt = ( $inv ? 'Link: ' . $inv->label . ' · ' . epe_level_label( $inv->level ) . "\n" : '' )
 			. 'Parent / student: ' . $name . "\nWhatsApp: " . $phone . "\n" . ( $email ? 'Email: ' . $email . "\n" : '' );
-		foreach ( $kids as $i => $k ) $txt .= 'Child ' . ( $i + 1 ) . ': ' . $k['name'] . ( $k['phone'] ? ' · WhatsApp ' . $k['phone'] : '' ) . "\n";
+		foreach ( $kids as $i => $k ) $txt .= 'Child ' . ( $i + 1 ) . ': ' . $k['name'] . ( $k['phone'] ? ' · WhatsApp ' . $k['phone'] : '' ) . ( $inv ? '' : ' · ' . ( $k['level'] ? epe_level_label( $k['level'] ) : 'LEVEL NOT SURE' ) . ' · ' . ( $k['group'] ? epe_group_label( epe_get_group( $k['group'] ) ) : 'NO CLASS TIME YET' ) ) . "\n";
 		if ( $fee ) $txt .= "\nFee: " . $fee['mode'] . ( $fee['bank'] ? ' (' . $fee['bank'] . ')' : '' ) . ' · paid by ' . $fee['holder'] . ' · ' . $fee['months'] . ' month' . ( $fee['months'] > 1 ? 's' : '' ) . ' from ' . epe_fmt_date( $fee['start'] ) . "\n"
 			. "Fee proof: " . ( $fee['file'] ? 'sent (' . ( preg_match( '/\.pdf$/i', $fee['file'] ) ? 'PDF' : 'photo' ) . ')' : 'NOT sent yet. Please ask for it on WhatsApp' ) . "\n"
-			. "\nSee the registration and choose the level / class (log in first): " . add_query_arg( 'epe_back', 'requests', epe_login_url() ) . "\n";
+			. "\nSee the registration, or change a level / class (log in first): " . add_query_arg( 'epe_back', 'requests', epe_login_url() ) . "\n";
 		$txt .= "\nAccounts: " . implode( ', ', wp_list_pluck( $created, 'username' ) ) . "\nLogin email to the family: " . array( 'sent' => 'sent', 'failed' => 'NOT delivered — send the login on WhatsApp from the portal', 'none' => 'no email' )[ $email_status ] . "\n";
 		wp_mail( $admin_mail, '🎉 New registration: ' . $name, "A family has registered on the portal.\n\n" . $txt );
 	}
@@ -566,15 +575,16 @@ add_shortcode( 'epe_register', function () {
 			$h .= '</div>';
 		}
 		$max   = $inv ? max( 1, min( 10, (int) $inv->children ) ) : 10;
-		$names = (array) $o( 'child_names' ); $phones = (array) $o( 'child_phones' );
+		$names = (array) $o( 'child_names' ); $phones = (array) $o( 'child_phones' ); $klv = (array) $o( 'child_levels' ); $kgr = (array) $o( 'child_groups' );
 		$shown = 1;
 		for ( $i = 0; $i < $max; $i++ ) if ( ! empty( $names[ $i ] ) || ! empty( $phones[ $i ] ) ) $shown = $i + 1;
 		$h .= '<h4>🧒 Children</h4>';
 		for ( $i = 0; $i < $max; $i++ ) {
 			$h .= '<div class="epe-kid"' . ( $i >= $shown ? ' hidden' : '' ) . '><p class="epe-kid-title"><strong>Child ' . ( $i + 1 ) . '</strong>'
-				. ( $i ? ' <button type="button" class="epe-btn epe-btn-small epe-btn-light epe-kid-x" onclick="var b=this.closest(\'.epe-kid\');b.querySelectorAll(\'input\').forEach(function(x){x.value=\'\'});b.hidden=true;this.form.querySelector(\'.epe-addkid\').hidden=false;">✕ Remove</button>' : '' ) . '</p><div class="epe-grid2">';
+				. ( $i ? ' <button type="button" class="epe-btn epe-btn-small epe-btn-light epe-kid-x" onclick="var b=this.closest(\'.epe-kid\');b.querySelectorAll(\'input,select\').forEach(function(x){x.value=\'\'});b.hidden=true;this.form.querySelector(\'.epe-addkid\').hidden=false;">✕ Remove</button>' : '' ) . '</p><div class="epe-grid2">';
 			$h .= epe_field( 'Child ' . ( $i + 1 ) . ' name', epe_input( 'child_names[]', isset( $names[ $i ] ) ? $names[ $i ] : '', 'text', $i ? '' : 'required' ) );
 			$h .= epe_field( 'Child ' . ( $i + 1 ) . ' WhatsApp (optional)', epe_input( 'child_phones[]', isset( $phones[ $i ] ) ? $phones[ $i ] : '', 'tel', 'placeholder="03xx xxxxxxx"' ) );
+			if ( $open ) $h .= epe_child_class_fields( $i + 1, isset( $klv[ $i ] ) ? $klv[ $i ] : '', isset( $kgr[ $i ] ) ? $kgr[ $i ] : '', ! $i );
 			$h .= '</div></div>';
 		}
 		if ( $max > 1 ) $h .= '<p><button type="button" class="epe-btn epe-btn-light epe-addkid"' . ( $shown >= $max ? ' hidden' : '' ) . ' onclick="var k=this.form.querySelector(\'.epe-kid[hidden]\');if(k){k.hidden=false;k.querySelector(\'input\').focus();}if(!this.form.querySelector(\'.epe-kid[hidden]\'))this.hidden=true;">+ Add another child</button> <small class="epe-muted">(up to ' . $max . ')</small></p>';
@@ -592,6 +602,7 @@ add_shortcode( 'epe_register', function () {
 	}
 	$h .= '<p class="epe-muted">🔐 You do not need to make a username or password. We make them for you and ' . ( $as_admin ? 'show them to you' : 'send them to your email' ) . ' right away' . ( 'family' === $kind ? ' (one password for the whole family)' : '' ) . '.</p>';
 	$h .= '<button type="submit" class="epe-btn epe-btn-big">' . ( $as_admin ? 'Create the accounts' : 'Register' ) . '</button></form>';
+	if ( $open && 'family' === $kind ) $h .= epe_child_class_js();
 	$h .= '<p class="epe-muted">Already registered? <a href="' . esc_url( epe_login_url() ) . '">Log in here</a>.</p>';
 	return $wrap( $h );
 } );
@@ -604,7 +615,7 @@ function epe_signups_card() {
 	if ( ! $ids ) return '';
 	$groups = array();
 	foreach ( epe_get_groups() as $g ) if ( 'active' === $g->status ) $groups[ $g->id ] = epe_group_label( $g ) . ' (' . epe_level_label( $g->level ) . ')';
-	$h = '<p class="epe-muted">Families who filled the registration form. Their accounts are already open. The fee screenshot or PDF is here for your record (if they sent one) — choose the level and class, then tap <strong>Save</strong>.</p>';
+	$h = '<p class="epe-muted">Families who filled the registration form. Their accounts are already open. The fee screenshot or PDF is here for your record (if they sent one) — each child is already in the class the family chose. Change a level, class or date here if it is wrong, then tap <strong>Save</strong>. If all is right, tap <strong>Done</strong>.</p>';
 	foreach ( $ids as $pid ) {
 		$u  = get_userdata( $pid );
 		$sg = get_user_meta( $pid, 'epe_signup', true );
@@ -621,8 +632,13 @@ function epe_signups_card() {
 			. '<p>💳 ' . esc_html( $sg['mode'] . ( $sg['bank'] ? ' · ' . $sg['bank'] : '' ) ) . ' · paid by <strong>' . esc_html( $sg['holder'] ) . '</strong> · <strong>' . (int) $sg['months'] . ' month' . ( $sg['months'] > 1 ? 's' : '' ) . '</strong></p>'
 			. ( isset( $sg['email'] ) && 'sent' !== $sg['email'] ? '<p class="epe-warn">⚠️ The login email was not delivered — send the login on WhatsApp after approving.</p>' : '' );
 		$f  = epe_form( 'epe_signup_ok' ) . '<input type="hidden" name="parent" value="' . (int) $pid . '"><div class="epe-grid2">';
-		$f .= epe_field( 'Level', epe_select( 'level', epe_level_options(), '', 'Choose level' ) );
-		$f .= epe_field( 'Group (class time)', epe_select( 'group_id', $groups, '', 'No group yet' ) );
+		foreach ( $kids as $k ) {
+			$kl2 = (string) get_user_meta( $k->ID, 'epe_level', true );
+			$kg2 = epe_student_group_ids( $k->ID );
+			$kg2 = $kg2 ? (int) reset( $kg2 ) : 0;
+			$f  .= epe_field( $k->display_name . ': level', epe_select( 'kid_level[' . (int) $k->ID . ']', epe_level_options(), $kl2, 'Choose level' ) );
+			$f  .= epe_field( $k->display_name . ': group (class time)', epe_select( 'kid_group[' . (int) $k->ID . ']', $kg2 && ! isset( $groups[ $kg2 ] ) ? $groups + array( $kg2 => epe_group_label( epe_get_group( $kg2 ) ) ) : $groups, $kg2 ? $kg2 : '', 'No group yet' ) . '<input type="hidden" name="kid_was[' . (int) $k->ID . ']" value="' . $kg2 . '">' );
+		}
 		$f .= epe_field( 'Access start', epe_input( 'start', $sg['start'], 'date' ) );
 		$f .= epe_field( 'Access until', epe_input( 'expiry', $sg['expiry'], 'date' ) );
 		$f .= '</div><button class="epe-btn">💾 Save</button></form> ';
@@ -641,17 +657,25 @@ epe_handler( 'epe_signup_ok', 'admin', function () {
 	$pid = (int) epe_post( 'parent' );
 	$sg  = get_user_meta( $pid, 'epe_signup', true );
 	if ( ! is_array( $sg ) ) epe_fail( 'This registration was not found.' );
-	$level  = epe_valid_level( epe_post_text( 'level' ) );
-	$gid    = (int) epe_post( 'group_id' );
+	global $wpdb;
+	$levels = (array) epe_post( 'kid_level', array() );
+	$gids   = (array) epe_post( 'kid_group', array() );
+	$was    = (array) epe_post( 'kid_was', array() );
 	$start  = epe_clean_date( epe_post( 'start' ) );
 	$expiry = epe_clean_date( epe_post( 'expiry' ) );
 	$names  = array();
 	foreach ( (array) $sg['kids'] as $sid ) {
 		if ( ! epe_is_student( $sid ) ) continue;
+		$level = isset( $levels[ $sid ] ) ? epe_valid_level( sanitize_text_field( $levels[ $sid ] ) ) : '';
+		$gid   = isset( $gids[ $sid ] ) ? (int) $gids[ $sid ] : 0;
+		$old   = isset( $was[ $sid ] ) ? (int) $was[ $sid ] : 0;
 		if ( $level ) update_user_meta( $sid, 'epe_level', $level );
 		if ( $start ) update_user_meta( $sid, 'epe_start', $start );
 		if ( $expiry ) update_user_meta( $sid, 'epe_expiry', $expiry );
-		if ( $gid && epe_get_group( $gid ) ) epe_add_to_group( $gid, $sid );
+		if ( $gid !== $old ) { // only when it was changed here: a teacher may have moved the child in the meantime
+			if ( $gid && epe_get_group( $gid ) ) epe_add_to_group( $gid, $sid );
+			if ( $old ) $wpdb->delete( epe_table( 'group_students' ), array( 'group_id' => $old, 'student_id' => (int) $sid ) );
+		}
 		$names[] = get_userdata( $sid )->display_name;
 	}
 	$sg['status'] = 'seen';

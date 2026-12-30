@@ -17,7 +17,7 @@ function epe_view_teacher_overview() {
 	foreach ( $wpdb->get_results( 'SELECT * FROM ' . epe_table( 'submissions' ) . " WHERE status = 'submitted'" ) as $s ) {
 		if ( epe_can_manage_homework( epe_get_homework( $s->homework_id ) ) ) $pending++;
 	}
-	$h  = '<div class="epe-stats">' . epe_stat( count( $groups ), 'My classes', 'purple' ) . epe_stat( count( epe_teacher_student_ids( $uid ) ), 'My students', 'pink' );
+	$h  = epe_new_students_card() . '<div class="epe-stats">' . epe_stat( count( $groups ), 'My classes', 'purple' ) . epe_stat( count( epe_teacher_student_ids( $uid ) ), 'My students', 'pink' );
 	$h .= epe_stat( $pending, 'Homework to review', 'orange' ) . '</div>';
 	$cls = '';
 	foreach ( $groups as $g ) $cls .= epe_class_card( $g, true );
@@ -29,7 +29,7 @@ function epe_view_teacher_overview() {
 function epe_view_teacher_groups() {
 	$uid = get_current_user_id();
 	$h   = '';
-	$all = epe_user_options( 'epe_student' );
+	$all = epe_teacher_student_options();
 	foreach ( epe_get_groups( $uid ) as $g ) {
 		$body = epe_class_card( $g, true );
 		$body .= epe_form( 'epe_group_link', false, 'epe-inline-form' ) . '<input type="hidden" name="group_id" value="' . (int) $g->id . '">' . epe_input( 'meet_link', $g->meet_link, 'url', 'placeholder="Google Meet link"' ) . ' <button class="epe-btn epe-btn-small">Update class link</button></form>' . epe_group_whatsapp_buttons( $g ) . epe_room_teacher_box( $g ) . epe_attendance_panel( $g );
@@ -53,7 +53,7 @@ function epe_view_teacher_groups() {
 		$h .= epe_card( epe_group_label( $g ), $body );
 	}
 	$new = epe_details( '+ Create A Group', '<p class="epe-muted">You will be the teacher of this group. The admin can see and change every group.</p>' . epe_teacher_group_form() );
-	return $new . ( $h ? $h : epe_card( '', '<p class="epe-muted">You have no groups yet. Create one above, or ask the admin to assign your classes.</p>' ) );
+	return epe_new_students_card() . $new . ( $h ? $h : epe_card( '', '<p class="epe-muted">You have no groups yet. Create one above, or ask the admin to assign your classes.</p>' ) );
 }
 
 function epe_view_teacher_students() {

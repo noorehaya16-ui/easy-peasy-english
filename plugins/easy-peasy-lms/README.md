@@ -1,5 +1,14 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.20.0
+- **Registration form:** the family chooses the level and the class time of every child, and the child goes into that class straight away. "Not sure" and "Another time" are possible. A group can be hidden from the form (Edit group).
+- **New registrations card:** level and class of each child separately, already filled in.
+- **Teachers:** a New Students card (name and level only) with Add To Class. Teachers no longer see the family's names, phone numbers or email.
+- **Dates:** every date box is day, month, year.
+
+## 1.19.4
+- Peasy's side guide is hidden on the course pages until her voice is recorded.
+
 ## 1.19.3
 - **Live class, reactions switch:** the teacher can turn the students' reactions off and on (More, Class Rules). The teacher can still send reactions. A student who comes back after a lost connection keeps the rule.
 
