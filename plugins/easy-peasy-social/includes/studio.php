@@ -11,6 +11,27 @@ function epso_open() {
 	if ( 'epso-open' === ( $_GET['page'] ?? '' ) && epso_can() ) { wp_safe_redirect( epso_studio_url() ); exit; }
 }
 
+/** A button in the black bar on top of the website, for the admin and the team only. */
+add_action( 'admin_bar_menu', 'epso_bar', 90 );
+function epso_bar( $bar ) {
+	if ( ! epso_can() ) return;
+	$n = epso_can_manage() ? epso_waiting() : 0;
+	$bar->add_node( array( 'id' => 'epso', 'title' => 'Social Studio' . ( $n ? ' (' . $n . ')' : '' ), 'href' => epso_studio_url() ) );
+}
+
+/** The short address /studio/ goes to the studio, unless the website has its own page with this name. */
+add_action( 'template_redirect', 'epso_short', 1 );
+function epso_short() {
+	if ( ! is_404() ) return;
+	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	$home = trim( (string) wp_parse_url( home_url(), PHP_URL_PATH ), '/' );
+	if ( trim( $home . '/studio', '/' ) !== $path ) return;
+	do_action( 'litespeed_control_set_nocache', 'social studio' );
+	nocache_headers();
+	wp_safe_redirect( epso_studio_url(), 302 );
+	exit;
+}
+
 add_action( 'template_redirect', 'epso_page', 0 );
 function epso_page() {
 	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
@@ -47,6 +68,8 @@ function epso_page() {
 	?><!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Social Studio | Easy Peasy English</title>
+<link rel="manifest" href="<?php echo esc_url( EPSO_URL . "assets/app.json?v=$v" ); ?>"><meta name="theme-color" content="#682872">
+<link rel="icon" href="<?php echo esc_url( EPSO_URL . 'assets/icon-192.png' ); ?>"><link rel="apple-touch-icon" href="<?php echo esc_url( EPSO_URL . 'assets/icon-192.png' ); ?>"><meta name="apple-mobile-web-app-title" content="Social Studio">
 <link rel="stylesheet" href="<?php echo esc_url( EPSO_URL . "assets/studio.css?v=$v" ); ?>">
 </head><body><div id="app"></div>
 <script>window.EPSO=<?php echo wp_json_encode( $boot, JSON_HEX_TAG | JSON_HEX_AMP ); ?></script>

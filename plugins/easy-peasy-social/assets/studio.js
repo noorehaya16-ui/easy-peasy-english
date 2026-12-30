@@ -67,6 +67,9 @@
 	/* ---- Frame ---- */
 	var TABS = { calendar: 'Calendar', plan: 'My Plan', research: 'Research', approve: 'Approve', create: 'Create', posts: 'Posts', inbox: 'Inbox', results: 'Results', ideas: 'Ready Ideas', accounts: 'Accounts' };
 	/* owner: everything. manage: approves and publishes. make: drafts only. */
+	/* Chrome offers to put the studio on the phone or computer as an app. Never redraw over words being typed. */
+	var install = null;
+	window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); install = e; if (view !== 'create' && view !== 'accounts') draw(); });
 	var OWNER = S.me === 'owner', MANAGE = OWNER || S.me === 'manage', ADMIN = 'Ask the school admin to look at Accounts.';
 	if (!OWNER) delete TABS.accounts;
 	if (!MANAGE) delete TABS.inbox;
@@ -89,7 +92,7 @@
 			h('header', { class: 'top' }, h('div', { class: 'top-in' }, h('div', { class: 'brand' }, 'Social Studio'),
 				h('nav', { class: 'nav', 'aria-label': 'Studio' }, Object.keys(TABS).map(function (k) {
 					return h('button', { type: 'button', 'aria-current': k === view ? 'page' : null, onclick: function () { if (k === 'create') fresh(); else go(k); } }, TABS[k] + (k === 'approve' && waiting().length ? ' (' + waiting().length + ')' : k === 'inbox' && S.waiting ? ' (' + S.waiting + ')' : ''));
-				}), OWNER ? null : h('a', { class: 'out', href: B.out }, 'Log Out')))), main);
+				}), install ? h('button', { type: 'button', class: 'app', onclick: function () { var x = install; install = null; x.prompt(); draw(); } }, 'Get The App') : null, OWNER ? null : h('a', { class: 'out', href: B.out }, 'Log Out')))), main);
 		({ calendar: calendar, plan: plan, research: R, approve: approve, create: editor, posts: list, inbox: X.inbox, results: X.results, ideas: ideas, accounts: accounts })[view](main);
 	}
 	function alerts(main) {

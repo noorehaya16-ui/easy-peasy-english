@@ -1,0 +1,28 @@
+{
+ "id": "/social-studio/",
+ "name": "Easy Peasy Social Studio",
+ "short_name": "Social Studio",
+ "start_url": "/social-studio/",
+ "scope": "/social-studio/",
+ "display": "standalone",
+ "background_color": "#fdf0f4",
+ "theme_color": "#682872",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
