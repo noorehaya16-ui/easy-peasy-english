@@ -505,7 +505,7 @@
 	/* ---- Accounts ---- */
 	function accounts(main) {
 		var v = { app_id: S.app_id, config_id: S.config_id }, key = {};
-		function inp(label, k, o, type, ph) { return field(label, h('input', { type: type || 'text', value: o[k] || '', placeholder: ph || '', autocomplete: 'off', oninput: function (e) { o[k] = e.target.value; } })); }
+		function inp(label, k, o, type, ph) { return field(label, h('input', { type: type || 'text', value: o[k] || '', placeholder: ph || '', autocomplete: type === 'password' ? 'new-password' : 'off', oninput: function (e) { o[k] = e.target.value; } })); }
 		function keepSettings(body, msg) { return api('POST', 'epso/v1/settings', body).then(function (s) { S = s; draw(); note(msg, 'good'); }); }
 		function connect(e) { busy(e.target, 'Opening Facebook', function () { return api('POST', 'epso/v1/connect').then(function (r) { location.href = r.url; return new Promise(function () {}); }); }); }
 		var a = S.account, set = S.app_id && S.has_secret, waiting = posts.some(function (p) { return p.state === 'scheduled'; });

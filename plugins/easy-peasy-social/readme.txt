@@ -1,5 +1,5 @@
 === Easy Peasy Social ===
-Stable tag: 0.6.2
+Stable tag: 0.6.3
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -40,6 +40,8 @@ The daily Claude task sends TikTok and Facebook findings and new original ideas:
 Only numbers that were really seen. Only the topic is taken from others, never their words.
 
 == Changelog ==
+= 0.6.3 =
+* The browser no longer fills the website login into the App ID and App Secret boxes.
 = 0.6.2 =
 * The Social Studio button is now near the start of the black bar, in pink, and also shows on phones. In a full bar it was hidden.
 = 0.6.1 =
