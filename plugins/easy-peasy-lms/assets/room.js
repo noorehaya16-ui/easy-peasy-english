@@ -161,7 +161,7 @@
 			$('.epe-room-take').addEventListener('click', function (e) { if (!confirm(C.teacherName + ' will leave the class and you will teach it. Continue?')) e.preventDefault(); });
 			return;
 		}
-		body.innerHTML = '<div class="epe-room-lobby"><div class="epe-room-preview"><video muted playsinline autoplay></video><span class="epe-room-nocam" hidden>Camera is off</span><div class="epe-room-ptools"><button type="button" class="epe-room-pt" data-pt="mic" aria-label="Microphone on or off">' + I.mic + '</button><button type="button" class="epe-room-pt" data-pt="cam" aria-label="Camera on or off">' + I.cam + '</button></div></div>' +
+		body.innerHTML = countBox() + '<div class="epe-room-lobby"><div class="epe-room-preview"><video muted playsinline autoplay></video><span class="epe-room-nocam" hidden>Camera is off</span><div class="epe-room-ptools"><button type="button" class="epe-room-pt" data-pt="mic" aria-label="Microphone on or off">' + I.mic + '</button><button type="button" class="epe-room-pt" data-pt="cam" aria-label="Camera on or off">' + I.cam + '</button></div></div>' +
 			'<div class="epe-room-lobby-side"><h3>' + (IS_T ? 'Ready to teach?' : 'Ready to join?') + '</h3>' +
 			'<p class="epe-room-status">Allow the camera and microphone when the browser asks.</p>' +
 			(IS_T ? '<p class="epe-muted">Use a computer with Chrome, good internet (5 Mbps upload or more) and headphones if you can. Keep this tab open during the class.</p>' +
@@ -171,7 +171,7 @@
 				: '<p class="epe-room-next">' + esc(nextText()) + '</p><p class="epe-muted">Use headphones if you can. Your teacher will see and hear you.</p>' +
 					(IS_G ? '<label class="epe-room-gname">Your name<input type="text" id="epe-room-gname" maxlength="40" autocomplete="name"></label><p class="epe-muted epe-room-gnote">This class may be recorded. Only the teacher and the students and parents of this class can watch the recording.</p>' : '')) +
 			'<button type="button" class="epe-btn epe-btn-big" id="epe-room-go" disabled>' + (IS_T ? 'Start class' : 'Join class') + '</button>' + meetBackup() + '</div></div>';
-		var go = $('#epe-room-go'), st = $('.epe-room-status'), gn = $('#epe-room-gname');
+		var go = $('#epe-room-go'), st = $('.epe-room-status'), gn = $('#epe-room-gname'); countRun();
 		if (gn) { try { gn.value = C.guestName || localStorage.getItem('epeGuestName') || ''; } catch (e) { gn.value = C.guestName || ''; } }
 		$('.epe-room-ptools').addEventListener('click', function (e) {
 			var b = e.target.closest('[data-pt]'); if (!b) return;
@@ -211,12 +211,27 @@
 	function meetBackup() { return C.meet ? '<p class="epe-room-backup">Problem with the class here? <a href="' + esc(C.meet) + '" target="_blank" rel="noopener">Join on Google Meet instead</a></p>' : ''; }
 	/* ---------- 1.19.0: waiting room. A child who is early comes in, checks the microphone, camera and sound, and waits. Nobody else is shown. ---------- */
 	var W = { t: 0, at: C.next ? Date.now() + C.next.secs * 1000 : 0 };
-	function left(ms) { var m = Math.ceil(ms / 60000), h = Math.floor(m / 60); return h ? h + (h === 1 ? ' hour' : ' hours') + (m % 60 ? ' ' + m % 60 + ' min' : '') : m + ' min'; }
 	function nextText() {
 		if (!C.next || roomId) return '';
 		var d = new Date(W.at), mine = ''; try { mine = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(/\s+/g, ' '); } catch (e) {}
 		if (W.at < Date.now()) return 'Class time: ' + C.next.label;
 		return 'Class starts: ' + C.next.day + ' at ' + C.next.label + (mine && mine !== C.next.label ? ' (' + mine + ' on your clock)' : '');
+	}
+	/* 1.27.0: a clock that counts down to the class, from the moment the link is opened, so parents know that they are in the right place */
+	function countBox() { return IS_T || IS_W ? '' : '<div class="epe-count" role="timer" hidden><p class="epe-count-t"></p><div class="epe-count-n" aria-hidden="true"></div><p class="epe-count-s"></p><p class="epe-count-u epe-urdu" lang="ur" dir="rtl"></p></div>'; }
+	function countRun() { clearInterval(W.k); if (!$('.epe-count')) return; countShow(); W.k = setInterval(countShow, 1000); }
+	function countShow() {
+		var box = $('.epe-count'); if (!box) return clearInterval(W.k); if (ended) { box.hidden = true; return clearInterval(W.k); }
+		var ms = C.next ? W.at - Date.now() : 0, s = Math.ceil(ms / 1000), on = !roomId && s > 0, was = box.getAttribute('data-s'), now = roomId ? 'here' : on ? 'count' : 'soon';
+		box.hidden = false;
+		if (on) {
+			var p = s >= 86400 ? [[Math.floor(s / 86400), 'Days'], [Math.floor(s % 86400 / 3600), 'Hours'], [Math.floor(s % 3600 / 60), 'Minutes']] : [[Math.floor(s / 3600), 'Hours'], [Math.floor(s % 3600 / 60), 'Minutes'], [s % 60, 'Seconds']];
+			$('.epe-count-n').innerHTML = p.map(function (x) { return '<span><b>' + (x[0] < 10 ? '0' : '') + x[0] + '</b><i>' + x[1] + '</i></span>'; }).join('');
+		}
+		if (was === now) return; box.setAttribute('data-s', now); $('.epe-count-n').hidden = !on;
+		$('.epe-count-t').textContent = now === 'here' ? 'Your Teacher Is Here' : on ? 'Your Class Starts In' : 'Your Teacher Is Coming';
+		$('.epe-count-s').textContent = now === 'here' ? 'Please come into the class.' : (C.next ? nextText() + '. ' : '') + (on ? 'You are in the right place. Please wait.' : 'The class has not started yet. Please wait, do not close this page.');
+		$('.epe-count-u').textContent = now === 'here' ? 'ٹیچر آ گئے ہیں۔ کلاس میں آ جائیں۔' : on ? 'آپ صحیح جگہ پر ہیں۔ کلاس ابھی شروع نہیں ہوئی، براہ کرم انتظار کریں۔' : 'کلاس ابھی شروع نہیں ہوئی۔ ٹیچر آنے والے ہیں، براہ کرم انتظار کریں اور یہ صفحہ بند نہ کریں۔';
 	}
 	/* before "Join class" is tapped: say when the teacher is here */
 	function waitTeacher(st, extra) {
@@ -224,7 +239,7 @@
 		clearInterval(W.t); W.t = setInterval(function () {
 			api('state?group=' + C.group).then(function (j) {
 				if (W.in || !j.room || roomId) return;
-				clearInterval(W.t); roomId = j.room; C.teacher = j.teacher; st.textContent = 'Your teacher is here. Tap "Join class".'; $('#epe-room-go').classList.add('epe-btn-live'); var n = $('.epe-room-next'); if (n) n.textContent = '';
+				clearInterval(W.t); roomId = j.room; C.teacher = j.teacher; countShow(); st.textContent = 'Your teacher is here. Tap "Join class".'; $('#epe-room-go').classList.add('epe-btn-live'); var n = $('.epe-room-next'); if (n) n.textContent = '';
 			}).catch(function (e) { if (IS_G && e.status === 403) { clearInterval(W.t); st.textContent = e.message; st.classList.add('is-bad'); $('#epe-room-go').disabled = true; } });
 		}, 6000);
 	}
@@ -240,7 +255,7 @@
 	function waitRoom() {
 		clearInterval(W.t); W.in = true;
 		body.innerHTML = '<div class="epe-room-w"><div class="epe-room-wmain"><div class="epe-room-wme"><video playsinline autoplay muted></video>' + face(C.myName, 'epe-room-myface') + '<span class="epe-room-name">You</span></div>' +
-			'<div class="epe-room-wcard"><h3>Waiting For Your Teacher</h3><p class="epe-room-wtime"></p><p class="epe-room-wleft"></p><p class="epe-room-wnote">You will go into the class by yourself when your teacher starts. Keep this page open.</p>' +
+			'<div class="epe-room-wcard"><h3>Waiting For Your Teacher</h3>' + countBox() + '<p class="epe-room-wnote">You will go into the class by yourself when your teacher starts. Keep this page open.</p>' +
 			'<h4>Check Your Microphone</h4><div class="epe-room-wlevel"><i></i></div><p class="epe-room-wmic">Say hello. The line moves when we can hear you.</p>' +
 			'<h4>Check Your Sound</h4><button type="button" class="epe-room-wsound">Play A Sound</button><div class="epe-room-more epe-room-wdevs"><div class="epe-room-devs"></div></div></div></div>' +
 			'<div class="epe-room-bar">' + btn('mic', I.mic, 'Mic') + btn('cam', I.cam, 'Camera') + btn('full', I.full, 'Full screen') + '<button type="button" class="epe-room-b is-end" data-b="leave">' + I.leave + '<span>Leave</span></button></div></div>';
@@ -252,12 +267,7 @@
 			if (k === 'leave') { ended = true; waitStop(); if (local) local.getTracks().forEach(function (t) { t.stop(); }); location.href = C.portal; }
 		});
 		$('.epe-room-wsound').addEventListener('click', function () { beep([523, 659, 784], .3); this.textContent = 'Did You Hear It? Play Again'; });
-		waitTime(); W.c = setInterval(waitTime, 5000); W.l = setInterval(waitLevel, 90); waitAsk();
-	}
-	function waitTime() {
-		var a = $('.epe-room-wtime'), b = $('.epe-room-wleft'); if (!a) return; var ms = W.at - Date.now();
-		a.textContent = nextText(); a.hidden = !C.next;
-		b.textContent = !C.next ? 'Your teacher will be here soon.' : ms > 0 ? (ms < 86400000 ? 'Starts in ' + left(ms) : '') : 'Your teacher will be here soon.'; b.hidden = !b.textContent;
+		countRun(); W.l = setInterval(waitLevel, 90); waitAsk();
 	}
 	/* the line moves with the voice, so the child sees that the microphone works */
 	function waitLevel() {
@@ -268,13 +278,13 @@
 		if (m > 10) W.ok = true;
 		n.textContent = !micTrack ? 'The microphone is not allowed. Tap Mic below and allow it.' : !on ? 'Your microphone is off. Tap Mic to turn it on.' : W.ok ? 'Your microphone works.' : 'Say hello. The line moves when we can hear you.'; n.classList.toggle('is-ok', !!(on && W.ok));
 	}
-	function waitStop() { W.in = false; clearInterval(W.c); clearInterval(W.l); clearTimeout(W.t); if (W.ac) { try { W.ac.close(); } catch (e) {} W.ac = W.src = W.an = W.node = null; } }
+	function waitStop() { W.in = false; clearInterval(W.k); clearInterval(W.l); clearTimeout(W.t); if (W.ac) { try { W.ac.close(); } catch (e) {} W.ac = W.src = W.an = W.node = null; } }
 	function waitAsk() {
 		if (!W.in || ended) return;
 		api('state?wait=1&group=' + C.group + (IS_G ? '&name=' + encodeURIComponent(C.myName) : '')).then(function (j) {
 			if (!W.in || ended) return;
 			if (!j.room) { W.t = setTimeout(waitAsk, W.at - Date.now() > 1200000 ? 15000 : 5000); return; }
-			roomId = j.room; C.teacher = j.teacher; after = 0; var c = $('.epe-room-wcard h3'); if (c) c.textContent = 'Your Teacher Is Here';
+			roomId = j.room; C.teacher = j.teacher; after = 0; countShow(); var c = $('.epe-room-wcard h3'); if (c) c.textContent = 'Your Teacher Is Here';
 			return startStudent().then(function () { waitStop(); chime('join'); toast('Your teacher is here. The class starts now.'); });
 		}).catch(function (e) {
 			if (!W.in || ended) return;

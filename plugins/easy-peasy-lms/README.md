@@ -1,5 +1,8 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.27.0
+Class timer: a clock counts down to the class as soon as the class link is opened (also before the camera is allowed), in the waiting room and on the dashboards of students and parents. After the class time it says that the teacher is coming. English and Urdu. If slow internet keeps the class room from loading for 15 seconds, the family gets a Try Again button.
+
 ## 1.26.0
 Joins two different versions that were both called 1.25.0 (Google, and Games Room with Ready Homework).
 - **Google, whole website** (`includes/site-seo.php`, text written in Yoast always wins): Urdu blogs say that they are in Urdu; pages without a sharing picture get the school's picture; the certificate pages, Take A Tour and the blog categories get a description; student certificate addresses are no longer listed in the sitemap (the links still work).
