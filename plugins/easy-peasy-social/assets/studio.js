@@ -66,6 +66,10 @@
 
 	/* ---- Frame ---- */
 	var TABS = { calendar: 'Calendar', plan: 'My Plan', research: 'Research', approve: 'Approve', create: 'Create', posts: 'Posts', inbox: 'Inbox', results: 'Results', ideas: 'Ready Ideas', accounts: 'Accounts' };
+	/* owner: everything. manage: approves and publishes. make: drafts only. */
+	var OWNER = S.me === 'owner', MANAGE = OWNER || S.me === 'manage', ADMIN = 'Ask the school admin to look at Accounts.';
+	if (!OWNER) delete TABS.accounts;
+	if (!MANAGE) delete TABS.inbox;
 	function go(v) {
 		if (dirty && view === 'create' && v !== 'create') {
 			ask('Leave This Post?', 'Your last changes are not saved.', 'Leave Without Saving').then(function (y) { if (y) { dirty = false; E = null; go(v); } });
@@ -85,12 +89,12 @@
 			h('header', { class: 'top' }, h('div', { class: 'top-in' }, h('div', { class: 'brand' }, 'Social Studio'),
 				h('nav', { class: 'nav', 'aria-label': 'Studio' }, Object.keys(TABS).map(function (k) {
 					return h('button', { type: 'button', 'aria-current': k === view ? 'page' : null, onclick: function () { if (k === 'create') fresh(); else go(k); } }, TABS[k] + (k === 'approve' && waiting().length ? ' (' + waiting().length + ')' : k === 'inbox' && S.waiting ? ' (' + S.waiting + ')' : ''));
-				})))), main);
+				}), OWNER ? null : h('a', { class: 'out', href: B.out }, 'Log Out')))), main);
 		({ calendar: calendar, plan: plan, research: R, approve: approve, create: editor, posts: list, inbox: X.inbox, results: X.results, ideas: ideas, accounts: accounts })[view](main);
 	}
 	function alerts(main) {
-		if (S.reconnect) main.append(h('div', { class: 'note bad', style: 'margin-bottom:18px' }, 'Facebook has ended the connection. Open Accounts and connect again. '));
-		else if (!S.account) main.append(h('div', { class: 'note', style: 'margin-bottom:18px' }, 'Facebook and Instagram are not connected yet. You can already make and save posts. ', btn('Connect Now', function () { go('accounts'); }, 'small')));
+		if (S.reconnect) main.append(h('div', { class: 'note bad', style: 'margin-bottom:18px' }, 'Facebook has ended the connection. ' + (OWNER ? 'Open Accounts and connect again. ' : ADMIN)));
+		else if (!S.account) main.append(h('div', { class: 'note', style: 'margin-bottom:18px' }, 'Facebook and Instagram are not connected yet. You can already make and save posts. ', OWNER ? btn('Connect Now', function () { go('accounts'); }, 'small') : null));
 	}
 
 	/* The day a post belongs to. Drafts of My Plan are in the calendar too, other drafts are not. */
@@ -101,7 +105,7 @@
 	function calendar(main) {
 		alerts(main);
 		var w = waiting().length;
-		if (w) main.append(h('div', { class: 'note good', style: 'margin-bottom:18px' }, w + (w === 1 ? ' new post is ' : ' new posts are ') + 'ready for you. ', btn('See And Approve', function () { go('approve'); }, 'small')));
+		if (w) main.append(h('div', { class: 'note good', style: 'margin-bottom:18px' }, w + (w === 1 ? ' new post is ' : ' new posts are ') + (MANAGE ? 'ready for you. ' : 'waiting for approval. '), btn(MANAGE ? 'See And Approve' : 'See', function () { go('approve'); }, 'small')));
 		var y = month.getFullYear(), m = month.getMonth(), first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
 		function step(n) { return function () { month = new Date(y, m + n, 1); draw(); }; }
 		main.append(h('div', { class: 'head' }, h('h1', {}, month.toLocaleString('en-GB', { month: 'long', year: 'numeric' })),
@@ -191,11 +195,11 @@
 		var c = JSON.parse(JSON.stringify(p));
 		return store(c).then(function (s) { keep(s); return api('POST', 'epso/v1/posts/' + p.id + '/approve'); }).then(function (s) { keep(s); });
 	}
-	function ready(list) { if ((S.account && !S.reconnect) || (S.youtube && list && list.every(function (p) { return p.targets.join() === 'youtube'; }))) return true; note('Connect Facebook and Instagram in Accounts first. Your posts stay here until then.'); }
+	function ready(list) { if ((S.account && !S.reconnect) || (S.youtube && list && list.every(function (p) { return p.targets.join() === 'youtube'; }))) return true; note(OWNER ? 'Connect Facebook and Instagram in Accounts first. Your posts stay here until then.' : 'Facebook and Instagram are not connected. ' + ADMIN); }
 	function approve(main) {
 		alerts(main);
 		var all = waiting(), good = all.filter(function (p) { return !p.warnings.length; });
-		main.append(h('div', { class: 'head' }, h('h1', {}, 'Approve'), good.length ? btn('Approve All (' + good.length + ')', function (e) {
+		main.append(h('div', { class: 'head' }, h('h1', {}, MANAGE ? 'Approve' : 'Waiting For Approval'), MANAGE && good.length ? btn('Approve All (' + good.length + ')', function (e) {
 			if (!ready(good)) return;
 			var b = e.target;
 			ask('Approve ' + good.length + (good.length === 1 ? ' Post?' : ' Posts?'), 'Each one is published by itself on its day. You can still change or stop it before that. The reels are made now, so keep this page open until it is finished.', 'Approve All').then(function (y) {
@@ -212,7 +216,7 @@
 		main.append(h('p', { class: 'muted', style: 'margin:-8px 0 18px' }, 'Nothing is published until you approve it. If a day passes, the post moves to the next free day.'), h('div', { class: 'grid' }, all.map(function (p) {
 			return h('article', { class: 'item' }, picture(p),
 				h('div', { class: 'body' }, p.kind !== 'picture' ? h('div', {}, h('span', { class: 'pill' }, X.KIND[p.kind] + ', ' + p.slides.length + ' Slides')) : null, h('h3', {}, p.plan * 1000 > Date.now() ? when(p.plan) : 'Next Free Day'), p.warnings.map(function (w) { return h('div', { class: 'note' }, w); }), h('div', { class: 'words' }, p.caption)),
-				h('div', { class: 'foot' }, btn('Approve', function (e) { if (ready([p])) busy(e.target, 'Approving', function () { return yes(p).then(function () { draw(); note('Approved.', 'good'); }); }); }, 'small main'),
+				h('div', { class: 'foot' }, !MANAGE ? null : btn('Approve', function (e) { if (ready([p])) busy(e.target, 'Approving', function () { return yes(p).then(function () { draw(); note('Approved.', 'good'); }); }); }, 'small main'),
 					p.kind !== 'picture' ? btn(p.kind === 'carousel' ? 'See Slides' : 'Watch', function () { watchIt(p); }, 'small') : p.script ? btn('Watch', function () { watchFile(p); }, 'small') : null, btn('Change', function () { open(p); }, 'small'), btn('Delete', function (e) { remove(p, e.target); }, 'small bad')));
 		})));
 	}
@@ -227,7 +231,7 @@
 		return upload(file).then(function (m) {
 			if (m.type !== 'video') throw new Error('Choose a video file (MP4).');
 			return api('POST', 'epso/v1/posts/' + p.id, { media: [m.id] });
-		}).then(function (n) { keep(n); draw(); note('The video of "' + n.title + '" is in. You can approve it now.', 'good'); }).catch(function (x) { note(x.message); });
+		}).then(function (n) { keep(n); draw(); note('The video of "' + n.title + '" is in. ' + (MANAGE ? 'You can approve it now.' : 'It waits for approval now.'), 'good'); }).catch(function (x) { note(x.message); });
 	}
 	function plan(main) {
 		var P = B.plan, post = function (x) { return posts.find(function (p) { return p.script === x.no; }); }, made = P.scripts.filter(post), left = P.scripts.length - made.length;
@@ -238,7 +242,7 @@
 		main.append(h('div', { class: 'head' }, h('h1', {}, 'My Plan')),
 			h('section', { class: 'panel stack', style: 'margin-bottom:18px' },
 				h('p', {}, P.scripts.length + ' approved video scripts. Each one gets its own day. When its video is ready, add it here, then approve it. Auto Pilot fills the days in between.'),
-				left || moving ? h('div', { class: 'row', style: 'align-items:end' }, field('First Day', date), btn(left ? 'Put In The Calendar' : 'Move To This First Day', function (e) {
+				MANAGE && (left || moving) ? h('div', { class: 'row', style: 'align-items:end' }, field('First Day', date), btn(left ? 'Put In The Calendar' : 'Move To This First Day', function (e) {
 					if (!date.value) return note('Choose the first day.');
 					busy(e.target, 'Saving', function () { return api('POST', 'epso/v1/plan/start', { start: date.value }).then(function (r) { B.plan = r.plan; r.posts.forEach(keep); draw(); note('The plan is in the calendar. Nothing is published before you approve it.', 'good'); }); });
 				}, 'main')) : null));
@@ -248,7 +252,7 @@
 				h('div', { class: 'body' }, h('div', { class: 'row', style: 'gap:6px' }, h('span', { class: 'pill' }, x.series), p ? empty(p) ? h('span', { class: 'pill scheduled' }, 'Needs A Video') : draft ? h('span', { class: 'pill published' }, 'Ready To Approve') : pill(p.state) : null),
 					h('h3', {}, x.no + '. ' + x.title), h('p', { class: 'muted' }, p ? draft && p.plan * 1000 < Date.now() ? 'Next Free Day' : when(day(p)) : 'Day ' + x.day), x.hook ? h('p', {}, x.hook) : null, words),
 				h('div', { class: 'foot' }, draft ? h('label', { class: 'btn small' + (empty(p) ? ' main' : '') }, empty(p) ? 'Add Video' : 'Change Video', h('input', { type: 'file', accept: 'video/mp4,video/quicktime', style: 'position:absolute;opacity:0;width:1px;height:1px', onchange: function (e) { if (e.target.files[0]) addVideo(p, e.target.files[0]); } })) : null,
-					draft && !empty(p) ? btn('See And Approve', function () { go('approve'); }, 'small main') : null, p ? btn('Open', function () { open(p); }, 'small') : null, btn('Copy Script', function () { copy(x.say); }, 'small')));
+					draft && !empty(p) ? btn(MANAGE ? 'See And Approve' : 'See', function () { go('approve'); }, 'small main') : null, p ? btn('Open', function () { open(p); }, 'small') : null, btn('Copy Script', function () { copy(x.say); }, 'small')));
 		})));
 	}
 
@@ -324,7 +328,7 @@
 		var multi = E.kind !== 'picture', moving = E.kind === 'reel' || E.kind === 'video';
 		if (multi && !E.slides.length) E.slides = [Object.assign(slide('purple'), { tag: 'English Tip' }), slide('blush'), slide('pink')];
 		cur = Math.max(0, Math.min(cur, E.slides.length - 1));
-		var locked = ['published', 'partly', 'publishing'].indexOf(E.state) > -1, c = multi ? E.slides[cur] : E.card, cv = h('canvas', { role: 'img', 'aria-label': 'Picture preview' });
+		var locked = ['published', 'partly', 'publishing'].indexOf(E.state) > -1 || !MANAGE && E.state !== 'draft', c = multi ? E.slides[cur] : E.card, cv = h('canvas', { role: 'img', 'aria-label': 'Picture preview' });
 		var stage = h('div'), cap = h('div', { class: 'cap' }), count = h('span', { class: 'muted' }), pointsBox = h('div', { class: 'stack', style: 'gap:8px' }), strip = h('div', { class: 'thumbs' });
 		function touch() { dirty = true; }
 
@@ -445,7 +449,10 @@
 				return h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: E.targets.indexOf(t) > -1, onchange: function (e) { E.targets = E.targets.filter(function (x) { return x !== t; }); if (e.target.checked) E.targets.push(t); touch(); draw(); } }), X.PLACE[t]);
 			})),
 			E.state === 'failed' ? null : field('Date And Time', time),
-			h('div', { class: 'row' },
+			!MANAGE ? h('div', { class: 'row' }, btn('Send For Approval', function (e) {
+				var at = Math.floor(new Date(time.value) / 1000); if (!at) return note('Choose a date and time.');
+				busy(e.target, 'Sending', function () { return save().then(function () { return send('ask', { at: at }); }).then(function () { note('Sent. It waits on the Approve page. Nothing is published before the school admin approves it.', 'good'); }); });
+			}, 'main'), btn('Save', function (e) { busy(e.target, 'Saving', function () { return save().then(function () { note('Saved.', 'good'); }); }); })) : h('div', { class: 'row' },
 				E.state === 'failed' ? null : btn(E.state === 'scheduled' ? 'Save And Keep Scheduled' : 'Schedule', function (e) {
 					if (!needs()) return; var at = Math.floor(new Date(time.value) / 1000); if (!at) return note('Choose a date and time.');
 					busy(e.target, 'Scheduling', function () { return save().then(function () { return send('schedule', { at: at }); }).then(function (p) { note('Scheduled for ' + when(p.at) + '.', 'good'); }); });
@@ -457,12 +464,12 @@
 				btn(E.state === 'scheduled' ? 'Move Back To Drafts' : 'Save', function (e) {
 					busy(e.target, 'Saving', function () { return save().then(function () { return E.state === 'scheduled' ? send('unschedule') : 0; }).then(function () { note('Saved.', 'good'); }); });
 				}))],
-			['failed', 'partly'].indexOf(E.state) > -1 ? btn('Try Again', function (e) {
+			MANAGE && ['failed', 'partly'].indexOf(E.state) > -1 ? btn('Try Again', function (e) {
 				ask('Try Again?', (unsure ? 'First look at your page: the post may already be there, and then this would post it twice. ' : '') + 'Only the places that did not work are sent again.', 'Try Again').then(function (y) {
 					if (y) busy(e.target, 'Publishing', function () { return (E.state === 'failed' ? save() : Promise.resolve()).then(function () { return send('retry'); }).then(said); });
 				});
 			}, 'main') : null,
-			E.id ? h('div', { class: 'row' }, btn('Duplicate', function (e) { duplicate(E, e.target); }, 'small'), E.state !== 'publishing' ? btn('Delete', function (e) { remove(E, e.target); }, 'small bad') : null) : null);
+			E.id ? h('div', { class: 'row' }, btn('Duplicate', function (e) { duplicate(E, e.target); }, 'small'), E.state !== 'publishing' && (MANAGE || !locked) ? btn('Delete', function (e) { remove(E, e.target); }, 'small bad') : null) : null);
 
 		/* Other apps */
 		function full() { return E.caption + (E.link ? '\n\n' + E.link : ''); }
@@ -542,7 +549,7 @@
 		var clock = h('section', { class: 'panel stack' }, h('h2', {}, 'Automatic Publishing'), h('p', {}, 'Last check: ' + (S.last_tick ? when(S.last_tick) : 'not yet') + '. The website looks for due posts about every 5 minutes, when someone visits it.'),
 			late && waiting ? h('div', { class: 'note' }, 'The last check was a while ago, so posts may go out late.') : null,
 			h('p', { class: 'muted' }, 'Waqt ki pakki pabandi ke liye Hostinger > Advanced > Cron Jobs mein har 5 minute par ye command lagayein:'), h('code', {}, 'wget -q -O /dev/null "' + S.redirect.replace('social-studio/', '') + 'wp-cron.php?doing_wp_cron"'));
-		main.append(h('div', { class: 'stack' }, fb, steps, P.extra, P.yt, pilot, P.links, ai, clock));
+		main.append(h('div', { class: 'stack' }, X.team(), fb, steps, P.extra, P.yt, pilot, P.links, ai, clock));
 	}
 
 	/* ---- Start ---- */

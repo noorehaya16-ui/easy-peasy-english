@@ -1,5 +1,5 @@
 === Easy Peasy Social ===
-Stable tag: 0.5.0
+Stable tag: 0.6.0
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -40,6 +40,8 @@ The daily Claude task sends TikTok and Facebook findings and new original ideas:
 Only numbers that were really seen. Only the topic is taken from others, never their words.
 
 == Changelog ==
+= 0.6.0 =
+* Team (in Accounts): give a manager or helper the Social Studio without website admin. Two levels: makes posts and the admin approves, or can also approve and publish. Accounts, keys and Team stay with the admin. Members can upload only pictures, videos and sound.
 = 0.5.0 =
 * Research: every day by itself. Topics that work now, posts that did much better than usual, posts growing fast, 10 of our own ready ideas, and a list of accounts to watch. Auto Pilot reads it too.
 = 0.4.0 =

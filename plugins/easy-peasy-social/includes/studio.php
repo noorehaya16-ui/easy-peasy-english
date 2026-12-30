@@ -1,5 +1,5 @@
 <?php
-/** The page: /social-studio/ (admins only, never cached, not in search engines). */
+/** The page: /social-studio/ (admins and their team, never cached, not in search engines). */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 add_action( 'admin_menu', 'epso_menu' );
@@ -23,9 +23,9 @@ function epso_page() {
 	header( 'Referrer-Policy: same-origin' );
 	header( 'X-Frame-Options: SAMEORIGIN' );
 	if ( ! is_user_logged_in() ) { wp_safe_redirect( wp_login_url( epso_studio_url() ) ); exit; }
-	if ( ! epso_can() ) wp_die( 'This page is only for the school admin.', 'Social Studio', array( 'response' => 403 ) );
+	if ( ! epso_can() ) wp_die( 'This page is only for the school admin and the social media team.', 'Social Studio', array( 'response' => 403 ) );
 
-	if ( isset( $_GET['code'], $_GET['state'] ) || isset( $_GET['error'] ) ) {
+	if ( epso_is_owner() && ( isset( $_GET['code'], $_GET['state'] ) || isset( $_GET['error'] ) ) ) {
 		$yt = 0 === strpos( sanitize_text_field( wp_unslash( $_GET['state'] ?? '' ) ), 'yt' );
 		if ( isset( $_GET['code'] ) ) $ok = call_user_func( $yt ? 'epso_yt_finish' : 'epso_finish_login', sanitize_text_field( wp_unslash( $_GET['code'] ) ), sanitize_text_field( wp_unslash( $_GET['state'] ) ) );
 		else $ok = new WP_Error( 'epso_no', ( $yt ? 'YouTube' : 'Facebook' ) . ' was not connected: the window was closed or permission was not given.' );
@@ -37,7 +37,7 @@ function epso_page() {
 	$note = get_transient( 'epso_note_' . get_current_user_id() );
 	delete_transient( 'epso_note_' . get_current_user_id() );
 	$boot = array(
-		'api' => esc_url_raw( rest_url() ), 'nonce' => wp_create_nonce( 'wp_rest' ), 'state' => epso_state(), 'note' => $note ?: null, 'admin' => admin_url(),
+		'api' => esc_url_raw( rest_url() ), 'nonce' => wp_create_nonce( 'wp_rest' ), 'state' => epso_state(), 'note' => $note ?: null, 'admin' => admin_url(), 'out' => html_entity_decode( wp_logout_url( epso_studio_url() ) ), 'login' => epso_studio_url(),
 		'assets' => EPSO_URL . 'assets/', 'days' => epso_days( 400 ), 'targets' => array_map( function ( $t ) { return $t[0]; }, epso_link_targets() ), 'home' => home_url( '/' ),
 		'maxUpload' => wp_max_upload_size(), 'plan' => epso_plan_view(), 'ideas' => json_decode( file_get_contents( EPSO_DIR . 'data/ideas.json' ), true ),
 		'site' => preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) ),

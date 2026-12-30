@@ -2,8 +2,6 @@
 /** Posts, settings and secrets. */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-function epso_can() { return current_user_can( 'manage_options' ); }
-
 add_action( 'init', 'epso_register_type' );
 function epso_register_type() {
 	register_post_type( 'epso_post', array( 'public' => false, 'show_ui' => false, 'show_in_rest' => false, 'rewrite' => false, 'query_var' => false, 'supports' => array( 'title' ) ) );

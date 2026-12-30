@@ -84,7 +84,7 @@ window.EPSOMore = function (U) {
 		if (L.by_kind.length > 1) say.push('Best kind: ' + KIND[L.by_kind[0].what] + ', seen by about ' + num(L.by_kind[0].seen) + ' on average. ' + KIND[L.by_kind[L.by_kind.length - 1].what] + ': ' + num(L.by_kind[L.by_kind.length - 1].seen) + '.');
 		if (L.by_hour.length > 1) say.push('Best time: ' + hour(L.by_hour[0].what) + ', about ' + num(L.by_hour[0].seen) + '. ' + L.by_hour.slice(1).map(function (x) { return hour(x.what) + ': ' + num(x.seen); }).join(', ') + '.');
 		main.append(h('section', { class: 'panel stack', style: 'margin:18px 0' }, h('h2', {}, 'What Works'), say.length ? say.map(function (t) { return h('p', {}, t); }) : h('p', {}, 'There is not enough to compare yet. At least 3 posts of two kinds or times are needed (' + L.posts + ' counted so far).'),
-			L.by_hour.length > 1 ? h('div', { class: 'row' }, btn('Publish Every Day At ' + hour(L.by_hour[0].what), function (e) { busy(e.target, 'Saving', function () { return api('POST', 'epso/v1/autopilot/settings', { time: ('0' + L.by_hour[0].what).slice(-2) + ':00', spread: false }).then(U.refresh).then(function () { note('Saved. New posts go out at this time.', 'good'); }); }); }, 'small')) : null,
+			L.by_hour.length > 1 && U.state().me === 'owner' ? h('div', { class: 'row' }, btn('Publish Every Day At ' + hour(L.by_hour[0].what), function (e) { busy(e.target, 'Saving', function () { return api('POST', 'epso/v1/autopilot/settings', { time: ('0' + L.by_hour[0].what).slice(-2) + ':00', spread: false }).then(U.refresh).then(function () { note('Saved. New posts go out at this time.', 'good'); }); }); }, 'small')) : null,
 			h('p', { class: 'muted' }, 'Auto Pilot reads this every Friday and makes more of what works.')));
 		var rows = res.posts.filter(function (p) { return p.has; });
 		if (!rows.length) return main.append(h('div', { class: 'panel' }, 'The first numbers come a few hours after your first published post.'));
@@ -158,5 +158,30 @@ window.EPSOMore = function (U) {
 			h('div', { class: 'row' }, h('code', {}, B.home + 'links/'), btn('Copy', function () { U.copy(B.home + 'links/'); }, 'small'), h('a', { class: 'btn small', href: B.home + 'links/', target: '_blank', rel: 'noopener' }, 'See The Page')));
 		return { yt: yt, extra: ex, links: ln };
 	}
-	return { inbox: inbox, results: results, blog: blog, record: record, panels: panels, PLACE: PLACE, KIND: KIND, forget: function () { talk = res = null; } };
+	/* ---- Accounts: the people who help ---- */
+	function team() {
+		var ROLE = { make: 'Makes Posts, You Approve', manage: 'Can Also Approve And Publish' }, v = { name: '', email: '', role: 'make' }, list = h('div', { class: 'stack' }), got = h('div'), all = [];
+		function pick(value, fn) { return h('select', { onchange: function (e) { fn(e.target.value, e.target); } }, Object.keys(ROLE).map(function (k) { return h('option', { value: k, selected: k === value }, ROLE[k]); })); }
+		function set(r) { all = r.team; show(); if (r.who) invite(r); }
+		function invite(r) {
+			var words = r.old ? r.who + ', aap Easy Peasy English ke Social Studio mein add ho gaye hain. Apne school wale account se yahan log in karein: ' + window.EPSO.login : r.who + ', aap Easy Peasy English ke Social Studio mein add ho gaye hain.\n\n1. Is link se apna password banayein (link 24 ghante chalta hai): ' + r.link + '\n\n2. Phir yahan log in karein: ' + window.EPSO.login;
+			got.replaceChildren(h('div', { class: 'note good stack' }, h('strong', {}, r.who + (r.old ? ' Has An Account Already' : ': Send This Message')), h('p', {}, r.old || r.link ? 'Copy the message and send it only to this person.' : 'The password link could not be made. Press New Link.'), r.old || r.link ? h('div', { class: 'words' }, words) : null, h('div', { class: 'row' }, r.old || r.link ? btn('Copy Message', function () { U.copy(words); }, 'small main') : null, btn('Close', function () { got.replaceChildren(); }, 'small'))));
+			got.scrollIntoView({ block: 'nearest' });
+		}
+		function show() {
+			list.replaceChildren.apply(list, all.map(function (p) {
+				return h('div', { class: 'person' }, h('div', {}, h('strong', {}, p.name), h('div', { class: 'muted' }, p.email)), pick(p.role, function (r, el) { el.disabled = true; api('POST', 'epso/v1/team/' + p.id, { role: r }).then(function (x) { set(x); note('Saved.', 'good'); }, function (e) { show(); note(e.message); }); }),
+					p.own ? btn('New Link', function (e) { busy(e.target, 'Making', function () { return api('POST', 'epso/v1/team/' + p.id + '/link').then(set); }); }, 'small') : null,
+					btn('Remove', function (e) { U.ask('Remove ' + p.name + '?', 'This person cannot open the studio any more. The posts stay.', 'Remove').then(function (y) { if (y) busy(e.target, 'Removing', function () { return api('DELETE', 'epso/v1/team/' + p.id).then(function (x) { got.replaceChildren(); set(x); note('Removed.', 'good'); }); }); }); }, 'small bad'));
+			}));
+		}
+		function inp(k, type, ph) { return h('input', { type: type, placeholder: ph, autocomplete: 'off', oninput: function (e) { v[k] = e.target.value; } }); }
+		var name = inp('name', 'text', 'Ali Khan'), email = inp('email', 'email', 'name@gmail.com');
+		api('GET', 'epso/v1/team').then(set, function (e) { note(e.message); });
+		return h('section', { class: 'panel stack' }, h('h2', {}, 'Team'), h('p', {}, 'Manager ya helper ko yahan add karein. Unhein sirf ye Social Studio milta hai, website ka admin nahi. Accounts, passwords aur Team sirf aap ko nazar aate hain.'), list,
+			h('div', { class: 'two' }, field('Name', name), field('Email', email)), field('What This Person Can Do', pick('make', function (r) { v.role = r; })),
+			h('div', { class: 'row' }, btn('Add To The Team', function (e) { busy(e.target, 'Adding', function () { return api('POST', 'epso/v1/team', v).then(function (r) { name.value = email.value = v.name = v.email = ''; set(r); }); }); }, 'main')), got);
+	}
+
+	return { inbox: inbox, team: team, results: results, blog: blog, record: record, panels: panels, PLACE: PLACE, KIND: KIND, forget: function () { talk = res = null; } };
 };

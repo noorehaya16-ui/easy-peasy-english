@@ -1,51 +1,65 @@
 <?php
-/** REST API (admins only): /wp-json/epso/v1/... */
+/** REST API: /wp-json/epso/v1/... The last word of each route says who may use it: owner, manage or make (see team.php). */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 add_action( 'rest_api_init', 'epso_routes' );
 function epso_routes() {
 	$routes = array(
-		array( 'GET', '/state', 'epso_r_state' ),
-		array( 'GET', '/posts', 'epso_r_list' ),
-		array( 'POST', '/posts', 'epso_r_create' ),
-		array( 'POST', '/posts/(?P<id>\d+)', 'epso_r_update' ),
-		array( 'DELETE', '/posts/(?P<id>\d+)', 'epso_r_delete' ),
-		array( 'POST', '/posts/(?P<id>\d+)/schedule', 'epso_r_schedule' ),
-		array( 'POST', '/posts/(?P<id>\d+)/unschedule', 'epso_r_unschedule' ),
-		array( 'POST', '/posts/(?P<id>\d+)/publish', 'epso_r_publish' ),
-		array( 'POST', '/posts/(?P<id>\d+)/retry', 'epso_r_retry' ),
-		array( 'POST', '/posts/(?P<id>\d+)/approve', 'epso_r_approve' ),
-		array( 'GET', '/autopilot', 'epso_r_auto_get' ),
-		array( 'POST', '/autopilot', 'epso_r_auto_post' ),
-		array( 'POST', '/autopilot/settings', 'epso_r_auto_set' ),
-		array( 'GET', '/plan', 'epso_r_plan_get' ),
-		array( 'POST', '/plan', 'epso_r_plan_add' ),
-		array( 'POST', '/plan/start', 'epso_r_plan_start' ),
-		array( 'GET', '/research', 'epso_r_research' ),
-		array( 'POST', '/research', 'epso_r_research_add' ),
-		array( 'POST', '/research/now', 'epso_r_research_now' ),
-		array( 'POST', '/research/watch', 'epso_r_watch' ),
-		array( 'GET', '/talk', 'epso_r_talk' ),
-		array( 'POST', '/talk/now', 'epso_r_talk_now' ),
-		array( 'POST', '/talk/write', 'epso_r_talk_write' ),
-		array( 'POST', '/talk/settings', 'epso_r_talk_set' ),
-		array( 'POST', '/talk/(?P<id>\d+)', 'epso_r_talk_save' ),
-		array( 'POST', '/talk/(?P<id>\d+)/send', 'epso_r_talk_send' ),
-		array( 'GET', '/results', 'epso_r_results' ),
-		array( 'POST', '/results/now', 'epso_r_results_now' ),
-		array( 'GET', '/blog', 'epso_r_blog' ),
-		array( 'POST', '/youtube/connect', 'epso_r_yt_connect' ),
-		array( 'POST', '/youtube/disconnect', 'epso_r_yt_disconnect' ),
-		array( 'POST', '/ai', 'epso_r_ai' ),
-		array( 'POST', '/settings', 'epso_r_settings' ),
-		array( 'POST', '/connect', 'epso_r_connect' ),
-		array( 'POST', '/page', 'epso_r_page' ),
-		array( 'POST', '/disconnect', 'epso_r_disconnect' ),
+		array( 'GET', '/state', 'epso_r_state', 'make' ),
+		array( 'GET', '/posts', 'epso_r_list', 'make' ),
+		array( 'POST', '/posts', 'epso_r_create', 'make' ),
+		array( 'POST', '/posts/(?P<id>\d+)', 'epso_r_update', 'make' ),
+		array( 'DELETE', '/posts/(?P<id>\d+)', 'epso_r_delete', 'make' ),
+		array( 'POST', '/posts/(?P<id>\d+)/schedule', 'epso_r_schedule', 'manage' ),
+		array( 'POST', '/posts/(?P<id>\d+)/unschedule', 'epso_r_unschedule', 'manage' ),
+		array( 'POST', '/posts/(?P<id>\d+)/publish', 'epso_r_publish', 'manage' ),
+		array( 'POST', '/posts/(?P<id>\d+)/retry', 'epso_r_retry', 'manage' ),
+		array( 'POST', '/posts/(?P<id>\d+)/approve', 'epso_r_approve', 'manage' ),
+		array( 'GET', '/autopilot', 'epso_r_auto_get', 'make' ),
+		array( 'POST', '/autopilot', 'epso_r_auto_post', 'make' ),
+		array( 'POST', '/autopilot/settings', 'epso_r_auto_set', 'owner' ),
+		array( 'GET', '/plan', 'epso_r_plan_get', 'make' ),
+		array( 'POST', '/plan', 'epso_r_plan_add', 'make' ),
+		array( 'POST', '/plan/start', 'epso_r_plan_start', 'manage' ),
+		array( 'GET', '/research', 'epso_r_research', 'make' ),
+		array( 'POST', '/research', 'epso_r_research_add', 'make' ),
+		array( 'POST', '/research/now', 'epso_r_research_now', 'make' ),
+		array( 'POST', '/research/watch', 'epso_r_watch', 'make' ),
+		array( 'GET', '/talk', 'epso_r_talk', 'manage' ),
+		array( 'POST', '/talk/now', 'epso_r_talk_now', 'manage' ),
+		array( 'POST', '/talk/write', 'epso_r_talk_write', 'manage' ),
+		array( 'POST', '/talk/settings', 'epso_r_talk_set', 'manage' ),
+		array( 'POST', '/talk/(?P<id>\d+)', 'epso_r_talk_save', 'manage' ),
+		array( 'POST', '/talk/(?P<id>\d+)/send', 'epso_r_talk_send', 'manage' ),
+		array( 'GET', '/results', 'epso_r_results', 'make' ),
+		array( 'POST', '/results/now', 'epso_r_results_now', 'make' ),
+		array( 'GET', '/blog', 'epso_r_blog', 'make' ),
+		array( 'POST', '/youtube/connect', 'epso_r_yt_connect', 'owner' ),
+		array( 'POST', '/youtube/disconnect', 'epso_r_yt_disconnect', 'owner' ),
+		array( 'POST', '/ai', 'epso_r_ai', 'make' ),
+		array( 'POST', '/settings', 'epso_r_settings', 'owner' ),
+		array( 'POST', '/connect', 'epso_r_connect', 'owner' ),
+		array( 'POST', '/page', 'epso_r_page', 'owner' ),
+		array( 'POST', '/disconnect', 'epso_r_disconnect', 'owner' ),
+		array( 'POST', '/posts/(?P<id>\d+)/ask', 'epso_r_ask', 'make' ),
+		array( 'GET', '/team', 'epso_r_team', 'owner' ),
+		array( 'POST', '/team', 'epso_r_team_add', 'owner' ),
+		array( 'POST', '/team/(?P<id>\d+)', 'epso_r_team_change', 'owner' ),
+		array( 'POST', '/team/(?P<id>\d+)/link', 'epso_r_team_link', 'owner' ),
+		array( 'DELETE', '/team/(?P<id>\d+)', 'epso_r_team_remove', 'owner' ),
 	);
-	foreach ( $routes as $r ) register_rest_route( 'epso/v1', $r[1], array( 'methods' => $r[0], 'callback' => $r[2], 'permission_callback' => 'epso_can' ) );
+	$who = array( 'owner' => 'epso_is_owner', 'manage' => 'epso_can_manage', 'make' => 'epso_can' );
+	foreach ( $routes as $r ) register_rest_route( 'epso/v1', $r[1], array( 'methods' => $r[0], 'callback' => $r[2], 'permission_callback' => $who[ $r[3] ] ) );
 }
 
 function epso_state() {
+	$s = epso_state_all();
+	$s['me'] = epso_role();
+	// The setup of the accounts is only for the owner.
+	if ( 'owner' !== $s['me'] ) $s = array_merge( $s, array( 'choices' => array(), 'app_id' => '', 'config_id' => '', 'yt_id' => '', 'scopes' => '' ) );
+	return $s;
+}
+function epso_state_all() {
 	return array(
 		'account' => epso_account(), 'choices' => epso_account() ? array() : epso_page_choices(), 'reconnect' => (bool) get_option( 'epso_reconnect' ),
 		'app_id' => (string) get_option( 'epso_app_id', '' ), 'config_id' => (string) get_option( 'epso_config_id', '' ),
@@ -87,12 +101,14 @@ function epso_r_create( $req ) {
 	return is_wp_error( $id ) ? $id : epso_full( $id );
 }
 function epso_r_update( $req ) {
+	if ( $no = epso_maker_stop( (int) $req['id'] ) ) return $no;
 	$id = epso_save( epso_body( $req ), (int) $req['id'] );
 	return is_wp_error( $id ) ? $id : epso_full( $id );
 }
 function epso_r_delete( $req ) {
 	$p = epso_get( (int) $req['id'] );
 	if ( ! $p ) return epso_missing();
+	if ( $no = epso_maker_stop( $p['id'] ) ) return $no;
 	if ( 'publishing' === $p['state'] ) return new WP_Error( 'epso_busy', 'This post is being published right now.', array( 'status' => 409 ) );
 	wp_trash_post( $p['id'] );
 	return array( 'ok' => true );
