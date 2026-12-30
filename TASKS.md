@@ -158,7 +158,8 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 30 Dec (owner: "isko or interesting bnao"): WordPower **v0.6.0** banaya: 4 quick games (Match Up, Quick Fire, Word Builder, Picture Pick), Daily Missions, Levels, 9 badges, awaazein (band ho sakti hain), "In A Row", confetti, bachon ke stations mein tasveer wale sawal. Asli local WordPress par khel kar check kiya
 - [x] 30 Dec (owner: "relevant pictures add kro, pack aur situation ke hisab se"): WordPower **v0.7.0**: 1235 adult words aur 197 kids words par picture (3D Fluent Emoji, MIT; bachon ki real photos wahi). Topic Packs 4 situations mein, har pack ki apni tasveer aur "Your Situation" line. Word se picture ki list: tools/wordpower-pics/*.map (cards.py, covers.py banate hain)
 - [x] 30 Dec: owner ne 3D pictures ka style pasand kar liya ("Style Theek Hai"). Aage WordPower ki nayi pictures isi style mein
-- [ ] Owner upload kare: easy-peasy-wordpower **v0.7.0** (0.6.0 is mein shamil), phir LiteSpeed Purge All; phir live check
+- [x] 30 Dec: WordPower **v0.7.0** live, Claude ne check kiya: 18 pack covers, 4 situations, 60 picture files ka sample theek, phone view theek, home aur /games/ bhi theek
+- [ ] Batch 1 mein sirf 6 / 100 words par picture hai (the, of, and jaise words); behtar karne ka tareeqa: example sentence ka scene
 - [ ] Bina picture: packs mein cupboard, curtain, iron, stairs; kids mein fan, guava, jump; baqi adult words (zyada tar aise jin ki tasveer nahi banti). Rozana wale naye words ki pictures agle version mein
 - **Har plugin zip bhejne se pehle:** `tools/wp-local-test.sh <folder> <zip...>` chalana hai (poora WordPress, saare plugins ek saath). Sirf "ALL OK" par zip bhejni hai (0.5.0 ki ghalti dobara na ho)
 - [ ] Baad mein: Play Store app (Google developer account chahiye), owner se poochna
