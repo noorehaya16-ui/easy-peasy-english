@@ -7,6 +7,7 @@ function epta_activate() {
 	epta_make_page();
 	epta_menu_add();
 	flush_rewrite_rules( false );
+	do_action( 'litespeed_purge_all' ); // saved copies of pages do not have the new menu link yet
 }
 function epta_deactivate() {
 	wp_clear_scheduled_hook( 'epta_hourly' );
@@ -16,6 +17,7 @@ function epta_deactivate() {
 		wp_update_post( array( 'ID' => $id, 'post_status' => 'draft' ) );
 		update_option( 'epta_page_hidden', 1 );
 	}
+	do_action( 'litespeed_purge_all' );
 }
 function epta_maybe_upgrade() {
 	if ( get_option( 'epta_db' ) !== EPTA_VERSION ) epta_install();

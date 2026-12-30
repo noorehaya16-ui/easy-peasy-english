@@ -10,7 +10,9 @@ var f = document.querySelector('.epta-move'); if (!f) return;
 var T = JSON.parse(document.getElementById('epta-tpl').textContent), to = f.to, last = '';
 to.addEventListener('change', function () {
 	var v = to.value, t = T[v];
-	f.querySelector('.epta-slots').hidden = v !== 'interview' && v !== 'lesson';
+	var s = f.querySelector('.epta-slots');
+	s.hidden = v !== 'interview' && v !== 'lesson';
+	s.querySelectorAll('input').forEach(function (i) { i.disabled = s.hidden; }); // a hidden wrong time must not stop the form
 	f.querySelector('.epta-msg').hidden = !v;
 	if (t && (!f.message.value || f.message.value === last)) { f.subject.value = t[0]; f.message.value = last = t[1]; }
 });

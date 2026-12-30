@@ -117,7 +117,7 @@ epta_action( 'account', function ( $app ) {
 	if ( 'hired' !== $app->status ) epta_go( $back, 'Move the applicant to "Hired" first.', 'error' );
 	if ( $app->user_id && get_userdata( $app->user_id ) ) epta_go( $back, 'This teacher already has an account.', 'error' );
 	$r = epe_create_user( 'epe_teacher', epta_p( 'username' ), $app->name, $app->email, '' );
-	if ( is_wp_error( $r ) ) epta_go( $back, esc_html( $r->get_error_message() ), 'error' );
+	if ( is_wp_error( $r ) ) epta_go( $back, esc_html( $r->get_error_message() . ( email_exists( $app->email ) ? ' If this person was a student here, ask for another email and add the teacher in the LMS.' : '' ) ), 'error' );
 	epta_update( $app->id, array( 'user_id' => (int) $r[0] ) );
 	epta_log( $app->id, 'team', 'Made a teacher account: ' . $r[1] );
 	$text = function_exists( 'epe_login_details_text' ) ? epe_login_details_text( $r[1], $r[2] ) : "Your Easy Peasy English portal login:\n\nUsername: {$r[1]}\nPassword: {$r[2]}";
@@ -140,6 +140,7 @@ epta_action( 'settings', function () {
 	$c = array_values( array_intersect( array_keys( epta_courses() ), array_map( 'strval', array_filter( (array) ( $_POST['courses'] ?? array() ), 'is_scalar' ) ) ) );
 	$o['courses'] = $c ? $c : array_keys( epta_courses() );
 	update_option( 'epta_settings', $o );
+	do_action( 'litespeed_purge_post', epta_page_id() );
 	epta_go( admin_url( 'admin.php?page=epta-settings' ), 'The settings are saved. ' . esc_html( $bad ), $bad ? 'warning' : 'success' );
 } );
 epta_action( 'testmail', function () {

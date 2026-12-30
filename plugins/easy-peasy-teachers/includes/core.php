@@ -132,10 +132,16 @@ function epta_draft_id( $key ) { return hash( 'sha256', $key ); }
 /** True while this visitor is under the limit. Many people share one mobile IP in Pakistan, so limits are wide. */
 function epta_allow( $what, $max, $add = 1, $ttl = DAY_IN_SECONDS ) {
 	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '';
+	if ( isset( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) $ip .= '|' . substr( (string) $_SERVER['HTTP_X_FORWARDED_FOR'], 0, 100 ); // behind a CDN many visitors can share one address
 	$k  = 'epta_rl_' . substr( hash_hmac( 'sha256', $what . '|' . $ip . '|' . floor( time() / $ttl ), wp_salt( 'nonce' ) ), 0, 32 );
 	$n  = (int) get_transient( $k );
+	// The forwarded address can be faked, so the whole website has a wide limit too.
+	$g  = 'epta_ra_' . $what . floor( time() / $ttl );
+	$all = (int) get_transient( $g );
+	if ( $all + $add > $max * 20 ) return false;
 	if ( $n + $add > $max ) return false;
 	set_transient( $k, $n + $add, $ttl );
+	set_transient( $g, $all + $add, $ttl );
 	return true;
 }
 

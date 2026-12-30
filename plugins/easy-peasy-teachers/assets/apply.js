@@ -44,6 +44,7 @@ function upload(file, name, kind, auth, path, chunk, onp, state) {
 			at = j.at; onp(at / file.size);
 			return step();
 		}, function (e) {
+			if (e.net) chunk = Math.max(131072, Math.floor(chunk / 2)); // slow internet: smaller pieces
 			if ((e.net || e.code === 'again' || e.status >= 502) && ++fails <= 6) return wait(Math.min(15000, 1000 * Math.pow(2, fails - 1))).then(step);
 			throw e;
 		});

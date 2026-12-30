@@ -1,7 +1,7 @@
 === Easy Peasy Teachers (Apply As A Teacher) ===
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 
 A "Become A Teacher" page (/become-a-teacher/) for Easy Peasy English.
 

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Easy Peasy Teachers (Apply As A Teacher)
  * Description: A "Become A Teacher" page where people apply to teach: step by step form, documents, English check, intro video, interview booking and a private status page. Applications are read under "Teacher Applications" in the WordPress admin.
- * Version:     1.0.2
+ * Version:     1.0.3
  * Author:      Easy Peasy English
  * Text Domain: easy-peasy-teachers
  * Requires at least: 6.0
@@ -10,7 +10,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'EPTA_VERSION', '1.0.2' );
+define( 'EPTA_VERSION', '1.0.3' );
 define( 'EPTA_FILE', __FILE__ );
 define( 'EPTA_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EPTA_URL', plugin_dir_url( __FILE__ ) );

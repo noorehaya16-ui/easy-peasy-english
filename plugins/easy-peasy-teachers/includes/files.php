@@ -7,7 +7,8 @@ function epta_private_dir( $make = false ) {
 	$d = trailingslashit( $u['basedir'] ) . 'epta-private';
 	if ( $make || ! is_dir( $d . '/parts' ) ) {
 		wp_mkdir_p( $d . '/parts' );
-		if ( ! file_exists( $d . '/.htaccess' ) ) @file_put_contents( $d . '/.htaccess', "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n" );
+		$ht = "<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteRule .* - [F,L]\n</IfModule>\n<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n";
+		if ( ! file_exists( $d . '/.htaccess' ) || file_get_contents( $d . '/.htaccess' ) !== $ht ) @file_put_contents( $d . '/.htaccess', $ht );
 		foreach ( array( $d, $d . '/parts' ) as $x ) if ( ! file_exists( $x . '/index.php' ) ) @file_put_contents( $x . '/index.php', "<?php // Silence.\n" );
 	}
 	return $d;
@@ -91,6 +92,8 @@ function epta_finish_file( $owner, $own, $kind, $k, $key, $part, $name, $total )
 	global $wpdb;
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	$chk = wp_check_filetype_and_ext( $part, $name, $k['m'] );
+	// Old Word files: servers often name their type differently, so look at the first bytes instead.
+	if ( ! $chk['ext'] && isset( $k['m']['doc'] ) && preg_match( '/\.doc$/i', $name ) && "\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1" === (string) file_get_contents( $part, false, null, 0, 8 ) ) $chk = array( 'ext' => 'doc', 'type' => 'application/msword' );
 	$bad = ! $chk['ext'] || ! $chk['type'];
 	if ( ! $bad && 'pdf' === $chk['ext'] ) $bad = false === strpos( (string) file_get_contents( $part, false, null, 0, 1024 ), '%PDF' );
 	if ( ! $bad && 0 === strpos( $chk['type'], 'image/' ) ) $bad = ! @getimagesize( $part );
@@ -106,7 +109,7 @@ function epta_finish_file( $owner, $own, $kind, $k, $key, $part, $name, $total )
 	$rel = $sub . '/' . wp_generate_password( 24, false ) . '.' . strtolower( $chk['ext'] );
 	if ( ! @rename( $part, epta_private_dir() . '/' . $rel ) ) return epta_err( 'The file could not be saved. Please try again.', 500 );
 	$app  = isset( $owner['app'] ) ? (int) $owner['app']->id : 0;
-	$row  = array( 'app_id' => $app, 'draft' => $app ? '' : $owner['draft'], 'uid' => $key, 'kind' => $kind, 'path' => $rel, 'name' => substr( $name, -200 ), 'mime' => $chk['type'], 'size' => $total, 'created' => time() );
+	$row  = array( 'app_id' => $app, 'draft' => $app ? '' : $owner['draft'], 'uid' => $key, 'kind' => $kind, 'path' => $rel, 'name' => function_exists( 'mb_substr' ) ? mb_substr( $name, -120 ) : 'file.' . strtolower( $chk['ext'] ), 'mime' => $chk['type'], 'size' => $total, 'created' => time() );
 	// Too many of this kind? One-file kinds replace the old file; the others say so.
 	epta_lock( 'own' . $own );
 	$cond = $app ? $wpdb->prepare( 'app_id = %d', $app ) : $wpdb->prepare( 'app_id = 0 AND draft = %s', $owner['draft'] );
