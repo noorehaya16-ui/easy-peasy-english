@@ -156,6 +156,11 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 22 Dec owner: student side recheck + highlight. Live theme CSS ke saath sab student pages (phone + laptop), hover/tap/check answers, har game khel kar check. Theek: Hello naam, table headings, Lessons done tile, Log out, active tab hover, phone par page chaurai, Lessons done sirf asal lessons gine. Eman ka 0/1: us ko 'My Body: Phonics And Song' release hua hai.
 
 ## Social Media (Instagram, TikTok, Facebook)
+- **30 Dec: Social Studio aur ye plan jur gaye (Easy Peasy Social 0.4.0, is branch mein; 0.3.0 ki zip ab na lagayein).** Naya tab "My Plan": 12 manzoor scripts, har ek apne din par draft. Video tayyar ho to usi draft mein lagti hai (tareeqa `plugins/easy-peasy-social/readme.txt` mein). Auto Pilot baqi din bharta hai. Naya script sirf owner ki haan ke baad `POST /epso/v1/plan`.
+- Owner, 30 Dec: "Abhi kch publish mt krna." Jab tak wo na kahein, kuch approve, schedule ya publish nahi.
+- Facebook, Instagram aur YouTube par post sirf Social Studio se ho, Supermetrics se nahi, warna ek post do dafa ja sakti hai. TikTok par haath se.
+- [ ] Owner: 0.4.0 zip upload, phir My Plan > Put In The Calendar; Accounts mein Facebook aur YouTube setup
+- [ ] Script 2 mein "SPEAK" likhne par link ka wada hai: owner batayein kaun sa link, phir Inbox ke tayyar jawab mein dalein
 - [x] 29 Dec: "Viral Content Aur Sales Plan" doc banaya (plan, 28 din ka calendar 4 se 31 January, 12 scripts): https://claude.ai/artifact/DDUp9T8RPMzUuRqQdAG1k7
 - [x] 29 Dec: owner ne scripts manzoor kin (owner ki apni awaz ke liye; ElevenLabs ke liye Devanagari script alag se dikhani hogi)
 - [x] 29 Dec owner: camera par nahi, sab videos Peasy animation mein aur awaz ElevenLabs se. Script 1 ka bina awaz sample banaya (tools/reels)

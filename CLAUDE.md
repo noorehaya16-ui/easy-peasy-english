@@ -15,6 +15,7 @@ Read this file, `FACTS.md`, `TASKS.md` and (for any lesson, quiz or game work) `
 | `plugins/easy-peasy-mascot/` | Peasy, the talking 3D homepage guide (shortcode `[easy_peasy_mascot]`) |
 | `mascot-preview/` | Stand-alone preview page of Peasy (published as a claude.ai artifact) |
 | `audio-tests/` | Short ElevenLabs test lines for pronunciation checks |
+| `plugins/easy-peasy-social/` | Social Studio (page /social-studio/, admins only): calendar, My Plan (approved video scripts), pictures, reels, Inbox, Results, publishing to Facebook, Instagram and YouTube |
 | `tools/figma-nav-plugin/` | Old Figma helper plugin |
 
 When a plugin changes: raise its version number, build a zip named `<plugin>-v<version>.zip` (folder name inside the zip = plugin folder), send it to the owner, and update `TASKS.md`. The owner uploads plugins herself.

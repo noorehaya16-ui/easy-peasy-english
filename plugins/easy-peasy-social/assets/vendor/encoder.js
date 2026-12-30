@@ -1,0 +1,2 @@
+/*! Mediabunny 1.66.8, MPL-2.0, https://github.com/Vanilagy/mediabunny (AAC part contains FFmpeg code, LGPL-2.1+) */
+import{d as o,e,h as r,i as a,j as t,k as c,l as u}from"./enc-ZYSDREDG.js";async function n(){(await import("./enc-AECILJ6Z.js")).registerAacEncoder()}export{a as AudioBufferSource,t as BufferTarget,r as CanvasSource,c as Mp4OutputFormat,u as Output,n as addAac,e as canEncodeAudio,o as canEncodeVideo};
