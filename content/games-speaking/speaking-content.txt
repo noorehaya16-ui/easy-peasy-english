@@ -66,7 +66,7 @@ What do you always pack for a trip? | I always pack ... / I never forget my ... 
 Your seat is broken on the plane. Ask politely for help. | Excuse me, my seat is not working. Could I ...? / Is it possible to change my seat? | seat, broken, change, cabin crew, politely | جہاز میں آپ کی سیٹ خراب ہے۔ ادب سے مدد مانگیں۔
 Which country would you like to visit and why? | I would like to visit ... because ... / I have always wanted to see ... | culture, history, nature, food, people | آپ کس ملک کی سیر کرنا چاہیں گے اور کیوں؟
 Give advice to someone flying for the first time. | My advice is to ... / You should ..., and don't forget to ... | arrive early, boarding pass, security, relax, ask | پہلی بار جہاز میں سفر کرنے والے کو مشورہ دیں۔
-Tell the taxi driver where to go and ask the fare. | Please take me to ... / How much will it cost to go to ...? | address, fare, meter, near, landmark | ٹیکسی ڈرائیور کو منزل بتائیں اور کرایہ پوچھیں۔
+Tell the taxi driver where to go and ask about the fare. | Please take me to ... / How much will it cost to go to ...? | address, fare, meter, near, landmark | ٹیکسی ڈرائیور کو منزل بتائیں اور کرایہ پوچھیں۔
 
 ## 4217 Can't Give Your Opinion? Speaking Cards (Adults B2)
 Should children have mobile phones? Give your opinion. | In my opinion, children should ... because ... / I partly agree, but ... | screen time, safety, contact, addiction, age | کیا بچوں کے پاس موبائل فون ہونے چاہئیں؟ اپنی رائے دیں۔
@@ -104,8 +104,8 @@ Say no politely to an unfair demand. | I'm afraid we can't agree to that because
 Ask for time to think before you agree. | Let me think about it and get back to you by ... / I need to check with my team first. | consider, get back to you, team, review, decision | ہاں کہنے سے پہلے سوچنے کا وقت مانگیں۔
 Summarise what both sides have agreed. | So, to summarise, we have agreed that ... / Just to confirm, you will ... and we will ... | summarise, confirm, agreed, next steps, in writing | دونوں فریقوں کی طے شدہ باتوں کا خلاصہ کریں۔
 Your boss offers you a small raise. Ask for more. | Thank you, I really appreciate it. However, ... / Considering my results this year, I was hoping for ... | raise, results, responsibility, market rate, value | باس آپ کو تھوڑی سی تنخواہ بڑھا رہے ہیں۔ زیادہ مانگیں۔
-The other side is silent. Keep the talk going. | What do you think about this option? / Would it help if we ...? | option, concern, suggest, open, middle ground | دوسرا فریق خاموش ہے۔ بات آگے بڑھائیں۔
-Find a middle point between two prices. | How about we meet in the middle at ...? / Would ... work for both of us? | middle, compromise, fair, both sides, deal | دو قیمتوں کے درمیان کا راستہ نکالیں۔
+The other side is silent. Keep the conversation going. | What do you think about this option? / Would it help if we ...? | option, concern, suggest, open, middle ground | دوسرا فریق خاموش ہے۔ بات آگے بڑھائیں۔
+Find a middle point between the two prices. | How about we meet in the middle at ...? / Would ... work for both of us? | middle, compromise, fair, both sides, deal | دو قیمتوں کے درمیان کا راستہ نکالیں۔
 Ask about payment terms. | What payment terms do you usually offer? / Could we pay in two parts? | payment terms, advance, instalments, invoice, due date | ادائیگی کی شرائط کے بارے میں پوچھیں۔
 The other person gets angry. Calm the situation. | I understand your concern. Let's look at ... / I can see why you feel that way. | concern, understand, calm, solution, together | دوسرا شخص غصے میں آ جاتا ہے۔ صورتحال کو ٹھنڈا کریں۔
 Close the deal and thank them. | Great, I think we have a deal. Thank you for ... / I look forward to working with you. | deal, contract, look forward, partnership, sign | معاہدہ مکمل کریں اور ان کا شکریہ ادا کریں۔
@@ -149,7 +149,7 @@ Do you have a garden or a roof? What is there? | Yes, we have a ... There are ..
 How many rooms are in your home? | There are ... rooms in my home. / We have ... bedrooms and a ... | rooms, bedroom, bathroom, kitchen, lounge | آپ کے گھر میں کتنے کمرے ہیں؟
 What do you see from your window? | From my window, I can see ... / I see a ... and some ... | window, street, trees, cars, birds | اپنی کھڑکی سے آپ کیا دیکھتے ہیں؟
 Where do you keep your school bag? | I keep my school bag on the ... / It is next to my ... | bag, table, chair, under, next to | آپ اپنا اسکول بیگ کہاں رکھتے ہیں؟
-What do you do in your home on Sunday? | On Sunday, I ... at home / I play ... with my ... | play, watch, help, clean, games | اتوار کو آپ گھر میں کیا کرتے ہیں؟
+What do you do at home on Sunday? | On Sunday, I ... at home / I play ... with my ... | play, watch, help, clean, games | اتوار کو آپ گھر میں کیا کرتے ہیں؟
 Draw your home with words. Say three things. | My home is ... It has a ... and a ... / Outside my home, there is ... | big, small, blue, gate, tree | لفظوں سے اپنے گھر کی تصویر بنائیں۔ تین باتیں بتائیں۔
 
 ## 4502 Story Stops After One Line? Story Cards (A2 Kids)

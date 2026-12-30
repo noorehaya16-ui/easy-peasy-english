@@ -158,7 +158,7 @@
 		if (/^would you\b/.test(l)) return ['Yes, I would, because ...', 'No, I wouldn\'t, because ...'];
 		if (/favou?rite/.test(l)) return ['My favourite ... is ... because ...', 'I really like ... because ...'];
 		if (/^why\b/.test(l)) return ['I think it is because ...', 'The main reason is ...'];
-		if (/^how (often|much|many|long)\b/.test(l)) return ['I usually ...', 'About ... I think.'];
+		if (/^how (often|much|many|long)\b/.test(l)) return ['I usually ...', 'About ..., I think.'];
 		if (/^how\b/.test(l)) return ['First, I ... Then, I ...', 'I usually ...'];
 		if (/^(what|which)\b/.test(l)) return ['I think ...', 'For me, it is ... because ...'];
 		if (/^(where|when|who)\b/.test(l)) return ['It is ...', 'Usually, ...'];
@@ -183,11 +183,11 @@
 		var bThink = btn('ezg-btn-light ezg-help-b', '@clock Think Time');
 		[bStart, bWords, bUrdu, bPlan, bThink].forEach(function (x) { helpRow.appendChild(x); });
 		var timer = el('div', 'ezg-talk-timer'); timer.hidden = true;
-		var mic = btn('ezg-btn-main ezg-speak-mic', '@mic Speak your answer');
+		var mic = btn('ezg-btn-main ezg-speak-mic', '@mic Speak Your Answer');
 		var ta = el('textarea', 'ezg-speak-text'); ta.rows = 3;
 		ta.placeholder = SR ? 'Press the microphone and speak in English. Your words appear here. You can also type.' : 'Type your answer in English here.';
 		var note = el('p', 'ezg-speak-note', SR ? '' : 'This browser cannot listen. Please type your answer, or open the game in Google Chrome to speak.');
-		var check = btn('ezg-btn-big', '@check Check my English');
+		var check = btn('ezg-btn-big', '@check Check My English');
 		var res = el('div', 'ezg-speak-res');
 		/* Record and listen to yourself (stays on this phone, never uploaded) */
 		var MR = window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
@@ -244,12 +244,12 @@
 			tIv = setInterval(function () {
 				left--; if (left > 0) { timer.textContent = 'Think in English: ' + left + ' seconds. Plan your answer, reason and example.'; return; }
 				clearInterval(tIv); tIv = null; EPG.sound.win(); timer.classList.add('ezg-go');
-				timer.textContent = SR ? 'Now speak! Press "Speak your answer".' : 'Now speak your answer out loud, then type it.';
+				timer.textContent = SR ? 'Now speak! Press "Speak Your Answer".' : 'Now speak your answer out loud, then type it.';
 				if (SR) EPG.shake(mic);
 			}, 1000);
 			g.timers && g.timers.push(tIv);
 		});
-		function stop() { if (on && t0) spokenSec += (Date.now() - t0) / 1000; t0 = 0; on = false; label(mic, '@mic Speak your answer'); mic.classList.remove('ezg-live'); if (rec) { try { rec.stop(); } catch (e) { /* ignore */ } } }
+		function stop() { if (on && t0) spokenSec += (Date.now() - t0) / 1000; t0 = 0; on = false; label(mic, '@mic Speak Your Answer'); mic.classList.remove('ezg-live'); if (rec) { try { rec.stop(); } catch (e) { /* ignore */ } } }
 		if (SR) mic.addEventListener('click', function () {
 			if (on) return stop();
 			clearT();
@@ -316,7 +316,7 @@
 			stop(); clearT();
 			var text = ta.value.trim();
 			if (!text) { res.textContent = 'Please speak or type your answer first.'; return; }
-			if (!d.rest || !d.nonce) { res.innerHTML = ''; res.appendChild(plan(text)); res.appendChild(el('p', 'ezg-speak-note', 'Log in to also check your grammar.')); return; }
+			if (!d.rest || !d.nonce) { res.innerHTML = ''; res.appendChild(plan(text)); res.appendChild(el('p', 'ezg-speak-note', 'Log in to check your grammar too.')); return; }
 			check.disabled = true; res.textContent = 'Checking…';
 			fetch(d.rest + 'check', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': d.nonce }, body: JSON.stringify({ text: text }) })
 				.then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
@@ -348,9 +348,9 @@
 				var ul = el('ul', 'ezg-speak-tips');
 				ms.forEach(function (m) { ul.appendChild(el('li', '', (m.fix ? '"' + t.substr(m.o, m.l) + '" → "' + m.fix + '": ' : '') + m.msg)); });
 				res.appendChild(ul);
-				var say = btn('ezg-btn-light', '@sound Listen to the better sentence', function () { EPG.speak(fixed.textContent.replace(/^Better:\s*/, '')); });
+				var say = btn('ezg-btn-light', '@sound Listen To The Better Sentence', function () { EPG.speak(fixed.textContent.replace(/^Better:\s*/, '')); });
 				res.appendChild(say);
-				res.appendChild(el('p', 'ezg-speak-note', 'Now say the better sentence out loud 2 times.'));
+				res.appendChild(el('p', 'ezg-speak-note', 'Now say the better sentence out loud twice.'));
 			}
 			res.appendChild(plan(t));
 			g.spoken = (g.spoken || 0) + t.split(/\s+/).filter(Boolean).length;
@@ -646,9 +646,9 @@
 			}
 			var row = el('div', 'ezg-row'), lv = d.levels || [], nx = lv[(this.level || 0) + 1];
 			if (lv.length > 1) box.insertBefore(el('div', 'ezg-result-level', 'Level ' + ((this.level || 0) + 1) + ' of ' + lv.length), box.firstChild);
-			row.appendChild(btn((nx && nx.open ? '' : 'ezg-btn-main ') + 'ezg-btn-big', '@replay Play again', function () { self.start(self.level); }));
-			if (nx && nx.open) row.appendChild(btn('ezg-btn-main ezg-btn-big', '@next Next level', function () { self.start(self.level + 1); }));
-			if (lv.length > 1) row.appendChild(btn('ezg-btn-big', 'All levels', function () { self.intro(); }));
+			row.appendChild(btn((nx && nx.open ? '' : 'ezg-btn-main ') + 'ezg-btn-big', '@replay Play Again', function () { self.start(self.level); }));
+			if (nx && nx.open) row.appendChild(btn('ezg-btn-main ezg-btn-big', '@next Next Level', function () { self.start(self.level + 1); }));
+			if (lv.length > 1) row.appendChild(btn('ezg-btn-big', 'All Levels', function () { self.intro(); }));
 			box.appendChild(row);
 			if (nx && !nx.open) { box.appendChild(this.levelCards(lv.slice((this.level || 0) + 1), (this.level || 0) + 1)); box.appendChild(this.premiumBox()); }
 			s.appendChild(box);

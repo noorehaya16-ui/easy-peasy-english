@@ -42,7 +42,7 @@ html.epg-isapp #epg-getapp,html.epw-isapp #epg-getapp,html.epe-isapp #epg-getapp
 </div>
 <div id="epg-getapp-box" hidden role="dialog" aria-modal="true" aria-label="Install The App">
 	<div class="epg-ga-card">
-		<div class="epg-ga-head"><img src="<?php echo esc_url( $icon ); ?>" alt="" width="56" height="56"><div><b>English Games App</b>Open the games in one tap, full screen.</div></div>
+		<div class="epg-ga-head"><img src="<?php echo esc_url( $icon ); ?>" alt="" width="56" height="56"><div><b>English Games App</b>Open the games full screen with one tap.</div></div>
 		<div class="epg-ga-how"></div>
 		<div class="epg-ga-row"><button type="button" class="epg-ga-go">Install Now</button><button type="button" class="epg-ga-close">Close</button></div>
 	</div>
