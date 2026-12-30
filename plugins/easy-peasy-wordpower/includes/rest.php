@@ -6,6 +6,7 @@
  *   GET  review           words due for review today
  *   POST mark             one answer on one word
  *   POST test             test marks
+ *   POST play             a finished arcade game (or 5 right in a row): daily missions, best scores, a little XP
  *   GET  report           totals and test history
  *   POST signup, login    free account (public)
  *   POST import           add words (admins only) - new batches arrive without a plugin update
@@ -21,6 +22,7 @@ add_action( 'rest_api_init', function () {
 	register_rest_route( $ns, '/review', array( 'methods' => 'GET', 'callback' => 'epw_rest_review', 'permission_callback' => $user ) );
 	register_rest_route( $ns, '/mark', array( 'methods' => 'POST', 'callback' => 'epw_rest_mark', 'permission_callback' => $user ) );
 	register_rest_route( $ns, '/test', array( 'methods' => 'POST', 'callback' => 'epw_rest_test', 'permission_callback' => $user ) );
+	register_rest_route( $ns, '/play', array( 'methods' => 'POST', 'callback' => 'epw_rest_play', 'permission_callback' => $user ) );
 	register_rest_route( $ns, '/report', array( 'methods' => 'GET', 'callback' => 'epw_rest_report', 'permission_callback' => $user ) );
 	register_rest_route( $ns, '/signup', array( 'methods' => 'POST', 'callback' => 'epw_rest_signup', 'permission_callback' => '__return_true' ) );
 	register_rest_route( $ns, '/login', array( 'methods' => 'POST', 'callback' => 'epw_rest_login', 'permission_callback' => '__return_true' ) );
@@ -82,7 +84,39 @@ function epw_stats( $uid ) {
 		'today'  => ( ( $day['d'] ?? '' ) === $today ) ? (int) $day['n'] : 0,
 		'goal'   => (int) epw_settings()['daily_goal'],
 		'due'    => $due,
-	);
+	) + epw_play_stats( $uid );
+}
+
+/** Today's games and best "in a row" (for the daily missions), and the best score of each game. */
+function epw_play_stats( $uid ) {
+	$p = get_user_meta( $uid, 'epw_plays', true );
+	$p = is_array( $p ) && ( $p['d'] ?? '' ) === epw_today() ? $p : array();
+	$b = get_user_meta( $uid, 'epw_best', true );
+	return array( 'plays' => (int) ( $p['n'] ?? 0 ), 'combo' => (int) ( $p['c'] ?? 0 ), 'bests' => (object) ( is_array( $b ) ? $b : array() ) );
+}
+
+/** A finished arcade game. XP is small and only for the first 10 games of a day. */
+function epw_rest_play( WP_REST_Request $req ) {
+	$uid   = get_current_user_id();
+	$game  = sanitize_key( (string) $req['game'] );
+	$score = min( 300, absint( $req['score'] ) );
+	$combo = min( 200, absint( $req['combo'] ) );
+	if ( ! in_array( $game, array( 'match', 'fire', 'build', 'picture', 'kids', 'combo' ), true ) ) return new WP_Error( 'epw_game', 'Unknown game.', array( 'status' => 400 ) );
+	$p = get_user_meta( $uid, 'epw_plays', true );
+	if ( ! is_array( $p ) || ( $p['d'] ?? '' ) !== epw_today() ) $p = array( 'd' => epw_today(), 'n' => 0, 'c' => 0 );
+	$p['c'] = max( (int) $p['c'], $combo );
+	$new = false;
+	if ( 'combo' !== $game ) {
+		$p['n'] = (int) $p['n'] + 1;
+		if ( 'kids' !== $game ) {
+			$b = get_user_meta( $uid, 'epw_best', true );
+			if ( ! is_array( $b ) ) $b = array();
+			if ( $score > (int) ( $b[ $game ] ?? 0 ) ) { $new = true; $b[ $game ] = $score; update_user_meta( $uid, 'epw_best', $b ); }
+			epw_add_activity( $uid, $p['n'] <= 10 ? min( 20, $score ) : 0, 0 );
+		}
+	}
+	update_user_meta( $uid, 'epw_plays', $p );
+	return rest_ensure_response( array( 'new_best' => $new, 'stats' => epw_stats( $uid ) ) );
 }
 
 function epw_stars( $pc ) { return $pc >= 90 ? 3 : ( $pc >= 70 ? 2 : ( $pc >= 50 ? 1 : 0 ) ); }

@@ -1,5 +1,8 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.24.0
+- **American And British English** in every lesson: a card with the words of that lesson that differ (another word, spelling or sound), each with an American and a British recording, how to say it and an example. "Which Accent Is It?" plays one and the student chooses. The word list is tools/listen-audio/accent-words.txt.
+
 ## 1.23.0
 Everything from 1.21.0 and 1.20.0 below, plus:
 - **IELTS page:** /ielts-preparation-course/ with the test at a glance, Academic or General Training, the 6-week plan, a practice question and a band calculator.

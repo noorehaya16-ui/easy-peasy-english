@@ -144,24 +144,115 @@
 	EPG.flash = function (e, cls) { e.classList.add(cls); setTimeout(function () { e.classList.remove(cls); }, 600); };
 
 
+	/* A speaking item can be a plain prompt or { q: prompt, st: [starters], w: [useful words], ur: 'Urdu meaning' } (1.6.3). */
+	EPG.lq = function (s) { return s && typeof s === 'object' && s.q !== undefined ? s.q : s; };
+
+	/* Sentence starters made from the question itself, when the game gives none. */
+	function autoStarters(q) {
+		q = String(q || '').trim(); var l = q.toLowerCase();
+		if (/^would you rather\b/.test(l)) return ['I would rather ... than ... because ...', 'For me, ... is better because ...'];
+		if (/^(do|does|did) you\b/.test(l)) return ['Yes, I do. I ... because ...', 'No, I don\'t. I prefer ... because ...'];
+		if (/^(are|were) you\b/.test(l)) return ['Yes, I am. I ...', 'No, I\'m not. I ...'];
+		if (/^have you( ever)?\b/.test(l)) return ['Yes, I have. Once, I ...', 'No, I haven\'t, but I would like to ...'];
+		if (/^(can|could) you\b/.test(l)) return ['Yes, I can. I ...', 'Not really, but I can ...'];
+		if (/^would you\b/.test(l)) return ['Yes, I would, because ...', 'No, I wouldn\'t, because ...'];
+		if (/favou?rite/.test(l)) return ['My favourite ... is ... because ...', 'I really like ... because ...'];
+		if (/^why\b/.test(l)) return ['I think it is because ...', 'The main reason is ...'];
+		if (/^how (often|much|many|long)\b/.test(l)) return ['I usually ...', 'About ..., I think.'];
+		if (/^how\b/.test(l)) return ['First, I ... Then, I ...', 'I usually ...'];
+		if (/^(what|which)\b/.test(l)) return ['I think ...', 'For me, it is ... because ...'];
+		if (/^(where|when|who)\b/.test(l)) return ['It is ...', 'Usually, ...'];
+		if (/^(describe|tell|talk|explain|say)\b/.test(l)) return ['I would like to talk about ...', 'First, ... Then, ... Finally, ...'];
+		if (/\?$/.test(q)) return ['In my opinion, ...', 'I think ... because ...'];
+		return ['I want to talk about ...', 'I think ... because ...'];
+	}
+	var MORE = { reason: ['Why do you think so?', 'Can you give one reason?'], example: ['Can you give an example?', 'When did this happen to you?'], more: ['What else can you say?', 'How did you feel?', 'What about your family or friends?'] };
+
 	/* ---------- Speak and check: the player answers out loud (or types), sees the words and the fixed English ---------- */
 	EPG.speakPanel = function (g) {
 		var d = g.d, SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-		var box = el('div', 'ezg-speak'), rec = null, on = false, base = '';
+		var box = el('div', 'ezg-speak'), rec = null, on = false, base = '', item = null, t0 = 0, spokenSec = 0, done = 0;
 		var q = el('div', 'ezg-speak-q');
-		var mic = btn('ezg-btn-main ezg-speak-mic', '@mic Speak your answer');
+		/* Help: the problems people have when they speak */
+		var helpRow = el('div', 'ezg-help-row');
+		var helpOut = el('div', 'ezg-help-out'); helpOut.hidden = true;
+		var bStart = btn('ezg-btn-light ezg-help-b', '@bulb Help Me Start');
+		var bWords = btn('ezg-btn-light ezg-help-b', '@flag Useful Words');
+		var bUrdu = btn('ezg-btn-light ezg-help-b', 'Urdu Meaning');
+		var bPlan = btn('ezg-btn-light ezg-help-b', '@check Answer Plan');
+		var bThink = btn('ezg-btn-light ezg-help-b', '@clock Think Time');
+		[bStart, bWords, bUrdu, bPlan, bThink].forEach(function (x) { helpRow.appendChild(x); });
+		var timer = el('div', 'ezg-talk-timer'); timer.hidden = true;
+		var mic = btn('ezg-btn-main ezg-speak-mic', '@mic Speak Your Answer');
 		var ta = el('textarea', 'ezg-speak-text'); ta.rows = 3;
 		ta.placeholder = SR ? 'Press the microphone and speak in English. Your words appear here. You can also type.' : 'Type your answer in English here.';
 		var note = el('p', 'ezg-speak-note', SR ? '' : 'This browser cannot listen. Please type your answer, or open the game in Google Chrome to speak.');
-		var check = btn('ezg-btn-big', '@check Check my English');
+		var check = btn('ezg-btn-big', '@check Check My English');
 		var res = el('div', 'ezg-speak-res');
+		/* Record and listen to yourself (stays on this phone, never uploaded) */
+		var MR = window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
+		var recRow = el('div', 'ezg-row ezg-rec-row'), recB = btn('ezg-btn-light', '@mic Record My Voice'), playB = btn('ezg-btn-light', '@play Listen To Myself');
+		var recNote = el('p', 'ezg-speak-note', 'Your recording stays on this device. It is not sent anywhere.');
+		var mr = null, chunks = [], audio = null, recOn = false; playB.hidden = true;
+		if (MR) { recRow.appendChild(recB); recRow.appendChild(playB); }
 		var row = el('div', 'ezg-row');
 		if (SR) row.appendChild(mic);
 		row.appendChild(check);
-		box.appendChild(q); box.appendChild(ta); if (!SR) box.appendChild(note); box.appendChild(row); box.appendChild(res);
-		function stop() { on = false; label(mic, '@mic Speak your answer'); mic.classList.remove('ezg-live'); if (rec) { try { rec.stop(); } catch (e) { /* ignore */ } } }
+		var count = el('p', 'ezg-speak-count'); count.hidden = true;
+		box.appendChild(q); box.appendChild(helpRow); box.appendChild(helpOut); box.appendChild(timer); box.appendChild(ta);
+		if (!SR) box.appendChild(note);
+		box.appendChild(row);
+		if (MR) { box.appendChild(recRow); recNote.hidden = true; box.appendChild(recNote); }
+		box.appendChild(res); box.appendChild(count);
+
+		function help(kind) {
+			var s = item && typeof item === 'object' ? item : {}, pq = EPG.lq(item), h = el('div', 'ezg-help-card ezg-help-' + kind);
+			helpOut.innerHTML = '';
+			if (kind === 'start') {
+				h.appendChild(el('b', '', 'Start your answer like this:'));
+				var ul = el('ul'); ((s.st && s.st.length) ? s.st : autoStarters(typeof pq === 'string' ? pq : '')).forEach(function (x) {
+					var li = el('li'), say = btn('ezg-chip', x, function () { ta.value = x.replace(/\s*\.\.\.\s*$/, ' ').replace(/\.\.\./g, '...'); ta.focus(); });
+					li.appendChild(say); ul.appendChild(li);
+				});
+				h.appendChild(ul); h.appendChild(el('p', 'ezg-speak-note', 'Tap a starter to put it in the box, then finish it in your own words.'));
+			} else if (kind === 'words') {
+				h.appendChild(el('b', '', 'Words you can use:'));
+				var w = (s.w && s.w.length) ? s.w : ['because', 'for example', 'usually', 'I think', 'I feel', 'also', 'but', 'so', 'then', 'finally'];
+				var wl = el('div', 'ezg-chips'); w.forEach(function (x) { wl.appendChild(btn('ezg-chip', x, function () { EPG.speak(x); })); });
+				h.appendChild(wl); h.appendChild(el('p', 'ezg-speak-note', 'Tap a word to hear it.'));
+			} else if (kind === 'urdu') {
+				if (s.ur) { var u = el('p', 'ezg-ur', s.ur); u.setAttribute('lang', 'ur'); u.setAttribute('dir', 'rtl'); h.appendChild(u); }
+				else { var u2 = el('p', 'ezg-ur', 'سوال کو آہستہ پڑھیں۔ مشکل لفظ پر Useful Words دیکھیں، پھر Help Me Start سے جملہ شروع کریں۔'); u2.setAttribute('lang', 'ur'); u2.setAttribute('dir', 'rtl'); h.appendChild(u2); }
+			} else if (kind === 'plan') {
+				h.appendChild(el('b', '', 'A good answer has 3 parts:'));
+				var ol = el('ol');
+				['Answer: say your answer in a full sentence.', 'Reason: say why. Use "because".', 'Example: give one example. Use "for example".'].forEach(function (x) { ol.appendChild(el('li', '', x)); });
+				h.appendChild(ol); h.appendChild(el('p', 'ezg-speak-note', 'Try to speak for 30 seconds, about 30 words.'));
+			}
+			helpOut.appendChild(h); helpOut.hidden = false;
+		}
+		bStart.addEventListener('click', function () { help('start'); });
+		bWords.addEventListener('click', function () { help('words'); });
+		bUrdu.addEventListener('click', function () { help('urdu'); });
+		bPlan.addEventListener('click', function () { help('plan'); });
+		/* Think Time: 15 seconds to plan in English, then speak */
+		var tIv = null;
+		function clearT() { if (tIv) { clearInterval(tIv); tIv = null; } timer.hidden = true; timer.classList.remove('ezg-go'); }
+		bThink.addEventListener('click', function () {
+			clearT(); var left = 15; timer.hidden = false;
+			timer.textContent = 'Think in English: ' + left + ' seconds. Plan your answer, reason and example.';
+			tIv = setInterval(function () {
+				left--; if (left > 0) { timer.textContent = 'Think in English: ' + left + ' seconds. Plan your answer, reason and example.'; return; }
+				clearInterval(tIv); tIv = null; EPG.sound.win(); timer.classList.add('ezg-go');
+				timer.textContent = SR ? 'Now speak! Press "Speak Your Answer".' : 'Now speak your answer out loud, then type it.';
+				if (SR) EPG.shake(mic);
+			}, 1000);
+			g.timers && g.timers.push(tIv);
+		});
+		function stop() { if (on && t0) spokenSec += (Date.now() - t0) / 1000; t0 = 0; on = false; label(mic, '@mic Speak Your Answer'); mic.classList.remove('ezg-live'); if (rec) { try { rec.stop(); } catch (e) { /* ignore */ } } }
 		if (SR) mic.addEventListener('click', function () {
 			if (on) return stop();
+			clearT();
 			if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) { /* ignore */ }
 			rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = true;
 			base = ta.value ? ta.value.replace(/\s+$/, '') + ' ' : '';
@@ -176,27 +267,69 @@
 				stop();
 			};
 			rec.onend = function () { if (on) stop(); };
-			try { rec.start(); on = true; label(mic, '@stop Stop'); mic.classList.add('ezg-live'); res.textContent = ''; } catch (e) { stop(); }
+			try { rec.start(); on = true; t0 = Date.now(); label(mic, '@stop Stop'); mic.classList.add('ezg-live'); res.textContent = ''; } catch (e) { stop(); }
 		});
+		if (MR) {
+			recB.addEventListener('click', function () {
+				if (recOn) { try { mr.stop(); } catch (e) { /* ignore */ } return; }
+				navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
+					chunks = []; mr = new MediaRecorder(st);
+					mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+					mr.onstop = function () {
+						recOn = false; label(recB, '@mic Record Again'); recB.classList.remove('ezg-live');
+						st.getTracks().forEach(function (t) { t.stop(); });
+						if (audio && audio.src) try { URL.revokeObjectURL(audio.src); } catch (e) { /* ignore */ }
+						audio = new Audio(URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || 'audio/webm' })));
+						playB.hidden = false;
+					};
+					mr.start(); recOn = true; recNote.hidden = false; label(recB, '@stop Stop Recording'); recB.classList.add('ezg-live');
+				}).catch(function () { recNote.hidden = false; recNote.textContent = 'Please allow the microphone for this website to record your voice.'; });
+			});
+			playB.addEventListener('click', function () { if (audio) { try { audio.currentTime = 0; audio.play(); } catch (e) { /* ignore */ } } });
+		}
+		/* Checks the answer has the 3 parts, and asks one question to make it longer */
+		function plan(text) {
+			var l = ' ' + text.toLowerCase() + ' ', words = text.split(/\s+/).filter(Boolean).length;
+			var sent = text.split(/[.!?]+/).filter(function (x) { return x.trim().split(/\s+/).length >= 3; }).length || (words >= 6 ? 1 : 0);
+			var parts = [
+				['Full answer (8 words or more)', words >= 8],
+				['Reason (because, so, that is why)', /\b(because|so|since|that's why|that is why|the reason)\b/.test(l)],
+				['Example (for example, for instance, like)', /\b(for example|for instance|such as|like when|once|last (week|year|month|time))\b/.test(l)],
+				['Two or more sentences', sent >= 2]
+			];
+			var w = el('div', 'ezg-plan-check');
+			parts.forEach(function (p) { var r = el('div', 'ezg-plan-i ' + (p[1] ? 'is-ok' : 'is-no')); r.appendChild(svg(p[1] ? 'check' : 'x', 16)); r.appendChild(document.createTextNode(' ' + p[0])); w.appendChild(r); });
+			var miss = !parts[1][1] ? MORE.reason : !parts[2][1] ? MORE.example : (words < 30 ? MORE.more : null);
+			if (miss) {
+				var m = miss[Math.floor(Math.random() * miss.length)];
+				var sm = el('div', 'ezg-say-more'); sm.appendChild(el('b', '', 'Say More: ')); sm.appendChild(document.createTextNode(m));
+				w.appendChild(sm);
+			}
+			var sec = Math.round(spokenSec);
+			if (sec >= 5) w.appendChild(el('p', 'ezg-speak-note', 'You spoke for ' + sec + ' seconds, about ' + Math.round(words / sec * 60) + ' words a minute.'));
+			var again = btn('ezg-btn-light', '@replay Try Again Better', function () { ta.value = ''; res.innerHTML = ''; spokenSec = 0; help('start'); ta.focus(); });
+			var r2 = el('div', 'ezg-row'); r2.appendChild(again); w.appendChild(r2);
+			if (words >= 8) { done++; count.hidden = false; count.textContent = 'Answers spoken: ' + done; }
+			return w;
+		}
 		check.addEventListener('click', function () {
-			stop();
+			stop(); clearT();
 			var text = ta.value.trim();
 			if (!text) { res.textContent = 'Please speak or type your answer first.'; return; }
-			if (!d.rest || !d.nonce) { res.textContent = 'Please log in to check your English.'; return; }
+			if (!d.rest || !d.nonce) { res.innerHTML = ''; res.appendChild(plan(text)); res.appendChild(el('p', 'ezg-speak-note', 'Log in to check your grammar too.')); return; }
 			check.disabled = true; res.textContent = 'Checking…';
 			fetch(d.rest + 'check', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': d.nonce }, body: JSON.stringify({ text: text }) })
 				.then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
 				.then(function (r) { check.disabled = false; if (!r.ok) { res.textContent = (r.j && r.j.message) || 'Please try again.'; return; } show(r.j); })
-				.catch(function () { check.disabled = false; res.textContent = 'No internet connection. Please try again.'; });
+				.catch(function () { check.disabled = false; res.innerHTML = ''; res.appendChild(plan(text)); res.appendChild(el('p', 'ezg-speak-note', 'No internet connection, so the grammar was not checked.')); });
 		});
 		function show(j) {
 			res.innerHTML = '';
 			var t = j.text, ms = (j.matches || []).slice().sort(function (a, b) { return a.o - b.o; });
-			var words = t.split(/\s+/).filter(Boolean).length;
 			var head = el('div', 'ezg-speak-head ' + (ms.length ? 'has-fix' : 'is-good'));
 			head.textContent = ms.length ? (ms.length === 1 ? '1 thing to fix' : ms.length + ' things to fix') : 'Great English! No mistakes found.';
 			res.appendChild(head);
-			var said = el('div', 'ezg-speak-line'), fixed = el('div', 'ezg-speak-line ezg-speak-fixed'), pos = 0, out = '';
+			var said = el('div', 'ezg-speak-line'), fixed = el('div', 'ezg-speak-line ezg-speak-fixed'), pos = 0;
 			said.appendChild(el('span', 'ezg-speak-lab', 'You said: '));
 			fixed.appendChild(el('span', 'ezg-speak-lab', 'Better: '));
 			ms.forEach(function (m) {
@@ -215,21 +348,27 @@
 				var ul = el('ul', 'ezg-speak-tips');
 				ms.forEach(function (m) { ul.appendChild(el('li', '', (m.fix ? '"' + t.substr(m.o, m.l) + '" → "' + m.fix + '": ' : '') + m.msg)); });
 				res.appendChild(ul);
-				var say = btn('ezg-btn-light', '@sound Listen to the better sentence', function () { EPG.speak(fixed.textContent.replace(/^Better:\s*/, '')); });
+				var say = btn('ezg-btn-light', '@sound Listen To The Better Sentence', function () { EPG.speak(fixed.textContent.replace(/^Better:\s*/, '')); });
 				res.appendChild(say);
+				res.appendChild(el('p', 'ezg-speak-note', 'Now say the better sentence out loud twice.'));
 			}
-			res.appendChild(el('p', 'ezg-speak-note', words + (words === 1 ? ' word' : ' words') + '. ' + (words < 8 ? 'Try to say more: give a reason or an example.' : 'Good long answer!')));
-			g.spoken = (g.spoken || 0) + words;
+			res.appendChild(plan(t));
+			g.spoken = (g.spoken || 0) + t.split(/\s+/).filter(Boolean).length;
 		}
-		box.ask = function (prompt) {
-			stop(); ta.value = ''; res.innerHTML = '';
-			q.textContent = prompt && typeof prompt === 'string' ? prompt : '';
-			q.hidden = !q.textContent;
+		box.ask = function (it) {
+			stop(); clearT(); ta.value = ''; res.innerHTML = ''; helpOut.innerHTML = ''; helpOut.hidden = true; spokenSec = 0;
+			item = it === '' ? null : it;
+			var pq = EPG.lq(item);
+			q.textContent = ''; q.hidden = true;
+			bUrdu.hidden = !(item && typeof item === 'object' && item.ur);
+			if (playB) playB.hidden = true;
+			if (MR) label(recB, '@mic Record My Voice');
 			box.hidden = false;
+			return pq;
 		};
-		box.stop = stop;
+		box.stop = function () { stop(); clearT(); if (recOn && mr) try { mr.stop(); } catch (e) { /* ignore */ } };
 		box.hidden = true;
-		g.onStop = stop;
+		g.onStop = box.stop;
 		return box;
 	};
 
@@ -507,9 +646,9 @@
 			}
 			var row = el('div', 'ezg-row'), lv = d.levels || [], nx = lv[(this.level || 0) + 1];
 			if (lv.length > 1) box.insertBefore(el('div', 'ezg-result-level', 'Level ' + ((this.level || 0) + 1) + ' of ' + lv.length), box.firstChild);
-			row.appendChild(btn((nx && nx.open ? '' : 'ezg-btn-main ') + 'ezg-btn-big', '@replay Play again', function () { self.start(self.level); }));
-			if (nx && nx.open) row.appendChild(btn('ezg-btn-main ezg-btn-big', '@next Next level', function () { self.start(self.level + 1); }));
-			if (lv.length > 1) row.appendChild(btn('ezg-btn-big', 'All levels', function () { self.intro(); }));
+			row.appendChild(btn((nx && nx.open ? '' : 'ezg-btn-main ') + 'ezg-btn-big', '@replay Play Again', function () { self.start(self.level); }));
+			if (nx && nx.open) row.appendChild(btn('ezg-btn-main ezg-btn-big', '@next Next Level', function () { self.start(self.level + 1); }));
+			if (lv.length > 1) row.appendChild(btn('ezg-btn-big', 'All Levels', function () { self.intro(); }));
 			box.appendChild(row);
 			if (nx && !nx.open) { box.appendChild(this.levelCards(lv.slice((this.level || 0) + 1), (this.level || 0) + 1)); box.appendChild(this.premiumBox()); }
 			s.appendChild(box);

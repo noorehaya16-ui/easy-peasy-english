@@ -1,5 +1,5 @@
 === Easy Peasy WordPower ===
-Stable tag: 0.5.1
+Stable tag: 0.6.0
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -17,6 +17,13 @@ Word order uses wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq), da
 Meanings, Urdu and examples are written by Easy Peasy English.
 
 == Changelog ==
+= 0.6.0 =
+* Four quick games with the words of any set: Match Up, Quick Fire (45 seconds), Word Builder and Picture Pick. "Play A Quick Game" on the home page starts one straight away.
+* Daily Missions: learn new words, play 2 games and get 5 right in a row.
+* Levels with names (Word Starter to Word Master) that grow with XP, and 9 badges in My Report.
+* Answers in a row are counted, with soft sounds (can be turned off) and paper confetti for good results.
+* Kids stations have picture questions, and the best score of each game is kept.
+
 = 0.5.1 =
 * Fixed: 0.5.0 stopped the whole website (two functions with the same name). Do not use the 0.5.0 zip.
 

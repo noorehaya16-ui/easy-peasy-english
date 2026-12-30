@@ -109,7 +109,7 @@
 					ex.appendChild(el('div', 'ezg-tf-verdict', (ok ? 'Correct! ' : 'Not quite. ') + 'It is ' + (q.v ? 'TRUE' : 'FALSE') + '.'));
 					if (q.why) ex.appendChild(el('p', 'ezg-tf-en', q.why));
 					if (q.why_ur) { var ur = el('p', 'ezg-tf-ur', q.why_ur); ur.setAttribute('dir', 'rtl'); ur.setAttribute('lang', 'ur'); ex.appendChild(ur); }
-					var nx = btn('ezg-btn-main ezg-tf-next', i >= qs.length ? 'See my score' : 'Next', function () { g.resume(); next(); });
+					var nx = btn('ezg-btn-main ezg-tf-next', i >= qs.length ? 'See My Score' : 'Next', function () { g.resume(); next(); });
 					ex.appendChild(nx);
 					wrap.appendChild(ex);
 					try { nx.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
@@ -197,7 +197,7 @@
 					good === rows.length ? EPG.sound.ok() : EPG.sound.bad();
 					g.track(correct, all.length);
 					check.disabled = false;
-					check.textContent = p + 1 < pages.length ? 'Next →' : 'See my score';
+					check.textContent = p + 1 < pages.length ? 'Next →' : 'See My Score';
 					return;
 				}
 				p++;
@@ -295,7 +295,7 @@
 			inner.appendChild(f); inner.appendChild(b); card.appendChild(inner);
 			var row = el('div', 'ezg-row');
 			var say = btn('ezg-btn-light', '@sound Listen', function () { EPG.speak(card.classList.contains('ezg-open') && !EPG.isImg(it.b) ? it.b : (EPG.isImg(it.a) ? '' : it.a)); });
-			var no = btn('ezg-btn-light ezg-no', '@x Not yet'), yes = btn('ezg-btn-main ezg-yes', '@check I knew it');
+			var no = btn('ezg-btn-light ezg-no', '@x Not Yet'), yes = btn('ezg-btn-main ezg-yes', '@check I Knew It');
 			no.hidden = yes.hidden = true;
 			card.addEventListener('click', function () {
 				card.classList.toggle('ezg-open'); EPG.sound.flip();
@@ -486,7 +486,7 @@
 			g.addScore(good2); good2 === order.length ? EPG.sound.ok() : EPG.sound.bad();
 			var ans = el('div', 'ezg-fix', 'Right order: ' + items.map(function (s) { return EPG.isImg(s) ? '[picture]' : s; }).join(' → '));
 			if (good2 < order.length) g.stage.insertBefore(ans, check.parentNode);
-			check.textContent = 'See my score';
+			check.textContent = 'See My Score';
 		});
 		g.stage.appendChild(list);
 		var row = el('div', 'ezg-row'); row.appendChild(check); g.stage.appendChild(row);
@@ -505,7 +505,7 @@
 		var rm = document.createElement('input'); rm.type = 'checkbox';
 		removeBox.appendChild(rm); removeBox.appendChild(document.createTextNode(' Remove the item after it is picked'));
 		var spin = btn('ezg-btn-main ezg-btn-big', '@spin Spin');
-		var reset = btn('ezg-btn-light', '@undo Put all items back');
+		var reset = btn('ezg-btn-light', '@undo Put All Items Back');
 		function draw() {
 			var n = list.length, seg = 360 / n, NS = 'http://www.w3.org/2000/svg';
 			var svg = document.createElementNS(NS, 'svg');
@@ -522,7 +522,7 @@
 				svg.appendChild(path);
 				var mid = (k + 0.5) * seg - 90;
 				var t = document.createElementNS(NS, 'text');
-				var label = EPG.isImg(s) ? '[picture]' : String(s);
+				var s0 = EPG.lq(s), label = EPG.isImg(s0) ? '[picture]' : String(s0);
 				if (label.length > 16) label = label.slice(0, 15) + '…';
 				t.textContent = label;
 				t.setAttribute('x', '56'); t.setAttribute('y', '0');
@@ -549,9 +549,9 @@
 			g.later(function () {
 				clearInterval(tick);
 				spinning = false; EPG.sound.win();
-				out.innerHTML = ''; out.appendChild(side(list[k])); out.classList.add('ezg-show');
-				if (!EPG.isImg(list[k])) EPG.speak(list[k]);
-				talk.ask('');
+				out.innerHTML = ''; out.appendChild(side(EPG.lq(list[k]))); out.classList.add('ezg-show');
+				if (!EPG.isImg(EPG.lq(list[k]))) EPG.speak(EPG.lq(list[k]));
+				talk.ask(list[k]);
 				if (rm.checked) { list.splice(k, 1); g.later(function () { rot = 0; holder.style.transition = 'none'; holder.style.transform = 'rotate(0deg)'; void holder.offsetWidth; holder.style.transition = ''; draw(); }, 1200); }
 			}, 4200);
 		});
@@ -583,17 +583,17 @@
 			b.addEventListener('click', function () {
 				if (b.classList.contains('ezg-opened')) return;
 				b.classList.add('ezg-opened'); b.textContent = ''; b.appendChild(EPG.svg('check', 22)); opened++; EPG.sound.pop();
-				popBody.innerHTML = ''; popBody.appendChild(side(s));
-				say.hidden = EPG.isImg(s);
-				say.onclick = function () { EPG.speak(s); };
-				talk.ask('');
+				popBody.innerHTML = ''; popBody.appendChild(side(EPG.lq(s)));
+				say.hidden = EPG.isImg(EPG.lq(s));
+				say.onclick = function () { EPG.speak(EPG.lq(s)); };
+				talk.ask(s);
 				pop.hidden = false; close.focus();
 				g.progress(opened, list.length);
 			});
 			grid.appendChild(b);
 		});
 		g.stage.appendChild(grid); g.stage.appendChild(pop);
-		var row = el('div', 'ezg-row'); row.appendChild(btn('ezg-btn-light', '@shuffle Mix the boxes again', function () { g.start(); })); g.stage.appendChild(row);
+		var row = el('div', 'ezg-row'); row.appendChild(btn('ezg-btn-light', '@shuffle Mix The Boxes Again', function () { g.start(); })); g.stage.appendChild(row);
 	};
 
 	/* ---------- Speaking Cards ---------- */
@@ -609,8 +609,8 @@
 			var s = deck[i++];
 			card.classList.remove('ezg-deal'); void card.offsetWidth; card.classList.add('ezg-deal');
 			EPG.sound.flip();
-			face.innerHTML = ''; face.appendChild(side(s));
-			talk.ask('');
+			face.innerHTML = ''; face.appendChild(side(EPG.lq(s)));
+			talk.ask(s);
 			info.textContent = i >= deck.length ? 'That was the last card. Tap to shuffle and start again.' : (deck.length - i) + ' cards left · tap for the next card';
 			g.progress(i, deck.length);
 		});

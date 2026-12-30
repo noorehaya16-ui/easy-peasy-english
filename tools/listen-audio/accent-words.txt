@@ -1,0 +1,141 @@
+flat;w;\b(a|our|your|new|bedroom|small|the|his|two|same) flats?\b(?! (voice|place|part|dish|square|surface|piece));apartment;flat;;;I live in a small apartment.;I live in a small flat.
+lift;w;\b(the|a|good|no) lift\b(?!↗);elevator;lift;;;Let's take the elevator.;Let's take the lift.
+holiday;w;\b(last|on|great|for a|for the|school) holiday\b;vacation;holiday;;;We are on vacation this week.;We are on holiday this week.
+film;w;\bfilms?\b;movie;film;;;Let's watch a movie tonight.;Let's watch a film tonight.
+chips;w;\bchips\b;fries;chips;;;I like burgers and fries.;I like burgers and chips.
+biscuit;w;\bbiscuits?\b;cookie;biscuit;;;Would you like a cookie with your tea?;Would you like a biscuit with your tea?
+sweets;w;\bsweets\b;candy;sweets;;;Don't eat too much candy.;Don't eat too many sweets.
+bill;w;\bhave the bill\b|ask for the bill;check;bill;;;Can we have the check, please?;Can we have the bill, please?
+garden;w;\bgardens?\b;yard;garden;;;The children are playing in the yard.;The children are playing in the garden.
+autumn;w;\bautumn\b;fall;autumn;;;Leaves turn yellow in the fall.;Leaves turn yellow in autumn.
+petrol;w;\bpetrol\b;gas;petrol;;;The car needs gas.;The car needs petrol.
+rubbish;w;\bthe rubbish\b|your rubbish|burning rubbish;trash;rubbish;;;Please take out the trash.;Please take out the rubbish.
+mobile;w;\bmobile phones?\b;cell phone;mobile phone;;;Where is my cell phone?;Where is my mobile phone?
+football;w;\bfootball\b;soccer;football;;;They play soccer after school.;They play football after school.
+weekend;w;\bat the weekend\b;on the weekend;at the weekend;;;We play cricket on the weekend.;We play cricket at the weekend.
+carpark;w;\bcar park\b;parking lot;car park;;;The parking lot is full.;The car park is full.
+timetable;w;\btimetable\b;schedule;timetable;;;Look at the train schedule.;Look at the train timetable.
+surname;w;\bsurname\b;last name;surname;;;How do you spell your last name?;How do you spell your surname?
+bin;w;\bbin\b;trash can;bin;;;Put it in the trash can.;Put it in the bin.
+motorway;w;\bmotorway\b;highway;motorway;;;The highway is busy today.;The motorway is busy today.
+cv;w;\bCV\b;résumé;CV;;;Please send us your résumé.;Please send us your CV.
+postman;w;\bpostman\b;mail carrier;postman;;;The mail carrier comes at ten.;The postman comes at ten.
+parcel;w;\bparcels?\b;package;parcel;;;There is a package for you.;There is a parcel for you.
+trousers;w;\btrousers\b;pants;trousers;;;He is wearing black pants.;He is wearing black trousers.
+torch;w;\btorch\b;flashlight;torch;;;Turn on the flashlight.;Turn on the torch.
+cinema;w;\bcinema\b;movie theater;cinema;;;Let's go to the movie theater.;Let's go to the cinema.
+takeaway;w;\btakeaway\b;takeout;takeaway;;;Let's get takeout tonight.;Let's get a takeaway tonight.
+wardrobe;w;\bwardrobe\b;closet;wardrobe;;;Your shirt is in the closet.;Your shirt is in the wardrobe.
+aeroplane;w;\baeroplane\b;airplane;aeroplane;;;I can see an airplane.;I can see an aeroplane.
+waistcoat;w;\bwaistcoat\b;vest;waistcoat;;;He is wearing a black vest.;He is wearing a black waistcoat.
+maths;w;\b[Mm]aths\b;math;maths;;;I have a math test today.;I have a maths test today.
+shop;w;\b(the|this|a|every|to) shop\b(?! assistant);store;shop;;;The store opens at nine.;The shop opens at nine.
+ill;w;\b(was|is|am|are|felt|feel|very) ill\b;sick;ill;;;She is sick today.;She is ill today.
+ground;w;\bground floor\b;first floor;ground floor;;;The office is on the first floor.;The office is on the ground floor.
+colour;s;\bcolou?rs?\b;color;colour;KUL-er;KUL-uh;What color is it?;What colour is it?
+favourite;s;\b[Ff]avourite\b;favorite;favourite;FAY-vrit;FAY-vrit;Red is my favorite.;Red is my favourite.
+neighbour;s;\b[Nn]eighbours?\b;neighbor;neighbour;NAY-ber;NAY-buh;My neighbor is very kind.;My neighbour is very kind.
+centre;s;\bcentre\b;center;centre;SEN-ter;SEN-tuh;The shop is in the center of the city.;The shop is in the centre of the city.
+grey;s;\bgrey\b;gray;grey;GRAY;GRAY;The sky is gray today.;The sky is grey today.
+metre;s;\bmetres?\b;meter;metre;MEE-der;MEE-tuh;The table is one meter long.;The table is one metre long.
+litre;s;\blitres?\b;liter;litre;LEE-der;LEE-tuh;I need one liter of milk.;I need one litre of milk.
+practise;s;\bpractis(e|ed|es|ing)\b;practice;practise;PRAK-tis;PRAK-tis;I practice every day.;I practise every day.
+apologise;s;\b[Aa]pologis(e|es|ed|ing)\b;apologize;apologise;uh-PAH-luh-jize;uh-POL-uh-jize;I apologize for the delay.;I apologise for the delay.
+summarise;s;\b[Ss]ummaris(e|ed|es|ing)\b;summarize;summarise;SUM-uh-rize;SUM-uh-rize;Let me summarize the main points.;Let me summarise the main points.
+organise;s;\b[Oo]rganis(e|ed|es|er|ers|ing)\b;organize;organise;OR-guh-nize;AW-guh-nize;Can you organize the party?;Can you organise the party?
+realise;s;\brealis(e|ed)\b;realize;realise;REE-uh-lize;REE-uh-lize;Did you realize it was late?;Did you realise it was late?
+cancelled;s;\bcancelled\b;canceled;cancelled;KAN-suld;KAN-suld;The class is canceled today.;The class is cancelled today.
+travelling;s;\btravell(ing|ed)\b;traveling;travelling;TRAV-ling;TRAV-ling;I love traveling by train.;I love travelling by train.
+humour;s;\bhumour\b;humor;humour;HYOO-mer;HYOO-muh;He has a good sense of humor.;He has a good sense of humour.
+honour;s;\bhonour\b;honor;honour;AH-ner;ON-uh;It is an honor to meet you.;It is an honour to meet you.
+yoghurt;s;\byoghurt\b;yogurt;yoghurt;YOH-gert;YOG-ut;I eat yogurt with rice.;I eat yoghurt with rice.
+jewellery;s;\bjewellery\b;jewelry;jewellery;JOO-ul-ree;JOO-ul-ree;She sells jewelry.;She sells jewellery.
+theatre;s;\btheatre\b;theater;theatre;THEE-uh-der;THEE-uh-tuh;The theater is near the park.;The theatre is near the park.
+cheque;s;\bcheque\b;check;cheque;CHEK;CHEK;Can I pay by check?;Can I pay by cheque?
+tyre;s;\btyres?\b;tire;tyre;TIRE;TIE-uh;The car has a flat tire.;The car has a flat tyre.
+cosy;s;\bcosy\b;cozy;cosy;KOH-zee;KOH-zee;The room is warm and cozy.;The room is warm and cosy.
+water;t;\b[Ww]ater\b;;water;WAW-der;WAW-tuh;Can I have some water, please?
+better;t;\bbetter\b;;better;BED-er;BET-uh;I feel better today.
+letter;t;\bletters?\b;;letter;LED-er;LET-uh;I wrote a letter to my friend.
+little;t;\blittle\b;;little;LID-ul;LIT-ul;I have a little brother.
+city;t;\bcity\b;;city;SID-ee;SIT-ee;Lahore is a big city.
+forty;t;\bforty\b;;forty;FOR-dee;FAW-tee;My father is forty.
+thirty;t;\bthirty\b;;thirty;THUR-dee;THUH-tee;The bus leaves at two thirty.
+party;t;\bparty\b;;party;PAR-dee;PAH-tee;Are you coming to the party?
+meeting;t;\bmeetings?\b;;meeting;MEE-ding;MEE-ting;The meeting starts at ten.
+waiting;t;\bwaiting\b;;waiting;WAY-ding;WAY-ting;I am waiting for the bus.
+eating;t;\beating\b;;eating;EE-ding;EE-ting;We are eating dinner.
+beautiful;t;\bbeautiful\b;;beautiful;BYOO-duh-ful;BYOO-tih-ful;What a beautiful day!
+photo;t;\bphotos?\b;;photo;FOH-doh;FOH-toh;Look at this photo.
+daughter;t;\bdaughters?\b;;daughter;DAW-der;DAW-tuh;My daughter is ten.
+bottle;t;\bbottles?\b;;bottle;BAH-dul;BOT-ul;I need a bottle of milk.
+dirty;t;\bdirty\b;;dirty;DUR-dee;DUH-tee;My shoes are dirty.
+pretty;t;\bpretty\b;;pretty;PRID-ee;PRIT-ee;That is a pretty dress.
+writer;t;\bwriter\b;;writer;RYE-der;RYE-tuh;She is a famous writer.
+sweater;t;\bsweater\b;;sweater;SWED-er;SWET-uh;Wear your sweater today.
+computer;t;\bcomputers?\b;;computer;kum-PYOO-der;kum-PYOO-tuh;I work on a computer.
+cant;a;\b[Cc]an['’]t\b;;can't;KANT;KAHNT;I can't find my keys.
+class;a;\b[Cc]lass\b;;class;KLAS;KLAHS;My class starts at nine.
+ask;a;\b(to|can|could|may|I|you|we|me) ask\b|\basked\b;;ask;ASK;AHSK;Can I ask a question?
+answer;a;\banswered\b|\b(an|the|her|his|your) answer\b;;answer;AN-ser;AHN-suh;That is a good answer.
+fast;a;\bfast\b;;fast;FAST;FAHST;He runs very fast.
+half;a;\bhalf\b;;half;HAF;HAHF;It is half past six.
+aunt;a;\baunt\b|\bAunt\b;;aunt;ANT;AHNT;My aunt lives in Multan.
+laugh;a;\blaugh(s|ed|ing)?\b;;laugh;LAF;LAHF;His jokes make me laugh.
+glass;a;\bglass\b;;glass;GLAS;GLAHS;Can I have a glass of milk?
+grass;a;\bgrass\b;;grass;GRAS;GRAHS;The goat eats grass.
+plant;a;\bplants?\b;;plant;PLANT;PLAHNT;This plant needs sun.
+bath;a;\bbath\b;;bath;BATH;BAHTH;The baby is in the bath.
+dance;a;\bdanc(e|ing)\b;;dance;DANS;DAHNS;They dance at the wedding.
+staff;a;\bstaff\b;;staff;STAF;STAHF;Our staff helped me.
+past;a;\bpast\b;;past;PAST;PAHST;It is ten past four.
+last;a;\blast\b;;last;LAST;LAHST;I saw her last week.
+afternoon;a;\bafternoon\b;;afternoon;af-ter-NOON;ahf-tuh-NOON;Good afternoon, everyone.
+banana;a;\bbananas?\b;;banana;buh-NAN-uh;buh-NAH-nuh;I eat a banana every day.
+tomato;x;\btomato(es)?\b;;tomato;tuh-MAY-doh;tuh-MAH-toh;I need one tomato.
+hot;o;\bhot\b;;hot;HAHT;HOT;The tea is very hot.
+job;o;\bjobs?\b;;job;JAHB;JOB;She has a new job.
+box;o;\bbox(es)?\b;;box;BAHKS;BOKS;What is in the box?
+stop;o;\bstop(ped)?\b;;stop;STAHP;STOP;The bus stop is near.
+doctor;o;\b[Dd]octors?\b;;doctor;DAHK-ter;DOK-tuh;The doctor is very kind.
+clock;o;\bclock\b;;clock;KLAHK;KLOK;Look at the clock.
+office;o;\boffice\b;;office;AH-fis;OF-is;My office is near here.
+problem;o;\bproblems?\b;;problem;PRAH-blum;PROB-lum;It is not a problem.
+shopping;o;\bshopping\b;;shopping;SHAH-ping;SHOP-ing;We go shopping on Sunday.
+hospital;o;\bhospital\b;;hospital;HAH-spih-dul;HOS-pih-tul;The hospital is on this road.
+car;r;\bcars?\b;;car;KAR;KAH;My car is red.
+park;r;\bpark\b;;park;PARK;PAHK;We play in the park.
+card;r;\bcards?\b;;card;KARD;KAHD;Can I pay by card?
+number;r;\bnumber\b;;number;NUM-ber;NUM-buh;What is your phone number?
+mother;r;\b[Mm]other\b;;mother;MUTH-er;MUTH-uh;My mother is a teacher.
+father;r;\b[Ff]ather\b;;father;FAH-ther;FAH-thuh;My father is at work.
+brother;r;\bbrothers?\b;;brother;BRUTH-er;BRUTH-uh;I have one brother.
+sister;r;\bsisters?\b;;sister;SIS-ter;SIS-tuh;My sister likes tea.
+dinner;r;\bdinner\b;;dinner;DIN-er;DIN-uh;What is for dinner?
+winter;r;\bwinter\b;;winter;WIN-ter;WIN-tuh;It is cold in winter.
+summer;r;\bsummer\b;;summer;SUM-er;SUM-uh;It is hot in summer.
+girl;r;\bgirls?\b;;girl;GURL;GUHL;The girl is reading.
+bird;r;\bbirds?\b;;bird;BURD;BUHD;I can see a bird.
+hour;r;\bhours?\b;;hour;OW-er;OW-uh;I will be there in an hour.
+door;r;\bdoors?\b;;door;DOR;DAW;Please close the door.
+four;r;\bfour\b;;four;FOR;FAW;I have four books.
+star;r;\bstars?\b;;star;STAR;STAH;I can see a star.
+manager;r;\bmanager\b;;manager;MAN-ih-jer;MAN-ih-juh;The manager is busy.
+customer;r;\bcustomers?\b;;customer;KUS-tuh-mer;KUS-tuh-muh;The customer is happy.
+paper;r;\bpaper\b;;paper;PAY-per;PAY-puh;I need some paper.
+teacher;r;\b(my|the|a|our|his|her|good) teacher\b;;teacher;TEE-cher;TEE-chuh;My teacher is very kind.
+work;r;\b(to|at|my|of|hard) work\b;;work;WURK;WUHK;I go to work at eight.
+word;r;\bwords?\b;;word;WURD;WUHD;What does this word mean?
+first;r;\bfirst\b;;first;FURST;FUHST;This is my first class.
+student;y;\bstudents?\b;;student;STOO-dent;STYOO-dent;She is a good student.
+tuesday;y;\bTuesday\b;;Tuesday;TOOZ-day;TYOOZ-day;See you on Tuesday.
+news;y;\bnews\b;;news;NOOZ;NYOOZ;I have good news.
+new;y;\bnew\b;;new;NOO;NYOO;I have a new bag.
+address;x;\baddress\b;;address;AD-ress;uh-DRESS;What is your address?
+schedule;x;\bschedule\b;;schedule;SKEJ-ool;SHED-yool;What is your schedule today?
+zebra;x;\bzebras?\b;;zebra;ZEE-bruh;ZEB-ruh;The zebra is black and white.
+vase;x;\bvase\b;;vase;VAYS;VAHZ;The flowers are in a vase.
+advertisement;x;\badvertisement\b;;advertisement;AD-ver-tize-ment;ud-VER-tis-ment;I saw the advertisement.
+mobilex;x;\bmobile\b(?! phone);;mobile;MOH-bul;MOH-bile;Here is my mobile number.
+data;x;\bdata\b;;data;DAY-duh;DAY-tuh;The data is on my laptop.
+garage;x;\bgarage\b;;garage;guh-RAHZH;GA-rahzh;The car is in the garage.

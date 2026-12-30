@@ -272,7 +272,7 @@
 		g.track(0, placed.length);
 		g.stage.appendChild(el('p', 'ezg-tip', 'Tap the first letter and then the last letter of a word, or drag across it.'));
 		g.stage.appendChild(board); g.stage.appendChild(list);
-		g.stage.appendChild(el('div', 'ezg-row')).appendChild(btn('ezg-btn-light', '@flag I give up', function () {
+		g.stage.appendChild(el('div', 'ezg-row')).appendChild(btn('ezg-btn-light', '@flag I Give Up', function () {
 			placed.forEach(function (p) { if (!p.found) chips[p.w].classList.add('ezg-ws-missed'); });
 			g.finish({ correct: found, total: placed.length });
 		}));
@@ -429,7 +429,7 @@
 			if (allOk) { EPG.sound.win(); g.later(function () { g.finish({ correct: placed.length, total: placed.length }); }, 800); }
 			else EPG.sound.bad();
 		}));
-		row.appendChild(btn('ezg-btn-light', '@flag Show answers', function () {
+		row.appendChild(btn('ezg-btn-light', '@flag Show Answers', function () {
 			var w = words();
 			Object.keys(inputs).forEach(function (k) { if (inputs[k].value !== sol[k]) { inputs[k].value = sol[k]; inputs[k].parentNode.classList.add('ezg-shown'); } });
 			g.later(function () { g.finish({ correct: w, total: placed.length }); }, 2200);
@@ -468,7 +468,7 @@
 				} else { failed = true; ans.classList.add('ezg-wrong'); EPG.shake(ans); EPG.sound.bad(); }
 			}
 			var row = el('div', 'ezg-row');
-			row.appendChild(btn('ezg-btn-light', '@skip Show the answer', function () {
+			row.appendChild(btn('ezg-btn-light', '@skip Show The Answer', function () {
 				if (done) return; done = true;
 				ans.innerHTML = ''; bank.innerHTML = '';
 				words.forEach(function (w) { ans.appendChild(el('span', 'ezg-chip ezg-shown', w)); });
@@ -537,7 +537,7 @@
 					});
 					correct += good; g.addScore(good); g.track(correct, total);
 					good === gaps.length ? EPG.sound.ok() : EPG.sound.bad();
-					check.textContent = p + 1 < pages.length ? 'Next →' : 'See my score';
+					check.textContent = p + 1 < pages.length ? 'Next →' : 'See My Score';
 					return;
 				}
 				p++;

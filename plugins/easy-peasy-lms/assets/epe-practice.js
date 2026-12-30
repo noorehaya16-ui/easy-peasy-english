@@ -17,9 +17,9 @@
 	}
 	var WOMEN = /female|aria|jenny|ava|emma|michelle|ana\b|zira|samantha|sonia|libby|maisie|hazel|susan|kate|serena|martha|google us english/i;
 	var MEN = /\bmale|guy|davis|andrew|brian|christopher|eric|roger|steffan|david|mark\b|alex|ryan|thomas|george|daniel|arthur|oliver/i;
-	function voiceFor(slot) {
+	function voiceFor(slot, acc) {
 		var vs = []; try { vs = speechSynthesis.getVoices() || []; } catch (e) {}
-		var re = ACC === 'us' ? /^en[-_]US/i : /^en[-_]GB/i;
+		var re = acc === 'us' ? /^en[-_]US/i : /^en[-_]GB/i;
 		var own = vs.filter(function (v) { return re.test(v.lang); });
 		var good = own.filter(function (v) { return /natural|online|premium|enhanced|google/i.test(v.name); });
 		var want = slot.charAt(0) === 'f' ? WOMEN : MEN;
@@ -27,14 +27,14 @@
 		var list = fit(good); if (!list.length) list = fit(own); if (!list.length) list = good.length ? good : own;
 		return { v: list[(parseInt(slot.charAt(1), 10) - 1) % (list.length || 1)] || null, sure: fit(own).length > 0 };
 	}
-	function speakLines(lines, slow, done) {
+	function speakLines(lines, slow, done, acc) {
 		var me = RUN, i = 0;
 		(function next() {
 			if (me !== RUN) return;
 			if (i >= lines.length) { done(); return; }
-			var x = lines[i++], p = voiceFor(x[0]), u = new SpeechSynthesisUtterance(x[1]);
+			var x = lines[i++], p = voiceFor(x[0], acc), u = new SpeechSynthesisUtterance(x[1]);
 			if (p.v) u.voice = p.v;
-			u.lang = p.v ? p.v.lang : (ACC === 'us' ? 'en-US' : 'en-GB');
+			u.lang = p.v ? p.v.lang : (acc === 'us' ? 'en-US' : 'en-GB');
 			u.rate = slow ? 0.7 : 0.95;
 			if (!p.sure) u.pitch = x[0].charAt(0) === 'f' ? 1.15 : 0.8;
 			u.onend = function () { setTimeout(next, 300); };
@@ -42,11 +42,11 @@
 			speechSynthesis.speak(u);
 		})();
 	}
-	function play(data, slow, done) {
-		stop(); OFF = done;
+	function play(data, slow, done, acc) {
+		acc = acc || ACC; stop(); OFF = done;
 		var fin = function () { if (OFF === done) OFF = null; done(); };
-		var synth = function () { if ('speechSynthesis' in window) speakLines(data.lines, slow, fin); else fin(); };
-		var url = data.files && data.files[ACC];
+		var synth = function () { if ('speechSynthesis' in window) speakLines(data.lines, slow, fin, acc); else fin(); };
+		var url = data.files && data.files[acc];
 		if (!url) { synth(); return; }
 		var me = RUN, a = AUDIO = new Audio(url), fell = false;
 		var fall = function () { if (fell || me !== RUN) return; fell = true; AUDIO = null; synth(); };
@@ -227,7 +227,29 @@
 		lesson.update();
 	}
 
-	function init() { document.querySelectorAll('.epe-practice-lesson').forEach(setupLesson); }
+	/* ----- American And British English: two recordings for every word, and a small ear test. ----- */
+	function setupAccents(card) {
+		var plays = [].slice.call(card.querySelectorAll('.epe-ab-play')), ask = card.querySelector('.epe-ab-ask'), res = card.querySelector('.epe-ab-res');
+		var picks = [].slice.call(card.querySelectorAll('.epe-ab-pick')), now = null, right = 0, all = 0;
+		var clip = function (b, mark) {
+			var side = b.parentNode, acc = b.getAttribute('data-acc'), d = { lines: [['f1', side.querySelector('.epe-ab-word').textContent + '. ' + side.querySelector('.epe-ab-ex').textContent]], files: {} };
+			d.files[acc] = b.getAttribute('data-src');
+			play(d, false, function () { mark.classList.remove('is-playing'); }, acc); mark.classList.add('is-playing');
+		};
+		plays.forEach(function (b) { b.addEventListener('click', function () { clip(b, b); }); });
+		ask.addEventListener('click', function () {
+			if (!now) now = plays[Math.floor(Math.random() * plays.length)];
+			res.textContent = ''; picks.forEach(function (p) { p.disabled = false; }); clip(now, ask); ask.textContent = 'Play Again';
+		});
+		picks.forEach(function (p) { p.addEventListener('click', function () {
+			if (!now) return;
+			var ok = p.getAttribute('data-acc') === now.getAttribute('data-acc'), side = now.parentNode; all++; if (ok) right++;
+			stop(); res.textContent = (ok ? 'Right! ' : 'Not this time. ') + 'It was ' + side.querySelector('.epe-ab-name').textContent + ': ' + side.querySelector('.epe-ab-word').textContent + '. (' + right + ' of ' + all + ')';
+			now = null; picks.forEach(function (x) { x.disabled = true; }); ask.textContent = 'Play Another';
+		}); });
+	}
+
+	function init() { document.querySelectorAll('.epe-practice-lesson').forEach(setupLesson); document.querySelectorAll('.epe-ab').forEach(setupAccents); }
 	window.addEventListener('pagehide', stop);
 	try { speechSynthesis.getVoices(); } catch (e) {} // some browsers load the voices late
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

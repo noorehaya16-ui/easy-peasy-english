@@ -431,3 +431,36 @@ body .epw.epw .epw-here { background: var(--c2); box-shadow: var(--clay-r); } bo
 /* 0.4.1: on the live theme the page title and the app touched the edge of the screen */
 main.site-main:has(#epw-app) > .page-header { width: 100%; max-width: 980px; margin-left: auto; margin-right: auto; padding-left: 14px; padding-right: 14px; box-sizing: border-box; }
 @media (max-width: 1010px) { main.site-main > .page-content > .epw { padding-left: 14px; padding-right: 14px; } }
+
+/* ---------- 0.6.0: missions, levels, badges, quick games ---------- */
+body .epw .epw-level, body .epw .epw-missions { background: var(--panel); border-radius: 26px; box-shadow: var(--clay-s); padding: 14px 16px; margin: 0 0 14px; }
+.epw-level { display: flex; align-items: center; gap: 14px; }
+.epw-level > div { flex: 1; min-width: 0; } .epw-level .epw-bar { margin: 6px 0 4px; } .epw-level small { color: var(--mut, #6b4a72); }
+.epw-level-n { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #c9a24a; color: #2b1330; font-size: 24px; font-weight: 800; box-shadow: var(--clay-s); }
+.epw-mission { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid #f6d5e1; }
+.epw-mission > div { flex: 1; min-width: 0; } .epw-mission b { display: block; } .epw-mission small { font-weight: 700; white-space: nowrap; }
+.epw-mission > i { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #dba9c4; display: grid; place-items: center; color: #fff; }
+.epw-mission > i svg { width: 18px; height: 18px; } .epw-mission.is-done > i { background: var(--ok); border-color: var(--ok); }
+.epw .epw-playbtn { display: flex !important; flex-direction: row; align-items: center; justify-content: center; gap: 10px; margin: 0 0 16px; } .epw-playbtn svg { width: 22px; height: 22px; }
+body .epw.epw button.epw-mute, body .epw.epw button.epw-mute:is(:hover, :focus, :active) { background: #fff !important; color: var(--c1) !important; border: 0 !important; border-radius: 999px !important; width: auto !important; line-height: 1 !important; }
+.epw-mute svg { width: 18px; height: 18px; } .epw-mute.is-off { opacity: .55; } .epw-mute.is-off svg { opacity: .5; }
+.epw-inrow { display: inline-block; background: #c9a24a; color: #2b1330; font-weight: 800; border-radius: 999px; padding: 3px 12px; animation: epw-pop .4s ease; }
+.epw-best { display: inline-block; font-style: normal; font-weight: 700; margin-top: 6px; background: #fbe9c4; color: #5a3d05; border-radius: 999px; padding: 2px 12px; }
+.epw-newbest { font-weight: 800; font-size: 20px; color: var(--c1); }
+.epw-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-bottom: 18px; }
+body .epw .epw-badge { background: var(--panel); border-radius: 22px; box-shadow: var(--clay-s); padding: 14px 10px; text-align: center; color: #6b5570; }
+.epw-badge span { display: grid; place-items: center; width: 46px; height: 46px; margin: 0 auto 8px; border-radius: 50%; background: #ead9e6; color: #8c7391; } .epw-badge span svg { width: 24px; height: 24px; }
+.epw-badge b, .epw-badge small { display: block; } .epw-badge.is-on { color: var(--ink); } .epw-badge.is-on span { background: #c9a24a; color: #fff; }
+.epw-match { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .epw-match > div { display: grid; grid-auto-rows: 1fr; gap: 10px; align-content: start; }
+.epw .epw-match .epw-opt { width: 100%; min-height: 62px; margin: 0; text-align: center; padding: 8px 6px !important; overflow-wrap: anywhere; } .epw .epw-match .epw-opt:disabled { opacity: .45; }
+body .epw.epw button.epw-opt.is-sel, body .epw.epw button.epw-opt.is-sel:is(:hover, :focus, :active) { background: #fbe9c4 !important; box-shadow: var(--clay-s), 0 0 0 3px #c9a24a !important; }
+.epw-fire-h { display: flex; justify-content: space-between; align-items: center; min-height: 40px; margin: 10px 2px; font-size: 18px; } .epw-fire .epw-bar i { transition: width .2s linear; }
+.epw-opts:has(.is-pic) { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.epw .epw-opt.is-pic { padding: 8px !important; } .epw-opt.is-pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 14px; background: #fff; margin: 0; }
+.epw-confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 99990; }
+.epw-confetti i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 3px; animation: epw-fall 2.4s ease-in forwards; }
+@keyframes epw-fall { to { transform: translateY(105vh) rotate(620deg); opacity: .7; } }
+.epw-toast { position: fixed; left: 50%; top: 84px; transform: translateX(-50%); z-index: 99991; background: #682872; color: #fff; border-radius: 22px; padding: 12px 26px; text-align: center; box-shadow: 0 10px 26px rgba(63, 29, 92, .35); animation: epw-pop .4s ease; }
+.epw-toast b, .epw-toast span { display: block; } .epw-toast b { font-size: 20px; }
+@media (prefers-reduced-motion: reduce) { .epw-inrow, .epw-toast { animation: none; } .epw-fire .epw-bar i { transition: none; } }
+body .epw.epw .epw-playbtn { margin: 0 auto 20px !important; }

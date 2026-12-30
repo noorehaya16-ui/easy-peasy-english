@@ -1,0 +1,38 @@
+{
+ "4518": {
+  "type": "anagram",
+  "content": "ROCK = pico:rock\nSOCK = pico:sock\nDUCK = pico:duck\nCHICK = pico:chick\nBLACK = pico:black\nTRUCK = pico:truck\nCLOCK = pico:clock\nSOCKS = pico:socks\nROCKET = pico:rocket\nCHICKEN = pico:chicken\nBACKPACK = pico:backpack"
+ },
+ "4498": {
+  "type": "anagram",
+  "content": "NEST = pico:nest\nSTAR = pico:star\nFROG = pico:frog\nCRAB = pico:crab\nFLAG = pico:flag\nDRUM = pico:drum\nTREE = pico:tree\nDRESS = pico:dress\nBRUSH = pico:brush\nCLOCK = pico:clock\nTRUCK = pico:truck\nSPOON = pico:spoon"
+ },
+ "4519": {
+  "type": "flashcards",
+  "content": "pico:bath = bath\npico:water = water\npico:duck = duck\npico:cup = cup\npico:brush = brush\npico:tooth = tooth\npico:shirt = shirt\npico:shorts = shorts\npico:socks = socks\npico:bed = bed"
+ },
+ "4090": {
+  "type": "quiz",
+  "content": "Your colleague is talking to you. You did not hear. What do you say?\n* Sorry, could you say that again?\n- What?\n- Say again.\n\nYou need a pen from a colleague. What is polite?\n* Could I borrow your pen, please?\n- Give me your pen.\n- I want your pen.\n\nYou want your manager to check your report. What do you write?\n* Could you please check my report when you have time?\n- Check my report.\n- You must check my report today.\n\nSomeone thanks you for your help. What is a polite reply?\n* You're welcome. Happy to help.\n- OK.\n- Yes, I helped you.\n\nYou are late for a meeting. What do you say when you arrive?\n* I'm sorry I'm late. The traffic was very bad.\n- I am late.\n- Traffic. Start now.\n\nYou want to leave the meeting early. What do you say?\n* Would you mind if I left a little early today?\n- I am going now.\n- I want to go.\n\nA customer asks for something you cannot give. What do you say?\n* I'm afraid that isn't possible, but I can offer you another option.\n- No, we can't do that.\n- That is not my problem.\n\nYou need more time to finish a task. What do you say to your manager?\n* Would it be possible to have one more day for this task?\n- I need more time.\n- Give me one more day.\n\nYou disagree with a colleague in a meeting. What is polite?\n* I see your point, but I have a different idea.\n- You are wrong.\n- That is a bad idea.\n\nYou want someone to call you back. What do you write?\n* Could you please call me back when you are free?\n- Call me back.\n- Do the needful and call me.\n\nYou want to interrupt your manager politely. What do you say?\n* Sorry to interrupt, but may I add something?\n- Wait, listen to me.\n- Stop, I want to talk.\n\nYou need to remind a client about a payment. What do you write?\n* This is a friendly reminder that the payment is due on Friday.\n- Pay the money on Friday.\n- Why have you not paid yet?"
+ },
+ "4079": {
+  "type": "gameshow",
+  "content": "I ___ my homework. Look, it is on the table.\n* have finished\n- finished yesterday\n- have finish\n\nShe ___ to Lahore three times.\n* has been\n- have been\n- was been\n\nWe ___ Ali yesterday.\n* met\n- have met\n- has met\n\n___ you ever ___ biryani in Karachi?\n* Have / eaten\n- Did / eaten\n- Have / ate\n\nThey have lived here ___ 2019.\n* since\n- for\n- from\n\nI have known him ___ ten years.\n* for\n- since\n- from\n\nWhich sentence is correct?\n* I lost my phone last week.\n- I have lost my phone last week.\n- I have losed my phone last week.\n\nWhich sentence is correct?\n* I have just sent the email.\n- I just have sent the email.\n- I have sent just the email.\n\nHe ___ the film yet.\n* hasn't seen\n- didn't saw\n- hasn't saw\n\nWhen ___ you start this job?\n* did\n- have\n- has\n\nWhich sentence is correct?\n* My brother has already left for work.\n- My brother has already leaved for work.\n- My brother already has leave for work.\n\nI ___ in this company since I finished university.\n* have worked\n- work\n- worked"
+ },
+ "4077": {
+  "type": "unjumble",
+  "content": "I wake up at seven.\nI brush my teeth.\nI eat breakfast with my family.\nMy father drinks tea.\nI go to school by van.\nWe study English in the morning.\nI play cricket after school.\nMy sister helps my mother in the kitchen.\nI do my homework in the evening.\nWe eat dinner at eight o'clock.\nI read a story before bed.\nI go to sleep at nine o'clock."
+ },
+ "4074": {
+  "type": "hangman",
+  "content": "CAT = It says meow.\nDOG = It barks and guards the house.\nCOW = It gives us milk.\nHEN = It lays eggs.\nGOAT = It has a beard and eats grass.\nLION = The king of the jungle.\nHORSE = You can ride it.\nMONKEY = It climbs trees and eats bananas.\nCAMEL = It walks in the desert.\nRABBIT = It has long ears and loves carrots.\nTIGER = A big cat with stripes.\nELEPHANT = A very big animal with a long trunk."
+ },
+ "4080": {
+  "type": "crossword",
+  "content": "CUP = You drink tea from it.\nPAN = You fry eggs in it.\nPOT = You cook rice in it.\nSPOON = You eat soup with it.\nFORK = It has sharp points for picking up food.\nKNIFE = You cut vegetables with it.\nPLATE = You put your food on it.\nGLASS = You drink water from it.\nBOWL = You eat soup or cereal from it.\nSTOVE = You cook food on it.\nFRIDGE = It keeps food cold.\nKETTLE = You boil water in it."
+ },
+ "4082": {
+  "type": "typeanswer",
+  "content": "SUN = It is hot and bright in the sky.\nRAIN = Water falls from the clouds.\nCLOUD = It is white or grey in the sky.\nWIND = It moves the trees and your hair.\nHOT = The opposite of cold.\nCOLD = The opposite of hot.\nSUNNY = The sun is out. It is a ___ day.\nRAINY = Take an umbrella. It is a ___ day.\nWINDY = A good day to fly a kite. It is ___.\nCLOUDY = There are many clouds. It is ___.\nSTORM = Strong wind, heavy rain and thunder.\nFOGGY = You cannot see far. It is ___ in winter."
+ }
+}

@@ -12,6 +12,8 @@
 		star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z" fill="currentColor"/></svg>',
 		fire: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2s5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z" fill="currentColor"/></svg>',
 		bolt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>',
+		snd: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="16.5" cy="16" r="3" fill="currentColor"/></svg>',
+		play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
 		check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 	};
 	function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -48,6 +50,81 @@
 		for (var k = 1; k <= 4; k++) dots += '<i class="' + (st && box >= k ? 'is-on' : '') + '"></i>';
 		var tip = !st ? 'New word' : st === 3 ? 'Mastered' : st === 1 ? 'Learning: answer it right to make it Known' : (4 - box) + ' more review day' + (4 - box === 1 ? '' : 's') + ' to Mastered';
 		return '<div class="epw-step is-s' + st + '"><b>' + STEP[st] + '</b><span class="epw-dots" aria-hidden="true">' + dots + '</span><small>' + tip + '</small></div>';
+	}
+
+	/* ---------- sounds, answers in a row, confetti ---------- */
+	var MUTE = false; try { MUTE = localStorage.getItem('epwMute') === '1'; } catch (e) {}
+	var AC = null;
+	/* Soft notes made in the browser: [pitch, start, length]. */
+	function tune(notes) {
+		if (MUTE) return;
+		try {
+			AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+			if (AC.state === 'suspended') AC.resume();
+			notes.forEach(function (x) {
+				var o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + x[1];
+				o.type = 'triangle'; o.frequency.value = x[0];
+				g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.12, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + x[2]);
+				o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + x[2] + 0.02);
+			});
+		} catch (e) {}
+	}
+	var SND = {
+		right: function (n) { var p = 523 * Math.pow(2, Math.min(n || 0, 8) / 12); tune([[p, 0, 0.12], [p * 1.26, 0.08, 0.18]]); },
+		wrong: function () { tune([[220, 0, 0.16], [185, 0.12, 0.22]]); },
+		win: function () { tune([[523, 0, 0.16], [659, 0.12, 0.16], [784, 0.24, 0.16], [1047, 0.36, 0.4]]); }
+	};
+	var ROW = 0;
+	/* Counts right answers in a row, across every game and test. The first 5 of a day finishes a mission. */
+	function answered(ok) {
+		if (!ok) { ROW = 0; SND.wrong(); return ''; }
+		ROW++; SND.right(ROW);
+		var s = stats();
+		if (s && ROW === 5 && (s.combo || 0) < 5) { s.combo = 5; api('play', { game: 'combo', score: 0, combo: 5 }).catch(function () {}); }
+		return ROW >= 3 ? '<span class="epw-inrow">' + ROW + ' In A Row</span>' : '';
+	}
+	function confetti() {
+		SND.win();
+		if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		var h = '', c = ['#682872', '#c9a24a', '#f08fb2', '#3aa676', '#5b8def'];
+		for (var i = 0; i < 36; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + c[i % 5] + ';animation-delay:' + (Math.random() * 0.7).toFixed(2) + 's;animation-duration:' + (1.8 + Math.random() * 1.4).toFixed(2) + 's"></i>';
+		var d = el('<div class="epw-confetti" aria-hidden="true">' + h + '</div>');
+		document.body.appendChild(d); setTimeout(function () { d.remove(); }, 4200);
+	}
+	function toast(html) {
+		var d = el('<div class="epw-toast" role="status">' + html + '</div>');
+		document.body.appendChild(d); setTimeout(function () { d.remove(); }, 3600);
+	}
+	root.addEventListener('click', function (e) {
+		var b = e.target.closest('[data-mute]'); if (!b) return;
+		MUTE = !MUTE; try { localStorage.setItem('epwMute', MUTE ? '1' : '0'); } catch (x) {}
+		b.classList.toggle('is-off', MUTE); b.setAttribute('aria-pressed', MUTE ? 'false' : 'true'); if (!MUTE) SND.right(0);
+	});
+
+	/* ---------- levels, missions, badges ---------- */
+	function levelFrom(n) { return 25 * n * (n - 1); } /* XP where level n starts: 0, 50, 150, 300, 500... */
+	function levelOf(xp) { var n = 1; while (xp >= levelFrom(n + 1)) n++; return n; }
+	function levelName(n) { return n < 3 ? 'Word Starter' : n < 5 ? 'Word Explorer' : n < 8 ? 'Word Builder' : n < 12 ? 'Word Hunter' : n < 17 ? 'Word Champion' : 'Word Master'; }
+	function levelBox() {
+		var xp = stats().xp, n = levelOf(xp), a = levelFrom(n), b = levelFrom(n + 1);
+		return '<div class="epw-level"><span class="epw-level-n">' + n + '</span><div><strong>Level ' + n + ': ' + levelName(n) + '</strong><div class="epw-bar"><i style="width:' + Math.round((xp - a) * 100 / (b - a)) + '%"></i></div><small>' + (b - xp) + ' XP to Level ' + (n + 1) + '</small></div></div>';
+	}
+	function missions() {
+		var s = stats(), goal = Math.max(1, s.goal);
+		var list = [['Learn ' + goal + ' New Words', 'نئے الفاظ سیکھیں', s.today, goal], ['Play 2 Games', 'دو گیم کھیلیں', s.plays || 0, 2], ['Get 5 Right In A Row', 'لگاتار 5 صحیح جواب', s.combo || 0, 5]];
+		var done = list.filter(function (m) { return m[2] >= m[3]; }).length;
+		return '<div class="epw-missions"><div class="epw-live-h"><strong>Daily Missions</strong><span>' + (done === 3 ? 'All Done Today' : done + ' of 3 done') + '</span></div>' + list.map(function (m) {
+			var ok = m[2] >= m[3];
+			return '<div class="epw-mission' + (ok ? ' is-done' : '') + '"><i>' + (ok ? ICON.check : '') + '</i><div><b>' + m[0] + '</b>' + ur(m[1]) + '</div><small>' + Math.min(m[2], m[3]) + ' / ' + m[3] + '</small></div>';
+		}).join('') + '</div>';
+	}
+	function badges(j) {
+		var s = stats(), three = 0, full = j.tests.some(function (t) { return +t.score === +t.total && +t.total >= 10; });
+		S.st.worlds.forEach(function (w) { w.stations.forEach(function (x) { if (x.stars === 3) three++; }); });
+		var list = [['First Word', 'Know 1 word', s.known >= 1], ['50 Words', 'Know 50 words', s.known >= 50], ['100 Words', 'Know 100 words', s.known >= 100], ['500 Words', 'Know 500 words', s.known >= 500],
+			['Word Keeper', 'Master 10 words', s.mastered >= 10], ['One Week', '7 days in a row', s.streak >= 7], ['One Month', '30 days in a row', s.streak >= 30],
+			['Full Marks', 'All right in a test', full], ['Three Stars', '3 stars at a kids station', three >= 1]];
+		return '<h3 class="epw-h">My Badges</h3><div class="epw-badges">' + list.map(function (b) { return '<div class="epw-badge' + (b[2] ? ' is-on' : '') + '"><span>' + (b[2] ? ICON.star : ICON.lock) + '</span><b>' + b[0] + '</b><small>' + b[1] + '</small></div>'; }).join('') + '</div>';
 	}
 
 	/* ---------- live box under every game: totals that change while you play ---------- */
@@ -87,7 +164,13 @@
 	var S = { st: null, sets: {} };
 	function load() { return api('state').then(function (j) { S.st = j; return j; }); }
 	function stats() { return S.st && S.st.stats; }
-	function setStats(s) { if (S.st && S.st.stats && s) for (var k in s) S.st.stats[k] = s[k]; }
+	function setStats(s) {
+		if (!(S.st && S.st.stats && s)) return;
+		var was = levelOf(S.st.stats.xp), k;
+		for (k in s) S.st.stats[k] = k === 'combo' ? Math.max(s[k], S.st.stats.combo || 0) : s[k];
+		var now = levelOf(S.st.stats.xp);
+		if (now > was) { SND.win(); toast('<b>Level ' + now + '</b><span>' + levelName(now) + '</span>'); }
+	}
 	function mark(w, act) {
 		return api('mark', { id: w.id, act: act }).then(function (j) { w.status = j.status; w.box = j.box; setStats(j.stats); updateLive(); return j; }).catch(function () {});
 	}
@@ -97,7 +180,7 @@
 		var s = stats();
 		return '<div class="epw-top">' + (back ? '<button type="button" class="epw-back" data-go="' + esc(back) + '">' + ICON.back + '<span>Back</span></button>' : '<span class="epw-brand">WordPower</span>') +
 			'<h2 class="epw-title">' + title + '</h2>' +
-			(s ? '<div class="epw-chips"><span class="epw-chip is-fire" title="Days in a row">' + ICON.fire + s.streak + '</span><span class="epw-chip is-xp" title="XP">' + ICON.bolt + s.xp + '</span></div>' : '') + '</div>';
+			(s ? '<div class="epw-chips"><span class="epw-chip is-fire" title="Days in a row">' + ICON.fire + s.streak + '</span><span class="epw-chip is-xp" title="XP">' + ICON.bolt + s.xp + '</span><button type="button" class="epw-chip epw-mute' + (MUTE ? ' is-off' : '') + '" data-mute aria-pressed="' + (MUTE ? 'false' : 'true') + '" aria-label="Game sounds">' + ICON.snd + '</button></div>' : '') + '</div>';
 	}
 	root.addEventListener('click', function (e) {
 		var g = e.target.closest('[data-go]'); if (!g) return;
@@ -108,6 +191,7 @@
 		if (r === 'adults' || r === 'packs' || r === 'report') return adults(r);
 		if (r === 'kids') return kids();
 		if (r === 'review') return review();
+		if (r === 'play') return quickPlay();
 		if (r.indexOf('set:') === 0) return openSet(r.slice(4));
 	}
 
@@ -199,7 +283,8 @@
 		} else {
 			var pc = Math.min(100, Math.round(s.today * 100 / Math.max(1, s.goal)));
 			html += '<div class="epw-goal"><div><strong>Hi ' + esc(st.name) + '</strong><span>Today: ' + s.today + ' of ' + s.goal + ' new words</span></div><div class="epw-bar"><i style="width:' + pc + '%"></i></div>' +
-				(s.due ? '<button type="button" class="epw-btn is-small" data-go="review">Review ' + s.due + ' Words</button>' : '<span class="epw-ok">' + ICON.check + 'No Reviews Due</span>') + '</div>';
+				(s.due ? '<button type="button" class="epw-btn is-small" data-go="review">Review ' + s.due + ' Words</button>' : '<span class="epw-ok">' + ICON.check + 'No Reviews Due</span>') + '</div>' + levelBox() + missions() +
+				'<button type="button" class="epw-btn is-wide is-gold epw-playbtn" data-go="play">' + ICON.play + 'Play A Quick Game</button>';
 		}
 		html += '<div class="epw-doors">' +
 			'<button type="button" class="epw-door is-kids" data-go="kids"><span class="epw-door-k">Kids</span><strong>Play And Learn</strong><span>Word map, games, stars</span>' + ur('بچوں کے لیے کھیل') + '</button>' +
@@ -273,7 +358,8 @@
 			'<div class="epw-actions">' +
 			'<button type="button" class="epw-act" data-a="learn"><strong>Learn New Words</strong><span>"I Know It" or "Teach Me" on every word</span>' + ur('ہر لفظ پر: مجھے آتا ہے یا مجھے سکھائیں') + '</button>' +
 			'<button type="button" class="epw-act" data-a="practice"' + (c.learning ? '' : ' disabled') + '><strong>Practice (' + c.learning + ')</strong><span>Games with the words you are learning</span>' + ur('جو الفاظ سیکھ رہے ہیں ان کی مشق') + '</button>' +
-			'<button type="button" class="epw-act" data-a="test"><strong>Test: ' + Math.min(20, c.n) + ' Questions</strong><span>Get marks for this set</span>' + ur('ٹیسٹ دیں اور نمبر حاصل کریں') + '</button>' +
+				'<button type="button" class="epw-act" data-a="play"><strong>Play Games</strong><span>Match Up, Quick Fire and Word Builder</span>' + ur('ان الفاظ سے گیم کھیلیں') + '</button>' +
+				'<button type="button" class="epw-act" data-a="test"><strong>Test: ' + Math.min(20, c.n) + ' Questions</strong><span>Get marks for this set</span>' + ur('ٹیسٹ دیں اور نمبر حاصل کریں') + '</button>' +
 			'<button type="button" class="epw-act" data-a="list"><strong>Word List</strong><span>All ' + c.n + ' words with meanings</span>' + ur('تمام الفاظ اور معنی') + '</button></div>';
 		var n = show(html);
 		n.querySelector('.epw-actions').addEventListener('click', function (e) {
@@ -281,7 +367,8 @@
 			var a = b.getAttribute('data-a');
 			if (a === 'learn') learn(key, words, info);
 			if (a === 'practice') practice(key, words.filter(function (w) { return w.status === 1; }), words, function () { setHome(key, words, info); });
-			if (a === 'test') test(key, words, info);
+				if (a === 'play') games(words, info.title, 'set:' + key);
+				if (a === 'test') test(key, words, info);
 			if (a === 'list') wordList(key, words, info);
 		});
 	}
@@ -387,7 +474,13 @@
 			right = o === w;
 			return { w: w, type: type, prompt: '<div class="epw-q-word">' + esc(w.word) + soundBtn(w.word) + '</div><div class="epw-q-ur">= ' + ur(o.urdu) + ' ?</div>', opts: [{ ok: right, html: 'Yes ' + ur('ہاں'), cls: 'is-yes' }, { ok: !right, html: 'No ' + ur('نہیں'), cls: 'is-no' }] };
 		}
-		if (type === 'spell') return { w: w, type: type, prompt: '<div class="epw-q-ur">' + ur(w.urdu) + '</div><div class="epw-q-sub">' + esc(w.meaning) + ' ' + soundBtn(w.word) + '</div>' };
+			if (type === 'pic') {
+				if (!w.img) return makeQ(w, pool, 'listen');
+				opts = shuffle([w].concat(others(w, pool.filter(function (o) { return o.img; }), 3, 'word')));
+				if (opts.length < 3) return makeQ(w, pool, 'listen');
+				return { w: w, type: type, noPic: true, say: w.word, prompt: '<div class="epw-q-word">' + esc(w.word) + soundBtn(w.word) + '</div>', opts: opts.map(function (o) { return { ok: o === w, cls: 'is-pic', label: 'Picture', html: '<img src="' + esc(o.img) + '" alt="">' }; }) };
+			}
+			if (type === 'spell') return { w: w, type: type, prompt: '<div class="epw-q-ur">' + ur(w.urdu) + '</div><div class="epw-q-sub">' + esc(w.meaning) + ' ' + soundBtn(w.word) + '</div>' };
 		return makeQ(w, pool, 'meaning');
 	}
 	/* Shows one question inside node n (replacing its body). done(ok) after the answer. */
@@ -397,11 +490,12 @@
 		n.innerHTML = ''; if (keep) n.appendChild(keep); n.appendChild(box);
 		if (stats()) n.appendChild(el(live()));
 		if (q.say) setTimeout(function () { speak(q.say); }, 250);
-		var opts = box.querySelector('.epw-opts'), fb = box.querySelector('.epw-fb'), answered = false;
+		var opts = box.querySelector('.epw-opts'), fb = box.querySelector('.epw-fb'), over = false;
 		function finish(ok) {
-			if (answered) return; answered = true;
+			if (over) return; over = true;
+			var row = answered(ok);
 			fb.className = 'epw-fb ' + (ok ? 'is-ok' : 'is-bad');
-			fb.innerHTML = ok ? ICON.check + ' Right!' : 'The answer: <strong>' + esc(q.w.word) + '</strong> = ' + ur(q.w.urdu) + '<br><small>This word goes back to Learning.</small>';
+			fb.innerHTML = ok ? ICON.check + ' Right! ' + row : 'The answer: <strong>' + esc(q.w.word) + '</strong> = ' + ur(q.w.urdu) + '' + (q.noMark ? '' : '<br><small>This word goes back to Learning.</small>');
 			setTimeout(function () { done(ok); }, ok ? 650 : 1700);
 		}
 		if (q.type === 'spell') {
@@ -409,7 +503,7 @@
 				var target = q.w.word.toLowerCase(), got = '';
 				opts.innerHTML = '<div class="epw-slots">' + target.split('').map(function () { return '<span class="epw-slot"></span>'; }).join('') + '</div><div class="epw-tiles">' + shuffle(target.split('')).map(function (ch, i) { return '<button type="button" class="epw-tile-l" data-ch="' + esc(ch) + '">' + esc(ch) + '</button>'; }).join('') + '</div>';
 				opts.addEventListener('click', function (e) {
-					var b = e.target.closest('[data-ch]'); if (!b || b.disabled || answered) return;
+					var b = e.target.closest('[data-ch]'); if (!b || b.disabled || over) return;
 					b.disabled = true; got += b.getAttribute('data-ch');
 					opts.querySelectorAll('.epw-slot')[got.length - 1].textContent = b.getAttribute('data-ch');
 					if (target.indexOf(got) !== 0) finish(false); else if (got === target) finish(true);
@@ -422,9 +516,9 @@
 			return;
 		}
 		q.opts.forEach(function (o, i) {
-			var b = el('<button type="button" class="epw-opt ' + (o.cls || '') + '">' + o.html + '</button>');
+			var b = el('<button type="button"' + (o.label ? ' aria-label="' + o.label + ' ' + (i + 1) + '"' : '') + ' class="epw-opt ' + (o.cls || '') + '">' + o.html + '</button>');
 			b.addEventListener('click', function () {
-				if (answered) return;
+				if (over) return;
 				b.classList.add(o.ok ? 'is-ok' : 'is-bad');
 				if (!o.ok) opts.querySelectorAll('.epw-opt')[q.opts.indexOf(q.opts.filter(function (x) { return x.ok; })[0])].classList.add('is-ok');
 				finish(o.ok);
@@ -467,7 +561,7 @@
 	/* Test: up to 20 questions, marks saved. Wrong words go back to learning. */
 	function test(key, words, info, kids, onDone) {
 		var list = pick(words, Math.min(20, words.length)), i = 0, score = 0, wrong = []; if (!onDone) roundStart();
-		var types = kids ? ['listen', 'urdu', 'tf', 'spell'] : ['meaning', 'urdu', 'listen', 'fill', 'spell'];
+		var types = kids ? ['listen', 'pic', 'urdu', 'tf', 'spell'] : ['meaning', 'urdu', 'listen', 'fill', 'spell'];
 		var n = show(topbar(info.title + ': Test', kids ? 'kids' : 'set:' + key));
 		function next() {
 			if (i >= list.length) return end();
@@ -488,10 +582,128 @@
 					html += '</div>';
 				}
 				html += '<div class="epw-row-btns"><button type="button" class="epw-btn" data-go="set:' + esc(key) + '">Back To The Set</button><button type="button" class="epw-btn is-ghost" data-go="report">My Report</button></div></div>';
-				show(html);
+				show(html); if (pc >= 70) confetti();
 			});
 		}
 		next();
+	}
+
+	/* ---------- arcade games: quick play with the words of a set ---------- */
+	var GAMES = {
+		match: ['Match Up', 'Tap a word, then its Urdu meaning', 'لفظ اور اس کا اردو معنی ملائیں'],
+		fire: ['Quick Fire', '45 seconds. How many can you get?', '45 سیکنڈ میں زیادہ سے زیادہ جواب دیں'],
+		build: ['Word Builder', 'Tap the letters in the right order', 'حروف کو صحیح ترتیب سے دبائیں'],
+		picture: ['Picture Pick', 'Listen and tap the right picture', 'سنیں اور صحیح تصویر دبائیں']
+	};
+	function canPlay(g, words) {
+		if (g === 'picture') return words.filter(function (w) { return w.img; }).length >= 4;
+		if (g === 'build') return words.filter(buildable).length >= 4;
+		return words.length >= 5;
+	}
+	function buildable(w) { return /^[a-z]{3,9}$/.test(w.word); }
+	/* A quick game from the home page: random words from the sets this player can open. */
+	function quickPlay() {
+		show(topbar('Quick Game', 'home') + '<div class="epw-loading">Loading words...</div>');
+		api('review').then(function (j) { games(j.pool || [], 'Quick Game', 'home', true); }).catch(function (e) { show(topbar('Quick Game', 'home') + '<p class="epw-err">' + esc(e.message) + '</p>'); });
+	}
+	/* Words the player has met come first, so games practise them. */
+	function gameWords(words, n) {
+		var met = shuffle(words.filter(function (w) { return w.status; })), rest = shuffle(words.filter(function (w) { return !w.status; }));
+		return met.concat(rest).slice(0, n);
+	}
+	function games(words, title, back, loose) {
+		var b = (stats() || {}).bests || {};
+		var html = topbar(title, back) + '<p class="epw-tip">Choose a game. ' + ur('گیم چنیں') + '</p><div class="epw-actions">';
+		Object.keys(GAMES).forEach(function (g) {
+			if (!canPlay(g, words)) return;
+			html += '<button type="button" class="epw-act" data-game="' + g + '"><strong>' + GAMES[g][0] + '</strong><span>' + GAMES[g][1] + '</span>' + ur(GAMES[g][2]) + (b[g] ? '<em class="epw-best">Best: ' + b[g] + '</em>' : '') + '</button>';
+		});
+		var n = show(html + '</div>');
+		n.querySelector('.epw-actions').addEventListener('click', function (e) {
+			var x = e.target.closest('[data-game]'); if (x) start(x.getAttribute('data-game'));
+		});
+		function start(g) { roundStart(); ROW = 0; ({ match: match, fire: fire, build: build, picture: picture })[g](); }
+		function good(w) { if (!loose && w.status) mark(w, 'right'); } /* only words the player has already met move up */
+		function end(g, score, total, line) {
+			var pc = total ? Math.round(score * 100 / total) : (score >= 8 ? 100 : 0);
+			var r = show(topbar(GAMES[g][0], back) + '<div class="epw-result"><div class="epw-big">' + ICON.star + '</div><h3>' + (total ? score + ' / ' + total : score + ' Points') + '</h3><p>' + line + '</p><p class="epw-newbest" hidden>New Best Score!</p>' +
+				'<div class="epw-row-btns"><button type="button" class="epw-btn" data-e="again">Play Again</button><button type="button" class="epw-btn is-gold" data-e="other">Other Games</button><button type="button" class="epw-btn is-ghost" data-go="' + esc(back) + '">Back</button></div></div>' + (loose ? '' : live()));
+			if (pc >= 70) confetti();
+			api('play', { game: g, score: score, combo: ROW }).then(function (j) { setStats(j.stats); if (j.new_best && score) r.querySelector('.epw-newbest').hidden = false; }).catch(function () {});
+			r.addEventListener('click', function (e) {
+				var x = e.target.closest('[data-e]'); if (!x) return;
+				if (x.getAttribute('data-e') === 'again') start(g); else games(words, title, back, loose);
+			});
+		}
+		function praise(score, total) { return score === total ? 'Perfect! Every answer is right.' : score * 100 / total >= 70 ? 'Great work!' : 'Good try. Play again to do better.'; }
+
+		/* Match Up: 2 rounds of 5 words. A point for every pair found on the first try. */
+		function match() {
+			var seen = {}, list = gameWords(words, words.length).filter(function (w) { if (!w.urdu || seen[w.urdu]) return false; seen[w.urdu] = 1; return true; }).slice(0, 10);
+			if (list.length < 10) list = list.slice(0, 5);
+			var total = list.length, score = 0, round = 0;
+			(function deal() {
+				var five = list.slice(round * 5, round * 5 + 5); if (!five.length) return end('match', score, total, praise(score, total));
+				var left = five.length, missed = {}, sel = null, busy = false;
+				var n = show(topbar('Match Up', back) + '<div class="epw-count">Round ' + (round + 1) + ' of ' + total / 5 + '</div><div class="epw-match"><div>' +
+					five.map(function (w) { return '<button type="button" class="epw-opt" data-s="w" data-id="' + w.id + '">' + esc(w.word) + '</button>'; }).join('') + '</div><div>' +
+					shuffle(five).map(function (w) { return '<button type="button" class="epw-opt" data-s="u" data-id="' + w.id + '">' + ur(w.urdu) + '</button>'; }).join('') + '</div></div><div class="epw-fb" role="status"></div>');
+				n.querySelector('.epw-match').addEventListener('click', function (e) {
+					var b = e.target.closest('.epw-opt'); if (!b || b.disabled || busy) return;
+					if (b.getAttribute('data-s') === 'w') speak(b.textContent);
+					if (!sel || sel.getAttribute('data-s') === b.getAttribute('data-s')) { if (sel) sel.classList.remove('is-sel'); sel = b; b.classList.add('is-sel'); return; }
+					var a = sel, id = a.getAttribute('data-id'), ok = id === b.getAttribute('data-id'); sel = null; a.classList.remove('is-sel');
+					var row = answered(ok), cls = ok ? 'is-ok' : 'is-bad'; a.classList.add(cls); b.classList.add(cls);
+					n.querySelector('.epw-fb').innerHTML = row;
+					if (ok) {
+						a.disabled = b.disabled = true;
+						var w = five.filter(function (x) { return String(x.id) === id; })[0];
+						if (!missed[id]) { score++; good(w); }
+						if (!--left) { round++; setTimeout(deal, 700); }
+					} else {
+						missed[(a.getAttribute('data-s') === 'w' ? a : b).getAttribute('data-id')] = 1; busy = true;
+						setTimeout(function () { a.classList.remove(cls); b.classList.remove(cls); busy = false; }, 600);
+					}
+				});
+			})();
+		}
+
+		/* Quick Fire: 45 seconds, 3 choices. Guesses are fast here, so it never moves a word up or down. */
+		function fire() {
+			var score = 0, right = 0, tried = 0, list = [], t0 = Date.now(), LEN = 45000, over = false;
+			var n = show(topbar('Quick Fire', back) + '<div class="epw-fire"><div class="epw-bar"><i style="width:100%"></i></div><div class="epw-fire-h"><b data-t>45</b><span data-row></span><b data-p>0 Points</b></div><div class="epw-q"><div data-q></div><div class="epw-opts"></div></div></div>');
+			var bar = n.querySelector('.epw-bar i'), clock = setInterval(function () {
+				if (!document.body.contains(n)) { clearInterval(clock); return; }
+				var ms = LEN - (Date.now() - t0); bar.style.width = Math.max(0, ms / LEN * 100) + '%'; n.querySelector('[data-t]').textContent = Math.max(0, Math.ceil(ms / 1000));
+				if (ms <= 0) { clearInterval(clock); over = true; end('fire', score, 0, right + ' right out of ' + tried + '. Three in a row gives 2 points for each answer.'); }
+			}, 200);
+			(function q() {
+				if (over || !document.body.contains(n)) return;
+				if (!list.length) list = shuffle(gameWords(words, 40));
+				var w = list.pop(), opts = shuffle([w].concat(others(w, words, 2, 'urdu'))), box = n.querySelector('.epw-opts'), done = false;
+				n.querySelector('[data-q]').innerHTML = '<div class="epw-q-word">' + esc(w.word) + '</div>'; box.innerHTML = '';
+				opts.forEach(function (o) {
+					var b = el('<button type="button" class="epw-opt">' + ur(o.urdu) + '</button>'); box.appendChild(b);
+					b.addEventListener('click', function () {
+						if (done || over) return; done = true; tried++;
+						var ok = o === w, row = answered(ok); if (ok) { right++; score += ROW >= 3 ? 2 : 1; }
+						b.classList.add(ok ? 'is-ok' : 'is-bad'); if (!ok) box.children[opts.indexOf(w)].classList.add('is-ok');
+						n.querySelector('[data-p]').textContent = score + ' Points'; n.querySelector('[data-row]').innerHTML = row;
+						setTimeout(q, ok ? 260 : 900);
+					});
+				});
+			})();
+		}
+		function run(g, list, type) {
+			var i = 0, score = 0, n = show(topbar(GAMES[g][0], back));
+			(function next() {
+				if (i >= list.length) return end(g, score, list.length, praise(score, list.length));
+				var w = list[i], q = makeQ(w, words, type); q.tiles = true; q.noMark = true;
+				ask(q, n, function (ok) { if (ok) { score++; good(w); } i++; next(); }, (i + 1) + ' of ' + list.length);
+			})();
+		}
+		function build() { run('build', gameWords(words.filter(buildable), 8), 'spell'); }
+		function picture() { run('picture', gameWords(words.filter(function (w) { return w.img; }), 8), 'pic'); }
 	}
 
 	/* ---------- kids ---------- */
@@ -628,19 +840,22 @@
 			var w = words[i];
 			var n = show(topbar(info.title, 'kids') + '<div class="epw-count">Meet The Words: ' + (i + 1) + ' / ' + words.length + '</div>' +
 				'<div class="epw-kcard">' + pic(w, 'is-big') + '<div class="epw-card-word">' + esc(w.word) + '</div>' + soundBtn(w.word, 'is-big') + '<p class="epw-urdu">' + ur(w.urdu) + '</p><p class="epw-ex">' + highlight(w.example, w.word) + ' ' + soundBtn(w.example) + '</p></div>' +
-				'<div class="epw-row-btns"><button type="button" class="epw-btn is-wide" data-n>Next</button>' + (i === 0 && words.every(function (x) { return x.status; }) ? '<button type="button" class="epw-btn is-ghost" data-p>Skip To The Game</button>' : '') + '</div>' + live());
+				'<div class="epw-row-btns"><button type="button" class="epw-btn is-wide" data-n>Next</button>' + (i === 0 && words.every(function (x) { return x.status; }) ? '<button type="button" class="epw-btn is-ghost" data-p>Skip To The Game</button><button type="button" class="epw-btn is-gold" data-g>More Games</button>' : '') + '</div>' + live());
 			speak(w.word);
 			if (!w.status) mark(w, 'teach');
 			n.querySelector('[data-n]').addEventListener('click', function () { i++; meet(); });
-			var p = n.querySelector('[data-p]'); if (p) p.addEventListener('click', play);
+			var p = n.querySelector('[data-p]'); if (p) { p.addEventListener('click', play); n.querySelector('[data-g]').addEventListener('click', function () { games(words, info.title, 'kids'); }); }
 		}
 		function play() {
 			test(key, words, info, true, function (score, total, wrong) {
 				words.forEach(function (w) { if (wrong.indexOf(w) < 0) mark(w, 'right'); });
 				var pc = Math.round(score * 100 / total), stars = pc >= 90 ? 3 : pc >= 70 ? 2 : pc >= 50 ? 1 : 0;
-				show(topbar(info.title, 'kids') + '<div class="epw-result is-kids"><div class="epw-stars">' + [0, 1, 2].map(function (k) { return '<span class="' + (k < stars ? 'is-on' : '') + '">' + ICON.star + '</span>'; }).join('') + '</div>' +
+				api('play', { game: 'kids', score: score, combo: ROW }).then(function (j) { setStats(j.stats); }).catch(function () {});
+				if (stars) confetti();
+				var n = show(topbar(info.title, 'kids') + '<div class="epw-result is-kids"><div class="epw-stars">' + [0, 1, 2].map(function (k) { return '<span class="' + (k < stars ? 'is-on' : '') + '">' + ICON.star + '</span>'; }).join('') + '</div>' +
 					'<h3>' + (stars === 3 ? 'Super Star!' : stars ? 'Well Done!' : 'Good Try!') + '</h3><p>' + score + ' / ' + total + ' right. +' + score * 2 + ' XP</p><p>' + ur(stars ? 'زبردست! اگلا اسٹیشن کھیلیں۔' : 'دوبارہ کوشش کریں!') + '</p>' +
-					'<div class="epw-row-btns"><button type="button" class="epw-btn" data-go="kids">Back To The Map</button><button type="button" class="epw-btn is-ghost" data-go="set:' + esc(key) + '">Play Again</button></div></div>' + live());
+					'<div class="epw-row-btns"><button type="button" class="epw-btn" data-go="kids">Back To The Map</button><button type="button" class="epw-btn is-ghost" data-go="set:' + esc(key) + '">Play Again</button><button type="button" class="epw-btn is-gold" data-g>More Games</button></div></div>' + live());
+				n.querySelector('[data-g]').addEventListener('click', function () { games(words, info.title, 'kids'); });
 			});
 		}
 		meet();
@@ -655,10 +870,10 @@
 			S.st.batches.forEach(function (b) { names[b.key] = 'Batch ' + b.n; });
 			S.st.packs.forEach(function (p) { names[p.key] = p.name; });
 			S.st.worlds.forEach(function (w) { w.stations.forEach(function (x) { names[x.key] = x.name + ' (kids)'; }); });
-			var html = topbar('My Report', 'home') +
+			var html = topbar('My Report', 'home') + levelBox() +
 				'<div class="epw-stats3"><div class="is-l"><b>' + s.learning + '</b>Learning</div><div class="is-k"><b>' + s.known + '</b>Known</div><div class="is-m"><b>' + s.mastered + '</b>Mastered</div><div><b>' + s.streak + '</b>Day Streak</div></div>' +
 				'<p class="epw-tip"><button type="button" class="epw-link" data-how>How Words Become Mastered</button></p>';
-			html += '<h3 class="epw-h">Test Marks</h3>';
+			html += badges(j) + '<h3 class="epw-h">Test Marks</h3>';
 			if (!j.tests.length) html += '<p class="epw-tip">No tests yet. Open a batch and take its test.</p>';
 			else {
 				html += '<table class="epw-table"><thead><tr><th>Set</th><th>Marks</th><th>Date</th></tr></thead><tbody>';
