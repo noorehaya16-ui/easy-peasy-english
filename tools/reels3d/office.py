@@ -1,5 +1,5 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from kit import *
+from cast import *
 import time
 W,H_,SPP,OUT=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
 reset(); s=setup(W,H_,SPP)
@@ -19,9 +19,9 @@ for x in(.78,1.55,2.32): box((x,1.70,2),(.05,.09,3.1),fr)
 for z in(.47,2.45,3.53): box((1.55,1.70,z),(1.6,.09,.05),fr)
 box((1.55,1.62,.44),(1.7,.24,.05),oak)
 # screen
-box((-.28,1.72,2.55),(1.62,.06,.98),mat('tv','#121318',.2,coat=1),b=.015); box((-.28,1.685,2.55),(1.55,.01,.91),mat('scr','#fff7fa',.3,emit=1.0),b=0)
+box((-.13,1.72,2.45),(1.72,.06,.86),mat('tv','#121318',.2,coat=1),b=.015); box((-.13,1.685,2.45),(1.65,.01,.79),mat('scr','#fff7fa',.3,emit=1.0),b=0)
 pk=mat('tp','#4a1c52',.4); re=mat('tr','#c21f4a',.4,emit=.35)
-text('I',(-.86,1.67,2.56),.29,pk,F); text('am',(-.55,1.67,2.56),.29,re,F); text('agree',(.06,1.67,2.56),.29,pk,F)
+text('I',(-.75,1.67,2.46),.31,pk,F); text('am',(-.43,1.67,2.46),.31,re,F); text('agree',(.22,1.67,2.46),.31,pk,F)
 # lamps
 for x in(-.62,.62): lathe((x,-.35,2.98),[(.012,.22),(.03,.20),(.16,.02),(.165,0),(.155,.0),(.03,.18)],mat('lamp','#26282d',.35,metal=.5)); ball((x,-.35,3.01),.045,mat('bulb','#ffd9a0',emit=30)); tube([(x,-.35,3.18),(x,-.35,3.72)],.004,mat('lamp'),None,2)
 # table
@@ -34,12 +34,29 @@ def chair(x,y,r):
     g=link(D.objects.new('ch',None)); g.location=(x,y,0); g.rotation_euler=(0,0,r); m=mat('chair','#41566e',.75,sheen=.3,bump=(120,.25)); box((0,.20,.80),(.44,.07,.62),m,g,.035,(-.10,0,0)); box((0,0,.47),(.46,.44,.09),m,g,.04); tube([(0,0,.42),(0,0,.08)],.025,mat('leg'),g)
 chair(-.74,-.08,-.35); chair(.76,-.02,.35)
 t=time.time()
-A=Person('bilal',(0,.22,.13),'a',top='#23436f',style='side',look=(.0,-.02),op=.55,smile=.55,brow=.6,lid=.30,arms=[((.30,-.02,.98),(.33,-.24,1.20)),((-.27,-.12,.96),(-.17,-.34,.90))],hands=('point','open'),seed=4)
-B=Person('sana',(-.66,-.02,-.10),'b',fem=True,top='#2f7f78',hijab='#d98a9c',look=(.42,.02),smile=.35,brow=.9,lid=.24,rot=.25,arms=[((.24,-.18,.93),(.10,-.40,.90)),((-.25,-.16,.93),(-.12,-.41,.90))],H=.158,seed=8)
-C=Person('kamran',(.68,.02,-.08),'c',top='#efe9dd',vest='#5b4a3c',style='back',hair='#4b4643',stache=1,beard=0,glasses=True,look=(-.42,.0),smile=.25,brow=.2,lid=.40,rot=-.28,arms=[((.27,-.16,.93),(.12,-.40,.90)),((-.25,-.18,.93),(-.12,-.42,.90))],seed=12,width=1.1)
+P=[bilal((.0,.16,.17),op=.62,brow=.7,nod=-.02,turn=.05,arms=[((.27,-.06,.94),(.30,-.25,1.14)),((-.25,-.10,.92),(-.17,-.32,.90))],hands=('point','open')),
+ sana((-.50,-.06,.03),turn=.38,gaze=(.18,.05),rot=.22,brow=.9,smile=.35,arms=[((.21,-.17,.90),(.08,-.37,.84)),((-.23,-.15,.90),(-.10,-.38,.84))]),
+ kamran((.51,-.05,.03),turn=-.36,gaze=(-.18,.05),rot=-.22,brow=.3,smile=.3,arms=[((.23,-.15,.90),(.10,-.38,.84)),((-.21,-.17,.90),(-.08,-.37,.84))])]
 # light: sun through the window, soft fill from the front
 area((2.3,-1.4,3.1),(1.4,1.8),150,'#ffe2bd',(0,.1,1.3)); area((-1.9,-2.6,2.4),(1.8,1.8),60,'#dfeaff',(0,0,1.2)); area((.9,1.5,2.6),(1.2,1.2),70,'#cfe6ff',(0,0,1.4)); area((0,-.4,3.6),(2.4,2),45,'#fff1de',(0,0,0))
 w=D.worlds.new('w'); s.world=w; w.use_nodes=True; bg=next((x for x in w.node_tree.nodes if x.type=='BACKGROUND'),None)
 if bg: bg.inputs[0].default_value=rgb('#cfd9e6'); bg.inputs[1].default_value=.25
-camera((0,-3.75,1.60),(0,.1,1.53),41,3.2,3.75)
-s.render.filepath=OUT; s.render.image_settings.file_format='PNG'; b=time.time(); bpy.ops.render.render(write_still=True); print('BUILD',round(b-t,1),'RENDER',round(time.time()-b,1))
+camera((0,-3.35,1.66),(0,.1,1.66),44,3.2,3.4)
+if len(sys.argv)<6:
+    s.render.filepath=OUT; b=time.time(); bpy.ops.render.render(write_still=True); print('BUILD',round(b-t,1),'RENDER',round(time.time()-b,1)); sys.exit()
+# motion test: python office.py 540 960 10 outdir FPS SECONDS
+B,S_,K=P; fps=int(sys.argv[5]); n=int(fps*float(sys.argv[6])); cam=s.camera; z0=cam.location.y
+R0=[tuple(q.head.rotation_euler) for q in P]
+def bl(x,c): return max(0,1-abs(x-c)/.12)
+env=[(.0,0),(.25,0),(.35,.75),(.5,.35),(.62,.6),(.75,.25),(.95,.3),(1.08,.9),(1.25,.35),(1.4,.55),(1.55,.3),(1.75,.0),(9,0)]
+def lerp(x):
+    for (a,p),(b,q) in zip(env,env[1:]):
+        if a<=x<=b: k=(x-a)/(b-a); k=k*k*(3-2*k); return p+(q-p)*k
+for i in range(n):
+    x=i/fps; f=os.path.join(OUT,'%04d.png'%i)
+    B.talk(lerp(x)); B.blink(bl(x,1.95)); S_.blink(bl(x,1.2)); K.blink(bl(x,.6))
+    B.head.rotation_euler=(R0[0][0]+.05*sin(x*5),.04*sin(x*3.1),R0[0][2]+(.0 if x<1.8 else -.30*min(1,(x-1.8)/.35)))
+    e=min(1,max(0,(x-1.7)/.3)); S_.head.rotation_euler=(R0[1][0]+.04*sin(x*2),-.10*e,R0[1][2]+.02*sin(x*1.7)); K.head.rotation_euler=(R0[2][0]+.10*e*abs(sin((x-1.7)*7)),.03*sin(x*2.3),R0[2][2])
+    for q,ph in zip(P,(0,1.3,2.2)): q.root.scale=(1,1,1+.006*sin(x*2.6+ph))
+    cam.location.y=z0+.30*x/float(sys.argv[6])
+    if not os.path.exists(f): s.render.filepath=f; bpy.ops.render.render(write_still=True)

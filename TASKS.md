@@ -166,11 +166,12 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [ ] Owner: website ka Instagram link abhi invite link hai (profile link chahiye), TikTok link homepage par nahi, purana YouTube link @easypeasyenglish3106 404 deta hai (sahi: @easypeasyenglish1)
 - [x] 29 Dec: YouTube ki 48 taza Shorts ka hisaab: filmon wali (11) median 949 views, baqi (37) median 207. Copyright ki wajah se film ki clip nahi, apni acting ya Peasy
 - [ ] Pehla digital product: Idioms PDF (pehle 17 Jan ke carousel se demand check; idiom Shorts par sirf 53 aur 57 views) (content/idioms, 186 alag idioms; watermark wale aur dohraye hue posters nahi). Owner se qeemat aur payment ka tareeqa poochna hai
-- [ ] Accounts ke andar ke numbers: Supermetrics connector 29 Dec ko network ki wajah se nahi juda
+- [ ] Accounts ke andar ke numbers: owner Instagram, Facebook, TikTok login kare (Supermetrics)
 - Social links (owner, 29 Dec): instagram.com/easypeasyenglish_1, facebook.com/EasyPeasyEnglish2, youtube.com/@easypeasyenglish1. Instagram aur Facebook bina login ke nahi khulte: numbers ke liye owner ke screenshots chahiyen
 - [ ] Owner: 2 reviews website par do alag naamon se hain. "ASSALAM O ALAIKUM This spoken English course...": About par Sumaira Saood, Testimonials par Ayesha Shah. "Easy peasy English is a best platform...": About par Qurratulain Saba, Testimonials par Ayesha Shah. Sahi naam batayen
 - [ ] Owner: 5 video reviews (Testimonials page) social media par lagane ki students se ijazat
 - TikTok: tiktok.com/@easypeasyenglish_1. 29 Dec: 395 followers, 975 likes, 71 videos
 - [ ] Owner: TikTok bio mein "FREE DEMO" likha hai, hatana hai (FACTS.md: koi free demo nahi). Nayi bio plan doc mein hai
 - 30 Dec owner: videos mein asli jaise 3D scenes aur alag alag kirdar (Peasy zaroori nahi). Blender ka namoona tools/reels3d (office.py, kit.py) bana kar bheja; owner ka message "3d characters, ye wale nahi" tasveer bhejne se pehle aaya, is liye wazeh nahi ke kis namoone ke baare mein hai. Style abhi manzoor NAHI: owner se reference video lena hai. ElevenLabs ki video banane ki sahulat paid plan mangti hai
+- 30 Dec owner: MUFT tareeqa, aur kirdar idioms posters jaise (bari ankhein, gol chehra). Poster ki tasveerein khud istemal NAHI karni: kuch par stock watermark hai (134 par dreamstime). Is andaz ke apne 3D kirdar banaye: Bilal, Sana (hijab), Kamran. tools/reels3d (people.py, cast.py, office.py). Owner ki haan baqi hai
 - 30 Dec: Supermetrics jur gaya (trial 12 January 2027 tak). Instagram, TikTok, Facebook ka login owner ne abhi karna hai
