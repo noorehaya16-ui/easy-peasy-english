@@ -51,7 +51,7 @@ function upload(file, name, kind, auth, path, chunk, onp, state) {
 	}
 	return step().then(function (f) { busy--; return f; }, function (e) { busy--; throw e; });
 }
-window.addEventListener('beforeunload', function (e) { if (busy || rec.live) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', function (e) { if (busy || rec.live || (rec.blob && !rec.sent)) { e.preventDefault(); e.returnValue = ''; } });
 
 /** One line in a file list, with progress. */
 function sendFile(o) { // o: file, name, kind, list, err, auth, path, chunk, done, removed
@@ -141,10 +141,11 @@ function applyPage() {
 	function close() { stopCam(); box.hidden = true; land.hidden = false; D.body.classList.remove('form'); label(); scrollTo(0, 0); }
 	function label() { if (S.v && S.v.name) $$('[data-apply]').forEach(function (a) { a.textContent = 'Continue My Application'; }); }
 	window.addEventListener('hashchange', route);
-	function route() { if (location.hash === '#apply') { if (box.hidden) open(); } else if (!box.hidden && $('#done').hidden) { save(true); close(); var t = location.hash.length > 1 && D.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); } }
+	function route() { if (location.hash === '#apply') { if (box.hidden) open(); } else if (!$('#done').hidden) location.reload(); else if (!box.hidden) { save(true); close(); var t = location.hash.length > 1 && D.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); } }
 	$$('[data-apply]').forEach(function (a) { a.addEventListener('click', function () { if (location.hash === '#apply') open(); }); });
 	$('#leave').onclick = function () { save(); location.hash = '#top'; };
 	$('#startover').onclick = function () {
+		if (busy) { show($('#formerr'), 'A file is still being sent. Please wait until it is finished.'); return; }
 		if (!confirm('Clear everything you wrote and start again?')) return;
 		files.forEach(function (f) { post('/file-remove', { key: key, id: f.id }).catch(function () {}); });
 		try { localStorage.removeItem(SAVE); } catch (e) {}
@@ -181,7 +182,7 @@ function applyPage() {
 	function valid(f) {
 		var t = f.dataset.t, r = 'r' in f.dataset;
 		if (f.dataset.file) return r && !of(f.dataset.file).length ? (f.dataset.file === 'tefl' ? 'You wrote that you have a certificate. Please add it.' : 'Please add this document.') : '';
-		if (f.id === 'vid') return of('video').length ? '' : $('#vlink').value.trim() ? (/^(https?:\/\/)?[a-z0-9.-]+\.[a-z]{2,}(\/|\?|$)/i.test($('#vlink').value.trim()) ? '' : 'This video link does not look right. Please copy the full link.') : 'Please record a video, choose one, or paste a link.';
+		if (f.id === 'vid') return of('video').length ? '' : $('#vlink').value.trim() ? (/^(https?:\/\/)?[a-z0-9.-]+\.[a-z]{2,}(\/|\?|$)/i.test($('#vlink').value.trim()) ? '' : 'This video link does not look right. Please copy the full link.') : rec.blob ? 'Please press "Use This Video" first.' : 'Please record a video, choose one, or paste a link.';
 		if (!t) return '';
 		var i = $('input,select,textarea', f), v = i.value.trim(), any = $$('input:checked', f).length;
 		if (t === 'checks') return r && !any ? 'Please choose at least one.' : '';
@@ -223,9 +224,9 @@ function applyPage() {
 		sending = true; b.disabled = true; b.textContent = 'Sending'; show($('#formerr'), '');
 		needKey().then(function () { return post('/send', { key: key, data: v, quiz: q, video_link: of('video').length ? '' : $('#vlink').value.trim(), website: form.website.value }); }).then(function (j) {
 			try { localStorage.removeItem(SAVE); } catch (e) {}
-			clearTimeout(tm); S = {}; form.hidden = true; $('.prog').hidden = true;
+			clearTimeout(tm); S = {}; rec.sent = true; form.hidden = true; $('.prog').hidden = true;
 			$('#dref').textContent = j.ref; $('#durl').value = j.url; $('#dgo').href = j.url;
-			$('#dmail').textContent = j.mailed === false ? 'We could not send you an email, so please copy the link below.' : 'We have also sent you an email. Please check your spam folder if you do not see it.';
+			$('#dmail').textContent = j.mailed === false ? 'We could not send you an email, so please copy the link below.' : 'We have also sent an email to ' + v.email.trim() + '. Please check your spam folder if you do not see it.';
 			$('#done').hidden = false; scrollTo(0, 0); $('#done h2').focus();
 		}).catch(function (e) {
 			b.textContent = 'Send My Application';
@@ -263,6 +264,7 @@ function applyPage() {
 	function added(f) {
 		var box = f.kind === 'video' ? $('#vid') : $('[data-file="' + f.kind + '"]');
 		if (f.kind === 'video' || box.dataset.n === '1') files = files.filter(function (x) { return x.kind !== f.kind; });
+		if (f.kind === 'video') rec.sent = true;
 		files.push(f); drawFiles(); mark(box, ''); show($('#formerr'), '');
 	}
 	function push(file, name, kind, list, err) {
@@ -327,7 +329,7 @@ function applyPage() {
 			var sec = (Date.now() - t0) / 1000, type = (mr.mimeType || ty || 'video/webm').split(';')[0], b = new Blob(parts, { type: type });
 			clearInterval(rec.t); rec.live = false; stopCam();
 			if (sec < 15 || b.size < 2000) { show(verr, 'This video is very short. Please speak for 1 to 2 minutes.'); btn(['cagain']); return; }
-			rec.blob = b; rec.name = 'intro-video.' + (type.indexOf('mp4') > -1 ? 'mp4' : 'webm'); rec.url = URL.createObjectURL(b);
+			rec.blob = b; rec.sent = false; rec.name = 'intro-video.' + (type.indexOf('mp4') > -1 ? 'mp4' : 'webm'); rec.url = URL.createObjectURL(b);
 			cam.classList.remove('mir'); cam.muted = false; cam.src = rec.url; cam.controls = true; $('#camhint').hidden = true; btn(['cagain', 'cuse']);
 			show(verr, sec < 45 ? 'Your video is ' + Math.round(sec) + ' seconds. 1 to 2 minutes is better, but you can still use it.' : '');
 		};

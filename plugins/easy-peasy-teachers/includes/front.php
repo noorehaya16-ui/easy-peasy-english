@@ -120,7 +120,7 @@ function epta_faq() {
 		array( 'Do I need a degree?', 'We look for teachers with a relevant degree, such as English, Linguistics or Education. Please add your degree or your latest marksheet, and your CV.' ),
 		array( 'Do I need a TEFL or TESOL certificate?', 'It is good if you have one. If you do not, you can also do it during your teaching.' ),
 		array( 'I have never taught before. Can I apply?', 'You can apply. Every applicant goes through the same steps: we check the documents, meet online and watch a sample lesson before we decide.' ),
-		array( 'Can I teach on my phone?', 'No. We look for teachers with a relevant degree, such as English, Linguistics or Education. You need a laptop or computer with a camera, and headphones with a mic. You can still fill in this form on your phone.' ),
+		array( 'Can I teach on my phone?', 'No. You need a laptop or computer with a camera, and headphones with a mic. You can still fill in this form on your phone.' ),
 		array( 'How much is the pay?', 'We talk about pay in the interview. You can write the pay you expect in the form.' ),
 		array( 'Can I apply from outside Pakistan?', 'Right now we only take teachers who live in Pakistan.' ),
 		array( 'Who can see my video and documents?', 'Only our own team. They are never shown on the website.' ),

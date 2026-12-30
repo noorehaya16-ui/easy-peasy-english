@@ -60,7 +60,7 @@ epta_action( 'move', function ( $app ) {
 	$msg     = str_replace( '{first}', epta_first( $app ), trim( sanitize_textarea_field( epta_p( 'message' ) ) ) );
 	$send    = '' !== epta_p( 'email' );
 	if ( $send && ( '' === $msg || '' === $subject ) ) epta_go( $back, 'Please write a subject and a message, or untick "Send This By Email".', 'error' );
-	if ( 'info' === $to && '' === $msg ) epta_go( $back, 'Please write in the message what the applicant must send.', 'error' );
+	if ( 'info' === $to && ( '' === $msg || '-' === substr( $msg, -1 ) ) ) epta_go( $back, 'Please write in the message what the applicant must send.', 'error' );
 	$set = array( 'status' => $to, 'msg' => $msg, 'seen' => 1 );
 	$m   = $app->meet;
 	if ( in_array( $to, array( 'interview', 'lesson' ), true ) ) {

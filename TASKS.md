@@ -1,7 +1,7 @@
 # Kaam Ki List
 
-### 29 Dec: Easy Peasy Teachers v1.0.3 (Naya Plugin)
-- [ ] Owner ek dafa `easy-peasy-teachers-v1.0.3.zip` upload aur Activate kare. Page /become-a-teacher/ aur menu link (About Us ke neeche) khud ban jate hain. Agle versions: zip Media Library mein (admin), WordPress khud laga leta hai (local test pass).
+### 29 Dec: Easy Peasy Teachers v1.0.4 (Naya Plugin)
+- [ ] Owner ek dafa `easy-peasy-teachers-v1.0.4.zip` upload aur Activate kare. Page /become-a-teacher/ aur menu link (About Us ke neeche) khud ban jate hain. Agle versions: zip Media Library mein (admin), WordPress khud laga leta hai (local test pass).
 - Owner ke faisle: page par "relevant degree" likha hai (parents bhi parhte hain), form kisi ko degree par nahi rokta, documents zaroori; FAQ ke sawal sada font mein; TEFL/TESOL ho to acha, warna teaching ke dauran; pay interview mein; video zaroori (record, file ya link); sirf Pakistan se; laptop ya computer aur headphones zaroori (1.0.1).
 - [ ] Upload ke baad live check: page, form, video, emails (Settings > Send A Test Email), menu link.
 
