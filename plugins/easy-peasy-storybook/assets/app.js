@@ -25,19 +25,25 @@ function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
 /* ---------- small windows ---------- */
 var last = null;
 function sheet(title, body, cls) {
-	close(1); last = document.activeElement;
-	var d = document.createElement('div'); d.className = 'veil ' + (cls || ''); d.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + E(title) + '"><div class="shh"><h2>' + E(title) + uu(title) + '</h2>' + ibtn('Close', 'close', null, 'x') + '</div><div class="shb">' + body + '</div></div>';
+	var old = $('.veil'), pre = old && !old._end ? (old._t === title ? old._prev : old._prev && old._prev._t === title ? old._prev._prev : old) : null, from = old ? last : document.activeElement;
+	close(1); last = from; var d = document.createElement('div'); d._t = title; d._prev = pre; d.className = 'veil ' + (cls || ''); d.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + E(title) + '"><div class="shh' + (pre ? ' nest' : '') + '">' + (pre ? btn('Back', 'sback', null, 'line goback', 'back') : '') + '<h2>' + E(title) + uu(title) + '</h2>' + ibtn('Close', 'close', null, 'x') + '</div><div class="shb">' + body + '</div></div>';
 	document.body.appendChild(d); document.body.classList.add('lock'); guard();
 	d.addEventListener('mousedown', function (e) { if (e.target === d && !/hard/.test(cls || '')) close(); });
 	var f = !touch && $('input,textarea', d) || $('.ib', d); if (f) f.focus();
 	return d;
 }
 function close(quiet) { var v = $('.veil'); if (v) { if (v._end) v._end(); v.remove(); } document.body.classList.remove('lock'); if (!quiet && last && last.isConnected) last.focus(); }
-ACT.close = function () { close(); };
+ACT.close = function () { S.after = null; close(); };
+/* Back inside the small windows: to the window before, or out of the window */
+ACT.sback = function () {
+	var v = $('.veil'), p = v && v._prev; if (!p) { ACT.close(); return; }
+	S.after = null; if (v._end) v._end(); v.remove(); document.body.appendChild(p); document.body.classList.add('lock');
+	if (p._t === 'Finish My Book' && S.fin) ACT.finish(S.fin.uid); else { var f = $('.ib', p); if (f) f.focus(); }
+};
 var tt = null;
 function toast(m, bad, act, label) { var t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.textContent = m; if (act) t.insertAdjacentHTML('beforeend', ' ' + btn(label, act, null, 'text')); t.classList.toggle('can', !!act); t.classList.toggle('bad', !!bad); t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('on'); }, act ? 8000 : Math.max(3600, m.length * 75)); }
 function ask(title, msg, yes, danger) {
-	return new Promise(function (ok) { var d = sheet(title, '<p>' + msg + '</p><div class="acts">' + btn('Cancel', 'close', null, 'line') + btn(yes, 'yes', null, danger ? 'red' : 'main') + '</div>', 'small'), done = 0; d._end = function () { if (!done) ok(false); }; ACT.yes = function () { done = 1; close(); ok(true); }; });
+	return new Promise(function (ok) { var d = sheet(title, '<p>' + msg + '</p><div class="acts">' + btn('Cancel', 'sback', null, 'line') + btn(yes, 'yes', null, danger ? 'red' : 'main') + '</div>', 'small'), done = 0; d._end = function () { if (!done) ok(false); }; ACT.yes = function () { done = 1; close(); ok(true); }; });
 }
 
 /* ---------- the Back key of the phone closes the open window first, and never throws the writer out of the book ---------- */
@@ -47,7 +53,7 @@ function guard() { if (!(history.state && history.state.ov)) history.pushState({
 window.addEventListener('popstate', function () {
 	var was = inGuard, same = location.href === hrefNow, o; inGuard = !!(history.state && history.state.ov); hrefNow = location.href; if (!was || inGuard || !same) return;
 	o = overlay(); if (!o) { history.back(); return; }
-	if (o === 'step') ACT.nstep(-1); else if (o.classList.contains('veil')) close(); else if (o.classList.contains('studio')) { var q = $('[data-s=quit],[data-s=choose]', o); if (q) q.click(); } else ACT.rclose();
+	if (o === 'step') ACT.nstep(-1); else if (o.classList.contains('veil')) ACT.sback(); else if (o.classList.contains('studio')) { var q = $('[data-s=quit],[data-s=choose]', o); if (q) q.click(); } else ACT.rclose();
 	if (overlay()) guard();
 });
 
@@ -55,7 +61,7 @@ window.addEventListener('popstate', function () {
 var voice = null;
 function findVoice() { if (!window.speechSynthesis) return; var v = speechSynthesis.getVoices().filter(function (x) { return /^en[-_]/i.test(x.lang); }); voice = v.filter(function (x) { return /en[-_](GB|US)/i.test(x.lang) && /female|samantha|google|natural/i.test(x.name); })[0] || v[0] || null; }
 if (window.speechSynthesis) { findVoice(); speechSynthesis.onvoiceschanged = findVoice; }
-function say(t, end, rate) { if (!window.speechSynthesis) { toast('This phone cannot read aloud.'); return; } speechSynthesis.cancel(); if (!t) { if (end) end(); return; } var u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : 'en-GB'; if (voice) u.voice = voice; u.rate = rate || .9; u.onend = function () { if (end) end(); }; speechSynthesis.speak(u); }
+function say(t, end, rate) { if (!window.speechSynthesis) { toast('This device cannot read aloud.'); return; } speechSynthesis.cancel(); if (!t) { if (end) end(); return; } var u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : 'en-GB'; if (voice) u.voice = voice; u.rate = rate || .9; u.onend = function () { if (end) end(); }; speechSynthesis.speak(u); }
 ACT.say = function (v) { say(v); };
 
 /* ---------- the story helper: fills names into questions and sentence beginnings ---------- */
@@ -109,7 +115,7 @@ function newPage(b, q) { var kid = b.who === 'child' || b.level === 'PreA1' || b
 
 /* ---------- top bar ---------- */
 function bar(title, back, right) {
-	return '<header class="bar">' + (back != null ? '<a class="ib" href="' + back + '" aria-label="Back">' + ic('back') + '</a>' : '<img src="' + X.cfg.assets + 'icons/icon-192.png" alt="" width="38" height="38">') + '<h1 class="bt">' + title + '</h1>' + (right || '') + '</header>';
+	return '<header class="bar">' + (back != null ? '<a class="btn line goback" href="' + back + '"' + (back === '#/new' ? ' data-a="nstep" data-v="-1"' : '') + '>' + ic('back') + '<span>Back</span></a>' : '<img src="' + X.cfg.assets + 'icons/icon-192.png" alt="" width="38" height="38">') + '<h1 class="bt">' + title + '</h1>' + (right || '') + '</header>';
 }
 function stateText() { return X.state === 'saving' ? 'Saving' : X.state === 'saved' ? 'Saved' : X.state === 'error' ? 'Not Saved Online' : X.user ? 'Saved On This Device' : 'Saved On This Device'; }
 function stateHtml() { return '<span class="st s-' + X.state + '" title="' + E(X.state === 'error' ? X.error || '' : stateText()) + '">' + ic(X.state === 'saved' ? 'check' : X.state === 'error' ? 'off' : X.state === 'saving' ? 'cloud' : 'phone') + '<span>' + stateText() + '</span></span>'; }
@@ -120,7 +126,7 @@ function shelf() {
 	return X.books().then(function (l) {
 		var on = l.filter(function (b) { return !b.deleted; }), del = l.length - on.length, words = 0, pages = 0, fin = 0;
 		on.forEach(function (b) { var n = b.stub ? b.wordsWeb || 0 : X.words(b); words += n; pages += b.stub ? b.count || 0 : b.order.filter(function (i) { return b.pages[i] && b.pages[i].d.text; }).length; if (b.meta.done) fin++; });
-		app.innerHTML = bar('Story Book Maker', null, (S.install && !standalone() ? btn('Install App', 'install', null, 'line hide-s', 'download') : '') + (X.user ? btn(E(X.user.name.split(' ')[0]), 'me', null, 'line', 'user') : btn('Log In', 'login', null, 'line', 'user'))) +
+		app.innerHTML = bar('Story Book Maker', standalone() ? null : E(X.cfg.site), (S.install && !standalone() ? btn('Install App', 'install', null, 'line hide-s', 'download') : '') + (X.user ? btn(E(X.user.name.split(' ')[0]), 'me', null, 'line', 'user') : btn('Log In', 'login', null, 'line', 'user'))) +
 		'<main class="wrap"><section class="hello card' + (on.length ? ' has' : '') + '"><div><h2>' + (X.user ? 'Welcome, ' + E(X.user.name.split(' ')[0]) : 'Write Your Own Story Book') + '</h2><p>Choose your level, plan your story and write it in your own words. Questions, words and sentences are beside you on every page.</p><div class="acts">' + btn('New Book', 'go', '#/new', 'main big', 'plus') + (on.length ? '' : btn('How It Works', 'how', null, 'line big', 'help')) + urBtn() + '</div></div><div class="hero">' + A.scene(heroScene()) + '</div></section>' +
 		(on.length ? '<section class="stats"><div class="card"><b>' + words + '</b><span>Words Written</span></div><div class="card"><b>' + pages + '</b><span>Pages Written</span></div><div class="card"><b>' + fin + '</b><span>Books Finished</span></div></section><h2 class="sec">My Books</h2><section class="shelf">' + on.map(card).join('') + '<button type="button" class="nb" data-a="go" data-v="#/new">' + ic('plus') + '<span>New Book</span></button></section>' : '') +
 		(!X.user && on.length ? '<section class="card note">' + ic('cloud') + '<div><h3>Keep Your Books Safe</h3><p>Your books are only on this device now. Make an account and they stay safe on the website too.</p></div>' + btn('Make My Account', 'signup', null, 'main') + '</section>' : '') +
@@ -148,17 +154,18 @@ ACT.restore = function (uid) { X.room().then(function (n) { if (!n) { needBook()
 function netErr(e) { toast(e && e.net ? 'Please connect to the internet and try again.' : (e && e.message) || 'Something went wrong. Please try again.', 1); }
 
 /* ---------- account ---------- */
-function authForm(up) { return '<form data-f="' + (up ? 'signup' : 'login') + '">' + (up ? '<label>Your Name<input name="name" autocomplete="name" required minlength="2" maxlength="60"></label>' : '') + '<label>Email' + (up ? '' : ' Or Username') + '<input name="email" type="' + (up ? 'email' : 'text') + '" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="' + (up ? 'new' : 'current') + '-password" required' + (up ? ' minlength="8"' : '') + '></label>' + (up ? '<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><p class="hint">Children: please ask a parent to help you.</p>' : '') + '<p class="err" role="alert"></p><button class="btn main wide">' + (up ? 'Make My Account' : 'Log In') + '</button></form><p class="mid">' + (up ? 'Already have an account? ' + btn('Log In', 'login', null, 'text') : 'New here? ' + btn('Make An Account', 'signup', null, 'text') + ' <a class="btn text" href="' + E(X.cfg.lost) + '">Forgot Password</a>') + '</p>'; }
+function authForm(up) { return '<form data-f="' + (up ? 'signup' : 'login') + '">' + (up ? '<label>Your Name<input name="name" autocomplete="name" required minlength="2" maxlength="60"></label>' : '') + '<label>Email' + (up ? '' : ' Or Username') + '<input name="email" type="' + (up ? 'email' : 'text') + '" autocomplete="username" required></label><label>Password' + (up ? ' (8 Letters Or More)' : '') + '<input name="password" type="password" autocomplete="' + (up ? 'new' : 'current') + '-password" required' + (up ? ' minlength="8"' : '') + '></label><label class="ck"><input type="checkbox" data-i="seepw"> Show Password</label>' + (up ? '<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><p class="hint">Children: please ask a parent to help you.</p>' : '') + '<p class="err" role="alert"></p><button class="btn main wide">' + (up ? 'Make My Account' : 'Log In') + '</button></form><p class="mid">' + (up ? 'Already have an account? ' + btn('Log In', 'login', null, 'text') : 'New here? ' + btn('Make An Account', 'signup', null, 'text') + ' <a class="btn text" href="' + E(X.cfg.lost) + '">Forgot Password</a>') + '</p>'; }
 ACT.login = function () { sheet('Log In', authForm(0), 'small'); }; ACT.signup = function () { sheet('Make My Account', authForm(1), 'small'); };
+INP.seepw = function (v, el) { $('[name=password]', el.form).type = el.checked ? 'text' : 'password'; };
 function auth(kind, f) {
-	var o = {}, b = $('button.main', f), er = $('.err', f); $$('input', f).forEach(function (i) { o[i.name] = i.value; }); b.disabled = true; er.textContent = '';
+	var o = {}, b = $('button.main', f), er = $('.err', f); $$('input[name]', f).forEach(function (i) { o[i.name] = i.value; }); b.disabled = true; er.textContent = '';
 	X.api(kind, 'POST', o).then(function () { return X.session(); }).then(function () { return X.adopt(); }).then(function (n) { close(); toast(n ? 'Welcome! Your ' + (n === 1 ? 'book is' : 'books are') + ' safe in your account now.' : X.left ? 'Welcome! Your account already has a book, so the book you wrote here stays on this device.' : 'Welcome!'); if (S.after) { var a = S.after; S.after = null; a(); } else route(); return X.pull().then(function () { if (!S.book) route(); }); }).catch(function (e) { b.disabled = false; er.textContent = e.net ? 'Please connect to the internet.' : e.message; });
 }
 ACT.me = function () { sheet(X.user.name, '<p>Writer ID: <b>' + X.user.id + '</b></p><p>' + (X.full() ? 'Full Writer Pass: up to ' + X.max + ' pages in every book' + (X.user.until ? ', until ' + E(X.user.until) : '') + '.' : rule()) + '</p><div class="list">' + (X.full() ? '' : btn('Full Writer Pass', 'go', '#/pass', '', 'book')) + btn('Log Out', 'logout', null, 'warn', 'off') + '</div>', 'small'); };
 ACT.logout = function () { X.logout().then(function () { return X.session(); }).then(function () { close(); toast('You are logged out.'); location.hash = '#/'; route(); }, netErr); };
 function pass() {
 	var u = X.user, wa = 'https://wa.me/' + String(X.whatsapp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent('Assalam o Alaikum! I want the Full Writer Pass for Story Book Maker.' + (u ? ' My Writer ID is ' + u.id + '.' : ''));
-	app.innerHTML = bar('Full Writer Pass', '#/') + '<main class="wrap narrow"><section class="card"><h2>Write Up To ' + X.max + ' Pages</h2><ul class="ticks"><li>Up to ' + X.maxBooks + ' books on your shelf</li><li>Up to ' + X.max + ' pages in every book</li><li>Chapters and a plan for long stories and e-books</li><li>More room for your own photos and drawings</li></ul>' + (X.price ? '<p class="price">' + E(X.price) + '</p>' : '') +
+	app.innerHTML = bar('Full Writer Pass', S.from || '#/') + '<main class="wrap narrow"><section class="card"><h2>Write Up To ' + X.max + ' Pages</h2><ul class="ticks"><li>Up to ' + X.maxBooks + ' books on your shelf</li><li>Up to ' + X.max + ' pages in every book</li><li>Chapters and a plan for long stories and e-books</li><li>More room for your own photos and drawings</li></ul>' + (X.price ? '<p class="price">' + E(X.price) + '</p>' : '') +
 	(X.full() ? '<p class="ok">' + ic('check') + ' Your Full Writer Pass is open.</p>' : (u ? '<p>Your Writer ID: <b>' + u.id + '</b></p>' : '<p>Please log in first, so the pass goes to your account.</p>') + '<div class="acts">' + (u ? '' : btn('Log In', 'login', null, 'main', 'user')) + '<a class="btn ' + (u ? 'main' : 'line') + '" target="_blank" rel="noopener" href="' + E(wa) + '">' + ic('wa') + '<span>Ask On WhatsApp</span></a></div>' + (u ? '<form data-f="redeem"><label>I Have A Code<input name="code" autocomplete="off" autocapitalize="characters" required></label><p class="err" role="alert"></p><button class="btn main">Open My Pass</button></form>' : '')) + '</section></main>';
 	return Promise.resolve();
 }
@@ -169,8 +176,10 @@ function needPass() { if (X.full()) { toast('This book has ' + X.max + ' pages. 
 var N = null, NAMES = { he: ['Ali', 'Bilal', 'Hamza', 'Omar', 'Zain', 'Adam', 'Leo', 'Yusuf'], she: ['Sara', 'Ayesha', 'Hania', 'Zara', 'Maryam', 'Lina', 'Noor', 'Emily'], it: ['Momo', 'Chunni', 'Tara', 'Buddy', 'Pepper', 'Moti'], they: ['Ali and Sara', 'The twins', 'Zara and her brother'] };
 var FIELDS = { story: [['kind', 'Who Is Your Hero?', 'k', 'کہانی کا مرکزی کردار کون ہے؟'], ['hero', 'What Is The Name?', 0, 'نام کیا ہے؟'], ['place', 'Where Does It Happen?', 'p', 'کہانی کہاں ہوتی ہے؟'], ['want', 'What Does The Hero Want?', 'w', 'وہ کیا چاہتا ہے؟'], ['problem', 'What Goes Wrong?', 'x', 'کیا مسئلہ پیش آتا ہے؟'], ['friend', 'Who Helps?', 'f', 'کون مدد کرتا ہے؟'], ['object', 'An Important Thing', 'o', 'کوئی اہم چیز'], ['lesson', 'What Do We Learn?', 'l', 'ہم کیا سیکھتے ہیں؟']], info: [['topic', 'What Is Your Book About?', 'topic', 'کتاب کس بارے میں ہے؟'], ['reader', 'Who Is It For?', 'reader', 'یہ کس کے لیے ہے؟'], ['goal', 'What Does The Reader Want?', 'goal', 'پڑھنے والا کیا چاہتا ہے؟']], life: [['place', 'Where Does It Begin?', 0, 'آغاز کہاں سے ہوتا ہے؟'], ['lesson', 'What Did Life Teach You?', 0, 'زندگی نے کیا سکھایا؟']] };
 var SPARE = { place: ['in a small village', 'in a busy city', 'in my grandmother\'s house', 'near the sea'], lesson: ['patience wins in the end', 'family comes first', 'it is never too late to begin'], k: ['a brave girl', 'a kind boy', 'a clever cat', 'an old teacher', 'a young doctor'], p: ['in a small village', 'in a big city', 'in a dark forest', 'by the sea'], w: ['to go home', 'to help a friend', 'to win the prize', 'to learn the truth'], x: ['everything goes wrong', 'somebody tells a lie', 'the road is closed', 'an important thing is lost'], f: ['a funny neighbour', 'a wise grandmother', 'a small bird', 'an old friend'], o: ['an old key', 'a letter', 'a red umbrella', 'a broken watch'], l: ['kindness is strong', 'the truth is always better', 'friends make hard things easy'] };
+/* the answers stay when the phone closes the page for a moment */
+function keepN() { try { sessionStorage.setItem('epsb-new', JSON.stringify(N)); } catch (e) {} }
 function wizard() {
-	stop(); S.book = null; X.setCurrent(null); if (!N) N = { step: 1, who: '', level: '', genre: '', plan: { pro: 'he' }, n: X.full() ? 12 : X.free, title: '', author: X.user ? X.user.name : (localStorage.getItem('epsb-author') || ''), c1: pick(B.colors.slice(0, 10)), cover: 'scene' };
+	stop(); S.book = null; X.setCurrent(null); if (!N) { try { N = JSON.parse(sessionStorage.getItem('epsb-new')); } catch (e) {} } if (!N) N = { step: 1, who: '', level: '', genre: '', plan: { pro: 'he' }, n: X.full() ? 12 : X.free, title: '', author: X.user ? X.user.name : (localStorage.getItem('epsb-author') || ''), c1: pick(B.colors.slice(0, 10)), cover: 'scene' };
 	var g = N.genre && genre(N.genre), i = lvl(N.level), body = '', names = ['Who Is Writing?', 'Choose Your Level', 'What Kind Of Book?', 'Your Idea', 'How Many Pages?', 'Title And Cover'], ok = true;
 	if (N.step === 1) body = '<div class="opts three">' + [['child', 'A Child', 'Big letters and simple steps.', 'smile'], ['teen', 'A Teenager', 'Stories, poems and more.', 'users'], ['adult', 'An Adult', 'Novels, guides and e-books.', 'feather']].map(function (w) { return opt('who', w[0], w[1], w[2], w[3]); }).join('') + '</div><div class="acts">' + urBtn() + '</div>';
 	if (N.step === 2) body = '<div class="opts lv">' + G.levels.map(function (l) { return '<button type="button" class="opt' + (N.level === l.id ? ' on' : '') + '" data-a="nset" data-v="level:' + l.id + '"><b class="lb">' + E(l.name) + '</b><span><strong>' + E(l.title) + '</strong><small>' + E(l.can) + '</small><small>' + l.words[0] + ' to ' + l.words[1] + ' words on a page</small></span></button>'; }).join('') + '</div><p class="hint">Not sure? Choose the level that feels a little easy. You can change it later.</p><div class="acts">' + btn('Find My Level', 'whichlevel', null, 'line', 'help') + '</div>';
@@ -186,7 +195,7 @@ function wizard() {
 	}
 	if (N.step === 6) body = '<div class="two s6"><div class="s6a"><label class="fld">Book Title<input data-i="nt" data-v="title" maxlength="160" value="' + E(N.title) + '" placeholder="The name of your book"></label>' + titleChips('ntitle', '') + '<label class="fld">Your Name (The Writer)<input data-i="nt" data-v="author" maxlength="80" value="' + E(N.author) + '" placeholder="Your name on the cover"></label><p class="lab2">Cover Colour</p><div class="cols">' + B.colors.map(function (c) { return '<button type="button" class="col' + (N.c1 === c ? ' on' : '') + '" style="background:' + c + '" data-a="nset" data-v="c1:' + c + '" aria-label="Colour ' + c + '"></button>'; }).join('') + '</div></div><div class="cvp"><div class="cvlive"></div></div>' + cvTools() + '</div>';
 	if (N.step === 1) ok = N.who; if (N.step === 2) ok = N.level; if (N.step === 3) ok = N.genre;
-	app.innerHTML = bar('New Book', '#/') + '<main class="wrap wiz s-' + N.step + '"><div class="prog" role="img" aria-label="Step ' + N.step + ' of 6">' + names.map(function (x, k) { return '<i class="' + (k < N.step ? 'on' : '') + '"></i>'; }).join('') + '</div><p class="stepn">Step ' + N.step + ' Of 6</p><h2>' + names[N.step - 1] + uu(names[N.step - 1]) + '</h2>' + body + '<div class="nav">' + (N.step > 1 ? btn('Back', 'nstep', -1, 'line', 'back') : '<span></span>') + (N.step < 6 ? btn('Next', 'nstep', 1, 'main', 'next', ok ? '' : 'disabled') : btn('Start Writing', 'ncreate', null, 'main big', 'pencil')) + '</div></main>'; if (N.step === 6) cvFill();
+	keepN(); app.innerHTML = bar('New Book', N.step > 1 ? '#/new' : '#/') + '<main class="wrap wiz s-' + N.step + '"><div class="prog" role="img" aria-label="Step ' + N.step + ' of 6">' + names.map(function (x, k) { return '<i class="' + (k < N.step ? 'on' : '') + '"></i>'; }).join('') + '</div><p class="stepn">Step ' + N.step + ' Of 6</p><h2>' + names[N.step - 1] + uu(names[N.step - 1]) + '</h2>' + body + '<div class="nav">' + (N.step > 1 ? btn('Back', 'nstep', -1, 'line', 'back') : '<span></span>') + (N.step < 6 ? btn('Next', 'nstep', 1, 'main', 'next', ok ? '' : 'disabled') : btn('Start Writing', 'ncreate', null, 'main big', 'pencil')) + '</div></main>'; if (N.step === 6) cvFill();
 	return Promise.resolve();
 }
 function opt(k, v, name, line, icon) { return '<button type="button" class="opt' + (N[k] === v ? ' on' : '') + '" data-a="nset" data-v="' + k + ':' + v + '">' + ic(icon) + '<span><strong>' + E(name) + uu(name) + '</strong><small>' + E(line) + '</small></span></button>'; }
@@ -221,7 +230,7 @@ ACT.nlock = function (v) { sheet('This Size Is Locked', '<p>A book with ' + v.sl
 ACT.ncreate = function () {
 	var m = draftMeta(), pl = planPages(genre(N.genre), N.n).slice(0, X.limit()); m.title = m.title.trim() || 'My Story Book'; m.author = m.author.trim();
 	try { localStorage.setItem('epsb-author', m.author); } catch (e) {}
-	X.create(m, pl.map(function (q) { return newPage(m, q); })).then(function (b) { N = null; location.hash = '#/b/' + b.uid; }, netErr);
+	X.create(m, pl.map(function (q) { return newPage(m, q); })).then(function (b) { N = null; keepN(); location.hash = '#/b/' + b.uid; }, netErr);
 };
 
 /* ---------- the writing desk ---------- */
@@ -699,7 +708,7 @@ function save(blob, name) { var a = document.createElement('a'); a.href = URL.cr
 ACT.epub = function (v, el) { var b = S.fin, s = $('span', el); el.disabled = true; B.epub(b, null, function (n, all) { s.textContent = 'Making Page ' + n + ' Of ' + all; }).then(function (z) { save(z, B.fileName(b, 'epub')); toast('Your e-book is ready. Open it in any e-book reader.'); }, netErr).then(function () { el.disabled = false; s.textContent = 'Download As E-Book (EPUB)'; }); };
 ACT.coverpng = function () { var b = S.fin; B.coverCanvas(b, 1600).then(function (c) { c.toBlob(function (z) { save(z, B.fileName(b, 'png')); }); }); };
 ACT.share = function () {
-	var b = S.fin; if (!X.user) { S.after = function () { ACT.finish(b.uid); }; toast('Please make an account first. Then your book gets a link.'); ACT.signup(); return; }
+	var b = S.fin; if (!X.user) { S.after = function () { ACT.finish(b.uid); }; ACT.signup(); $('.veil .shb').insertAdjacentHTML('afterbegin', '<p class="hint box">Please make an account first. Then your book gets a link.</p>'); return; }
 	if (!b.share) { ask('Make A Reading Link?', 'Everybody who has the link can read this book, your name and your pictures. You can stop it at any time. Children: please ask a parent first.', 'Make The Link').then(function (y) { if (y) setShare(b, true); }); return; } linkSheet(b);
 };
 function setShare(b, on) { return X.sync(b).then(function () { return X.api('book/' + b.uid + '/share', 'POST', { on: on }); }).then(function (r) { b.share = r.share; X.saveLocal(b); if (on) linkSheet(b); else { close(); toast('The link does not work any more.'); } }, netErr); }
@@ -711,7 +720,7 @@ ACT.unshare = function () { setShare(S.fin, false); };
 var R = null;
 ACT.read = function (uid) { withBook(uid, function (b) { close(1); var n = S.book && location.hash.indexOf('#/b/') === 0 && S.pid ? B.all(b).map(function (p) { return p.id; }).indexOf(S.pid) : 0; reader(b, null, Math.max(0, n)); }); };
 function reader(b, token, at) {
-	var d = document.createElement('div'); d.className = 'reader'; d.tabIndex = -1; d.innerHTML = '<div class="rt">' + (token ? '<a class="ib" href="' + E(X.cfg.home) + '" aria-label="Story Book Maker">' + ic('home') + '</a>' : ibtn('Close The Book', 'rclose', null, 'x')) + '<b dir="auto">' + E(b.meta.title || 'My Story Book') + '</b>' + '<button type="button" class="ib aa" data-a="rbig" aria-label="Bigger Letters" title="Bigger Letters" aria-pressed="false">Aa</button>' + ibtn('Read Aloud', 'raloud', null, 'speak', 'ral') + '</div><div class="stage"></div><div class="rb">' + ibtn('Page Back', 'rturn', -1, 'back') + '<input type="range" min="0" value="0" data-i="rgo" aria-label="Go To Page"><span class="rn"></span>' + ibtn('Next Page', 'rturn', 1, 'next') + '</div>';
+	var d = document.createElement('div'); d.className = 'reader'; d.tabIndex = -1; d.innerHTML = '<div class="rt">' + (token ? '<a class="ib" href="' + E(X.cfg.home) + '" aria-label="Story Book Maker">' + ic('home') + '</a>' : btn('Back', 'rclose', null, 'line goback', 'back', 'aria-label="Close The Book"')) + '<b dir="auto">' + E(b.meta.title || 'My Story Book') + '</b>' + '<button type="button" class="ib aa" data-a="rbig" aria-label="Bigger Letters" title="Bigger Letters" aria-pressed="false">Aa</button>' + ibtn('Read Aloud', 'raloud', null, 'speak', 'ral') + '</div><div class="stage"></div><div class="rb">' + ibtn('Page Back', 'rturn', -1, 'back') + '<input type="range" min="0" value="0" data-i="rgo" aria-label="Go To Page"><span class="rn"></span>' + ibtn('Next Page', 'rturn', 1, 'next') + '</div>';
 	document.body.appendChild(d); document.body.classList.add('lock'); if (!token) guard(); R = { el: d, b: b, token: token, all: B.all(b), at: at || 0, busy: 0 }; rlay(); d.focus(); if (window.innerWidth < 560 && !S.aa) { S.aa = 1; toast('Tap Aa for bigger letters. Swipe to turn the page.'); }
 	var x0 = null; d.querySelector('.stage').addEventListener('pointerdown', function (e) { x0 = [e.clientX, e.clientY]; });
 	d.querySelector('.stage').addEventListener('pointerup', function (e) { if (!x0) return; var dx = e.clientX - x0[0], dy = e.clientY - x0[1]; x0 = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) rturn(dx < 0 ? 1 : -1); else if (!R.big && Math.abs(dx) < 8 && Math.abs(dy) < 8) rturn(e.clientX > window.innerWidth / 2 ? 1 : -1); });
@@ -747,7 +756,7 @@ ACT.rturn = function (v) { if (R) { R.aloud = 0; mark(); if (window.speechSynthe
 ACT.rclose = function () { stop(); }; INP.rgo = function (v) { if (R.busy) return; R.at = +v; if (R.two && R.at) R.at = R.at % 2 ? R.at : R.at - 1; rdraw(); };
 function mark() { var a = R && $('.ral', R.el); if (a) { a.innerHTML = ic(R.aloud ? 'stop' : 'speak'); a.setAttribute('aria-label', R.aloud ? 'Stop Reading' : 'Read Aloud'); } }
 function pageText(p) { var m = R.b.meta; if (!p) return ''; if (p.k === 'cover') return (m.title || '') + '. ' + (m.author ? 'Written by ' + m.author + '.' : ''); if (p.k === 'page') { var d = R.b.pages[p.id].d; return (d.head ? d.head + '. ' : '') + B.plain(d.text); } if (p.k === 'ded') return m.dedication; if (p.k === 'about') return m.about; return ''; }
-ACT.raloud = function () { if (!window.speechSynthesis) { toast('This phone cannot read aloud.'); return; } R.aloud = R.aloud ? 0 : 1; mark(); if (!R.aloud) { speechSynthesis.cancel(); return; } go(); function go() { if (!R || !R.aloud) return; var t = [R.all[R.at], R.two && R.at ? R.all[R.at + 1] : null].map(pageText).join(' ').trim(), parts = t.match(/[^.!?\n]+[.!?\n]*/g) || [], i = 0; (function next() { if (!R || !R.aloud) return; if (i < parts.length) { say(parts[i++], next); return; } setTimeout(function () { if (R && R.aloud) { if (rturn(1)) setTimeout(go, 900); else { R.aloud = 0; mark(); } } }, t ? 500 : 1100); })(); } };
+ACT.raloud = function () { if (!window.speechSynthesis) { toast('This device cannot read aloud.'); return; } R.aloud = R.aloud ? 0 : 1; mark(); if (!R.aloud) { speechSynthesis.cancel(); return; } go(); function go() { if (!R || !R.aloud) return; var t = [R.all[R.at], R.two && R.at ? R.all[R.at + 1] : null].map(pageText).join(' ').trim(), parts = t.match(/[^.!?\n]+[.!?\n]*/g) || [], i = 0; (function next() { if (!R || !R.aloud) return; if (i < parts.length) { say(parts[i++], next); return; } setTimeout(function () { if (R && R.aloud) { if (rturn(1)) setTimeout(go, 900); else { R.aloud = 0; mark(); } } }, t ? 500 : 1100); })(); } };
 function stop() { if (R && !R.token) { R.el.remove(); R = null; document.body.classList.remove('lock'); } if (window.speechSynthesis) speechSynthesis.cancel(); }
 function shared(token) { app.innerHTML = '<div class="boot"><p>Opening The Book</p></div>'; return X.api('shared/' + encodeURIComponent(token)).then(function (s) { var b = { uid: s.uid, meta: s.meta, order: s.order, pages: {} }; s.list.forEach(function (p) { b.pages[p.id] = { d: p.data }; }); b.order = b.order.filter(function (i) { return b.pages[i]; }); document.title = (b.meta.title || 'Story Book') + ' | Easy Peasy Story Book'; app.innerHTML = ''; reader(b, token, 0); }, function (e) { app.innerHTML = '<main class="wrap narrow"><section class="card"><h2>We Cannot Open This Book</h2><p>' + E(e.net ? 'Please connect to the internet and try again.' : e.message) + '</p><a class="btn main" href="' + E(X.cfg.home) + '"><span>Write Your Own Book</span></a></section></main>'; }); }
 
@@ -768,10 +777,12 @@ var FORMS = { login: function (f) { auth('login', f); }, signup: function (f) { 
 document.addEventListener('click', function (e) { var t = e.target.closest('[data-a]'); if (!t || t.disabled || t.closest('.studio')) return; var f = ACT[t.dataset.a]; if (f) { e.preventDefault(); f(t.dataset.v, t, e); } });
 document.addEventListener('input', function (e) { var t = e.target; if (t.closest('.studio')) return; if (t.dataset && INP[t.dataset.i]) INP[t.dataset.i](t.value, t); });
 document.addEventListener('change', function (e) { var t = e.target; if (t.dataset && t.dataset.i === 'nn') wizard(); });
+document.addEventListener('visibilitychange', function () { if (N && document.visibilityState === 'hidden') keepN(); });
+window.addEventListener('pagehide', function () { if (N) keepN(); });
 document.addEventListener('submit', function (e) { var f = FORMS[e.target.dataset.f]; e.preventDefault(); if (f) f(e.target); });
 document.addEventListener('keydown', function (e) {
 	if ($('.studio')) return;
-	if (e.key === 'Escape') { if ($('.veil')) close(); else if (R && !R.token) stop(); return; }
+	if (e.key === 'Escape') { if ($('.veil')) ACT.sback(); else if (R && !R.token) stop(); return; }
 	if (R && !$('.veil') && e.target.tagName !== 'INPUT') { if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); rturn(1); } if (e.key === 'ArrowLeft') rturn(-1); }
 	var v = $('.veil'); if (e.key === 'Tab' && v) { var f = $$('button,input,select,textarea,a[href],summary', v).filter(function (x) { return !x.disabled && x.offsetParent; }); if (!f.length) return; if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } }
 });
@@ -783,6 +794,7 @@ X.on(function (k) {
 	if (k === 'merged' && $('.desk')) { drawStrip(); if (!(document.activeElement && document.activeElement.id === 'tx')) drawWork(); }
 });
 function route() {
+	if (location.hash.indexOf('#/pass') < 0) S.from = location.hash || '#/';
 	close(1); var h = location.hash.replace(/^#\/?/, '').split('/'), p; S.caret = null;
 	if (h[0] === 'b' && h[1]) { var same = S.book && S.book.uid === h[1] && $('.desk') && h[2] && S.book.pages[h[2]]; if (same) { stop(); if (S.pid !== h[2]) S.see = 0; S.pid = h[2]; S.book.last = S.pid; $$('.strip .on').forEach(function (x) { x.classList.remove('on'); }); if (!$('.th[data-p="' + S.pid + '"]') || $$('.th[data-p]').length !== S.book.order.length) drawStrip(); else { var t = $('.th[data-p="' + S.pid + '"]'); t.classList.add('on'); t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } S.wg = null; S.find = ''; drawWork(); S.drawn = ''; if (!small()) drawHelp(); return; } p = desk(h[1], h[2]); }
 	else if (h[0] === 'new') p = X.room().then(function (n) { if (n) return wizard(); history.replaceState(null, '', location.pathname + location.search + '#/'); return shelf().then(needBook); }); else if (h[0] === 'pass') p = pass(); else if (h[0] === 'deleted') p = deleted(); else p = shelf();

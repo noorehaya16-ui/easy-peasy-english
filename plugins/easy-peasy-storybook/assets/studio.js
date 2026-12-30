@@ -16,19 +16,19 @@ window.EPSB_STUDIO = function (o) {
 };
 function quit() { document.removeEventListener('keydown', keys); window.removeEventListener('resize', fit); el.remove(); if (!document.querySelector('.reader,.veil')) document.body.classList.remove('lock'); el = null; }
 function finish(p) { var d = O.done; quit(); d(p); }
-function top(t, right) { return '<header class="bar">' + i('Close Without Saving', 'quit', null, 'x') + '<h1 class="bt">' + t + '</h1>' + (right || '') + '</header>'; }
+function top(t, right) { return '<header class="bar">' + '<button type="button" class="btn line goback" data-s="quit">' + ic('back') + '<span>Back</span></button>' + '<h1 class="bt">' + t + '</h1>' + (right || '') + '</header>'; }
 var ACT = {}, INP = {};
-ACT.quit = function () { if (hist && hist.length > 1 && !el.dataset.sure) { el.dataset.sure = 1; O.toast('Your picture is not saved. Tap again to leave it.'); setTimeout(function () { if (el) delete el.dataset.sure; }, 4000); return; } quit(); };
+ACT.quit = function () { if (hist && hist.length > (O.base || 1) && !el.dataset.sure) { el.dataset.sure = 1; O.toast('Your picture is not saved. Tap again to leave it.'); setTimeout(function () { if (el) delete el.dataset.sure; }, 4000); return; } if (hist && O.menu) { delete el.dataset.sure; choose(); return; } quit(); };
 
 /* ---------- first question ---------- */
 function choose() {
-	hist = null; var p = O.pic, rd = O.ready ? O.ready(O.ar || 'wide') : []; O.list = rd;
+	hist = null; O.menu = 1; O.base = 1; var p = O.pic, rd = O.ready ? O.ready(O.ar || 'wide') : []; O.list = rd;
 	el.innerHTML = top(p ? 'Change The Picture' : 'Add A Picture') + '<main class="wrap narrow">' + (p ? '<div class="now">' + B.pic(p) + '</div>' : '') + (rd.length ? '<h3>Ready Pictures For Your Story</h3><p class="hint">Tap one. Then you can move and change everything in it.</p><div class="rdy">' + rd.map(function (q, n) { return '<button type="button" data-s="ready" data-v="' + n + '" aria-label="Ready Picture ' + (n + 1) + '">' + B.pic(q) + '</button>'; }).join('') + '</div><h3>Or Make Your Own</h3>' : '') + '<div class="opts">' +
 	big('new', 'Make A 3D Scene', 'Choose a place, add people, animals and things, and let them speak.', 'layers') + big('photo', 'Use My Own Picture', 'A photo or a picture from your phone or computer.', 'camera') + big('draw', p && p.img ? 'Draw On This Picture' : 'Draw It Myself', 'Draw with your finger, a pen or the mouse.', 'brush') + '</div>' + (p ? '<div class="acts">' + b('Remove The Picture', 'none', null, 'trash', 'text warn') + '</div>' : '') + '<input type="file" accept="image/*" hidden id="pf"><p class="hint">Use only pictures that are yours, or that you are allowed to use.</p></main>';
 	B.hydrate(el); $('#pf').onchange = function () { if (this.files[0]) photo(this.files[0]); };
 }
 function big(a, n, l, icon) { return '<button type="button" class="opt" data-s="' + a + '">' + ic(icon) + '<span><strong>' + n + '</strong><small>' + l + '</small></span></button>'; }
-ACT.choose = choose; ACT.ready = function (n) { scene(O.list[n]); hist.unshift(''); }; ACT.none = function () { finish(null); }; ACT.photo = function () { $('#pf').click(); }; ACT.new = function () { scene({ bg: O.bg, ar: O.ar || 'wide', col: '', items: [] }); };
+ACT.choose = choose; ACT.ready = function (n) { scene(O.list[n]); hist.unshift(''); O.base = 2; }; ACT.none = function () { finish(null); }; ACT.photo = function () { $('#pf').click(); }; ACT.new = function () { scene({ bg: O.bg, ar: O.ar || 'wide', col: '', items: [] }); };
 function store(cv) { return new Promise(function (ok, no) { cv.toBlob(function (z) { if (!z) { no(new Error('This picture could not be saved.')); return; } X.addImage(O.book.uid, z).then(function (id) { ok({ img: id }); }, no); }, 'image/jpeg', .88); }); }
 /* A photo gets smaller and loses its hidden data (place, phone) before it is kept. */
 function photo(f) {

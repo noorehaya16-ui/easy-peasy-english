@@ -3,7 +3,7 @@ Contributors: easypeasyenglish
 Requires at least: 6.2
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.6.0
+Stable tag: 0.6.1
 License: GPLv2 or later
 
 Writers make their own illustrated story book or e-book, page by page, in their own words. It opens like an app and can be installed on a phone or computer.
@@ -24,6 +24,11 @@ Writers make their own illustrated story book or e-book, page by page, in their 
 * Fonts: Baloo 2, Nunito, Lora, Patrick Hand, Atkinson Hyperlegible, Noto Nastaliq Urdu: SIL Open Font License.
 
 == Changelog ==
+= 0.6.1 =
+* A Back button with its name on every screen. Inside a window it goes to the window before.
+* Back from a scene or a drawing goes to the picture choices, not out of the studio.
+* The answers of a new book stay when the phone closes the page. Show Password, and the password rule is written on the form.
+
 = 0.6.0 =
 * Easier for every writer: Urdu under the buttons and mistakes (switch on or off), the writing box is on the first screen of a phone, and the Next button stays in view.
 * The Back button of the phone closes the open window first. A deleted page can be brought back with Undo.
