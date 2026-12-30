@@ -1,0 +1,37 @@
+{
+ "pages": 246,
+ "findings": {
+  "Page does not open (not 200 or a redirect)": [],
+  "Sitemap has an address that redirects": [],
+  "Sitemap has a noindex page": [],
+  "Dead internal link": [],
+  "No title": [],
+  "Title longer than 65 letters": [],
+  "Same title on more than one page": [],
+  "Same description on more than one page": [
+   "/kids-english-course-lvl-1/",
+   "/kids-english-course-lvl-2/"
+  ],
+  "No meta description": [
+   "/blog/author/easypeasyenglish/"
+  ],
+  "Not exactly one H1": [
+   "/blogs/",
+   "/story-book/",
+   "/take-a-tour/",
+   "/urdu-blogs/"
+  ],
+  "No schema": [
+   "/story-book/"
+  ],
+  "No sharing picture": [],
+  "Urdu page marked as English": [],
+  "No other page links to it": [
+   "/blog/category/best-english-learning-courses/",
+   "/blog/category/english-learning-tips/",
+   "/blog/category/kids-english-courses/",
+   "/ielts-preparation-course/",
+   "/verify-a-certificate/"
+  ]
+ }
+}
