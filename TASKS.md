@@ -161,7 +161,7 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 29 Dec owner: camera par nahi, sab videos Peasy animation mein aur awaz ElevenLabs se. Script 1 ka bina awaz sample banaya (tools/reels)
 - [x] 29 Dec owner: "acha hai lekin mazeed scenic": 5 chalte manzar banaye (tools/reels/scenery.js), naya sample bheja
 - [ ] Owner: naye sample ka style aur Script 1 ki Devanagari awaz script manzoor kare. Credits 8 bachay, 11 Jan 11:46 PKT ko reset; Script 1 = 297 credits
-- [ ] Owner chahti hai Claude saray accounts sambhale: Supermetrics connector ka sign in adhoora hai (claude.ai/customize/connectors). Doosra raasta Metricool
+- [x] 30 Dec: Supermetrics connector ka sign in ho gaya
 - [ ] Owner se poochna: calendar 4 Jan ki jagah 18 Jan se (awaz 11 Jan ke baad)
 - [ ] Owner: website ka Instagram link abhi invite link hai (profile link chahiye), TikTok link homepage par nahi, purana YouTube link @easypeasyenglish3106 404 deta hai (sahi: @easypeasyenglish1)
 - [x] 29 Dec: YouTube ki 48 taza Shorts ka hisaab: filmon wali (11) median 949 views, baqi (37) median 207. Copyright ki wajah se film ki clip nahi, apni acting ya Peasy
@@ -172,3 +172,5 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [ ] Owner: 5 video reviews (Testimonials page) social media par lagane ki students se ijazat
 - TikTok: tiktok.com/@easypeasyenglish_1. 29 Dec: 395 followers, 975 likes, 71 videos
 - [ ] Owner: TikTok bio mein "FREE DEMO" likha hai, hatana hai (FACTS.md: koi free demo nahi). Nayi bio plan doc mein hai
+- 30 Dec owner: videos mein asli jaise 3D scenes aur alag alag kirdar (Peasy zaroori nahi). Blender ka namoona tools/reels3d (office.py, kit.py) bana kar bheja; owner: "3d characters, ye wale nahi". Style abhi manzoor NAHI: owner se reference video lena hai
+- 30 Dec: Supermetrics jur gaya (trial 12 January 2027 tak). Instagram, TikTok, Facebook ka login owner ne abhi karna hai
