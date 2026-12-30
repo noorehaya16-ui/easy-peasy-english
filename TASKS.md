@@ -52,7 +52,7 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 31 Dec: LMS 1.26.0 live aur check ho gaya (pages, login, IELTS, SEO theek)
 - [ ] Owner: live par WordPower 0.6.0 hai; **WordPower 0.7.0** (tasveerein) abhi upload karna hai, phir LiteSpeed Purge All
 - [ ] Owner: IELTS ka 6-week plan dekh kar haan karein; v1.26.0 upload, phir LiteSpeed Purge All; phir Claude live check
-- [ ] IELTS page live hone ke baad (owner ki haan se): main menu > Courses mein link, docs/BLOG-LINKS.md mein IELTS ka link
+- [x] 31 Dec owner ki haan: main menu > Courses mein "IELTS Preparation Course" (menu item 5003; pehle ki copy audits/backups/menu-items-31dec-before.json); docs/BLOG-LINKS.md mein IELTS ka link
 - [ ] Google Ads mein `whatsapp_click` ko conversion banana (account banne ke baad)
 - [ ] Owner ka jawab: purane Kids Level 1/2 pages, Spoken/Kids ka "60 minutes" text, IELTS page
 - Rule: SEO ki koi bhi tabdeeli owner ki haan ke baghair nahi
