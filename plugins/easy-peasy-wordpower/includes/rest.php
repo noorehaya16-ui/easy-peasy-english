@@ -136,9 +136,12 @@ function epw_rest_state() {
 		$batches[] = array( 'key' => 'batch-' . $b, 'n' => $b, 'level' => epw_batch_level( $b ), 'count' => $c['batch'][ $b ] ?? 0,
 			'open' => epw_set_open( 'batch-' . $b, $tier ), 'best' => $best[ 'batch-' . $b ] ?? null ) + $prog( 'batch', $b );
 	}
-	$packs = array();
+	$packs = array(); $say = array(); $groups = array();
+	foreach ( epw_pack_groups() as $g ) { $groups[] = array( 'name' => $g[0], 'ur' => $g[1], 'packs' => array_keys( $g[2] ) ); $say += $g[2]; }
 	foreach ( epw_packs() as $slug => $p ) {
-		$packs[] = array( 'key' => 'pack-' . $slug, 'slug' => $slug, 'name' => $p[0], 'ur' => $p[1], 'free' => (bool) $p[2], 'count' => $c['pack'][ $slug ] ?? 0,
+		$pic = 'assets/pics/pack-' . $slug . '.webp';
+		$packs[] = array( 'say' => $say[ $slug ][0] ?? '', 'say_ur' => $say[ $slug ][1] ?? '', 'img' => file_exists( EPW_DIR . $pic ) ? EPW_URL . $pic . '?v=' . EPW_VERSION : '',
+			 'key' => 'pack-' . $slug, 'slug' => $slug, 'name' => $p[0], 'ur' => $p[1], 'free' => (bool) $p[2], 'count' => $c['pack'][ $slug ] ?? 0,
 			'open' => epw_set_open( 'pack-' . $slug, $tier ), 'best' => $best[ 'pack-' . $slug ] ?? null ) + $prog( 'pack', $slug );
 	}
 	$worlds = array();
@@ -159,6 +162,7 @@ function epw_rest_state() {
 		'total'   => array( 'adult' => $c['adult'], 'kids' => $c['kids'] ),
 		'batches' => $batches,
 		'packs'   => $packs,
+		'groups'  => $groups,
 		'worlds'  => $worlds,
 		'free'    => array( 'batches' => epw_free_batches(), 'stations' => epw_free_stations() ),
 	) );

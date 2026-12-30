@@ -1,5 +1,5 @@
 === Easy Peasy WordPower ===
-Stable tag: 0.6.0
+Stable tag: 0.7.0
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -17,6 +17,11 @@ Word order uses wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq), da
 Meanings, Urdu and examples are written by Easy Peasy English.
 
 == Changelog ==
+= 0.7.0 =
+* Pictures: 1234 adult words and 197 kids words now have a picture that fits the meaning.
+* Topic packs are grouped by situation (At Home And With People, When You Go Out, At Work, For Better English). Every pack has its own picture and says when you need it.
+* 3D pictures: Fluent Emoji by Microsoft, MIT licence (assets/pics/LICENSE-fluentui-emoji.txt).
+
 = 0.6.0 =
 * Four quick games with the words of any set: Match Up, Quick Fire (45 seconds), Word Builder and Picture Pick. "Play A Quick Game" on the home page starts one straight away.
 * Daily Missions: learn new words, play 2 games and get 5 right in a row.

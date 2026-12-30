@@ -464,3 +464,10 @@ body .epw.epw button.epw-opt.is-sel, body .epw.epw button.epw-opt.is-sel:is(:hov
 .epw-toast b, .epw-toast span { display: block; } .epw-toast b { font-size: 20px; }
 @media (prefers-reduced-motion: reduce) { .epw-inrow, .epw-toast { animation: none; } .epw-fire .epw-bar i { transition: none; } }
 body .epw.epw .epw-playbtn { margin: 0 auto 20px !important; }
+
+/* ---------- 0.7.0: pack pictures and situations ---------- */
+.epw .epw-cover { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 18px; margin: 0 0 10px; }
+.epw .epw-say { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; }
+.epw .epw-grid.is-packs { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+body .epw .epw-situ { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; background: var(--panel); border-radius: 26px; box-shadow: var(--clay-s); padding: 14px; margin: 0 0 14px; }
+.epw .epw-situ img { flex: 1 1 240px; max-width: 360px; width: 100%; border-radius: 18px; margin: 0; } .epw-situ > div { flex: 1 1 220px; } .epw-situ p { margin: 4px 0; font-size: 18px; }
