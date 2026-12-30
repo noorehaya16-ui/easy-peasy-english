@@ -192,8 +192,60 @@ function ring(pct, label, sub) {
 }
 function bind(path, ph, tag, rows) {
   var v = getp(S, path) || '';
-  if (tag === 'ta') return '<textarea data-bind="' + path + '" rows="' + (rows || 3) + '" placeholder="' + esc(ph || '') + '">' + esc(v) + '</textarea>';
-  return '<input data-bind="' + path + '" value="' + esc(v) + '" placeholder="' + esc(ph || '') + '">';
+  if (tag === 'ta') return '<textarea data-bind="' + path + '" rows="' + (rows || 3) + '" placeholder="' + esc(ph || '') + '">' + esc(v) + '</textarea>' + optHtml(path);
+  return '<input data-bind="' + path + '" value="' + esc(v) + '" placeholder="' + esc(ph || '') + '">' + optHtml(path);
+}
+/* ready answers under every writing box */
+var OPT_HEAD = '<p>Tap To Choose, Or Write Your Own <span class="epp-ur">چھو کر چنیں یا خود لکھیں</span></p>';
+function optList(path) { return window.EPPOptions ? window.EPPOptions.list(path, KIDS) : null; }
+function optOn(v, o) { return o.indexOf('___') < 0 && (v === o || (' ' + v.replace(/\n/g, '  ') + ' ').indexOf(' ' + o + ' ') >= 0); }
+function optHtml(path) {
+  var L = optList(path); if (!L) return ''; var v = String(getp(S, path) || '');
+  return '<div class="epp-opts" role="group" aria-label="Ready answers">' + OPT_HEAD + L.map(function (o, i) { var on = optOn(v, o); return '<button type="button" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '" data-act="opt" data-path="' + path + '" data-i="' + i + '">' + esc(o) + '</button>'; }).join('') + '</div>';
+}
+function optSync(f) {
+  var bx = f.dataset.bind && root.querySelector('.epp-opts [data-act=opt][data-path="' + f.dataset.bind + '"]'); if (!bx) return; var L = optList(f.dataset.bind);
+  $$('button', bx.parentNode).forEach(function (b) { var on = optOn(f.value, L[+b.dataset.i]); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+}
+function optTap(b) {
+  var path = b.dataset.path, f = root.querySelector('[data-bind="' + path + '"]'), L = optList(path), o = L[+b.dataset.i]; if (!f) return;
+  var ta = f.tagName === 'TEXTAREA', v = f.value;
+  if (optOn(v, o)) v = v === o ? '' : (ta && v.split('\n').indexOf(o) >= 0 ? v.split('\n').filter(function (l) { return l !== o; }).join('\n') : v.replace(o, '').replace(/ {2,}/g, ' ').trim());
+  else if (!v.trim() || (!ta && L.indexOf(v) >= 0)) v = o;
+  else v = v.replace(/\s+$/, '') + (ta ? '\n' : ' ') + o;
+  if (f.maxLength > 0) v = v.slice(0, f.maxLength);
+  f.value = v; setp(S, path, v); save(); optSync(f);
+  var at = v.lastIndexOf(o); if (o.indexOf('___') >= 0 && at >= 0) { at += o.indexOf('___'); f.focus(); try { f.setSelectionRange(at, at + 3); } catch (x) {} }
+}
+/* one list of words for a group of empty lines */
+function putHtml(path, max, L) {
+  if (!L.length) return ''; var have = {}, i; for (i = 1; i <= max; i++) have[String(getp(S, path + i) || '').trim()] = 1;
+  return '<div class="epp-opts">' + OPT_HEAD + L.map(function (w) { return '<button type="button" class="' + (have[w] ? 'on' : '') + '" data-act="optput" data-path="' + path + '" data-max="' + max + '" data-v="' + esc(w) + '">' + esc(w) + '</button>'; }).join('') + '</div>';
+}
+function optPut(b) {
+  var i, f, fs = [], v = b.dataset.v; for (i = 1; i <= +b.dataset.max; i++) { f = root.querySelector('[data-bind="' + b.dataset.path + i + '"]'); if (f) fs.push(f); }
+  f = fs.filter(function (x) { return x.value.trim() === v; })[0];
+  if (f) f.value = ''; else { f = fs.filter(function (x) { return !x.value.trim(); })[0]; if (!f) return toast('All Lines Are Full'); f.value = v; }
+  b.classList.toggle('on', !!f.value); setp(S, f.dataset.bind, f.value); save();
+}
+/* ready words for Today's Words: the ones not saved yet, this month's first */
+function bankWord(w) { var B = window.EPPOptions ? window.EPPOptions.words : [], m, i; w = String(w || '').trim().toLowerCase(); for (m = 0; m < B.length; m++) for (i = 0; i < B[m].length; i++) if (B[m][i][0] === w) return B[m][i]; return null; }
+function bankPick(n) {
+  var B = window.EPPOptions ? window.EPPOptions.words : [], used = {}, out = [], u, m, i; if (KIDS) return out;
+  Object.keys(S.days).forEach(function (k) { wl(S.days[k]).forEach(function (w) { if (w && w.w) used[String(w.w).trim().toLowerCase()] = 1; }); });
+  for (m = 0; m < B.length; m++) { u = B[(unitOf(n) - 1 + m) % B.length]; for (i = 0; i < u.length && out.length < 8; i++) if (!used[u[i][0]]) out.push(u[i]); }
+  return out;
+}
+function bankHtml(n) { return '<p>Tap A Word To Add It, Or Write Your Own <span class="epp-ur">لفظ چھو کر شامل کریں یا خود لکھیں</span></p>' + bankPick(n).map(function (w) { return '<button type="button" data-act="optword" data-n="' + n + '" data-v="' + esc(w[0]) + '">' + esc(w[0]) + ' <span class="epp-ur">' + esc(w[1]) + '</span></button>'; }).join(''); }
+function bankTap(b) {
+  var n = +b.dataset.n, w = bankWord(b.dataset.v), i, k, f; if (!w) return;
+  for (i = 0; i < 5; i++) {
+    k = 'days.' + n + '.words.' + i; f = root.querySelector('[data-bind="' + k + '.w"]'); if (!f || f.value.trim()) continue;
+    f.value = w[0]; root.querySelector('[data-bind="' + k + '.m"]').value = w[1]; setp(S, k + '.w', w[0]); setp(S, k + '.m', w[1]); save();
+    root.querySelector('[data-bind="' + k + '.s"]').placeholder = 'Example: ' + w[2]; f.parentNode.querySelector('[data-act=say]').dataset.w = w[0];
+    b.parentNode.innerHTML = bankHtml(n); return;
+  }
+  toast('Five Words Are Enough For Today');
 }
 function scale(path, max) {
   var v = +getp(S, path) || 0, h = '<div class="epp-scale">';
@@ -271,7 +323,7 @@ function head(title, back, sub) { return '<div class="epp-head">' + (back ? '<bu
 var V = {};
 V.setup = function () {
   var t = KIDS ? 'Welcome, Young Learner' : "Let's Begin Your Journey";
-  var h = '<div class="epp-card epp-hero">' + (KIDS && charHtml('setup') ? '<div class="epp-char big">' + charHtml('setup') + '</div>' : '<div class="epp-logo">EP</div>') + '<h1>' + esc(M.title) + '</h1><p>' + (KIDS ? 'Six months of small English adventures. Do a little every day, collect a sticker, and watch your adventure map fill up.' : 'Six months. One page a day. Fill it in, see your progress grow, and keep it on your phone like an app.') + '</p></div>';
+  var h = '<div class="epp-card epp-hero">' + '<img class="epp-logofull" src="' + esc(C.assets + 'logo.png') + '" alt="Easy Peasy English: Learn And Have Fun">' + (KIDS && charHtml('setup') ? '<div class="epp-char big">' + charHtml('setup') + '</div>' : '') + '<h1>' + esc(M.title) + '</h1><p>' + (KIDS ? 'Six months of small English adventures. Do a little every day, collect a sticker, and watch your adventure map fill up.' : 'Six months. One page a day. Fill it in, see your progress grow, and keep it on your phone like an app.') + '</p></div>';
   h += '<div class="epp-card"><h3>' + t + '</h3><label>' + (KIDS ? 'Your Name' : 'Your Name / آپ کا نام') + '</label><input id="s-name" placeholder="Write your name" value="' + esc(S.profile.name || '') + '"><label>Journey Start Date</label><input id="s-start" type="date" value="' + esc(S.profile.start || today()) + '">';
   if (KIDS) h += '<label>Your Level</label><div class="epp-seg">' + M.tracks.map(function (t) { return '<button type="button" class="' + ((S.profile.track || 'a1') === t.k ? 'on' : '') + '" data-act="track" data-v="' + t.k + '"><b>' + t.name + '</b><span>' + t.ages + '</span></button>'; }).join('') + '</div><p class="epp-muted">A grown-up can help choose. Pre A1 is for the youngest learners: a parent sits with the child and does each task together.</p><label>Colour Theme</label>' + themeSwatches();
   else h += '<label>Minutes I Will Practise Each Day</label><input id="s-mins" type="number" min="5" max="120" value="' + esc(S.profile.mins || 20) + '"><label>Colour Theme</label>' + themeSwatches();
@@ -282,23 +334,23 @@ function colors() { var cs = KIDS ? ['#ffb3cf', '#a9ecd4', '#b9d8ff', '#d6c6ff',
 
 V.pledge = function () {
   var p = S.pledge || {};
-  if (KIDS) return head('My Promise', 'home') + '<div class="epp-card"><p>I promise to practise English a little every day. It is okay to make mistakes. Mistakes help me learn.</p><label>Type Your Name To Sign</label><input data-bind="pledge.sign" value="' + esc(p.sign || '') + '"><button class="epp-btn big" data-act="sign">I Promise</button>' + (p.date ? '<p class="epp-ok">Signed on ' + fmt(p.date) + '</p>' : '') + '</div>';
-  return head('My Commitment', 'home', 'This contract is between you and your future fluent self.') + '<div class="epp-card"><p>I, <b>' + esc(S.profile.name || '____') + '</b>, commit to practising English daily for <b>' + esc(S.profile.mins || 20) + '</b> minutes, for six months.</p><label>Type Your Name To Sign</label><input data-bind="pledge.sign" value="' + esc(p.sign || '') + '"><button class="epp-btn big" data-act="sign">Seal My Commitment</button>' + (p.date ? '<p class="epp-ok">Commitment sealed on ' + fmt(p.date) + '. Your journey begins.</p>' : '') + '</div>';
+  if (KIDS) return head('My Promise', 'home') + '<div class="epp-card"><p>I promise to practise English a little every day. It is okay to make mistakes. Mistakes help me learn.</p><label>Type Your Name To Sign</label><input data-bind="pledge.sign" value="' + esc(p.sign || '') + '"><button class="epp-btn big" data-act="sign">I Promise</button>' + (p.date ? '<p class="epp-ok">Signed on ' + fmt(p.date) + '</p><button class="epp-btn big" data-act="go" data-to="home">Open My Planner</button>' : '') + '</div>';
+  return head('My Commitment', 'home', 'This contract is between you and your future fluent self.') + '<div class="epp-card"><p>I, <b>' + esc(showName('____')) + '</b>, commit to practising English daily for <b>' + esc(S.profile.mins || 20) + '</b> minutes, for six months.</p><label>Type Your Name To Sign</label><input data-bind="pledge.sign" value="' + esc(p.sign || '') + '"><button class="epp-btn big" data-act="sign">Seal My Commitment</button>' + (p.date ? '<p class="epp-ok">Commitment sealed on ' + fmt(p.date) + '. Your journey begins.</p><button class="epp-btn big" data-act="go" data-to="home">Open My Planner</button>' : '') + '</div>';
 };
 
 V.home = function () {
   if (S.profile.home !== 'classic') return homeGlass();
-  var st = stats(), n = todayN(), u = unitOf(n), name = esc(S.profile.name || ''), tdn = !!(S.days[n] || {}).done;
+  var st = stats(), n = todayN(), u = unitOf(n), name = esc(showName()), tdn = !!(S.days[n] || {}).done;
   var h = '<div class="epp-card epp-top"><div><p class="epp-mono">' + (KIDS ? 'Hello' : 'Welcome Back') + '</p><h2>' + name + '</h2><p class="epp-muted">' + (st.complete ? 'Journey Complete' : M.unit_word + ' ' + u + ': ' + esc(M.unit_names[u - 1])) + '</p></div>' + ring(st.done / TOTAL, st.done + '/' + TOTAL, 'Days Done') + '</div>';
   h += KIDS ? slot('home') : coachCard();
-  h += '<div class="epp-stats"><div><b>' + st.streak + '</b><span>Day Streak</span></div><div><b>' + st.mins + '</b><span>Minutes</span></div><div><b>' + st.words + '</b><span>Words</span></div><div><b>' + st.mood + '</b><span>Avg Feeling</span></div></div>';
+  h += '<div class="epp-stats"><div><b>' + st.streak + '</b><span>Day Streak</span></div><div><b>' + st.mins + '</b><span>Minutes</span></div><div><b>' + st.words + '</b><span>Words</span></div><div><b>' + st.mood + '</b><span>Average Feeling</span></div></div>';
   if (!st.complete) {
     var open = isOpen(n);
     h += '<div class="epp-card epp-today"><p class="epp-tag">Day ' + n + ' Of ' + TOTAL + '</p><h3>' + esc(dtype(dayType(n)).en) + '</h3><p id="epp-todaytask" class="epp-muted">' + (open ? 'Open to see today\'s task.' : 'This day is locked.') + '</p><button class="epp-btn big" data-act="go" data-to="day/' + n + '">' + (open ? (tdn ? 'Open Today\'s Page' : S.days[n] && (S.days[n].mins || S.days[n].note) ? 'Continue Today' : "Start Today's Page") : 'Unlock To Continue') + '</button>' + nextBtn({ done: tdn }) + '</div>';
   } else h += '<div class="epp-card epp-today"><h3>You Finished The Whole Journey</h3><button class="epp-btn big" data-act="go" data-to="cert">Open My Certificate</button></div>';
   h += heat();
   var due = KIDS ? 0 : revDue().length;
-  if (KIDS) h += '<div class="epp-grid">' + tile('progress', 'My Progress', 'Level and medals') + tile('review', 'Word Cards', 'Play with words') + tile('units', M.unit_word + 's', 'The full plan') + tile('words', 'My Words', st.words + ' I know') + tile('stickers', 'Sticker Book', st.done + ' stickers') + tile('pledge', 'My Promise', '') + tile('voice', 'My Voice', 'Record and listen') + (S.profile.track === 'pre' ? tile('pguide', 'Parent Guide', 'How to use it together', 'guide') : tile('more', 'For Parents', 'Backup and help')) + '</div>';
+  if (KIDS) h += '<div class="epp-grid">' + tile('progress', 'My Progress', 'Level and medals') + tile('review', 'Word Cards', 'Play with words') + tile('units', M.unit_word + 's', 'The full plan') + tile('words', 'My Words', st.words + ' I know') + tile('stickers', 'Sticker Book', plural(st.done, 'sticker')) + tile('pledge', 'My Promise', '') + tile('voice', 'My Voice', 'Record and listen') + (S.profile.track === 'pre' ? tile('pguide', 'Parent Guide', 'How to use it together', 'guide') : tile('more', 'For Parents', 'Backup and help')) + '</div>';
   else h += '<div class="epp-grid">' + tile('progress', 'My Progress', 'Level, charts, report') + tile('review', 'Smart Review', due + ' cards due') + tile('units', M.unit_word + 's', 'The full plan') + tile('words', 'My Words', allWords().length + ' saved') + tile('assess', 'Where I Am Now', 'Can-do check') + tile('goals', 'Goals', 'SMART goals') + tile('voice', 'My Voice', 'Start and finish') + tile('lib', 'Library', 'Grammar and sounds') + tile('base', 'Word Baseline', '40 words') + tile('index', 'Master Index', 'All my words A to Z') + tile('puzzles', 'Games And Puzzles', 'Word search') + tile('notes', 'Notes', 'Free page') + '</div>';
   if (isOpen(n)) setTimeout(function () { getUnit(u, function (un) { var tt = $('#epp-todaytask'); if (un && tt) tt.textContent = un.days[dayIn(n) - 1].task; }); }, 0);
   h += installHtml();
@@ -347,7 +399,7 @@ function unitHtml(un) {
   if (KIDS) {
     h += '<div class="epp-card"><h3>Words Of This Month</h3><p class="epp-muted">Themes: ' + un.themes.map(esc).join(' and ') + (un.themes_ur ? ' (' + un.themes_ur.map(esc).join(' اور ') + ')' : '') + '. Tap a word to hear it. Tick the words you can say without help.</p>' + wordChips(un, u) + un.frames.map(function (f) { return '<p class="epp-ok">Sentence pattern: <b>' + esc(f) + '</b></p>'; }).join('') + '</div>';
   } else {
-    h += '<div class="epp-card"><h3>My 3 Target Words</h3><p class="epp-muted">Three words you will use out loud every week this month.</p>' + [1, 2, 3].map(function (i) { return bind(k + '.tw' + i, i + '.'); }).join('') + '</div>';
+    h += '<div class="epp-card"><h3>My 3 Target Words</h3><p class="epp-muted">Three words you will use out loud every week this month.</p>' + [1, 2, 3].map(function (i) { return bind(k + '.tw' + i, i + '.'); }).join('') + putHtml(k + '.tw', 3, window.EPPOptions && !KIDS ? window.EPPOptions.words[u - 1].slice(0, 10).map(function (w) { return w[0]; }) : []) + '</div>';
     h += '<div class="epp-card"><h3>Habit Tracker</h3><p class="epp-muted">Name your own habits, then tick a box for each day you keep them.</p>' + [1, 2, 3].map(function (hi) {
       var row = '<div class="epp-habit">' + bind(k + '.h' + hi + 'n', 'My habit ' + hi); row += '<div class="epp-boxes">'; for (var d = 1; d <= 30; d++) row += '<label><input type="checkbox" data-bind="' + k + '.h' + hi + 'd' + d + '"' + (getp(S, k + '.h' + hi + 'd' + d) ? ' checked' : '') + '><i>' + d + '</i></label>'; return row + '</div></div>'; }).join('') + '</div>';
   }
@@ -389,7 +441,7 @@ function dueWords(n) {
 function dayHtml(un, n) {
   var dd = un.days[dayIn(n) - 1], t = dtype(dd.type), k = 'days.' + n, h = '', d = S.days[n] || {};
   if (KIDS) { curDay = { dd: dd, n: n }; h += slot(dd.type); }
-  h += '<div class="epp-card epp-task" data-t="' + dd.type + '"><p class="epp-tag" data-t="' + dd.type + '">' + (dayWhen(n) ? esc(dayWhen(n)) + ' &middot; ' : '') + esc(t.en) + (t.ur ? ' &middot; <span class="epp-ur">' + esc(t.ur) + '</span>' : '') + '</p><h3>' + (KIDS ? 'Today\'s Adventure' : 'Today\'s Task') + '</h3>' + (KIDS ? '<button type="button" class="epp-listen" data-act="readtask">' + SPK + '<span>Listen To Today\'s Task</span><small class="epp-ur">آج کا کام سنیں</small></button>' : '') + '<p>' + esc(dd.task) + '</p>' + urp(dd.task_ur) + '</div>' + extrasHtml(dd) + (dd.type === 'catch' ? '' : timerCard(n));
+  h += '<div class="epp-card epp-task" data-t="' + dd.type + '"><p class="epp-tag" data-t="' + dd.type + '">' + (dayWhen(n) ? esc(dayWhen(n)) + ' &middot; ' : '') + esc(t.en) + (t.ur ? ' &middot; <span class="epp-ur">' + esc(t.ur) + '</span>' : '') + '</p><h3>' + (KIDS ? 'Today\'s Adventure' : 'Today\'s Task') + '</h3>' + (KIDS ? '<button type="button" class="epp-listen" data-act="readtask">' + SPK + '<span>Listen To Today\'s Task</span><small class="epp-ur">آج کا کام سنیں</small></button>' : '') + '<p>' + esc(dd.task) + '</p>' + urp(dd.task_ur) + '<label class="epp-chk epp-taskchk"><input type="checkbox" data-bind="' + k + '.tk.task"' + ((d.tk || {}).task === 1 || (d.done && (d.tk || {}).task !== 2) ? ' checked' : '') + '> <span>I Finished This Task</span></label></div>' + extrasHtml(dd) + (dd.type === 'catch' ? '' : timerCard(n));
   if (KIDS) {
     h += '<div class="epp-card"><h3>Today\'s Words</h3><div class="epp-chips">' + (dd.words || un.words).map(function (w) { return '<span class="epp-chip' + (pic(w) ? ' wp' : '') + '">' + pic(w) + '<button type="button" data-act="say" data-w="' + esc(w) + '"' + wstyle(w) + '>' + esc(w) + '</button><small class="epp-ur">' + esc((un.wur || {})[w] || '') + '</small></span>'; }).join('') + '</div><p class="epp-muted">Tap a word to hear it.</p></div>';
     if (dd.type === 'speak' || dd.type === 'show') h += recBox('d' + n, 'Record Your Voice');
@@ -400,16 +452,17 @@ function dayHtml(un, n) {
     if (dd.type === 'catch') h += '<div class="epp-card"><label>Pages I Did Not Finish</label>' + bind(k + '.skipped', 'Day numbers', 'ta', 2) + '<label>Words That Still Will Not Stick</label>' + bind(k + '.stuck', 'Write them here', 'ta', 3) + '<label>What Got In The Way This Month</label>' + bind(k + '.way', '', 'ta', 2) + '</div>';
     else {
       var ws = allWords().filter(function (w) { return unitOf(w.n) === unitOf(n); });
-      h += '<div class="epp-card"><label>The 10 Hardest Words Of This Month</label>' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (i) { return bind(k + '.hw' + i, i + '.'); }).join('') + '<label>Lesson A In My Own Words</label>' + bind(k + '.lessA', '', 'ta', 3) + '<label>Lesson B In My Own Words</label>' + bind(k + '.lessB', '', 'ta', 3) + '<label>Proof: What I Actually Produced</label>' + bind(k + '.proof', '', 'ta', 3) + '<label>Date Completed</label><input type="date" data-bind="' + k + '.compl" value="' + esc(d.compl || '') + '"></div>';
+      h += '<div class="epp-card"><label>The 10 Hardest Words Of This Month</label>' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (i) { return bind(k + '.hw' + i, i + '.'); }).join('') + putHtml(k + '.hw', 10, ws.length ? ws.slice(0, 20).map(function (w) { return w.w; }) : (window.EPPOptions ? window.EPPOptions.words[unitOf(n) - 1] : []).map(function (w) { return w[0]; })) + '<label>Lesson A In My Own Words</label>' + bind(k + '.lessA', '', 'ta', 3) + '<label>Lesson B In My Own Words</label>' + bind(k + '.lessB', '', 'ta', 3) + '<label>Proof: What I Actually Produced</label>' + bind(k + '.proof', '', 'ta', 3) + '<label>Date Completed</label><input type="date" data-bind="' + k + '.compl" value="' + esc(d.compl || '') + '"></div>';
       if (ws.length) h += '<div class="epp-card"><h3>Your Words This Month (' + ws.length + ')</h3><p class="epp-muted">Close the planner in your mind. Try to recall each meaning before you open the list.</p><details><summary>Show The List</summary>' + ws.map(function (w) { return '<p><b>' + esc(w.w) + '</b>: ' + esc(w.m || '') + '</p>'; }).join('') + '</details></div>';
     }
     h += moodBlock(k, d);
   } else {
     var due = dueWords(n);
     if (due.length) h += '<div class="epp-card"><h3>Recall From Earlier</h3><p class="epp-muted">The review chain: 1, 3, 7, 14 and 30 days ago. Say the meaning first, then tap to check.</p>' + due.map(function (w) { var ok = getp(S, 'days.' + n + '.rec.' + w.k.replace('.', '_')); return '<div class="epp-recall"><b>' + esc(w.w) + '</b> <span class="epp-tag">' + w.o + ' day' + (w.o > 1 ? 's' : '') + ' ago</span><details><summary>Show Meaning</summary><p>' + esc(w.m || 'No meaning saved') + '</p></details><label class="epp-chk"><input type="checkbox" data-bind="days.' + n + '.rec.' + w.k.replace('.', '_') + '"' + (ok ? ' checked' : '') + '> <span>I remembered it</span></label></div>'; }).join('') + '</div>';
-    else h += '<div class="epp-card"><h3>Yesterday\'s Recall</h3><label>Write 3 Things From Your Last Page Without Looking Back</label>' + bind(k + '.yrec', '', 'ta', 3) + '</div>';
+    else if (n > 1) h += '<div class="epp-card"><h3>Yesterday\'s Recall</h3><label>Write 3 Things From Your Last Page Without Looking Back</label>' + bind(k + '.yrec', '', 'ta', 3) + '</div>';
     h += '<div class="epp-card"><h3>Today\'s Words</h3><p class="epp-muted">Word &middot; meaning &middot; my own sentence</p>';
-    for (var i = 0; i < 5; i++) { var w = wl(d)[i] || {}; h += '<div class="epp-wrow"><input data-bind="' + k + '.words.' + i + '.w" placeholder="Word" value="' + esc(w.w || '') + '"><input data-bind="' + k + '.words.' + i + '.m" placeholder="Meaning" value="' + esc(w.m || '') + '"><input data-bind="' + k + '.words.' + i + '.s" placeholder="My own sentence" value="' + esc(w.s || '') + '"><button type="button" class="epp-ico" data-act="say" data-w="' + esc(w.w || '') + '" aria-label="Hear word">&#9654;</button></div>'; }
+    for (var i = 0; i < 5; i++) { var w = wl(d)[i] || {}; h += '<div class="epp-wrow"><input data-bind="' + k + '.words.' + i + '.w" placeholder="Word" value="' + esc(w.w || '') + '"><input data-bind="' + k + '.words.' + i + '.m" placeholder="Meaning" value="' + esc(w.m || '') + '"><input data-bind="' + k + '.words.' + i + '.s" placeholder="' + esc(bankWord(w.w) ? 'Example: ' + bankWord(w.w)[2] : 'My own sentence') + '" value="' + esc(w.s || '') + '"><button type="button" class="epp-ico" data-act="say" data-w="' + esc(w.w || '') + '" aria-label="Hear word">&#9654;</button></div>'; }
+    if (bankPick(n).length) h += '<div class="epp-opts bank">' + bankHtml(n) + '</div>';
     h += '</div><div class="epp-card"><label>My Practice Notes</label>' + bind(k + '.note', '', 'ta', 4) + '<label>Say It Out Loud</label><p class="epp-muted">Use today\'s words in three spoken sentences. Tick a box each time you say them without reading.</p><div class="epp-ticks">' + [0, 1, 2].map(function (i) { return '<label><input type="checkbox" data-bind="' + k + '.say.' + i + '"' + ((d.say || [])[i] ? ' checked' : '') + '><i></i></label>'; }).join('') + '</div>' + (dd.type === 'speak' ? recBox('d' + n, 'Record Today\'s Speaking') : '') + '</div>';
     h += moodBlock(k, d);
     if ([7, 14, 21, 28].indexOf(dayIn(n)) >= 0 || dayIn(n) === 28) h += weekReview(un, n);
@@ -494,7 +547,7 @@ V.voice = function () {
 };
 
 V.stickers = function () {
-  var dn = doneList(), h = head('Sticker Book', 'home', dn.length + ' stickers collected'), i, u, d, mi;
+  var dn = doneList(), h = head('Sticker Book', 'home', plural(dn.length, 'sticker') + ' collected'), i, u, d, mi;
   for (u = 1; u <= NU; u++) {
     var cnt = 0; for (d = 1; d <= UD; d++) if (S.days[gnum(u, d)] && S.days[gnum(u, d)].done) cnt++;
     h += '<div class="epp-card"><div class="gh"><i>' + icon('stickers') + '</i><b>' + esc(M.unit_word + ' ' + u + ': ' + M.unit_names[u - 1]) + '</b><span class="chip">' + cnt + ' Of ' + UD + '</span></div><div class="epp-stk">';
@@ -569,12 +622,12 @@ V.puzzles = function () {
 V.cert = function () {
   var st = stats();
   if (!st.complete) return head('Certificate', 'home') + '<div class="epp-card"><p>Your certificate opens when you have finished all ' + TOTAL + ' days. You have finished ' + st.done + ' so far. Keep going.</p></div>';
-  return head('My Certificate', 'home') + slot('cert') + '<div class="epp-cert" id="cert"><div class="in"><p class="epp-tag">Certificate Of Completion</p><p>This certifies that</p><h1>' + esc(S.profile.name || 'Your Name') + '</h1><p>has completed all ' + TOTAL + ' days of the</p><h2>' + esc(M.title) + '</h2><p>Self-completion certificate for the planner journey.<br>' + st.mins + ' minutes practised &middot; ' + st.words + ' words saved</p><p>' + fmt(today()) + '</p><p class="epp-muted">Easy Peasy English &middot; easypeasyeng.net</p></div></div><button class="epp-btn big" onclick="window.print()">Print Or Save As PDF</button>';
+  return head('My Certificate', 'home') + slot('cert') + '<div class="epp-cert" id="cert"><div class="in"><p class="epp-tag">Certificate Of Completion</p><p>This certifies that</p><h1>' + esc(showName('Your Name')) + '</h1><p>has completed all ' + TOTAL + ' days of the</p><h2>' + esc(M.title) + '</h2><p>Self-completion certificate for the planner journey.<br>' + st.mins + ' minutes practised &middot; ' + st.words + ' words saved</p><p>' + fmt(today()) + '</p><p class="epp-muted">Easy Peasy English &middot; easypeasyeng.net</p></div></div><button class="epp-btn big" onclick="window.print()">Print Or Save As PDF</button>';
 };
 
 V.more = function () {
   var h = head(KIDS ? 'For Parents' : 'More', 'home'), pr = S.profile;
-  h += resourcesHtml();
+  h += '<div class="epp-card"><h3>How It Works</h3><p class="epp-muted">What to do each day, and where everything comes from.</p><button class="epp-btn" data-act="go" data-to="map">Open The Guide</button></div>' + resourcesHtml();
   h += '<div class="epp-card"><h3>Colour Theme</h3>' + themeSwatches() + styleOpts() + '<label>Home Page Style</label><div class="epp-seg"><button type="button" class="' + (S.profile.home !== 'classic' ? 'on' : '') + '" data-act="homestyle" data-v="dash"><b>Dashboard</b></button><button type="button" class="' + (S.profile.home === 'classic' ? 'on' : '') + '" data-act="homestyle" data-v="classic"><b>Classic</b></button></div></div>';
   h += '<div class="epp-card"><h3>Daily Reminder</h3><p class="epp-muted">Add a daily reminder to your phone calendar, at the time you choose.</p><label>Reminder Time</label><input type="time" id="rm-time" value="' + esc((S.profile.remind) || (KIDS ? '17:00' : '20:00')) + '"><button class="epp-btn alt" data-act="remind">Add Daily Reminder</button></div><div class="epp-card"><h3>Peasy Guide</h3><p class="epp-muted">Peasy explains everything in Urdu.</p><button class="epp-btn gold" data-act="gtour">Take The Tour Again</button><button class="epp-btn alt" data-act="gopen">Ask Peasy A Question</button></div>';
   h += '<div class="epp-card"><h3>My Details</h3><label>Name</label><input data-bind="profile.name" value="' + esc(pr.name || '') + '"><label>Start Date</label><input type="date" data-bind="profile.start" value="' + esc(pr.start || '') + '">' + (KIDS ? '<label>Level</label><div class="epp-seg">' + M.tracks.map(function (t) { return '<button type="button" class="' + ((pr.track || 'a1') === t.k ? 'on' : '') + '" data-act="track2" data-v="' + t.k + '"><b>' + t.name + '</b><span>' + t.ages + '</span></button>'; }).join('') + '</div>' : '<label>Daily Minutes</label><input type="number" data-bind="profile.mins" value="' + esc(pr.mins || 20) + '">') + '</div>';
@@ -607,9 +660,10 @@ var IC = {
 function icon(n) { if (n === 'more') return '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg>'; return '<svg viewBox="0 0 24 24"><path d="' + (IC[n] || IC.home) + '"/></svg>'; }
 
 /* ---------- top bar, dock, guide button ---------- */
+function markHtml() { return '<div class="epp-mark lg"><img src="' + esc(C.assets + 'logo-mark.png') + '" alt="Easy Peasy English"></div>'; }
 function topbar() {
   var st = stats();
-  return '<div class="epp-bar"><div class="epp-mark">EP</div><div class="epp-brand"><b>' + (KIDS ? 'Adventure Planner' : 'Easy Peasy Planner') + '</b><span>' + (KIDS ? 'Learn &amp; Have Fun' : 'Six Months To Fluency') + '</span></div>'
+  return '<div class="epp-bar">' + markHtml() + '<div class="epp-brand"><b>' + (KIDS ? 'Adventure Planner' : 'Easy Peasy Planner') + '</b><span>' + (KIDS ? 'Learn &amp; Have Fun' : 'Six Months To Fluency') + '</span></div>'
     + '<button class="epp-chipbtn" data-act="go" data-to="dash" aria-label="Streak">' + icon('flame') + '<span>' + st.streak + '</span></button><button class="epp-chipbtn" data-act="gopen" aria-label="Guide">' + icon('guide') + '<span>Guide</span></button>' + ('' + '<button class="epp-chipbtn" data-act="thememenu" aria-label="Colour theme">' + icon('palette') + '<span>Theme</span></button>') + '</div>';
 }
 function dock(v) {
@@ -622,10 +676,10 @@ function fab() { return '<button class="epp-fab' + (S.tour && S.tour.seen ? '' :
 var TOUR_A = [
   ['home', '.epp-bar|.epp-side', 'Hello! I am Peasy. Let me show you how to use this planner.', 'السلام علیکم! میں پیزی ہوں۔ آئیں میں آپ کو دکھاتی ہوں کہ یہ پلانر کیسے استعمال کرنا ہے۔'],
   ['home', '.epp-ring', 'This ring is your journey. It fills as you finish days.', 'یہ آپ کا سفر ہے۔ جتنے دن مکمل ہوں گے، یہ دائرہ بھرتا جائے گا۔'],
-  ['home', '.t-check', 'This is your list for today. Each circle fills as you finish a job.', 'یہ آج کی فہرست ہے۔ ہر کام مکمل ہونے پر دائرہ بھر جاتا ہے۔'],
+  ['home', '.t-check', 'This is your list for today. Each circle fills as you finish a task.', 'یہ آج کی فہرست ہے۔ ہر کام مکمل ہونے پر دائرہ بھر جاتا ہے۔'],
   ['home', '.t-dial', 'Drag the needle to set how many minutes you practised.', 'سوئی کو گھما کر بتائیں کہ آج آپ نے کتنے منٹ مشق کی۔'],
   ['home', '.t-glass', 'These are your five word slots for today. Each word you write fills one.', 'یہ آج کے پانچ الفاظ کے خانے ہیں۔ آپ جو لفظ لکھتے ہیں، ایک خانہ بھر جاتا ہے۔'],
-  ['home', '.t-count', 'Use plus and minus to add minutes. Hold plus to go faster.', 'منٹ بڑھانے یا گھٹانے کے لیے پلس اور مائنس دبائیں۔ پلس کو دبائے رکھیں تو تیزی سے بڑھتا ہے۔'],
+  ['home', '.t-dial .cnt', 'Use plus and minus to add minutes. Hold plus to go faster.', 'منٹ بڑھانے یا گھٹانے کے لیے پلس اور مائنس دبائیں۔ پلس کو دبائے رکھیں تو تیزی سے بڑھتا ہے۔'],
   ['home', '.t-medals', 'Every day you finish lights a medal for the week.', 'جو دن آپ مکمل کرتے ہیں، اس ہفتے کا ایک تمغہ روشن ہو جاتا ہے۔'],
   ['day/1', '.epp-task', 'Read today\'s task here first.', 'یہاں آج کا کام لکھا ہوتا ہے۔ پہلے اسے غور سے پڑھیں۔'],
   ['day/1', '.epp-wrow', 'Write new words, their meanings and your own sentence here.', 'نئے الفاظ، ان کے معنی اور اپنا جملہ یہاں لکھیں۔ چھوٹے بٹن سے لفظ سن بھی سکتے ہیں۔'],
@@ -637,7 +691,7 @@ var TOUR_A = [
 var TOUR_K = [
   ['home', '.epp-bar|.epp-side', 'Hello! I am Peasy. Let us start our English adventure.', 'السلام علیکم! میں پیزی ہوں۔ آئیں ہم انگریزی کی مزے دار مہم شروع کریں۔'],
   ['home', '.epp-ring', 'Every day you finish fills this ring.', 'جو دن آپ مکمل کریں گے، یہ دائرہ بھرتا جائے گا۔'],
-  ['home', '.t-check', 'Tap here to open today\'s page.', 'آج کا صفحہ کھولنے کے لیے یہاں دبائیں۔'],
+  ['home', '.t-scene .epp-btn|.t-check', 'Tap here to open today\'s page.', 'آج کا صفحہ کھولنے کے لیے یہاں دبائیں۔'],
   ['day/1', '.epp-listen', 'Tap this green button and I will read the task to you.', 'یہ ہرا بٹن دبائیں تو میں آپ کو آج کا کام پڑھ کر سناؤں گی۔'],
   ['day/1', '.epp-chips', 'Tap a word to hear it. Say it after me!', 'کسی بھی لفظ کو دبائیں تو اس کی آواز سنائی دے گی۔ میرے بعد دہرائیں!'],
   ['day/1', '.epp-sticky .epp-btn', 'When you finish, tap here and get a sticker!', 'کام ختم ہو جائے تو یہاں دبائیں اور اسٹیکر پائیں!'],
@@ -714,10 +768,10 @@ function guideOffer() {
 function coach() {
   var st = stats(), due = revDue().length, last = Object.keys(S.days).map(function (k) { return S.days[k].dt || ''; }).sort().pop(), gap = 0;
   if (last) gap = Math.round((new Date(today() + 'T00:00:00') - new Date(last + 'T00:00:00')) / 86400000);
-  if (!st.done) return ['Welcome! Start with Day 1. Even ten minutes counts.', 'خوش آمدید! دن 1 سے شروع کریں۔ دس منٹ بھی کافی ہیں۔', 'wave'];
+  if (!st.done) return ['Welcome! Start with Day 1. Even ten minutes is enough.', 'خوش آمدید! دن 1 سے شروع کریں۔ دس منٹ بھی کافی ہیں۔', 'wave'];
   if (gap >= 3) return ['Welcome back! One short page today is enough to start again.', 'خوش آمدید! دوبارہ شروع کرنے کے لیے آج ایک چھوٹا صفحہ کافی ہے۔', 'happy'];
   if (st.streak >= 7) return ['Seven days in a row! You are building a real habit.', 'لگاتار سات دن! آپ سچ مچ ایک عادت بنا رہے ہیں۔', 'wow'];
-  if (due > 0) return ['You have ' + due + ' words to review. It takes only two minutes.', 'آپ کے ' + due + ' الفاظ دہرانے والے ہیں۔ صرف دو منٹ لگیں گے۔', 'think'];
+  if (due > 0) return ['You have ' + plural(due, 'word') + ' to review. It takes only two minutes.', 'آپ کے ' + due + ' الفاظ دہرانے والے ہیں۔ صرف دو منٹ لگیں گے۔', 'think'];
   if (st.streak >= 3) return ['Three days in a row. Keep going!', 'لگاتار تین دن! جاری رکھیں۔', 'happy'];
   return ['Do today\'s page and tick it off. Small steps win.', 'آج کا صفحہ کریں اور نشان لگائیں۔ چھوٹے قدم ہی جیت دلاتے ہیں۔', 'smile'];
 }
@@ -806,7 +860,7 @@ function radar() {
   var pa = a.map(function (v, j) { return pt(j, Math.max(.03, v)).join(','); }).join(' ');
   var pb = b ? b.map(function (v, j) { return pt(j, Math.max(.03, v == null ? 0 : v)).join(','); }).join(' ') : '';
   var lab = ax.map(function (x, j) { var p = pt(j, 1.2), anc = p[0] < cx - 6 ? 'end' : (p[0] > cx + 6 ? 'start' : 'middle'); return '<text x="' + p[0] + '" y="' + (p[1] + 3) + '" text-anchor="' + anc + '">' + x[1] + '</text>'; }).join('');
-  return '<svg class="epp-radar" viewBox="-30 0 360 290">' + g + (b ? '<polygon class="pb" points="' + pb + '"/>' : '') + '<polygon class="pa" points="' + pa + '"/>' + lab + '</svg><p class="epp-muted epp-center"><b class="lg1">Solid</b>: days practised in each skill' + (b ? ' &middot; <b class="lg2">Dashed</b>: my own can-do check' : '') + '</p>';
+  return '<svg class="epp-radar" viewBox="-30 0 360 290">' + g + (b ? '<polygon class="pb" points="' + pb + '"/>' : '') + '<polygon class="pa" points="' + pa + '"/>' + lab + '</svg><p class="epp-muted epp-center"><b class="lg1">Shaded Area</b>: days practised in each skill' + (b ? ' &middot; <b class="lg2">Dashed Line</b>: my own can-do check' : '') + '</p>';
 }
 function weekBars() {
   var wk = [], t = new Date(today() + 'T00:00:00'), i; for (i = 7; i >= 0; i--) { var end = new Date(t); end.setDate(t.getDate() - i * 7); var s0 = new Date(end); s0.setDate(end.getDate() - 6); wk.push({ a: s0.getFullYear() + '-' + ('0' + (s0.getMonth() + 1)).slice(-2) + '-' + ('0' + s0.getDate()).slice(-2), b: end.getFullYear() + '-' + ('0' + (end.getMonth() + 1)).slice(-2) + '-' + ('0' + end.getDate()).slice(-2), m: 0 }); }
@@ -847,11 +901,11 @@ function dashChart() {
   s.forEach(function (p, k) { tot += p.m; if (p.m) act++; var x = L + k * bw, w = Math.min(34, bw * 0.62), h = p.m ? Math.max(3, y(0) - y(p.m)) : 0;
     g += (h ? '<rect class="br' + (p.m >= goal ? ' hit' : '') + '" x="' + (x + (bw - w) / 2) + '" y="' + (y(0) - h) + '" width="' + w + '" height="' + h + '" rx="' + Math.min(6, h / 2) + '"/>' : '') + '<text x="' + (x + bw / 2) + '" y="' + (H - 9) + '" text-anchor="middle"' + (k === s.length - 1 ? ' class="now"' : '') + '>' + p.l + '</text><rect class="ht" data-act="dashpt" data-v="' + esc(p.full + ': ' + hm(p.m)) + '" x="' + x + '" y="' + T + '" width="' + bw + '" height="' + (H - T) + '"><title>' + esc(p.full + ': ' + hm(p.m)) + '</title></rect>'; });
   g += '<line class="goal" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(goal) + '" y2="' + y(goal) + '"/>';
-  return '<div class="epp-seg dseg"><button type="button" class="' + (wk ? '' : 'on') + '" data-act="dashrng" data-v="days">Last 14 Days</button><button type="button" class="' + (wk ? 'on' : '') + '" data-act="dashrng" data-v="weeks">Last 8 Weeks</button></div><svg class="dchart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Minutes practised">' + g + '</svg><p class="epp-muted" id="dash-pt">' + (tot ? hm(tot) + ' on ' + act + (wk ? ' active weeks' : ' active days') + '. Tap a bar to see it.' : 'Finish a day and its minutes appear here.') + '</p><p class="epp-muted dgl"><i></i>Goal: ' + hm(goal) + (wk ? ' a week' : ' a day') + '</p>';
+  return '<div class="epp-seg dseg"><button type="button" class="' + (wk ? '' : 'on') + '" data-act="dashrng" data-v="days">Last 14 Days</button><button type="button" class="' + (wk ? 'on' : '') + '" data-act="dashrng" data-v="weeks">Last 8 Weeks</button></div><svg class="dchart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Minutes practised"><defs><linearGradient id="epp-dg" gradientUnits="userSpaceOnUse" x1="0" y1="' + T + '" x2="0" y2="' + (H - B) + '"><stop offset="0" stop-color="#a56bf0"/><stop offset="1" stop-color="#ff7eb6"/></linearGradient></defs>' + g + '</svg><p class="epp-muted" id="dash-pt">' + (tot ? hm(tot) + ' on ' + act + (wk ? ' active weeks' : ' active days') + '. Tap a bar to see it.' : 'Finish a day and its minutes appear here.') + '</p><p class="epp-muted dgl"><i></i>Goal: ' + hm(goal) + (wk ? ' a week' : ' a day') + '</p>';
 }
 function dashMonths() {
-  var h = '<div class="dmon">', u, i, c, cur = unitOf(stats().cur);
-  for (u = 1; u <= NU; u++) { c = 0; for (i = 1; i <= UD; i++) if (S.days[gnum(u, i)] && S.days[gnum(u, i)].done) c++; h += '<button data-act="go" data-to="unit/' + u + '"' + (u === cur ? ' class="now"' : '') + '><span class="a">' + esc(M.unit_word) + ' ' + u + '<small>' + esc(M.unit_names[u - 1]) + '</small></span><span class="b"><i style="width:' + (c / UD * 100) + '%"></i></span><span class="c">' + c + '/' + UD + '</span></button>'; }
+  var h = '<div class="dlay">', u, i, c, cur = unitOf(stats().cur);
+  for (u = 1; u <= NU; u++) { c = 0; for (i = 1; i <= UD; i++) if (S.days[gnum(u, i)] && S.days[gnum(u, i)].done) c++; h += '<button data-act="go" data-to="unit/' + u + '" class="l' + u + (u === cur ? ' now' : '') + '"><span class="n">' + u + '</span><span class="a"><b>' + esc(M.unit_word) + ' ' + u + '</b><small>' + esc(M.unit_names[u - 1]) + '</small><span class="b"><i style="width:' + (c / UD * 100) + '%"></i></span></span><span class="c">' + c + '<small>/' + UD + '</small></span></button>'; }
   return h + '</div>';
 }
 function dashCal() {
@@ -868,10 +922,10 @@ function dashPace(st) {
 V.dash = function () {
   var st = stats(), x = xpInfo(), ms = medals(), got = ms.filter(function (m) { return m[2]; }).length, bk = KIDS ? [] : books(), bd = bk.filter(function (b) { return b.status === 'done'; }).length, rv = 0, k, h, cal = dashCal(), stg = treeStage();
   for (k in S.revlog || {}) rv += S.revlog[k];
-  h = head('My Dashboard', 'home', 'All your progress on one page') + '<div class="epp-bento dash">';
+  h = head('My Dashboard', 'home', 'All your progress on one page') + '<div class="epp-bento dash">' + orbs();
   h += '<div class="epp-glasscard d12 dtop">' + ring(st.done / TOTAL, Math.round(st.done / TOTAL * 100) + '%', 'Complete') + '<div class="dt"><p class="epp-mono">Whole Journey</p><h2>' + st.done + ' Of ' + TOTAL + ' Days</h2><p class="epp-muted">' + dashPace(st) + '</p><p class="lv"><b>Level ' + x.L + ' &middot; ' + esc(x.name) + '</b><span>' + x.to + ' XP to the next level</span></p><div class="cbar"><i style="width:' + Math.round(x.pct * 100) + '%"></i></div></div></div>';
   var kp = [['flame', st.streak, 'Day Streak'], ['goals', bestStreak(), 'Best Streak'], ['timer', hm(st.mins), 'Practised']].concat(KIDS ? [['stickers', st.done, 'Stickers']] : [['words', st.words, 'Words Saved']]).concat([['review', rv, 'Cards Reviewed']]).concat(KIDS ? [['cert', got, 'Medals']] : [['lib', bd, 'Books Finished']]);
-  h += '<div class="d12 dkpi">' + kp.map(function (q) { return '<div class="epp-glasscard"><i>' + icon(q[0]) + '</i><b>' + q[1] + '</b><span>' + q[2] + '</span></div>'; }).join('') + '</div>';
+  h += '<div class="d12 dkpi">' + kp.map(function (q) { return '<div class="epp-glasscard"><i class="kb">' + icon(q[0]) + '</i><b>' + q[1] + '</b><span>' + q[2] + '</span></div>'; }).join('') + '</div>';
   h += dTile('d12', 'progress', 'Practice Graph', 'Minutes', '<div id="dash-ch">' + dashChart() + '</div>');
   h += dTile('d6', 'units', 'Month By Month', '', dashMonths()) + dTile('d6', 'today', 'Practice Calendar', cal.n + (cal.n === 1 ? ' Day' : ' Days'), cal.h);
   h += dTile('d6', 'assess', KIDS ? 'My Skills' : 'Skill Balance', '', radar());
@@ -895,15 +949,16 @@ function shDraw(cv, k, cb) {
     var g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, KIDS ? '#ffd9ea' : '#7c3a8a'); g.addColorStop(1, KIDS ? '#cfe6ff' : '#3a1243'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = 'rgba(255,255,255,.12)'; for (var yy = 30; yy < 1350; yy += 36) for (var xx = 30; xx < 1080; xx += 36) { ctx.beginPath(); ctx.arc(xx * k, yy * k, 2 * k, 0, 7); ctx.fill(); }
     var ink = KIDS ? '#5a2f66' : '#fff', sub = KIDS ? '#7a4a8c' : '#f0c9d8';
-    t('EASY PEASY ENGLISH', 540, 120, 34, sub, '600', '"DM Mono",monospace'); t(KIDS ? 'My English Adventure' : 'My English Journey', 540, 215, 78, ink, '600', 'Fraunces,Georgia,serif');
-    t(S.profile.name || '', 540, 300, 50, ink, '700');
-    var box = [['Day ' + Math.min(st.done + (st.complete ? 0 : 1), TOTAL), 'OF ' + TOTAL], [String(st.streak), 'DAY STREAK'], [String(st.words), 'WORDS'], [String(Math.round(st.mins / 6) / 10), 'HOURS']];
-    box.forEach(function (b, i) { var bx = 90 + (i % 2) * 460, by = 780 + Math.floor(i / 2) * 210; ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx * k, by * k, 440 * k, 180 * k, 36 * k) : ctx.rect(bx * k, by * k, 440 * k, 180 * k); ctx.fill(); t(b[0], bx + 220, by + 100, 76, '#682872', '500', '"DM Mono",monospace'); t(b[1], bx + 220, by + 150, 26, '#7a6a80', '500', '"DM Mono",monospace'); });
-    t('Level ' + x.L + ': ' + x.name, 540, 1235, 44, ink, '700'); t('easypeasyeng.net', 540, 1300, 32, sub, '500', '"DM Mono",monospace');
+     t(KIDS ? 'My English Adventure' : 'My English Journey', 540, 215, 78, ink, '600', 'Outfit,sans-serif');
+    t(showName(), 540, 300, 50, ink, '700');
+    var box = [['Day ' + Math.min(st.done + (st.complete ? 0 : 1), TOTAL), 'OF ' + TOTAL], [String(st.streak), 'DAY STREAK'], [String(st.words), st.words === 1 ? 'WORD' : 'WORDS'], [String(Math.round(st.mins / 6) / 10), 'HOURS']];
+    box.forEach(function (b, i) { var bx = 90 + (i % 2) * 460, by = 780 + Math.floor(i / 2) * 210; ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx * k, by * k, 440 * k, 180 * k, 36 * k) : ctx.rect(bx * k, by * k, 440 * k, 180 * k); ctx.fill(); t(b[0], bx + 220, by + 100, 76, '#682872', '500', 'Outfit,sans-serif'); t(b[1], bx + 220, by + 150, 26, '#7a6a80', '500', 'Outfit,sans-serif'); });
+    t('Level ' + x.L + ': ' + x.name, 540, 1235, 44, ink, '700'); t('easypeasyeng.net', 540, 1300, 32, sub, '500', 'Outfit,sans-serif');
+    var lg = new Image(); lg.onload = function () { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(350 * k, 34 * k, 380 * k, 112 * k, 30 * k) : ctx.rect(350 * k, 34 * k, 380 * k, 112 * k); ctx.fill(); ctx.drawImage(lg, 385 * k, 50 * k, 310 * k, 80 * k); }; lg.src = C.assets + 'logo.png';
     var svg = window.EPPChars ? window.EPPChars.svg('peasy', 'happy').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="440" ') : '';
     if (!svg) return cb && cb(); var im = new Image(); im.onload = function () { ctx.drawImage(im, 340 * k, 330 * k, 400 * k, 440 * k); cb && cb(); }; im.onerror = function () { cb && cb(); }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   };
-  cv.width = W; cv.height = H; if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('600 40px Fraunces'), document.fonts.load('500 30px "DM Mono"'), document.fonts.load('700 30px "Plus Jakarta Sans"')]).then(go2, go2); else go2();
+  cv.width = W; cv.height = H; if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('600 40px Outfit'), document.fonts.load('500 30px Outfit'), document.fonts.load('700 30px "Plus Jakarta Sans"')]).then(go2, go2); else go2();
 }
 function shShare() {
   var cv = document.createElement('canvas'); shDraw(cv, 1, function () {
@@ -943,7 +998,7 @@ function repMsg(t, bad) { var m = $('#rep-msg'); if (m) { m.textContent = t; m.c
 function repAct(a, b) {
   if (a === 'repchange') { var box = $('#rep-box'); box.innerHTML = '<h3>Progress Report To My Email</h3>' + repForm() + '<p class="epp-muted" id="rep-msg"></p>'; return; }
   if (a === 'repstop') { if (!confirm('Stop all progress emails?')) return; return api('report/stop?type=' + C.type, { method: 'POST', body: {} }).then(function () { repLoad(); }); }
-  if (a === 'repsave') { var em = ($('#rep-email').value || '').trim(); if (!em) return repMsg('Please write your email.', 1); b.disabled = true; return api('report/subscribe?type=' + C.type, { method: 'POST', body: { email: em, weekly: $('#rep-weekly').checked, name: S.profile.name || '' } }).then(function (j) { b.disabled = false; if (j.ok) { push(); repLoad(); setTimeout(function () { repMsg(j.msg || 'Saved.'); }, 300); } else repMsg(j.msg || 'Could not save.', 1); }, function () { b.disabled = false; repMsg('No internet. Please try again.', 1); }); }
+  if (a === 'repsave') { var em = ($('#rep-email').value || '').trim(); if (!em) return repMsg('Please write your email.', 1); b.disabled = true; return api('report/subscribe?type=' + C.type, { method: 'POST', body: { email: em, weekly: $('#rep-weekly').checked, name: showName() } }).then(function (j) { b.disabled = false; if (j.ok) { push(); repLoad(); setTimeout(function () { repMsg(j.msg || 'Saved.'); }, 300); } else repMsg(j.msg || 'Could not save.', 1); }, function () { b.disabled = false; repMsg('No internet. Please try again.', 1); }); }
   if (a === 'repsend') { b.disabled = true; repMsg('Sending...'); return push().then(function () { return api('report/send?type=' + C.type, { method: 'POST', body: {} }); }).then(function (j) { b.disabled = false; repMsg(j.msg || 'Done.', !j.ok); }, function () { b.disabled = false; repMsg('No internet. Please try again.', 1); }); }
 }
 
@@ -959,14 +1014,23 @@ function unlockCard() {
 var DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 function isoDate(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 function weekStart(off) { var d = new Date(today() + 'T00:00:00'); var dow = (d.getDay() + 6) % 7; d.setDate(d.getDate() - dow + (off || 0) * 7); return d; }
-function greet() { var h = new Date().getHours(); return h < 12 ? 'Good Morning' : h < 17 ? 'Good Afternoon' : 'Good Evening'; }
+function showName(d) { return (S.profile.name || d || '').replace(/(^|\s)([a-z])/g, function (m, s, c) { return s + c.toUpperCase(); }); }
+function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+function greet() { var h = new Date().getHours(); return h < 5 ? 'Good Evening' : h < 12 ? 'Good Morning' : h < 17 ? 'Good Afternoon' : 'Good Evening'; }
 function goalMins() { return +S.profile.mins || (KIDS ? 10 : 20); }
 function todayState() {
   var n = todayN(), d = S.days[n] || {}, w = wl(d).filter(function (x) { return x && x.w; }).length, say = 0; for (var i = 0; i < 3; i++) if ((d.say || {})[i]) say++;
   var rv = (S.revlog || {})[today()] || 0;
   return { n: n, d: d, words: w, say: say, mins: +d.mins || 0, goal: goalMins(), rev: rv, done: !!d.done };
 }
-function chk(done, label, sub, to) { return '<button class="epp-ck ' + (done ? 'on' : '') + '" data-act="go" data-to="' + to + '"><i>' + (done ? '<svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>' : '') + '</i><span><b>' + esc(label) + '</b><small>' + esc(sub) + '</small></span></button>'; }
+/* checklist line: the round box ticks here, the words open the page */
+var TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>';
+function chk(id, auto, label, sub, to) {
+  var n = todayN(), m = ((S.days[n] || {}).tk || {})[id], on = m === 1 || (auto && m !== 2);
+  return '<div class="epp-ck ' + (on ? 'on' : '') + '"><button type="button" class="bx" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="Tick: ' + esc(label) + '" data-act="tick" data-v="' + id + '"><i>' + TICK + '</i></button><button type="button" class="tx" data-act="go" data-to="' + to + '"><span><b>' + esc(label) + '</b><small>' + esc(sub) + '</small></span><em>&rsaquo;</em></button></div>';
+}
+function tickHint(n) { return '<p class="epp-tickhint">Tap a circle to tick it. Tap the words to open the page.</p>'; }
+function dayDoneBtn(ts) { return isOpen(ts.n) ? '<button type="button" class="epp-btn alt daydone' + (ts.done ? ' on' : '') + '" data-act="finish" data-n="' + ts.n + '">' + TICK + (ts.done ? 'Day ' + ts.n + ' Is Done. Tap To Undo' : 'Mark Day ' + ts.n + ' As Done') + '</button>' : ''; }
 function dotNum(v, unit) { return '<span class="epp-dot">' + esc(v) + '</span>' + (unit ? '<span class="epp-dotu">' + esc(unit) + '</span>' : ''); }
 
 /* dial: drag the needle to set today's minutes */
@@ -980,9 +1044,9 @@ function dialSvg(mins) {
   return '<svg class="epp-dial" id="dial" viewBox="0 0 300 250" aria-label="Minutes dial"><g class="tk">' + s + '</g>' + labs + '<line class="nd" x1="' + lx.toFixed(1) + '" y1="' + ly.toFixed(1) + '" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '"/><circle class="hd" cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="13"/><circle class="hd2" cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="5"/></svg>';
 }
 function dialTile(ts) {
-  return '<div class="epp-glasscard t-dial"><div class="gh"><i>' + icon('timer') + '</i><b>Practice Today</b><span class="chip">Goal ' + ts.goal + ' min</span></div><div class="dwrap" id="dial-w">' + dialSvg(ts.mins) + '<div class="dnum" id="dial-n">' + dotNum(ts.mins, 'min') + '</div></div><p class="epp-muted" id="dial-t">' + dialText(ts.mins) + '</p></div>';
+  return '<div class="epp-glasscard t-dial"><div class="gh"><i>' + icon('timer') + '</i><b>Practice Today</b><span class="chip">Goal: ' + ts.goal + ' Min</span></div><div class="dwrap" id="dial-w">' + dialSvg(ts.mins) + '<div class="dnum" id="dial-n">' + dotNum(ts.mins, 'min') + '</div></div><div class="cnt"><button class="rb" data-hold="-5" aria-label="Minus five">&minus;</button><p class="epp-muted" id="dial-t">' + dialText(ts.mins) + '</p><button class="rb big" data-hold="5" aria-label="Plus five">+</button></div></div>';
 }
-function dialText(m) { var g = goalMins(); return m >= g ? 'Goal reached. Great work!' : (m ? (g - m) + ' minutes to your goal. Drag the needle to change.' : 'Drag the needle to set the minutes you practised today.'); }
+function dialText(m) { var g = goalMins(); return m >= g ? 'Goal reached. Great work!' : (m ? (g - m) + ' minutes to your goal.' : 'Drag the needle, or tap + and \u2212, to set your minutes.'); }
 function setMinutes(n, v) { v = Math.max(0, Math.min(240, v)); var d = D(n); d.mins = v; save(); var w = $('#dial-w'); if (w) { w.querySelector('svg').outerHTML = dialSvg(v); var dn = $('#dial-n'); if (dn) dn.innerHTML = dotNum(v, 'min'); var t = $('#dial-t'); if (t) t.textContent = dialText(v); }
   var c = $('#cnt-n'); if (c) { c.innerHTML = dotNum(v); var f = $('#cnt-f'); if (f) f.style.width = Math.min(100, v / goalMins() * 100) + '%'; } var inp = $('input[data-bind="days.' + n + '.mins"]'); if (inp) inp.value = v; }
 function dialDrag(e) {
@@ -1000,7 +1064,7 @@ function glassTile(ts) {
 
 /* counter: minus / plus with hold-to-speed-up */
 function counterTile(ts) {
-  return '<div class="epp-glasscard t-count"><div class="gh"><i>' + icon('today') + '</i><b>Minutes Practised</b></div><div class="cnt"><button class="rb" data-hold="-5" aria-label="Minus five">&minus;</button><div class="cnum" id="cnt-n">' + dotNum(ts.mins) + '<small>minutes today</small></div><button class="rb big" data-hold="5" aria-label="Plus five">+</button></div><div class="cbar"><i id="cnt-f" style="width:' + Math.min(100, ts.mins / ts.goal * 100) + '%"></i></div><p class="epp-muted">Goal ' + ts.goal + ' minutes &middot; hold + to speed up</p></div>';
+  return '<div class="epp-glasscard t-count"><div class="gh"><i>' + icon('today') + '</i><b>Minutes Practised</b></div><div class="cnt"><button class="rb" data-hold="-5" aria-label="Minus five">&minus;</button><div class="cnum" id="cnt-n">' + dotNum(ts.mins) + '<small>minutes today</small></div><button class="rb big" data-hold="5" aria-label="Plus five">+</button></div><div class="cbar"><i id="cnt-f" style="width:' + Math.min(100, ts.mins / ts.goal * 100) + '%"></i></div><p class="epp-muted">Your goal is ' + ts.goal + ' minutes. Hold + to go faster.</p></div>';
 }
 var HOLD = { t: 0, i: 0, n: 0 };
 function holdStart(dir) { var ts = todayState(), step = 0; var tick = function () { step++; var inc = dir * (step > 12 ? 25 : step > 6 ? 10 : 5); setMinutes(todayState().n, (+D(todayState().n).mins || 0) + inc); }; setMinutes(ts.n, ts.mins + dir); clearTimeout(HOLD.t); clearInterval(HOLD.i); HOLD.t = setTimeout(function () { HOLD.i = setInterval(tick, 140); }, 380); }
@@ -1023,24 +1087,31 @@ function goalsTile() {
 function nextBtn(ts) { var c = stats(); return ts.done && !c.complete ? '<p class="epp-muted">Today is done. You can rest, or go one page ahead.</p><button class="epp-btn alt" data-act="go" data-to="day/' + c.cur + '">Go To Day ' + c.cur + '</button>' : ''; }
 function checkTile(ts) {
   var n = ts.n, rv = ts.rev > 0;
-  return '<div class="epp-glasscard t-check"><div class="gh"><i>' + icon('today') + '</i><b>Today</b><span class="chip">Day ' + n + ' Of ' + TOTAL + '</span></div><p class="epp-tag">' + esc(dtype(dayType(n)).en) + '</p><p id="epp-todaytask" class="epp-muted">' + (isOpen(n) ? 'Open to see today\'s task.' : 'This day is locked.') + '</p>'
-    + chk(ts.done, 'Do Today\'s Task', ts.done ? 'Finished' : 'Open the day page', 'day/' + n) + chk(ts.words >= 5, 'Write 5 New Words', ts.words + ' of 5', 'day/' + n) + chk(ts.say >= 3, 'Say Them Aloud 3 Times', ts.say + ' of 3', 'day/' + n) + chk(rv, 'Review Your Cards', rv ? ts.rev + ' reviewed' : revDue().length + ' waiting', 'review') + chk(ts.mins >= ts.goal, 'Practise ' + ts.goal + ' Minutes', ts.mins + ' of ' + ts.goal, 'day/' + n)
-    + '<button class="epp-btn big" data-act="go" data-to="day/' + n + '">' + (ts.done ? 'Open Today\'s Page' : !isOpen(n) ? 'Unlock To Continue' : (ts.mins || ts.words ? 'Continue Today' : 'Start Today\'s Page')) + '</button>' + nextBtn(ts) + '</div>';
+  return '<div class="epp-glasscard t-check"><div class="gh"><i>' + icon('today') + '</i><b>Today</b><span class="chip">Day ' + n + ' Of ' + TOTAL + '</span></div>'
+    + chk('task', ts.done, 'Do Today\'s Task', ts.done ? 'Finished' : 'Open the day page', 'day/' + n) + chk('words', ts.words >= 5, 'Write 5 New Words', ts.words + ' of 5 words', 'day/' + n) + chk('say', ts.say >= 3, 'Say Them Aloud 3 Times', ts.say + ' of 3 times', 'day/' + n) + chk('rev', rv, 'Review Your Cards', rv ? ts.rev + ' reviewed' : revDue().length ? plural(revDue().length, 'card') + ' waiting' : 'No cards due today', 'review') + chk('mins', ts.mins >= ts.goal, 'Practise ' + ts.goal + ' Minutes', ts.mins + ' of ' + ts.goal + ' minutes', 'day/' + n)
+    + dayDoneBtn(ts) + tickHint() + nextBtn(ts) + '</div>';
 }
+/* first card: who, which day, the task itself and one big button */
 function sceneTile(st) {
-  var u = unitOf(st.cur);
-  return '<div class="epp-glasscard t-scene">' + sceneSvg() + '<div class="sc"><p class="epp-mono">' + greet() + '</p><h2>' + esc(S.profile.name || '') + '</h2><p>' + (st.complete ? 'Journey Complete' : M.unit_word + ' ' + u + ': ' + esc(M.unit_names[u - 1])) + '</p></div></div>';
+  var ts = todayState(), n = ts.n, u = unitOf(n), ty = dtype(dayType(n));
+  return '<div class="epp-glasscard t-scene">' + sceneSvg() + '<div class="sc"><p class="epp-mono">' + greet() + '</p><h2>' + esc(showName()) + '</h2><p class="wh">' + (st.complete ? 'Journey Complete' : 'Day ' + n + ' Of ' + TOTAL + ' &middot; ' + esc(ty.en) + ' &middot; ' + M.unit_word + ' ' + u + ': ' + esc(M.unit_names[u - 1])) + '</p>'
+    + (st.complete ? '<button class="epp-btn big st" data-act="go" data-to="cert">Open My Certificate</button>' : '<div class="focus"><p id="epp-todaytask">' + (isOpen(n) ? 'Open to see today\'s task.' : 'This page opens with your access code.') + '</p><button class="epp-btn big st" data-act="go" data-to="day/' + n + '">' + (ts.done ? 'Open Today\'s Page' : !isOpen(n) ? 'Unlock To Continue' : (ts.mins || ts.words ? 'Continue Today' : KIDS ? 'Start Today\'s Adventure' : 'Start Today\'s Page')) + '</button></div>') + '</div></div>';
+}
+/* three things that matter most today */
+function topTile(ts) {
+  var d = ts.d || {}, tk = d.tk || {}, p = 'days.' + ts.n + '.', ph = ['For example: finish today\'s task', 'For example: call a friend in English', 'For example: read two pages'];
+  return '<div class="epp-glasscard t-top"><div class="gh"><i>' + icon('goals') + '</i><b>My Top 3 Today</b></div>' + [0, 1, 2].map(function (i) { return '<div class="tp"><label class="tb"><input type="checkbox" aria-label="Done: number ' + (i + 1) + '" data-bind="' + p + 'tk.top' + i + '"' + (tk['top' + i] === 1 ? ' checked' : '') + '><i>' + TICK + '</i></label><input data-bind="' + p + 'top.t' + i + '" maxlength="90" aria-label="Number ' + (i + 1) + ' for today" placeholder="' + ph[i] + '" value="' + esc((d.top || {})['t' + i] || '') + '"></div>' + optHtml(p + 'top.t' + i); }).join('') + '</div>';
 }
 function heroTile(st) {
   var x = xpInfo(), c = KIDS ? SAY.home : coach();
-  return '<div class="epp-glasscard t-hero"><div class="hl"><p class="epp-mono">Your Journey</p><h2>' + (st.complete ? 'All Done' : (TOTAL - st.done) + ' Days To Go') + '</h2><p class="epp-muted">' + st.done + ' of ' + TOTAL + ' days finished</p><div class="pills"><span class="pill2">' + icon('flame') + ' ' + st.streak + ' Day Streak</span><span class="pill2">Level ' + x.L + ' &middot; ' + esc(x.name) + '</span></div><button class="pill" data-act="go" data-to="dash">Open My Dashboard</button></div>' + ring(st.done / TOTAL, st.done + '/' + TOTAL, 'Days Done')
+  return '<div class="epp-glasscard t-hero"><div class="hl"><p class="epp-mono">Your Journey</p><h2>' + (st.complete ? 'All Done' : (TOTAL - st.done) + (TOTAL - st.done === 1 ? ' Day To Go' : ' Days To Go')) + '</h2><p class="epp-muted">' + st.done + ' of ' + TOTAL + ' days finished</p><div class="pills"><span class="pill2">' + icon('flame') + ' ' + (st.streak ? st.streak + '-Day Streak' : 'Start Your Streak Today') + '</span><span class="pill2">Level ' + x.L + ' &middot; ' + esc(x.name) + '</span><button class="pill hd" data-act="go" data-to="dash">Open My Dashboard</button></div></div>' + ring(st.done / TOTAL, st.done + '/' + TOTAL, 'Days Done')
     + '<div class="epp-coach2" data-act="coachsay"><div class="cc">' + (window.EPPChars ? window.EPPChars.svg('peasy', c[2]) : '') + '</div><div><b>' + esc(c[0]) + '</b><span class="epp-ur">' + esc(c[1]) + '</span></div></div></div>';
 }
 function kidsCheck(ts) {
   var n = ts.n, d = ts.d || {};
-  return '<div class="epp-glasscard t-check"><div class="gh"><i>' + icon('today') + '</i><b>Today</b><span class="chip">Day ' + n + ' Of ' + TOTAL + '</span></div><p class="epp-tag">' + esc(dtype(dayType(n)).en) + '</p><p id="epp-todaytask" class="epp-muted">' + (isOpen(n) ? 'Open to see today\'s task.' : 'This day is locked.') + '</p>'
-    + chk(ts.done, 'Do Today\'s Adventure', ts.done ? 'Finished' : 'Open the page', 'day/' + n) + chk(!!d.heard, 'Listen To The Task', d.heard ? 'You heard it' : 'Tap Listen on the page', 'day/' + n) + chk(ts.mins >= ts.goal, 'Practise ' + ts.goal + ' Minutes', ts.mins + ' of ' + ts.goal, 'day/' + n) + chk(ts.rev > 0, 'Play Word Cards', ts.rev > 0 ? ts.rev + ' played' : 'Flip some cards', 'review')
-    + '<button class="epp-btn big" data-act="go" data-to="day/' + n + '">' + (ts.done ? 'Open Today\'s Page' : !isOpen(n) ? 'Unlock To Continue' : (ts.mins ? 'Continue Today' : 'Start Today\'s Adventure')) + '</button>' + nextBtn(ts) + '</div>';
+  return '<div class="epp-glasscard t-check"><div class="gh"><i>' + icon('today') + '</i><b>Today</b><span class="chip">Day ' + n + ' Of ' + TOTAL + '</span></div>'
+    + chk('task', ts.done, 'Do Today\'s Adventure', ts.done ? 'Finished' : 'Open the page', 'day/' + n) + chk('heard', !!d.heard, 'Listen To The Task', d.heard ? 'You heard it' : 'Tap Listen on the page', 'day/' + n) + chk('mins', ts.mins >= ts.goal, 'Practise ' + ts.goal + ' Minutes', ts.mins + ' of ' + ts.goal + ' minutes', 'day/' + n) + chk('rev', ts.rev > 0, 'Play Word Cards', ts.rev > 0 ? ts.rev + ' played' : 'Flip some cards', 'review')
+    + dayDoneBtn(ts) + tickHint() + nextBtn(ts) + '</div>';
 }
 function jarTile() {
   var ws = weekStart(0), byDate = {}, cnt = 0, i, cells = ''; Object.keys(S.days).forEach(function (k) { var d = S.days[k]; if (d.done && d.dt && !byDate[d.dt]) byDate[d.dt] = +k; });
@@ -1051,10 +1122,11 @@ function promiseTile() {
   var pl = S.pledge || {};
   return '<div class="epp-glasscard t-goals"><div class="gh"><i>' + icon('pledge') + '</i><b>My Promise</b><span class="chip" data-act="go" data-to="pledge">Open</span></div><p>I promise to practise English a little every day. Mistakes help me learn.</p><p class="epp-ur">میں وعدہ کرتا / کرتی ہوں کہ روز تھوڑی انگریزی کی مشق کروں گا / کروں گی۔</p>' + (pl.date ? '<p class="epp-ok">Signed on ' + fmt(pl.date) + '</p>' : '<button class="pill" data-act="go" data-to="pledge">Sign My Promise</button>') + '</div>';
 }
+function newHere(st) { return st.done >= 7 ? '' : '<div class="epp-glasscard t-new"><div><b>New Here? See How It Works</b><p class="epp-ur">روز کیا کرنا ہے اور کون سی چیز کہاں سے آئے گی</p></div><button class="pill hd" data-act="go" data-to="map">Show Me</button></div>'; }
 function dashboard() {
-  var st = stats(), ts = todayState(), h = '<div class="epp-bento">';
-  if (KIDS) h += sceneTile(st) + heroTile(st) + kidsCheck(ts) + dialTile(ts) + jarTile() + counterTile(ts) + medalWeek() + skillTile() + promiseTile();
-  else h += sceneTile(st) + heroTile(st) + checkTile(ts) + dialTile(ts) + glassTile(ts) + counterTile(ts) + medalWeek() + skillTile() + goalsTile();
+  var st = stats(), ts = todayState(), h = '<div class="epp-bento dash home">' + orbs();
+  if (KIDS) h += sceneTile(st) + newHere(st) + kidsCheck(ts) + dialTile(ts) + heroTile(st) + jarTile() + medalWeek() + skillTile() + promiseTile();
+  else h += sceneTile(st) + newHere(st) + checkTile(ts) + topTile(ts) + dialTile(ts) + heroTile(st) + glassTile(ts) + medalWeek() + skillTile() + goalsTile();
   h += '</div>';
   return h;
 }
@@ -1075,8 +1147,8 @@ V.week = function () {
 };
 
 function sidebar(v) {
-  var it = KIDS ? [['home', 'Today', 'today'], ['dash', 'Dashboard', 'units'], ['units', M.unit_word + 's', 'units'], ['review', 'Word Cards', 'review'], ['progress', 'Progress', 'progress'], ['words', 'My Words', 'words'], ['stickers', 'Sticker Book', 'stickers'], ['pledge', 'My Promise', 'pledge'], ['voice', 'My Voice', 'voice']].concat(S.profile.track === 'pre' ? [['pguide', 'Parent Guide', 'guide']] : []).concat([['more', 'For Parents', 'assess']]) : [['home', 'Today', 'today'], ['dash', 'Dashboard', 'units'], ['week', 'My Week', 'units'], ['review', 'Review', 'review'], ['progress', 'Progress', 'progress'], ['units', M.unit_word + 's', 'units'], ['words', 'Words', 'words'], ['goals', 'Goals', 'goals'], ['notes', 'Notes', 'notes'], ['lib', 'Library', 'lib'], ['shelf', 'Bookshelf', 'words'], ['reset', 'Sunday Reset', 'goals'], ['more', 'Me', 'assess']];
-  return '<aside class="epp-side"><div class="sb"><div class="epp-mark">EP</div><div><b>' + (KIDS ? 'Adventure' : 'Easy Peasy') + '</b><span>Planner</span></div></div>' + it.map(function (i) { return '<button class="' + (i[0] === v ? 'on' : '') + '" data-act="go" data-to="' + i[0] + '"><i>' + icon(i[2]) + '</i>' + esc(i[1]) + '</button>'; }).join('') + '<button class="sbg" data-act="gopen"><i>' + icon('guide') + '</i>Ask Peasy</button></aside>';
+  var it = KIDS ? [['home', 'Today', 'today'], ['dash', 'Dashboard', 'progress'], ['review', 'Word Cards', 'review'], ['units', M.unit_word + 's', 'units'], ['words', 'My Words', 'words'], ['voice', 'My Voice', 'voice']].concat(S.profile.track === 'pre' ? [['pguide', 'Parent Guide', 'guide']] : []).concat([['stickers', 'Sticker Book', 'stickers'], ['pledge', 'My Promise', 'pledge'], ['progress', 'Progress', 'cert'], ['map', 'How It Works', 'guide'], ['more', 'For Parents', 'assess']]) : [['home', 'Today', 'today'], ['week', 'My Week', 'timer'], ['review', 'Review', 'review'], ['dash', 'Dashboard', 'progress'], ['units', M.unit_word + 's', 'units'], ['lib', 'Library', 'lib'], ['words', 'Words', 'index'], ['goals', 'Goals', 'goals'], ['shelf', 'Bookshelf', 'words'], ['notes', 'Notes', 'notes'], ['reset', 'Sunday Reset', 'pledge'], ['progress', 'Progress', 'cert'], ['map', 'How It Works', 'guide'], ['more', 'More', 'assess']];
+  return '<aside class="epp-side"><div class="sb">' + markHtml() + '<div><b>' + (KIDS ? 'Adventure' : 'Easy Peasy') + '</b><span>Planner</span></div></div>' + it.map(function (i) { var g = { home: 'Every Day', units: 'Learn', stickers: 'Mine', goals: 'Mine' }[i[0]]; if (g === 'Mine' && KIDS !== (i[0] === 'stickers')) g = ''; return (g ? '<p class="sg">' + g + '</p>' : '') + '<button class="' + (i[0] === v ? 'on' : '') + '" data-act="go" data-to="' + i[0] + '"><i>' + icon(i[2]) + '</i>' + esc(i[1]) + '</button>'; }).join('') + '<button class="sbg" data-act="gopen"><i>' + icon('guide') + '</i>Ask Peasy</button></aside>';
 }
 
 /* ---------- themes (colour sets for the glass look) ---------- */
@@ -1097,6 +1169,74 @@ function lookKey() { return S.profile.look || 'glass'; }
 function animKey() { return S.profile.anim || 'on'; }
 function styleOpts() { return '<p class="thg">Card Style</p>' + optSeg('look', lookKey(), [['glass', 'Glass'], ['crystal', 'Crystal'], ['soft', 'Soft']]) + '<p class="thg">Animation</p>' + optSeg('anim', animKey(), [['on', 'Full'], ['calm', 'Calm'], ['off', 'Off']]); }
 function enterFx() { root.classList.remove('epp-enter'); void root.offsetWidth; root.classList.add('epp-enter'); clearTimeout(enterFx.t); enterFx.t = setTimeout(function () { root.classList.remove('epp-enter'); }, 2200); }
+/* dashboard: cards rise as they come into view, and lean a little towards the mouse */
+/* what every card is, and where its content comes from */
+var INFO = {
+  'Today': ['Today\'s work, one line for each task. The planner gives you the task. You do it, then tick it.', 'یہ آج کے کام ہیں۔ کام پلانر دیتا ہے۔ آپ کام کریں اور گول خانے پر نشان لگائیں۔'],
+  'Practice Today': ['The minutes you practised today. Drag the needle, or use the timer on the day page and they add up by themselves.', 'یہ آج کی مشق کے منٹ ہیں۔ سوئی کو گھمائیں، یا دن کے صفحے پر ٹائمر چلائیں تو منٹ خود جمع ہو جائیں گے۔'],
+  'Words Today': ['The new words you write on today\'s page. Take them from today\'s task, a book, a song or a video.', 'یہ وہ نئے الفاظ ہیں جو آپ آج کے صفحے پر لکھتے ہیں۔ الفاظ آج کے کام، کتاب، گانے یا ویڈیو سے لیں۔'],
+  'My Top 3 Today': ['The three things that matter most to you today. You write them and tick them.', 'آج کے تین سب سے ضروری کام۔ یہ آپ خود لکھیں اور مکمل ہونے پر نشان لگائیں۔'],
+  'Medals This Week': ['One medal for every day you mark as done.', 'جس دن کو آپ مکمل کریں گے اس دن کا ایک تمغہ ملے گا۔'],
+  'Stickers This Week': ['One sticker for every day you mark as done.', 'جس دن کو آپ مکمل کریں گے اس دن کا ایک اسٹیکر ملے گا۔'],
+  'Skill Wheel': ['It fills from your finished days: a listening day fills Listening, a speaking day fills Speaking.', 'یہ آپ کے مکمل کیے ہوئے دنوں سے خود بھرتا ہے۔ سننے والا دن سننے کی مہارت بڑھاتا ہے۔'],
+  'My Top Goals': ['The goals you write on the Goals page.', 'یہ وہ مقاصد ہیں جو آپ گولز کے صفحے پر لکھتے ہیں۔'],
+  'My Promise': ['The promise you sign when you begin.', 'یہ وہ وعدہ ہے جس پر آپ شروع میں دستخط کرتے ہیں۔'],
+  'Practice Graph': ['It is drawn from the minutes on your finished days. You do not have to fill it in.', 'یہ آپ کے مکمل دنوں کے منٹ سے خود بنتا ہے۔ یہاں کچھ لکھنے کی ضرورت نہیں۔'],
+  'Month By Month': ['Finished days in each month. Tap a month to open its plan.', 'ہر مہینے کے مکمل دن۔ مہینے پر دبائیں تو اس کا پورا پلان کھل جائے گا۔'],
+  'Practice Calendar': ['The coloured dates are the days you practised. Tap one to open that page.', 'رنگین تاریخیں وہ دن ہیں جب آپ نے مشق کی۔ تاریخ دبائیں تو وہ صفحہ کھل جائے گا۔'],
+  'Skill Balance': ['It fills from your finished days. The small sides show the skill that needs more practice.', 'یہ آپ کے مکمل دنوں سے خود بھرتا ہے۔ جو حصہ چھوٹا ہے اس مہارت کو زیادہ مشق چاہیے۔'],
+  'My Skills': ['It fills from the finished days. The small sides show the skill that needs more practice.', 'یہ مکمل دنوں سے خود بھرتا ہے۔ جو حصہ چھوٹا ہے اس مہارت کو زیادہ مشق چاہیے۔'],
+  'Word Strength': ['It comes from the word cards. Each time you remember a word, it gets stronger.', 'یہ لفظوں کے کارڈ سے بنتا ہے۔ جتنی بار لفظ یاد آئے گا، وہ اتنا پکا ہو جائے گا۔'],
+  'How I Felt': ['It comes from the feeling you mark on each day page.', 'یہ اس احساس سے بنتا ہے جو آپ ہر دن کے صفحے پر چنتے ہیں۔'],
+  'My Medals': ['The planner gives these by itself when you reach a step.', 'یہ تمغے منزل پوری ہونے پر خود مل جاتے ہیں۔'],
+  'My Books': ['The books you add on your bookshelf.', 'یہ وہ کتابیں ہیں جو آپ اپنے بک شیلف میں ڈالتے ہیں۔'],
+  'My Growth Tree': ['It grows as you finish more days.', 'جیسے جیسے آپ دن مکمل کریں گے، یہ درخت بڑا ہوتا جائے گا۔'],
+  'Journey Map': ['Every square is one of your 180 days. Tap a square to open that day.', 'ہر خانہ آپ کے 180 دنوں میں سے ایک دن ہے۔ خانہ دبائیں تو وہ دن کھل جائے گا۔']
+};
+function infoBtns() { $$('.dash .gh').forEach(function (g) { var bt = g.querySelector('b'), k = bt && bt.firstChild ? String(bt.firstChild.textContent).trim() : ''; if (!INFO[k]) return; var q = document.createElement('button'); q.type = 'button'; q.className = 'qb'; q.setAttribute('data-act', 'info'); q.setAttribute('data-v', k); q.setAttribute('aria-expanded', 'false'); q.setAttribute('aria-label', 'What is this? ' + k); q.textContent = '?'; g.appendChild(q); }); }
+/* page: what comes from where */
+var MAPA = [
+  ['today', 'Today\'s Task', 'day', 'The planner gives it', 'Open Today, read the task and do it. It is written in English and Urdu.', 'روز کا کام پلانر خود دیتا ہے، انگریزی اور اردو دونوں میں۔ "Today" کھولیں، پڑھیں اور کریں۔'],
+  ['words', 'New Words', 'day', 'You collect them', 'Take five words from today\'s task, a book, a video or the Library. Write each word, its meaning and your own sentence.', 'روز پانچ نئے الفاظ خود چنیں: آج کے کام، کتاب، ویڈیو یا لائبریری سے۔ لفظ، معنی اور اپنا جملہ لکھیں۔'],
+  ['review', 'Review Cards', 'review', 'They are made from your words', 'The words you write turn into cards and come back after 1, 3, 7, 14 and 30 days.', 'جو الفاظ آپ لکھتے ہیں وہ خود کارڈ بن جاتے ہیں اور 1، 3، 7، 14 اور 30 دن بعد واپس آتے ہیں۔'],
+  ['units', 'Lessons', 'units', 'The planner gives them', 'Open Months and choose a month. Each month has a grammar lesson, a speaking lesson and a mission.', 'سبق "Months" میں ہیں۔ ہر مہینے میں ایک گرامر کا سبق، ایک بولنے کا سبق اور ایک مشن ہے۔'],
+  ['lib', 'Word Lists And Rules', 'lib', 'The planner gives them', 'The Library has word lists, an English and Urdu glossary, grammar, sounds and common mistakes.', 'لائبریری میں الفاظ کی فہرستیں، انگریزی اردو معنی، گرامر، آوازیں اور عام غلطیاں موجود ہیں۔'],
+  ['words', 'Books', 'shelf', 'You add them', 'Use any English book, story or article you have. Type its name and your pages. The planner keeps the record; it does not hold the book itself.', 'اپنی کوئی بھی انگریزی کتاب یا کہانی پڑھیں۔ یہاں صرف اس کا نام اور صفحے لکھیں۔ کتاب پلانر کے اندر نہیں ہے۔'],
+  ['timer', 'Practice Minutes', 'day', 'The timer adds them', 'Start the timer on the day page, or set the minutes yourself on the Today screen.', 'دن کے صفحے پر ٹائمر چلائیں تو منٹ خود جمع ہوتے ہیں۔ چاہیں تو خود بھی لکھ سکتے ہیں۔'],
+  ['voice', 'Voice Recordings', 'voice', 'You record them', 'Record on Day 1 and at the end, then listen to both. Recordings stay on this phone.', 'پہلے دن اور آخر میں اپنی آواز ریکارڈ کریں اور دونوں سنیں۔ ریکارڈنگ اسی فون میں رہتی ہے۔'],
+  ['goals', 'Goals', 'goals', 'You write them', 'Write your goals once. They then show on your Today screen.', 'اپنے مقاصد ایک بار لکھ دیں۔ پھر وہ روز پہلے صفحے پر نظر آئیں گے۔'],
+  ['progress', 'Graphs, Medals And Reports', 'dash', 'They fill by themselves', 'Every day you mark as done fills the graphs, the calendar and the medals.', 'گراف، کیلنڈر اور تمغے خود بھرتے ہیں۔ بس ہر دن کو مکمل کا نشان لگائیں۔']
+];
+var MAPK = [
+  ['today', 'Today\'s Adventure', 'day', 'The planner gives it', 'Open Today and tap Listen. The planner reads the task in English and Urdu.', 'روز کا کام پلانر خود دیتا ہے۔ "Today" کھولیں اور سننے والا بٹن دبائیں۔'],
+  ['words', 'New Words', 'day', 'The planner gives them', 'The words of the day are on the day page with pictures. Tap a word to hear it.', 'آج کے الفاظ تصویروں کے ساتھ دن کے صفحے پر ہیں۔ لفظ دبائیں تو آواز آئے گی۔'],
+  ['review', 'Word Cards', 'review', 'The planner makes them', 'The words of the month come back as cards. Flip a card to see the meaning.', 'مہینے کے الفاظ کارڈ بن کر واپس آتے ہیں۔ کارڈ پلٹیں تو معنی نظر آئے گا۔'],
+  ['units', 'The Month Plan', 'units', 'The planner gives it', 'Open Months to see the mission, the steps, the words and all 30 days.', '"Months" کھولیں۔ وہاں مہینے کا مشن، الفاظ اور پورے 30 دن ہیں۔'],
+  ['stickers', 'Stickers And Medals', 'stickers', 'They come by themselves', 'Finish a day and tap the big button. A new sticker goes into the Sticker Book.', 'دن کا کام مکمل کر کے بڑا بٹن دبائیں۔ نیا اسٹیکر خود اسٹیکر بک میں آ جائے گا۔'],
+  ['voice', 'Voice Recordings', 'voice', 'The child records them', 'Record on Day 1 and at the end, then listen to both. Recordings stay on this phone.', 'پہلے دن اور آخر میں بچے کی آواز ریکارڈ کریں اور دونوں سنیں۔ ریکارڈنگ اسی فون میں رہتی ہے۔'],
+  ['progress', 'Graphs And Reports', 'dash', 'They fill by themselves', 'Every finished day fills the graphs. Parents can also get a weekly report by email.', 'گراف خود بھرتے ہیں۔ والدین کو ہر ہفتے ای میل پر رپورٹ بھی آ سکتی ہے۔']
+];
+V.map = function () {
+  var n = todayN(), st = KIDS ? [['Open Today', 'Tap Today and listen to the task.', 'آج کا صفحہ کھولیں اور کام سنیں۔'], ['Do The Task', 'Say the words, then play, draw or read as the page says.', 'الفاظ بولیں اور صفحے پر لکھا کام کریں۔'], ['Get The Sticker', 'Tap the big button at the bottom of the page.', 'آخر میں بڑا بٹن دبائیں اور اسٹیکر لیں۔']]
+    : [['Open Today', 'Read the task on the day page.', 'آج کا صفحہ کھولیں اور کام پڑھیں۔'], ['Practise', 'Start the timer and do the task.', 'ٹائمر چلائیں اور کام کریں۔'], ['Write Five Words', 'Write each word, its meaning and your own sentence.', 'پانچ نئے الفاظ، معنی اور اپنے جملے لکھیں۔'], ['Say Them Aloud', 'Say your sentences three times and tick the circles.', 'اپنے جملے تین بار بولیں اور گول خانوں پر نشان لگائیں۔'], ['Mark The Day Done', 'Tap the big button at the bottom of the page.', 'آخر میں بڑا بٹن دبا کر دن مکمل کریں۔']];
+  return head('How It Works', 'home', 'What to do each day, and where everything comes from')
+    + '<div class="epp-glasscard epp-how"><h3>Every Day, ' + (KIDS ? 'Three' : 'Five') + ' Steps</h3><ol>' + st.map(function (s, i) { return '<li><i>' + (i + 1) + '</i><div><b>' + esc(s[0]) + '</b><p>' + esc(s[1]) + '</p><p class="epp-ur">' + esc(s[2]) + '</p></div></li>'; }).join('') + '</ol><button class="epp-btn big" data-act="go" data-to="day/' + n + '">Open Today\'s Page</button></div>'
+    + '<h3 class="epp-maph">What Comes From Where</h3><div class="epp-map">' + (KIDS ? MAPK : MAPA).map(function (m) { var auto = /^You|^The child/.test(m[3]) ? 'me' : 'pl'; return '<div class="epp-glasscard"><div class="gh"><i>' + icon(m[0]) + '</i><b>' + esc(m[1]) + '</b></div><span class="src ' + auto + '">' + esc(m[3]) + '</span><p>' + esc(m[4]) + '</p><p class="epp-ur">' + esc(m[5]) + '</p><button class="pill" data-act="go" data-to="' + (m[2] === 'day' ? 'day/' + n : m[2]) + '">Open</button></div>'; }).join('') + '</div>';
+};
+function orbs() { return '<div class="dorb" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'; }
+function dashFx() {
+  var box = $('.dash'); if (!box || animKey() === 'off' || (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) return;
+  var cs = $$('.dash .epp-glasscard');
+  if (LASTV !== (box.classList.contains('home') ? 'home' : 'dash') && window.IntersectionObserver) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('wait'); e.target.classList.add('seen'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    cs.forEach(function (c) { if (c.getBoundingClientRect().top > window.innerHeight) { c.classList.add('wait'); io.observe(c); } });
+  }
+  if (animKey() !== 'on' || !window.matchMedia || !matchMedia('(hover:hover)').matches) return;
+  cs.forEach(function (c) {
+    c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, k = Math.min(1, 260 / r.width) * 7; c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%'); c.style.setProperty('--rx', ((.5 - y) * k).toFixed(2) + 'deg'); c.style.setProperty('--ry', ((x - .5) * k).toFixed(2) + 'deg'); });
+    c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+  });
+}
 function countUp() {
   if (animKey() === 'off' || (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) return;
   $$('.dkpi b').forEach(function (el) { var v = el.textContent, n = +v, t0 = 0; if (!/^\d+$/.test(v) || n < 2) return; requestAnimationFrame(function f(ts) { t0 = t0 || ts; var p = Math.min(1, (ts - t0) / 900); el.textContent = p < 1 ? Math.round(n * (1 - Math.pow(1 - p, 3))) : v; if (p < 1) requestAnimationFrame(f); }); });
@@ -1125,8 +1265,8 @@ function treeSvg(stage, cls) {
 }
 function sceneSvg() {
   var h = new Date().getHours(), sky = h < 6 ? ['#2b1f5c', '#7a5ab0'] : h < 11 ? ['#ffcf9a', '#ff9fb4'] : h < 17 ? ['#8fd0ff', '#d9f1ff'] : h < 20 ? ['#ff9a8b', '#7a4a9c'] : ['#2b1f5c', '#6a4a9c'], night = h >= 20 || h < 6;
-  var sx = h < 6 ? 60 : h < 11 ? 70 : h < 17 ? 180 : h < 20 ? 280 : 300, sy = h < 11 ? 78 : h < 17 ? 30 : 70, st = treeStage();
-  var stars = night ? [[30, 20], [80, 40], [140, 18], [210, 34], [260, 14], [330, 30]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.6" fill="#fff" opacity=".8"/>'; }).join('') : '';
+  var sx = h < 6 ? 300 : h < 11 ? 250 : h < 17 ? 290 : 285, sy = h < 6 ? 50 : h < 11 ? 66 : h < 17 ? 42 : h < 20 ? 68 : 46, st = treeStage();
+  var stars = night ? [[22, 26], [58, 40], [96, 24], [168, 28], [226, 26], [252, 40], [318, 30], [342, 44]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1" fill="#fff" opacity=".85"/>'; }).join('') : '';
   return '<svg class="epp-scene" viewBox="0 0 360 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + sky[0] + '"/><stop offset="1" stop-color="' + sky[1] + '"/></linearGradient></defs><rect width="360" height="130" fill="url(#sk)"/>' + stars + '<circle cx="' + sx + '" cy="' + sy + '" r="' + (night ? 12 : 17) + '" fill="' + (night ? '#fff6d6' : '#fff2b8') + '" opacity=".95"/>' + (night ? '' : '<circle cx="' + sx + '" cy="' + sy + '" r="26" fill="#fff2b8" opacity=".25"/>') + '<path d="M0 100q60-34 130-10t120 0 110-14v54H0z" fill="#6cc08a" opacity=".85"/><path d="M0 116q80-22 160-6t200-10v30H0z" fill="#3f9d6a"/><g transform="translate(250 28) scale(.78)">' + treeSvg(st, 'x').replace(/<\/?svg[^>]*>/g, '') + '</g></svg>';
 }
 
@@ -1175,7 +1315,7 @@ function stars(b) { var s = ''; for (var i = 1; i <= 5; i++) s += '<button type=
 function chipSet(act, list, cur) { return '<div class="chipset">' + list.map(function (x) { return '<button type="button" class="' + (x === cur ? 'on' : '') + '" data-act="' + act + '" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div>'; }
 function bookPanel(b) {
   var pct = b.pages ? Math.min(100, Math.round(bookRead(b) / b.pages * 100)) : 0, pace = '';
-  if (b.status === 'reading' && b.target) { var left = Math.max(1, daysBetween(today(), b.target)), need = Math.max(0, b.pages - b.page); pace = '<p class="pace"><b>' + Math.ceil(need / left) + ' pages a day</b> to finish by ' + fmt(b.target) + ' (' + left + ' days left)</p>'; }
+  if (b.status === 'reading' && b.target) { var left = Math.max(1, daysBetween(today(), b.target)), need = Math.max(0, b.pages - b.page); pace = '<p class="pace"><b>' + Math.ceil(need / left) + ' pages a day</b> to finish by ' + fmt(b.target) + ' (' + plural(left, 'day') + ' left)</p>'; }
   var h = '<div class="epp-card epp-bkpanel"><div class="bkhead">' + cover(b) + '<div class="bki"><p class="epp-mono">' + ({ want: 'Want To Read', reading: 'Reading Now', done: 'Finished' })[b.status] + (b.level ? ' &middot; ' + esc(b.level) : '') + '</p><h2>' + esc(b.title) + '</h2>' + (b.author ? '<p class="epp-muted">' + esc(b.author) + '</p>' : '') + stars(b) + '<div class="epp-row" style="justify-content:flex-start">' + (b.status === 'want' ? '<button class="epp-btn" data-act="bkstatus" data-v="reading">Start Reading</button>' : '') + (b.status === 'reading' ? '<button class="epp-btn" data-act="bkstatus" data-v="done">Mark As Finished</button>' : '') + (b.status === 'done' ? '<button class="epp-btn alt" data-act="bkstatus" data-v="reading">Read It Again</button>' : '') + '<button class="epp-btn alt" data-act="bkdel">Remove</button></div></div>' + ring(pct / 100, pct + '%', 'Read') + '</div>';
   h += '<div class="epp-seg bktabs">' + [['prog', 'Progress'], ['words', 'Words (' + b.words.length + ')'], ['quotes', 'Quotes (' + b.quotes.length + ')'], ['notes', 'Notes']].map(function (t) { return '<button type="button" class="' + (BK.tab === t[0] ? 'on' : '') + '" data-act="bktab" data-v="' + t[0] + '"><b>' + t[1] + '</b></button>'; }).join('') + '</div>';
   if (BK.tab === 'prog') {
@@ -1203,7 +1343,7 @@ V.shelf = function () {
   h += '<p class="cabl">Finished <b>' + fin.length + '</b></p>' + shelfRow(fin, 'Finished books stand here.', 2, ringCard);
   h += '<div class="cabhd"><p class="cabl" style="margin:0">Want To Read <b>' + want.length + '</b></p>' + (want.length ? '<button class="pill" data-act="bkpick">Pick My Next Read</button>' : '') + '</div>' + shelfRow(want, 'Books you plan to read wait here.', 1);
   h += '<button class="epp-btn big" data-act="bkadd">' + (BK.add ? 'Close' : '+ Add A Book') + '</button></div>';
-  if (BK.add) h += '<div class="epp-card"><h3>New Book</h3><label>Title</label><input id="bk-t" placeholder="For example: The Little Prince"><label>Author (Optional)</label><input id="bk-a"><label>Number Of Pages</label><input id="bk-p" type="number" min="1" max="2000" value="120"><label>Type</label>' + chipSet('bkntype', BKTYPES, BK.ns.type) + '<label>English Level</label>' + chipSet('bknlevel', LEVELS, BK.ns.level) + '<label>Shelf</label>' + chipSet('bknstat', ['Reading Now', 'Want To Read'], BK.ns.status === 'want' ? 'Want To Read' : 'Reading Now') + '<label>Colour</label><div class="epp-colors" id="bk-c">' + BOOKCOL.map(function (c) { return '<button type="button" style="background:' + c + '" class="' + (c === BK.ns.color ? 'on' : '') + '" data-act="bkcol" data-v="' + c + '"></button>'; }).join('') + '</div><button class="epp-btn big" data-act="bksave">Put It On The Shelf</button></div>';
+  if (BK.add) h += '<div class="epp-card"><h3>New Book</h3><p class="epp-muted">Write the name of any English book, story or article you are reading, on paper or on your phone. Your shelf keeps the record of your pages.</p><label>Title</label><input id="bk-t" placeholder="For example: The Little Prince"><label>Author (Optional)</label><input id="bk-a"><label>Number Of Pages</label><input id="bk-p" type="number" min="1" max="2000" value="120"><label>Type</label>' + chipSet('bkntype', BKTYPES, BK.ns.type) + '<label>English Level</label>' + chipSet('bknlevel', LEVELS, BK.ns.level) + '<label>Shelf</label>' + chipSet('bknstat', ['Reading Now', 'Want To Read'], BK.ns.status === 'want' ? 'Want To Read' : 'Reading Now') + '<label>Colour</label><div class="epp-colors" id="bk-c">' + BOOKCOL.map(function (c) { return '<button type="button" style="background:' + c + '" class="' + (c === BK.ns.color ? 'on' : '') + '" data-act="bkcol" data-v="' + c + '"></button>'; }).join('') + '</div><button class="epp-btn big" data-act="bksave">Put It On The Shelf</button></div>';
   var sel = bookFind(BK.sel); if (sel) h += bookPanel(sel);
   return h;
 };
@@ -1255,7 +1395,7 @@ V.reset = function () {
 function installHtml() {
   if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone) return '';
   if (installEv) return '<div id="epp-inst"><button class="epp-btn alt wide" data-act="install">Install This Planner On My Phone</button></div>';
-  return '<p id="epp-inst" class="epp-muted epp-center">' + (/iphone|ipad|ipod/i.test(navigator.userAgent) ? 'Keep it like an app: tap Share, then Add To Home Screen.' : 'Keep it like an app: open the browser menu, then Install App.') + '</p>';
+  return '<p id="epp-inst" class="epp-muted epp-center">' + (/iphone|ipad|ipod/i.test(navigator.userAgent) ? 'To keep the planner on your phone like an app, tap Share, then Add To Home Screen.' : 'To keep the planner on your phone like an app, open the browser menu and tap Install App.') + '</p>';
 }
 function homeGlass() {
   var st = stats(), n = todayN(), u = unitOf(n), h = dashboard();
@@ -1277,6 +1417,7 @@ function route() {
   var f = V[v] || V.home, html = f(p[1]);
   if (v === 'setup') root.innerHTML = (v === 'setup' ? '' : topbar()) + '<div class="epp-main">' + html + '</div>' + (v === 'setup' ? '' : dock(v) + fab());
   else root.innerHTML = fxHtml() + '<div class="epp-shell">' + sidebar(v) + '<div class="epp-col">' + topbar() + '<div class="epp-main">' + html + '</div>' + dock(v) + '</div></div>' + fab();
+  if (v === 'dash' || v === 'home') { infoBtns(); dashFx(); }
   if (LASTV !== hs) { LASTV = hs; enterFx(); countUp(); }
   recInit(); if (!GUIDE || GUIDE.mode !== 'tour') window.scrollTo(0, 0);
   var sw = $('#wsearch'); if (sw) sw.addEventListener('input', function () { var q = sw.value.toLowerCase(); $$('.epp-wl').forEach(function (r) { r.style.display = r.dataset.t.indexOf(q) < 0 ? 'none' : ''; }); });
@@ -1292,7 +1433,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
 root.addEventListener('input', function (e) {
   var t = e.target; if (!t.dataset || !t.dataset.bind) return;
   if (t.type === 'checkbox') setp(S, t.dataset.bind, t.checked ? 1 : 0); else setp(S, t.dataset.bind, t.value);
-  save();
+  save(); optSync(t);
 });
 root.addEventListener('change', function (e) {
   var t = e.target; if (t.dataset && t.dataset.act === 'import' && t.files[0]) { var r = new FileReader(); r.onload = function () { try { var j = JSON.parse(r.result); if (j && j.days) { var c = S.code; S = j; S = fixState(S); S.code = c || ''; S.syn = ''; if (c) { S.syn = c; S.at = 0; } save(); toast('Backup Loaded'); go('home'); } else alert('This file is not a planner backup.'); } catch (x) { alert('This file could not be read.'); } }; r.readAsText(t.files[0]); }
@@ -1308,6 +1449,7 @@ window.addEventListener('pointercancel', function () { dialOn = false; holdStop(
 root.addEventListener('click', function (e) {
   var b = e.target.closest('[data-act]'); if (!b || b.type === 'file') return; var a = b.dataset.act;
   if (a === 'go') return go(b.dataset.to);
+  if (a === 'opt') return optTap(b); if (a === 'optword') return bankTap(b); if (a === 'optput') return optPut(b);
   if (a === 'say') return speak(b.dataset.w, !!b.dataset.slow);
   if (a === 'wscell') {
     var rr = +b.dataset.r, cc = +b.dataset.c;
@@ -1352,6 +1494,8 @@ root.addEventListener('click', function (e) {
   if (a === 'track2') { S.profile.track = b.dataset.v; U = {}; save(); $$('[data-act=track2]').forEach(function (x) { x.classList.toggle('on', x === b); }); return; }
   if (a === 'setup') { var n = $('#s-name').value.trim(); if (!n) { $('#s-name').focus(); return; } S.profile.name = n; S.profile.start = $('#s-start').value || today(); if (!KIDS) S.profile.mins = +($('#s-mins').value) || 20; if (KIDS && !S.profile.track) S.profile.track = 'a1'; save(); return go(S.pledge ? 'home' : 'pledge'); }
   if (a === 'sign') { var sg = (S.pledge && S.pledge.sign || '').trim(); if (!sg) { alert('Please type your name to sign.'); return; } S.pledge.date = today(); save(); return route(); }
+  if (a === 'tick') { var kn = todayN(), kd; if (!isOpen(kn)) return go('day/' + kn); kd = D(kn); kd.tk = kd.tk || {}; var row = b.closest('.epp-ck'), was = row.classList.contains('on'); kd.tk[b.dataset.v] = was ? 2 : 1; save(); row.classList.toggle('on', !was); b.setAttribute('aria-checked', was ? 'false' : 'true'); if (!was && row.parentNode.querySelectorAll('.epp-ck:not(.on)').length === 0 && !kd.done) toast('All Ticked. Now Mark The Day As Done'); return; }
+  if (a === 'info') { var gh = b.closest('.gh'), nx = gh.nextElementSibling; if (nx && nx.className === 'qinfo') { nx.remove(); b.setAttribute('aria-expanded', 'false'); return; } var inf = INFO[b.dataset.v], dv = document.createElement('div'); dv.className = 'qinfo'; dv.innerHTML = '<p>' + esc(inf[0]) + '</p><p class="epp-ur">' + esc(inf[1]) + '</p>'; gh.parentNode.insertBefore(dv, gh.nextSibling); b.setAttribute('aria-expanded', 'true'); return; }
   if (a === 'finish') {
     var n2 = +b.dataset.n, d = D(n2), auto = 0;
     if (d.done) { if (!confirm('Take the Done mark off Day ' + n2 + '? Your writing stays.')) return; d.was = d.dt; d.done = 0; d.dt = ''; save(); return route(); }

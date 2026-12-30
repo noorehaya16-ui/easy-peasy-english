@@ -11,16 +11,18 @@ add_shortcode( 'easy_peasy_planner', function ( $atts ) {
 		'type' => $t, 'rest' => esc_url_raw( rest_url( 'epp/v1/' ) ), 'meta' => $m, 'home' => get_permalink(),
 		'wa' => preg_replace( '/\D/', '', $s['whatsapp'] ), 'sw' => esc_url_raw( home_url( '/?epp_sw=1' ) ),
 		'manifest' => esc_url_raw( home_url( '/?epp_manifest=' . $t ) ), 'swscope' => trailingslashit( wp_parse_url( get_permalink(), PHP_URL_PATH ) ),
-		'v' => EPP_VERSION, 'site' => esc_url_raw( home_url( '/' ) ),
+		'v' => EPP_VERSION, 'assets' => EPP_URL . 'assets/', 'site' => esc_url_raw( home_url( '/' ) ),
 	);
 	if ( ! epp_public() ) $cfg['key'] = epp_private_key();
 	if ( current_user_can( 'manage_options' ) ) { epp_no_cache(); $cfg['owner'] = epp_owner_code(); }
 	wp_enqueue_style( 'epp', EPP_URL . 'assets/planner.css', array(), EPP_VERSION );
 	wp_enqueue_style( 'epp-glass', EPP_URL . 'assets/planner-glass.css', array( 'epp' ), EPP_VERSION );
 	wp_enqueue_style( 'epp-light', EPP_URL . 'assets/planner-light.css', array( 'epp-glass' ), EPP_VERSION );
+	wp_enqueue_style( 'epp-dash', EPP_URL . 'assets/planner-dash.css', array( 'epp-light' ), EPP_VERSION );
 	wp_add_inline_style( 'epp', epp_urdu_font_face() );
 	wp_register_script( 'epp-chars', EPP_URL . 'assets/characters.js', array(), EPP_VERSION, true );
-	wp_enqueue_script( 'epp', EPP_URL . 'assets/planner.js', array( 'epp-chars' ), EPP_VERSION, true );
+	wp_register_script( 'epp-options', EPP_URL . 'assets/planner-options.js', array(), EPP_VERSION, true );
+	wp_enqueue_script( 'epp', EPP_URL . 'assets/planner.js', array( 'epp-chars', 'epp-options' ), EPP_VERSION, true );
 	wp_add_inline_script( 'epp', 'window.EPP_CFG=' . wp_json_encode( $cfg ) . ';', 'before' );
 	return '<div id="epp-app" class="epp epp-' . esc_attr( $t ) . ' epp-glass' . '" data-theme="babypink" data-tone="light" data-type="' . esc_attr( $t ) . '"><noscript>Please turn on JavaScript to use the planner.</noscript></div>';
 } );
@@ -56,12 +58,13 @@ function epp_page_type( $post ) { return $post && has_shortcode( $post->post_con
 add_filter( 'show_admin_bar', function ( $on ) { return ! is_admin() && did_action( 'wp' ) && is_singular( 'page' ) && epp_page_type( get_post() ) ? false : $on; } ); // the bar would cover the top of the planner
 add_filter( 'template_include', function ( $tpl ) { return is_singular( 'page' ) && epp_can_see() && epp_page_type( get_post() ) ? EPP_DIR . 'includes/app-page.php' : $tpl; }, 9999 );
 
-add_action( 'wp_head', function () {
+add_action( 'wp_head', 'epp_head_tags' );
+function epp_head_tags() {
 	if ( ! is_singular() ) return;
 	global $post; if ( ! $post || ! has_shortcode( $post->post_content, 'easy_peasy_planner' ) ) return;
 	$t = preg_match( '/type="kids"/', $post->post_content ) ? 'kids' : 'adults';
 	echo '<link rel="manifest" href="' . esc_url( home_url( '/?epp_manifest=' . $t ) ) . '">' . "\n" . '<meta name="theme-color" content="#ffd3e4">' . "\n" . '<meta name="apple-mobile-web-app-capable" content="yes">' . "\n" . '<meta name="apple-mobile-web-app-title" content="' . ( $t === 'kids' ? 'EP Kids Planner' : 'EP Planner' ) . '">' . "\n" . '<link rel="apple-touch-icon" href="' . esc_url( EPP_URL . 'assets/icon-192.png' ) . '">' . "\n";
-} );
+}
 
 add_action( 'template_redirect', function () {
 	if ( isset( $_GET['epp_manifest'] ) ) {
