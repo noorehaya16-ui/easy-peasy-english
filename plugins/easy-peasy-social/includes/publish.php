@@ -29,23 +29,35 @@ function epso_tick() {
 		if ( epso_claim( $id, 'scheduled', 'publishing' ) ) epso_run( $id );
 	}
 	foreach ( epso_ids( 'publishing' ) as $id ) epso_run( $id );
+	// Not urgent, and never in the way of publishing.
+	epso_talk_tick();
+	epso_stats_tick();
 }
 
 /** What stops this post from going out? Returns a list of sentences, empty when it is ready. */
 function epso_problems( $p ) {
 	$out = array();
 	$acc = epso_account();
-	if ( ! $acc ) return array( 'Connect Facebook and Instagram first (Accounts).' );
-	if ( get_option( 'epso_reconnect' ) ) $out[] = 'The connection has ended. Open Accounts and connect again.';
-	if ( ! $p['targets'] ) $out[] = 'Choose Facebook, Instagram or both.';
+	$meta_on = array_diff( $p['targets'], array( 'youtube' ) );
+	if ( ! $p['targets'] ) return array( 'Choose where this post goes.' );
+	if ( ! $acc && $meta_on ) return array( 'Connect Facebook and Instagram first (Accounts).' );
+	if ( $meta_on && get_option( 'epso_reconnect' ) ) $out[] = 'The connection has ended. Open Accounts and connect again.';
 	$videos = count( array_filter( $p['media'], function ( $m ) { return 'video' === $m['type']; } ) );
+	if ( in_array( $p['kind'], array( 'reel', 'video' ), true ) && ! $videos ) $out[] = 'The video is not made yet. Open this post and press Save, or approve it in the studio.';
+	if ( 'carousel' === $p['kind'] && count( $p['media'] ) < 2 ) $out[] = 'A carousel needs at least 2 pictures.';
+	if ( in_array( 'youtube', $p['targets'], true ) ) {
+		if ( ! epso_yt_on() ) $out[] = 'Connect YouTube first (Accounts), or untick YouTube.';
+		if ( ! $videos ) $out[] = 'YouTube needs a video.';
+	}
+	if ( 'video' === $p['kind'] && in_array( 'instagram', $p['targets'], true ) ) $out[] = 'A long wide video does not fit Instagram. Untick Instagram, or make a reel.';
 	if ( $videos && count( $p['media'] ) > 1 ) $out[] = 'A video must be alone in a post, without pictures or a second video.';
 	if ( in_array( 'facebook', $p['targets'], true ) && ! $p['media'] && '' === $p['caption'] && '' === $p['link'] ) $out[] = 'Write a caption or add a picture.';
 	if ( in_array( 'instagram', $p['targets'], true ) ) {
 		if ( empty( $acc['ig_id'] ) ) $out[] = 'No Instagram professional account is linked to your Facebook Page. Link it, connect again, or untick Instagram.';
 		if ( ! $p['media'] ) $out[] = 'Instagram needs a picture or a video.';
-		if ( mb_strlen( $p['caption'] ) > 2200 ) $out[] = 'The caption is too long for Instagram (2,200 characters at most).';
-		if ( preg_match_all( '/#[\p{L}\p{N}_]+/u', $p['caption'] ) > 30 ) $out[] = 'Instagram allows 30 hashtags at most.';
+		$words = $p['caption_ig'] ?: $p['caption'];
+		if ( mb_strlen( $words ) > 2200 ) $out[] = 'The caption is too long for Instagram (2,200 characters at most).';
+		if ( preg_match_all( '/#[\p{L}\p{N}_]+/u', $words ) > 30 ) $out[] = 'Instagram allows 30 hashtags at most.';
 		foreach ( $p['media'] as $i => $m ) {
 			if ( 'image' !== $m['type'] ) continue;
 			$meta = wp_get_attachment_metadata( $m['id'] );
@@ -93,14 +105,14 @@ function epso_run( $id ) {
 		$problems = $r ? array() : epso_problems( $p );
 		foreach ( $p['targets'] as $t ) {
 			if ( ! isset( $r[ $t ] ) ) $r[ $t ] = array( 'state' => 'waiting' );
-			if ( 'sending' === $r[ $t ]['state'] ) $r[ $t ] = epso_unsure_result( 'The website stopped while sending.' );
+			if ( 'sending' === $r[ $t ]['state'] && 'youtube' !== $t ) $r[ $t ] = epso_unsure_result( 'The website stopped while sending.' );
 			if ( $problems ) $r[ $t ] = array( 'state' => 'failed', 'error' => implode( ' ', $problems ) );
 		}
 		epso_set_results( $id, $r );
 		foreach ( $p['targets'] as $t ) {
 			if ( in_array( $r[ $t ]['state'], array( 'done', 'failed' ), true ) ) continue;
 			$save = function ( $x ) use ( $id, $t, &$r ) { $r[ $t ] = $x; epso_set_results( $id, $r ); };
-			$save( 'facebook' === $t ? epso_to_facebook( $p, $save ) : epso_to_instagram( $p, $r[ $t ], $save ) );
+			$save( 'youtube' === $t ? epso_to_youtube( $p, $r[ $t ], $save ) : ( 'facebook' === $t ? epso_to_facebook( $p, $save ) : epso_to_instagram( $p, $r[ $t ], $save ) ) );
 		}
 		$states = array_unique( array_column( array_intersect_key( $r, array_flip( $p['targets'] ) ), 'state' ) );
 		if ( ! array_diff( $states, array( 'done', 'failed' ) ) ) {
@@ -125,7 +137,7 @@ function epso_fail( WP_Error $e, $final = false ) {
 function epso_to_facebook( $p, $save ) {
 	$page  = epso_account()['page_id'];
 	$token = epso_secret( 'page_token' );
-	$text  = $p['caption'];
+	$text  = epso_tracked( $p['caption'], 'fb' . $p['id'] ); // links that count their clicks
 	$media = $p['media'];
 	if ( $media && $p['link'] ) $text = trim( $text . "\n\n" . $p['link'] );
 
@@ -156,6 +168,7 @@ function epso_to_facebook( $p, $save ) {
 
 function epso_to_instagram( $p, $r, $save ) {
 	$ig    = epso_account()['ig_id'];
+	if ( $p['caption_ig'] ) $p['caption'] = $p['caption_ig'];
 	$token = epso_secret( 'page_token' );
 
 	if ( 'waiting' === $r['state'] ) {

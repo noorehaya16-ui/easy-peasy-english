@@ -13,7 +13,7 @@ Read this file, `FACTS.md`, `TASKS.md` and (for any lesson, quiz or game work) `
 | `plugins/easy-peasy-games/` | Public games plugin (free level, paid levels locked), CEFR categories, scorecard |
 | `plugins/easy-peasy-wordpower/` | WordPower: word learning game (page /wordpower/, shortcode `[easy_peasy_wordpower]`) |
 | `plugins/easy-peasy-mascot/` | Peasy, the talking 3D homepage guide (shortcode `[easy_peasy_mascot]`) |
-| `plugins/easy-peasy-social/` | Social Studio (page /social-studio/, admins only): makes posts and pictures, calendar, publishes to Facebook and Instagram |
+| `plugins/easy-peasy-social/` | Social Studio (page /social-studio/, admins only): makes pictures, carousels, reels and long videos, calendar, Inbox, Results, publishes to Facebook, Instagram and YouTube; public /links/ page |
 | `mascot-preview/` | Stand-alone preview page of Peasy (published as a claude.ai artifact) |
 | `audio-tests/` | Short ElevenLabs test lines for pronunciation checks |
 | `tools/figma-nav-plugin/` | Old Figma helper plugin |
@@ -41,5 +41,5 @@ When a plugin changes: raise its version number, build a zip named `<plugin>-v<v
 - Daily blog (09:47 PKT): one storytelling post with SEO (focus keyword, meta description, slug) and course/games/WordPower links, published automatically (owner asked on 29 Dec 2026). Links: `docs/BLOG-LINKS.md`.
 - Easy Peasy Games: 10 new games daily with photos (12:47 PKT).
 - WordPower: 3 new word batches daily (14:13 PKT).
-- Social Auto Pilot (Fridays 16:41 PKT): one social post for every day of the next week, as drafts for the owner to approve in Social Studio. Never approves or publishes.
+- Social Auto Pilot (Fridays 16:41 PKT): one social post for every day of the next week (reels, carousels, pictures) and one long video, as drafts for the owner to approve in Social Studio. Never approves or publishes.
 - LMS lessons: batches of lessons with quizzes and games, with a day summary (19:23 PKT).

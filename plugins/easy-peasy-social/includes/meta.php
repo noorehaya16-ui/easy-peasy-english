@@ -2,7 +2,19 @@
 /** Facebook Page and Instagram: connecting, and calls to Meta's Graph API. */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-const EPSO_SCOPES = 'pages_show_list,pages_read_engagement,pages_manage_posts,business_management,instagram_basic,instagram_content_publish';
+const EPSO_SCOPES = array(
+	'base' => 'pages_show_list,pages_read_engagement,pages_manage_posts,business_management,instagram_basic,instagram_content_publish',
+	'talk' => 'read_insights,pages_read_user_content,pages_manage_engagement,instagram_manage_comments,instagram_manage_insights', // results and comments
+	'dm'   => 'pages_messaging,instagram_manage_messages', // messages
+);
+
+/** Which extra parts the owner has switched on. Results and comments are on at first, messages are off. */
+function epso_more() { return wp_parse_args( get_option( 'epso_more', array() ), array( 'talk' => true, 'dm' => false ) ); }
+function epso_scopes() {
+	$s = EPSO_SCOPES['base'];
+	foreach ( epso_more() as $k => $on ) if ( $on && isset( EPSO_SCOPES[ $k ] ) ) $s .= ',' . EPSO_SCOPES[ $k ];
+	return $s;
+}
 
 function epso_studio_url( $args = array() ) { return add_query_arg( $args, home_url( '/social-studio/' ) ); }
 
@@ -49,7 +61,7 @@ function epso_login_url() {
 	$q = array( 'client_id' => get_option( 'epso_app_id', '' ), 'redirect_uri' => epso_studio_url(), 'state' => $state, 'response_type' => 'code' );
 	$config = get_option( 'epso_config_id', '' );
 	if ( $config ) $q['config_id'] = $config; // Facebook Login for Business
-	else $q['scope'] = EPSO_SCOPES;
+	else $q['scope'] = epso_scopes();
 	return 'https://www.facebook.com/' . EPSO_GRAPH . '/dialog/oauth?' . http_build_query( $q );
 }
 
@@ -100,6 +112,7 @@ function epso_choose_page( $page_id ) {
 		unset( $p['token'] );
 		update_option( 'epso_account', $p, false );
 		delete_option( 'epso_reconnect' );
+		delete_option( 'epso_talk_note' );
 		return true;
 	}
 	return new WP_Error( 'epso_nopage', 'This Page was not found. Please connect again.', array( 'status' => 404 ) );

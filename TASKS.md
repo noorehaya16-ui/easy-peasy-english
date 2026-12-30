@@ -1,13 +1,15 @@
 # Kaam Ki List
 
-### 29 Dec (Night): Easy Peasy Social 0.2.0 (New)
-- **Auto Pilot (owner asked):** a Friday task (16:41 PKT) writes one post for every day of the coming week; the owner opens Approve and presses Approve All. Never publish or approve for her. Default time 6 pm, on/off in Accounts. After two good weeks she may want it fully automatic.
-- Social Studio at /social-studio/ (admins only): Calendar, Create (picture maker), Posts, 28 Ready Ideas, Accounts. Publishes to the Facebook Page and Instagram, now or at a set time. WhatsApp, TikTok, YouTube and LinkedIn are shared by hand.
-- Tested on a local WordPress with all plugins in this repo and a pretend Meta (96 server checks, browser run). **Not tested with the real Facebook yet**: Meta's documentation could not be opened from the cloud session.
-- [ ] Owner: upload the 0.2.0 zip (not 0.1.0), do the One-Time Facebook Setup (Accounts page), send one test post
-- [ ] Owner (optional): Claude API key for "Write With Claude"; Hostinger cron job for exact times
-- [ ] Claude, after the upload: check /social-studio/ and the other pages on the live site, then run the Auto Pilot task once so the first posts are there
-
+### 30 Dec: Easy Peasy Social 0.3.0 (Replaces 0.1.0 And 0.2.0)
+- Social Studio at /social-studio/ (admins only). New: reels, carousels, long videos (made in the browser), her own voice, YouTube publishing, Inbox (comments, messages), Results, series, special days, blog carousels, /links/ page, counted /go/ links.
+- **Auto Pilot:** a Friday task (16:41 PKT) writes the next week as drafts (3 reels, 1 carousel, 3 pictures, 1 long video when YouTube is connected). She presses Approve All. Never publish or approve for her.
+- **Owner, 30 Dec: "Abhi kch publish mt krna."** Publish, schedule and approve nothing until she says so.
+- Not built on purpose: automatic comments on competitors' posts, bought followers, bots. TikTok is by hand because apps without TikTok's audit can only post privately.
+- Tested on a local WordPress with all plugins and a pretend Meta, Google and Claude. **Not tested with real accounts yet.** Answering messages may need a review by Meta.
+- [ ] Owner: say yes or no to the voice script of the sample reel (then ElevenLabs, one take)
+- [ ] Owner: upload the 0.3.0 zip, One-Time Facebook Setup and YouTube Setup (Accounts), one test post. Meta wants a Privacy Policy page; the site has none, Claude can write a draft
+- [ ] Owner (optional): Claude API key; Hostinger cron job for exact times; switch on "Answer Common Questions By Itself"
+- [ ] Claude, after the upload: check /social-studio/, /links/ and the other pages on the live site, then run the Auto Pilot task once
 
 ### 22 Dec (Night): LMS 1.12.0
 - Assigned Work page, no-repeat protection, Mark Taught, Guides in the portal (`docs/portal-manual/build.py` then `node pdf.js` builds the PDFs and `assets/guide`). **Whenever a portal feature changes: update build.py, retake the picture, run both, raise the plugin version.** Owner removes guide parts herself (Admin → Guides).
@@ -21,7 +23,7 @@
 
 - **Before any plugin zip is sent: load WordPress with ALL plugins active and open the pages. `php -l` alone does not find two functions with the same name.**
 
-Last updated: 29 December 2026. Claude updates this file after every piece of work.
+Last updated: 30 December 2026. Claude updates this file after every piece of work.
 Last updated: 29 December 2026. Claude updates this file after every piece of work.
 
 

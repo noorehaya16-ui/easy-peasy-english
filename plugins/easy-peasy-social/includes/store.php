@@ -47,19 +47,18 @@ function epso_get( $id ) {
 	$d = is_array( $d ) ? $d : array();
 	$media = array();
 	foreach ( (array) ( $d['media'] ?? array() ) as $mid ) {
-		$url = wp_get_attachment_url( $mid );
-		if ( ! $url ) continue;
-		$media[] = array(
-			'id' => (int) $mid, 'url' => $url,
-			'thumb' => wp_attachment_is_image( $mid ) ? ( wp_get_attachment_image_url( $mid, 'medium' ) ?: $url ) : '',
-			'type' => wp_attachment_is( 'video', $mid ) ? 'video' : 'image',
-		);
+		$m = epso_media_item( $mid );
+		if ( $m ) $media[] = $m;
 	}
 	return array(
 		'id' => (int) $id, 'title' => $p->post_title, 'caption' => (string) ( $d['caption'] ?? '' ), 'link' => (string) ( $d['link'] ?? '' ),
 		'media' => $media, 'card' => $d['card'] ?? null, 'targets' => (array) ( $d['targets'] ?? array() ),
 		'state' => get_post_meta( $id, '_epso_state', true ) ?: 'draft', 'at' => (int) get_post_meta( $id, '_epso_at', true ),
 		'plan' => (int) get_post_meta( $id, '_epso_plan', true ), // Auto Pilot: the day it is meant for
+		'kind' => isset( EPSO_KINDS[ $d['kind'] ?? '' ] ) ? $d['kind'] : 'picture', 'slides' => (array) ( $d['slides'] ?? array() ),
+		'voice' => ! empty( $d['voice'] ) ? epso_media_item( $d['voice'] ) : null, 'times' => (array) ( $d['times'] ?? array() ), 'tune' => ! isset( $d['tune'] ) || $d['tune'],
+		'made' => $d['made'] ?? null, 'caption_ig' => (string) ( $d['caption_ig'] ?? '' ), 'yt' => (object) ( $d['yt'] ?? array() ),
+		'series' => (string) get_post_meta( $id, '_epso_series', true ), 'stats' => (object) epso_stats( $id ),
 		'results' => (object) epso_results( $id ), 'source' => (string) ( $d['source'] ?? '' ),
 	);
 }
@@ -87,8 +86,22 @@ function epso_clean_card( $c ) {
 		'headline' => sanitize_text_field( $c['headline'] ?? '' ),
 		'sub'      => sanitize_text_field( $c['sub'] ?? '' ),
 		'points'   => $points,
+		'say'      => sanitize_text_field( $c['say'] ?? '' ), // spoken words (reels and long videos)
 		'on'       => ! isset( $c['on'] ) || (bool) $c['on'], // put this design in the post
 		'media'    => (int) ( $c['media'] ?? 0 ), // the picture made from it
+	);
+}
+
+/** What a post is made of: a single picture (or her own media), a carousel, a reel (9:16) or a long video (16:9). */
+const EPSO_KINDS = array( 'picture' => 1, 'carousel' => 10, 'reel' => 15, 'video' => 60 ); // most slides
+
+function epso_media_item( $mid ) {
+	$url = wp_get_attachment_url( $mid );
+	if ( ! $url ) return null;
+	return array(
+		'id' => (int) $mid, 'url' => $url,
+		'thumb' => wp_attachment_is_image( $mid ) ? ( wp_get_attachment_image_url( $mid, 'medium' ) ?: $url ) : '',
+		'type' => wp_attachment_is( 'video', $mid ) ? 'video' : 'image',
 	);
 }
 
@@ -104,7 +117,32 @@ function epso_save( $in, $id = 0 ) {
 	if ( isset( $in['link'] ) ) $d['link'] = esc_url_raw( (string) $in['link'], array( 'http', 'https' ) );
 	if ( isset( $in['source'] ) ) $d['source'] = sanitize_key( $in['source'] );
 	if ( array_key_exists( 'card', $in ) ) $d['card'] = epso_clean_card( $in['card'] );
-	if ( isset( $in['targets'] ) ) $d['targets'] = array_values( array_intersect( array( 'facebook', 'instagram' ), (array) $in['targets'] ) );
+	if ( isset( $in['targets'] ) ) $d['targets'] = array_values( array_intersect( array( 'facebook', 'instagram', 'youtube' ), (array) $in['targets'] ) );
+	if ( isset( $in['caption_ig'] ) ) $d['caption_ig'] = trim( sanitize_textarea_field( (string) $in['caption_ig'] ) );
+	if ( isset( $in['kind'] ) && isset( EPSO_KINDS[ $in['kind'] ] ) ) $d['kind'] = $in['kind'];
+	if ( isset( $in['slides'] ) && is_array( $in['slides'] ) ) {
+		$d['slides'] = array();
+		foreach ( array_slice( $in['slides'], 0, EPSO_KINDS[ $d['kind'] ?? 'picture' ] ) as $s ) {
+			$s = epso_clean_card( $s );
+			if ( ! $s ) continue;
+			unset( $s['on'], $s['media'] );
+			$d['slides'][] = $s;
+		}
+	}
+	if ( isset( $in['voice'] ) ) {
+		$v = (int) $in['voice'];
+		$d['voice'] = $v && preg_match( '#^(audio|video)/#', (string) get_post_mime_type( $v ) ) ? $v : 0;
+	}
+	if ( isset( $in['times'] ) ) $d['times'] = array_map( 'floatval', array_slice( array_filter( (array) $in['times'], 'is_numeric' ), 0, 60 ) );
+	if ( isset( $in['tune'] ) ) $d['tune'] = (bool) $in['tune'];
+	if ( isset( $in['yt'] ) && is_array( $in['yt'] ) ) {
+		$d['yt'] = array(
+			'title' => trim( str_replace( array( '<', '>' ), '', mb_substr( sanitize_text_field( $in['yt']['title'] ?? '' ), 0, 100 ) ) ),
+			'tags' => mb_substr( sanitize_text_field( $in['yt']['tags'] ?? '' ), 0, 400 ), 'kids' => ! empty( $in['yt']['kids'] ),
+		);
+	}
+	// Which files the studio made from the slides, and from which words, so they are made again only after a change.
+	if ( isset( $in['made'] ) && is_array( $in['made'] ) ) $d['made'] = array( 'key' => sanitize_text_field( $in['made']['key'] ?? '' ), 'ids' => array_map( 'intval', (array) ( $in['made']['ids'] ?? array() ) ) );
 	if ( isset( $in['media'] ) ) {
 		$d['media'] = array();
 		foreach ( array_slice( (array) $in['media'], 0, 10 ) as $mid ) {
@@ -112,13 +150,52 @@ function epso_save( $in, $id = 0 ) {
 		}
 	}
 	$title = sanitize_text_field( $in['title'] ?? ( $old['title'] ?? '' ) );
-	if ( '' === $title ) $title = sanitize_text_field( $d['card']['headline'] ?? '' ) ?: wp_html_excerpt( $d['caption'] ?? '', 60 );
+	if ( '' === $title ) $title = sanitize_text_field( $d['card']['headline'] ?? '' ) ?: sanitize_text_field( $d['slides'][0]['headline'] ?? '' ) ?: wp_html_excerpt( $d['caption'] ?? '', 60 );
 	if ( '' === $title ) $title = 'Untitled Post';
 	$new = wp_insert_post( wp_slash( array( 'ID' => $id, 'post_type' => 'epso_post', 'post_status' => 'publish', 'post_title' => $title ) ), true );
 	if ( is_wp_error( $new ) ) return $new;
 	update_post_meta( $new, '_epso_data', wp_slash( wp_json_encode( $d ) ) );
 	if ( ! $id ) update_post_meta( $new, '_epso_state', 'draft' );
 	return $new;
+}
+
+/* ---------- Two small tables: messages (each one is claimed before it is answered) and link clicks ---------- */
+
+add_action( 'init', 'epso_tables', 5 );
+function epso_tables() {
+	if ( '1' === get_option( 'epso_db' ) ) return;
+	global $wpdb;
+	require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+	$c = $wpdb->get_charset_collate();
+	dbDelta( "CREATE TABLE {$wpdb->prefix}epso_talk (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  ref varchar(120) NOT NULL,
+  place varchar(20) NOT NULL,
+  kind varchar(10) NOT NULL,
+  who varchar(190) NOT NULL DEFAULT '',
+  who_id varchar(80) NOT NULL DEFAULT '',
+  words text NOT NULL,
+  post_text text NOT NULL,
+  link text NOT NULL,
+  at bigint(20) NOT NULL DEFAULT 0,
+  state varchar(20) NOT NULL DEFAULT 'new',
+  reply text NOT NULL,
+  dm text NOT NULL,
+  note text NOT NULL,
+  PRIMARY KEY  (id),
+  UNIQUE KEY ref (ref),
+  KEY state (state)
+) $c;" );
+	dbDelta( "CREATE TABLE {$wpdb->prefix}epso_clicks (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  day date NOT NULL,
+  target varchar(20) NOT NULL,
+  source varchar(40) NOT NULL,
+  n int(11) NOT NULL DEFAULT 0,
+  PRIMARY KEY  (id),
+  UNIQUE KEY one (day,target,source)
+) $c;" );
+	update_option( 'epso_db', '1' );
 }
 
 /** Change the state only if it is still $from. One database statement, so two visitors can never both win. */

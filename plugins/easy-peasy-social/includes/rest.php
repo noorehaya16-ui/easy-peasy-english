@@ -18,6 +18,17 @@ function epso_routes() {
 		array( 'GET', '/autopilot', 'epso_r_auto_get' ),
 		array( 'POST', '/autopilot', 'epso_r_auto_post' ),
 		array( 'POST', '/autopilot/settings', 'epso_r_auto_set' ),
+		array( 'GET', '/talk', 'epso_r_talk' ),
+		array( 'POST', '/talk/now', 'epso_r_talk_now' ),
+		array( 'POST', '/talk/write', 'epso_r_talk_write' ),
+		array( 'POST', '/talk/settings', 'epso_r_talk_set' ),
+		array( 'POST', '/talk/(?P<id>\d+)', 'epso_r_talk_save' ),
+		array( 'POST', '/talk/(?P<id>\d+)/send', 'epso_r_talk_send' ),
+		array( 'GET', '/results', 'epso_r_results' ),
+		array( 'POST', '/results/now', 'epso_r_results_now' ),
+		array( 'GET', '/blog', 'epso_r_blog' ),
+		array( 'POST', '/youtube/connect', 'epso_r_yt_connect' ),
+		array( 'POST', '/youtube/disconnect', 'epso_r_yt_disconnect' ),
 		array( 'POST', '/ai', 'epso_r_ai' ),
 		array( 'POST', '/settings', 'epso_r_settings' ),
 		array( 'POST', '/connect', 'epso_r_connect' ),
@@ -32,10 +43,19 @@ function epso_state() {
 		'account' => epso_account(), 'choices' => epso_account() ? array() : epso_page_choices(), 'reconnect' => (bool) get_option( 'epso_reconnect' ),
 		'app_id' => (string) get_option( 'epso_app_id', '' ), 'config_id' => (string) get_option( 'epso_config_id', '' ),
 		'has_secret' => '' !== epso_secret( 'app_secret' ), 'has_ai' => '' !== epso_secret( 'ai_key' ),
+		'youtube' => epso_yt_on() ? get_option( 'epso_yt_channel' ) : null, 'yt_id' => (string) get_option( 'epso_yt_id', '' ), 'has_yt_secret' => '' !== epso_secret( 'yt_secret' ),
+		'more' => epso_more(), 'scopes' => str_replace( ',', ', ', epso_scopes() ), 'waiting' => epso_waiting(),
 		'auto' => epso_auto(),
 		'last_tick' => (int) get_option( 'epso_last_tick', 0 ), 'redirect' => epso_studio_url(),
 	);
 }
+/** How many comments and messages wait for an answer. */
+function epso_waiting() { global $wpdb; return (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . epso_talk_table() . " WHERE state IN ('new','failed','check')" ); }
+function epso_r_yt_connect() {
+	if ( ! get_option( 'epso_yt_id' ) || ! epso_secret( 'yt_secret' ) ) return new WP_Error( 'epso_noapp', 'Save the Client ID and Client Secret first.', array( 'status' => 400 ) );
+	return array( 'url' => epso_yt_login_url() );
+}
+function epso_r_yt_disconnect() { epso_yt_disconnect(); return epso_state(); }
 function epso_r_state() { return epso_state(); }
 
 function epso_full( $id ) {
@@ -125,7 +145,7 @@ function epso_r_retry( $req ) {
 
 function epso_r_ai( $req ) {
 	$b     = epso_body( $req );
-	$posts = epso_ai_write( mb_substr( sanitize_textarea_field( $b['topic'] ?? '' ), 0, 600 ), sanitize_key( $b['language'] ?? 'mix' ), max( 1, min( 7, (int) ( $b['count'] ?? 3 ) ) ), sanitize_key( $b['audience'] ?? 'all' ) );
+	$posts = epso_ai_write( mb_substr( sanitize_textarea_field( $b['topic'] ?? '' ), 0, 600 ), sanitize_key( $b['language'] ?? 'mix' ), max( 1, min( 'video' === ( $b['kind'] ?? '' ) ? 1 : 7, (int) ( $b['count'] ?? 3 ) ) ), sanitize_key( $b['audience'] ?? 'all' ), isset( EPSO_KINDS[ $b['kind'] ?? '' ] ) ? $b['kind'] : 'picture' );
 	if ( is_wp_error( $posts ) ) return $posts;
 	return epso_store_written( $posts, 'claude' );
 }
@@ -138,7 +158,9 @@ function epso_r_settings( $req ) {
 		if ( '' !== $v && ! ctype_digit( $v ) ) return new WP_Error( 'epso_bad', 'The App ID and Configuration ID have only numbers.', array( 'status' => 400 ) );
 		update_option( 'epso_' . $k, $v, false );
 	}
-	foreach ( array( 'app_secret', 'ai_key' ) as $k ) {
+	if ( isset( $b['yt_id'] ) ) update_option( 'epso_yt_id', sanitize_text_field( $b['yt_id'] ), false );
+	if ( isset( $b['more'] ) && is_array( $b['more'] ) ) update_option( 'epso_more', array( 'talk' => ! empty( $b['more']['talk'] ), 'dm' => ! empty( $b['more']['dm'] ) && ! empty( $b['more']['talk'] ) ), false );
+	foreach ( array( 'app_secret', 'ai_key', 'yt_secret' ) as $k ) {
 		if ( isset( $b[ $k ] ) && is_string( $b[ $k ] ) ) epso_set_secret( $k, trim( $b[ $k ] ) );
 	}
 	return epso_state();

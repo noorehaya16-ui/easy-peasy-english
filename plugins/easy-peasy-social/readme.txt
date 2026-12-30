@@ -1,17 +1,24 @@
 === Easy Peasy Social ===
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 Requires PHP: 7.4
 License: GPLv2 or later
 
 A social media studio for the school at /social-studio/ (admins only; also "Social Studio" in the WordPress menu).
-Calendar, post editor, branded picture maker, 28 ready ideas, optional writing with Claude, and publishing to a
-Facebook Page and Instagram now or at a set time.
+Makes pictures, carousels, reels and long videos with the school's design, and publishes to a Facebook Page, Instagram and
+YouTube now or at a set time. TikTok, WhatsApp and LinkedIn are shared by hand: copy the caption, save the picture or video.
 
-Pages of the studio: Calendar, Approve, Create, Posts, Ready Ideas, Accounts. The one-time Facebook setup is explained in Accounts.
-Other apps (WhatsApp, TikTok, YouTube, LinkedIn) are shared by hand: copy the caption, save the picture.
+Pages of the studio: Calendar, Approve, Create, Posts, Inbox, Results, Ready Ideas, Accounts. The one-time Facebook and
+YouTube setups are explained in Accounts. Public pages: /links/ (for the Instagram bio) and /go/... (counted links).
+
+Videos are made in the browser (Chrome is best) with the bundled Mediabunny library (MPL-2.0, assets/vendor). Nothing is sent
+to another service for this. The music is made by the plugin itself.
+
+Inbox: comments (and messages, if switched on) with ready answers. Answering by itself is off until the owner switches it on.
+An answer is never sent twice: if Meta's reply is lost, it is marked for a check by hand.
 
 For Claude tasks (admin login): POST /wp-json/epso/v1/posts
 {"title","caption","link","targets":["facebook","instagram"],"card":{"style":"bold|list|compare|quote|word","color":"purple|pink|blush|cream","size":"portrait|square|landscape","tag","headline","sub","points":[]}}
+Also: kind (picture|carousel|reel|video), slides [{style,color,tag,headline,sub,points[],say}], caption_ig, yt {title,tags,kids}.
 This always makes a draft. Only the owner schedules or publishes.
 
 Safety: tokens and keys are encrypted in the database and never sent to the browser. The final publish call is never repeated
@@ -19,10 +26,16 @@ by itself; if Meta's answer is lost, the post is marked "Not Published" with a n
 Due posts go out with WP-Cron (every 5 minutes, needs a visit) or a Hostinger cron job on wp-cron.php.
 
 Auto Pilot: GET /wp-json/epso/v1/autopilot says how many posts are needed, the writing rules and used titles.
-POST the same address with {"posts":[{title,style,tag,headline,sub,points[],caption,hashtags[]}]}: drafts with a planned day.
+POST the same address with {"posts":[{title,style,tag,headline,sub,points[],caption,hashtags[],caption_ig,kind,slides[],yt_title,yt_tags,series}]}: drafts with a planned day.
 The owner approves them on the Approve page; only then are they scheduled.
 
 == Changelog ==
+= 0.3.0 =
+* Reels, carousels and long videos, with your own recorded voice, words on the screen and music.
+* YouTube: videos and Shorts are uploaded by themselves after approval.
+* Inbox: answer comments and messages in one place, ready answers, optional answering of common questions.
+* Results: followers, views, best kind and best time, clicks on your links. Auto Pilot learns from them.
+* Series, special days, blog posts as carousels, other words for Instagram, "Make Again" for old good posts, a page for the bio link.
 = 0.2.0 =
 * Auto Pilot: one post for every day of the coming week, waiting on the new Approve page with an "Approve All" button. On/off and the daily time are in Accounts.
 = 0.1.0 =

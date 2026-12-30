@@ -26,8 +26,9 @@ function epso_page() {
 	if ( ! epso_can() ) wp_die( 'This page is only for the school admin.', 'Social Studio', array( 'response' => 403 ) );
 
 	if ( isset( $_GET['code'], $_GET['state'] ) || isset( $_GET['error'] ) ) {
-		if ( isset( $_GET['code'] ) ) $ok = epso_finish_login( sanitize_text_field( wp_unslash( $_GET['code'] ) ), sanitize_text_field( wp_unslash( $_GET['state'] ) ) );
-		else $ok = new WP_Error( 'epso_no', 'Facebook was not connected: the window was closed or permission was not given.' );
+		$yt = 0 === strpos( sanitize_text_field( wp_unslash( $_GET['state'] ?? '' ) ), 'yt' );
+		if ( isset( $_GET['code'] ) ) $ok = call_user_func( $yt ? 'epso_yt_finish' : 'epso_finish_login', sanitize_text_field( wp_unslash( $_GET['code'] ) ), sanitize_text_field( wp_unslash( $_GET['state'] ) ) );
+		else $ok = new WP_Error( 'epso_no', ( $yt ? 'YouTube' : 'Facebook' ) . ' was not connected: the window was closed or permission was not given.' );
 		set_transient( 'epso_note_' . get_current_user_id(), is_wp_error( $ok ) ? array( 'bad', $ok->get_error_message() ) : array( 'good', 'Connected.' ), 300 );
 		wp_safe_redirect( epso_studio_url() . '#accounts' );
 		exit;
@@ -37,6 +38,7 @@ function epso_page() {
 	delete_transient( 'epso_note_' . get_current_user_id() );
 	$boot = array(
 		'api' => esc_url_raw( rest_url() ), 'nonce' => wp_create_nonce( 'wp_rest' ), 'state' => epso_state(), 'note' => $note ?: null, 'admin' => admin_url(),
+		'assets' => EPSO_URL . 'assets/', 'days' => epso_days( 400 ), 'targets' => array_map( function ( $t ) { return $t[0]; }, epso_link_targets() ), 'home' => home_url( '/' ),
 		'maxUpload' => wp_max_upload_size(), 'ideas' => json_decode( file_get_contents( EPSO_DIR . 'data/ideas.json' ), true ),
 		'site' => preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) ),
 	);
@@ -49,6 +51,8 @@ function epso_page() {
 </head><body><div id="app"></div>
 <script>window.EPSO=<?php echo wp_json_encode( $boot, JSON_HEX_TAG | JSON_HEX_AMP ); ?></script>
 <script src="<?php echo esc_url( EPSO_URL . "assets/card.js?v=$v" ); ?>"></script>
+<script src="<?php echo esc_url( EPSO_URL . "assets/reel.js?v=$v" ); ?>"></script>
+<script src="<?php echo esc_url( EPSO_URL . "assets/more.js?v=$v" ); ?>"></script>
 <script src="<?php echo esc_url( EPSO_URL . "assets/studio.js?v=$v" ); ?>"></script>
 </body></html><?php
 	exit;
