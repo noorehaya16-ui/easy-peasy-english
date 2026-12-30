@@ -47,7 +47,7 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [ ] Owner: LiteSpeed Purge All, taake games ki nayi descriptions Google ko nazar aayen (cache 7 din tak purani copy dikhata hai)
 - [x] 30 Dec: **Games v1.7.0** (1.6.3 ke upar; includes/seo.php): 30 category pages ke title, description, heading, sharing picture (nayi category ke khud), "More Games Like This", "Find Games By Level", category par 60 games, phone par page numbers theek, schema
 - [x] 30 Dec: **LMS v1.25.0** (1.24.0 ke upar; includes/site-seo.php): Urdu blogs ki zaban Urdu, sharing picture jahan na ho, certificate/tour/blog categories ki description, students ke certificate links sitemap se bahar, Pre A1 ka chhota title. Agla LMS number 1.25.0 se upar, agla Games number 1.7.0 se upar
-- [ ] Owner: **LMS 1.25.0 + Games 1.7.0 + WordPower 0.6.0** upload (teeno saath local WordPress par test hue), phir LiteSpeed Purge All; phir Claude live check (`python3 -I tools/seo-audit.py`), khas taur par category titles, og:image aur page-sitemap (Yoast yahan install nahi ho sakta tha, us ke filters ka stub se test hua)
+- [ ] Owner: **LMS 1.25.0 + Games 1.7.0 + WordPower 0.7.0** upload (teeno saath local WordPress par test hue), phir LiteSpeed Purge All; phir Claude live check (`python3 -I tools/seo-audit.py`), khas taur par category titles, og:image aur page-sitemap (Yoast yahan install nahi ho sakta tha, us ke filters ka stub se test hua)
 - [ ] Owner: IELTS ka 6-week plan dekh kar haan karein; v1.25.0 upload, phir LiteSpeed Purge All; phir Claude live check
 - [ ] IELTS page live hone ke baad (owner ki haan se): main menu > Courses mein link, docs/BLOG-LINKS.md mein IELTS ka link
 - [ ] Google Ads mein `whatsapp_click` ko conversion banana (account banne ke baad)
