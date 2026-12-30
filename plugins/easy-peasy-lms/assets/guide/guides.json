@@ -308,7 +308,7 @@
     "title": "Games Khelna",
     "sub": "Har lesson ke baad us ki games khelein.",
     "steps": [
-     "Lesson ke upar <b>Games</b> tab dabayein, ya menu se <b>Quizzes &amp; Games</b> kholein.",
+     "Lesson ke upar <b>Games</b> tab dabayein, ya menu se <b>Quizzes &amp; Games</b> kholein. Wahan sab games tasveeron ke sath hain.",
      "Pehle game ki <b>hidayat</b> parhein ya speaker dabayein.",
      "Game khatam ho to <b>Next game</b> dabayein.",
      "Ek game jitni dafa chahein khelein. Aap ka <b>sab se acha score</b> save hota hai."
@@ -321,11 +321,11 @@
    {
     "id": "s-homework",
     "title": "Homework Bhejna",
-    "sub": "Likh kar, photo se ya video bana kar.",
+    "sub": "Likh kar, photo, awaz ya video se.",
     "steps": [
      "Menu se <b>Homework</b> kholein. <b>To do</b> ka matlab homework baqi hai.",
      "<b>Your answer</b> mein jawab likhein.",
-     "Copy par kiya ho to <b>Choose File</b> se us ki photo lagayein. Video homework mein video banayein ya chunein.",
+     "Copy par ho to <b>Choose File</b> se photo lagayein. <b>Voice Recording</b> mein <b>Record My Voice</b> dabayein.",
      "<b>Send to teacher</b> dabayein aur page band na karein jab tak bheja na jaye."
     ],
     "tip": "Video bhejte waqt acha internet ya Wi-Fi istemal karein.",
@@ -793,23 +793,23 @@
    },
    {
     "id": "t-hw",
-    "title": "Homework Dein",
-    "sub": "Assign Homework kholein, phir Assign new homework.",
+    "title": "Homework Dein: Kuch Likhna Nahi",
+    "sub": "Lesson ke upar Give Homework dabayein.",
     "steps": [
-     "<b>Assign to</b> mein class ya ek student chunein.",
-     "<b>Type</b>: Written ya Video.",
-     "<b>Title</b>, <b>Due date</b> aur <b>Instructions</b> likhein.",
-     "<b>Related lesson</b> zaroor chunein, phir <b>Assign homework</b> dabayein."
+     "Har lesson ka homework <b>pehle se likha hua</b> hai. <b>Class</b> chunein.",
+     "Jo homework dena hai us par <b>nishan</b> lagayein. Do par nishan pehle se hota hai.",
+     "<b>Due</b> mein aakhri din chunein. Pehle se agli class likhi hoti hai.",
+     "<b>Give Homework</b> dabayein."
     ],
-    "tip": "Related lesson chunein ge to hi LMS bata sake ga ke is lesson ka homework pehle ja chuka hai.",
+    "tip": "Alfaz badalne hon to Change dabayein. Play The Games wala homework LMS khud check karta hai.",
     "since": "",
     "w": 560,
     "h": 1266
    },
    {
     "id": "t-repeat",
-    "title": "Homework Repeat Ho To",
-    "sub": "LMS khud rok kar bata deta hai.",
+    "title": "Apna Homework Repeat Ho To",
+    "sub": "Write your own homework mein LMS khud rok deta hai.",
     "steps": [
      "Wohi homework dobara dein to yeh <b>laal message</b> aata hai aur homework nahi jata.",
      "Aap ka likha hua form waise hi rehta hai.",

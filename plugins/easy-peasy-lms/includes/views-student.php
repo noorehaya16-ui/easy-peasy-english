@@ -36,7 +36,7 @@ function epe_view_student_home() {
 		$h .= epe_card( 'Next lessons', $next ? '<ul class="epe-link-list">' . implode( '', array_slice( $next, 0, 5 ) ) . '</ul>' : '<p class="epe-muted">You have finished all your lessons. 🎉</p>' );
 
 		$todo = array();
-		foreach ( epe_student_homework( $sid ) as $hw ) if ( ! $hw->sub_id ) $todo[] = '<li><a href="' . esc_url( epe_tab_url( 'homework', array( 'hw' => $hw->id ) ) ) . '">' . ( 'video' === $hw->hw_type ? '🎥 ' : '✏️ ' ) . esc_html( $hw->title ) . '</a>' . ( $hw->due_date ? ' <small>due ' . esc_html( epe_fmt_date( $hw->due_date ) ) . '</small>' : '' ) . '</li>';
+		foreach ( epe_student_homework( $sid ) as $hw ) if ( ! $hw->sub_id ) $todo[] = '<li><a href="' . esc_url( epe_tab_url( 'homework', array( 'hw' => $hw->id ) ) ) . '">' . ( 'video' === $hw->hw_type ? '🎥 ' : ( 'audio' === $hw->hw_type ? '🎤 ' : ( 'games' === $hw->hw_type ? '🎮 ' : '✏️ ' ) ) ) . esc_html( $hw->title ) . '</a>' . ( $hw->due_date ? ' <small>due ' . esc_html( epe_fmt_date( $hw->due_date ) ) . '</small>' : '' ) . '</li>';
 		$h .= epe_card( 'Homework to do', $todo ? '<ul class="epe-link-list">' . implode( '', $todo ) . '</ul>' : '<p class="epe-muted">No homework waiting. ✅</p>' );
 	}
 	return $h;
@@ -58,12 +58,13 @@ function epe_view_student_lessons() {
 		$serials = epe_student_serials( $sid );
 		$unit    = isset( $serials[ $lid ] ) ? $serials[ $lid ]['unit'] : null;
 		$more    = array();
+		$mine    = array(); // the quizzes and games that belong to this lesson
 		if ( null !== $unit ) {
 			$all = epe_student_games( $sid );
-			foreach ( isset( $all[ $unit ] ) ? $all[ $unit ] : array() as $g ) if ( (int) $g['lid'] !== $lid ) $more[] = $g;
+			foreach ( isset( $all[ $unit ] ) ? $all[ $unit ] : array() as $g ) if ( (int) $g['lid'] !== $lid ) { if ( (int) $g['par'] === $lid ) $mine[] = $g; else $more[] = $g; }
 		}
 		$own   = count( array_filter( epe_lesson_games( $l ), function ( $g ) { return ! empty( $g['game_type'] ); } ) );
-		$total = $own + count( $more );
+		$total = $own + count( $mine );
 		$games_view = isset( $_GET['view'] ) && 'games' === $_GET['view'];
 		$tabs  = '<nav class="epe-lesson-tabs" aria-label="Lesson and games">'
 			. '<a class="' . ( $games_view ? '' : 'is-on' ) . '" href="' . esc_url( epe_tab_url( 'lessons', array( 'lesson' => $lid ) ) ) . '"' . ( $games_view ? '' : ' aria-current="page"' ) . '>' . epe_icon( 'lesson', 17 ) . ' Lesson</a>'
@@ -72,10 +73,11 @@ function epe_view_student_lessons() {
 			$h  = $back . $tabs . '<div class="epe-games-page"><p class="epe-kicker">Games For This Lesson</p><h2>' . esc_html( epe_lesson_short_title( $l ) ) . '</h2>'
 				. '<p class="epe-muted">Play every game. Your best mark in each game goes to your skills report, and your parents can see it.</p></div>';
 			$h .= epe_lesson_pack_view( $l, true, 'games' );
+			if ( $mine ) $h .= '<div class="epe-gcards">' . implode( '', array_map( 'epe_game_card_html', $mine ) ) . '</div>';
 			if ( $more ) {
 				$gh = '';
 				foreach ( $more as $g ) $gh .= epe_game_card_html( $g );
-				$h .= epe_card( 'More Games From This Unit', '<div class="epe-gcards">' . $gh . '</div>' );
+				$h .= epe_details( 'More Games From This Unit', '<div class="epe-gcards">' . $gh . '</div>', ! $total );
 			}
 			if ( ! $total ) $h .= epe_card( '', '<p class="epe-muted">Games for this lesson are coming soon.</p>' );
 			return $h;
@@ -95,9 +97,8 @@ function epe_view_student_lessons() {
 		if ( ! isset( $units[ $x['unit'] ] ) ) $units[ $x['unit'] ] = array( 'name' => $x['unit_name'], 'level' => $x['level'], 'lessons' => array() );
 		if ( 'lesson' === $x['kind'] ) $units[ $x['unit'] ]['lessons'][] = $x;
 	}
-	$games = epe_student_games( $sid );
-	$flat  = array();
-	foreach ( $games as $gl ) $flat = array_merge( $flat, $gl );
+	// 1.25.0: only lessons here; all games have their own page.
+	$ngames = array_sum( array_map( 'count', epe_student_games( $sid ) ) );
 	$out = '';
 	foreach ( $units as $u => $unit ) {
 		$items = '';
@@ -114,15 +115,13 @@ function epe_view_student_lessons() {
 				. '<span class="epe-tag">' . $tag . '</span></span>';
 			$items  .= $locked ? '<div class="epe-lesson-tile ' . $cls . '">' . $inner . '</div>' : '<a class="epe-lesson-tile ' . $cls . '" href="' . esc_url( epe_tab_url( 'lessons', array( 'lesson' => $l->id ) ) ) . '">' . $inner . '</a>';
 		}
-		$gh = '';
-		foreach ( isset( $games[ $u ] ) ? $games[ $u ] : array() as $g ) $gh .= epe_game_card_html( $g );
 		$out .= '<div class="epe-unit"><div class="epe-unit-head"><span class="epe-unit-no">Unit ' . (int) $u . '</span><h4>' . esc_html( epe_strip_emoji( preg_replace( '/^Unit\s*\d+\s*·\s*/u', '', $unit['name'] ) ) ) . '</h4><small>' . esc_html( epe_level_label( $unit['level'] ) ) . '</small></div>'
-			. ( $items ? '<p class="epe-part-title">' . epe_icon( 'lesson', 17 ) . ' Lessons</p><div class="epe-tiles">' . $items . '</div>' : '' )
-			. ( $gh ? '<div class="epe-unit-games"><p class="epe-part-title">' . epe_icon( 'game', 17 ) . ' Games and quizzes</p><div class="epe-gcards">' . $gh . '</div></div>' : '' )
+			. ( $items ? '<div class="epe-tiles">' . $items . '</div>' : '' )
 			. '</div>';
 	}
-	if ( $out ) $out = '<div class="epe-path">' . epe_skill_filter_html( $flat ) . $out . '</div>';
-	return epe_card( 'My learning journey', $out ? $out : '<p class="epe-muted">Your teacher has not opened any lessons yet.</p>' );
+	if ( $out ) $out = '<div class="epe-path">' . $out . '</div>';
+	$cta = $ngames ? '<div class="epe-play-cta"><img src="' . esc_url( epe_game_pic( '' ) ) . '" alt="" width="64" height="64"><div><strong>Your Games Room</strong><span>' . (int) $ngames . ' quizzes and games for your lessons are on their own page.</span></div><a class="epe-btn epe-btn-big" href="' . esc_url( epe_tab_url( 'practice' ) ) . '">' . epe_icon( 'play', 18 ) . ' Open The Games</a></div>' : '';
+	return $cta . epe_card( 'My learning journey', $out ? $out : '<p class="epe-muted">Your teacher has not opened any lessons yet.</p>' );
 }
 
 function epe_view_student_homework() {
@@ -137,9 +136,11 @@ function epe_view_student_homework() {
 	foreach ( $list as $hw ) {
 		$s     = $hw->sub_id ? epe_get_submission( $hw->sub_id ) : null;
 		$video = 'video' === $hw->hw_type;
-		$body  = '<p class="epe-kicker">' . ( $video ? '🎥 Video homework' : '✏️ Written homework' ) . ( $hw->due_date ? ' · due ' . esc_html( epe_fmt_date( $hw->due_date ) ) : '' ) . '</p>';
-		$body .= $hw->instructions ? '<p>' . nl2br( esc_html( $hw->instructions ) ) . '</p>' : '';
-		if ( $hw->lesson_id && $active && epe_lesson_released_to( $hw->lesson_id, $sid ) ) {
+		$body  = '<p class="epe-kicker">' . epe_hw_type_html( $hw->hw_type ) . ( $hw->due_date ? ' · due ' . esc_html( epe_fmt_date( $hw->due_date ) ) : '' ) . '</p>';
+		$body .= $hw->instructions ? '<div class="epe-hw-text">' . epe_hw_text_html( $hw->instructions ) . '</div>' : '';
+		$play  = 'games' === $hw->hw_type;
+		if ( $play && $active ) $body .= epe_hw_games_box( $hw, $sid );
+		if ( ! $play && $hw->lesson_id && $active && epe_lesson_released_to( $hw->lesson_id, $sid ) ) {
 			$body .= '<p><a href="' . esc_url( epe_tab_url( 'lessons', array( 'lesson' => $hw->lesson_id ) ) ) . '">📖 Open the lesson</a></p>';
 		}
 		if ( $s ) {
@@ -147,11 +148,13 @@ function epe_view_student_homework() {
 			$body .= epe_feedback_block( $s );
 			if ( 'reviewed' !== $s->status ) $body .= '<p class="epe-muted">⏳ Waiting for your teacher.</p>';
 		}
-		if ( $active && ( ! $s || 'reviewed' !== $s->status ) ) {
+		if ( ! $play && $active && ( ! $s || 'reviewed' !== $s->status ) ) {
 			$form  = epe_form( 'epe_submit_homework', true ) . '<input type="hidden" name="homework_id" value="' . (int) $hw->id . '">';
 			if ( $video ) {
 				$form .= epe_field( 'Record or choose your video', '<input type="file" name="answer_file" accept="video/*" capture="user">', 'On a phone this opens the camera. Max size: ' . size_format( wp_max_upload_size() ) . '.' );
 				$form .= epe_field( 'Message (optional)', '<textarea name="answer_text" rows="2"></textarea>' );
+			} elseif ( 'audio' === $hw->hw_type ) {
+				$form .= epe_hw_voice_field() . epe_field( 'Message (optional)', '<textarea name="answer_text" rows="2"></textarea>' );
 			} else {
 				$form .= epe_field( 'Your answer', '<textarea name="answer_text" rows="4"></textarea>' );
 				$form .= epe_field( 'Attach a photo or PDF (optional)', '<input type="file" name="answer_file" accept="image/*,application/pdf,.doc,.docx">' );

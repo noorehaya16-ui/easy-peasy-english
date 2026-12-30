@@ -1,5 +1,10 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.25.0
+- **Games on their own page.** My Lessons shows only lessons. Quizzes And Games is a games room: next game with a big picture, a 3D picture on every game, games grouped by lesson, marks and stars. A lesson's Games tab shows its own games first. In kids games the steps are pictures.
+- **Ready Homework.** Every lesson has its homework ready (lesson task, games, words, drawing, word cards, dialogue, listen and repeat, read aloud, one minute talk, grammar, pronunciation, American and British, writing, interview, real life, mistakes and more). The teacher chooses the class, ticks and presses Give; texts and due date are already there (kids also in Urdu) and can be changed. From: Homework, a lesson, Assigned Work, or the link after saving attendance.
+- New homework types: **Voice Recording** (recorded on the page) and **Games**, which the LMS checks by itself with the marks.
+
 ## 1.24.0
 - **American And British English** in every lesson: a card with the words of that lesson that differ (another word, spelling or sound), each with an American and a British recording, how to say it and an example. "Which Accent Is It?" plays one and the student chooses. The word list is tools/listen-audio/accent-words.txt.
 

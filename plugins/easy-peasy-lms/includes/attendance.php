@@ -106,7 +106,7 @@ epe_handler( 'epe_save_attendance', 'staff', function () {
 		}
 		$n++;
 	}
-	epe_done( 'Attendance and class report saved for ' . $n . ' students (' . epe_fmt_date( $date ) . '). Parents can see it now.' );
+	epe_done( 'Attendance and class report saved for ' . $n . ' students (' . epe_fmt_date( $date ) . '). Parents can see it now.' . ( $tl && epe_homework_kit( epe_get_lesson( $tl ) ) ? ' Now give the homework: <a href="' . esc_url( epe_tab_url( 'homework', array( 'hw_lesson' => $tl, 'target' => 'group:' . $gid ) ) ) . '">Ready Homework For This Lesson</a>' : '' ) );
 } );
 
 /** Card for the student detail page. */

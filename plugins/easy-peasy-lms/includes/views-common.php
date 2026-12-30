@@ -176,12 +176,13 @@ function epe_view_library() {
 			$ng    = $own + count( $sib );
 			if ( epe_is_activity( $l ) || ! $ng ) return $back . epe_render_lesson( $l ) . epe_lesson_plan_view( $l ) . epe_lesson_pack_view( $l, false ) . epe_activity_preview( $l ) . ( epe_lesson_games( $l ) ? epe_activity_results( $l ) : '' ) . epe_recordings_card( $l->id ) . epe_lesson_release_list( $l );
 			$gv    = isset( $_GET['view'] ) && 'games' === $_GET['view'];
+			$give  = epe_homework_kit( $l ) ? '<a class="epe-btn epe-give-hw" href="' . esc_url( epe_tab_url( 'homework', array( 'hw_lesson' => $l->id ) ) ) . '">' . epe_icon( 'edit', 17 ) . ' Give Homework</a>' : '';
 			$tabs  = '<nav class="epe-lesson-tabs" aria-label="Lesson and games">'
 				. '<a class="' . ( $gv ? '' : 'is-on' ) . '" href="' . esc_url( epe_tab_url( 'library', array( 'lesson' => $l->id ) ) ) . '"' . ( $gv ? '' : ' aria-current="page"' ) . '>' . epe_icon( 'lesson', 17 ) . ' Lesson</a>'
-				. '<a class="' . ( $gv ? 'is-on' : '' ) . '" href="' . esc_url( epe_tab_url( 'library', array( 'lesson' => $l->id, 'view' => 'games' ) ) ) . '"' . ( $gv ? ' aria-current="page"' : '' ) . '>' . epe_icon( 'game', 17 ) . ' Games <span class="epe-tab-n">' . (int) $ng . '</span></a></nav>';
+				. '<a class="' . ( $gv ? 'is-on' : '' ) . '" href="' . esc_url( epe_tab_url( 'library', array( 'lesson' => $l->id, 'view' => 'games' ) ) ) . '"' . ( $gv ? ' aria-current="page"' : '' ) . '>' . epe_icon( 'game', 17 ) . ' Games <span class="epe-tab-n">' . (int) $ng . '</span></a></nav>' . $give;
 			if ( $gv ) {
 				$gh = '';
-				foreach ( $sib as $x ) $gh .= '<a class="epe-gcard" href="' . esc_url( epe_tab_url( 'library', array( 'lesson' => $x->id ) ) ) . '"><span class="epe-gc-skill">' . epe_icon( 'quiz' === $x->kind ? 'quiz' : 'game', 15 ) . ( 'quiz' === $x->kind ? 'Quiz' : 'Game' ) . '</span><strong>' . esc_html( trim( preg_replace( '/^' . preg_quote( epe_strip_emoji( $l->title ), '/' ) . '\s*[–:\-]\s*/u', '', epe_strip_emoji( $x->title ) ) ) ) . '</strong><span class="epe-gc-foot"><span class="epe-gc-state">' . epe_icon( 'play', 14 ) . ' Open</span></span></a>';
+				foreach ( $sib as $x ) $gh .= '<a class="epe-gcard" href="' . esc_url( epe_tab_url( 'library', array( 'lesson' => $x->id ) ) ) . '">' . epe_game_pic_html( epe_activity_pic_type( $x ) ) . '<span class="epe-gc-skill">' . epe_icon( 'quiz' === $x->kind ? 'quiz' : 'game', 15 ) . ( 'quiz' === $x->kind ? 'Quiz' : 'Game' ) . '</span><strong>' . esc_html( trim( preg_replace( '/^' . preg_quote( epe_strip_emoji( $l->title ), '/' ) . '\s*[–:\-]\s*/u', '', epe_strip_emoji( $x->title ) ) ) ) . '</strong><span class="epe-gc-foot"><span class="epe-gc-state">' . epe_icon( 'play', 14 ) . ' Open</span></span></a>';
 				return $back . $tabs . '<div class="epe-games-page"><p class="epe-kicker">Games For This Lesson</p><h2>' . esc_html( epe_lesson_short_title( $l ) ) . '</h2></div>'
 					. ( $own ? epe_lesson_pack_view( $l, false, 'games' ) . epe_activity_results( $l ) : '' )
 					. ( $gh ? epe_card( 'Quizzes And Games', '<div class="epe-gcards">' . $gh . '</div>' ) : '' );
@@ -331,7 +332,7 @@ function epe_view_homework_staff() {
 	$pplan = $pre && ! empty( $pre->plan ) ? json_decode( $pre->plan, true ) : array();
 	$form  = epe_form( 'epe_add_homework' ) . '<div class="epe-grid2">';
 	$form .= epe_field( 'Assign to', epe_select( 'target', $targets, $val( 'target', isset( $_GET['target'] ) ? sanitize_text_field( wp_unslash( $_GET['target'] ) ) : '' ), 'Choose group or student', 'required' ), 'A group assignment goes to every student in that group.' );
-	$form .= epe_field( 'Type', epe_select( 'hw_type', array( 'written' => 'Written (text, PDF or photo)', 'video' => 'Video (record or upload)' ), $val( 'hw_type', 'written' ) ) );
+	$form .= epe_field( 'Type', epe_select( 'hw_type', array( 'written' => 'Written (text, PDF or photo)', 'audio' => 'Voice recording', 'video' => 'Video (record or upload)' ), $val( 'hw_type', 'written' ) ) );
 	$form .= epe_field( 'Title', epe_input( 'title', $val( 'title', $pre ? 'Homework: ' . $pre->title : '' ), 'text', 'required placeholder="e.g. Say the colours you can see at home"' ) );
 	$form .= epe_field( 'Due date', epe_input( 'due_date', $val( 'due_date' ), 'date' ) );
 	$lessons = array();
@@ -339,7 +340,14 @@ function epe_view_homework_staff() {
 	$form .= epe_field( 'Related lesson (optional)', epe_select( 'lesson_id', $lessons, $val( 'lesson_id', $pre ? $pre->id : '' ), 'None' ), 'Choose the lesson, so the LMS can warn you if this class already had homework for it.' );
 	$form .= '</div>' . epe_field( 'Instructions', '<textarea name="instructions" rows="3">' . esc_textarea( $val( 'instructions', ! empty( $pplan['homework'] ) ? ucfirst( $pplan['homework'] ) : '' ) ) . '</textarea>' )
 		. ( $draft ? '<label class="epe-check-line"><input type="checkbox" name="again" value="1"> Give again (this class already had it)</label>' : '' ) . '<button class="epe-btn">Assign homework</button></form>';
-	$h = $targets ? epe_details( '+ Assign new homework', $form, $pre || $draft || isset( $_GET['target'] ) ) : '<p class="epe-muted">You need a group or student before you can assign homework.</p>';
+	$h = '';
+	if ( ! $targets ) $h = '<p class="epe-muted">You need a group or student before you can assign homework.</p>';
+	else {
+		// 1.25.0: ready homework from the lesson first; writing your own is still possible.
+		$kit = $pre ? epe_homework_kit_form( $pre, isset( $_GET['target'] ) ? sanitize_text_field( wp_unslash( $_GET['target'] ) ) : '' ) : '';
+		$h  .= $kit ? '<p><a href="' . esc_url( epe_tab_url( 'homework' ) ) . '">← Another lesson</a></p>' . epe_card( 'Ready Homework: ' . epe_lesson_short_title( $pre ), $kit ) : epe_card( 'Ready Homework', '<p>Every lesson has its homework ready. Choose the class and the lesson, tick, and press Give.</p>' . epe_homework_chooser() );
+		$h  .= epe_details( '+ Write your own homework', $form, $draft || ( $pre && ! $kit ) );
+	}
 
 	$t    = epe_table( 'homework' );
 	$list = epe_is_admin() ? $wpdb->get_results( "SELECT * FROM $t ORDER BY created_at DESC LIMIT 200" ) : $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $t WHERE created_by = %d ORDER BY created_at DESC LIMIT 200", $uid ) );
@@ -348,7 +356,7 @@ function epe_view_homework_staff() {
 		$ids  = epe_homework_student_ids( $hw );
 		$subs = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . epe_table( 'submissions' ) . ' WHERE homework_id = %d', $hw->id ) );
 		$rows[] = array(
-			'<strong>' . esc_html( $hw->title ) . '</strong><br><small>' . esc_html( 'video' === $hw->hw_type ? '🎥 Video' : '✏️ Written' ) . '</small>',
+			'<strong>' . esc_html( $hw->title ) . '</strong><br><small>' . epe_hw_type_html( $hw->hw_type ) . '</small>',
 			esc_html( epe_target_label( $hw->target_type, $hw->target_id ) ),
 			esc_html( epe_fmt_date( $hw->due_date ) ),
 			'<a href="' . esc_url( epe_tab_url( 'review', array( 'hw' => $hw->id ) ) ) . '">' . (int) $subs . ' / ' . count( $ids ) . ' submitted</a>',
@@ -361,16 +369,18 @@ function epe_view_homework_staff() {
 
 function epe_submission_answer( $s ) {
 	$h = $s->answer_text ? '<div class="epe-answer">' . nl2br( esc_html( $s->answer_text ) ) . '</div>' : '';
-	if ( $s->file_path ) $h .= epe_file_embed( epe_file_url( 'submission', $s->id ), $s->file_name );
+	// A voice recording can be .webm like a video: show the sound player for it.
+	if ( $s->file_path && preg_match( '/^my-voice\.(webm|m4a|ogg)$/', (string) $s->file_name ) ) $h .= '<audio controls preload="none" src="' . esc_url( epe_file_url( 'submission', $s->id ) ) . '"></audio>';
+	elseif ( $s->file_path ) $h .= epe_file_embed( epe_file_url( 'submission', $s->id ), $s->file_name );
 	return $h;
 }
 
 function epe_feedback_block( $s ) {
 	if ( 'reviewed' !== $s->status ) return '';
-	$h  = '<div class="epe-feedback"><strong>Teacher feedback</strong>' . ( $s->grade ? ' <span class="epe-badge epe-badge-active">' . esc_html( $s->grade ) . '</span>' : '' );
+	$h  = '<div class="epe-feedback"><strong>' . ( $s->reviewed_by ? 'Teacher feedback' : 'Your Result' ) . '</strong>' . ( $s->grade ? ' <span class="epe-badge epe-badge-active">' . esc_html( $s->grade ) . '</span>' : '' );
 	$h .= $s->feedback ? '<p>' . nl2br( esc_html( $s->feedback ) ) . '</p>' : '';
 	if ( $s->feedback_file_path ) $h .= epe_file_embed( epe_file_url( 'feedback', $s->id ), $s->feedback_file_name );
-	$h .= '<small>' . esc_html( epe_name( $s->reviewed_by ) . ' · ' . epe_fmt_date( $s->reviewed_at ) ) . '</small></div>';
+	$h .= '<small>' . esc_html( ( $s->reviewed_by ? epe_name( $s->reviewed_by ) : 'Checked by the LMS' ) . ' · ' . epe_fmt_date( $s->reviewed_at ) ) . '</small></div>';
 	return $h;
 }
 
@@ -401,7 +411,7 @@ function epe_view_review() {
 		$hw = epe_get_homework( $s->homework_id );
 		if ( ! epe_can_manage_homework( $hw ) ) continue;
 		$shown++;
-		$body  = '<p class="epe-kicker">' . esc_html( ( 'video' === $hw->hw_type ? '🎥 ' : '✏️ ' ) . $hw->title ) . ' · submitted ' . esc_html( epe_fmt_date( $s->submitted_at ) ) . '</p>';
+		$body  = '<p class="epe-kicker">' . epe_hw_type_html( $hw->hw_type ) . ' · ' . esc_html( $hw->title ) . ' · submitted ' . esc_html( epe_fmt_date( $s->submitted_at ) ) . '</p>';
 		$body .= epe_submission_answer( $s );
 		if ( 'reviewed' === $s->status ) $body .= epe_feedback_block( $s );
 		$form  = epe_form( 'epe_review', true ) . '<input type="hidden" name="submission_id" value="' . (int) $s->id . '">';
@@ -468,7 +478,7 @@ function epe_view_student_detail( $sid, $editable = false ) {
 		$s = $hw->sub_id ? epe_get_submission( $hw->sub_id ) : null;
 		$label = $s ? ( 'reviewed' === $s->status ? '✅ Reviewed' : '📨 Submitted ' . epe_fmt_date( $s->submitted_at ) ) : '⏳ Pending' . ( $hw->due_date ? ' · due ' . epe_fmt_date( $hw->due_date ) : '' );
 		$inner = $s ? epe_submission_answer( $s ) . epe_feedback_block( $s ) : '<p class="epe-muted">Not submitted yet.</p>';
-		$body .= epe_details( ( 'video' === $hw->hw_type ? '🎥 ' : '✏️ ' ) . $hw->title . ' — ' . $label, $inner );
+		$body .= epe_details( ( 'video' === $hw->hw_type ? '🎥 ' : ( 'audio' === $hw->hw_type ? '🎤 ' : ( 'games' === $hw->hw_type ? '🎮 ' : '✏️ ' ) ) ) . $hw->title . ' — ' . $label, $inner );
 	}
 	$h .= epe_card( 'Homework & feedback', $body ? $body : '<p class="epe-muted">No homework assigned yet.</p>' );
 	$h .= epe_recordings_card( 0, $sid );

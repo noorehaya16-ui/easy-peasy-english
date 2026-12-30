@@ -261,6 +261,7 @@ epe_handler( 'epe_submit_quiz', 'student', function () {
 		if ( 'mcq' === $q['type'] ? in_array( (int) $g, $q['answer'], true ) : in_array( epe_norm_answer( $g ), array_map( 'epe_norm_answer', $q['answer'] ), true ) ) $score++;
 	}
 	$wpdb->insert( epe_table( 'attempts' ), array( 'lesson_id' => $l->id, 'student_id' => $sid, 'score' => $score, 'total' => count( $qs ), 'answers' => wp_json_encode( $ans ), 'created_at' => epe_now() ) );
+	do_action( 'epe_attempt_saved', $sid );
 	$aid = (int) $wpdb->insert_id;
 	$wpdb->replace( epe_table( 'progress' ), array( 'student_id' => $sid, 'lesson_id' => $l->id, 'completed_at' => epe_now() ) );
 	wp_safe_redirect( epe_tab_url( 'lessons', array( 'lesson' => $l->id, 'attempt' => $aid ) ) );
@@ -284,6 +285,7 @@ epe_handler( 'epe_save_game', 'student', function () {
 	}
 	$score = max( 0, min( $total, (int) epe_post( 'score' ) ) );
 	$wpdb->insert( epe_table( 'attempts' ), array( 'lesson_id' => $l->id, 'student_id' => $sid, 'score' => $score, 'total' => $total, 'answers' => $game, 'created_at' => epe_now() ) );
+	do_action( 'epe_attempt_saved', $sid );
 	$wpdb->replace( epe_table( 'progress' ), array( 'student_id' => $sid, 'lesson_id' => $l->id, 'completed_at' => epe_now() ) );
 	if ( '' !== $typed ) {
 		if ( ! empty( $_POST['quiet'] ) ) { wp_send_json_success( array( 'score' => $score, 'total' => $total ) ); }
@@ -354,16 +356,29 @@ function epe_view_student_practice() {
 	$ser   = epe_student_serials( $sid );
 	$names = array();
 	foreach ( $ser as $x ) $names[ $x['unit'] ] = array( $x['unit_name'], $x['level'] );
-	$flat = array(); $out = '';
+	$flat = array(); $out = ''; $next = null; $nd = 0; $stars = 0;
 	foreach ( $games as $u => $list ) {
 		$flat = array_merge( $flat, $list );
 		$done = count( array_filter( $list, function ( $g ) { return null !== $g['best']; } ) );
-		$out .= '<div class="epe-unit epe-unit-games"><div class="epe-unit-head"><span class="epe-unit-no">Unit ' . (int) $u . '</span><h4>' . esc_html( epe_strip_emoji( preg_replace( '/^Unit\s*\d+\s*·\s*/u', '', $names[ $u ][0] ) ) ) . '</h4><small>' . (int) $done . ' of ' . count( $list ) . ' played</small></div><div class="epe-gcards">';
-		foreach ( $list as $g ) $out .= epe_game_card_html( $g );
-		$out .= '</div></div>';
+		$nd  += $done;
+		$by   = array(); // the games of one lesson stay together
+		foreach ( $list as $g ) {
+			if ( null !== $g['best'] ) $stars += epe_stars_n( $g['best'] );
+			elseif ( ! $next && ! $g['locked'] ) $next = $g;
+			$by[ (int) $g['par'] ][] = $g;
+		}
+		$out .= '<div class="epe-unit epe-unit-games"><div class="epe-unit-head"><span class="epe-unit-no">Unit ' . (int) $u . '</span><h4>' . esc_html( epe_strip_emoji( preg_replace( '/^Unit\s*\d+\s*·\s*/u', '', $names[ $u ][0] ) ) ) . '</h4><small>' . (int) $done . ' of ' . count( $list ) . ' played</small></div>';
+		foreach ( $by as $p => $gs ) {
+			$pl   = $p && isset( $ser[ $p ] ) ? $ser[ $p ]['lesson'] : null;
+			$out .= '<div class="epe-game-set">' . ( $pl ? '<p class="epe-part-title">Lesson ' . (int) $ser[ $p ]['n'] . ': ' . esc_html( epe_lesson_short_title( $pl ) ) . '</p>' : '' ) . '<div class="epe-gcards">' . implode( '', array_map( 'epe_game_card_html', $gs ) ) . '</div></div>';
+		}
+		$out .= '</div>';
 	}
 	if ( ! $out ) return epe_card( 'Games and quizzes', '<p class="epe-muted">Your teacher has not opened any quizzes or games yet.</p>' );
-	return epe_scorecard_html( $sid, false ) . epe_card( 'Games and quizzes', '<div class="epe-path">' . epe_skill_filter_html( $flat ) . $out . '</div>' );
+	$hero = '<div class="epe-ghero"><img src="' . esc_url( epe_game_pic( $next ? $next['type'] : 'quiz' ) ) . '" alt="" width="120" height="120"><div class="epe-ghero-main"><p class="epe-kicker">' . ( $next ? 'Your Next Game' : 'All Games Played' ) . '</p><h2>' . esc_html( $next ? epe_strip_emoji( $next['title'] ) : 'Well Done!' ) . '</h2>'
+		. '<p>' . (int) $nd . ' of ' . count( $flat ) . ' games played · ' . (int) $stars . ' stars</p><div class="epe-bar"><span style="width:' . (int) round( 100 * $nd / count( $flat ) ) . '%"></span></div></div>'
+		. ( $next ? '<a class="epe-btn epe-btn-big" href="' . esc_url( epe_game_url( $next ) ) . '">' . epe_icon( 'play', 18 ) . ' Play Now</a>' : '' ) . '</div>';
+	return $hero . '<div class="epe-path epe-games-room">' . epe_skill_filter_html( $flat ) . $out . '</div>';
 }
 
 /** Help text under the activity box in the lesson form. */
