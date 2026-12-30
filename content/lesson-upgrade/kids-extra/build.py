@@ -1,4 +1,4 @@
-"""Builds the 10 lessons that were empty. Run: python3 build.py <folder with the live versions as e<id>.json> <out folder>"""
+"""Builds the 11 lessons that were empty. Run: python3 build.py <folder with the live versions as e<id>.json> <out folder>"""
 import json,os,re,sys,random,html
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import lessons1,lessons2

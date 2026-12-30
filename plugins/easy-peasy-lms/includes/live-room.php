@@ -622,7 +622,7 @@ function epe_room_page( $gid ) {
 		'meet'     => esc_url_raw( $g->meet_link ),
 		'next'     => epe_class_next( $g ),
 	) );
-	return $back . '<div id="epe-room" class="epe-room" data-role="' . esc_attr( $role ) . '"><h2 class="epe-room-title">' . esc_html( epe_group_label( $g ) ) . '</h2><div class="epe-room-body"><p class="epe-muted">Loading the class room...</p></div></div>';
+	return $back . '<div id="epe-room" class="epe-room" data-role="' . esc_attr( $role ) . '"><h2 class="epe-room-title">' . esc_html( epe_group_label( $g ) ) . '</h2><div class="epe-room-body"><p class="epe-muted">Loading the class room...</p></div></div>' . epe_room_slow_script();
 }
 
 /** "Start class" for the teacher's group card. */
@@ -699,7 +699,7 @@ function epe_room_guest_page( $token ) {
 		'meet'        => '',
 		'next'        => $next,
 	) );
-	return '<div id="epe-room" class="epe-room" data-role="guest"><h2 class="epe-room-title">' . ( 'class' === $x->kind ? 'Easy Peasy English Class' : 'Easy Peasy English Trial Class' ) . '</h2><div class="epe-room-body"><p class="epe-muted">Loading the class room...</p></div></div>';
+	return '<div id="epe-room" class="epe-room" data-role="guest"><h2 class="epe-room-title">' . ( 'class' === $x->kind ? 'Easy Peasy English Class' : 'Easy Peasy English Trial Class' ) . '</h2><div class="epe-room-body"><p class="epe-muted">Loading the class room...</p></div></div>' . epe_room_slow_script();
 }
 
 /* A guest page is never cached (each link is private and stops working after the class). */
@@ -710,6 +710,22 @@ add_action( 'template_redirect', function () {
 	nocache_headers();
 } );
 
+/** 1.27.0: when slow internet keeps the class room from opening, the family gets a button instead of an endless "Loading". */
+function epe_room_slow_script() {
+	return '<script>setTimeout(function(){var b=document.querySelector("#epe-room .epe-room-body");if(!b||b.textContent.indexOf("Loading the class room")<0)return;b.innerHTML=\'<div class="epe-count"><p class="epe-count-t">Your Internet Is Slow</p><p class="epe-count-s">The class room is still loading. Tap the button. If it does not help, change from Wi-Fi to mobile data, or from mobile data to Wi-Fi.</p><p class="epe-count-u epe-urdu" lang="ur" dir="rtl">انٹرنیٹ آہستہ ہے۔ بٹن دبائیں۔ پھر بھی نہ کھلے تو Wi-Fi کی جگہ موبائل ڈیٹا، یا موبائل ڈیٹا کی جگہ Wi-Fi استعمال کریں۔</p><p><button type="button" class="epe-btn epe-btn-big" onclick="location.reload()">Try Again</button></p></div>\'},15000)</script>';
+}
+
+/** 1.27.0: a clock that counts down to the start of the class (dashboards of students and parents). */
+function epe_count_html( $secs ) {
+	static $script = false;
+	$h = '<div class="epe-count is-small" role="timer" data-secs="' . (int) $secs . '"><p class="epe-count-t">Starts In</p><div class="epe-count-n"></div></div>';
+	if ( ! $script ) {
+		$script = true;
+		$h .= '<script>(function(){var t0=Date.now();function go(){document.querySelectorAll(".epe-count[data-secs]").forEach(function(d){var s=Math.ceil(+d.dataset.secs-(Date.now()-t0)/1000),n=d.querySelector(".epe-count-n");n.hidden=s<=0;if(s<=0){d.querySelector(".epe-count-t").textContent="Your Teacher Is Coming. Please Wait.";return}n.innerHTML=[[Math.floor(s/3600),"Hours"],[Math.floor(s%3600/60),"Minutes"],[s%60,"Seconds"]].map(function(x){return"<span><b>"+(x[0]<10?"0":"")+x[0]+"</b><i>"+x[1]+"</i></span>"}).join("")})}document.addEventListener("DOMContentLoaded",go);go();setInterval(go,1000)})();</script>';
+	}
+	return $h;
+}
+
 /** Banner on student dashboards when the teacher has started a class. */
 function epe_room_banner( $groups, $who = '', $can_join = true ) {
 	$h = '';
@@ -718,7 +734,7 @@ function epe_room_banner( $groups, $who = '', $can_join = true ) {
 		if ( ! epe_room_live( $g->id ) ) { // the teacher is not here yet: the child can already come in and check the microphone
 			$n = epe_class_next( $g );
 			if ( ! $n || 'Today' !== $n['day'] ) continue;
-			$h .= '<div class="epe-live"><div><p class="epe-kicker">' . ( $who ? esc_html( $who ) . '&rsquo;s class &middot; ' : '' ) . 'Class Today At ' . esc_html( $n['label'] ) . '</p><h3>' . esc_html( $g->name ) . '</h3><p>Your teacher has not started yet. ' . ( $can_join ? 'Come in early, check your microphone and camera, and wait for your teacher.' : 'Your child can come in early and check the microphone and camera.' ) . '</p></div>'
+			$h .= '<div class="epe-live"><div><p class="epe-kicker">' . ( $who ? esc_html( $who ) . '&rsquo;s class &middot; ' : '' ) . 'Class Today At ' . esc_html( $n['label'] ) . '</p><h3>' . esc_html( $g->name ) . '</h3><p>Your teacher has not started yet. ' . ( $can_join ? 'Come in early, check your microphone and camera, and wait for your teacher.' : 'Your child can come in early and check the microphone and camera.' ) . '</p></div>' . epe_count_html( $n['secs'] )
 				. ( $can_join ? '<a class="epe-btn epe-btn-big epe-btn-light" href="' . esc_url( epe_room_url( $g->id ) ) . '">Go To The Waiting Room</a>' : '' ) . '</div>';
 			continue;
 		}

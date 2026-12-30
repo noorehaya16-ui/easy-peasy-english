@@ -107,3 +107,28 @@ add(id=1170,level='a1',title="Lesson 01: How's the weather?",topic='',order=None
  wt='Write three sentences about the weather in your city today.',wt_ur='آج اپنے شہر کے موسم کے بارے میں تین جملے لکھیں۔',model="I'm in Lahore. It's cloudy and windy today. I'm flying a kite.",
  say="I'm in ___. It's ___ and ___.",home='Draw the weather for three days. Write one sentence under each picture: "On Monday, it\'s sunny."',home_ur='تین دن کا موسم بنائیں اور ہر تصویر کے نیچے ایک جملہ لکھیں۔',
  parent="بچے نے آج موسم کے بارے میں بات کرنا سیکھا۔ گھر میں 5 منٹ: روز صبح پوچھیں: How's the weather today? بچہ جواب دے: It's sunny.")
+add(id=2481,level='a1',title='Lesson: What can you do?',topic='',order=None,ur_topic='آپ کیا کر سکتے ہیں؟',
+ can=['I can ask: What can you do?','I can say: I can swim.',"I can say: I can't sing."],desc='',
+ warm='Can you swim? Can you ride a bike? Show your teacher one thing you can do.',warm_ur='کیا آپ تیر سکتے ہیں؟ کیا آپ سائیکل چلا سکتے ہیں؟ ٹیچر کو ایک کام کر کے دکھائیں۔',
+ words=[('sing','گانا','🎤','I can sing a song.'),('swim','تیرنا','🏊','Ali can swim fast.'),('run','دوڑنا','🏃','We can run in the park.'),('draw','تصویر بنانا','🎨','Sara can draw a cat.'),('cook','پکانا','🍳','My mother can cook rice.'),('ride a bike','سائیکل چلانا','🚴',"I can't ride a bike."),('play the trumpet','ٹرمپٹ بجانا','','Tim can play the trumpet.')],
+ learn='''<p>We use <strong>can</strong> for things we know how to do. We use <strong>can't</strong> for things we don't know how to do.</p>
+<p class="epe-urdu">جو کام ہم کر سکتے ہیں اس کے لیے can، اور جو نہیں کر سکتے اس کے لیے can't استعمال کرتے ہیں۔</p>
+<table><tr><th>Kind</th><th>Example</th></tr>
+<tr><td>Yes</td><td>I <strong>can</strong> swim. She <strong>can</strong> swim.</td></tr>
+<tr><td>No</td><td>I <strong>can't</strong> swim. She <strong>can't</strong> swim.</td></tr>
+<tr><td>Question</td><td><strong>Can</strong> you swim?</td></tr>
+<tr><td>Short reply</td><td>Yes, I <strong>can</strong>. No, I <strong>can't</strong>.</td></tr></table>
+<p><strong>Remember:</strong> after can, the verb never takes s. We say "She can swim", not "She can swims".</p>
+<p class="epe-urdu">یاد رکھیں: can کے بعد فعل سادہ رہتا ہے۔ اس کے ساتھ s نہیں لگتا۔</p>''',
+ dlg=[('Sara','Hi, Ali! What can you do?'),('Ali','I can swim and I can ride a bike.'),('Sara','Can you sing?'),('Ali',"No, I can't sing. Can you?"),('Sara','Yes, I can. I can draw too.'),('Ali','Listen! What is Tim doing?'),('Sara','He is playing the trumpet!')],
+ lis=[('What can Ali do?',['swim and ride a bike','sing and draw','cook']),('Can Ali sing?',["No, he can't.",'Yes, he can.']),('What is Tim doing?',['playing the trumpet','riding a bike','drawing a cat'])],
+ rt='The Class Show',rd="Today is the class show. Hina can sing. She sings a song about the rain. Bilal can't sing, but he can draw. He draws a big elephant. Omar can run very fast. Tim can play the trumpet, and it is very loud! The teacher can cook, so she brings a cake. Everyone can do something!",
+ rq=[('What can Hina do?',['sing','swim','cook']),("What can't Bilal do?",['sing','draw']),('What does Bilal draw?',['an elephant','a cake','a trumpet']),('Who can play the trumpet?',['Tim','Omar','the teacher'])],
+ ch=['A fish can [[*swim / sing / cook]].','She can [[*draw / draws]] a cat.',"I am a baby. I [[*can't / can]] ride a bike.",'[[*Can / Do / Is]] you swim? Yes, I can.',"Can you cook? No, I [[*can't / don't / am not]]."],
+ wr=['Ali can [[swim]] in the pool. (تیرنا)','Hina can [[sing]] a song. (گانا)','I can [[draw]] a picture. (تصویر بنانا)'],
+ fix=[('She can swims.','She can swim.')],
+ order_words=[('what / do / you / can','What can you do?'),("can't / what / you / do","What can't you do?"),('can / I / trumpet / play / the','I can play the trumpet.'),("sing / I / can't","I can't sing."),('Tim / is / what / doing','What is Tim doing?')],
+ build=['What can you do?','I can play the trumpet.',"I can't sing.",'What is Tim doing?'],
+ wt="Write two things you can do and two things you can't do.",wt_ur='دو کام لکھیں جو آپ کر سکتے ہیں اور دو جو آپ نہیں کر سکتے۔',model="I can run fast. I can draw a cat. I can't cook. I can't ride a bike.",
+ say="I can ___ and I can ___. I can't ___.",home='Ask three people at home, "What can you do?" Write one sentence about each person: "My sister can draw."',home_ur='گھر میں تین لوگوں سے پوچھیں: What can you do? ہر ایک کے بارے میں ایک جملہ لکھیں۔',
+ parent="بچے نے آج can اور can't سیکھا، یعنی کون سا کام کر سکتے ہیں اور کون سا نہیں۔ گھر میں 5 منٹ: پوچھیں: Can you swim? Can you cook? بچہ جواب دے: Yes, I can. یا No, I can't.")
