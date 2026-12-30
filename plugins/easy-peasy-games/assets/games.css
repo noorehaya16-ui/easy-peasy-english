@@ -651,3 +651,26 @@ body .ezg-wrap.ezg-wrap .ezg-filters input[type="search"]:not([type="button"]):n
 
 /* 1.5.1: tall pictures (idiom posters) are shown big enough to read. */
 .ezg-wrap .ezg-q-img.ezg-q-poster { max-height: min(78vh, 640px); max-width: min(100%, 520px); padding: 0; }
+
+/* 1.6.3: speaking help (starters, words, Urdu, answer plan, think time, record yourself, answer check) */
+.ezg-help-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 4px 0 10px; }
+.ezg-wrap.ezg-wrap .ezg-help-b { font-size: 14px; padding: 8px 12px; min-height: 0; border-radius: 999px; }
+.ezg-help-out { margin-bottom: 10px; }
+.ezg-help-card { background: #fff; border-radius: 14px; padding: 12px 14px; border: 2px solid var(--ezg-line); font-size: 15px; line-height: 1.5; }
+.ezg-help-card ul, .ezg-help-card ol { margin: 6px 0 4px 18px; padding: 0; }
+.ezg-help-card ul { list-style: none; margin-left: 0; }
+.ezg-help-card li { margin: 5px 0; }
+.ezg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ezg-wrap.ezg-wrap .ezg-chip { background: var(--ezg-soft); color: var(--ezg-ink); border: 1.5px solid var(--ezg-line); border-radius: 999px; padding: 7px 12px; font-size: 15px; font-weight: 700; min-height: 0; text-align: left; white-space: normal; }
+.ezg-wrap.ezg-wrap .ezg-chip:hover { border-color: var(--ezg-c1); }
+.ezg-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 18px; line-height: 2.2; margin: 0; text-align: right; }
+.ezg-talk-timer { text-align: center; font-weight: 800; font-size: 16px; background: #fff7e6; color: #92400e; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+.ezg-talk-timer.ezg-go { background: #dcfce7; color: #166534; }
+.ezg-rec-row { margin-top: 8px; }
+.ezg-wrap.ezg-wrap .ezg-rec-row .ezg-btn.ezg-live { background: #dc2626; color: #fff; animation: ezg-pulse 1.2s infinite; }
+.ezg-plan-check { background: #fff; border-radius: 14px; padding: 12px 14px; margin-top: 8px; border: 2px solid var(--ezg-line); }
+.ezg-plan-i { display: flex; align-items: center; gap: 6px; font-size: 15px; margin: 3px 0; font-weight: 700; }
+.ezg-plan-i.is-ok { color: #15803d; } .ezg-plan-i.is-no { color: #9ca3af; }
+.ezg-say-more { margin-top: 10px; background: #f5edff; color: #4c1d95; border-radius: 12px; padding: 10px 12px; font-size: 16px; }
+.ezg-speak-count { text-align: center; font-weight: 800; color: var(--ezg-c1); margin: 10px 0 0; }
+.ezg-wrap.ezg-wrap .ezg-btn[hidden], .ezg-wrap .ezg-help-out[hidden], .ezg-wrap .ezg-talk-timer[hidden], .ezg-wrap .ezg-speak-count[hidden] { display: none !important; }

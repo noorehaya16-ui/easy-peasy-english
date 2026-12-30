@@ -522,7 +522,7 @@
 				svg.appendChild(path);
 				var mid = (k + 0.5) * seg - 90;
 				var t = document.createElementNS(NS, 'text');
-				var label = EPG.isImg(s) ? '[picture]' : String(s);
+				var s0 = EPG.lq(s), label = EPG.isImg(s0) ? '[picture]' : String(s0);
 				if (label.length > 16) label = label.slice(0, 15) + '…';
 				t.textContent = label;
 				t.setAttribute('x', '56'); t.setAttribute('y', '0');
@@ -549,9 +549,9 @@
 			g.later(function () {
 				clearInterval(tick);
 				spinning = false; EPG.sound.win();
-				out.innerHTML = ''; out.appendChild(side(list[k])); out.classList.add('ezg-show');
-				if (!EPG.isImg(list[k])) EPG.speak(list[k]);
-				talk.ask('');
+				out.innerHTML = ''; out.appendChild(side(EPG.lq(list[k]))); out.classList.add('ezg-show');
+				if (!EPG.isImg(EPG.lq(list[k]))) EPG.speak(EPG.lq(list[k]));
+				talk.ask(list[k]);
 				if (rm.checked) { list.splice(k, 1); g.later(function () { rot = 0; holder.style.transition = 'none'; holder.style.transform = 'rotate(0deg)'; void holder.offsetWidth; holder.style.transition = ''; draw(); }, 1200); }
 			}, 4200);
 		});
@@ -583,10 +583,10 @@
 			b.addEventListener('click', function () {
 				if (b.classList.contains('ezg-opened')) return;
 				b.classList.add('ezg-opened'); b.textContent = ''; b.appendChild(EPG.svg('check', 22)); opened++; EPG.sound.pop();
-				popBody.innerHTML = ''; popBody.appendChild(side(s));
-				say.hidden = EPG.isImg(s);
-				say.onclick = function () { EPG.speak(s); };
-				talk.ask('');
+				popBody.innerHTML = ''; popBody.appendChild(side(EPG.lq(s)));
+				say.hidden = EPG.isImg(EPG.lq(s));
+				say.onclick = function () { EPG.speak(EPG.lq(s)); };
+				talk.ask(s);
 				pop.hidden = false; close.focus();
 				g.progress(opened, list.length);
 			});
@@ -609,8 +609,8 @@
 			var s = deck[i++];
 			card.classList.remove('ezg-deal'); void card.offsetWidth; card.classList.add('ezg-deal');
 			EPG.sound.flip();
-			face.innerHTML = ''; face.appendChild(side(s));
-			talk.ask('');
+			face.innerHTML = ''; face.appendChild(side(EPG.lq(s)));
+			talk.ask(s);
 			info.textContent = i >= deck.length ? 'That was the last card. Tap to shuffle and start again.' : (deck.length - i) + ' cards left · tap for the next card';
 			g.progress(i, deck.length);
 		});

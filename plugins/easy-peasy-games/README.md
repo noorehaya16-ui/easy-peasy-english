@@ -1,4 +1,11 @@
 
+## 1.6.3
+- Speaking games (Spin The Wheel, Open The Box, Speaking Cards) help with the problems people have when they speak:
+  Help Me Start (sentence starters, tap to use), Useful Words (tap to hear), Urdu Meaning of the question, Answer Plan (answer, reason, example),
+  Think Time (15 seconds to plan in English), Record My Voice and Listen To Myself (stays on the device), and after Check My English:
+  a check of the 3 parts, a "Say More" question, seconds spoken and words a minute, Try Again Better, and "say the better sentence 2 times".
+- New speaking card format: `question | starter / starter | word, word | Urdu meaning`. Without help parts, starters are made from the question.
+
 ## 1.6.2
 - "Get The App" button on every page of the website (bottom left, phones and computers). On games pages it installs the English Games app or shows the steps (iPhone, Android, computer, with Urdu). On other pages it opens /games/ and shows the steps there. Hidden inside the app, on LMS and WordPower app pages, and after the small x (until the browser is closed).
 

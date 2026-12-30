@@ -43,9 +43,9 @@ function epg_formats() {
 			'example' => "Nouns: teacher, book, city, apple, dog\nVerbs: run, eat, write, sleep, jump\nAdjectives: happy, tall, blue, cold, beautiful",
 		),
 		'list'      => array(
-			'label'   => 'A list, one item per line',
-			'help'    => 'One item per line (a word, a question or a speaking prompt).',
-			'example' => "Tell me about your best friend.\nWhat did you do last weekend?\nDescribe your favourite food.\nWhat do you want to be in the future?\nTalk about your city.\nWhat makes you happy?",
+			'label'   => 'A list, one item per line (speaking help: "question | starter / starter | word, word | Urdu meaning")',
+			'help'    => 'One item per line (a word, a question or a speaking prompt). For speaking games add help after |: sentence starters separated by /, then useful words separated by commas, then the question in Urdu. The player sees them under Help Me Start, Useful Words and Urdu Meaning.',
+			'example' => "Tell me about your best friend. | My best friend is ... / We met at ... | kind, funny, helpful, school, together | اپنے سب سے اچھے دوست کے بارے میں بتائیں۔\nWhat did you do last weekend?\nDescribe your favourite food.\nWhat do you want to be in the future?\nTalk about your city.\nWhat makes you happy?",
 		),
 		'order'     => array(
 			'label'   => 'Items in the correct order',
@@ -256,6 +256,17 @@ function epg_parse( $type, $text ) {
 		case 'list':
 		case 'order':
 			foreach ( $lines as $l ) {
+				/* Speaking cards (1.6.3): "question | starter / starter | word, word | Urdu meaning" */
+				if ( 'list' === $format && false !== strpos( $l, '|' ) ) {
+					$parts = array_map( 'trim', explode( '|', $l ) );
+					$s = epg_side( array_shift( $parts ) );
+					if ( '' === $s ) continue;
+					$st = isset( $parts[0] ) && '' !== $parts[0] ? array_values( array_filter( array_map( 'sanitize_text_field', array_map( 'trim', explode( '/', $parts[0] ) ) ) ) ) : array();
+					$w  = isset( $parts[1] ) && '' !== $parts[1] ? array_values( array_filter( array_map( 'sanitize_text_field', array_map( 'trim', explode( ',', $parts[1] ) ) ) ) ) : array();
+					$ur = isset( $parts[2] ) ? sanitize_text_field( $parts[2] ) : '';
+					$items[] = array( 'q' => $s, 'st' => array_slice( $st, 0, 4 ), 'w' => array_slice( $w, 0, 12 ), 'ur' => $ur );
+					continue;
+				}
 				$s = epg_side( $l );
 				if ( '' !== $s ) $items[] = $s;
 			}
