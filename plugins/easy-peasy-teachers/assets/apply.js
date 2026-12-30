@@ -92,6 +92,12 @@ function applyPage() {
 	var form = $('#form'), box = $('#apply'), land = $('#landing'), steps = $$('.step'), cur = 0, key = '', chunk = 1000000, files = [], ready = null, sending = false, tm;
 	var S = {}; try { S = JSON.parse(localStorage.getItem(SAVE)) || {}; } catch (e) {}
 
+	/* Numbers at the top: finished steps can be opened again with one tap. */
+	var far = 0, dots = steps.map(function (s, n) {
+		var li = el('li'), d = el('button'); d.type = 'button'; d.append(el('i', String(n + 1)), el('span', s.dataset.name));
+		d.setAttribute('aria-label', 'Step ' + (n + 1) + ': ' + s.dataset.name); d.onclick = function () { if (n !== cur) go(n, true); };
+		li.append(d); $('#dots').append(li); return d;
+	});
 	function save(quiet) {
 		var v = {};
 		$$('input,select,textarea', form).forEach(function (i) {
@@ -100,7 +106,7 @@ function applyPage() {
 			else if (i.type === 'checkbox') { if (i.name === 'courses' || i.name === 'grid') { v[i.name] = v[i.name] || []; if (i.checked) v[i.name].push(i.value); } else v[i.name] = i.checked ? 1 : 0; }
 			else v[i.name] = i.value;
 		});
-		S = { key: key || S.key, step: cur, v: v, link: $('#vlink').value.trim() };
+		S = { key: key || S.key, step: cur, far: far, v: v, link: $('#vlink').value.trim() };
 		try { localStorage.setItem(SAVE, JSON.stringify(S)); if (!quiet) { $('#saved').textContent = 'Saved On This Device'; } } catch (e) {}
 		return v;
 	}
@@ -141,7 +147,7 @@ function applyPage() {
 		if (!confirm('Clear everything you wrote and start again?')) return;
 		files.forEach(function (f) { post('/file-remove', { key: key, id: f.id }).catch(function () {}); });
 		try { localStorage.removeItem(SAVE); } catch (e) {}
-		clearTimeout(tm); form.reset(); S = {}; files = []; key = ''; $('#saved').textContent = ''; $$('.bad').forEach(function (x) { x.classList.remove('bad'); }); $$('.err', form).forEach(function (x) { show(x, ''); });
+		clearTimeout(tm); form.reset(); S = {}; far = 0; files = []; key = ''; $('#saved').textContent = ''; $$('.bad').forEach(function (x) { x.classList.remove('bad'); }); $$('.err', form).forEach(function (x) { show(x, ''); });
 		tab('rec'); resetCam(); start(true).catch(function () {}); go(0, true);
 	};
 
@@ -151,7 +157,8 @@ function applyPage() {
 		if (steps[cur].dataset.step !== 'video') stopCam();
 		steps.forEach(function (s, i) { s.hidden = i !== cur; });
 		$('#pname').textContent = steps[cur].dataset.name; $('#pnum').textContent = 'Step ' + (cur + 1) + ' Of ' + steps.length;
-		$('#pbar').style.width = ((cur + 1) / steps.length * 100) + '%';
+		far = Math.max(far, cur, S.far || 0);
+		dots.forEach(function (d, i) { d.disabled = i > far; d.className = i === cur ? 'on' : i < far ? 'was' : ''; if (i === cur) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
 		$('#back').hidden = cur === 0; $('#next').textContent = cur === steps.length - 1 ? 'Send My Application' : 'Next';
 		show($('#formerr'), '');
 		if (steps[cur].dataset.step === 'send') review();
@@ -195,7 +202,7 @@ function applyPage() {
 	}
 	function checkStep(s) {
 		var first = null;
-		$$('.f', s).forEach(function (f) { if (f.id === 'review') return; var m = valid(f); mark(f, m); if (m && !first) first = f; });
+		$$('.f', s).forEach(function (f) { if (f.id === 'review' || f.id === 'ready') return; var m = valid(f); mark(f, m); if (m && !first) first = f; });
 		if (first) { first.scrollIntoView({ block: 'center' }); var i = $('input:not(.hid),select,textarea,button', first); if (i) i.focus({ preventScroll: true }); }
 		return !first;
 	}
@@ -286,7 +293,7 @@ function applyPage() {
 		clearInterval(rec.t); rec.live = false; rec.run = (rec.run || 0) + 1;
 		if (rec.st) rec.st.getTracks().forEach(function (t) { t.stop(); });
 		rec.st = null; cam.srcObject = null; $('#clock').hidden = $('#count').hidden = true;
-		if (!rec.blob) { btn(['copen']); $('#camhint').hidden = false; }
+		if (!rec.blob) { btn(['copen']); $('#camhint').hidden = false; cam.parentNode.classList.remove('live'); }
 	}
 	function resetCam() { rec.blob = null; if (rec.url) URL.revokeObjectURL(rec.url); rec.url = ''; cam.removeAttribute('src'); cam.controls = false; cam.load(); stopCam(); }
 	function openCam() {
@@ -296,7 +303,7 @@ function applyPage() {
 		navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 720 }, frameRate: { ideal: 25, max: 30 } }, audio: { echoCancellation: true, noiseSuppression: true } }).then(function (s) {
 			$('#copen').disabled = false;
 			if (run !== rec.run || steps[cur].dataset.step !== 'video') { s.getTracks().forEach(function (t) { t.stop(); }); return; }
-			rec.st = s; cam.srcObject = s; cam.muted = true; cam.classList.add('mir'); cam.play().catch(function () {});
+			rec.st = s; cam.srcObject = s; cam.muted = true; cam.classList.add('mir'); cam.parentNode.classList.add('live'); cam.play().catch(function () {});
 			$('#camhint').hidden = true; btn(['crec']); $('#crec').focus();
 		}, function (e) {
 			$('#copen').disabled = false;
@@ -336,10 +343,11 @@ function applyPage() {
 		steps.slice(0, -1).forEach(function (s, n) {
 			var h = el('div', '', 'rh'), dl = el('dl'), b = el('button', 'Change', 'txt'); b.type = 'button'; b.onclick = function () { go(n, true); }; b.setAttribute('aria-label', 'Change ' + s.dataset.name);
 			h.append(el('h3', s.dataset.name), b); r.append(h, dl);
-			var add = function (a, c) { var d = el('div'); d.append(el('dt', a), el('dd', c || 'Empty')); dl.append(d); };
+			var add = function (a, c) { var d = el('div'); if (!c) return; d.append(el('dt', a), el('dd', c)); dl.append(d); };
 			var quiz = $$('.q', s); if (quiz.length) add('English Questions', quiz.filter(function (q) { return $('input:checked', q); }).length + ' of ' + quiz.length + ' answered');
 			$$('.f', s).forEach(function (f) {
 				var t = f.dataset.t, l;
+				if (f.id === 'ready') return;
 				if (f.dataset.file) return add($('b', f).firstChild.textContent.trim(), of(f.dataset.file).map(function (x) { return x.name; }).join('\n'));
 				if (f.id === 'vid') return add('Video', of('video').length ? of('video')[0].name : $('#vlink').value.trim());
 				if (!t || t === 'quiz') return;
