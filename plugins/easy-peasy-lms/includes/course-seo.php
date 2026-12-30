@@ -37,7 +37,7 @@ function epe_google_tag_html() {
 }
 
 /** Course information for Google. Prices are left out on purpose. */
-function epe_course_schema( $name, $desc, $url, $pic, $ages = '' ) {
+function epe_course_schema( $name, $desc, $url, $pic, $ages = '', $is_course = true ) {
 	$home   = home_url( '/' );
 	$course = array(
 		'@type'             => 'Course',
@@ -51,6 +51,7 @@ function epe_course_schema( $name, $desc, $url, $pic, $ages = '' ) {
 		'hasCourseInstance' => array( '@type' => 'CourseInstance', 'courseMode' => 'Online' ),
 	);
 	if ( '' !== $ages ) $course['typicalAgeRange'] = $ages;
+	if ( ! $is_course ) $course = array( '@type' => 'WebPage', '@id' => $url, 'url' => $url, 'name' => $name, 'description' => $desc, 'inLanguage' => 'en', 'publisher' => array( '@type' => 'Organization', '@id' => $home . '#organization', 'name' => 'Easy Peasy English', 'url' => $home ) );
 	$crumbs = array();
 	foreach ( array( array( 'Home', $home ), array( 'Courses', home_url( '/courses/' ) ), array( $name, $url ) ) as $i => $c ) {
 		$crumbs[] = array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => $c[0], 'item' => $c[1] );

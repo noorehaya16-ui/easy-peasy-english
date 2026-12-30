@@ -1,5 +1,9 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.27.0
+- New page **Online English Classes In Karachi** (/online-english-classes-karachi/): made by itself after the upload, for people in Karachi who search on Google. It says clearly that all classes are online.
+- The old /student-portal/ address (still shown by Google) opens the LMS login.
+
 ## 1.26.0
 Joins two different versions that were both called 1.25.0 (Google, and Games Room with Ready Homework).
 - **Google, whole website** (`includes/site-seo.php`, text written in Yoast always wins): Urdu blogs say that they are in Urdu; pages without a sharing picture get the school's picture; the certificate pages, Take A Tour and the blog categories get a description; student certificate addresses are no longer listed in the sitemap (the links still work).

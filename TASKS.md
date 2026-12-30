@@ -40,7 +40,8 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 29 Dec, owner ki haan: 8 pages ke naye Google titles aur descriptions (Home, Courses, Spoken, Basic, Business, One-on-One, Games, WordPower) Yoast Bulk Editor route `yoast/v1/bulk_editor/update_search` se. Page content aur Elementor data waisa hi (check kiya). Purani copy: audits/backups/seo-meta-29dec-before.json
 - [x] 8 naye titles live check kiye: sab nazar aa rahe hain
 - [x] 31 Dec: Search Console ka data aa raha hai (Supermetrics, trial 12 Jan 2027 tak); pehli report docs/seo/SEARCH-CONSOLE-2026-12-31.md
-- [ ] SEO agla (owner ki haan chahiye): Karachi wala page; best-online-english-course-in-pakistan blog behtar karna; /student-portal/ (404) se /lms-login/ redirect; Google Ads ka login
+- [ ] LMS **1.27.0** (Karachi page + /student-portal/ redirect) branch par tayyar aur local WordPress par test ho gaya; preview docs/course-preview/karachi.html. Owner draft par haan kahe to zip bhejna (upload hote hi page khud publish hota hai)
+- [ ] SEO agla: best-online-english-course-in-pakistan blog ka naya text (pehle owner ko dikhana); Google Ads ka login
 - [ ] Google Ads (29 Dec): owner ne chuna Kids course, Rs 500 rozana, Pakistan, WhatsApp. Poora ad draft: docs/ads/KIDS-GOOGLE-AD.md. Baqi: owner ka account aur billing, ad text par haan
 - [x] 29 Dec: LMS v1.20.0 (ab 1.23.0 mein shamil): course pages par Site Kit ka Analytics code, WhatsApp aur Enroll ke taps ki ginti (`whatsapp_click`, `enroll_click`, poori public website par), schema, poora text HTML mein. Naya course page `epe_course_page_list()` mein dalne se ye sab khud lagta hai (includes/course-seo.php, content/course-page/prerender.js)
 - [x] 30 Dec: LMS **v1.23.0** (sirf ye upload karna hai): naya IELTS page /ielts-preparation-course/ (data/course/ielts.php, preview docs/course-preview/ielts.html). Upload hote hi page khud ban kar publish hota hai

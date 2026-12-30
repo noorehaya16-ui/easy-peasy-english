@@ -77,3 +77,14 @@ add_filter( 'wpseo_opengraph_title', 'epe_site_seo_title', 20 );
 add_filter( 'wpseo_sitemap_entry', function ( $url ) {
 	return is_array( $url ) && ! empty( $url['loc'] ) && false !== strpos( $url['loc'], '/accomplishments/verify/' ) ? false : $url;
 }, 20 );
+
+/** Google still shows the address of the old student portal, which is gone: send its visitors to the LMS login. */
+add_action( 'template_redirect', function () {
+	if ( ! is_404() ) return;
+	$path = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ); // phpcs:ignore -- only compared
+	if ( ! preg_match( '#/student-portal/?$#', $path ) ) return;
+	$login = (int) get_option( 'epe_page_login' );
+	$url   = $login ? get_permalink( $login ) : '';
+	wp_safe_redirect( $url ? $url : home_url( '/lms-login/' ), 301 );
+	exit;
+}, 1 );
