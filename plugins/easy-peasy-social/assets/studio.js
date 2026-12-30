@@ -58,13 +58,14 @@
 	function pill(s) { return h('span', { class: 'pill ' + s }, STATE[s]); }
 	function copy(text) { return navigator.clipboard.writeText(text).then(function () { note('Copied.', 'good'); }, function () { note('Copy did not work here. Select the text and copy it by hand.'); }); }
 
-	var X = window.EPSOMore({ h: h, btn: btn, field: field, api: api, note: note, busy: busy, ask: ask, when: when, copy: copy, alerts: alerts, draw: function () { draw(); }, refresh: function () { return refresh(); }, view: function () { return view; }, state: function () { return S; }, setState: function (s) { S = s; },
+	var U = { h: h, btn: btn, field: field, api: api, note: note, busy: busy, ask: ask, when: when, copy: copy, alerts: alerts, draw: function () { draw(); }, refresh: function () { return refresh(); }, view: function () { return view; }, state: function () { return S; }, setState: function (s) { S = s; },
 		canvas: function (card) { var c = h('canvas', { class: 'pic', width: 4, height: 5 }); EPSOCard.draw(c, card, B.site); return c; },
 		start: function (x) { E = Object.assign(blank(), JSON.parse(JSON.stringify(x))); cur = 0; go('create'); dirty = true; },
-		again: function (id, b) { var p = posts.find(function (x) { return x.id === id; }); if (p) duplicate(p, b, true); } });
+		again: function (id, b) { var p = posts.find(function (x) { return x.id === id; }); if (p) duplicate(p, b, true); } };
+	var X = window.EPSOMore(U), R = window.EPSOResearch(U);
 
 	/* ---- Frame ---- */
-	var TABS = { calendar: 'Calendar', plan: 'My Plan', approve: 'Approve', create: 'Create', posts: 'Posts', inbox: 'Inbox', results: 'Results', ideas: 'Ready Ideas', accounts: 'Accounts' };
+	var TABS = { calendar: 'Calendar', plan: 'My Plan', research: 'Research', approve: 'Approve', create: 'Create', posts: 'Posts', inbox: 'Inbox', results: 'Results', ideas: 'Ready Ideas', accounts: 'Accounts' };
 	function go(v) {
 		if (dirty && view === 'create' && v !== 'create') {
 			ask('Leave This Post?', 'Your last changes are not saved.', 'Leave Without Saving').then(function (y) { if (y) { dirty = false; E = null; go(v); } });
@@ -85,7 +86,7 @@
 				h('nav', { class: 'nav', 'aria-label': 'Studio' }, Object.keys(TABS).map(function (k) {
 					return h('button', { type: 'button', 'aria-current': k === view ? 'page' : null, onclick: function () { if (k === 'create') fresh(); else go(k); } }, TABS[k] + (k === 'approve' && waiting().length ? ' (' + waiting().length + ')' : k === 'inbox' && S.waiting ? ' (' + S.waiting + ')' : ''));
 				})))), main);
-		({ calendar: calendar, plan: plan, approve: approve, create: editor, posts: list, inbox: X.inbox, results: X.results, ideas: ideas, accounts: accounts })[view](main);
+		({ calendar: calendar, plan: plan, research: R, approve: approve, create: editor, posts: list, inbox: X.inbox, results: X.results, ideas: ideas, accounts: accounts })[view](main);
 	}
 	function alerts(main) {
 		if (S.reconnect) main.append(h('div', { class: 'note bad', style: 'margin-bottom:18px' }, 'Facebook has ended the connection. Open Accounts and connect again. '));

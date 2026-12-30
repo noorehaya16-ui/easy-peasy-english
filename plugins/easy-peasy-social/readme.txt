@@ -1,5 +1,5 @@
 === Easy Peasy Social ===
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -7,7 +7,7 @@ A social media studio for the school at /social-studio/ (admins only; also "Soci
 Makes pictures, carousels, reels and long videos with the school's design, and publishes to a Facebook Page, Instagram and
 YouTube now or at a set time. TikTok, WhatsApp and LinkedIn are shared by hand: copy the caption, save the picture or video.
 
-Pages of the studio: Calendar, My Plan, Approve, Create, Posts, Inbox, Results, Ready Ideas, Accounts. The one-time Facebook and
+Pages of the studio: Calendar, My Plan, Research, Approve, Create, Posts, Inbox, Results, Ready Ideas, Accounts. The one-time Facebook and
 YouTube setups are explained in Accounts. Public pages: /links/ (for the Instagram bio) and /go/... (counted links).
 
 Videos are made in the browser (Chrome is best) with the bundled Mediabunny library (MPL-2.0, assets/vendor). Nothing is sent
@@ -33,7 +33,15 @@ My Plan: GET /wp-json/epso/v1/plan gives the approved scripts and the draft of e
 A finished video: upload it (POST /wp-json/wp/v2/media), then POST /wp-json/epso/v1/posts/<post> with {"media":[<id>]}.
 A new script, only after the owner said yes: POST /wp-json/epso/v1/plan {"day","series","title","hook","say","caption"}.
 
+Research: once a day the studio reads the public YouTube feed of each watched channel, and Instagram's Business Discovery when
+Instagram is connected. It keeps titles, links and numbers only. GET /wp-json/epso/v1/research shows everything.
+The daily Claude task sends TikTok and Facebook findings and new original ideas: POST /wp-json/epso/v1/research
+{"found":[{place,who,title,url,n,what:"views|likes",why}],"ideas":[{title,why,kind:"carousel|reel",caption,slides:[{style,color,tag,headline,sub,say}],say}]}
+Only numbers that were really seen. Only the topic is taken from others, never their words.
+
 == Changelog ==
+= 0.5.0 =
+* Research: every day by itself. Topics that work now, posts that did much better than usual, posts growing fast, 10 of our own ready ideas, and a list of accounts to watch. Auto Pilot reads it too.
 = 0.4.0 =
 * My Plan: the 12 approved video scripts, each with its own day in the calendar and a place for its finished video. Auto Pilot fills the other days.
 = 0.3.0 =

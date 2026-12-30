@@ -32,6 +32,7 @@ function epso_tick() {
 	// Not urgent, and never in the way of publishing.
 	epso_talk_tick();
 	epso_stats_tick();
+	epso_research_tick();
 }
 
 /** What stops this post from going out? Returns a list of sentences, empty when it is ready. */

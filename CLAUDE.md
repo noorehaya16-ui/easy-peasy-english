@@ -41,4 +41,5 @@ When a plugin changes: raise its version number, build a zip named `<plugin>-v<v
 - Daily storytelling blog draft (09:47 PKT, saved as draft only).
 - Easy Peasy Games: 10 new games daily with photos (12:47 PKT).
 - WordPower: 3 new word batches daily (14:13 PKT).
+- Social Research: TikTok and Facebook findings and 2 new original ideas for the Social Studio's Research page (10:34 PKT).
 - LMS lessons: batches of lessons with quizzes and games, with a day summary (19:23 PKT).
