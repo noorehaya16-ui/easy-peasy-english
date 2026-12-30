@@ -6,11 +6,55 @@
 	}
 	function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 	function btn(txt, cls) { var b = el('button', 'epe-btn epe-btn-small ' + (cls || ''), txt); b.type = 'button'; return b; }
-	function say(text, rate) {
-		try {
-			speechSynthesis.cancel();
-			var u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = rate; speechSynthesis.speak(u);
-		} catch (e) {}
+	/* ----- Listening: a recording when there is one, else the best voice of this browser, line by line. ----- */
+	var ACC = 'uk', RUN = 0, AUDIO = null, OFF = null;
+	try { ACC = localStorage.getItem('epeAccent') === 'us' ? 'us' : 'uk'; } catch (e) {}
+	function stop() {
+		RUN++;
+		if (AUDIO) { AUDIO.pause(); AUDIO = null; }
+		try { speechSynthesis.cancel(); } catch (e) {}
+		if (OFF) { OFF(); OFF = null; }
+	}
+	var WOMEN = /female|aria|jenny|ava|emma|michelle|ana\b|zira|samantha|sonia|libby|maisie|hazel|susan|kate|serena|martha|google us english/i;
+	var MEN = /\bmale|guy|davis|andrew|brian|christopher|eric|roger|steffan|david|mark\b|alex|ryan|thomas|george|daniel|arthur|oliver/i;
+	function voiceFor(slot) {
+		var vs = []; try { vs = speechSynthesis.getVoices() || []; } catch (e) {}
+		var re = ACC === 'us' ? /^en[-_]US/i : /^en[-_]GB/i;
+		var own = vs.filter(function (v) { return re.test(v.lang); });
+		var good = own.filter(function (v) { return /natural|online|premium|enhanced|google/i.test(v.name); });
+		var want = slot.charAt(0) === 'f' ? WOMEN : MEN;
+		var fit = function (l) { return l.filter(function (v) { return want.test(v.name) && !(want === MEN && /female/i.test(v.name)); }); };
+		var list = fit(good); if (!list.length) list = fit(own); if (!list.length) list = good.length ? good : own;
+		return { v: list[(parseInt(slot.charAt(1), 10) - 1) % (list.length || 1)] || null, sure: fit(own).length > 0 };
+	}
+	function speakLines(lines, slow, done) {
+		var me = RUN, i = 0;
+		(function next() {
+			if (me !== RUN) return;
+			if (i >= lines.length) { done(); return; }
+			var x = lines[i++], p = voiceFor(x[0]), u = new SpeechSynthesisUtterance(x[1]);
+			if (p.v) u.voice = p.v;
+			u.lang = p.v ? p.v.lang : (ACC === 'us' ? 'en-US' : 'en-GB');
+			u.rate = slow ? 0.7 : 0.95;
+			if (!p.sure) u.pitch = x[0].charAt(0) === 'f' ? 1.15 : 0.8;
+			u.onend = function () { setTimeout(next, 300); };
+			u.onerror = function () { if (me === RUN) done(); };
+			speechSynthesis.speak(u);
+		})();
+	}
+	function play(data, slow, done) {
+		stop(); OFF = done;
+		var fin = function () { if (OFF === done) OFF = null; done(); };
+		var synth = function () { if ('speechSynthesis' in window) speakLines(data.lines, slow, fin); else fin(); };
+		var url = data.files && data.files[ACC];
+		if (!url) { synth(); return; }
+		var me = RUN, a = AUDIO = new Audio(url), fell = false;
+		var fall = function () { if (fell || me !== RUN) return; fell = true; AUDIO = null; synth(); };
+		a.preservesPitch = a.webkitPreservesPitch = true;
+		a.defaultPlaybackRate = a.playbackRate = slow ? 0.75 : 1;
+		a.onended = function () { if (me === RUN) { AUDIO = null; fin(); } };
+		a.onerror = fall;
+		var p = a.play(); if (p && p.catch) p.catch(fall);
 	}
 
 	function setupItem(q) {
@@ -124,17 +168,31 @@
 	}
 
 	function addListen(sec) {
-		var body = sec.querySelector('.epe-sec-body');
-		if (!body || !('speechSynthesis' in window)) return;
-		var text = body.textContent.replace(/\s+/g, ' ').trim();
-		if (!text) return;
+		var body = sec.querySelector('.epe-sec-body'), data;
+		try { data = JSON.parse(sec.getAttribute('data-listen')); } catch (e) { return; }
+		if (!body || !data || !data.lines || !data.lines.length) return;
+		if (!('speechSynthesis' in window) && !(data.files && (data.files.us || data.files.uk))) return;
 		var row = el('div', 'epe-pq-listen');
 		var a = btn('Listen', 'epe-btn-light'), b = btn('Listen Slowly', 'epe-btn-light'), s = btn('Stop', 'epe-btn-light');
-		a.addEventListener('click', function () { say(text, 0.95); });
-		b.addEventListener('click', function () { say(text, 0.7); });
-		s.addEventListener('click', function () { try { speechSynthesis.cancel(); } catch (e) {} });
-		row.appendChild(a); row.appendChild(b); row.appendChild(s);
+		var start = function (x, slow) { play(data, slow, function () { x.classList.remove('is-playing'); }); x.classList.add('is-playing'); };
+		a.addEventListener('click', function () { start(a, false); });
+		b.addEventListener('click', function () { start(b, true); });
+		s.addEventListener('click', stop);
+		var acc = el('div', 'epe-accent'); acc.setAttribute('role', 'group'); acc.setAttribute('aria-label', 'Accent');
+		acc.appendChild(el('span', '', 'Accent'));
+		[['us', 'American'], ['uk', 'British']].forEach(function (x) {
+			var c = btn(x[1], 'epe-btn-light epe-accent-btn'); c.setAttribute('data-acc', x[0]);
+			c.addEventListener('click', function () {
+				stop(); ACC = x[0]; try { localStorage.setItem('epeAccent', ACC); } catch (e) {}
+				markAccent();
+			});
+			acc.appendChild(c);
+		});
+		row.appendChild(a); row.appendChild(b); row.appendChild(s); row.appendChild(acc);
 		body.insertBefore(row, body.firstChild);
+	}
+	function markAccent() {
+		document.querySelectorAll('.epe-accent-btn').forEach(function (c) { var on = c.getAttribute('data-acc') === ACC; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
 	}
 
 	function setupLesson(root) {
@@ -164,10 +222,13 @@
 			}
 		};
 		secs.forEach(function (s) { setupSection(s, lesson); });
-		root.querySelectorAll('.epe-sec-dialogue, .epe-sec-listen').forEach(addListen);
+		root.querySelectorAll('[data-listen]').forEach(addListen);
+		markAccent();
 		lesson.update();
 	}
 
 	function init() { document.querySelectorAll('.epe-practice-lesson').forEach(setupLesson); }
+	window.addEventListener('pagehide', stop);
+	try { speechSynthesis.getVoices(); } catch (e) {} // some browsers load the voices late
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

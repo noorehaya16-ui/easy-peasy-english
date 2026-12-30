@@ -1501,3 +1501,10 @@ body .epe-app .epe-dmy select { font-weight: 400; padding-left: 10px !important;
 body .epe-app .epe-dmy select:nth-child(3) { flex-grow: 1.25; }
 .epe-app .epe-inline-form span.epe-dmy, .epe-app .epe-release-bar span.epe-dmy { display: inline-flex !important; width: auto; }
 @media (max-width: 700px) { .epe-app .epe-table td .epe-inline-form, .epe-app .epe-table td .epe-inline-form select { display: block; width: 100%; min-width: 0; margin-bottom: 6px; } .epe-app .epe-table td { min-width: 0; } }
+
+/* 1.21.0: accent switch and playing state in Listening */
+.epe-pq-listen { align-items: center; }
+.epe-pq-listen .is-playing { border-color: var(--epe-purple, #4b2e83); box-shadow: 0 0 0 2px var(--epe-purple, #4b2e83); }
+.epe-accent { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
+body .epe-app button.epe-btn.epe-btn-light.epe-accent-btn.is-on, body button.epe-btn.epe-btn-light.epe-accent-btn.is-on { background: #4b2e83 !important; color: #fff !important; }
+.epe-accent-btn:focus-visible { outline: 3px solid #f59ab8; outline-offset: 2px; }

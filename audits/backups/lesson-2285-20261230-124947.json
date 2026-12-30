@@ -1,0 +1,19 @@
+{
+ "id": 2285,
+ "level": "b1",
+ "topic": "Conversation",
+ "title": "Conversation: Checking In And Asking For Help At An Airport – Role-Play",
+ "kind": "game",
+ "ext_id": "auto-upg652-0",
+ "description": "",
+ "content": "",
+ "activity": "type: roleplay\n\nThe staff member asks for your passport.\n* Here you are. = The phrase when you give something.\n- Take. = Not polite.\n- Here are you. = The order is wrong.\n\nYou want to sit at the window.\n* Could I have a window seat, please, if possible? = A polite wish.\n- I must sit at the window. = Too strong.\n- Give me window. = An order, and \"a\" is missing.\n\nYour bag is too heavy.\n* Can I move some things to my hand bag? = A quick solution.\n- Your scale is wrong. = Not a good start.\n- It's only books. = Books are heavy, too!\n\nYou didn't understand the announcement.\n* Excuse me, could you tell me what they said? = You ask at once.\n- (You wait and hope.) = The plane doesn't wait.\n- Speak better! = Rude.",
+ "image": "",
+ "image_credit": "",
+ "sort_order": 85,
+ "pattern": "",
+ "words": null,
+ "games": null,
+ "plan": null,
+ "created_at": "2026-12-26 00:14:58"
+}
