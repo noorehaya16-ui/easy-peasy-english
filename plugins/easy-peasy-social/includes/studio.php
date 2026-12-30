@@ -11,8 +11,14 @@ function epso_open() {
 	if ( 'epso-open' === ( $_GET['page'] ?? '' ) && epso_can() ) { wp_safe_redirect( epso_studio_url() ); exit; }
 }
 
-/** A button in the black bar on top of the website, for the admin and the team only. */
-add_action( 'admin_bar_menu', 'epso_bar', 90 );
+/** A button in the black bar on top of the website, for the admin and the team only. It comes right after the name of the website: a full bar hides what is last. */
+add_action( 'admin_bar_menu', 'epso_bar', 32 );
+add_action( 'wp_head', 'epso_bar_css' );
+add_action( 'admin_head', 'epso_bar_css' );
+/** WordPress hides added buttons on phones; this one stays. */
+function epso_bar_css() {
+	if ( is_admin_bar_showing() && epso_can() ) echo '<style>#wpadminbar #wp-admin-bar-epso>.ab-item{background:#bc3265;color:#fff;font-weight:600}@media(max-width:782px){#wpadminbar li#wp-admin-bar-epso{display:block}#wpadminbar #wp-admin-bar-epso>.ab-item{padding:0 10px}}</style>';
+}
 function epso_bar( $bar ) {
 	if ( ! epso_can() ) return;
 	$n = epso_can_manage() ? epso_waiting() : 0;

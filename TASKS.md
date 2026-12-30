@@ -156,6 +156,7 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 22 Dec owner: student side recheck + highlight. Live theme CSS ke saath sab student pages (phone + laptop), hover/tap/check answers, har game khel kar check. Theek: Hello naam, table headings, Lessons done tile, Log out, active tab hover, phone par page chaurai, Lessons done sirf asal lessons gine. Eman ka 0/1: us ko 'My Body: Phonics And Song' release hua hai.
 
 ## Social Media (Instagram, TikTok, Facebook)
+- **31 Dec: Social Studio 0.6.2** (zaroori nahi, sirf behtari): button patti ke shuru mein gulabi rang ka, phone par bhi. Owner ko 0.6.1 mein button mil gaya. Agla: manager add karna, phir Facebook aur Instagram connect karna.
 - **31 Dec: Social Studio 0.6.1** (aasan rasta) LIVE: admin bar mein button, chhota address `/studio/`, phone aur laptop ke liye app icon.
 - **31 Dec: Social Studio 0.6.0 LIVE** aur check ho gaya: Research ne 10 YouTube channels parh liye, timer chal raha hai, Team khali hai. Baqi (owner): Facebook/Instagram aur YouTube connect karna, manager add karna. My Plan calendar mein abhi nahi dala.
 - **31 Dec: 3 carousels tayyar** (`tools/carousels/` 01, 02, 03), owner ne "yes" kaha (style aur scripts samjha gaya); publish nahi hue. Agla: scripts 1, 2, 3 ki 3D videos, awaz 11 January ke baad. Live check: Social Studio abhi upload nahi hua.
