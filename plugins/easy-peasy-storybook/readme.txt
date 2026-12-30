@@ -3,7 +3,7 @@ Contributors: easypeasyenglish
 Requires at least: 6.2
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 0.6.0
 License: GPLv2 or later
 
 Writers make their own illustrated story book or e-book, page by page, in their own words. It opens like an app and can be installed on a phone or computer.
@@ -24,6 +24,12 @@ Writers make their own illustrated story book or e-book, page by page, in their 
 * Fonts: Baloo 2, Nunito, Lora, Patrick Hand, Atkinson Hyperlegible, Noto Nastaliq Urdu: SIL Open Font License.
 
 == Changelog ==
+= 0.6.0 =
+* Easier for every writer: Urdu under the buttons and mistakes (switch on or off), the writing box is on the first screen of a phone, and the Next button stays in view.
+* The Back button of the phone closes the open window first. A deleted page can be brought back with Undo.
+* Finish My Book shows what is still missing, with a button that goes there.
+* Bigger Letters when reading on a small phone.
+
 = 0.5.0 =
 * For authors: copyright page with edition and ISBN, novel size 6 x 9 inch, printed novel letters and paragraphs, curly quotes and real dashes.
 * Bring My Own Text: opens a Word or text file, or a pasted text, and makes chapters and pages.
