@@ -36,7 +36,7 @@ S=LOGIN+[
  'Lessons tarteeb se parhein. Pehle Lesson 1, phir Lesson 2.'),
 ('Lesson Parhna','Har lesson ke do hissay hain: Lesson aur Games.','s-lesson',[
  '<b>Lesson</b> tab mein parhai hai, <b>Games</b> tab mein us lesson ki games.','Pehle <b>Goal</b> parhein: aaj kya seekhna hai.','Neeche aate jayein aur har hissa tarteeb se karein.','<b>Practice</b> ki line batati hai ke kitne hissay check ho chukay hain.'],
- 'Jahan <b>Listen</b> ka button ho, usay dabayein, sunein aur zor se dohrayein.'),
+ 'Jahan <b>Listen</b> ka button ho, usay dabayein, sunein aur zor se dohrayein. Sath hi <b>American</b> ya <b>British</b> accent chunein.'),
 ('Practice Aur Check Answers','Jawab dein aur foran dekhein ke sahi hai ya nahi.','s-practice',[
  'Sahi lafz par <b>tap</b> karein, ya khali jagah mein lafz likhein.','Sab jawab de kar <b>Check Answers</b> dabayein.','<b>Hara rang</b>: jawab sahi hai.','<b>Laal rang</b>: jawab ghalat hai. Dobara koshish karein.'],
  'Ghalti se na darein. Ghalti karna seekhnay ka hissa hai.'),

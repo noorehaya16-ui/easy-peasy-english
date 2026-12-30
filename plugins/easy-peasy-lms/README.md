@@ -1,5 +1,11 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.21.0
+- **Listening in lessons:** the voice no longer reads the speakers' names, the instructions or the questions. Every speaker has an own voice (woman or man).
+- **Accent:** American and British next to Listen. The choice is remembered.
+- Recordings (mp3) are played when a lesson has them, from uploads/epe-audio. Without a recording the best voice of the browser is used.
+- "Check Your Understanding" plays the conversation again.
+
 ## 1.20.0
 - **Registration form:** the family chooses the level and the class time of every child, and the child goes into that class straight away. "Not sure" and "Another time" are possible. A group can be hidden from the form (Edit group).
 - **New registrations card:** level and class of each child separately, already filled in.

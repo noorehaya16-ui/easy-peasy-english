@@ -239,6 +239,7 @@ function epe_format_lesson_html( $html ) {
 	$intro = '';
 	$i     = 0;
 	$cnt   = count( $parts );
+	$last  = array(); // the last conversation, for the listening questions after it
 	while ( $i < $cnt ) {
 		$part = $parts[ $i ];
 		if ( ! preg_match( '#^<h[234][^>]*>(.*?)</h[234]>$#is', $part, $hm ) ) { $intro .= $part; $i++; continue; }
@@ -246,6 +247,7 @@ function epe_format_lesson_html( $html ) {
 		$body  = ( $i + 1 < $cnt && ! preg_match( '#^<h[234]#i', $parts[ $i + 1 ] ) ) ? $parts[ $i + 1 ] : '';
 		$i    += $body ? 2 : 1;
 		$kind  = epe_section_kind( $title );
+		$listen = $practice ? epe_listen_attr( $title, $kind, $body, $last ) : '';
 		$body  = preg_replace( '#<table#i', '<div class="epe-table-wrap"><table', $body );
 		$body  = preg_replace( '#</table>#i', '</table></div>', $body );
 		if ( 'dialogue' === $kind || 'listen' === $kind ) {
@@ -259,13 +261,13 @@ function epe_format_lesson_html( $html ) {
 			continue;
 		}
 		if ( $practice && epe_has_practice( $body ) ) {
-			$out .= '<section class="epe-sec epe-sec-' . esc_attr( $kind ) . ' epe-has-practice"><div class="epe-sec-head">' . $head . '</div><div class="epe-sec-body">' . epe_practice_fields( $body ) . '</div></section>';
+			$out .= '<section class="epe-sec epe-sec-' . esc_attr( $kind ) . ' epe-has-practice"' . $listen . '><div class="epe-sec-head">' . $head . '</div><div class="epe-sec-body">' . epe_practice_fields( $body ) . '</div></section>';
 			continue;
 		}
 		if ( 'answers' === $kind ) {
 			$out .= '<details class="epe-sec epe-sec-answers"><summary class="epe-sec-head">' . $head . '<span class="epe-sec-more">Show</span></summary><div class="epe-sec-body">' . $body . '</div></details>';
 		} else {
-			$out .= '<section class="epe-sec epe-sec-' . esc_attr( $kind ) . '"><div class="epe-sec-head">' . $head . '</div><div class="epe-sec-body">' . $body . '</div></section>';
+			$out .= '<section class="epe-sec epe-sec-' . esc_attr( $kind ) . '"' . $listen . '><div class="epe-sec-head">' . $head . '</div><div class="epe-sec-body">' . $body . '</div></section>';
 		}
 	}
 	if ( trim( wp_strip_all_tags( $intro ) ) ) {
