@@ -242,7 +242,7 @@ function epe_lesson_pack_view( $l, $save = false, $part = 'all' ) {
 		$h .= epe_card( 'phonics' === $l->level ? '📚 Words with this sound' : '📚 Words of this unit', $b );
 	}
 	if ( $games ) {
-		$cfg = array( 'lesson' => (int) $l->id, 'save' => (bool) $save, 'ajax' => admin_url( 'admin-ajax.php' ), 'nonce' => $save ? wp_create_nonce( 'epe_game_' . $l->id ) : '' );
+		$cfg = array( 'lesson' => (int) $l->id, 'save' => (bool) $save, 'ajax' => admin_url( 'admin-ajax.php' ), 'nonce' => $save ? wp_create_nonce( 'epe_game_' . $l->id ) : '', 'pics' => array_map( function ( $g ) { return epe_game_pic( isset( $g['game_type'] ) ? $g['game_type'] : '' ); }, array_values( (array) $games ) ) );
 		if ( 'phonics' === $l->level ) { $cfg['sounds'] = epe_phonics_sound_urls(); $cfg['phon'] = epe_phonics_sound_info(); }
 		$h  .= '<div class="epe-games" data-games="' . esc_attr( wp_json_encode( $games ) ) . '" data-cfg="' . esc_attr( wp_json_encode( $cfg ) ) . '"></div>';
 		$h  .= '<noscript><p>Please turn on JavaScript to play the games.</p></noscript>';
@@ -286,6 +286,7 @@ add_action( 'wp_ajax_epe_game_score', function () {
 	if ( ! $total ) wp_send_json_error( 'This game has no score.', 400 );
 	$score = max( 0, min( $total, isset( $_POST['score'] ) ? (int) $_POST['score'] : 0 ) );
 	$wpdb->insert( epe_table( 'attempts' ), array( 'lesson_id' => $l->id, 'student_id' => $sid, 'score' => $score, 'total' => $total, 'answers' => 'game:' . $gi . ':' . $g['game_type'], 'created_at' => epe_now() ) );
+	do_action( 'epe_attempt_saved', $sid );
 	wp_send_json_success( array( 'score' => $score, 'total' => $total ) );
 } );
 

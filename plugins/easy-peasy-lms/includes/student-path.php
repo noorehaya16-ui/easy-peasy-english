@@ -33,7 +33,7 @@ function epe_student_serials( $sid ) {
 			$p  = ! empty( $it['x']['parent'] ) && isset( $out[ $it['x']['parent'] ] ) ? $out[ $it['x']['parent'] ]['n'] : ( isset( $last[ $uk ] ) ? $last[ $uk ] : 0 );
 			$ln = $p;
 		}
-		$out[ (int) $l->id ] = array( 'unit' => $units[ $uk ], 'unit_name' => $it['x']['unit_name'], 'n' => $ln, 'kind' => $kind, 'level' => $l->level, 'lesson' => $l );
+		$out[ (int) $l->id ] = array( 'unit' => $units[ $uk ], 'unit_name' => $it['x']['unit_name'], 'n' => $ln, 'kind' => $kind, 'level' => $l->level, 'lesson' => $l, 'parent' => (int) $it['x']['parent'] );
 	}
 	return $cache[ $sid ] = $out;
 }
@@ -60,6 +60,32 @@ function epe_student_game_best( $sid ) {
 	return $out;
 }
 
+/** 1.25.0: a 3D picture for every kind of game. */
+function epe_game_pic( $type ) {
+	$p = array(
+		'flashcards' => '1f4da', 'memory_match' => '1f914', 'listen_and_tap' => '1f442', 'sentence_builder' => '1f9f1', 'story_order' => '1f4d6', 'reading_quiz' => '1f440',
+		'trace' => '1f58d', 'speak_and_record' => '1f3a4', 'first_sound_match' => '1f941', 'sound_pick' => '1f442', 'picture_sound' => '1f3a8', 'sound_show' => '1f941', 'blend_it' => '1f9e9',
+		'roleplay' => '1f3ad', 'order' => '1f4cb', 'mistake' => '1f914', 'race' => '1f3c1', 'sort' => '1f4e6', 'gaps' => '1f58a', 'match' => '1f3af', 'quiz' => '1f3c6', 'listening' => '1f442',
+	);
+	return EPE_URL . 'assets/pics/' . ( isset( $p[ $type ] ) ? $p[ $type ] : '1f3ae' ) . '.webp';
+}
+function epe_game_pic_html( $type ) {
+	return '<span class="epe-gc-pic epe-gp-' . ( abs( crc32( (string) $type ) ) % 3 ) . '"><img src="' . esc_url( epe_game_pic( $type ) ) . '" alt="" width="84" height="84" loading="lazy"></span>';
+}
+/** Picture type of a quiz, listening or game item. */
+function epe_activity_pic_type( $l ) {
+	if ( 'game' !== $l->kind ) return 'listening' === $l->kind ? 'listening' : 'quiz';
+	$t = epe_game_type( $l->activity );
+	return $t && 'unknown' !== $t ? $t : 'match';
+}
+/** "Greetings And Small Talk – Word Race" is just "Word Race" under its lesson. */
+function epe_activity_short_name( $l ) {
+	$n = epe_lesson_numbers( $l->level );
+	$p = ! empty( $n[ (int) $l->id ]['parent'] ) ? epe_get_lesson( $n[ (int) $l->id ]['parent'] ) : null;
+	$t = $p ? trim( preg_replace( '/^\s*[–:\-]\s*/u', '', mb_substr( $l->title, mb_strlen( $p->title ) ) ) ) : '';
+	return '' !== $t ? $t : epe_lesson_short_title( $l );
+}
+
 /** Every game a student can play, grouped by their unit serial. */
 function epe_student_games( $sid ) {
 	$best  = epe_student_game_best( $sid );
@@ -70,24 +96,28 @@ function epe_student_games( $sid ) {
 		$locked = $l->available_from && $l->available_from > $today;
 		if ( epe_is_activity( $l ) ) {
 			$type = 'listening' === $l->kind ? 'listening' : ( 'game' === $l->kind ? 'match' : 'quiz' );
-			$out[ $x['unit'] ][] = array( 'lid' => $lid, 'idx' => -1, 'title' => epe_lesson_short_title( $l ), 'skill' => epe_game_skill( $type, $l ), 'n' => $x['n'], 'best' => isset( $best[ $lid . ':q' ] ) ? $best[ $lid . ':q' ] : null, 'locked' => $locked, 'kind' => $l->kind );
+			$out[ $x['unit'] ][] = array( 'lid' => $lid, 'idx' => -1, 'title' => epe_activity_short_name( $l ), 'type' => epe_activity_pic_type( $l ), 'par' => (int) $x['parent'], 'skill' => epe_game_skill( $type, $l ), 'n' => $x['n'], 'best' => isset( $best[ $lid . ':q' ] ) ? $best[ $lid . ':q' ] : null, 'locked' => $locked, 'kind' => $l->kind );
 			continue;
 		}
 		foreach ( (array) json_decode( (string) $l->games, true ) as $i => $g ) {
 			if ( empty( $g['game_type'] ) ) continue;
-			$out[ $x['unit'] ][] = array( 'lid' => $lid, 'idx' => $i, 'title' => ! empty( $g['title'] ) ? $g['title'] : ucwords( str_replace( '_', ' ', $g['game_type'] ) ), 'skill' => epe_game_skill( $g['game_type'], $l ), 'n' => $x['n'], 'best' => isset( $best[ $lid . ':' . $i ] ) ? $best[ $lid . ':' . $i ] : null, 'locked' => $locked, 'kind' => 'game' );
+			$out[ $x['unit'] ][] = array( 'lid' => $lid, 'idx' => $i, 'title' => ! empty( $g['title'] ) ? $g['title'] : ucwords( str_replace( '_', ' ', $g['game_type'] ) ), 'type' => $g['game_type'], 'par' => $lid, 'skill' => epe_game_skill( $g['game_type'], $l ), 'n' => $x['n'], 'best' => isset( $best[ $lid . ':' . $i ] ) ? $best[ $lid . ':' . $i ] : null, 'locked' => $locked, 'kind' => 'game' );
 		}
 	}
 	return $out;
+}
+
+function epe_game_url( $g ) {
+	return $g['idx'] >= 0 ? epe_tab_url( 'lessons', array( 'lesson' => $g['lid'], 'view' => 'games' ) ) . '#game-' . ( $g['idx'] + 1 ) : epe_tab_url( 'lessons', array( 'lesson' => $g['lid'] ) );
 }
 
 /** One game card. */
 function epe_game_card_html( $g ) {
 	$names = epe_skill_names();
 	$sk    = isset( $names[ $g['skill'] ] ) ? $names[ $g['skill'] ] : array( ucfirst( $g['skill'] ), 'game' );
-	$url   = $g['idx'] >= 0 ? epe_tab_url( 'lessons', array( 'lesson' => $g['lid'], 'view' => 'games' ) ) . '#game-' . ( $g['idx'] + 1 ) : epe_tab_url( 'lessons', array( 'lesson' => $g['lid'] ) );
+	$url   = epe_game_url( $g );
 	$state = null === $g['best'] ? '<span class="epe-gc-play">' . epe_icon( 'play', 14 ) . ' Play</span>' : epe_stars_html( epe_stars_n( $g['best'] ), 14 ) . '<span class="epe-gc-pct">' . (int) round( 100 * $g['best'] ) . '%</span>';
-	$inner = '<span class="epe-gc-skill epe-sk-' . esc_attr( $g['skill'] ) . '">' . epe_icon( $sk[1], 15 ) . esc_html( $sk[0] ) . '</span>'
+	$inner = epe_game_pic_html( $g['type'] ) . '<span class="epe-gc-skill epe-sk-' . esc_attr( $g['skill'] ) . '">' . epe_icon( $sk[1], 15 ) . esc_html( $sk[0] ) . '</span>'
 		. '<strong>' . esc_html( epe_strip_emoji( $g['title'] ) ) . '</strong>'
 		. '<span class="epe-gc-foot"><span class="epe-gc-lesson">' . ( $g['n'] ? 'Lesson ' . (int) $g['n'] : ( 'quiz' === $g['kind'] ? 'Quiz' : 'Game' ) ) . '</span><span class="epe-gc-state">' . ( $g['locked'] ? epe_icon( 'lock', 14 ) . ' Locked' : $state ) . '</span></span>';
 	$cls = 'epe-gcard' . ( null !== $g['best'] ? ' is-played' : '' ) . ( $g['locked'] ? ' is-locked' : '' );
@@ -102,5 +132,5 @@ function epe_skill_filter_html( $games_flat ) {
 	if ( count( $have ) < 2 ) return '';
 	$h = '<div class="epe-skill-filter" role="group" aria-label="Show games for"><button type="button" class="is-on" data-sk="">All skills</button>';
 	foreach ( epe_skill_names() as $k => $n ) if ( isset( $have[ $k ] ) ) $h .= '<button type="button" data-sk="' . esc_attr( $k ) . '">' . epe_icon( $n[1], 14 ) . esc_html( $n[0] ) . '</button>';
-	return $h . '</div><script>(function(s){var w=s.parentNode;w.addEventListener("click",function(e){var b=e.target.closest(".epe-skill-filter button");if(!b)return;var k=b.getAttribute("data-sk");w.querySelectorAll(".epe-skill-filter button").forEach(function(x){x.classList.toggle("is-on",x===b);});w.querySelectorAll(".epe-gcard").forEach(function(c){c.hidden=!!k&&c.getAttribute("data-skill")!==k;});w.querySelectorAll(".epe-unit-games").forEach(function(u){u.hidden=!u.querySelector(".epe-gcard:not([hidden])");});});})(document.currentScript);</script>';
+	return $h . '</div><script>(function(s){var w=s.parentNode;w.addEventListener("click",function(e){var b=e.target.closest(".epe-skill-filter button");if(!b)return;var k=b.getAttribute("data-sk");w.querySelectorAll(".epe-skill-filter button").forEach(function(x){x.classList.toggle("is-on",x===b);});w.querySelectorAll(".epe-gcard").forEach(function(c){c.hidden=!!k&&c.getAttribute("data-skill")!==k;});w.querySelectorAll(".epe-game-set,.epe-unit-games").forEach(function(u){u.hidden=!u.querySelector(".epe-gcard:not([hidden])");});});})(document.currentScript);</script>';
 }

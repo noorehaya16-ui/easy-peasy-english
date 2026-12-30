@@ -601,10 +601,11 @@ epe_handler( 'epe_submit_homework', 'student', function () {
 	if ( ! $hw || ! in_array( $sid, epe_homework_student_ids( $hw ), true ) ) epe_fail( 'Homework not found.' );
 	$old = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . epe_table( 'submissions' ) . ' WHERE homework_id = %d AND student_id = %d', $hw->id, $sid ) );
 	if ( $old && 'reviewed' === $old->status ) epe_fail( 'Your teacher has already reviewed this homework.' );
+	if ( 'games' === $hw->hw_type ) epe_fail( 'Play the games. This homework is finished by itself.' );
 	$text = epe_post_textarea( 'answer_text' );
 	$file = epe_save_upload( 'answer_file', 'submission' );
 	if ( is_wp_error( $file ) ) epe_fail( $file->get_error_message() );
-	if ( ! $text && ! $file ) epe_fail( 'video' === $hw->hw_type ? 'Please record or choose your video.' : 'Please write your answer or attach a file.' );
+	if ( ! $text && ! $file ) epe_fail( 'video' === $hw->hw_type ? 'Please record or choose your video.' : ( 'audio' === $hw->hw_type ? 'Please record your voice or choose a sound file.' : 'Please write your answer or attach a file.' ) );
 	$data = array( 'answer_text' => $text, 'submitted_at' => epe_now(), 'status' => 'submitted' );
 	if ( $file ) {
 		if ( $old ) epe_delete_private_file( $old->file_path );

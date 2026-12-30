@@ -252,7 +252,8 @@ Player.prototype.render = function () {
       i > 0 ? el('button', { type: 'button', className: 'epg-btn', textContent: 'Back', onclick: function () { show(i - 1, true); } }) : el('span'),
       last ? el('p', { className: 'epg-alldone', textContent: '🎉 Last game! When you finish, tap “I finished this lesson”.' })
            : el('button', { type: 'button', className: 'epg-btn epg-next', textContent: 'Next game ▶', onclick: function () { self.markDone(i); show(i + 1, true); } })));
-    var chip = el('button', { type: 'button', className: 'epg-chip', textContent: String(i + 1), title: g.title || '', onclick: function () { show(i, true); } });
+    var chip = el('button', { type: 'button', className: 'epg-chip' + (self.cfg.pics ? ' epg-chip-pic' : ''), title: g.title || '', onclick: function () { show(i, true); } });
+    if (self.cfg.pics) chip.append(el('img', { src: self.cfg.pics[i], alt: '', width: 56, height: 56 }), el('span', { textContent: (i + 1) + '. ' + (g.title || '').replace(/:.*/, '') })); else chip.textContent = String(i + 1);
     chips.push(chip); steps.append(chip); cards.push(card); self.root.append(card);
   });
   this.summary = el('section', { className: 'epg-card epg-summary', hidden: true }); this.root.append(this.summary);

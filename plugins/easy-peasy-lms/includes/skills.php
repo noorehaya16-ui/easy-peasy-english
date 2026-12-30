@@ -142,9 +142,10 @@ function epe_skill_evidence( $sid, $from = '', $to = '' ) {
 	// 3. Homework grades.
 	foreach ( epe_student_homework( $sid ) as $hw ) {
 		if ( ! $hw->sub_id || 'reviewed' !== $hw->sub_status || ! $in( $hw->reviewed_at ) ) continue;
+		if ( 'games' === $hw->hw_type ) continue; // the games themselves are counted already
 		$p = epe_grade_to_pct( $hw->grade );
 		if ( null === $p ) continue;
-		$add( 'video' === $hw->hw_type ? 'speaking' : 'writing', $p, 'homework', $hw->title, $hw->reviewed_at );
+		$add( in_array( $hw->hw_type, array( 'video', 'audio' ), true ) ? 'speaking' : 'writing', $p, 'homework', $hw->title, $hw->reviewed_at );
 	}
 	return $ev;
 }
