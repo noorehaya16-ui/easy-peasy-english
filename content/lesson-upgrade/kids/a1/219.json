@@ -103,7 +103,7 @@
    "title": "Say It",
    "instructions": "Tap the microphone and speak. Your teacher will listen.",
    "prompts": [
-    "Read your own sentences: I should ___. You should shouldn't ___."
+    "Read your own sentences: I should ___. You should ___. You shouldn't ___."
    ]
   }
  ]

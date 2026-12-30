@@ -320,12 +320,14 @@ epe_handler( 'epe_save_group', 'staff', function () {
 	if ( ! $data['name'] || ! $data['level'] ) epe_fail( 'A group needs a name and a level.' );
 	if ( $id ) {
 		$wpdb->update( epe_table( 'groups' ), $data, array( 'id' => $id ) );
+		if ( epe_post_text( 'on_form' ) ) epe_group_set_hidden( $id, 'hide' === epe_post_text( 'on_form' ) );
 	} else {
 		// Double tap on "Save" must not make the same group twice.
 		$same = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'groups' ) . ' WHERE name = %s AND level = %s AND class_time = %s AND created_at >= %s LIMIT 1', $data['name'], $data['level'], $data['class_time'], gmdate( 'Y-m-d H:i:s', strtotime( epe_now() ) - 600 ) ) );
 		if ( $same ) epe_done( 'Group saved.' );
 		$data['created_at'] = epe_now();
 		$wpdb->insert( epe_table( 'groups' ), $data );
+		if ( 'hide' === epe_post_text( 'on_form' ) && $wpdb->insert_id ) epe_group_set_hidden( $wpdb->insert_id, true );
 	}
 	epe_done( 'Group saved.' );
 } );

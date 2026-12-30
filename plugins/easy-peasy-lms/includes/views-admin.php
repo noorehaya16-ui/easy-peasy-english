@@ -238,6 +238,7 @@ function epe_group_form( $g = null ) {
 	$f .= epe_field( 'Class time', epe_input( 'class_time', $g ? $g->class_time : '', 'text', 'placeholder="3:00 PM"' ) );
 	$f .= epe_field( 'Days', epe_input( 'days', $g ? $g->days : 'Monday to Thursday', 'text' ) );
 	$f .= epe_field( 'Google Meet link', epe_input( 'meet_link', $g ? $g->meet_link : '', 'url', 'placeholder="https://meet.google.com/…"' ) );
+	$f .= epe_group_form_field( $g );
 	if ( $g ) $f .= epe_field( 'Status', epe_select( 'status', array( 'active' => 'Active', 'archived' => 'Archived' ), $g->status ) );
 	return $f . '</div><button class="epe-btn">' . ( $g ? 'Save Group' : 'Create Group' ) . '</button></form>';
 }
@@ -252,6 +253,7 @@ function epe_teacher_group_form( $g = null ) {
 	$f .= epe_field( 'Class time', epe_input( 'class_time', $g ? $g->class_time : '', 'text', 'placeholder="3:00 PM"' ) );
 	$f .= epe_field( 'Days', epe_input( 'days', $g ? $g->days : 'Monday to Thursday', 'text' ) );
 	$f .= epe_field( 'Google Meet link', epe_input( 'meet_link', $g ? $g->meet_link : '', 'url', 'placeholder="https://meet.google.com/…"' ) );
+	$f .= epe_group_form_field( $g );
 	if ( $g ) $f .= epe_field( 'Status', epe_select( 'status', array( 'active' => 'Active', 'archived' => 'Archived' ), $g->status ) );
 	return $f . '</div><button class="epe-btn">' . ( $g ? 'Save Group' : 'Create Group' ) . '</button></form>';
 }

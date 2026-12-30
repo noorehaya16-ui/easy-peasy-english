@@ -38,11 +38,11 @@
     "sub": "Ek se zyada bachay hon to sab ke naam yahin likhein.",
     "steps": [
      "<b>Child 1 name</b> mein pehle bachay ka naam likhein.",
-     "Bachay ka apna WhatsApp ho to number likhein, warna khali chhor dein.",
-     "Doosra bacha ho to <b>+ Add another child</b> dabayein.",
-     "Ghalti se khul jaye to <b>Remove</b> dabayein."
+     "<b>Level</b> chunein. Maloom na ho to <b>Not sure, please help us</b> chunein.",
+     "<b>Class time</b> mein apna waqt chunein. Bacha usi class mein khud shamil ho jata hai.",
+     "Doosra bacha ho to <b>+ Add another child</b> dabayein."
     ],
-    "tip": "Har bachay ka alag account banta hai, is liye har bachay ka naam alag likhein.",
+    "tip": "Har bachay ka apna naam, level aur class time alag chunein.",
     "since": "",
     "w": 560,
     "h": 1063
@@ -54,13 +54,13 @@
     "steps": [
      "<b>Payment mode</b> chunein aur bank ya app ka naam likhein.",
      "<b>Account holder name</b>: jis ke account se fees gayi, us ka naam likhein.",
-     "<b>Fee paid for</b> mein mahine aur <b>Starting date</b> mein shuru hone ki tareekh chunein.",
+     "<b>Fee paid for</b> mein mahine aur <b>Starting date</b> mein din, mahina aur saal chunein.",
      "Tasveer ke liye <b>Photo / Screenshot</b> ya PDF ke liye <b>PDF File</b> dabayein (optional), phir <b>Register</b> dabayein."
     ],
     "tip": "Raseed na ho to us ke baghair bhi Register karein aur baad mein WhatsApp par bhej dein. Register sirf ek dafa dabayein.",
     "since": "1.13.0",
     "w": 560,
-    "h": 1052
+    "h": 1051
    },
    {
     "id": "r-done",
@@ -582,6 +582,21 @@
     "since": "",
     "w": 560,
     "h": 1202
+   },
+   {
+    "id": "t-newst",
+    "title": "Naye Students Apni Class Mein Lein",
+    "sub": "Home aur My Classes mein New Students ka box.",
+    "steps": [
+     "<b>New In Your Classes</b>: jo bachay khud aap ki class mein shamil hue.",
+     "<b>Not In A Class Yet</b>: jin ki abhi koi class nahi.",
+     "Bachay ke samne apni class chunein, phir <b>Add To Class</b> dabayein.",
+     "Bacha usi waqt aap ki class mein aa jata hai."
+    ],
+    "tip": "Yahan sirf naam aur level nazar aata hai. Family ka number aur email sirf admin dekh sakta hai.",
+    "since": "",
+    "w": 560,
+    "h": 1050
    },
    {
     "id": "t-class",

@@ -3,6 +3,7 @@
 
 ### 22 Dec (Night): LMS 1.12.0
 - Assigned Work page, no-repeat protection, Mark Taught, Guides in the portal (`docs/portal-manual/build.py` then `node pdf.js` builds the PDFs and `assets/guide`). **Whenever a portal feature changes: update build.py, retake the picture, run both, raise the plugin version.** Owner removes guide parts herself (Admin → Guides).
+- LMS **1.22.0** zip sent 30 Dec (replaces 1.20.0, 1.21.0 and 1.21.1: both 1.20.0 zips joined), owner has to upload it (then Purge All). The next LMS version must be above 1.22.0. From 1.20.0: registration form has level and class time for every child (goes into the class by itself), groups can be hidden from the form (Edit Group), New Students card for teachers (name and level only, no family contacts), registrations card per child, every date box is day/month/year. After upload: owner hides the one-to-one groups from the form.
 - **Lessons in the final format:** 29 Dec: 649 of 659 lessons LIVE: all Kids units, all Phonics (49), all Basic (32), all Spoken (73), all Business (72) and all B1 (73). Read back from the website: every Spoken, Business and B1 lesson is the same as the built file. LEFT: only the 10 loose lessons (1150-1158, 1170: 1150-1158 are empty; ask the owner what they are for). How: LESSON-RULES.md, Batches.
 - LMS **1.19.4** is live (29 Dec). LMS 1.19.3 (teacher can turn students' reactions off in the live class; also everything from 1.19.0 to 1.19.2) sent 29 Dec, replaces all earlier zips.
 - Live 22 Dec: 3 upgraded lessons (400, 406, 156) and 11 games (1159-1169). The 17 games from `tools/push-games-v13.py` are live too (checked 29 Dec).
@@ -39,10 +40,10 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 8 naye titles live check kiye: sab nazar aa rahe hain
 - [ ] Supermetrics connector jur gaya (trial 12 Jan 2027 tak), lekin us mein Google Ads aur Search Console ka login baqi (owner)
 - [ ] Google Ads (29 Dec): owner ne chuna Kids course, Rs 500 rozana, Pakistan, WhatsApp. Poora ad draft: docs/ads/KIDS-GOOGLE-AD.md. Baqi: owner ka account aur billing, ad text par haan
-- [x] 29 Dec: LMS **v1.20.0** (1.19.4 ke upar; pehle wale sab zips chhor dein): course pages par Site Kit ka Analytics code, WhatsApp aur Enroll ke taps ki ginti (`whatsapp_click`, `enroll_click`, poori public website par), schema, poora text HTML mein. Naya course page `epe_course_page_list()` mein dalne se ye sab khud lagta hai (includes/course-seo.php, content/course-page/prerender.js)
-- [x] 30 Dec: LMS **v1.21.1** (1.21.0: IELTS page ki English theek; 1.20.0 is mein shamil, sirf ye upload karna hai): naya IELTS page /ielts-preparation-course/ (data/course/ielts.php, preview docs/course-preview/ielts.html). Upload hote hi page khud ban kar publish hota hai
+- [x] 29 Dec: LMS v1.20.0 (ab 1.22.0 mein shamil): course pages par Site Kit ka Analytics code, WhatsApp aur Enroll ke taps ki ginti (`whatsapp_click`, `enroll_click`, poori public website par), schema, poora text HTML mein. Naya course page `epe_course_page_list()` mein dalne se ye sab khud lagta hai (includes/course-seo.php, content/course-page/prerender.js)
+- [x] 30 Dec: LMS **v1.22.0** (sirf ye upload karna hai): naya IELTS page /ielts-preparation-course/ (data/course/ielts.php, preview docs/course-preview/ielts.html). Upload hote hi page khud ban kar publish hota hai
 - [x] 30 Dec: Spoken, Kids Level 1 aur 2, Basic pages ka sahi text: docs/seo/PAGE-TEXT.md (owner Elementor mein lagayengi)
-- [ ] Owner: IELTS ka 6-week plan dekh kar haan karein; v1.21.1 upload, phir LiteSpeed Purge All; phir Claude live check
+- [ ] Owner: IELTS ka 6-week plan dekh kar haan karein; v1.22.0 upload, phir LiteSpeed Purge All; phir Claude live check
 - [ ] IELTS page live hone ke baad (owner ki haan se): main menu > Courses mein link, docs/BLOG-LINKS.md mein IELTS ka link
 - [ ] Google Ads mein `whatsapp_click` ko conversion banana (account banne ke baad)
 - [ ] Owner ka jawab: purane Kids Level 1/2 pages, Spoken/Kids ka "60 minutes" text, IELTS page
@@ -180,3 +181,5 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [ ] LMS 1.11.0 upload ke baad: 3 samples live (`python3 -I tools/push-lesson-upgrade.py <json> --dry`, phir asli), check, phir batches: har level ke saare lessons (~700) isi format mein, roz ki LMS lesson task ke zariye
 - [x] 22 Dec owner: teacher khud group bana sake. LMS 1.11.0 mein: My Classes → Create A Group, Edit Group, Add/Remove Students, khali group delete. Admin sab groups dekh/badal sakti hai.
 - [x] 22 Dec owner: student side recheck + highlight. Live theme CSS ke saath sab student pages (phone + laptop), hover/tap/check answers, har game khel kar check. Theek: Hello naam, table headings, Lessons done tile, Log out, active tab hover, phone par page chaurai, Lessons done sirf asal lessons gine. Eman ka 0/1: us ko 'My Body: Phonics And Song' release hua hai.
+- [x] 30 Dec owner: "saray lessons dhundo or ghltian theek kro". Saare 2,481 live items check hue (program se sab, aur adults ke tamam parhanay walay jumlay aur saare dialogues khud parh kar). 73 lessons/quizzes/games live theek kiye, purani copies audits/backups/ mein. Rules LESSON-RULES.md mein.
+- [ ] 30 Dec owner: listening mein naam na bolay jayen, asli jaisi awaz, American/British option. LMS 1.23.0 (pehle 1.21.0 socha tha; number 1.22.0 se upar rakhna hai) (player + recordings ka endpoint). Recordings Kokoro se ban rahi hain; 1.23.0 live hone aur awaz pasand aane ke baad `POST epe/v1/listen` se site par dalni hain.

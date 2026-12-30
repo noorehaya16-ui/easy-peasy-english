@@ -1494,3 +1494,10 @@ body .epe-app .epe-pq.is-wrong .epe-pq-opt.is-sel:active { background: #fef2f2 !
 #epe-re .epe-re-row button { background: #f4ecf6; color: #5b2a86; border: 0; border-radius: 10px; padding: 7px 12px; font-weight: 800; font-size: 14px; }
 .epe-re-f { display: block; font-weight: 700; } .epe-re-f input { display: block; width: 100%; margin-top: 4px; }
 .epe-re-sum { font-weight: 800; }
+
+/* 1.20.0: dates are day, month, year */
+.epe-app span.epe-dmy { display: flex !important; gap: 6px !important; width: 100%; margin: 0; }
+body .epe-app .epe-dmy select { font-weight: 400; padding-left: 10px !important; padding-right: 2px !important; text-indent: 0; flex: 1 1 0; min-width: 0; width: auto; margin: 0; }
+body .epe-app .epe-dmy select:nth-child(3) { flex-grow: 1.25; }
+.epe-app .epe-inline-form span.epe-dmy, .epe-app .epe-release-bar span.epe-dmy { display: inline-flex !important; width: auto; }
+@media (max-width: 700px) { .epe-app .epe-table td .epe-inline-form, .epe-app .epe-table td .epe-inline-form select { display: block; width: 100%; min-width: 0; margin-bottom: 6px; } .epe-app .epe-table td { min-width: 0; } }

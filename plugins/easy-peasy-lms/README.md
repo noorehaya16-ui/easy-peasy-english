@@ -1,15 +1,20 @@
 # Easy Peasy English LMS — WordPress plugin
 
-## 1.21.1
-- IELTS page: language corrected on the whole page.
-
-## 1.21.0
-- **IELTS page:** /ielts-preparation-course/ with the test drawn to time, Academic or General Training, the 6-week plan, a practice question and a band calculator.
-
-## 1.20.0
+## 1.22.0
+Everything from 1.20.0 below, plus:
+- **IELTS page:** /ielts-preparation-course/ with the test at a glance, Academic or General Training, the 6-week plan, a practice question and a band calculator.
 - **Course pages and Google:** Pre A1, A1 and A2 carry the Analytics code from Site Kit, course information (schema), and their whole text in the page itself, not only drawn by the script.
 - **WhatsApp and Enroll taps** are counted in Analytics (`whatsapp_click`, `enroll_click`) on every public page. Never in the portal, and no phone number or message is sent.
 - A new course page gets all of this by itself.
+
+## 1.20.0
+- **Registration form:** the family chooses the level and the class time of every child, and the child goes into that class straight away. "Not sure" and "Another time" are possible. A group can be hidden from the form (Edit group).
+- **New registrations card:** level and class of each child separately, already filled in.
+- **Teachers:** a New Students card (name and level only) with Add To Class. Teachers no longer see the family's names, phone numbers or email.
+- **Dates:** every date box is day, month, year.
+
+## 1.19.4
+- Peasy's side guide is hidden on the course pages until her voice is recorded.
 
 ## 1.19.3
 - **Live class, reactions switch:** the teacher can turn the students' reactions off and on (More, Class Rules). The teacher can still send reactions. A student who comes back after a lost connection keeps the rule.
