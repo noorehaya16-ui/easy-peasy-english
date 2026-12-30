@@ -1,5 +1,8 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.21.1
+- IELTS page: language corrected on the whole page.
+
 ## 1.21.0
 - **IELTS page:** /ielts-preparation-course/ with the test drawn to time, Academic or General Training, the 6-week plan, a practice question and a band calculator.
 

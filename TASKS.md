@@ -40,9 +40,9 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [ ] Supermetrics connector jur gaya (trial 12 Jan 2027 tak), lekin us mein Google Ads aur Search Console ka login baqi (owner)
 - [ ] Google Ads (29 Dec): owner ne chuna Kids course, Rs 500 rozana, Pakistan, WhatsApp. Poora ad draft: docs/ads/KIDS-GOOGLE-AD.md. Baqi: owner ka account aur billing, ad text par haan
 - [x] 29 Dec: LMS **v1.20.0** (1.19.4 ke upar; pehle wale sab zips chhor dein): course pages par Site Kit ka Analytics code, WhatsApp aur Enroll ke taps ki ginti (`whatsapp_click`, `enroll_click`, poori public website par), schema, poora text HTML mein. Naya course page `epe_course_page_list()` mein dalne se ye sab khud lagta hai (includes/course-seo.php, content/course-page/prerender.js)
-- [x] 30 Dec: LMS **v1.21.0** (1.20.0 is mein shamil, sirf ye upload karna hai): naya IELTS page /ielts-preparation-course/ (data/course/ielts.php, preview docs/course-preview/ielts.html). Upload hote hi page khud ban kar publish hota hai
+- [x] 30 Dec: LMS **v1.21.1** (1.21.0: IELTS page ki English theek; 1.20.0 is mein shamil, sirf ye upload karna hai): naya IELTS page /ielts-preparation-course/ (data/course/ielts.php, preview docs/course-preview/ielts.html). Upload hote hi page khud ban kar publish hota hai
 - [x] 30 Dec: Spoken, Kids Level 1 aur 2, Basic pages ka sahi text: docs/seo/PAGE-TEXT.md (owner Elementor mein lagayengi)
-- [ ] Owner: IELTS ka 6-week plan dekh kar haan karein; v1.21.0 upload, phir LiteSpeed Purge All; phir Claude live check
+- [ ] Owner: IELTS ka 6-week plan dekh kar haan karein; v1.21.1 upload, phir LiteSpeed Purge All; phir Claude live check
 - [ ] IELTS page live hone ke baad (owner ki haan se): main menu > Courses mein link, docs/BLOG-LINKS.md mein IELTS ka link
 - [ ] Google Ads mein `whatsapp_click` ko conversion banana (account banne ke baad)
 - [ ] Owner ka jawab: purane Kids Level 1/2 pages, Spoken/Kids ka "60 minutes" text, IELTS page

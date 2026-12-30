@@ -29,6 +29,12 @@ When a plugin changes: raise its version number, build a zip named `<plugin>-v<v
 7. Only make live changes that cannot break the existing website. Never publish blog posts yourself (only the daily blog task publishes its own new post, by the owner's choice), and never edit or delete published posts, pages, users or plugins unless the owner asks. Do not edit Elementor pages through the REST API.
 8. Never ask for passwords in chat. The network proxy adds the admin login for easypeasyeng.net; never print it.
 9. Keep the owner's personal email private.
+10. **No grammar mistakes in any work** (owner, 30 Dec 2026): pages, lessons, quizzes, games, blogs, ads, SEO titles, buttons, emails, guides, scripts. Before anything is sent, saved on the website or published, print the finished text as plain text and proofread it line by line, as a separate step after writing. Check every heading, button, answer option and feedback message for:
+   - grammar: subject and verb, tense, articles (a, an, the), prepositions, plurals, punctuation, full sentences;
+   - natural English: no word for word translation from Urdu, no strange short phrases, one idea per sentence;
+   - one spelling style in the whole piece (British, e.g. practise as a verb, organise, centre; keep "Enroll" as on the website);
+   - Urdu and Roman Urdu text: correct spelling, gender and sentence endings.
+   Read it once more after every edit. If a sentence is in doubt, write it in a simpler way.
 
 ## ElevenLabs (Voice)
 - Voice: "Monika Sogam - Lively E-Com Support", id `ohvvU75FpBEB8fdaLOMh`. Model `eleven_v4`, with tags like [excited], [happy], [curious], [warmly]. Flow id `of6lIhtJvCZnbcfH9hNL`.
