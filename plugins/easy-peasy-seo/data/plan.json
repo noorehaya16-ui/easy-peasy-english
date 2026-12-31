@@ -1,0 +1,97 @@
+[
+ {
+  "when": "Do Once",
+  "steps": [
+   {
+    "key": "kit",
+    "title": "Connect Google's Numbers",
+    "text": "Open Site Kit, sign in with Google and tick every permission. Then press Get New Numbers in Searches."
+   },
+   {
+    "key": "texts",
+    "title": "Correct the Spoken and Basic Pages",
+    "text": "These two pages still have old course lengths. Claude has the corrected sentences ready to paste in Elementor."
+   },
+   {
+    "key": "h1",
+    "title": "Fix the Main Headings",
+    "text": "Blogs, Urdu Blogs, Story Book and Take a Tour do not have exactly one main heading. Website Check shows how to fix this."
+   },
+   {
+    "key": "kids",
+    "title": "Decide About Kids Level 1 and Level 2",
+    "text": "They cover the same ages as the new A1 and A2 pages. One strong page is better than two weak pages."
+   },
+   {
+    "key": "map",
+    "title": "Clean the Sitemap List",
+    "text": "In Google Search Console, open Sitemaps, remove sitemap.xml from 2024 and keep sitemap_index.xml."
+   },
+   {
+    "key": "social",
+    "title": "Add the Website to Every Profile",
+    "text": "Put easypeasyeng.net in the YouTube, Instagram and Facebook profiles, so that people and Google can connect them."
+   }
+  ]
+ },
+ {
+  "when": "Every Week",
+  "steps": [
+   {
+    "key": "check",
+    "title": "Check the Website",
+    "text": "Press Check Now in Website Check and fix the red problems first."
+   },
+   {
+    "key": "video",
+    "title": "Link One Video to One Page",
+    "text": "In the description of every YouTube video, add the address of the course or game page on the same topic."
+   },
+   {
+    "key": "blog",
+    "title": "Improve One Old Blog",
+    "text": "Choose a blog from Close to Page One in Searches. Add a clear answer at the top, your own classroom experience and examples."
+   }
+  ]
+ },
+ {
+  "when": "Every Month",
+  "steps": [
+   {
+    "key": "numbers",
+    "title": "Look at the Target Words",
+    "text": "See which words moved up and which moved down. Google often needs weeks to react, so do not change a page again too early."
+   },
+   {
+    "key": "links",
+    "title": "Ask for One Real Link",
+    "text": "Ask a school, a parents' group or a teacher's website to link to a useful game or blog. Never buy links, because Google can punish the website."
+   },
+   {
+    "key": "reviews",
+    "title": "Ask for Honest Reviews",
+    "text": "Ask happy students and parents to write a review in their own words. Never write reviews yourself and never give a gift for one."
+   }
+  ]
+ },
+ {
+  "when": "For the World",
+  "steps": [
+   {
+    "key": "abroad",
+    "title": "Choose One Country Abroad",
+    "text": "Look at the countries in Searches. Start with one country where Urdu-speaking families live and where your class times suit them."
+   },
+   {
+    "key": "page",
+    "title": "Make One Page for That Country",
+    "text": "Ask Claude for a page for families there. It needs real information about class times and courses, not a copy of the Karachi page."
+   },
+   {
+    "key": "teach",
+    "title": "Teach One Topic Better Than Anyone",
+    "text": "Big websites already hold the general words. Choose mistakes that Urdu speakers make, and write the best answers in the world for them."
+   }
+  ]
+ }
+]

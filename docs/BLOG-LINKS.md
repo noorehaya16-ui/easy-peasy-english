@@ -19,6 +19,7 @@ Every blog post (English and Urdu) links to our courses, English Games and WordP
 | Spoken English Course | https://easypeasyeng.net/spoken-english-course/ | B1 and B2 level |
 | Business English Course | https://easypeasyeng.net/business-english-course/ | professionals, one-on-one |
 | One-On-One Classes | https://easypeasyeng.net/one-on-one-session/ | every age |
+| Online English Classes in Karachi | https://easypeasyeng.net/online-english-classes-karachi/ | only for posts about Karachi |
 | IELTS Preparation Course | https://easypeasyeng.net/ielts-preparation-course/ | 6 weeks, one-on-one, Academic and General Training |
 | English Games | https://easypeasyeng.net/games/ | practice |
 | WordPower | https://easypeasyeng.net/wordpower/ | daily words |
