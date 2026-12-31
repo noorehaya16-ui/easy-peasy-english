@@ -31,6 +31,7 @@
 		heart: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="currentColor"/>',
 		spin: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 6"/>',
 		mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',
+		crown: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/>',
 		stop: '<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',
 		image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5L5 20"/>'
 	};
@@ -191,7 +192,7 @@
 		var res = el('div', 'ezg-speak-res');
 		/* Record and listen to yourself (stays on this phone, never uploaded) */
 		var MR = window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
-		var recRow = el('div', 'ezg-row ezg-rec-row'), recB = btn('ezg-btn-light', '@mic Record My Voice'), playB = btn('ezg-btn-light', '@play Listen To Myself');
+		var recRow = el('div', 'ezg-row ezg-rec-row'), recB = btn('ezg-btn-light', '@mic Record My Voice'), playB = btn('ezg-btn-light', '@play Listen to Myself');
 		var recNote = el('p', 'ezg-speak-note', 'Your recording stays on this device. It is not sent anywhere.');
 		var mr = null, chunks = [], audio = null, recOn = false; playB.hidden = true;
 		if (MR) { recRow.appendChild(recB); recRow.appendChild(playB); }
@@ -348,7 +349,7 @@
 				var ul = el('ul', 'ezg-speak-tips');
 				ms.forEach(function (m) { ul.appendChild(el('li', '', (m.fix ? '"' + t.substr(m.o, m.l) + '" → "' + m.fix + '": ' : '') + m.msg)); });
 				res.appendChild(ul);
-				var say = btn('ezg-btn-light', '@sound Listen To The Better Sentence', function () { EPG.speak(fixed.textContent.replace(/^Better:\s*/, '')); });
+				var say = btn('ezg-btn-light', '@sound Listen to the Better Sentence', function () { EPG.speak(fixed.textContent.replace(/^Better:\s*/, '')); });
 				res.appendChild(say);
 				res.appendChild(el('p', 'ezg-speak-note', 'Now say the better sentence out loud twice.'));
 			}
@@ -425,7 +426,7 @@
 			box.appendChild(el('h3', 'ezg-intro-title', d.title));
 			box.appendChild(el('div', 'ezg-intro-type', d.label));
 			var how = el('div', 'ezg-how');
-			how.appendChild(el('div', 'ezg-how-h', 'How to play'));
+			how.appendChild(el('div', 'ezg-how-h', 'How to Play'));
 			how.appendChild(el('p', 'ezg-intro-how', d.how));
 			if (d.how_ur) { var u = el('p', 'ezg-how-ur', d.how_ur); u.setAttribute('dir', 'rtl'); u.setAttribute('lang', 'ur'); how.appendChild(u); }
 			box.appendChild(how);
@@ -433,6 +434,7 @@
 			if (d.signup) {
 				box.appendChild(this.levelCards(lv));
 				box.appendChild(this.signupBox());
+				if (lv.length > 1) box.appendChild(this.premiumBox());
 			} else if (lv.length === 1 && lv[0].open) {
 				var best = this.best(0);
 				if (best && d.scored) box.appendChild(el('p', 'ezg-intro-best', 'Your best: ' + best.text));
@@ -460,23 +462,50 @@
 				if (L.open) {
 					c.appendChild(label(el('span', 'ezg-level-go'), '@play Play'));
 				} else {
-					var lock = el('div', 'ezg-level-lock');
+					var free = d.signup && i === 0, lock = el('div', 'ezg-level-lock');
 					lock.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-					lock.appendChild(el('span', '', 'Level ' + (i + 1) + ' · ' + (d.signup && i === 0 ? 'Free after sign-up' : 'Premium')));
+					lock.appendChild(el('span', '', free ? 'Free after sign-up' : 'Unlock with a course'));
 					c.appendChild(lock);
+					if (!free) {
+						c.classList.add('is-premium');
+						lock.innerHTML = '';
+						var cr = el('span', 'ezg-level-crown'); cr.appendChild(svg('crown', 22)); lock.appendChild(cr);
+						lock.appendChild(el('b', '', 'Premium'));
+						lock.appendChild(el('small', '', 'Level ' + (i + 1) + ' · Unlock with a course'));
+						c.setAttribute('role', 'button'); c.tabIndex = 0;
+						var go = function () { var pb = self.root.querySelector('.ezg-prem'); if (pb) { pb.scrollIntoView({ behavior: 'smooth', block: 'center' }); pb.classList.remove('ezg-prem-pulse'); void pb.offsetWidth; pb.classList.add('ezg-prem-pulse'); } };
+						c.addEventListener('click', go);
+						c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+					}
 					c.setAttribute('aria-label', 'Level ' + (i + 1) + ' is locked');
 				}
 				wrap.appendChild(c);
 			});
 			return wrap;
 		},
-		premiumBox: function () {
-			var d = this.d, p = d.premium || {}, b = el('div', 'ezg-premium');
-			b.appendChild(el('div', 'ezg-premium-h', 'Unlock all levels'));
-			b.appendChild(el('p', '', p.msg || 'More levels are for our course students. Join an Easy Peasy English course to open every level.'));
-			var ur = el('p', 'ezg-how-ur', 'باقی لیولز ہمارے کورس کے طلبہ کے لیے ہیں۔ تمام لیولز کھولنے کے لیے Easy Peasy English کا کورس جوائن کریں۔');
+		/* Premium levels: what course students get, with Enroll Now and Book a Trial Class (1.6.3). */
+		premiumBox: function (after) {
+			var d = this.d, p = d.premium || {}, lv = d.levels || [], b = el('div', 'ezg-prem');
+			var locked = lv.filter(function (x, i) { return !x.open && !(d.signup && i === 0); });
+			var n = locked.reduce(function (a, x) { return a + (x.n || 0); }, 0), w = d.word || 'items';
+			var top = el('div', 'ezg-prem-top');
+			top.appendChild(label(el('span', 'ezg-prem-tag'), '@crown Premium Levels'));
+			b.appendChild(top);
+			b.appendChild(el('div', 'ezg-prem-h', after ? 'Great Job! Ready for the Next Level?' : 'Unlock Every Level'));
+			var DEF = 'More levels are for our course students. Join an Easy Peasy English course to open every level.';
+			b.appendChild(el('p', 'ezg-prem-p', n ? n + ' more ' + w + ' are waiting in ' + locked.length + (locked.length === 1 ? ' premium level' : ' premium levels') + '. ' + (p.msg && p.msg !== DEF ? p.msg : 'Join an Easy Peasy English course to open every level.') : (p.msg || DEF)));
+			var ul = el('ul', 'ezg-prem-list');
+			['Every level of every English game', 'Live online classes with a teacher', 'Small groups of up to 10 students', 'Lessons and homework in your Learning Portal'].forEach(function (t) {
+				var li = el('li'); li.appendChild(svg('check', 16)); li.appendChild(document.createTextNode(' ' + t)); ul.appendChild(li);
+			});
+			b.appendChild(ul);
+			var ur = el('p', 'ezg-how-ur ezg-prem-ur', 'باقی لیولز ہمارے کورس کے طلبہ کے لیے ہیں۔ تمام لیولز کھولنے کے لیے Easy Peasy English کا کورس جوائن کریں۔');
 			ur.setAttribute('dir', 'rtl'); ur.setAttribute('lang', 'ur'); b.appendChild(ur);
-			if (p.url) { var a = el('a', 'ezg-btn ezg-btn-main', 'Join a course'); a.href = p.url; b.appendChild(a); }
+			var row = el('div', 'ezg-prem-row');
+			if (p.url) { var a = el('a', 'ezg-btn ezg-prem-go', 'Enroll Now'); a.href = p.url; row.appendChild(a); }
+			if (p.trial) { var t2 = el('a', 'ezg-btn ezg-prem-trial', 'Book a Trial Class'); t2.href = p.trial; t2.target = '_blank'; t2.rel = 'noopener'; row.appendChild(t2); }
+			b.appendChild(row);
+			if (p.login) { var lg = el('p', 'ezg-prem-login'); lg.appendChild(document.createTextNode('Already a student? ')); var la = el('a', '', 'Log in'); la.href = p.login; lg.appendChild(la); lg.appendChild(document.createTextNode(' to open every level.')); b.appendChild(lg); }
 			return b;
 		},
 		/* Free sign-up (or log in) so the school has the player's email. */
@@ -486,7 +515,7 @@
 			var mail = (/[?&]epg_mail=(done|old|bad)/.exec(location.search) || [])[1] || '';
 			function urdu(t) { var p = el('p', 'ezg-how-ur', t); p.setAttribute('dir', 'rtl'); p.setAttribute('lang', 'ur'); return p; }
 			function again(email, msg) {
-				var b = el('button', 'ezg-link', 'Send the link again'); b.type = 'button';
+				var b = el('button', 'ezg-link', 'Send the Link Again'); b.type = 'button';
 				b.addEventListener('click', function () {
 					b.disabled = true;
 					fetch(d.rest + 'resend', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email }) })
@@ -514,7 +543,7 @@
 				note.appendChild(urdu(mail === 'done' ? 'آپ کی ای میل کی تصدیق ہو گئی ہے۔ اب لاگ اِن کریں۔' : 'یہ لنک کام نہیں کر رہا۔ لاگ اِن کریں اور نیا لنک منگوائیں۔'));
 				box.appendChild(note);
 			}
-			box.appendChild(el('div', 'ezg-premium-h', 'Sign up free to play'));
+			box.appendChild(el('div', 'ezg-premium-h', 'Sign Up Free to Play'));
 			var ur = el('p', 'ezg-how-ur', 'گیم کھیلنے کے لیے مفت سائن اپ کریں۔'); ur.setAttribute('dir', 'rtl'); ur.setAttribute('lang', 'ur'); box.appendChild(ur);
 			function field(name, type, text, req) {
 				var l = el('label', 'ezg-f'); l.appendChild(el('span', '', text));
@@ -650,7 +679,7 @@
 			if (nx && nx.open) row.appendChild(btn('ezg-btn-main ezg-btn-big', '@next Next Level', function () { self.start(self.level + 1); }));
 			if (lv.length > 1) row.appendChild(btn('ezg-btn-big', 'All Levels', function () { self.intro(); }));
 			box.appendChild(row);
-			if (nx && !nx.open) { box.appendChild(this.levelCards(lv.slice((this.level || 0) + 1), (this.level || 0) + 1)); box.appendChild(this.premiumBox()); }
+			if (nx && !nx.open) { box.appendChild(this.levelCards(lv.slice((this.level || 0) + 1), (this.level || 0) + 1)); box.appendChild(this.premiumBox(true)); }
 			s.appendChild(box);
 			if (d.rest && d.nonce) { try { fetch(d.rest + 'played', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': d.nonce }, body: JSON.stringify({ id: d.id, level: this.level || 0 }) }); } catch (e) { /* ignore */ } }
 			if (stars >= 2) EPG.sound.win();

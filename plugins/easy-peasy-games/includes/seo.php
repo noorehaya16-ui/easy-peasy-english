@@ -178,7 +178,7 @@ add_filter( 'the_content', function ( $content ) {
 /** Under the list of all games: a link to every category page. */
 function epg_browse_html( $kids ) {
 	if ( empty( $kids[0] ) ) return '';
-	$h = '<section class="ezg-browse"><h2 class="ezg-more-title">Find Games By Level</h2>';
+	$h = '<section class="ezg-browse"><h2 class="ezg-more-title">Find Games by Level</h2>';
 	foreach ( $kids[0] as $top ) {
 		$h .= '<nav class="ezg-chips" aria-label="' . esc_attr( epg_seo_term( $top )[0] ) . '">' . epg_term_link_html( $top );
 		if ( ! empty( $kids[ $top->term_id ] ) ) foreach ( $kids[ $top->term_id ] as $t ) {

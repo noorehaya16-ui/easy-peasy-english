@@ -1,6 +1,6 @@
 <?php
 /**
- * "Get The App" button on every page of the website (1.6.2).
+ * "Get the App" button on every page of the website (1.6.2).
  * A purple pill at the bottom left, on phones and computers. It installs the English Games app
  * (see app.php). On pages outside the games it opens /games/ and shows the install steps there.
  * Hidden inside the installed app, in wp-admin, and on pages of the LMS or WordPower apps (they have their own).
@@ -37,10 +37,10 @@ html.epg-isapp #epg-getapp,html.epw-isapp #epg-getapp,html.epe-isapp #epg-getapp
 @media print{#epg-getapp{display:none!important}}
 </style>
 <div id="epg-getapp" hidden>
-	<a class="epg-ga-b" href="<?php echo esc_url( $start ); ?>"><img src="<?php echo esc_url( $icon ); ?>" alt="" width="36" height="36"><span>Get The App<small>English Games</small></span></a>
+	<a class="epg-ga-b" href="<?php echo esc_url( $start ); ?>"><img src="<?php echo esc_url( $icon ); ?>" alt="" width="36" height="36"><span>Get the App<small>English Games</small></span></a>
 	<button type="button" class="epg-ga-x" aria-label="Hide">&times;</button>
 </div>
-<div id="epg-getapp-box" hidden role="dialog" aria-modal="true" aria-label="Install The App">
+<div id="epg-getapp-box" hidden role="dialog" aria-modal="true" aria-label="Install the App">
 	<div class="epg-ga-card">
 		<div class="epg-ga-head"><img src="<?php echo esc_url( $icon ); ?>" alt="" width="56" height="56"><div><b>English Games App</b>Open the games full screen with one tap.</div></div>
 		<div class="epg-ga-how"></div>
@@ -62,8 +62,8 @@ html.epg-isapp #epg-getapp,html.epw-isapp #epg-getapp,html.epe-isapp #epg-getapp
 	window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e;go.hidden=false;});
 	window.addEventListener('appinstalled',function(){wrap.hidden=true;box.hidden=true;});
 	function steps(){
-		if(ios)return '<ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (a square with an arrow).</li><li>Tap <b>Add To Home Screen</b>, then <b>Add</b>.</li></ol><p lang="ur" dir="rtl">سفاری میں شیئر کا بٹن دبائیں، پھر Add To Home Screen اور Add دبائیں۔</p>';
-		if(android)return '<ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the menu (three dots at the top).</li><li>Tap <b>Install App</b> or <b>Add To Home Screen</b>.</li></ol><p lang="ur" dir="rtl">کروم میں اوپر تین نقطے دبائیں، پھر Install App دبائیں۔</p>';
+		if(ios)return '<ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (a square with an arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol><p lang="ur" dir="rtl">سفاری میں شیئر کا بٹن دبائیں، پھر Add to Home Screen اور Add دبائیں۔</p>';
+		if(android)return '<ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the menu (three dots at the top).</li><li>Tap <b>Install App</b> or <b>Add to Home Screen</b>.</li></ol><p lang="ur" dir="rtl">کروم میں اوپر تین نقطے دبائیں، پھر Install App دبائیں۔</p>';
 		return '<ol><li>Open this page in <b>Chrome</b> or <b>Edge</b>.</li><li>Click the install icon at the right end of the address bar, or open the menu and click <b>Install</b>.</li></ol><p lang="ur" dir="rtl">کروم میں ایڈریس بار کے آخر میں انسٹال کا نشان دبائیں۔</p>';
 	}
 	function open(){how.innerHTML=ask?'<p>Tap <b>Install Now</b> to add English Games to your '+(ios||android?'phone':'computer')+'.</p>':steps();go.hidden=!ask;box.hidden=false;}

@@ -468,7 +468,7 @@
 				} else { failed = true; ans.classList.add('ezg-wrong'); EPG.shake(ans); EPG.sound.bad(); }
 			}
 			var row = el('div', 'ezg-row');
-			row.appendChild(btn('ezg-btn-light', '@skip Show The Answer', function () {
+			row.appendChild(btn('ezg-btn-light', '@skip Show the Answer', function () {
 				if (done) return; done = true;
 				ans.innerHTML = ''; bank.innerHTML = '';
 				words.forEach(function (w) { ans.appendChild(el('span', 'ezg-chip ezg-shown', w)); });

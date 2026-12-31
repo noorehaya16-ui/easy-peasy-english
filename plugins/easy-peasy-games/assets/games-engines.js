@@ -593,7 +593,7 @@
 			grid.appendChild(b);
 		});
 		g.stage.appendChild(grid); g.stage.appendChild(pop);
-		var row = el('div', 'ezg-row'); row.appendChild(btn('ezg-btn-light', '@shuffle Mix The Boxes Again', function () { g.start(); })); g.stage.appendChild(row);
+		var row = el('div', 'ezg-row'); row.appendChild(btn('ezg-btn-light', '@shuffle Mix the Boxes Again', function () { g.start(); })); g.stage.appendChild(row);
 	};
 
 	/* ---------- Speaking Cards ---------- */

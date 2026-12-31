@@ -99,7 +99,7 @@ function epg_card_html( $p ) {
 	$terms = get_the_terms( $p->ID, 'epg_cat' );
 	$cats  = is_array( $terms ) ? array_map( function ( $x ) { return function_exists( 'epg_term_path' ) ? str_replace( ' > ', ' · ', epg_term_path( $x ) ) : $x->name; }, $terms ) : array();
 	$nlv   = count( epg_levels( $t['format'], epg_parse( $m['type'], $m['content'] )['items'] ) );
-	$lock  = $nlv > 1 ? '<span class="ezg-card-lock">' . epg_icon( 'lock', 13 ) . ' Level 1 free · ' . ( $nlv - 1 ) . ' premium ' . ( $nlv > 2 ? 'levels' : 'level' ) . '</span>' : '';
+	$lock  = $nlv > 1 ? '<span class="ezg-card-lock"><span class="ezg-card-free">Level 1 Free</span><span class="ezg-card-prem">' . epg_icon( 'crown', 13 ) . ' ' . ( $nlv - 1 ) . ' Premium ' . ( $nlv > 2 ? 'Levels' : 'Level' ) . '</span></span>' : '';
 	$thumb = get_the_post_thumbnail( $p->ID, 'medium', array( 'class' => 'ezg-card-img', 'loading' => 'lazy', 'alt' => '' ) );
 	if ( ! $thumb ) $thumb = '<div class="ezg-card-img ezg-card-icon" aria-hidden="true">' . epg_icon( $m['type'], 56 ) . '</div>';
 	else $thumb = '<span class="ezg-card-media">' . $thumb . '</span>';
@@ -117,7 +117,7 @@ function epg_flashcards_card() {
 	$pics = '';
 	foreach ( array( 'dog', 'apple', 'cat' ) as $p ) $pics .= '<img src="' . esc_url( EPG_URL . 'assets/pics/' . $p . '.webp' ) . '" alt="" loading="lazy">';
 	return '<a class="ezg-card" href="' . esc_url( epg_flashcards_url() ) . '"><span class="ezg-card-media ezg-card-pics" aria-hidden="true">' . $pics . '</span>'
-		. '<span class="ezg-card-body"><span class="ezg-card-type">' . epg_icon( 'flashcards', 16 ) . 'Flash Cards</span><strong class="ezg-card-title">Picture Flashcards For Kids</strong>'
+		. '<span class="ezg-card-body"><span class="ezg-card-type">' . epg_icon( 'flashcards', 16 ) . 'Flash Cards</span><strong class="ezg-card-title">Picture Flashcards for Kids</strong>'
 		. '<span class="ezg-card-cat">Animals, Fruits, Colors, Body</span></span></a>';
 }
 

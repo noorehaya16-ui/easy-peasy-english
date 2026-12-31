@@ -154,7 +154,12 @@ function epg_player_payload( $id ) {
 	$d['how_ur']  = isset( $types[ $d['type'] ]['how_ur'] ) ? $types[ $d['type'] ]['how_ur'] : '';
 	$d['tier']    = $tier;
 	$d['word']    = epg_item_word( $format );
-	$d['premium'] = array( 'url' => $s['premium_url'], 'msg' => $s['premium_msg'] );
+	$d['premium'] = array(
+		'url'   => $s['premium_url'],
+		'msg'   => $s['premium_msg'],
+		'trial' => (string) apply_filters( 'epg_trial_url', 'https://wa.me/923162138218?text=' . rawurlencode( 'Assalam o Alaikum! I would like to book a trial class.' ) ),
+		'login' => is_user_logged_in() ? '' : ( $s['login_url'] ? $s['login_url'] : wp_login_url( get_permalink( $id ) ) ),
+	);
 	$d['levels']  = array();
 	foreach ( $levels as $i => $lv ) {
 		$open = 'paid' === $tier || 0 === $i;
