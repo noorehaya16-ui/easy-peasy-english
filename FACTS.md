@@ -47,4 +47,4 @@ The website's "Kids English Level 1 and 2" are covered by these levels. Duration
 ## Working rules from the owner
 - Show the script to the owner and get approval **before** generating any ElevenLabs audio.
 - Check this file and the website before writing any copy. Do not guess.
-- **Headings in Title Case:** every word of every heading, title, button, tag and card name starts with a capital letter (e.g. "Our Live Courses", "View All Courses", "3 To 5 Years"). This applies to artifacts, web pages, plugins and script headings.
+- **Headings, titles, buttons, tags and card names** follow the normal English rules for titles (owner, 31 Dec 2026; this replaces the old "every word" rule). The first word, the last word and all important words start with a capital letter. Small words in the middle stay small: a, an, the, and, but, or, to, of, in, on, at, for, with, from, by. Examples: "Greetings and Polite Words", "Play a Quick Game", "Back to the Map", "Log In", "3 to 5 Years". This applies to artifacts, web pages, plugins and script headings.

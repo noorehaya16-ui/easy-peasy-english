@@ -21,7 +21,7 @@ When a plugin changes: raise its version number, build a zip named `<plugin>-v<v
 
 ## Rules From The Owner (Always)
 1. **Check `FACTS.md` and the website before writing any copy. Never guess.** No free demo and no free trial. A "trial class" can be booked, but never call it free or paid.
-2. **Headings in Title Case:** every word of headings, titles, buttons, tags and card names starts with a capital letter. Long sentences stay normal.
+2. **Headings, titles, buttons, tags and card names** follow the normal English rules for titles (owner, 31 Dec 2026; this replaces the old "every word" rule). The first word, the last word and all important words start with a capital letter. Small words in the middle stay small: a, an, the, and, but, or, to, of, in, on, at, for, with, from, by. Examples: "Greetings and Polite Words", "Play a Quick Game", "Back to the Map", "Log In", "3 to 5 Years". Long sentences stay normal.
 3. **Show every voice script first** and generate ElevenLabs audio only after the owner says yes.
 4. No emojis in lessons, games or the website UI. Original designs only: never copy a specific existing game or website.
 5. No fake testimonials, statistics, prices, results or guarantees.

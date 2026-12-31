@@ -1,5 +1,5 @@
 === Easy Peasy WordPower ===
-Stable tag: 0.7.0
+Stable tag: 0.7.1
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -17,6 +17,9 @@ Word order uses wordfreq by Robyn Speer (https://github.com/rspeer/wordfreq), da
 Meanings, Urdu and examples are written by Easy Peasy English.
 
 == Changelog ==
+= 0.7.1 =
+* Headings and buttons follow normal English title rules: small words such as "and", "to", "the" and "a" are not capitalised in the middle of a title.
+
 = 0.7.0 =
 * Pictures: 1234 adult words and 197 kids words now have a picture that fits the meaning.
 * Topic packs are grouped by situation (At Home And With People, When You Go Out, At Work, For Better English). Every pack has its own picture and says when you need it.

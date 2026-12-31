@@ -27,13 +27,13 @@ function epw_packs() {
 		'daily'     => array( 'Daily Life', 'روزمرہ زندگی', true ),
 		'home'      => array( 'Home and Family', 'گھر اور خاندان', false ),
 		'food'      => array( 'Food and Cooking', 'کھانا اور پکانا', false ),
-		'shopping'  => array( 'Shopping And Money', 'خریداری اور پیسہ', false ),
-		'office'    => array( 'Office And Work', 'دفتر اور کام', false ),
+		'shopping'  => array( 'Shopping and Money', 'خریداری اور پیسہ', false ),
+		'office'    => array( 'Office and Work', 'دفتر اور کام', false ),
 		'interview' => array( 'Job Interview', 'نوکری کا انٹرویو', false ),
-		'business'  => array( 'Business And Meetings', 'کاروبار اور میٹنگز', false ),
-		'phone'     => array( 'Emails And Phone Calls', 'ای میل اور فون', false ),
-		'travel'    => array( 'Travel And Airport', 'سفر اور ایئرپورٹ', false ),
-		'health'    => array( 'Doctor And Health', 'ڈاکٹر اور صحت', false ),
+		'business'  => array( 'Business and Meetings', 'کاروبار اور میٹنگز', false ),
+		'phone'     => array( 'Emails and Phone Calls', 'ای میل اور فون', false ),
+		'travel'    => array( 'Travel and Airport', 'سفر اور ایئرپورٹ', false ),
+		'health'    => array( 'Doctor and Health', 'ڈاکٹر اور صحت', false ),
 		'bank'      => array( 'Bank', 'بینک', false ),
 		'weather'   => array( 'Weather', 'موسم', false ),
 		'feelings'  => array( 'Feelings', 'جذبات', false ),
@@ -47,7 +47,7 @@ function epw_packs() {
 /** Topic packs grouped by when they are needed, and the situation each pack gets the learner ready for. */
 function epw_pack_groups() {
 	return apply_filters( 'epw_pack_groups', array(
-		array( 'At Home And With People', 'گھر اور لوگوں کے ساتھ', array(
+		array( 'At Home and with People', 'گھر اور لوگوں کے ساتھ', array(
 			'greetings' => array( 'You meet someone and want to be polite.', 'آپ کسی سے ملتے ہیں اور اچھے انداز میں بات کرنا چاہتے ہیں۔' ),
 			'daily'     => array( 'You talk about your day, from morning to night.', 'آپ صبح سے رات تک کے کاموں کی بات کرتے ہیں۔' ),
 			'home'      => array( 'You talk about your house and your family.', 'آپ اپنے گھر اور خاندان کے بارے میں بتاتے ہیں۔' ),
