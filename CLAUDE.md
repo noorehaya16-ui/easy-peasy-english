@@ -30,6 +30,7 @@ When a plugin changes: raise its version number, build a zip named `<plugin>-v<v
 7. Only make live changes that cannot break the existing website. Never publish blog posts, and never edit or delete published posts, pages, users or plugins unless the owner asks. Do not edit Elementor pages through the REST API.
 8. Never ask for passwords in chat. The network proxy adds the admin login for easypeasyeng.net; never print it.
 9. Keep the owner's personal email private.
+10. **Grammar:** every English text (website, plugins, lessons, quizzes, games, emails, blogs, posts) must pass the `grammar-check` skill (`.claude/skills/grammar-check/SKILL.md`) before it is saved, published or sent. This also applies to scheduled tasks.
 
 ## ElevenLabs (Voice)
 - Voice: "Monika Sogam - Lively E-Com Support", id `ohvvU75FpBEB8fdaLOMh`. Model `eleven_v4`, with tags like [excited], [happy], [curious], [warmly]. Flow id `of6lIhtJvCZnbcfH9hNL`.

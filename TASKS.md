@@ -21,6 +21,11 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 
 
 
+## Website Grammar
+- [x] 31 Dec: `grammar-check` skill aur CLAUDE.md rule 10 likha. Pages ki check: `audits/2026-12-31-website-grammar.md`.
+- [ ] Owner bataye ke pages par theek kaise karna hai (Elementor pages REST se edit nahi hote).
+- [ ] Blog posts, games aur LMS lessons ki grammar check baqi.
+
 ## 22 Dec (Evening)
 - Live now: LMS 1.11.0, Games 1.4.0, WordPower 0.3.2, Mascot 0.3.0.
 - LMS 1.11.1 zip sent (phone layout fixes in lesson games and word cards). Not uploaded yet.
