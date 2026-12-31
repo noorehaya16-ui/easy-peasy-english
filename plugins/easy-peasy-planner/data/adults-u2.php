@@ -20,7 +20,7 @@ return json_decode( <<<'EPPJSON'
  "steps": [
   "Learn 15 everyday question forms.",
   "Practise short answers plus one extra sentence.",
-  "Rehearse a full conversation with a mirror or a friend.",
+  "Rehearse a full conversation in front of a mirror or with a friend.",
   "Have the real conversation and note what surprised you."
  ],
  "steps_ur": [
@@ -209,7 +209,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 30,
    "type": "lock",
-   "task": "Close every earlier page, then fill the recall boxes from your head alone.",
+   "task": "Close every earlier page, then fill in the recall boxes from memory.",
    "task_ur": "پچھلے تمام صفحات بند کر دیں، پھر صرف اپنی یادداشت سے خانے بھریں۔"
   }
  ],

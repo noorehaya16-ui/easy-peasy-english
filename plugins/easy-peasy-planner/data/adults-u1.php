@@ -209,7 +209,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 30,
    "type": "lock",
-   "task": "Close every earlier page, then fill the recall boxes from your head alone.",
+   "task": "Close every earlier page, then fill in the recall boxes from memory.",
    "task_ur": "پچھلے تمام صفحات بند کر دیں، پھر صرف اپنی یادداشت سے خانے بھریں۔"
   }
  ],

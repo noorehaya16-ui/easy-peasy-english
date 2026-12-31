@@ -1,0 +1,98 @@
+/* Scrapbook page style: paper, tape, sticky notes, tabs and handwritten titles on top of the glass.
+   Our own drawings. On when the planner has data-paper="on" (Theme > Page Style). Loaded last. */
+@font-face{font-family:"Caveat";src:url(fonts/caveat-700.woff2) format("woff2");font-weight:700;font-display:swap}
+.epp[data-paper=on]{
+  --t1:#ffb3cf;--t2:#bfe3c8;--t3:#c9b8f5;--t4:#ffd59a;--t5:#a9d8f5;
+  --hand:"EPP Urdu","Caveat","Segoe Print",cursive;
+}
+/* ---- handwritten titles ---- */
+.epp[data-paper=on] .epp-head h2,.epp[data-paper=on] .epp-card h3,.epp[data-paper=on] .gh>b,.epp[data-paper=on] .t-new b,.epp[data-paper=on] .epp-tipbox>b,.epp[data-paper=on] .t-hero h2{font-family:var(--hand);font-weight:700;letter-spacing:0;line-height:1.15}
+.epp[data-paper=on] .epp-head h2{font-size:2.5rem}
+.epp[data-paper=on] .epp-card h3{font-size:1.85rem;margin:0 0 8px}
+.epp[data-paper=on] .gh>b,.epp[data-paper=on] .epp-tipbox>b{font-size:1.75rem}
+.epp[data-paper=on] .t-hero h2{font-size:3rem}
+.epp[data-paper=on] .t-scene h2{font-family:var(--hand);font-size:3.4rem;line-height:1}
+/* children read clear printed letters */
+.epp.epp-kids[data-paper=on]{--hand:"EPP Urdu","Baloo 2",var(--f-head)}
+.epp.epp-kids[data-paper=on] .epp-head h2{font-size:1.9rem}.epp.epp-kids[data-paper=on] .epp-card h3{font-size:1.45rem}.epp.epp-kids[data-paper=on] .gh>b,.epp.epp-kids[data-paper=on] .epp-tipbox>b{font-size:1.35rem}.epp.epp-kids[data-paper=on] .t-hero h2{font-size:2.1rem}.epp.epp-kids[data-paper=on] .t-scene h2{font-size:2.5rem}
+/* ---- washi tape ---- */
+.epp[data-paper=on] #epp-view>.epp-card:not(.epp-unit):not(.epp-hero),.epp[data-paper=on] #day-body>.epp-card:not(.epp-task){position:relative}
+.epp[data-paper=on] .epp-card:not(.epp-unit):not(.epp-hero):not(.epp-task):not(.epp-bkpanel)::after,
+.epp[data-paper=on] .t-check::after,.epp[data-paper=on] .t-dial::after,.epp[data-paper=on] .t-goals::after{
+  content:"";position:absolute;z-index:3;top:-13px;right:128px;width:112px;height:27px;pointer-events:none;transform:rotate(3deg);opacity:.93;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.5) 0 7px,transparent 7px 16px),var(--t1);
+  clip-path:polygon(0 0,3% 20%,0 40%,3% 60%,0 80%,3% 100%,97% 100%,100% 80%,97% 60%,100% 40%,97% 20%,100% 0)}
+.epp[data-paper=on] .epp-card:not(.epp-task):nth-of-type(5n+2)::after,.epp[data-paper=on] .t-dial::after{background:radial-gradient(circle,rgba(255,255,255,.85) 2.6px,transparent 3px) 0 0/14px 14px,var(--t2)!important;transform:rotate(-3deg)!important}
+.epp[data-paper=on] .epp-card:not(.epp-task):nth-of-type(5n+3)::after,.epp[data-paper=on] .t-goals::after{background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 5px,transparent 5px 12px),var(--t3)!important;transform:rotate(2deg)!important}
+.epp[data-paper=on] .epp-card:not(.epp-task):nth-of-type(5n+4)::after{background:radial-gradient(circle,rgba(255,255,255,.85) 2.6px,transparent 3px) 0 0/14px 14px,var(--t4)!important;transform:rotate(-2deg)!important}
+.epp[data-paper=on] .epp-card:not(.epp-task):nth-of-type(5n+5)::after{background:repeating-linear-gradient(115deg,rgba(255,255,255,.5) 0 7px,transparent 7px 16px),var(--t5)!important}
+.epp[data-paper=on] .dash :is(.t-check,.t-dial,.t-goals){overflow:visible}
+/* ---- spiral binding on the first page of the day ---- */
+.epp[data-paper=on] .epp-task{position:relative;margin-top:30px;padding-top:36px!important}
+.epp[data-paper=on] .epp-task::after{content:"";position:absolute;top:-17px;left:26px;right:26px;height:36px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='36' viewBox='0 0 34 36'%3E%3Ccircle cx='17' cy='28' r='5' fill='%23000' fill-opacity='.2'/%3E%3Cpath d='M17 28V9a5 5 0 0 0-10 0v5' fill='none' stroke='%239a7fb5' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M16 26V9.500a4 4 0 0 0-8 0' fill='none' stroke='%23fff' stroke-opacity='.65' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") 50% 0/34px 36px round no-repeat;background-repeat:round no-repeat}
+/* ---- writing on lined paper ---- */
+.epp[data-paper=on] textarea{--ln1:rgba(150,90,140,.2);line-height:34px!important;padding:6px 16px!important;background:repeating-linear-gradient(transparent 0 33px,var(--ln1) 33px 34px) 0 6px/100% 34px local,#fffdf8!important;color:#4a2440!important;border-radius:12px!important}
+/* ---- sticky note: my top 3 ---- */
+.epp[data-paper=on] .dash .t-top.epp-glasscard{overflow:visible;background:linear-gradient(170deg,#fff6bf,#ffec9c)!important;border:0!important;border-radius:4px 4px 34px 4px!important;color:#55401a!important;box-shadow:0 22px 34px -18px rgba(120,80,20,.5),0 2px 5px rgba(120,80,20,.14)!important;backdrop-filter:none!important}
+.epp[data-paper=on] .t-top :is(.gh>b,.epp-info,p){color:#55401a!important}
+.epp[data-paper=on] .t-top::after{content:"";position:absolute;z-index:0;right:0;bottom:0;width:40px;height:40px;border-radius:0 0 34px 0;background:linear-gradient(135deg,#f0d873 46%,#fff9d8 50%);pointer-events:none}
+.epp[data-paper=on] .t-top input:not([type=checkbox]){background:transparent!important;border:0!important;border-bottom:2px solid rgba(120,90,30,.35)!important;border-radius:0!important;box-shadow:none!important;color:#55401a!important}
+.epp[data-paper=on] .t-top input::placeholder{color:#7d6636!important;opacity:1}
+.epp[data-paper=on] .t-top .epp-opts button:not(.on){background:rgba(255,255,255,.65)!important;border-color:rgba(120,90,30,.35)!important;color:#55401a!important}
+/* dark ink on the note in the deep colour themes too */
+.epp[data-paper=on] .t-top .tb i{border-color:#7a5c22!important;background:rgba(255,255,255,.6)!important;color:#b99b5c!important}
+.epp[data-paper=on] .t-top .tb input:checked+i{background:#8a3fd0!important;border-color:#8a3fd0!important;color:#fff!important}
+.epp[data-paper=on] .t-top .epp-info{border-color:#7a5c22!important}
+@media(min-width:900px){.epp[data-paper=on] .t-check:has(~.t-top) .sprig{width:210px}}
+/* ---- a drawn flower in the corner of the list for today ---- */
+.epp[data-paper=on] .dash .t-check>*{z-index:2}
+.epp[data-paper=on] .t-check .sprig,.epp[data-paper=on] .epp-head .sprig{display:block}
+.sprig{display:none;pointer-events:none}
+.t-check .sprig{margin:auto 4px -6px auto;width:118px;height:auto;opacity:.95}
+.epp-head{position:relative}.epp-head .sprig{margin-left:auto;width:78px;height:auto;flex:none;align-self:flex-end}
+/* ---- index tabs on the month cards ---- */
+.epp[data-paper=on] .epp-unit{overflow:hidden;padding-left:46px!important;background-image:radial-gradient(circle,rgba(150,90,140,.17) 1.2px,transparent 1.6px)!important;background-size:20px 20px!important}
+.epp[data-paper=on] .epp-unit::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:var(--t1)}
+.epp[data-paper=on] .epp-unit:nth-of-type(5n+2)::before{background:var(--t2)}.epp[data-paper=on] .epp-unit:nth-of-type(5n+3)::before{background:var(--t3)}.epp[data-paper=on] .epp-unit:nth-of-type(5n+4)::before{background:var(--t4)}.epp[data-paper=on] .epp-unit:nth-of-type(5n+5)::before{background:var(--t5)}
+/* ---- step labels as paper tags ---- */
+.epp[data-paper=on] #day-body>.epp-card:not(.epp-tipbox)::before{border-radius:6px 16px 16px 6px;padding:5px 16px 5px 12px}
+/* ---- how did it feel: five colours ---- */
+.epp-glass .epp-scale.faces button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 2px;min-height:62px;border-radius:16px}
+.epp-scale.faces b{font-size:1.15rem;line-height:1.2}.epp-scale.faces span{font:500 .8rem/1.3 var(--f-body)}
+.epp[data-paper=on] .epp-scale.faces button:not(.on){color:#4a2440!important;border-color:rgba(80,30,70,.14)!important}
+.epp[data-paper=on] .faces button:nth-child(1):not(.on){background:#ffc9c9!important}.epp[data-paper=on] .faces button:nth-child(2):not(.on){background:#ffdcb5!important}.epp[data-paper=on] .faces button:nth-child(3):not(.on){background:#fff0b3!important}.epp[data-paper=on] .faces button:nth-child(4):not(.on){background:#d3f0c9!important}.epp[data-paper=on] .faces button:nth-child(5):not(.on){background:#c5e6fb!important}
+.epp-glass .epp-scale.faces button.on{background:#8a3fd0!important;border-color:#8a3fd0!important;color:#fff!important}
+/* ---------- even spacing on every page (all styles) ---------- */
+.epp-glass .epp-card,.epp-glass #day-body>*{margin-top:0;margin-bottom:24px}
+.epp-glass .epp-head{margin:16px 0 26px;gap:14px}
+.epp-glass .epp-head .epp-muted{margin-top:4px}
+.epp-glass .epp-card>:first-child{margin-top:0}
+.epp-glass .epp-card>:last-child{margin-bottom:0}
+.epp-glass .epp-card>p{margin:0 0 12px;line-height:1.6}
+.epp-glass .epp-card>.epp-ur{line-height:2.1}
+.epp-glass .epp-card>h3+.epp-ur{margin-top:-2px}
+.epp-glass .epp-card>.epp-btn{margin-top:14px;margin-right:10px}
+.epp-glass .epp-card>label{margin:24px 0 9px}
+.epp-glass .epp-card>input+input{margin-top:10px}
+.epp-glass .epp-opts{margin:12px 0 4px;gap:10px}
+.epp-glass .t-top .epp-opts{margin:4px 0 14px 46px}
+.epp-glass .epp-recall{padding:14px 0}.epp-glass .epp-recall .epp-tag{margin-left:8px}.epp-glass .epp-recall:last-child{padding-bottom:0}
+.epp-glass .epp-row{gap:12px}
+.epp-glass .epp-scale{gap:10px;margin:0 0 6px}
+.epp-glass .epp-wrow{margin-bottom:12px}
+.epp-glass #day-body .epp-sticky{margin-top:0}
+@media(max-width:719px){
+  .epp-glass .epp-card,.epp-glass #day-body>*{margin-bottom:22px}
+  .epp-glass .epp-scale{gap:6px}
+  .epp-glass .epp-wrow{display:grid;grid-template-columns:1fr 1fr 48px;gap:8px;margin-bottom:20px}.epp-glass .epp-wrow input:nth-of-type(3){grid-column:1/-1;grid-row:2}
+  .epp[data-paper=on] .epp-card::after{right:84px!important}.epp[data-paper=on] .epp-task::after{right:22px!important}
+  .epp[data-paper=on] .epp-head h2{font-size:2.15rem}.epp[data-paper=on] .epp-card h3{font-size:1.65rem}.epp[data-paper=on] .t-scene h2{font-size:2.7rem}
+  .epp-head .sprig{width:58px}
+  .epp-glass .epp-timer{flex-direction:column;gap:12px}.epp-glass .epp-timer .tr{margin-top:-40px;width:124px;height:124px}
+  .epp-glass .epp-timer .tb{text-align:center;width:100%}.epp-glass .epp-timer .tb .epp-btn{margin:8px 3px 0;padding:10px 13px}
+}
+@media print{.epp-card::after,.sprig{display:none!important}}
+.epp-glass .thg{margin:18px 0 8px}.epp-glass .epp-tag+.thg{margin-top:6px}
+.epp-glass .epp-card>.thg{margin:18px 0 8px}.epp-glass .epp-card>.epp-tag+.thg{margin-top:0}.epp-glass .epp-card>.thn{margin:10px 0 22px}
+.epp-glass .epp-bento{margin-bottom:24px}

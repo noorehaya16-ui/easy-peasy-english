@@ -14,8 +14,8 @@ var A = [
 [/^goalsx\.m120$/, ['Five real messages written in English.', 'One formal email without mistakes.', 'A summary of an article I read.']],
 [/^goalsx\.m180$/, ['A 10-minute conversation with no script.', 'My Day 1 and Day 180 recordings side by side.', 'A 5-minute talk in English.']],
 [/^goalsx\.obs$/, ['I do not have enough time.', 'I feel shy when I speak.', 'I have no one to practise with.', 'I forget new words quickly.', 'I get tired after work or study.']],
-[/^goalsx\.missday$/, ['I will do 5 minutes the next morning.', 'I will do the page the next day and not feel guilty.', 'I will never miss two days in a row.']],
-[/^goalsx\.missweek$/, ['I will open today\'s page and start again.', 'I will do 10 minutes a day for three days.', 'I will ask a friend to practise with me.']],
+[/^goalsx\.missday$/, ['I will practise for 5 minutes the next morning.', 'I will finish the page the next day and not feel guilty.', 'I will never miss two days in a row.']],
+[/^goalsx\.missweek$/, ['I will open today\'s page and start again.', 'I will practise for 10 minutes a day for three days.', 'I will ask a friend to practise with me.']],
 [/^goalsx\.rew$/, ['Day 30: my favourite meal.', 'Day 90: a day out with family or friends.', 'Day 180: something I have wanted for a long time.']],
 [/^thennow\.feel$/, ['I feel calm and ready.', 'I feel a little nervous, but I still speak.', 'I feel shy.', 'I feel excited.']],
 [/^thennow\.voice$/, ['I speak faster now.', 'My words are clearer.', 'I stop less often.', 'I make fewer mistakes.', 'I sound more confident.']],
@@ -97,8 +97,23 @@ var W = [
 "advice|مشورہ|Thank you for your advice.;suggest|تجویز دینا|I suggest a short break.;confident|پُراعتماد|She is a confident speaker.;audience|سامعین|The audience listened quietly.;topic|موضوع|My topic is health.;necessary|ضروری|Sleep is necessary.;avoid|بچنا|Avoid junk food.;solve|حل کرنا|We solved the problem.;important|اہم|This is an important point.;rule|اصول|Follow the rules.;example|مثال|Give me one example.;pause|وقفہ|Take a short pause.;encourage|حوصلہ دینا|My teacher encourages me.;respect|احترام کرنا|We respect our elders.;healthy|صحت مند|Fruit is healthy.;duty|فرض|It is my duty to help.;careful|محتاط|Be careful on the road.;practise|مشق کرنا|I practise my talk every day.;stranger|اجنبی|A stranger asked me the way.;clearly|واضح طور پر|Please speak clearly.;effort|کوشش|Your effort is important.;permission|اجازت|You need permission to enter.;expect|توقع رکھنا|I expect good news.;focus|توجہ مرکوز کرنا|Focus on one goal.",
 "fluent|روان|I want to be fluent.;achieve|حاصل کرنا|I will achieve my goal.;imagine|تصور کرنا|Imagine you live in London.;opportunity|موقع|This is a good opportunity.;challenge|چیلنج|I enjoy a new challenge.;future|مستقبل|I think about my future.;depend|انحصار کرنا|It depends on the weather.;mention|ذکر کرنا|She mentioned your name.;admit|تسلیم کرنا|He admitted his mistake.;instead|اس کے بجائے|I drank water instead of tea.;continue|جاری رکھنا|I will continue my practice.;however|تاہم|I was tired. However, I studied.;goal|مقصد|My goal is clear.;natural|قدرتی|Your English sounds natural.;success|کامیابی|Success takes time.;possible|ممکن|Everything is possible.;progress|ترقی|I can see my progress.;brave|بہادر|Be brave and speak.;conversation|گفتگو|We had a long conversation.;express|اظہار کرنا|I can express my ideas.;result|نتیجہ|The result was good.;change|تبدیلی|Change takes time.;advise|مشورہ دینا|He advised me to rest.;finish|ختم کرنا|I will finish the planner."
 ].map(function (m) { return m.split(';').map(function (r) { return r.split('|'); }); });
+/* free classics on Project Gutenberg: title, author, level (our own guide), parts, kind of part, Gutenberg number, about */
+var B = [
+['The Tale Of Peter Rabbit', 'Beatrix Potter', 'A2', 1, 'Story', 14838, 'A little rabbit does not listen to his mother.'],
+['The Fables Of Aesop', 'Aesop', 'B1', 82, 'Story', 28, 'Very short animal stories with a lesson.'],
+['The Happy Prince And Other Tales', 'Oscar Wilde', 'B1', 5, 'Story', 902, 'Five kind and gentle stories.'],
+['Black Beauty', 'Anna Sewell', 'B1', 49, 'Chapter', 271, 'A horse tells the story of his life.'],
+['Heidi', 'Johanna Spyri', 'B1', 23, 'Chapter', 1448, 'A girl goes to live with her grandfather in the mountains.'],
+['The Secret Garden', 'Frances Hodgson Burnett', 'B2', 27, 'Chapter', 113, 'A lonely girl finds a locked garden.'],
+['A Little Princess', 'Frances Hodgson Burnett', 'B2', 19, 'Chapter', 146, 'A rich girl loses everything but stays kind.'],
+['The Railway Children', 'E. Nesbit', 'B2', 14, 'Chapter', 1874, 'Three children move to a house near a railway.'],
+['Anne Of Green Gables', 'L. M. Montgomery', 'B2', 38, 'Chapter', 45, 'A talkative girl finds a new home.'],
+['Around The World In Eighty Days', 'Jules Verne', 'B2', 37, 'Chapter', 103, 'A man tries to travel the world in 80 days.'],
+['Little Women', 'Louisa May Alcott', 'C1', 47, 'Chapter', 514, 'Four sisters grow up together.'],
+['The Adventures Of Sherlock Holmes', 'Arthur Conan Doyle', 'C1', 12, 'Story', 1661, 'Twelve mysteries for a clever detective.']
+];
 window.EPPOptions = {
   list: function (path, kids) { var L = kids ? K : A; for (var i = 0; i < L.length; i++) if (L[i][0].test(path)) return L[i][1]; return null; },
-  words: W
+  words: W, books: B
 };
 })();

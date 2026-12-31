@@ -69,16 +69,16 @@ return json_decode( <<<'EPPJSON'
   "The ___ is big."
  ],
  "steps": [
-  "Learn the words of Pets.",
-  "Use the words of Pets in sentences.",
-  "Learn the words of Farm Animals.",
-  "Use the words of Farm Animals in sentences."
+  "Learn the Pets words.",
+  "Use the Pets words in sentences.",
+  "Learn the Farm Animals words.",
+  "Use the Farm Animals words in sentences."
  ],
  "days": [
   {
    "n": 1,
    "type": "word",
-   "task": "Parent: point to each one and say the word slowly: cat, dog, rabbit, bird, fish. Child says it back. Do it three times, then swap: the child says the word and the parent points.",
+   "task": "Parent: point to each one and say the word slowly: cat, dog, rabbit, bird, fish. Your child says it back. Do it three times, then swap: the child says the word and the parent points.",
    "task_ur": "والدین: ہر چیز کی طرف اشارہ کر کے لفظ آہستہ بولیں: cat, dog, rabbit, bird, fish۔ بچہ دہرائے۔ تین بار کریں، پھر باری بدلیں: بچہ لفظ بولے اور والدین اشارہ کریں۔",
    "tip": "Say the words with your child in a relaxed way. Do not correct every sound.",
    "tip_ur": "الفاظ بچے کے ساتھ آرام سے بولیں۔ ہر آواز کی اصلاح نہ کریں۔",
@@ -98,7 +98,7 @@ return json_decode( <<<'EPPJSON'
     "Sit together, face to face, in a quiet spot. About 10 minutes is enough.",
     "Say each word slowly and point to the real thing or a picture.",
     "Let your child say it back. If it is not clear, say it again yourself. Do not make them repeat it again and again.",
-    "Finish with a clap and \"Well done!\". Then swap: your child says, you point."
+    "Finish with a clap and \"Well done!\". Then swap: your child says the word and you point."
    ],
    "guide_ur": [
     "ایک پرسکون جگہ پر آمنے سامنے بیٹھیں۔ تقریباً 10 منٹ کافی ہیں۔",
@@ -110,7 +110,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 2,
    "type": "listen",
-   "task": "Press the sound button on each word: cat, dog, rabbit, bird, fish. Child points to the right picture, toy or thing at home.",
+   "task": "Press the sound button on each word: cat, dog, rabbit, bird, fish. Your child points to the right picture, toy or thing at home.",
    "task_ur": "ہر لفظ کا ساؤنڈ بٹن دبائیں: cat, dog, rabbit, bird, fish۔ بچہ گھر میں صحیح چیز یا تصویر کی طرف اشارہ کرے۔",
    "tip": "Say a word and let your child point or show it. Praise the attempt, not only the right answer.",
    "tip_ur": "لفظ بولیں اور بچے کو اشارہ کرنے دیں۔ صرف صحیح جواب نہیں، کوشش کی بھی تعریف کریں۔",
@@ -142,7 +142,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 3,
    "type": "speak",
-   "task": "Sound time. Parent says these sounds out loud, short and clear: f and b and ai and j. Child copies. Then say the words cat and dog.",
+   "task": "Sound time. The parent says these sounds, short and clear: f, b, ai, j. The child copies them. Then say the words cat and dog.",
    "task_ur": "آواز کا وقت۔ والدین یہ آوازیں مختصر اور صاف بولیں: f و b و ai و j۔ بچہ نقل کرے۔ پھر cat اور dog الفاظ بولیں۔",
    "tip": "Listen without hurrying. If they get stuck, say it slowly and let them copy it.",
    "tip_ur": "جلدی نہ کریں اور غور سے سنیں۔ اٹک جائے تو آہستہ بول کر دکھائیں اور بچے کو نقل کرنے دیں۔",
@@ -159,7 +159,7 @@ return json_decode( <<<'EPPJSON'
     "hamster"
    ],
    "guide": [
-    "Say each sound or word clearly and short. Do not add extra sounds after it.",
+    "Keep each sound or word short and clear. Do not add extra sounds after it.",
     "Show your mouth so your child can watch it.",
     "Copy together, then let your child try alone. Any try is a good try.",
     "Stop when your child is tired. Five happy minutes beat fifteen tired ones."
@@ -174,7 +174,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 4,
    "type": "read",
-   "task": "Parent writes parrot, turtle, kitten on a card in big letters. Child points to the first letter and says the word.",
+   "task": "The parent writes parrot, turtle, kitten on cards in big letters. The child points to the first letter and says the word.",
    "task_ur": "والدین parrot, turtle, kitten بڑے حروف میں کارڈ پر لکھیں۔ بچہ پہلے حرف کی طرف اشارہ کرے اور لفظ بولے۔",
    "tip": "Let your child read to you, or point along. Wait before you help.",
    "tip_ur": "بچے کو آپ کو پڑھ کر سنانے دیں، یا ساتھ اشارہ کرنے دیں۔ مدد سے پہلے ذرا انتظار کریں۔",
@@ -206,7 +206,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 5,
    "type": "write",
-   "task": "Draw cat and dog in the air with a finger, then on paper. Colour them in. Parent writes the first letter of each word.",
+   "task": "Draw cat and dog in the air with a finger, then on paper. Colour them in. The parent writes the first letter of each word.",
    "task_ur": "cat اور dog کو انگلی سے ہوا میں بنائیں، پھر کاغذ پر۔ ان میں رنگ بھریں۔ والدین ہر لفظ کا پہلا حرف لکھیں۔",
    "tip": "Look at the drawing and ask about it in English: \"What is this?\"",
    "tip_ur": "تصویر دیکھیں اور انگریزی میں پوچھیں: \"What is this?\"",
@@ -238,7 +238,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 6,
    "type": "play",
-   "task": "Play Word Hunt. Parent says a word from the list, and the child finds it, points to it or acts it out. Then swap.",
+   "task": "Play Word Hunt. The parent says a word from the list, and the child finds it, points to it or acts it out. Then swap.",
    "task_ur": "\"لفظ ڈھونڈو\" کھیلیں۔ والدین فہرست سے لفظ بولیں، بچہ اسے ڈھونڈے، اس کی طرف اشارہ کرے یا ایکٹنگ کرے۔ پھر باری بدلیں۔",
    "tip": "Play for five minutes and keep it light. Winning is not the point.",
    "tip_ur": "پانچ منٹ ہلکے پھلکے انداز میں کھیلیں۔ جیتنا مقصد نہیں۔",
@@ -288,7 +288,7 @@ return json_decode( <<<'EPPJSON'
    ],
    "guide": [
     "Let your child lead. Ask what they would like to do in English today.",
-    "Join in and say the English words for what you both are doing.",
+    "Join in and say the English words for what you are both doing.",
     "Keep it light. Any English counts."
    ],
    "guide_ur": [
@@ -300,7 +300,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 8,
    "type": "word",
-   "task": "Parent: point to each one and say the word slowly: parrot, turtle, kitten, puppy, hamster. Child says it back. Do it three times, then swap: the child says the word and the parent points.",
+   "task": "Parent: point to each one and say the word slowly: parrot, turtle, kitten, puppy, hamster. Your child says it back. Do it three times, then swap: the child says the word and the parent points.",
    "task_ur": "والدین: ہر چیز کی طرف اشارہ کر کے لفظ آہستہ بولیں: parrot, turtle, kitten, puppy, hamster۔ بچہ دہرائے۔ تین بار کریں، پھر باری بدلیں: بچہ لفظ بولے اور والدین اشارہ کریں۔",
    "tip": "Say the words with your child in a relaxed way. Do not correct every sound.",
    "tip_ur": "الفاظ بچے کے ساتھ آرام سے بولیں۔ ہر آواز کی اصلاح نہ کریں۔",
@@ -320,7 +320,7 @@ return json_decode( <<<'EPPJSON'
     "Sit together, face to face, in a quiet spot. About 10 minutes is enough.",
     "Say each word slowly and point to the real thing or a picture.",
     "Let your child say it back. If it is not clear, say it again yourself. Do not make them repeat it again and again.",
-    "Finish with a clap and \"Well done!\". Then swap: your child says, you point."
+    "Finish with a clap and \"Well done!\". Then swap: your child says the word and you point."
    ],
    "guide_ur": [
     "ایک پرسکون جگہ پر آمنے سامنے بیٹھیں۔ تقریباً 10 منٹ کافی ہیں۔",
@@ -332,7 +332,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 9,
    "type": "listen",
-   "task": "Press the sound button on each word: parrot, turtle, kitten, puppy, hamster. Child points to the right picture, toy or thing at home.",
+   "task": "Press the sound button on each word: parrot, turtle, kitten, puppy, hamster. Your child points to the right picture, toy or thing at home.",
    "task_ur": "ہر لفظ کا ساؤنڈ بٹن دبائیں: parrot, turtle, kitten, puppy, hamster۔ بچہ گھر میں صحیح چیز یا تصویر کی طرف اشارہ کرے۔",
    "tip": "Say a word and let your child point or show it. Praise the attempt, not only the right answer.",
    "tip_ur": "لفظ بولیں اور بچے کو اشارہ کرنے دیں۔ صرف صحیح جواب نہیں، کوشش کی بھی تعریف کریں۔",
@@ -364,7 +364,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 10,
    "type": "speak",
-   "task": "Sound time. Parent says these sounds out loud, short and clear: f and b and ai and j. Child copies. Then say the words parrot and turtle.",
+   "task": "Sound time. The parent says these sounds, short and clear: f, b, ai, j. The child copies them. Then say the words parrot and turtle.",
    "task_ur": "آواز کا وقت۔ والدین یہ آوازیں مختصر اور صاف بولیں: f و b و ai و j۔ بچہ نقل کرے۔ پھر parrot اور turtle الفاظ بولیں۔",
    "tip": "Listen without hurrying. If they get stuck, say it slowly and let them copy it.",
    "tip_ur": "جلدی نہ کریں اور غور سے سنیں۔ اٹک جائے تو آہستہ بول کر دکھائیں اور بچے کو نقل کرنے دیں۔",
@@ -381,7 +381,7 @@ return json_decode( <<<'EPPJSON'
     "hamster"
    ],
    "guide": [
-    "Say each sound or word clearly and short. Do not add extra sounds after it.",
+    "Keep each sound or word short and clear. Do not add extra sounds after it.",
     "Show your mouth so your child can watch it.",
     "Copy together, then let your child try alone. Any try is a good try.",
     "Stop when your child is tired. Five happy minutes beat fifteen tired ones."
@@ -396,7 +396,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 11,
    "type": "read",
-   "task": "Parent writes cat, dog, rabbit on a card in big letters. Child points to the first letter and says the word.",
+   "task": "The parent writes cat, dog, rabbit on cards in big letters. The child points to the first letter and says the word.",
    "task_ur": "والدین cat, dog, rabbit بڑے حروف میں کارڈ پر لکھیں۔ بچہ پہلے حرف کی طرف اشارہ کرے اور لفظ بولے۔",
    "tip": "Let your child read to you, or point along. Wait before you help.",
    "tip_ur": "بچے کو آپ کو پڑھ کر سنانے دیں، یا ساتھ اشارہ کرنے دیں۔ مدد سے پہلے ذرا انتظار کریں۔",
@@ -428,7 +428,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 12,
    "type": "write",
-   "task": "Draw parrot and turtle in the air with a finger, then on paper. Colour them in. Parent writes the first letter of each word.",
+   "task": "Draw parrot and turtle in the air with a finger, then on paper. Colour them in. The parent writes the first letter of each word.",
    "task_ur": "parrot اور turtle کو انگلی سے ہوا میں بنائیں، پھر کاغذ پر۔ ان میں رنگ بھریں۔ والدین ہر لفظ کا پہلا حرف لکھیں۔",
    "tip": "Look at the drawing and ask about it in English: \"What is this?\"",
    "tip_ur": "تصویر دیکھیں اور انگریزی میں پوچھیں: \"What is this?\"",
@@ -460,7 +460,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 13,
    "type": "play",
-   "task": "Play Word Hunt. Parent says a word from the list, and the child finds it, points to it or acts it out. Then swap.",
+   "task": "Play Word Hunt. The parent says a word from the list, and the child finds it, points to it or acts it out. Then swap.",
    "task_ur": "\"لفظ ڈھونڈو\" کھیلیں۔ والدین فہرست سے لفظ بولیں، بچہ اسے ڈھونڈے، اس کی طرف اشارہ کرے یا ایکٹنگ کرے۔ پھر باری بدلیں۔",
    "tip": "Play for five minutes and keep it light. Winning is not the point.",
    "tip_ur": "پانچ منٹ ہلکے پھلکے انداز میں کھیلیں۔ جیتنا مقصد نہیں۔",
@@ -510,7 +510,7 @@ return json_decode( <<<'EPPJSON'
    ],
    "guide": [
     "Let your child lead. Ask what they would like to do in English today.",
-    "Join in and say the English words for what you both are doing.",
+    "Join in and say the English words for what you are both doing.",
     "Keep it light. Any English counts."
    ],
    "guide_ur": [
@@ -522,7 +522,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 15,
    "type": "word",
-   "task": "Parent: point to each one and say the word slowly: cow, horse, goat, sheep, hen. Child says it back. Do it three times, then swap: the child says the word and the parent points.",
+   "task": "Parent: point to each one and say the word slowly: cow, horse, goat, sheep, hen. Your child says it back. Do it three times, then swap: the child says the word and the parent points.",
    "task_ur": "والدین: ہر چیز کی طرف اشارہ کر کے لفظ آہستہ بولیں: cow, horse, goat, sheep, hen۔ بچہ دہرائے۔ تین بار کریں، پھر باری بدلیں: بچہ لفظ بولے اور والدین اشارہ کریں۔",
    "tip": "Say the words with your child in a relaxed way. Do not correct every sound.",
    "tip_ur": "الفاظ بچے کے ساتھ آرام سے بولیں۔ ہر آواز کی اصلاح نہ کریں۔",
@@ -542,7 +542,7 @@ return json_decode( <<<'EPPJSON'
     "Sit together, face to face, in a quiet spot. About 10 minutes is enough.",
     "Say each word slowly and point to the real thing or a picture.",
     "Let your child say it back. If it is not clear, say it again yourself. Do not make them repeat it again and again.",
-    "Finish with a clap and \"Well done!\". Then swap: your child says, you point."
+    "Finish with a clap and \"Well done!\". Then swap: your child says the word and you point."
    ],
    "guide_ur": [
     "ایک پرسکون جگہ پر آمنے سامنے بیٹھیں۔ تقریباً 10 منٹ کافی ہیں۔",
@@ -554,7 +554,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 16,
    "type": "listen",
-   "task": "Press the sound button on each word: cow, horse, goat, sheep, hen. Child points to the right picture, toy or thing at home.",
+   "task": "Press the sound button on each word: cow, horse, goat, sheep, hen. Your child points to the right picture, toy or thing at home.",
    "task_ur": "ہر لفظ کا ساؤنڈ بٹن دبائیں: cow, horse, goat, sheep, hen۔ بچہ گھر میں صحیح چیز یا تصویر کی طرف اشارہ کرے۔",
    "tip": "Say a word and let your child point or show it. Praise the attempt, not only the right answer.",
    "tip_ur": "لفظ بولیں اور بچے کو اشارہ کرنے دیں۔ صرف صحیح جواب نہیں، کوشش کی بھی تعریف کریں۔",
@@ -586,7 +586,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 17,
    "type": "speak",
-   "task": "Sound time. Parent says these sounds out loud, short and clear: oa and ie and ee and or. Child copies. Then say the words cow and horse.",
+   "task": "Sound time. The parent says these sounds, short and clear: oa, ie, ee, or. The child copies them. Then say the words cow and horse.",
    "task_ur": "آواز کا وقت۔ والدین یہ آوازیں مختصر اور صاف بولیں: oa و ie و ee و or۔ بچہ نقل کرے۔ پھر cow اور horse الفاظ بولیں۔",
    "tip": "Listen without hurrying. If they get stuck, say it slowly and let them copy it.",
    "tip_ur": "جلدی نہ کریں اور غور سے سنیں۔ اٹک جائے تو آہستہ بول کر دکھائیں اور بچے کو نقل کرنے دیں۔",
@@ -603,7 +603,7 @@ return json_decode( <<<'EPPJSON'
     "rooster"
    ],
    "guide": [
-    "Say each sound or word clearly and short. Do not add extra sounds after it.",
+    "Keep each sound or word short and clear. Do not add extra sounds after it.",
     "Show your mouth so your child can watch it.",
     "Copy together, then let your child try alone. Any try is a good try.",
     "Stop when your child is tired. Five happy minutes beat fifteen tired ones."
@@ -618,7 +618,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 18,
    "type": "read",
-   "task": "Parent writes duck, donkey, buffalo on a card in big letters. Child points to the first letter and says the word.",
+   "task": "The parent writes duck, donkey, buffalo on cards in big letters. The child points to the first letter and says the word.",
    "task_ur": "والدین duck, donkey, buffalo بڑے حروف میں کارڈ پر لکھیں۔ بچہ پہلے حرف کی طرف اشارہ کرے اور لفظ بولے۔",
    "tip": "Let your child read to you, or point along. Wait before you help.",
    "tip_ur": "بچے کو آپ کو پڑھ کر سنانے دیں، یا ساتھ اشارہ کرنے دیں۔ مدد سے پہلے ذرا انتظار کریں۔",
@@ -650,7 +650,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 19,
    "type": "write",
-   "task": "Draw cow and horse in the air with a finger, then on paper. Colour them in. Parent writes the first letter of each word.",
+   "task": "Draw cow and horse in the air with a finger, then on paper. Colour them in. The parent writes the first letter of each word.",
    "task_ur": "cow اور horse کو انگلی سے ہوا میں بنائیں، پھر کاغذ پر۔ ان میں رنگ بھریں۔ والدین ہر لفظ کا پہلا حرف لکھیں۔",
    "tip": "Look at the drawing and ask about it in English: \"What is this?\"",
    "tip_ur": "تصویر دیکھیں اور انگریزی میں پوچھیں: \"What is this?\"",
@@ -682,7 +682,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 20,
    "type": "play",
-   "task": "Play Word Hunt. Parent says a word from the list, and the child finds it, points to it or acts it out. Then swap.",
+   "task": "Play Word Hunt. The parent says a word from the list, and the child finds it, points to it or acts it out. Then swap.",
    "task_ur": "\"لفظ ڈھونڈو\" کھیلیں۔ والدین فہرست سے لفظ بولیں، بچہ اسے ڈھونڈے، اس کی طرف اشارہ کرے یا ایکٹنگ کرے۔ پھر باری بدلیں۔",
    "tip": "Play for five minutes and keep it light. Winning is not the point.",
    "tip_ur": "پانچ منٹ ہلکے پھلکے انداز میں کھیلیں۔ جیتنا مقصد نہیں۔",
@@ -732,7 +732,7 @@ return json_decode( <<<'EPPJSON'
    ],
    "guide": [
     "Let your child lead. Ask what they would like to do in English today.",
-    "Join in and say the English words for what you both are doing.",
+    "Join in and say the English words for what you are both doing.",
     "Keep it light. Any English counts."
    ],
    "guide_ur": [
@@ -744,7 +744,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 22,
    "type": "word",
-   "task": "Parent: point to each one and say the word slowly: duck, donkey, buffalo, camel, rooster. Child says it back. Do it three times, then swap: the child says the word and the parent points.",
+   "task": "Parent: point to each one and say the word slowly: duck, donkey, buffalo, camel, rooster. Your child says it back. Do it three times, then swap: the child says the word and the parent points.",
    "task_ur": "والدین: ہر چیز کی طرف اشارہ کر کے لفظ آہستہ بولیں: duck, donkey, buffalo, camel, rooster۔ بچہ دہرائے۔ تین بار کریں، پھر باری بدلیں: بچہ لفظ بولے اور والدین اشارہ کریں۔",
    "tip": "Say the words with your child in a relaxed way. Do not correct every sound.",
    "tip_ur": "الفاظ بچے کے ساتھ آرام سے بولیں۔ ہر آواز کی اصلاح نہ کریں۔",
@@ -764,7 +764,7 @@ return json_decode( <<<'EPPJSON'
     "Sit together, face to face, in a quiet spot. About 10 minutes is enough.",
     "Say each word slowly and point to the real thing or a picture.",
     "Let your child say it back. If it is not clear, say it again yourself. Do not make them repeat it again and again.",
-    "Finish with a clap and \"Well done!\". Then swap: your child says, you point."
+    "Finish with a clap and \"Well done!\". Then swap: your child says the word and you point."
    ],
    "guide_ur": [
     "ایک پرسکون جگہ پر آمنے سامنے بیٹھیں۔ تقریباً 10 منٹ کافی ہیں۔",
@@ -776,7 +776,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 23,
    "type": "listen",
-   "task": "Press the sound button on each word: duck, donkey, buffalo, camel, rooster. Child points to the right picture, toy or thing at home.",
+   "task": "Press the sound button on each word: duck, donkey, buffalo, camel, rooster. Your child points to the right picture, toy or thing at home.",
    "task_ur": "ہر لفظ کا ساؤنڈ بٹن دبائیں: duck, donkey, buffalo, camel, rooster۔ بچہ گھر میں صحیح چیز یا تصویر کی طرف اشارہ کرے۔",
    "tip": "Say a word and let your child point or show it. Praise the attempt, not only the right answer.",
    "tip_ur": "لفظ بولیں اور بچے کو اشارہ کرنے دیں۔ صرف صحیح جواب نہیں، کوشش کی بھی تعریف کریں۔",
@@ -808,7 +808,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 24,
    "type": "speak",
-   "task": "Sound time. Parent says these sounds out loud, short and clear: oa and ie and ee and or. Child copies. Then say the words duck and donkey.",
+   "task": "Sound time. The parent says these sounds, short and clear: oa, ie, ee, or. The child copies them. Then say the words duck and donkey.",
    "task_ur": "آواز کا وقت۔ والدین یہ آوازیں مختصر اور صاف بولیں: oa و ie و ee و or۔ بچہ نقل کرے۔ پھر duck اور donkey الفاظ بولیں۔",
    "tip": "Listen without hurrying. If they get stuck, say it slowly and let them copy it.",
    "tip_ur": "جلدی نہ کریں اور غور سے سنیں۔ اٹک جائے تو آہستہ بول کر دکھائیں اور بچے کو نقل کرنے دیں۔",
@@ -825,7 +825,7 @@ return json_decode( <<<'EPPJSON'
     "rooster"
    ],
    "guide": [
-    "Say each sound or word clearly and short. Do not add extra sounds after it.",
+    "Keep each sound or word short and clear. Do not add extra sounds after it.",
     "Show your mouth so your child can watch it.",
     "Copy together, then let your child try alone. Any try is a good try.",
     "Stop when your child is tired. Five happy minutes beat fifteen tired ones."
@@ -840,7 +840,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 25,
    "type": "read",
-   "task": "Parent writes cow, horse, goat on a card in big letters. Child points to the first letter and says the word.",
+   "task": "The parent writes cow, horse, goat on cards in big letters. The child points to the first letter and says the word.",
    "task_ur": "والدین cow, horse, goat بڑے حروف میں کارڈ پر لکھیں۔ بچہ پہلے حرف کی طرف اشارہ کرے اور لفظ بولے۔",
    "tip": "Let your child read to you, or point along. Wait before you help.",
    "tip_ur": "بچے کو آپ کو پڑھ کر سنانے دیں، یا ساتھ اشارہ کرنے دیں۔ مدد سے پہلے ذرا انتظار کریں۔",
@@ -872,7 +872,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 26,
    "type": "write",
-   "task": "Draw duck and donkey in the air with a finger, then on paper. Colour them in. Parent writes the first letter of each word.",
+   "task": "Draw duck and donkey in the air with a finger, then on paper. Colour them in. The parent writes the first letter of each word.",
    "task_ur": "duck اور donkey کو انگلی سے ہوا میں بنائیں، پھر کاغذ پر۔ ان میں رنگ بھریں۔ والدین ہر لفظ کا پہلا حرف لکھیں۔",
    "tip": "Look at the drawing and ask about it in English: \"What is this?\"",
    "tip_ur": "تصویر دیکھیں اور انگریزی میں پوچھیں: \"What is this?\"",
@@ -904,7 +904,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 27,
    "type": "play",
-   "task": "Play Word Hunt. Parent says a word from the list, and the child finds it, points to it or acts it out. Then swap.",
+   "task": "Play Word Hunt. The parent says a word from the list, and the child finds it, points to it or acts it out. Then swap.",
    "task_ur": "\"لفظ ڈھونڈو\" کھیلیں۔ والدین فہرست سے لفظ بولیں، بچہ اسے ڈھونڈے، اس کی طرف اشارہ کرے یا ایکٹنگ کرے۔ پھر باری بدلیں۔",
    "tip": "Play for five minutes and keep it light. Winning is not the point.",
    "tip_ur": "پانچ منٹ ہلکے پھلکے انداز میں کھیلیں۔ جیتنا مقصد نہیں۔",
@@ -954,7 +954,7 @@ return json_decode( <<<'EPPJSON'
    ],
    "guide": [
     "Let your child lead. Ask what they would like to do in English today.",
-    "Join in and say the English words for what you both are doing.",
+    "Join in and say the English words for what you are both doing.",
     "Keep it light. Any English counts."
    ],
    "guide_ur": [

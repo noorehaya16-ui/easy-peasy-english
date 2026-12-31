@@ -21,7 +21,7 @@ return json_decode( <<<'EPPJSON'
   "Practise keeping a topic alive with follow-up questions.",
   "Practise repairing mistakes without stopping.",
   "Hold two unscripted conversations.",
-  "Record the final voice sample and compare with month one."
+  "Record the final voice sample and compare it with Month 1."
  ],
  "steps_ur": [
   "سوالوں کے ذریعے موضوع کو زندہ رکھنے کی مشق کریں۔",
@@ -209,7 +209,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 30,
    "type": "lock",
-   "task": "Close every earlier page, then fill the recall boxes from your head alone.",
+   "task": "Close every earlier page, then fill in the recall boxes from memory.",
    "task_ur": "پچھلے تمام صفحات بند کر دیں، پھر صرف اپنی یادداشت سے خانے بھریں۔"
   }
  ],
@@ -249,11 +249,11 @@ return json_decode( <<<'EPPJSON'
   "points": [
    [
     "Falling: statements and wh- questions.",
-    "I live in Lahore ↘ · Where do you work ↘"
+    "I live in Lahore. ↘ · Where do you work? ↘"
    ],
    [
     "Rising: yes/no questions and polite checks.",
-    "Are you ready ↗ · Really ↗ · Is that okay ↗"
+    "Are you ready? ↗ · Really? ↗ · Is that okay? ↗"
    ]
   ],
   "pairs": [

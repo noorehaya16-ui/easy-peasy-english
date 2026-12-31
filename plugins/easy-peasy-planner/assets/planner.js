@@ -217,6 +217,17 @@ function optTap(b) {
   f.value = v; setp(S, path, v); save(); optSync(f);
   var at = v.lastIndexOf(o); if (o.indexOf('___') >= 0 && at >= 0) { at += o.indexOf('___'); f.focus(); try { f.setSelectionRange(at, at + 3); } catch (x) {} }
 }
+/* tap a value instead of typing it: numbers, dates and times. sel = the box to fill, L = [value, label] */
+function valChips(sel, L) { return '<div class="epp-opts vals">' + L.map(function (o) { return '<button type="button" data-act="valput" data-for="' + esc(sel) + '" data-v="' + esc(o[0]) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>'; }
+function minChips(sel) { return valChips(sel, (KIDS ? [5, 10, 15, 20, 30] : [10, 15, 20, 30, 45, 60]).map(function (m) { return [m, m + ' Min']; })); }
+function valPut(b) {
+  var f = root.querySelector(b.dataset.for); if (!f) return; f.value = b.dataset.v;
+  f.dispatchEvent(new Event('input', { bubbles: true })); f.dispatchEvent(new Event('change', { bubbles: true })); valSync();
+}
+function valSync() { $$('.epp-opts.vals button').forEach(function (b) { var f = root.querySelector(b.dataset.for); b.classList.toggle('on', !!f && f.value === b.dataset.v); }); }
+function nextMonday() { var d = today(), i; for (i = 1; i <= 7; i++) if (new Date(addDays(d, i) + 'T00:00:00').getDay() === 1) return addDays(d, i); return d; }
+function noSent(n) { return [0, 1, 2, 3, 4].filter(function (i) { var w = wl(D(n))[i]; return w && !String(w.s || '').trim() && bankWord(w.w); }); }
+function fillSent(b) { var n = +b.dataset.n; noSent(n).forEach(function (i) { var k = 'days.' + n + '.words.' + i + '.s', f = root.querySelector('[data-bind="' + k + '"]'), s = bankWord(wl(D(n))[i].w)[2]; if (f) f.value = s; setp(S, k, s); }); save(); b.parentNode.innerHTML = bankHtml(n); }
 /* one list of words for a group of empty lines */
 function putHtml(path, max, L) {
   if (!L.length) return ''; var have = {}, i; for (i = 1; i <= max; i++) have[String(getp(S, path + i) || '').trim()] = 1;
@@ -236,7 +247,7 @@ function bankPick(n) {
   for (m = 0; m < B.length; m++) { u = B[(unitOf(n) - 1 + m) % B.length]; for (i = 0; i < u.length && out.length < 8; i++) if (!used[u[i][0]]) out.push(u[i]); }
   return out;
 }
-function bankHtml(n) { return '<p>Tap A Word To Add It, Or Write Your Own <span class="epp-ur">لفظ چھو کر شامل کریں یا خود لکھیں</span></p>' + bankPick(n).map(function (w) { return '<button type="button" data-act="optword" data-n="' + n + '" data-v="' + esc(w[0]) + '">' + esc(w[0]) + ' <span class="epp-ur">' + esc(w[1]) + '</span></button>'; }).join(''); }
+function bankHtml(n) { return '<p>Tap A Word To Add It, Or Write Your Own <span class="epp-ur">لفظ چھو کر شامل کریں یا خود لکھیں</span></p>' + bankPick(n).map(function (w) { return '<button type="button" data-act="optword" data-n="' + n + '" data-v="' + esc(w[0]) + '">' + esc(w[0]) + ' <span class="epp-ur">' + esc(w[1]) + '</span></button>'; }).join('') + (noSent(n).length ? '<button type="button" class="sent" data-act="optsent" data-n="' + n + '">Use The Example Sentences</button>' : ''); }
 function bankTap(b) {
   var n = +b.dataset.n, w = bankWord(b.dataset.v), i, k, f; if (!w) return;
   for (i = 0; i < 5; i++) {
@@ -245,7 +256,7 @@ function bankTap(b) {
     root.querySelector('[data-bind="' + k + '.s"]').placeholder = 'Example: ' + w[2]; f.parentNode.querySelector('[data-act=say]').dataset.w = w[0];
     b.parentNode.innerHTML = bankHtml(n); return;
   }
-  toast('Five Words Are Enough For Today');
+  toast('All Five Lines Are Full');
 }
 function scale(path, max) {
   var v = +getp(S, path) || 0, h = '<div class="epp-scale">';
@@ -316,17 +327,22 @@ function slot(name, noBubble) {
   var t = SAY[name] || [];
   return '<div class="epp-says" data-act="sayslot" data-slot="' + name + '" role="button" tabindex="0" aria-label="Tap to hear"><div class="epp-char">' + c + '</div>' + (noBubble ? '' : '<div class="epp-bubble"><b>' + esc(t[0] || '') + '</b><span class="epp-ur">' + esc(t[1] || '') + '</span></div>') + '</div>';
 }
-function urp(t) { return t ? '<p class="epp-ur">' + esc(t) + '</p>' : ''; }
-function head(title, back, sub) { return '<div class="epp-head">' + (back ? '<button class="epp-back" data-act="go" data-to="' + back + '" aria-label="Back">&lsaquo;</button>' : '') + '<div><h2>' + esc(title) + '</h2>' + (UIUR[title] ? '<p class="epp-ur">' + UIUR[title] + '</p>' : '') + (sub ? '<p class="epp-muted">' + esc(sub) + '</p>' : '') + '</div></div>'; }
+/* Urdu line; an English sentence in quotes keeps its own left-to-right order */
+function urt(t) { return esc(t).replace(/&quot;((?:(?!&quot;)[^\u0600-\u06ff])*[a-z](?:(?!&quot;)[^\u0600-\u06ff])*)&quot;/gi, '<bdi dir="ltr">&quot;$1&quot;</bdi>'); }
+function urp(t) { return t ? '<p class="epp-ur">' + urt(t) + '</p>' : ''; }
+/* our own flower drawing for the scrapbook page style */
+var SPRIG = '<svg class="sprig" viewBox="0 0 130 100" aria-hidden="true"><g fill="none" stroke="#7fae86" stroke-width="2.6" stroke-linecap="round"><path d="M64 98C62 78 66 62 78 40"/><path d="M64 98C60 82 50 68 34 58"/><path d="M65 92c12-10 26-14 42-14"/></g><g fill="#a9d3ab"><path d="M68 66c10-10 20-8 26-6-6 8-16 12-26 6z"/><path d="M52 74c-12 2-18-4-22-10 10-3 18 1 22 10z"/><path d="M84 82c4-9 12-11 18-11-2 8-9 13-18 11z"/></g>' + [[80, 28, '#ff9dc2', 1], [28, 50, '#c7b2f7', .8], [112, 74, '#ffc98a', .66]].map(function (p) { return '<g transform="translate(' + p[0] + ' ' + p[1] + ') scale(' + p[3] + ')" fill="' + p[2] + '">' + [0, 72, 144, 216, 288].map(function (a) { return '<ellipse cx="0" cy="-12" rx="8.500" ry="12" transform="rotate(' + a + ')"/>'; }).join('') + '<circle r="6" fill="#fff3b8"/></g>'; }).join('') + '</svg>';
+function paperKey() { return S.profile.paper || 'on'; }
+function head(title, back, sub) { return '<div class="epp-head">' + (back ? '<button class="epp-back" data-act="go" data-to="' + back + '" aria-label="Back">&lsaquo;</button>' : '') + '<div><h2>' + esc(title) + '</h2>' + (UIUR[title] ? '<p class="epp-ur">' + UIUR[title] + '</p>' : '') + (sub ? '<p class="epp-muted">' + esc(sub) + '</p>' : '') + '</div>' + SPRIG + '</div>'; }
 
 /* ---------- views ---------- */
 var V = {};
 V.setup = function () {
   var t = KIDS ? 'Welcome, Young Learner' : "Let's Begin Your Journey";
   var h = '<div class="epp-card epp-hero">' + '<img class="epp-logofull" src="' + esc(C.assets + 'logo.png') + '" alt="Easy Peasy English: Learn And Have Fun">' + (KIDS && charHtml('setup') ? '<div class="epp-char big">' + charHtml('setup') + '</div>' : '') + '<h1>' + esc(M.title) + '</h1><p>' + (KIDS ? 'Six months of small English adventures. Do a little every day, collect a sticker, and watch your adventure map fill up.' : 'Six months. One page a day. Fill it in, see your progress grow, and keep it on your phone like an app.') + '</p></div>';
-  h += '<div class="epp-card"><h3>' + t + '</h3><label>' + (KIDS ? 'Your Name' : 'Your Name / آپ کا نام') + '</label><input id="s-name" placeholder="Write your name" value="' + esc(S.profile.name || '') + '"><label>Journey Start Date</label><input id="s-start" type="date" value="' + esc(S.profile.start || today()) + '">';
+  h += '<div class="epp-card"><h3>' + t + '</h3><label>' + (KIDS ? 'Your Name' : 'Your Name / آپ کا نام') + '</label><input id="s-name" placeholder="Write your name" value="' + esc(S.profile.name || '') + '"><label>Journey Start Date</label><input id="s-start" type="date" value="' + esc(S.profile.start || today()) + '">' + valChips('#s-start', [[today(), 'Today'], [addDays(today(), 1), 'Tomorrow'], [nextMonday(), 'Next Monday']].filter(function (o, i) { return !(i === 2 && o[0] === addDays(today(), 1)); }));
   if (KIDS) h += '<label>Your Level</label><div class="epp-seg">' + M.tracks.map(function (t) { return '<button type="button" class="' + ((S.profile.track || 'a1') === t.k ? 'on' : '') + '" data-act="track" data-v="' + t.k + '"><b>' + t.name + '</b><span>' + t.ages + '</span></button>'; }).join('') + '</div><p class="epp-muted">A grown-up can help choose. Pre A1 is for the youngest learners: a parent sits with the child and does each task together.</p><label>Colour Theme</label>' + themeSwatches();
-  else h += '<label>Minutes I Will Practise Each Day</label><input id="s-mins" type="number" min="5" max="120" value="' + esc(S.profile.mins || 20) + '"><label>Colour Theme</label>' + themeSwatches();
+  else h += '<label>Minutes I Will Practise Each Day</label><input id="s-mins" type="number" min="5" max="120" value="' + esc(S.profile.mins || 20) + '">' + minChips('#s-mins') + '<label>Colour Theme</label>' + themeSwatches();
   h += '<button class="epp-btn big" data-act="setup">Start My Journey</button></div>';
   return h;
 };
@@ -334,8 +350,8 @@ function colors() { var cs = KIDS ? ['#ffb3cf', '#a9ecd4', '#b9d8ff', '#d6c6ff',
 
 V.pledge = function () {
   var p = S.pledge || {};
-  if (KIDS) return head('My Promise', 'home') + '<div class="epp-card"><p>I promise to practise English a little every day. It is okay to make mistakes. Mistakes help me learn.</p><label>Type Your Name To Sign</label><input data-bind="pledge.sign" value="' + esc(p.sign || '') + '"><button class="epp-btn big" data-act="sign">I Promise</button>' + (p.date ? '<p class="epp-ok">Signed on ' + fmt(p.date) + '</p><button class="epp-btn big" data-act="go" data-to="home">Open My Planner</button>' : '') + '</div>';
-  return head('My Commitment', 'home', 'This contract is between you and your future fluent self.') + '<div class="epp-card"><p>I, <b>' + esc(showName('____')) + '</b>, commit to practising English daily for <b>' + esc(S.profile.mins || 20) + '</b> minutes, for six months.</p><label>Type Your Name To Sign</label><input data-bind="pledge.sign" value="' + esc(p.sign || '') + '"><button class="epp-btn big" data-act="sign">Seal My Commitment</button>' + (p.date ? '<p class="epp-ok">Commitment sealed on ' + fmt(p.date) + '. Your journey begins.</p><button class="epp-btn big" data-act="go" data-to="home">Open My Planner</button>' : '') + '</div>';
+  if (KIDS) return head('My Promise', 'home') + '<div class="epp-card"><p>I promise to practise English a little every day. It is okay to make mistakes. Mistakes help me learn.</p><label>Type Your Name To Sign</label><input data-bind="pledge.sign" value="' + esc(p.sign || '') + '">' + (S.profile.name ? valChips('[data-bind="pledge.sign"]', [[showName(), 'Sign As ' + showName()]]) : '') + '<button class="epp-btn big" data-act="sign">I Promise</button>' + (p.date ? '<p class="epp-ok">Signed on ' + fmt(p.date) + '</p><button class="epp-btn big" data-act="go" data-to="home">Open My Planner</button>' : '') + '</div>';
+  return head('My Commitment', 'home', 'This contract is between you and your future fluent self.') + '<div class="epp-card"><p>I, <b>' + esc(showName('____')) + '</b>, commit to practising English daily for <b>' + esc(S.profile.mins || 20) + '</b> minutes, for six months.</p><label>Type Your Name To Sign</label><input data-bind="pledge.sign" value="' + esc(p.sign || '') + '">' + (S.profile.name ? valChips('[data-bind="pledge.sign"]', [[showName(), 'Sign As ' + showName()]]) : '') + '<button class="epp-btn big" data-act="sign">Seal My Commitment</button>' + (p.date ? '<p class="epp-ok">Commitment sealed on ' + fmt(p.date) + '. Your journey begins.</p><button class="epp-btn big" data-act="go" data-to="home">Open My Planner</button>' : '') + '</div>';
 };
 
 V.home = function () {
@@ -428,7 +444,7 @@ V.day = function (n) {
   getUnit(u, function (un, locked) {
     var b = $('#day-body'); if (!b) return;
     if (!un) { b.innerHTML = locked ? lockCard('Day ' + n) : '<p>This page could not load. Please check your internet.</p>'; return; }
-    b.innerHTML = dayHtml(un, n); recInit(); if (KIDS && S.profile.autoread) setTimeout(readTask, 400);
+    b.innerHTML = dayHtml(un, n); recInit(); valSync(); if (KIDS && S.profile.autoread) setTimeout(readTask, 400);
     var tt = $('#epp-todaytask'); if (tt) tt.textContent = un.days[dayIn(n) - 1].task;
   });
   return head('Day ' + n + ' Of ' + TOTAL, 'unit/' + u, M.unit_word + ' ' + u + ': ' + M.unit_names[u - 1]) + h;
@@ -440,25 +456,26 @@ function dueWords(n) {
 }
 function dayHtml(un, n) {
   var dd = un.days[dayIn(n) - 1], t = dtype(dd.type), k = 'days.' + n, h = '', d = S.days[n] || {};
+  h += '<p class="epp-how">Follow the steps from top to bottom. Tap an answer to choose it. <span class="epp-ur">اوپر سے نیچے ایک ایک قدم کریں۔ جواب چھو کر چنیں۔</span></p>';
   if (KIDS) { curDay = { dd: dd, n: n }; h += slot(dd.type); }
   h += '<div class="epp-card epp-task" data-t="' + dd.type + '"><p class="epp-tag" data-t="' + dd.type + '">' + (dayWhen(n) ? esc(dayWhen(n)) + ' &middot; ' : '') + esc(t.en) + (t.ur ? ' &middot; <span class="epp-ur">' + esc(t.ur) + '</span>' : '') + '</p><h3>' + (KIDS ? 'Today\'s Adventure' : 'Today\'s Task') + '</h3>' + (KIDS ? '<button type="button" class="epp-listen" data-act="readtask">' + SPK + '<span>Listen To Today\'s Task</span><small class="epp-ur">آج کا کام سنیں</small></button>' : '') + '<p>' + esc(dd.task) + '</p>' + urp(dd.task_ur) + '<label class="epp-chk epp-taskchk"><input type="checkbox" data-bind="' + k + '.tk.task"' + ((d.tk || {}).task === 1 || (d.done && (d.tk || {}).task !== 2) ? ' checked' : '') + '> <span>I Finished This Task</span></label></div>' + extrasHtml(dd) + (dd.type === 'catch' ? '' : timerCard(n));
   if (KIDS) {
     h += '<div class="epp-card"><h3>Today\'s Words</h3><div class="epp-chips">' + (dd.words || un.words).map(function (w) { return '<span class="epp-chip' + (pic(w) ? ' wp' : '') + '">' + pic(w) + '<button type="button" data-act="say" data-w="' + esc(w) + '"' + wstyle(w) + '>' + esc(w) + '</button><small class="epp-ur">' + esc((un.wur || {})[w] || '') + '</small></span>'; }).join('') + '</div><p class="epp-muted">Tap a word to hear it.</p></div>';
     if (dd.type === 'speak' || dd.type === 'show') h += recBox('d' + n, 'Record Your Voice');
-    h += '<div class="epp-card"><label>How Did It Feel?</label>' + faces(k + '.mood') + '<label>Minutes I Practised</label><input type="number" min="0" max="120" data-bind="' + k + '.mins" value="' + esc(d.mins || '') + '"><label>One Thing I Did Well Today</label>' + bind(k + '.win', '') + '</div>';
-    if (dd.guide) h += '<div class="epp-card epp-tipbox"><b>Parent Guide</b><ol>' + dd.guide.map(function (g, gi) { return '<li>' + esc(g) + ((dd.guide_ur || [])[gi] ? '<br><span class="epp-ur">' + esc(dd.guide_ur[gi]) + '</span>' : '') + '</li>'; }).join('') + '</ol></div>';
+    h += '<div class="epp-card"><label>How Did It Feel?</label>' + faces(k + '.mood') + '<label>Minutes I Practised</label><input type="number" min="0" max="120" data-bind="' + k + '.mins" value="' + esc(d.mins || '') + '">' + minChips('[data-bind="' + k + '.mins"]') + '<label>One Thing I Did Well Today</label>' + bind(k + '.win', '') + '</div>';
+    if (dd.guide) h += '<div class="epp-card epp-tipbox"><b>Parent Guide</b><ol>' + dd.guide.map(function (g, gi) { return '<li>' + esc(g) + ((dd.guide_ur || [])[gi] ? '<br><span class="epp-ur">' + urt(dd.guide_ur[gi]) + '</span>' : '') + '</li>'; }).join('') + '</ol></div>';
     else h += '<div class="epp-card epp-tipbox"><b>Tip For Parents</b><p>' + esc(dd.tip || '') + '</p>' + urp(dd.tip_ur) + '</div>';
   } else if (dd.type === 'catch' || dd.type === 'lock') {
-    if (dd.type === 'catch') h += '<div class="epp-card"><label>Pages I Did Not Finish</label>' + bind(k + '.skipped', 'Day numbers', 'ta', 2) + '<label>Words That Still Will Not Stick</label>' + bind(k + '.stuck', 'Write them here', 'ta', 3) + '<label>What Got In The Way This Month</label>' + bind(k + '.way', '', 'ta', 2) + '</div>';
+    if (dd.type === 'catch') h += '<div class="epp-card"><label>Pages I Did Not Finish</label>' + bind(k + '.skipped', 'Day numbers', 'ta', 2) + '<label>Words I Still Forget</label>' + bind(k + '.stuck', 'Write them here', 'ta', 3) + '<label>What Got In The Way This Month</label>' + bind(k + '.way', '', 'ta', 2) + '</div>';
     else {
       var ws = allWords().filter(function (w) { return unitOf(w.n) === unitOf(n); });
-      h += '<div class="epp-card"><label>The 10 Hardest Words Of This Month</label>' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (i) { return bind(k + '.hw' + i, i + '.'); }).join('') + putHtml(k + '.hw', 10, ws.length ? ws.slice(0, 20).map(function (w) { return w.w; }) : (window.EPPOptions ? window.EPPOptions.words[unitOf(n) - 1] : []).map(function (w) { return w[0]; })) + '<label>Lesson A In My Own Words</label>' + bind(k + '.lessA', '', 'ta', 3) + '<label>Lesson B In My Own Words</label>' + bind(k + '.lessB', '', 'ta', 3) + '<label>Proof: What I Actually Produced</label>' + bind(k + '.proof', '', 'ta', 3) + '<label>Date Completed</label><input type="date" data-bind="' + k + '.compl" value="' + esc(d.compl || '') + '"></div>';
+      h += '<div class="epp-card"><label>The 10 Hardest Words Of This Month</label>' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (i) { return bind(k + '.hw' + i, i + '.'); }).join('') + putHtml(k + '.hw', 10, ws.length ? ws.slice(0, 20).map(function (w) { return w.w; }) : (window.EPPOptions ? window.EPPOptions.words[unitOf(n) - 1] : []).map(function (w) { return w[0]; })) + '<label>Lesson A In My Own Words</label>' + bind(k + '.lessA', '', 'ta', 3) + '<label>Lesson B In My Own Words</label>' + bind(k + '.lessB', '', 'ta', 3) + '<label>Proof: What I Actually Produced</label>' + bind(k + '.proof', '', 'ta', 3) + '<label>Date Completed</label><input type="date" data-bind="' + k + '.compl" value="' + esc(d.compl || '') + '">' + valChips('[data-bind="' + k + '.compl"]', [[today(), 'Today'], [addDays(today(), -1), 'Yesterday']]) + '</div>';
       if (ws.length) h += '<div class="epp-card"><h3>Your Words This Month (' + ws.length + ')</h3><p class="epp-muted">Close the planner in your mind. Try to recall each meaning before you open the list.</p><details><summary>Show The List</summary>' + ws.map(function (w) { return '<p><b>' + esc(w.w) + '</b>: ' + esc(w.m || '') + '</p>'; }).join('') + '</details></div>';
     }
     h += moodBlock(k, d);
   } else {
     var due = dueWords(n);
-    if (due.length) h += '<div class="epp-card"><h3>Recall From Earlier</h3><p class="epp-muted">The review chain: 1, 3, 7, 14 and 30 days ago. Say the meaning first, then tap to check.</p>' + due.map(function (w) { var ok = getp(S, 'days.' + n + '.rec.' + w.k.replace('.', '_')); return '<div class="epp-recall"><b>' + esc(w.w) + '</b> <span class="epp-tag">' + w.o + ' day' + (w.o > 1 ? 's' : '') + ' ago</span><details><summary>Show Meaning</summary><p>' + esc(w.m || 'No meaning saved') + '</p></details><label class="epp-chk"><input type="checkbox" data-bind="days.' + n + '.rec.' + w.k.replace('.', '_') + '"' + (ok ? ' checked' : '') + '> <span>I remembered it</span></label></div>'; }).join('') + '</div>';
+    if (due.length) h += '<div class="epp-card"><h3>Recall From Earlier</h3><p class="epp-muted">The review chain: 1, 3, 7, 14 and 30 days ago. Say the meaning first, then tap to check.</p>' + due.map(function (w) { var ok = getp(S, 'days.' + n + '.rec.' + w.k.replace('.', '_')); return '<div class="epp-recall"><b>' + esc(w.w) + '</b> <span class="epp-tag">' + w.o + ' Day' + (w.o > 1 ? 's' : '') + ' Ago</span><details><summary>Show Meaning</summary><p>' + esc(w.m || 'No meaning saved') + '</p></details><label class="epp-chk"><input type="checkbox" data-bind="days.' + n + '.rec.' + w.k.replace('.', '_') + '"' + (ok ? ' checked' : '') + '> <span>I remembered it</span></label></div>'; }).join('') + '</div>';
     else if (n > 1) h += '<div class="epp-card"><h3>Yesterday\'s Recall</h3><label>Write 3 Things From Your Last Page Without Looking Back</label>' + bind(k + '.yrec', '', 'ta', 3) + '</div>';
     h += '<div class="epp-card"><h3>Today\'s Words</h3><p class="epp-muted">Word &middot; meaning &middot; my own sentence</p>';
     for (var i = 0; i < 5; i++) { var w = wl(d)[i] || {}; h += '<div class="epp-wrow"><input data-bind="' + k + '.words.' + i + '.w" placeholder="Word" value="' + esc(w.w || '') + '"><input data-bind="' + k + '.words.' + i + '.m" placeholder="Meaning" value="' + esc(w.m || '') + '"><input data-bind="' + k + '.words.' + i + '.s" placeholder="' + esc(bankWord(w.w) ? 'Example: ' + bankWord(w.w)[2] : 'My own sentence') + '" value="' + esc(w.s || '') + '"><button type="button" class="epp-ico" data-act="say" data-w="' + esc(w.w || '') + '" aria-label="Hear word">&#9654;</button></div>'; }
@@ -477,7 +494,7 @@ function weekReview(un, n) {
   return '<div class="epp-card"><h3>Week ' + w + ' Review</h3><p class="epp-muted">This week\'s step: ' + esc(un.steps[w - 1] || '') + '</p><div class="epp-seg">' + ['Done', 'Partly Done', 'Moved On'].map(function (o) { return '<button type="button" class="' + (getp(S, k + '.st') === o ? 'on' : '') + '" data-act="setv" data-path="' + k + '.st" data-v="' + o + '"><b>' + o + '</b></button>'; }).join('') + '</div><label>Hardest Day And Why</label>' + bind(k + '.hard') + '<label>What I Can Do Now That I Could Not Do Last Week</label>' + bind(k + '.can', '', 'ta', 2) + '<label>One Change For Next Week</label>' + bind(k + '.chg') + '</div>';
 }
 function moodBlock(k, d) {
-  return '<div class="epp-card"><label>Minutes I Practised</label><input type="number" min="0" max="240" data-bind="' + k + '.mins" value="' + esc(d.mins || '') + '"><label>How I Felt Today (1 Hard, 5 Easy)</label>' + scale(k + '.mood', 5) + '<label>One Win From Today</label>' + bind(k + '.win') + '</div>';
+  return '<div class="epp-card"><label>Minutes I Practised</label><input type="number" min="0" max="240" data-bind="' + k + '.mins" value="' + esc(d.mins || '') + '">' + minChips('[data-bind="' + k + '.mins"]') + '<label>How Did It Feel Today?</label>' + faces(k + '.mood') + '<label>One Win From Today</label>' + bind(k + '.win') + '</div>';
 }
 function faces(path) {
   var v = +getp(S, path) || 0, f = ['Hard', 'Tricky', 'Okay', 'Good', 'Great'], h = '<div class="epp-scale faces">';
@@ -529,7 +546,7 @@ V.base = function () {
 
 V.goals = function () {
   var h = head('My Goals', 'home', 'Specific, measurable, achievable, relevant, time-bound.');
-  h += '<div class="epp-card"><h3>My Six-Month Goals</h3>' + [0, 1, 2].map(function (i) { return '<label>Goal ' + (i + 1) + ': Rewritten As A SMART Sentence</label>' + bind('goalsx.g' + i, '', 'ta', 2); }).join('') + '<label>How I Will Measure Each One</label>' + bind('goalsx.measure', '', 'ta', 3) + '</div>';
+  h += '<div class="epp-card"><h3>My Six-Month Goals</h3>' + [0, 1, 2].map(function (i) { return '<label>Goal ' + (i + 1) + ': Write It As A SMART Sentence</label>' + bind('goalsx.g' + i, '', 'ta', 2); }).join('') + '<label>How I Will Measure Each One</label>' + bind('goalsx.measure', '', 'ta', 3) + '</div>';
   h += '<div class="epp-card"><h3>My Six-Month Roadmap</h3>' + ['Months 1 And 2: Foundation', 'Months 3 And 4: Expansion', 'Months 5 And 6: Fluency'].map(function (t, i) { return '<label>' + t + '</label>' + bind('goalsx.road' + i); }).join('') + '<label>The One Thing That Must Be True On Day 180</label>' + bind('goalsx.day180') + '</div>';
   h += '<div class="epp-card"><h3>Milestones</h3>' + [30, 60, 120, 180].map(function (d) { return '<label>Day ' + d + ': Proof I Will Show Myself</label>' + bind('goalsx.m' + d); }).join('') + '</div>';
   h += '<div class="epp-card"><h3>Obstacles And Rewards</h3><label>Three Obstacles I Already Expect</label>' + bind('goalsx.obs', '', 'ta', 3) + '<label>My Plan For A Missed Day</label>' + bind('goalsx.missday', '', 'ta', 2) + '<label>How I Restart After A Missed Week</label>' + bind('goalsx.missweek', '', 'ta', 2) + '<label>Rewards For Day 30, 90 And 180</label>' + bind('goalsx.rew', '', 'ta', 2) + '</div>';
@@ -629,8 +646,8 @@ V.more = function () {
   var h = head(KIDS ? 'For Parents' : 'More', 'home'), pr = S.profile;
   h += '<div class="epp-card"><h3>How It Works</h3><p class="epp-muted">What to do each day, and where everything comes from.</p><button class="epp-btn" data-act="go" data-to="map">Open The Guide</button></div>' + resourcesHtml();
   h += '<div class="epp-card"><h3>Colour Theme</h3>' + themeSwatches() + styleOpts() + '<label>Home Page Style</label><div class="epp-seg"><button type="button" class="' + (S.profile.home !== 'classic' ? 'on' : '') + '" data-act="homestyle" data-v="dash"><b>Dashboard</b></button><button type="button" class="' + (S.profile.home === 'classic' ? 'on' : '') + '" data-act="homestyle" data-v="classic"><b>Classic</b></button></div></div>';
-  h += '<div class="epp-card"><h3>Daily Reminder</h3><p class="epp-muted">Add a daily reminder to your phone calendar, at the time you choose.</p><label>Reminder Time</label><input type="time" id="rm-time" value="' + esc((S.profile.remind) || (KIDS ? '17:00' : '20:00')) + '"><button class="epp-btn alt" data-act="remind">Add Daily Reminder</button></div><div class="epp-card"><h3>Peasy Guide</h3><p class="epp-muted">Peasy explains everything in Urdu.</p><button class="epp-btn gold" data-act="gtour">Take The Tour Again</button><button class="epp-btn alt" data-act="gopen">Ask Peasy A Question</button></div>';
-  h += '<div class="epp-card"><h3>My Details</h3><label>Name</label><input data-bind="profile.name" value="' + esc(pr.name || '') + '"><label>Start Date</label><input type="date" data-bind="profile.start" value="' + esc(pr.start || '') + '">' + (KIDS ? '<label>Level</label><div class="epp-seg">' + M.tracks.map(function (t) { return '<button type="button" class="' + ((pr.track || 'a1') === t.k ? 'on' : '') + '" data-act="track2" data-v="' + t.k + '"><b>' + t.name + '</b><span>' + t.ages + '</span></button>'; }).join('') + '</div>' : '<label>Daily Minutes</label><input type="number" data-bind="profile.mins" value="' + esc(pr.mins || 20) + '">') + '</div>';
+  h += '<div class="epp-card"><h3>Daily Reminder</h3><p class="epp-muted">Add a daily reminder to your phone calendar, at the time you choose.</p><label>Reminder Time</label><input type="time" id="rm-time" value="' + esc((S.profile.remind) || (KIDS ? '17:00' : '20:00')) + '">' + valChips('#rm-time', [['07:00', '7:00 AM'], ['13:00', '1:00 PM'], ['17:00', '5:00 PM'], ['20:00', '8:00 PM'], ['21:30', '9:30 PM']]) + '<button class="epp-btn alt" data-act="remind">Add Daily Reminder</button></div><div class="epp-card"><h3>Peasy Guide</h3><p class="epp-muted">Peasy explains everything in Urdu.</p><button class="epp-btn gold" data-act="gtour">Take The Tour Again</button><button class="epp-btn alt" data-act="gopen">Ask Peasy A Question</button></div>';
+  h += '<div class="epp-card"><h3>My Details</h3><label>Name</label><input data-bind="profile.name" value="' + esc(pr.name || '') + '"><label>Start Date</label><input type="date" data-bind="profile.start" value="' + esc(pr.start || '') + '">' + (KIDS ? '<label>Level</label><div class="epp-seg">' + M.tracks.map(function (t) { return '<button type="button" class="' + ((pr.track || 'a1') === t.k ? 'on' : '') + '" data-act="track2" data-v="' + t.k + '"><b>' + t.name + '</b><span>' + t.ages + '</span></button>'; }).join('') + '</div>' : '<label>Daily Minutes</label><input type="number" data-bind="profile.mins" value="' + esc(pr.mins || 20) + '">' + minChips('[data-bind="profile.mins"]') + '') + '</div>';
   if (KIDS) h += '<div class="epp-card"><h3>Voice Helper</h3><p class="epp-muted">Children can tap a character, a word, or the Listen button to hear the task. No grown-up needed.</p><label class="epp-chk"><input type="checkbox" data-bind="profile.autoread"' + (pr.autoread ? ' checked' : '') + '> <span>Read each day\'s task aloud automatically</span></label><button class="epp-btn alt" data-act="testvoice">Test The Voice</button><p class="epp-muted">Urdu is spoken when this phone has an Urdu voice, or when a recorded Urdu voice has been added to the planner.</p></div>';
   h += '<div class="epp-card"><h3>Access Code</h3>' + (hasCode() ? '<p class="epp-ok">Active: <code>' + esc(S.code) + '</code></p><p class="epp-muted">Your progress is backed up online with this code. Use the same code on a new phone to bring everything back.</p><button class="epp-btn alt" data-act="backup">Back Up Now</button> <button class="epp-btn alt" data-act="restore">Restore From Backup</button>' : '<p>Enter the code you received to unlock every ' + M.unit_word.toLowerCase() + '.</p><button class="epp-btn" data-act="go" data-to="code">Enter Code</button>') + '</div>';
   h += '<div class="epp-card"><h3>Back Up On This Phone</h3><p class="epp-muted">Save a file with all your progress, or load one.</p><button class="epp-btn alt" data-act="export">Save Backup File</button> <label class="epp-btn alt">Load Backup File<input type="file" accept="application/json" data-act="import" hidden></label></div>';
@@ -934,7 +951,7 @@ V.dash = function () {
   h += '<div class="d6 dstack">' + dTile('', 'words', 'Word Strength', rc + ' Cards', rc ? dashRows([['New', bx[0]], ['Learning', bx[1]], ['Growing', bx[2]], ['Strong', bx[3]], ['Mastered', bx[4]]]) : '<p class="epp-muted">Play your word cards. The words you remember move from New to Mastered.</p><button class="pill" data-act="go" data-to="review">' + (KIDS ? 'Word Cards' : 'Smart Review') + '</button>');
   h += dTile('', 'pledge', 'How I Felt', mc ? 'Average ' + st.mood : '', mc ? dashRows([['Great', md[4]], ['Good', md[3]], ['Okay', md[2]], ['Tricky', md[1]], ['Hard', md[0]]]) : '<p class="epp-muted">Mark how you felt on each day page and it shows here.</p>') + '</div>';
   h += dTile('d12', 'cert', 'My Medals', got + ' Of ' + ms.length, '<div class="epp-medals dmed">' + ms.map(function (m) { return '<div class="epp-medal ' + (m[2] ? 'on' : '') + '">' + medalSvg(m[2]) + '<b>' + esc(m[0]) + '</b>' + esc(m[1]) + '</div>'; }).join('') + '</div>');
-  if (!KIDS) { var rd = bk.filter(function (b) { return b.status === 'reading'; }).slice(0, 4); h += dTile('d6', 'lib', 'My Books', bd + ' Of ' + goalBooks(), (rd.length ? '<div class="dmon">' + rd.map(function (b) { var p = b.pages ? Math.min(1, (+b.page || 0) / b.pages) : 0; return '<div><span class="a">' + esc(b.title) + '</span><span class="b"><i style="width:' + p * 100 + '%"></i></span><span class="c">' + Math.round(p * 100) + '%</span></div>'; }).join('') + '</div>' : '<p class="epp-muted">No book on the go right now.</p>') + '<button class="pill" data-act="go" data-to="shelf">My Bookshelf</button>'); }
+  if (!KIDS) { var rd = bk.filter(function (b) { return b.status === 'reading'; }).slice(0, 4); h += dTile('d6', 'lib', 'My Books', bd + ' Of ' + goalBooks(), (rd.length ? '<div class="dmon">' + rd.map(function (b) { var p = b.pages ? Math.min(1, (+b.page || 0) / b.pages) : 0; return '<div><span class="a">' + esc(b.title) + '</span><span class="b"><i style="width:' + p * 100 + '%"></i></span><span class="c">' + Math.round(p * 100) + '%</span></div>'; }).join('') + '</div>' : '<p class="epp-muted">You are not reading a book right now.</p>') + '<button class="pill" data-act="go" data-to="shelf">My Bookshelf</button>'); }
   h += dTile(KIDS ? 'd12' : 'd6', 'stickers', 'My Growth Tree', TREE_NAMES[stg], '<div class="epp-treecard">' + treeSvg(stg) + '<p class="epp-muted">' + (stg < 6 ? Math.max(1, Math.ceil((stg + 1) * TOTAL / 7) - st.done) + ' more finished days and it grows again.' : 'Your tree is fully grown. What a journey!') + '</p></div>');
   var hm2 = heat().replace('<div class="epp-card"><h3>Journey Map</h3>', '').replace(/<\/div>$/, '');
   h += dTile('d12', 'units', 'Journey Map', st.done + ' Of ' + TOTAL, hm2) + dTile('d12', 'palette', 'Colours And Style', '', themeSwatches() + styleOpts()) + '</div>';
@@ -1089,7 +1106,7 @@ function checkTile(ts) {
   var n = ts.n, rv = ts.rev > 0;
   return '<div class="epp-glasscard t-check"><div class="gh"><i>' + icon('today') + '</i><b>Today</b><span class="chip">Day ' + n + ' Of ' + TOTAL + '</span></div>'
     + chk('task', ts.done, 'Do Today\'s Task', ts.done ? 'Finished' : 'Open the day page', 'day/' + n) + chk('words', ts.words >= 5, 'Write 5 New Words', ts.words + ' of 5 words', 'day/' + n) + chk('say', ts.say >= 3, 'Say Them Aloud 3 Times', ts.say + ' of 3 times', 'day/' + n) + chk('rev', rv, 'Review Your Cards', rv ? ts.rev + ' reviewed' : revDue().length ? plural(revDue().length, 'card') + ' waiting' : 'No cards due today', 'review') + chk('mins', ts.mins >= ts.goal, 'Practise ' + ts.goal + ' Minutes', ts.mins + ' of ' + ts.goal + ' minutes', 'day/' + n)
-    + dayDoneBtn(ts) + tickHint() + nextBtn(ts) + '</div>';
+    + dayDoneBtn(ts) + tickHint() + nextBtn(ts) + SPRIG + '</div>';
 }
 /* first card: who, which day, the task itself and one big button */
 function sceneTile(st) {
@@ -1099,7 +1116,7 @@ function sceneTile(st) {
 }
 /* three things that matter most today */
 function topTile(ts) {
-  var d = ts.d || {}, tk = d.tk || {}, p = 'days.' + ts.n + '.', ph = ['For example: finish today\'s task', 'For example: call a friend in English', 'For example: read two pages'];
+  var d = ts.d || {}, tk = d.tk || {}, p = 'days.' + ts.n + '.', ph = ['For example: finish today\'s task', 'For example: call a friend', 'For example: read two pages'];
   return '<div class="epp-glasscard t-top"><div class="gh"><i>' + icon('goals') + '</i><b>My Top 3 Today</b></div>' + [0, 1, 2].map(function (i) { return '<div class="tp"><label class="tb"><input type="checkbox" aria-label="Done: number ' + (i + 1) + '" data-bind="' + p + 'tk.top' + i + '"' + (tk['top' + i] === 1 ? ' checked' : '') + '><i>' + TICK + '</i></label><input data-bind="' + p + 'top.t' + i + '" maxlength="90" aria-label="Number ' + (i + 1) + ' for today" placeholder="' + ph[i] + '" value="' + esc((d.top || {})['t' + i] || '') + '"></div>' + optHtml(p + 'top.t' + i); }).join('') + '</div>';
 }
 function heroTile(st) {
@@ -1111,7 +1128,7 @@ function kidsCheck(ts) {
   var n = ts.n, d = ts.d || {};
   return '<div class="epp-glasscard t-check"><div class="gh"><i>' + icon('today') + '</i><b>Today</b><span class="chip">Day ' + n + ' Of ' + TOTAL + '</span></div>'
     + chk('task', ts.done, 'Do Today\'s Adventure', ts.done ? 'Finished' : 'Open the page', 'day/' + n) + chk('heard', !!d.heard, 'Listen To The Task', d.heard ? 'You heard it' : 'Tap Listen on the page', 'day/' + n) + chk('mins', ts.mins >= ts.goal, 'Practise ' + ts.goal + ' Minutes', ts.mins + ' of ' + ts.goal + ' minutes', 'day/' + n) + chk('rev', ts.rev > 0, 'Play Word Cards', ts.rev > 0 ? ts.rev + ' played' : 'Flip some cards', 'review')
-    + dayDoneBtn(ts) + tickHint() + nextBtn(ts) + '</div>';
+    + dayDoneBtn(ts) + tickHint() + nextBtn(ts) + SPRIG + '</div>';
 }
 function jarTile() {
   var ws = weekStart(0), byDate = {}, cnt = 0, i, cells = ''; Object.keys(S.days).forEach(function (k) { var d = S.days[k]; if (d.done && d.dt && !byDate[d.dt]) byDate[d.dt] = +k; });
@@ -1148,7 +1165,9 @@ V.week = function () {
 
 function sidebar(v) {
   var it = KIDS ? [['home', 'Today', 'today'], ['dash', 'Dashboard', 'progress'], ['review', 'Word Cards', 'review'], ['units', M.unit_word + 's', 'units'], ['words', 'My Words', 'words'], ['voice', 'My Voice', 'voice']].concat(S.profile.track === 'pre' ? [['pguide', 'Parent Guide', 'guide']] : []).concat([['stickers', 'Sticker Book', 'stickers'], ['pledge', 'My Promise', 'pledge'], ['progress', 'Progress', 'cert'], ['map', 'How It Works', 'guide'], ['more', 'For Parents', 'assess']]) : [['home', 'Today', 'today'], ['week', 'My Week', 'timer'], ['review', 'Review', 'review'], ['dash', 'Dashboard', 'progress'], ['units', M.unit_word + 's', 'units'], ['lib', 'Library', 'lib'], ['words', 'Words', 'index'], ['goals', 'Goals', 'goals'], ['shelf', 'Bookshelf', 'words'], ['notes', 'Notes', 'notes'], ['reset', 'Sunday Reset', 'pledge'], ['progress', 'Progress', 'cert'], ['map', 'How It Works', 'guide'], ['more', 'More', 'assess']];
-  return '<aside class="epp-side"><div class="sb">' + markHtml() + '<div><b>' + (KIDS ? 'Adventure' : 'Easy Peasy') + '</b><span>Planner</span></div></div>' + it.map(function (i) { var g = { home: 'Every Day', units: 'Learn', stickers: 'Mine', goals: 'Mine' }[i[0]]; if (g === 'Mine' && KIDS !== (i[0] === 'stickers')) g = ''; return (g ? '<p class="sg">' + g + '</p>' : '') + '<button class="' + (i[0] === v ? 'on' : '') + '" data-act="go" data-to="' + i[0] + '"><i>' + icon(i[2]) + '</i>' + esc(i[1]) + '</button>'; }).join('') + '<button class="sbg" data-act="gopen"><i>' + icon('guide') + '</i>Ask Peasy</button></aside>';
+  var fold = KIDS ? ['stickers', 'pledge', 'progress'] : ['goals', 'shelf', 'notes', 'reset', 'progress'], open = fold.indexOf(v) >= 0 || S.profile.menu === 1;
+  function row(i) { return '<button class="' + (i[0] === v ? 'on' : '') + '" data-act="go" data-to="' + i[0] + '"><i>' + icon(i[2]) + '</i>' + esc(i[1]) + '</button>'; }
+  return '<aside class="epp-side"><div class="sb">' + markHtml() + '<div><b>' + (KIDS ? 'Adventure' : 'Easy Peasy') + '</b><span>Planner</span></div></div>' + it.filter(function (i) { return fold.indexOf(i[0]) < 0; }).map(function (i) { var g = { home: 'Every Day', units: 'Learn', map: 'Help' }[i[0]], x = ''; if (i[0] === 'map') x = '<button class="sfold" data-act="sfold" aria-expanded="' + open + '"><i>' + icon('goals') + '</i>My Pages<u>' + (open ? '&minus;' : '+') + '</u></button><div class="sfd"' + (open ? '' : ' hidden') + '>' + it.filter(function (q) { return fold.indexOf(q[0]) >= 0; }).map(row).join('') + '</div>'; return x + (g ? '<p class="sg">' + g + '</p>' : '') + row(i); }).join('') + '<button class="sbg" data-act="gopen"><i>' + icon('guide') + '</i>Ask Peasy</button></aside>';
 }
 
 /* ---------- themes (colour sets for the glass look) ---------- */
@@ -1167,7 +1186,7 @@ function fxHtml() {
 function optSeg(act, cur, list) { return '<div class="epp-seg lookseg">' + list.map(function (o) { return '<button type="button" class="' + (cur === o[0] ? 'on' : '') + '" data-act="' + act + '" data-v="' + o[0] + '"><b>' + o[1] + '</b></button>'; }).join('') + '</div>'; }
 function lookKey() { return S.profile.look || 'glass'; }
 function animKey() { return S.profile.anim || 'on'; }
-function styleOpts() { return '<p class="thg">Card Style</p>' + optSeg('look', lookKey(), [['glass', 'Glass'], ['crystal', 'Crystal'], ['soft', 'Soft']]) + '<p class="thg">Animation</p>' + optSeg('anim', animKey(), [['on', 'Full'], ['calm', 'Calm'], ['off', 'Off']]); }
+function styleOpts() { return '<p class="thg">Page Style</p>' + optSeg('paper', paperKey(), [['on', 'Scrapbook'], ['off', 'Plain']]) + '<p class="thg">Card Style</p>' + optSeg('look', lookKey(), [['glass', 'Glass'], ['crystal', 'Crystal'], ['soft', 'Soft']]) + '<p class="thg">Animation</p>' + optSeg('anim', animKey(), [['on', 'Full'], ['calm', 'Calm'], ['off', 'Off']]); }
 function enterFx() { root.classList.remove('epp-enter'); void root.offsetWidth; root.classList.add('epp-enter'); clearTimeout(enterFx.t); enterFx.t = setTimeout(function () { root.classList.remove('epp-enter'); }, 2200); }
 /* dashboard: cards rise as they come into view, and lean a little towards the mouse */
 /* what every card is, and where its content comes from */
@@ -1201,7 +1220,7 @@ var MAPA = [
   ['review', 'Review Cards', 'review', 'They are made from your words', 'The words you write turn into cards and come back after 1, 3, 7, 14 and 30 days.', 'جو الفاظ آپ لکھتے ہیں وہ خود کارڈ بن جاتے ہیں اور 1، 3، 7، 14 اور 30 دن بعد واپس آتے ہیں۔'],
   ['units', 'Lessons', 'units', 'The planner gives them', 'Open Months and choose a month. Each month has a grammar lesson, a speaking lesson and a mission.', 'سبق "Months" میں ہیں۔ ہر مہینے میں ایک گرامر کا سبق، ایک بولنے کا سبق اور ایک مشن ہے۔'],
   ['lib', 'Word Lists And Rules', 'lib', 'The planner gives them', 'The Library has word lists, an English and Urdu glossary, grammar, sounds and common mistakes.', 'لائبریری میں الفاظ کی فہرستیں، انگریزی اردو معنی، گرامر، آوازیں اور عام غلطیاں موجود ہیں۔'],
-  ['words', 'Books', 'shelf', 'You add them', 'Use any English book, story or article you have. Type its name and your pages. The planner keeps the record; it does not hold the book itself.', 'اپنی کوئی بھی انگریزی کتاب یا کہانی پڑھیں۔ یہاں صرف اس کا نام اور صفحے لکھیں۔ کتاب پلانر کے اندر نہیں ہے۔'],
+  ['words', 'Books', 'shelf', 'You choose or add them', 'Tap Add A Book to choose a free classic and read it online, or type the name of any English book you have. The planner keeps the record of your reading.', '"Add A Book" دبائیں، مفت کتاب چنیں اور آن لائن پڑھیں، یا اپنی کتاب کا نام لکھیں۔ پلانر آپ کے پڑھنے کا ریکارڈ رکھتا ہے۔'],
   ['timer', 'Practice Minutes', 'day', 'The timer adds them', 'Start the timer on the day page, or set the minutes yourself on the Today screen.', 'دن کے صفحے پر ٹائمر چلائیں تو منٹ خود جمع ہوتے ہیں۔ چاہیں تو خود بھی لکھ سکتے ہیں۔'],
   ['voice', 'Voice Recordings', 'voice', 'You record them', 'Record on Day 1 and at the end, then listen to both. Recordings stay on this phone.', 'پہلے دن اور آخر میں اپنی آواز ریکارڈ کریں اور دونوں سنیں۔ ریکارڈنگ اسی فون میں رہتی ہے۔'],
   ['goals', 'Goals', 'goals', 'You write them', 'Write your goals once. They then show on your Today screen.', 'اپنے مقاصد ایک بار لکھ دیں۔ پھر وہ روز پہلے صفحے پر نظر آئیں گے۔'],
@@ -1246,7 +1265,7 @@ function themeSwatches() {
   function row(l) { return '<div class="epp-colors">' + l.map(function (t) { return '<button type="button" style="background:linear-gradient(145deg,' + t[2][0] + ',' + t[2][1] + ')" class="' + (themeKey() === t[0] ? 'on' : '') + '" data-act="theme" data-v="' + t[0] + '" aria-label="' + t[1] + '" title="' + t[1] + '"></button>'; }).join('') + '</div>'; }
   return '<p class="thg">Soft Pastel Glass</p>' + row(LTHEMES) + '<p class="thg">Bright Glass</p>' + row(KIDS ? KTHEMES : THEMES) + '<p class="epp-muted thn">' + esc(THL().filter(function (t) { return t[0] === themeKey(); })[0][1]) + '</p>';
 }
-function applyTheme() { root.setAttribute('data-theme', themeKey()); root.setAttribute('data-tone', isLight() ? 'light' : 'deep'); root.setAttribute('data-look', lookKey()); root.setAttribute('data-anim', animKey()); var fx = $('.epp-fx'); if (fx) fx.outerHTML = fxHtml(); if (!KIDS) root.setAttribute('data-shelf', S.profile.shelf || 'walnut'); }
+function applyTheme() { root.setAttribute('data-theme', themeKey()); root.setAttribute('data-tone', isLight() ? 'light' : 'deep'); root.setAttribute('data-look', lookKey()); root.setAttribute('data-anim', animKey()); root.setAttribute('data-paper', paperKey()); var fx = $('.epp-fx'); if (fx) fx.outerHTML = fxHtml(); if (!KIDS) root.setAttribute('data-shelf', S.profile.shelf || 'walnut'); }
 
 /* ---------- growth tree (grows with finished days) ---------- */
 var TREE_NAMES = ['Seed', 'Sprout', 'Seedling', 'Sapling', 'Young Tree', 'Blossom Tree', 'Grand Tree'];
@@ -1272,6 +1291,16 @@ function sceneSvg() {
 
 /* ---------- my library: bookshelf ---------- */
 var BOOKCOL = ['#e86f8f', '#f4a259', '#f2cf66', '#6cc08a', '#5aa9e6', '#9b87f5', '#e07be0', '#4fb5a5', '#d9534f', '#3d6f9e'];
+/* free books: old classics on Project Gutenberg, counted in chapters or stories, not pages */
+function unitName(b) { return b.unit || 'Page'; }
+function readBtn(b, cls) { return b.url && /^https:\/\/www\.gutenberg\.org\//.test(b.url) ? '<a class="epp-btn ' + (cls || '') + '" href="' + esc(b.url) + '" target="_blank" rel="noopener">Read Free Online</a>' : ''; }
+function freeBooks() {
+  var L = window.EPPOptions ? window.EPPOptions.books || [] : []; if (!L.length) return '';
+  var have = {}; books().forEach(function (b) { have[b.title] = 1; });
+  return '<div class="epp-card"><h3>Free Books To Choose From</h3><p class="epp-muted">Old classics, free to read online. Tap one to put it on your shelf. The levels are our own guide.</p><p class="epp-ur">یہ پرانی مشہور کتابیں آن لائن مفت پڑھی جا سکتی ہیں۔ کتاب چنیں، وہ آپ کی شیلف میں آ جائے گی۔</p><div class="fbooks">' + L.map(function (b, i) {
+    return '<div class="fb">' + book3d({ title: b[0], author: b[1], color: BOOKCOL[i % BOOKCOL.length], id: 'f' + i, type: 'Book' }) + '<div><b>' + esc(b[0]) + '</b><span>' + esc(b[1]) + '</span><p>' + esc(b[6]) + '</p><small class="pill2">Level ' + b[2] + '</small> <small class="pill2">' + b[3] + ' ' + (b[3] === 1 ? b[4] : b[4] === 'Story' ? 'Stories' : b[4] + 's') + '</small></div>' + (have[b[0]] ? '<button type="button" class="epp-btn alt" disabled>On Your Shelf</button>' : '<button type="button" class="epp-btn" data-act="bkfree" data-i="' + i + '" aria-label="Add ' + esc(b[0]) + '">Add To My Shelf</button>') + '</div>';
+  }).join('') + '</div></div>';
+}
 var BKTYPES = ['Book', 'Graded Reader', 'Story', 'Article', 'Other'], LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 var BK = { sel: '', add: false, tab: 'prog', ns: { color: BOOKCOL[0], type: 'Book', level: 'B1', status: 'reading' }, filter: 'all' };
 var BKT = { run: false, sec: 0, id: 0, asked: false };
@@ -1292,7 +1321,7 @@ function book3d(b, cls) {
   return '<div class="bk3 ' + (cls || '') + '" style="--bc:' + esc(b.color || BOOKCOL[0]) + '"><div class="f"><div class="tt"><small>' + esc(b.type || 'Book') + '</small><b>' + esc(b.title) + '</b><span>' + esc(b.author || '') + '</span></div>' + artSvg(b) + '<i class="rib"></i></div><div class="pgs"></div><div class="spn"></div><div class="bkb"></div></div>';
 }
 function spine(b) {
-  var v = hsh(b.id) % 3, h = 134 + Math.min(70, Math.round((b.pages || 150) / 6)), w = 40 + Math.min(34, Math.round((b.pages || 150) / 14)), lean = hsh(b.id + 't') % 8 === 0 ? ' lean' : '';
+  var v = hsh(b.id) % 3, h = 134 + Math.min(70, Math.round((b.unit ? 150 : b.pages || 150) / 6)), w = 40 + Math.min(34, Math.round((b.unit ? 150 : b.pages || 150) / 14)), lean = hsh(b.id + 't') % 8 === 0 ? ' lean' : '';
   var bg = 'linear-gradient(90deg,rgba(255,255,255,.34),rgba(255,255,255,.04) 16%,rgba(0,0,0,.12) 70%,rgba(0,0,0,.4)),' + esc(b.color || BOOKCOL[0]);
   return '<button class="bk v' + v + (BK.sel === b.id ? ' sel' : '') + lean + '" data-act="bksel" data-id="' + b.id + '" style="height:' + h + 'px;width:' + w + 'px;background:' + bg + '" title="' + esc(b.title) + '"><i class="bn t"></i><span>' + esc(b.title) + '</span><i class="bn b"></i>' + (v === 2 ? '<u></u>' : '') + '</button>';
 }
@@ -1304,7 +1333,7 @@ var PROPS = [
 function shelfRow(list, empty, pi, extra) { return '<div class="rowwrap"><div class="epp-shelf">' + (list.length ? list.map(spine).join('') : '<p class="epp-muted">' + esc(empty) + '</p>') + '</div><div class="props">' + (extra || PROPS[pi % PROPS.length]) + '</div></div><div class="board"></div>'; }
 function readingItem(b) {
   var pct = b.pages ? Math.round(bookRead(b) / b.pages * 100) : 0;
-  return '<button class="rn' + (BK.sel === b.id ? ' sel' : '') + '" data-act="bksel" data-id="' + b.id + '">' + book3d(b) + '<div class="ri"><h4>' + esc(b.title) + '</h4><span>' + esc(b.author || '') + '</span><b>Page ' + bookRead(b) + ' of ' + b.pages + '</b><div class="cbar"><i style="width:' + pct + '%"></i></div></div></button>';
+  return '<button class="rn' + (BK.sel === b.id ? ' sel' : '') + '" data-act="bksel" data-id="' + b.id + '">' + book3d(b) + '<div class="ri"><h4>' + esc(b.title) + '</h4><span>' + esc(b.author || '') + '</span><b>' + unitName(b) + ' ' + bookRead(b) + ' of ' + b.pages + '</b><div class="cbar"><i style="width:' + pct + '%"></i></div></div></button>';
 }
 function bookRead(b) { return b.status === 'done' ? b.pages : (b.page || 0); }
 function daysBetween(a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000); }
@@ -1315,14 +1344,14 @@ function stars(b) { var s = ''; for (var i = 1; i <= 5; i++) s += '<button type=
 function chipSet(act, list, cur) { return '<div class="chipset">' + list.map(function (x) { return '<button type="button" class="' + (x === cur ? 'on' : '') + '" data-act="' + act + '" data-v="' + x + '">' + x + '</button>'; }).join('') + '</div>'; }
 function bookPanel(b) {
   var pct = b.pages ? Math.min(100, Math.round(bookRead(b) / b.pages * 100)) : 0, pace = '';
-  if (b.status === 'reading' && b.target) { var left = Math.max(1, daysBetween(today(), b.target)), need = Math.max(0, b.pages - b.page); pace = '<p class="pace"><b>' + Math.ceil(need / left) + ' pages a day</b> to finish by ' + fmt(b.target) + ' (' + plural(left, 'day') + ' left)</p>'; }
-  var h = '<div class="epp-card epp-bkpanel"><div class="bkhead">' + cover(b) + '<div class="bki"><p class="epp-mono">' + ({ want: 'Want To Read', reading: 'Reading Now', done: 'Finished' })[b.status] + (b.level ? ' &middot; ' + esc(b.level) : '') + '</p><h2>' + esc(b.title) + '</h2>' + (b.author ? '<p class="epp-muted">' + esc(b.author) + '</p>' : '') + stars(b) + '<div class="epp-row" style="justify-content:flex-start">' + (b.status === 'want' ? '<button class="epp-btn" data-act="bkstatus" data-v="reading">Start Reading</button>' : '') + (b.status === 'reading' ? '<button class="epp-btn" data-act="bkstatus" data-v="done">Mark As Finished</button>' : '') + (b.status === 'done' ? '<button class="epp-btn alt" data-act="bkstatus" data-v="reading">Read It Again</button>' : '') + '<button class="epp-btn alt" data-act="bkdel">Remove</button></div></div>' + ring(pct / 100, pct + '%', 'Read') + '</div>';
+  if (b.status === 'reading' && b.target) { var left = Math.max(1, daysBetween(today(), b.target)), need = Math.max(0, b.pages - b.page); pace = '<p class="pace"><b>' + Math.ceil(need / left) + ' ' + (b.unit ? (Math.ceil(need / left) === 1 ? b.unit.toLowerCase() : b.unit === 'Story' ? 'stories' : 'chapters') : 'pages') + ' a day</b> to finish by ' + fmt(b.target) + ' (' + plural(left, 'day') + ' left)</p>'; }
+  var h = '<div class="epp-card epp-bkpanel"><div class="bkhead">' + cover(b) + '<div class="bki"><p class="epp-mono">' + ({ want: 'Want To Read', reading: 'Reading Now', done: 'Finished' })[b.status] + (b.level ? ' &middot; ' + esc(b.level) : '') + '</p><h2>' + esc(b.title) + '</h2>' + (b.author ? '<p class="epp-muted">' + esc(b.author) + '</p>' : '') + stars(b) + '<div class="epp-row" style="justify-content:flex-start">' + (b.status === 'want' ? '<button class="epp-btn" data-act="bkstatus" data-v="reading">Start Reading</button>' : '') + (b.status === 'reading' ? '<button class="epp-btn" data-act="bkstatus" data-v="done">Mark As Finished</button>' : '') + (b.status === 'done' ? '<button class="epp-btn alt" data-act="bkstatus" data-v="reading">Read It Again</button>' : '') + readBtn(b) + '<button class="epp-btn alt" data-act="bkdel">Remove</button></div></div>' + ring(pct / 100, pct + '%', 'Read') + '</div>';
   h += '<div class="epp-seg bktabs">' + [['prog', 'Progress'], ['words', 'Words (' + b.words.length + ')'], ['quotes', 'Quotes (' + b.quotes.length + ')'], ['notes', 'Notes']].map(function (t) { return '<button type="button" class="' + (BK.tab === t[0] ? 'on' : '') + '" data-act="bktab" data-v="' + t[0] + '"><b>' + t[1] + '</b></button>'; }).join('') + '</div>';
   if (BK.tab === 'prog') {
-    h += '<div class="cnt"><button class="rb" data-act="bkpage" data-d="-10" aria-label="Minus ten pages">&minus;</button><div class="cnum"><span class="epp-dot" id="bk-n">' + bookRead(b) + '</span><small id="bk-s">Page ' + bookRead(b) + ' of ' + b.pages + '</small></div><button class="rb big" data-act="bkpage" data-d="10" aria-label="Plus ten pages">+</button></div><div class="cbar"><i id="bk-f" style="width:' + pct + '%"></i></div>';
-    h += '<div class="epp-row"><button class="epp-btn alt" data-act="bkpage" data-d="1">+ 1 Page</button><button class="epp-btn alt" data-act="bkpage" data-d="5">+ 5 Pages</button><button class="epp-btn alt" data-act="bkpage" data-d="25">+ 25 Pages</button></div>' + pace;
-    h += '<label>Finish By (Optional)</label><input type="date" data-bind="books.' + bookIdx(b.id) + '.target" value="' + esc(b.target || '') + '">';
-    h += '<div class="bksess"><p class="epp-mono">Reading Session</p><div class="sessrow"><span class="epp-dot" id="bks-t">' + bkFmt(BKT.sec) + '</span><button class="epp-btn' + (BKT.run ? ' alt' : '') + '" data-act="bkread" id="bks-b">' + (BKT.run ? 'Stop' : 'Start Reading') + '</button></div>' + (BKT.asked ? '<div class="sessform"><label>Pages You Read In This Session</label><input id="bks-p" type="number" min="0" max="500" value="10"><button class="epp-btn" data-act="bksess">Save Session</button></div>' : '') + '<p class="epp-muted">The minutes are added to today\'s practice.</p></div>';
+    h += '<div class="cnt"><button class="rb" data-act="bkpage" data-d="' + (b.unit ? -1 : -10) + '" aria-label="' + (b.unit ? 'Minus one' : 'Minus ten pages') + '">&minus;</button><div class="cnum"><span class="epp-dot" id="bk-n">' + bookRead(b) + '</span><small id="bk-s">' + unitName(b) + ' ' + bookRead(b) + ' of ' + b.pages + '</small></div><button class="rb big" data-act="bkpage" data-d="' + (b.unit ? 1 : 10) + '" aria-label="' + (b.unit ? 'Plus one' : 'Plus ten pages') + '">+</button></div><div class="cbar"><i id="bk-f" style="width:' + pct + '%"></i></div>';
+    h += b.unit ? pace : '<div class="epp-row"><button class="epp-btn alt" data-act="bkpage" data-d="1">+ 1 Page</button><button class="epp-btn alt" data-act="bkpage" data-d="5">+ 5 Pages</button><button class="epp-btn alt" data-act="bkpage" data-d="25">+ 25 Pages</button></div>' + pace;
+    h += '<label>Finish By (Optional)</label><input type="date" data-bind="books.' + bookIdx(b.id) + '.target" value="' + esc(b.target || '') + '">' + valChips('[data-bind="books.' + bookIdx(b.id) + '.target"]', [[addDays(today(), 7), '1 Week'], [addDays(today(), 14), '2 Weeks'], [addDays(today(), 30), '1 Month'], [addDays(today(), 60), '2 Months']]) + '';
+    h += '<div class="bksess"><p class="epp-mono">Reading Session</p><div class="sessrow"><span class="epp-dot" id="bks-t">' + bkFmt(BKT.sec) + '</span><button class="epp-btn' + (BKT.run ? ' alt' : '') + '" data-act="bkread" id="bks-b">' + (BKT.run ? 'Stop' : 'Start Reading') + '</button></div>' + (BKT.asked ? '<div class="sessform"><label>' + (b.unit ? (b.unit === 'Story' ? 'Stories' : 'Chapters') : 'Pages') + ' You Finished In This Session</label><input id="bks-p" type="number" min="0" max="500" value="' + (b.unit ? 1 : 10) + '">' + valChips('#bks-p', (b.unit ? [1, 2, 3] : [2, 5, 10, 20, 30]).map(function (x) { return [x, String(x)]; })) + '<button class="epp-btn" data-act="bksess">Save Session</button></div>' : '') + '<p class="epp-muted">The minutes are added to today\'s practice.</p></div>';
   }
   if (BK.tab === 'words') h += '<p class="epp-muted">New words from this book go into your Smart Review cards.</p><div class="wrow2"><input id="bkw-w" placeholder="Word"><input id="bkw-m" placeholder="Meaning"><button class="epp-btn" data-act="bkword">Add</button></div>' + (b.words.length ? b.words.map(function (w, i) { return '<div class="bkli"><button class="epp-ico" data-act="say" data-w="' + esc(w.w) + '" aria-label="Hear">&#9654;</button><div><b>' + esc(w.w) + '</b> <span class="epp-muted">' + esc(w.m || '') + '</span></div><button class="x" data-act="bkwdel" data-i="' + i + '" aria-label="Remove">&times;</button></div>'; }).join('') : '<p class="epp-muted">No words yet.</p>');
   if (BK.tab === 'quotes') h += '<textarea id="bkq-t" rows="3" placeholder="A line worth keeping"></textarea><button class="epp-btn" data-act="bkquote">Save Quote</button>' + (b.quotes.length ? b.quotes.map(function (q, i) { return '<div class="bkq"><p>&ldquo;' + esc(q) + '&rdquo;</p><button class="x" data-act="bkqdel" data-i="' + i + '" aria-label="Remove">&times;</button></div>'; }).join('') : '<p class="epp-muted">Quotes you keep appear here.</p>');
@@ -1332,7 +1361,7 @@ function bookPanel(b) {
 function bkFmt(s) { var m = Math.floor(s / 60), x = s % 60; return ('0' + m).slice(-2) + ':' + ('0' + x).slice(-2); }
 V.shelf = function () {
   var bs = books(), yr = String(new Date().getFullYear()), now = bs.filter(function (b) { return b.status === 'reading'; }), want = bs.filter(function (b) { return b.status === 'want'; }), fin = bs.filter(function (b) { return b.status === 'done'; });
-  var finYr = fin.filter(function (b) { return (b.doneDt || '').indexOf(yr) === 0; }).length, pg = 0; bs.forEach(function (b) { pg += bookRead(b); });
+  var finYr = fin.filter(function (b) { return (b.doneDt || '').indexOf(yr) === 0; }).length, pg = 0; bs.forEach(function (b) { if (!b.unit) pg += bookRead(b); });
   var wk = readWeek(), mx = Math.max.apply(null, wk.map(function (x) { return x[1]; }).concat([10])), gl = goalBooks();
   var h = head('My Bookshelf', 'lib', 'Your reading life in English') + themeCard();
   h += '<div class="epp-bento shelfstats"><div class="epp-glasscard t-goalring" style="grid-column:span 12"><div class="gh"><i>' + icon('words') + '</i><b>Reading Goal ' + yr + '</b><span class="chip" data-act="bkgoal" data-d="1">+ 1</span><span class="chip" data-act="bkgoal" data-d="-1">&minus; 1</span></div><div class="grow">' + ring(Math.min(1, finYr / gl), finYr + '/' + gl, 'Books') + '<div><p class="epp-muted">' + (finYr >= gl ? 'Goal reached. Wonderful!' : (gl - finYr) + ' more ' + (gl - finYr === 1 ? 'book' : 'books') + ' to reach your goal this year.') + '</p><div class="epp-stats" style="margin:8px 0 0"><div><b>' + now.length + '</b><span>Reading</span></div><div><b>' + want.length + '</b><span>Want To Read</span></div><div><b>' + fin.length + '</b><span>Finished</span></div><div><b>' + pg + '</b><span>Pages</span></div></div></div></div></div></div>';
@@ -1343,20 +1372,25 @@ V.shelf = function () {
   h += '<p class="cabl">Finished <b>' + fin.length + '</b></p>' + shelfRow(fin, 'Finished books stand here.', 2, ringCard);
   h += '<div class="cabhd"><p class="cabl" style="margin:0">Want To Read <b>' + want.length + '</b></p>' + (want.length ? '<button class="pill" data-act="bkpick">Pick My Next Read</button>' : '') + '</div>' + shelfRow(want, 'Books you plan to read wait here.', 1);
   h += '<button class="epp-btn big" data-act="bkadd">' + (BK.add ? 'Close' : '+ Add A Book') + '</button></div>';
-  if (BK.add) h += '<div class="epp-card"><h3>New Book</h3><p class="epp-muted">Write the name of any English book, story or article you are reading, on paper or on your phone. Your shelf keeps the record of your pages.</p><label>Title</label><input id="bk-t" placeholder="For example: The Little Prince"><label>Author (Optional)</label><input id="bk-a"><label>Number Of Pages</label><input id="bk-p" type="number" min="1" max="2000" value="120"><label>Type</label>' + chipSet('bkntype', BKTYPES, BK.ns.type) + '<label>English Level</label>' + chipSet('bknlevel', LEVELS, BK.ns.level) + '<label>Shelf</label>' + chipSet('bknstat', ['Reading Now', 'Want To Read'], BK.ns.status === 'want' ? 'Want To Read' : 'Reading Now') + '<label>Colour</label><div class="epp-colors" id="bk-c">' + BOOKCOL.map(function (c) { return '<button type="button" style="background:' + c + '" class="' + (c === BK.ns.color ? 'on' : '') + '" data-act="bkcol" data-v="' + c + '"></button>'; }).join('') + '</div><button class="epp-btn big" data-act="bksave">Put It On The Shelf</button></div>';
+  if (BK.add) h += freeBooks() + '<div class="epp-card"><h3>Or Add Your Own Book</h3><p class="epp-muted">Write the name of any English book, story or article you are reading, on paper or on your phone. Your shelf keeps the record of your pages.</p><label>Title</label><input id="bk-t" placeholder="For example: The Little Prince"><label>Author (Optional)</label><input id="bk-a"><label>Number Of Pages</label><input id="bk-p" type="number" min="1" max="2000" value="120">' + valChips('#bk-p', [30, 60, 120, 200, 300].map(function (x) { return [x, x + ' Pages']; })) + '<label>Type</label>' + chipSet('bkntype', BKTYPES, BK.ns.type) + '<label>English Level</label>' + chipSet('bknlevel', LEVELS, BK.ns.level) + '<label>Shelf</label>' + chipSet('bknstat', ['Reading Now', 'Want To Read'], BK.ns.status === 'want' ? 'Want To Read' : 'Reading Now') + '<label>Colour</label><div class="epp-colors" id="bk-c">' + BOOKCOL.map(function (c) { return '<button type="button" style="background:' + c + '" class="' + (c === BK.ns.color ? 'on' : '') + '" data-act="bkcol" data-v="' + c + '"></button>'; }).join('') + '</div><button class="epp-btn big" data-act="bksave">Put It On The Shelf</button></div>';
   var sel = bookFind(BK.sel); if (sel) h += bookPanel(sel);
   return h;
 };
 function bkSet(b, page) {
   var old = bookRead(b); b.page = Math.max(0, Math.min(b.pages, page)); if (b.status === 'done') b.status = b.page >= b.pages ? 'done' : 'reading'; var d = b.page - old;
-  if (d > 0) { S.readlog = S.readlog || {}; S.readlog[today()] = (S.readlog[today()] || 0) + d; }
+  if (d > 0 && !b.unit) { S.readlog = S.readlog || {}; S.readlog[today()] = (S.readlog[today()] || 0) + d; }
   save(); if (b.page >= b.pages && b.status === 'reading') return bkFinish(b);
-  var n = $('#bk-n'), f = $('#bk-f'), sm = $('#bk-s'); if (n) n.textContent = b.page; if (f) f.style.width = Math.round(b.page / b.pages * 100) + '%'; if (sm) sm.textContent = 'Page ' + b.page + ' of ' + b.pages;
+  var n = $('#bk-n'), f = $('#bk-f'), sm = $('#bk-s'); if (n) n.textContent = b.page; if (f) f.style.width = Math.round(b.page / b.pages * 100) + '%'; if (sm) sm.textContent = unitName(b) + ' ' + b.page + ' of ' + b.pages; var rs = $('.rn.sel .ri b'), rf = $('.rn.sel .cbar i'); if (rs) rs.textContent = unitName(b) + ' ' + b.page + ' of ' + b.pages; if (rf) rf.style.width = Math.round(b.page / b.pages * 100) + '%';
 }
 function bkFinish(b) { b.status = 'done'; b.done = true; b.page = b.pages; b.doneDt = today(); if (!b.rating) b.rating = 0; save(); toast('Book Finished. Well Done!'); reroute(); }
 function bkTick() { BKT.sec++; var t = $('#bks-t'); if (t) t.textContent = bkFmt(BKT.sec); }
 function bkAct(a, b, e) {
   var bk = bookFind(BK.sel), v = b.dataset.v;
+  if (a === 'bkfree') {
+    var fb = window.EPPOptions.books[+b.dataset.i]; if (books().some(function (x) { return x.title === fb[0]; })) return;
+    books().push({ id: Date.now().toString(36), title: fb[0], author: fb[1], pages: fb[3], unit: fb[4], url: 'https://www.gutenberg.org/ebooks/' + fb[5], page: 0, color: BOOKCOL[+b.dataset.i % BOOKCOL.length], type: 'Book', level: fb[2], status: 'want', rating: 0, words: [], quotes: [], start: today() });
+    save(); toast('Added To Want To Read'); return reroute();
+  }
   if (a === 'bkadd') { BK.add = !BK.add; return reroute(); }
   if (a === 'bkpick') { var wl2 = books().filter(function (x) { return x.status === 'want'; }); if (!wl2.length) return; var pk = wl2[Math.floor(Math.random() * wl2.length)]; BK.sel = pk.id; BK.tab = 'prog'; toast('Your Next Read: ' + pk.title); return reroute(); }
   if (a === 'bkcol') { BK.ns.color = v; $$('#bk-c button').forEach(function (x) { x.classList.toggle('on', x === b); }); return; }
@@ -1421,6 +1455,7 @@ function route() {
   if (LASTV !== hs) { LASTV = hs; enterFx(); countUp(); }
   recInit(); if (!GUIDE || GUIDE.mode !== 'tour') window.scrollTo(0, 0);
   var sw = $('#wsearch'); if (sw) sw.addEventListener('input', function () { var q = sw.value.toLowerCase(); $$('.epp-wl').forEach(function (r) { r.style.display = r.dataset.t.indexOf(q) < 0 ? 'none' : ''; }); });
+  valSync();
   if (S.profile.color) root.style.setProperty(KIDS ? '--epp-me' : '--a', S.profile.color);
   if (GUIDE && GUIDE.mode === 'tour') setTimeout(spotUpdate, 500);
 }
@@ -1449,7 +1484,8 @@ window.addEventListener('pointercancel', function () { dialOn = false; holdStop(
 root.addEventListener('click', function (e) {
   var b = e.target.closest('[data-act]'); if (!b || b.type === 'file') return; var a = b.dataset.act;
   if (a === 'go') return go(b.dataset.to);
-  if (a === 'opt') return optTap(b); if (a === 'optword') return bankTap(b); if (a === 'optput') return optPut(b);
+  if (a === 'sfold') { var fd = b.nextElementSibling, op = fd.hidden; fd.hidden = !op; b.setAttribute('aria-expanded', op); $('u', b).innerHTML = op ? '&minus;' : '+'; S.profile.menu = op ? 1 : 0; return save(); }
+  if (a === 'opt') return optTap(b); if (a === 'optword') return bankTap(b); if (a === 'optput') return optPut(b); if (a === 'valput') return valPut(b); if (a === 'optsent') return fillSent(b);
   if (a === 'say') return speak(b.dataset.w, !!b.dataset.slow);
   if (a === 'wscell') {
     var rr = +b.dataset.r, cc = +b.dataset.c;
@@ -1460,7 +1496,7 @@ root.addEventListener('click', function (e) {
   }
   if (a === 'wsreset') { S.puzzle = { found: {} }; wsSel = null; save(); return reroute(); }
   if (a === 'theme') { S.profile.theme = b.dataset.v; save(); applyTheme(); $$('[data-act=theme]').forEach(function (x) { x.classList.toggle('on', x.dataset.v === b.dataset.v); }); var tn = THL().filter(function (t) { return t[0] === b.dataset.v; })[0]; if (tn) $$('.thn').forEach(function (x) { x.textContent = tn[1]; }); return; }
-  if (a === 'look' || a === 'anim') { S.profile[a] = b.dataset.v; save(); applyTheme(); $$('[data-act=' + a + ']').forEach(function (x) { x.classList.toggle('on', x.dataset.v === b.dataset.v); }); if (a === 'anim' && b.dataset.v !== 'off') { enterFx(); countUp(); } return; }
+  if (a === 'look' || a === 'anim' || a === 'paper') { S.profile[a] = b.dataset.v; save(); applyTheme(); $$('[data-act=' + a + ']').forEach(function (x) { x.classList.toggle('on', x.dataset.v === b.dataset.v); }); if (a === 'anim' && b.dataset.v !== 'off') { enterFx(); countUp(); } return; }
   if (a === 'homestyle') { S.profile.home = b.dataset.v; save(); return route(); }
   if (a.indexOf('bk') === 0) return bkAct(a, b, e);
   if (a === 'shelfwood') { S.profile.shelf = b.dataset.v; save(); applyTheme(); $$('[data-act=shelfwood]').forEach(function (x) { x.classList.toggle('on', x === b); }); return; }

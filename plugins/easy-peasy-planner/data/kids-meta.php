@@ -94,7 +94,7 @@ return json_decode( <<<'EPPJSON'
   ],
   [
    "About The Sounds",
-   "Say letter sounds short and clear, not letter names: for example the first sound of sun, not the name of the letter. Your child will hear the sound button on whole words, so you say the single sounds yourself."
+   "Say the letter sounds, not the letter names. For example, say the first sound of sun, not the name of the letter. Keep each sound short and clear. Your child will hear the sound button on whole words, so you say the single sounds yourself."
   ],
   [
    "If A Day Goes Badly",

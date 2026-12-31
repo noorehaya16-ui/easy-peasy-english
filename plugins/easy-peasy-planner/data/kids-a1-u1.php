@@ -69,10 +69,10 @@ return json_decode( <<<'EPPJSON'
   "It is a ___ circle."
  ],
  "steps": [
-  "Learn the words of About Me.",
-  "Use the words of About Me in sentences.",
-  "Learn the words of Colours And Shapes.",
-  "Use the words of Colours And Shapes in sentences."
+  "Learn the About Me words.",
+  "Use the About Me words in sentences.",
+  "Learn the Colours And Shapes words.",
+  "Use the Colours And Shapes words in sentences."
  ],
  "days": [
   {
@@ -158,7 +158,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 5,
    "type": "write",
-   "task": "Draw a picture of name and age. Write each word under its picture.",
+   "task": "Draw one picture for each word: name, age. Write the word under each picture.",
    "task_ur": "name اور age کی تصویر بنائیں۔ ہر تصویر کے نیچے لفظ لکھیں۔",
    "tip": "Look at the drawing and ask about it in English: \"What is this?\"",
    "tip_ur": "تصویر دیکھیں اور انگریزی میں پوچھیں: \"What is this?\"",
@@ -178,7 +178,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 6,
    "type": "play",
-   "task": "Play Word Hunt with a family member. Say a word from the list; they find something for it, point to it, or act it out. Then swap.",
+   "task": "Play Word Hunt with a family member. Say a word from the list; they find it, point to it or act it out. Then swap.",
    "task_ur": "گھر کے کسی فرد کے ساتھ \"لفظ ڈھونڈو\" کھیلیں۔ فہرست سے ایک لفظ بولیں؛ وہ اس کی چیز ڈھونڈے، اس کی طرف اشارہ کرے یا ایکٹنگ کرے۔ پھر باری بدلیں۔",
    "tip": "Play for five minutes and keep it light. Winning is not the point.",
    "tip_ur": "پانچ منٹ ہلکے پھلکے انداز میں کھیلیں۔ جیتنا مقصد نہیں۔",
@@ -198,7 +198,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 7,
    "type": "free",
-   "task": "Choose your own practice. Teach one word to someone at home, sing a song in English, or draw your favourite word.",
+   "task": "Choose your own practice. For example, teach one word to someone at home, sing a song in English, or draw your favourite word.",
    "task_ur": "اپنی پسند کی مشق کریں۔ گھر میں کسی کو ایک لفظ سکھائیں، انگریزی میں کوئی گانا گائیں، یا اپنے پسندیدہ لفظ کی تصویر بنائیں۔",
    "tip": "Ask what they chose and why. Any English they use today counts.",
    "tip_ur": "پوچھیں کہ بچے نے کیا چنا اور کیوں۔ آج جو بھی انگریزی استعمال ہوئی وہ شمار ہوتی ہے۔",
@@ -298,7 +298,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 12,
    "type": "write",
-   "task": "Draw a picture of sister and brother. Write each word under its picture.",
+   "task": "Draw one picture for each word: sister, brother. Write the word under each picture.",
    "task_ur": "sister اور brother کی تصویر بنائیں۔ ہر تصویر کے نیچے لفظ لکھیں۔",
    "tip": "Look at the drawing and ask about it in English: \"What is this?\"",
    "tip_ur": "تصویر دیکھیں اور انگریزی میں پوچھیں: \"What is this?\"",
@@ -318,7 +318,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 13,
    "type": "play",
-   "task": "Play Word Hunt with a family member. Say a word from the list; they find something for it, point to it, or act it out. Then swap.",
+   "task": "Play Word Hunt with a family member. Say a word from the list; they find it, point to it or act it out. Then swap.",
    "task_ur": "گھر کے کسی فرد کے ساتھ \"لفظ ڈھونڈو\" کھیلیں۔ فہرست سے ایک لفظ بولیں؛ وہ اس کی چیز ڈھونڈے، اس کی طرف اشارہ کرے یا ایکٹنگ کرے۔ پھر باری بدلیں۔",
    "tip": "Play for five minutes and keep it light. Winning is not the point.",
    "tip_ur": "پانچ منٹ ہلکے پھلکے انداز میں کھیلیں۔ جیتنا مقصد نہیں۔",
@@ -338,7 +338,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 14,
    "type": "free",
-   "task": "Choose your own practice. Teach one word to someone at home, sing a song in English, or draw your favourite word.",
+   "task": "Choose your own practice. For example, teach one word to someone at home, sing a song in English, or draw your favourite word.",
    "task_ur": "اپنی پسند کی مشق کریں۔ گھر میں کسی کو ایک لفظ سکھائیں، انگریزی میں کوئی گانا گائیں، یا اپنے پسندیدہ لفظ کی تصویر بنائیں۔",
    "tip": "Ask what they chose and why. Any English they use today counts.",
    "tip_ur": "پوچھیں کہ بچے نے کیا چنا اور کیوں۔ آج جو بھی انگریزی استعمال ہوئی وہ شمار ہوتی ہے۔",
@@ -438,7 +438,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 19,
    "type": "write",
-   "task": "Draw a picture of red and blue. Write each word under its picture.",
+   "task": "Draw one picture for each word: red, blue. Write the word under each picture.",
    "task_ur": "red اور blue کی تصویر بنائیں۔ ہر تصویر کے نیچے لفظ لکھیں۔",
    "tip": "Look at the drawing and ask about it in English: \"What is this?\"",
    "tip_ur": "تصویر دیکھیں اور انگریزی میں پوچھیں: \"What is this?\"",
@@ -458,7 +458,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 20,
    "type": "play",
-   "task": "Play Word Hunt with a family member. Say a word from the list; they find something for it, point to it, or act it out. Then swap.",
+   "task": "Play Word Hunt with a family member. Say a word from the list; they find it, point to it or act it out. Then swap.",
    "task_ur": "گھر کے کسی فرد کے ساتھ \"لفظ ڈھونڈو\" کھیلیں۔ فہرست سے ایک لفظ بولیں؛ وہ اس کی چیز ڈھونڈے، اس کی طرف اشارہ کرے یا ایکٹنگ کرے۔ پھر باری بدلیں۔",
    "tip": "Play for five minutes and keep it light. Winning is not the point.",
    "tip_ur": "پانچ منٹ ہلکے پھلکے انداز میں کھیلیں۔ جیتنا مقصد نہیں۔",
@@ -478,7 +478,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 21,
    "type": "free",
-   "task": "Choose your own practice. Teach one word to someone at home, sing a song in English, or draw your favourite word.",
+   "task": "Choose your own practice. For example, teach one word to someone at home, sing a song in English, or draw your favourite word.",
    "task_ur": "اپنی پسند کی مشق کریں۔ گھر میں کسی کو ایک لفظ سکھائیں، انگریزی میں کوئی گانا گائیں، یا اپنے پسندیدہ لفظ کی تصویر بنائیں۔",
    "tip": "Ask what they chose and why. Any English they use today counts.",
    "tip_ur": "پوچھیں کہ بچے نے کیا چنا اور کیوں۔ آج جو بھی انگریزی استعمال ہوئی وہ شمار ہوتی ہے۔",
@@ -578,7 +578,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 26,
    "type": "write",
-   "task": "Draw a picture of square and triangle. Write each word under its picture.",
+   "task": "Draw one picture for each word: square, triangle. Write the word under each picture.",
    "task_ur": "square اور triangle کی تصویر بنائیں۔ ہر تصویر کے نیچے لفظ لکھیں۔",
    "tip": "Look at the drawing and ask about it in English: \"What is this?\"",
    "tip_ur": "تصویر دیکھیں اور انگریزی میں پوچھیں: \"What is this?\"",
@@ -598,7 +598,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 27,
    "type": "play",
-   "task": "Play Word Hunt with a family member. Say a word from the list; they find something for it, point to it, or act it out. Then swap.",
+   "task": "Play Word Hunt with a family member. Say a word from the list; they find it, point to it or act it out. Then swap.",
    "task_ur": "گھر کے کسی فرد کے ساتھ \"لفظ ڈھونڈو\" کھیلیں۔ فہرست سے ایک لفظ بولیں؛ وہ اس کی چیز ڈھونڈے، اس کی طرف اشارہ کرے یا ایکٹنگ کرے۔ پھر باری بدلیں۔",
    "tip": "Play for five minutes and keep it light. Winning is not the point.",
    "tip_ur": "پانچ منٹ ہلکے پھلکے انداز میں کھیلیں۔ جیتنا مقصد نہیں۔",
@@ -618,7 +618,7 @@ return json_decode( <<<'EPPJSON'
   {
    "n": 28,
    "type": "free",
-   "task": "Choose your own practice. Teach one word to someone at home, sing a song in English, or draw your favourite word.",
+   "task": "Choose your own practice. For example, teach one word to someone at home, sing a song in English, or draw your favourite word.",
    "task_ur": "اپنی پسند کی مشق کریں۔ گھر میں کسی کو ایک لفظ سکھائیں، انگریزی میں کوئی گانا گائیں، یا اپنے پسندیدہ لفظ کی تصویر بنائیں۔",
    "tip": "Ask what they chose and why. Any English they use today counts.",
    "tip_ur": "پوچھیں کہ بچے نے کیا چنا اور کیوں۔ آج جو بھی انگریزی استعمال ہوئی وہ شمار ہوتی ہے۔",

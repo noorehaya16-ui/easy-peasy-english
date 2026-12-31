@@ -98,7 +98,7 @@ return json_decode( <<<'EPPJSON'
   ],
   [
    "Open the month page on day one.",
-   "Fill the focus, vocabulary and habit boxes."
+   "Fill in the focus, vocabulary and habit boxes."
   ],
   [
    "Spend 20 to 30 minutes on the daily page.",
@@ -252,7 +252,7 @@ return json_decode( <<<'EPPJSON'
     ],
     [
      "Direct Translations",
-     "Give me one minute of yours → Do you have a minute? I am having headache → I have a headache. Kindly do the needful → Please take care of this. Today morning → This morning."
+     "Give me one minute of yours → Do you have a minute? I am having a headache → I have a headache. Kindly do the needful → Please take care of this. Today morning → This morning."
     ],
     [
      "Words Often Confused",

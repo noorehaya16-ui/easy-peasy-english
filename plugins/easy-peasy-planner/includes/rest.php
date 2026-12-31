@@ -39,7 +39,7 @@ function epp_req_dev( $r ) { $d = $r->get_header( 'x-epp-dev' ); $d = $d ? $d : 
 function epp_req_code( $r ) { $c = $r->get_header( 'x-epp-code' ); return $c ? $c : $r->get_param( 'code' ); }
 
 function epp_rest_verify( $r ) {
-	if ( ! epp_throttle( 'verify', 10 ) ) return new WP_REST_Response( array( 'ok' => false, 'msg' => 'Too many tries. Please wait a minute.' ), 429 );
+	if ( ! epp_throttle( 'verify', 10 ) ) return new WP_REST_Response( array( 'ok' => false, 'msg' => 'Too many attempts. Please wait a minute.' ), 429 );
 	$t = epp_req_type( $r ); $code = strtoupper( trim( (string) $r->get_param( 'code' ) ) );
 	$rec = epp_check_code( $code, $t );
 	if ( ! $rec ) return array( 'ok' => false, 'msg' => 'This code is not valid for this planner.' );
