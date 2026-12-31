@@ -332,8 +332,19 @@ function urt(t) { return esc(t).replace(/&quot;((?:(?!&quot;)[^\u0600-\u06ff])*[
 function urp(t) { return t ? '<p class="epp-ur">' + urt(t) + '</p>' : ''; }
 /* our own flower drawing for the scrapbook page style */
 var SPRIG = '<svg class="sprig" viewBox="0 0 130 100" aria-hidden="true"><g fill="none" stroke="#7fae86" stroke-width="2.6" stroke-linecap="round"><path d="M64 98C62 78 66 62 78 40"/><path d="M64 98C60 82 50 68 34 58"/><path d="M65 92c12-10 26-14 42-14"/></g><g fill="#a9d3ab"><path d="M68 66c10-10 20-8 26-6-6 8-16 12-26 6z"/><path d="M52 74c-12 2-18-4-22-10 10-3 18 1 22 10z"/><path d="M84 82c4-9 12-11 18-11-2 8-9 13-18 11z"/></g>' + [[80, 28, '#ff9dc2', 1], [28, 50, '#c7b2f7', .8], [112, 74, '#ffc98a', .66]].map(function (p) { return '<g transform="translate(' + p[0] + ' ' + p[1] + ') scale(' + p[3] + ')" fill="' + p[2] + '">' + [0, 72, 144, 216, 288].map(function (a) { return '<ellipse cx="0" cy="-12" rx="8.500" ry="12" transform="rotate(' + a + ')"/>'; }).join('') + '<circle r="6" fill="#fff3b8"/></g>'; }).join('') + '</svg>';
+/* our own sticker drawings for the scrapbook page style */
+var STK = {
+  bow: '<path d="M46 40C30 18 8 16 8 34s20 24 38 10zM54 40C70 18 92 16 92 34S72 58 54 44z" fill="#ff9dc2"/><path d="M42 46c-4 16-12 28-22 36l14-2 4 10c8-12 12-28 12-42zM58 46c4 16 12 28 22 36l-14-2-4 10C54 78 50 62 50 48z" fill="#ff86b3"/><path d="M44 40c-10-8-20-10-28-6M56 40c10-8 20-10 28-6" stroke="#e8628f" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="41" y="33" width="18" height="18" rx="7" fill="#f56f9f"/>',
+  cup: '<path d="M70 46h8a12 12 0 0 1 0 24h-8" fill="none" stroke="#e9a7bd" stroke-width="7"/><path d="M18 38h54v28a20 20 0 0 1-20 20H38a20 20 0 0 1-20-20z" fill="#ffc9da"/><ellipse cx="45" cy="38" rx="27" ry="7" fill="#fff"/><ellipse cx="45" cy="39" rx="21" ry="4.600" fill="#b97a56"/><path d="M45 72c-9-6-12-10-9-14 3-3 7-2 9 2 2-4 6-5 9-2 3 4 0 8-9 14z" fill="#f2739f"/><path d="M36 24c-5-6 5-9 0-16M52 24c-5-6 5-9 0-16" stroke="#d9a9bb" stroke-width="3" fill="none" stroke-linecap="round"/>',
+  books: '<rect x="14" y="66" width="72" height="18" rx="4" fill="#c7b2f7"/><rect x="20" y="70" width="62" height="10" fill="#fffaf0"/><rect x="14" y="66" width="12" height="18" rx="4" fill="#a98ff0"/><rect x="20" y="46" width="62" height="18" rx="4" fill="#ffb9cf"/><rect x="26" y="50" width="52" height="10" fill="#fffaf0"/><rect x="20" y="46" width="12" height="18" rx="4" fill="#f58ab0"/><rect x="26" y="26" width="52" height="18" rx="4" fill="#a9dcc0"/><rect x="32" y="30" width="42" height="10" fill="#fffaf0"/><rect x="26" y="26" width="12" height="18" rx="4" fill="#7cc79f"/><path d="M52 24c-8-5-10-9-8-12 3-3 6-1 8 2 2-3 5-5 8-2 2 3 0 7-8 12z" fill="#f2739f"/>',
+  star: '<path d="M50 10l12 25 27 4-20 19 5 28-24-13-24 13 5-28-20-19 27-4z" fill="#ffd66e" stroke="#ffd66e" stroke-width="8" stroke-linejoin="round"/><circle cx="41" cy="50" r="3.200" fill="#8a5a1f"/><circle cx="59" cy="50" r="3.200" fill="#8a5a1f"/><path d="M44 58q6 6 12 0" stroke="#8a5a1f" stroke-width="2.600" fill="none" stroke-linecap="round"/><circle cx="34" cy="57" r="4" fill="#ff9db0" opacity=".8"/><circle cx="66" cy="57" r="4" fill="#ff9db0" opacity=".8"/>',
+  fly: '<path d="M48 50C36 18 10 16 10 36c0 14 18 20 38 18zM52 50C64 18 90 16 90 36c0 14-18 20-38 18z" fill="#b9a3f5"/><path d="M48 54C30 54 18 66 24 78c8 10 24-4 24-20zM52 54c18 0 30 12 24 24-8 10-24-4-24-20z" fill="#ffb1cf"/><circle cx="26" cy="36" r="6" fill="#fff" opacity=".75"/><circle cx="74" cy="36" r="6" fill="#fff" opacity=".75"/><rect x="47" y="34" width="6" height="40" rx="3" fill="#6b4a7d"/><path d="M49 34q-4-12-12-14M51 34q4-12 12-14" stroke="#6b4a7d" stroke-width="2.400" fill="none" stroke-linecap="round"/>',
+  pen: '<g transform="rotate(38 50 50)"><rect x="40" y="18" width="20" height="50" fill="#ffd27a"/><rect x="46" y="18" width="8" height="50" fill="#ffbf4d"/><rect x="40" y="10" width="20" height="12" rx="5" fill="#ff9dc2"/><rect x="40" y="19" width="20" height="6" fill="#cfd6e4"/><path d="M40 68h20L50 90z" fill="#ffeccb"/><path d="M46.500 82h7L50 90z" fill="#5b4a66"/></g>'
+};
+function stk(n, c) { return '<svg class="stk ' + (c || '') + '" viewBox="0 0 100 100" aria-hidden="true">' + STK[n] + '</svg>'; }
+function headArt(s) { var k = ['bow', 'fly', 'cup', 'star', 'books', 'pen'], n = 0; for (var i = 0; i < s.length; i++) n += s.charCodeAt(i); return stk(k[n % 6], 'hs'); }
 function paperKey() { return S.profile.paper || 'on'; }
-function head(title, back, sub) { return '<div class="epp-head">' + (back ? '<button class="epp-back" data-act="go" data-to="' + back + '" aria-label="Back">&lsaquo;</button>' : '') + '<div><h2>' + esc(title) + '</h2>' + (UIUR[title] ? '<p class="epp-ur">' + UIUR[title] + '</p>' : '') + (sub ? '<p class="epp-muted">' + esc(sub) + '</p>' : '') + '</div>' + SPRIG + '</div>'; }
+function head(title, back, sub) { return '<div class="epp-head">' + (back ? '<button class="epp-back" data-act="go" data-to="' + back + '" aria-label="Back">&lsaquo;</button>' : '') + '<div><h2>' + esc(title) + '</h2>' + (UIUR[title] ? '<p class="epp-ur">' + UIUR[title] + '</p>' : '') + (sub ? '<p class="epp-muted">' + esc(sub) + '</p>' : '') + '</div>' + headArt(String(title)) + SPRIG + '</div>'; }
 
 /* ---------- views ---------- */
 var V = {};
@@ -1106,12 +1117,12 @@ function checkTile(ts) {
   var n = ts.n, rv = ts.rev > 0;
   return '<div class="epp-glasscard t-check"><div class="gh"><i>' + icon('today') + '</i><b>Today</b><span class="chip">Day ' + n + ' Of ' + TOTAL + '</span></div>'
     + chk('task', ts.done, 'Do Today\'s Task', ts.done ? 'Finished' : 'Open the day page', 'day/' + n) + chk('words', ts.words >= 5, 'Write 5 New Words', ts.words + ' of 5 words', 'day/' + n) + chk('say', ts.say >= 3, 'Say Them Aloud 3 Times', ts.say + ' of 3 times', 'day/' + n) + chk('rev', rv, 'Review Your Cards', rv ? ts.rev + ' reviewed' : revDue().length ? plural(revDue().length, 'card') + ' waiting' : 'No cards due today', 'review') + chk('mins', ts.mins >= ts.goal, 'Practise ' + ts.goal + ' Minutes', ts.mins + ' of ' + ts.goal + ' minutes', 'day/' + n)
-    + dayDoneBtn(ts) + tickHint() + nextBtn(ts) + SPRIG + '</div>';
+    + dayDoneBtn(ts) + tickHint() + nextBtn(ts) + '<div class="desk">' + stk('books') + stk('cup') + SPRIG + '</div></div>';
 }
 /* first card: who, which day, the task itself and one big button */
 function sceneTile(st) {
   var ts = todayState(), n = ts.n, u = unitOf(n), ty = dtype(dayType(n));
-  return '<div class="epp-glasscard t-scene">' + sceneSvg() + '<div class="sc"><p class="epp-mono">' + greet() + '</p><h2>' + esc(showName()) + '</h2><p class="wh">' + (st.complete ? 'Journey Complete' : 'Day ' + n + ' Of ' + TOTAL + ' &middot; ' + esc(ty.en) + ' &middot; ' + M.unit_word + ' ' + u + ': ' + esc(M.unit_names[u - 1])) + '</p>'
+  return '<div class="epp-glasscard t-scene"><div class="pol">' + sceneSvg() + '<b class="cap">Day ' + n + '</b>' + stk('bow', 'pb') + '</div><div class="sc">' + stk('fly', 'sf') + '<p class="epp-mono">' + greet() + '</p><h2>' + esc(showName()) + '</h2><p class="wh">' + (st.complete ? 'Journey Complete' : 'Day ' + n + ' Of ' + TOTAL + ' &middot; ' + esc(ty.en) + ' &middot; ' + M.unit_word + ' ' + u + ': ' + esc(M.unit_names[u - 1])) + '</p>'
     + (st.complete ? '<button class="epp-btn big st" data-act="go" data-to="cert">Open My Certificate</button>' : '<div class="focus"><p id="epp-todaytask">' + (isOpen(n) ? 'Open to see today\'s task.' : 'This page opens with your access code.') + '</p><button class="epp-btn big st" data-act="go" data-to="day/' + n + '">' + (ts.done ? 'Open Today\'s Page' : !isOpen(n) ? 'Unlock To Continue' : (ts.mins || ts.words ? 'Continue Today' : KIDS ? 'Start Today\'s Adventure' : 'Start Today\'s Page')) + '</button></div>') + '</div></div>';
 }
 /* three things that matter most today */
@@ -1128,7 +1139,7 @@ function kidsCheck(ts) {
   var n = ts.n, d = ts.d || {};
   return '<div class="epp-glasscard t-check"><div class="gh"><i>' + icon('today') + '</i><b>Today</b><span class="chip">Day ' + n + ' Of ' + TOTAL + '</span></div>'
     + chk('task', ts.done, 'Do Today\'s Adventure', ts.done ? 'Finished' : 'Open the page', 'day/' + n) + chk('heard', !!d.heard, 'Listen To The Task', d.heard ? 'You heard it' : 'Tap Listen on the page', 'day/' + n) + chk('mins', ts.mins >= ts.goal, 'Practise ' + ts.goal + ' Minutes', ts.mins + ' of ' + ts.goal + ' minutes', 'day/' + n) + chk('rev', ts.rev > 0, 'Play Word Cards', ts.rev > 0 ? ts.rev + ' played' : 'Flip some cards', 'review')
-    + dayDoneBtn(ts) + tickHint() + nextBtn(ts) + SPRIG + '</div>';
+    + dayDoneBtn(ts) + tickHint() + nextBtn(ts) + '<div class="desk">' + stk('books') + stk('cup') + SPRIG + '</div></div>';
 }
 function jarTile() {
   var ws = weekStart(0), byDate = {}, cnt = 0, i, cells = ''; Object.keys(S.days).forEach(function (k) { var d = S.days[k]; if (d.done && d.dt && !byDate[d.dt]) byDate[d.dt] = +k; });

@@ -96,3 +96,60 @@
 .epp-glass .thg{margin:18px 0 8px}.epp-glass .epp-tag+.thg{margin-top:6px}
 .epp-glass .epp-card>.thg{margin:18px 0 8px}.epp-glass .epp-card>.epp-tag+.thg{margin-top:0}.epp-glass .epp-card>.thn{margin:10px 0 22px}
 .epp-glass .epp-bento{margin-bottom:24px}
+/* ================= collage look ================= */
+.stk,.desk,.t-scene .cap{display:none}.pol{display:contents}
+.epp[data-paper=on] .stk{display:block;pointer-events:none;flex:none;filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 4px 4px rgba(90,40,70,.25))}
+.epp[data-paper=on] .epp-head .hs{width:62px;margin-left:auto;align-self:flex-end;transform:rotate(-9deg)}.epp[data-paper=on] .epp-head .hs+.sprig{margin-left:-6px}
+.epp[data-paper=on] .desk{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin:auto 0 0;padding-top:16px}
+.epp[data-paper=on] .desk .stk{width:104px}.epp[data-paper=on] .desk .stk+.stk{width:82px}
+.epp[data-paper=on] .t-check .desk .sprig{width:112px!important;margin:0}
+@media(max-width:719px){.epp[data-paper=on] .desk .stk{width:74px}.epp[data-paper=on] .desk .stk+.stk{width:60px}.epp[data-paper=on] .t-check .desk .sprig{width:84px!important}.epp[data-paper=on] .epp-head .hs{width:50px}.epp[data-paper=on] .epp-head .hs+.sprig{display:none}}
+/* checked cloth behind the page */
+.epp[data-paper=on][data-tone=light]{--pp:#fffcf7;--ink:var(--tx);
+  background:repeating-linear-gradient(0deg,rgba(var(--ln),.075) 0 24px,transparent 24px 48px),repeating-linear-gradient(90deg,rgba(var(--ln),.075) 0 24px,transparent 24px 48px),#fff8f6!important}
+.epp[data-paper=on][data-tone=light]::before,.epp[data-paper=on][data-tone=light]::after,.epp[data-paper=on][data-tone=light] .dorb,.epp[data-paper=on][data-tone=light] .dash .epp-glasscard:before{display:none!important}
+/* cards are sheets of paper with a second sheet peeking out */
+.epp[data-paper=on][data-tone=light] :is(.epp-card:not(.epp-bkpanel),.epp-side),.epp[data-paper=on][data-tone=light] .epp-glasscard:not(.t-top){
+  background:radial-gradient(circle,rgba(var(--ln),.13) 1px,transparent 1.4px) 0 0/18px 18px,var(--pp)!important;border:0!important;border-radius:10px!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  box-shadow:0 1px 2px rgba(110,60,80,.18),5px 6px 0 -1px #fff,5px 6px 2px rgba(110,60,80,.2),0 22px 30px -18px rgba(110,50,80,.4)!important}
+.epp[data-paper=on][data-tone=light] .t-count{overflow:visible}
+/* coloured notes */
+.epp[data-paper=on][data-tone=light] .dash .epp-glasscard:is(.t-medals,.t-new,.t-goals,.t-count){background:var(--nt)!important;border-radius:3px 3px 26px 3px!important;box-shadow:0 18px 26px -16px rgba(110,50,80,.5),0 2px 4px rgba(110,60,80,.16)!important}
+.epp[data-paper=on][data-tone=light] .t-medals{--nt:linear-gradient(170deg,#ffe0ea,#ffcadb)}
+.epp[data-paper=on][data-tone=light] .t-new{--nt:linear-gradient(170deg,#e1f6e6,#cdeed6)}
+.epp[data-paper=on][data-tone=light] .t-goals{--nt:linear-gradient(170deg,#efe8ff,#ddd0fb)}
+.epp[data-paper=on][data-tone=light] .t-count{--nt:linear-gradient(170deg,#e4f3ff,#cde8fc)}
+@media(min-width:900px){.epp[data-paper=on] .home :is(.t-medals,.t-goals):not(.wait){rotate:.5deg}.epp[data-paper=on] .home .t-top:not(.wait){rotate:-.5deg}}
+/* highlighter under the titles */
+.epp[data-paper=on][data-tone=light] :is(.epp-card>h3,.gh>b,.epp-head h2,.epp-tipbox>b){width:fit-content;max-width:100%;padding:0 8px 0 4px;margin-left:-4px;background:linear-gradient(100deg,transparent 1%,var(--hl,#ffd0e0) 3% 96%,transparent 99%) 0 78%/100% 42% no-repeat;color:var(--ink)!important}
+.epp[data-paper=on][data-tone=light] .epp-card:nth-of-type(4n+2)>h3,.epp[data-paper=on][data-tone=light] .t-dial .gh>b{--hl:#cfeeda}
+.epp[data-paper=on][data-tone=light] .epp-card:nth-of-type(4n+3)>h3,.epp[data-paper=on][data-tone=light] .t-wheel .gh>b{--hl:#e0d5fd}
+.epp[data-paper=on][data-tone=light] .epp-card:nth-of-type(4n)>h3{--hl:#ffe8b0}
+.epp[data-paper=on][data-tone=light] :is(.t-top,.t-medals,.t-new,.t-goals) .gh>b{--hl:rgba(255,255,255,.75)}
+.epp[data-paper=on][data-tone=light] .epp-head h2{--hl:#ffe49a}
+/* photo corner of the first card */
+.epp[data-paper=on][data-tone=light] .t-scene{overflow:visible!important}
+.epp[data-paper=on][data-tone=light] .t-scene{display:grid!important;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:center;gap:30px;padding:30px 30px 34px!important}
+.epp[data-paper=on][data-tone=light] .t-scene .pol{display:block;position:relative;background:#fff;padding:12px 12px 0;transform:rotate(-3deg);box-shadow:0 1px 3px rgba(80,40,60,.25),0 16px 22px -12px rgba(80,40,60,.5)}
+.epp[data-paper=on][data-tone=light] .t-scene .epp-scene{position:static!important;display:block;width:100%;height:170px;border-radius:2px}
+.epp[data-paper=on] .t-scene .cap{font:700 1.55rem/46px var(--hand)}.epp[data-paper=on][data-tone=light] .t-scene .cap{display:block;text-align:center;color:var(--ink)}
+.epp[data-paper=on] .t-scene .pb{display:none}.epp[data-paper=on][data-tone=light] .t-scene .pb{display:block;position:absolute;top:-34px;left:50%;margin-left:-38px;width:76px}
+.epp[data-paper=on] .t-scene .sf{display:none}.epp[data-paper=on][data-tone=light] .t-scene .sf{display:block;position:absolute;right:4px;top:-8px;width:64px;transform:rotate(14deg)}
+.epp[data-paper=on][data-tone=light] .t-scene .sc{padding:0!important;background:none!important;text-shadow:none!important}
+.epp[data-paper=on][data-tone=light] .t-scene .sc :is(h2,p){color:var(--ink)!important;text-shadow:none!important}
+.epp[data-paper=on][data-tone=light] .t-scene .focus{background:#fff6d2!important;border:0!important;border-radius:3px 3px 20px 3px;backdrop-filter:none;box-shadow:0 10px 16px -10px rgba(120,80,20,.5)}
+.epp[data-paper=on][data-tone=light] .t-scene .epp-btn.st{background:var(--mag)!important;color:#fff!important;box-shadow:0 8px 14px -8px rgba(var(--ln),.9)!important}
+@media(max-width:719px){.epp[data-paper=on][data-tone=light] .t-scene{grid-template-columns:1fr;gap:20px;padding:36px 20px 24px!important}.epp[data-paper=on][data-tone=light] .t-scene .pol{width:84%;margin:0 auto}.epp[data-paper=on][data-tone=light] .t-scene .epp-scene{height:120px}}
+/* menu: coloured paper tabs */
+.epp[data-paper=on][data-tone=light] .epp-side button{border-radius:4px 14px 14px 4px}
+.epp[data-paper=on][data-tone=light] .epp-side button:not(.on) i{background:var(--c,#ffd3e1)!important;border:0!important;border-radius:9px}
+.epp[data-paper=on] .epp-side button:nth-of-type(5n+2){--c:#cfeeda}.epp[data-paper=on] .epp-side button:nth-of-type(5n+3){--c:#e0d5fd}.epp[data-paper=on] .epp-side button:nth-of-type(5n+4){--c:#ffe6b3}.epp[data-paper=on] .epp-side button:nth-of-type(5n){--c:#cfe8fb}
+/* tap answers look like small labels */
+.epp[data-paper=on][data-tone=light] .epp-opts button:not(.on){background:#fff!important;border:1.5px dashed rgba(var(--ln),.4)!important}
+.epp[data-paper=on] .epp-head>div{flex:1;min-width:0}.epp[data-paper=on] .epp-head :is(.hs,.sprig){margin-left:0}
+.epp[data-paper=on][data-tone=light] .gh>b{flex:0 1 auto;margin-right:auto;background-size:100% .55em;background-position:0 .72em}
+.epp[data-paper=on] .epp-ur bdi{display:inline-block;max-width:100%}
+@media(min-width:900px){.epp[data-paper=on] .t-check:has(~.t-top) .desk{margin:auto 0;gap:18px}.epp[data-paper=on] .t-check:has(~.t-top) .desk .stk{width:150px}.epp[data-paper=on] .t-check:has(~.t-top) .desk .stk+.stk{width:118px}.epp[data-paper=on] .t-check:has(~.t-top) .desk .sprig{width:150px!important}}
+@media(max-width:719px){.epp[data-paper=on]:not(.epp-kids) .dash .gh>b{font-size:1.5rem}.epp.epp-kids[data-paper=on] .dash .gh>b{font-size:1.15rem}}
+@media(min-width:900px){.epp[data-paper=on] .dash .t-check:has(~.t-top){display:flex;flex-direction:column}}
+@media(max-width:719px){.epp[data-paper=on] .dash .gh{gap:8px}.epp[data-paper=on] .dash .gh .chip{white-space:nowrap;padding-left:9px;padding-right:9px;font-size:.74rem}.epp[data-paper=on]:not(.epp-kids) .dash .gh>b{font-size:1.4rem}.epp.epp-kids[data-paper=on] .dash .gh>b{font-size:1.08rem}}
