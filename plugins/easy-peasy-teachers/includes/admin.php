@@ -2,6 +2,18 @@
 /** WordPress admin: Teacher Applications (list, one application, settings, export). */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
+/** What the team does in the live speaking test. */
+function epta_speaking_guide() {
+	return array(
+		array( 'Camera, Sound And Internet', 'Is the picture clear? Is the voice clear with headphones? Does the call stop or freeze?' ),
+		array( 'Warm-Up, 1 To 2 Minutes', 'Please tell me about yourself and your city.' ),
+		array( 'Explain A Word, 1 Minute', 'Explain one of these words to a child without using Urdu: borrow, neighbour, careful.' ),
+		array( 'Talk About A Topic, 1 Minute', 'Choose one: a teacher I remember, my city in winter, or how children can learn English at home.' ),
+		array( 'Read Aloud', 'Ask for a short paragraph from one of our lessons. Listen for sounds and word stress.' ),
+		array( 'Correct A Student', 'A student says, "Yesterday I go to market." How do you help the student kindly?' ),
+		array( 'Follow-Up Questions', 'Ask two questions about the answers above, so that you hear English that was not prepared.' ),
+	);
+}
 function epta_criteria() { return array( 'english' => 'English', 'sound' => 'Pronunciation', 'energy' => 'Energy And Smile', 'teach' => 'Teaching Skill', 'setup' => 'Camera, Sound And Internet' ); }
 
 add_action( 'admin_menu', function () {
@@ -63,7 +75,7 @@ epta_action( 'move', function ( $app ) {
 	if ( 'info' === $to && ( '' === $msg || '-' === substr( $msg, -1 ) ) ) epta_go( $back, 'Please write in the message what the applicant must send.', 'error' );
 	$set = array( 'status' => $to, 'msg' => $msg, 'seen' => 1 );
 	$m   = $app->meet;
-	if ( in_array( $to, array( 'interview', 'lesson' ), true ) ) {
+	if ( in_array( $to, epta_meet_steps(), true ) ) {
 		$slots = array();
 		foreach ( (array) ( $_POST['slots'] ?? array() ) as $s ) { $ts = is_scalar( $s ) ? epta_parse_local( wp_unslash( $s ) ) : 0; if ( $ts > time() + 600 ) $slots[] = $ts; }
 		$slots = array_values( array_unique( $slots ) ); sort( $slots );
@@ -188,7 +200,7 @@ function epta_view_list() {
 	echo '<h1 class="wp-heading-inline">Teacher Applications</h1> <a class="page-title-action" target="_blank" href="' . esc_url( epta_page_url() ) . '">See The Page</a> <a class="page-title-action" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=epta_export' ), 'epta_export' ) ) . '">Download For Excel</a><hr class="wp-header-end">';
 	epta_notice();
 	if ( ! epta_opt( 'open' ) ) echo '<div class="notice notice-warning"><p>Applications are closed. You can open them in <a href="' . esc_url( admin_url( 'admin.php?page=epta-settings' ) ) . '">Settings</a>.</p></div>';
-	$up = $wpdb->get_results( $wpdb->prepare( "SELECT id, name, status, meet_at FROM $t WHERE status IN ('interview','lesson') AND meet_at > %d ORDER BY meet_at LIMIT 6", time() - 1800 ) );
+	$up = $wpdb->get_results( $wpdb->prepare( "SELECT id, name, status, meet_at FROM $t WHERE status IN ('speaking','interview','lesson') AND meet_at > %d ORDER BY meet_at LIMIT 6", time() - 1800 ) );
 	if ( $up ) {
 		echo '<div class="epta-card"><h2>Next Meetings</h2><ul class="epta-up">';
 		foreach ( $up as $u ) echo '<li><b>' . esc_html( epta_when( $u->meet_at ) ) . '</b> <a href="' . esc_url( epta_admin_url( array( 'app' => $u->id ) ) ) . '">' . esc_html( $u->name ) . '</a> ' . esc_html( epta_status_name( $u->status ) ) . '</li>'; // phpcs:ignore
@@ -268,7 +280,7 @@ function epta_view_app( $id ) {
 	echo '</div><div>';
 
 	// Meeting
-	if ( in_array( $a->status, array( 'interview', 'lesson' ), true ) ) {
+	if ( in_array( $a->status, epta_meet_steps(), true ) ) {
 		$m = $a->meet; $what = epta_status_name( $a->status );
 		echo '<div class="epta-card epta-meet"><h2>' . esc_html( $what ) . '</h2>';
 		if ( $a->meet_at ) {
@@ -280,6 +292,12 @@ function epta_view_app( $id ) {
 			echo '</ul>';
 		}
 		echo '</div>';
+	}
+
+	if ( 'speaking' === $a->status ) {
+		echo '<div class="epta-card"><h2>Speaking Test Guide</h2><p>About 15 minutes. Only your team sees this.</p><ol>';
+		foreach ( epta_speaking_guide() as $q ) echo '<li><b>' . esc_html( $q[0] ) . '</b><br>' . esc_html( $q[1] ) . '</li>';
+		echo '</ol></div>';
 	}
 
 	// Next step

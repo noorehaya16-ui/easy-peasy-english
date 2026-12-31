@@ -30,6 +30,7 @@ function epta_statuses() {
 		'new'       => array( 'New', 'Application Received', 'We have your application. Our team will read it and contact you by email or WhatsApp.' ),
 		'review'    => array( 'Under Review', 'Under Review', 'Our team is reading your application and watching your video.' ),
 		'info'      => array( 'Documents Needed', 'We Need Something From You', 'Please read our message below and add what is missing.' ),
+		'speaking'  => array( 'Speaking Test', 'Speaking Test', 'Please join a short live speaking test with our team.' ),
 		'interview' => array( 'Interview', 'Interview', 'We would like to meet you online.' ),
 		'lesson'    => array( 'Sample Lesson', 'Sample Lesson', 'Please teach a short sample lesson for our team.' ),
 		'waiting'   => array( 'Waiting List', 'Waiting List', 'We liked your application. We do not have a class for you right now, and we have kept your name on our list.' ),
@@ -39,7 +40,9 @@ function epta_statuses() {
 	);
 }
 function epta_status_name( $s ) { $a = epta_statuses(); return isset( $a[ $s ] ) ? $a[ $s ][0] : $s; }
-function epta_is_open_status( $s ) { return in_array( $s, array( 'new', 'review', 'info', 'interview', 'lesson', 'waiting' ), true ); }
+function epta_is_open_status( $s ) { return in_array( $s, array( 'new', 'review', 'info', 'speaking', 'interview', 'lesson', 'waiting' ), true ); }
+/** Steps with a live meeting, where the applicant books a time. */
+function epta_meet_steps() { return array( 'speaking', 'interview', 'lesson' ); }
 
 function epta_page_id() { return (int) get_option( 'epta_page' ); }
 function epta_page_url( $args = array() ) {
@@ -158,7 +161,7 @@ function epta_unlock( $name ) {
 /** Interviews: is this time already taken by another applicant? */
 function epta_time_taken( $ts, $mins, $not_app ) {
 	global $wpdb;
-	$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT meet, meet_at FROM ' . epta_table( 'apps' ) . " WHERE id <> %d AND status IN ('interview','lesson') AND meet_at BETWEEN %d AND %d", $not_app, $ts - 4 * HOUR_IN_SECONDS, $ts + 4 * HOUR_IN_SECONDS ) );
+	$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT meet, meet_at FROM ' . epta_table( 'apps' ) . " WHERE id <> %d AND status IN ('speaking','interview','lesson') AND meet_at BETWEEN %d AND %d", $not_app, $ts - 4 * HOUR_IN_SECONDS, $ts + 4 * HOUR_IN_SECONDS ) );
 	foreach ( $rows as $r ) {
 		$m   = json_decode( (string) $r->meet, true );
 		$len = 60 * ( isset( $m['mins'] ) ? (int) $m['mins'] : 30 );

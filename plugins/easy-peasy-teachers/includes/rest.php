@@ -106,7 +106,7 @@ function epta_send_locked( $req, $d ) {
 
 	// The same person already has an application: send the link to that email, never show it here.
 	if ( ! epta_lock( 'mail' . strtolower( $data['email'] ) ) ) return epta_err( 'Please wait a moment and try again.', 409 );
-	$open = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $t WHERE email = %s AND status IN ('new','review','info','interview','lesson','waiting') ORDER BY id DESC LIMIT 1", $data['email'] ) );
+	$open = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $t WHERE email = %s AND status IN ('new','review','info','speaking','interview','lesson','waiting') ORDER BY id DESC LIMIT 1", $data['email'] ) );
 	if ( $open ) {
 		epta_unlock( 'mail' . strtolower( $data['email'] ) );
 		epta_send_link_again( epta_row( $open ) );
@@ -160,7 +160,7 @@ function epta_rest_pick( $req ) {
 	epta_unlock( 'pick' );
 	if ( is_wp_error( $r ) ) return $r;
 	$a    = epta_get( $r );
-	$what = 'lesson' === $a->status ? 'Sample Lesson' : 'Interview';
+	$what = epta_status_name( $a->status );
 	$when = epta_when( $a->meet_at ) . ' (Pakistan time)';
 	$link = ! empty( $a->meet['link'] ) ? "\n\nMeeting link: " . $a->meet['link'] : "\n\nWe will send you the meeting link before the time.";
 	epta_mail( $a->email, 'Your ' . $what . ' Time Is Booked', 'Your ' . $what . ' Time Is Booked', 'Assalam o Alaikum ' . epta_first( $a ) . ",\n\nYour " . strtolower( $what ) . ' is on ' . $when . '.' . $link, 'See My Application', epta_status_url( $a ), epta_opt( 'email' ), $a->id );
@@ -168,7 +168,7 @@ function epta_rest_pick( $req ) {
 	return array( 'ok' => true );
 }
 function epta_pick_locked( $req ) {
-	$a = epta_rest_app( $req, array( 'interview', 'lesson' ) );
+	$a = epta_rest_app( $req, epta_meet_steps() );
 	if ( is_wp_error( $a ) ) return $a;
 	$ts = (int) $req['ts'];
 	if ( $a->meet_at ) return epta_err( 'You have already chosen a time. To change it, message us on WhatsApp.', 409 );
@@ -179,7 +179,7 @@ function epta_pick_locked( $req ) {
 	return $a->id;
 }
 function epta_rest_no_time( $req ) {
-	$a = epta_rest_app( $req, array( 'interview', 'lesson' ) );
+	$a = epta_rest_app( $req, epta_meet_steps() );
 	if ( is_wp_error( $a ) ) return $a;
 	$t = trim( sanitize_textarea_field( (string) $req['text'] ) );
 	if ( epta_len( $t ) < 5 || epta_len( $t ) > 600 ) return epta_err( 'Please write which days and times suit you.' );
@@ -208,7 +208,7 @@ function epta_rest_extra_done( $req ) {
 	return array( 'ok' => true );
 }
 function epta_rest_withdraw( $req ) {
-	$a = epta_rest_app( $req, array( 'new', 'review', 'info', 'interview', 'lesson', 'waiting' ) );
+	$a = epta_rest_app( $req, array( 'new', 'review', 'info', 'speaking', 'interview', 'lesson', 'waiting' ) );
 	if ( is_wp_error( $a ) ) return $a;
 	epta_update( $a->id, array( 'status' => 'withdrawn', 'seen' => 0, 'meet_at' => 0, 'msg' => '' ) );
 	epta_log( $a->id, 'applicant', 'Took back the application.' );

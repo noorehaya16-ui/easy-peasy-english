@@ -39,7 +39,7 @@ function epta_mail_new( $app ) {
 }
 function epta_mail_reminder( $app ) {
 	$m    = $app->meet;
-	$what = 'lesson' === $app->status ? 'Sample Lesson' : 'Interview';
+	$what = epta_status_name( $app->status );
 	$when = epta_when( $app->meet_at ) . ' (Pakistan time)';
 	$link = ! empty( $m['link'] ) ? "\n\nMeeting link: " . $m['link'] : '';
 	epta_mail( $app->email, 'Reminder: Your ' . $what . ' With Easy Peasy English', 'Your ' . $what . ' Is Soon', 'Assalam o Alaikum ' . epta_first( $app ) . ",\n\nYour " . strtolower( $what ) . ' is on ' . $when . '.' . $link . "\n\nPlease check your internet, camera and mic a few minutes before.", 'See My Application', epta_status_url( $app ), epta_opt( 'email' ), $app->id );
@@ -52,6 +52,7 @@ function epta_templates() {
 	return array(
 		'review'    => array( 'Your Application Is Being Read', $hi . "Our team is now reading your application. We will write to you again soon, in sha Allah." ),
 		'info'      => array( 'We Need Something From You', $hi . "Thank you for your application. Before we go on, please add this on your application page:\n\n- " ),
+		'speaking'  => array( 'Your Live Speaking Test', $hi . "We have read your application. The next step is a short live speaking test with our team. We will ask you to explain a word, talk about a topic for one minute and answer a few questions. Please join on the laptop or computer you will teach on, with your headphones.\n\nPlease open your application page and choose the time that suits you." ),
 		'interview' => array( 'Interview With Easy Peasy English', $hi . "We liked your application and we would like to meet you online. Please open your application page and choose the time that suits you." ),
 		'lesson'    => array( 'Your Sample Lesson', $hi . "Thank you for meeting us. The next step is a short sample lesson for our team. Please open your application page and choose the time that suits you." ),
 		'waiting'   => array( 'Your Application', $hi . "Thank you for your application. We liked it, but we do not have a class for you right now. We have kept your name on our list and will contact you when a class opens." ),
