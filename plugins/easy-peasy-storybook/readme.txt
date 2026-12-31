@@ -3,7 +3,7 @@ Contributors: easypeasyenglish
 Requires at least: 6.2
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.6.1
+Stable tag: 0.7.0
 License: GPLv2 or later
 
 Writers make their own illustrated story book or e-book, page by page, in their own words. It opens like an app and can be installed on a phone or computer.
@@ -24,6 +24,11 @@ Writers make their own illustrated story book or e-book, page by page, in their 
 * Fonts: Baloo 2, Nunito, Lora, Patrick Hand, Atkinson Hyperlegible, Noto Nastaliq Urdu: SIL Open Font License.
 
 == Changelog ==
+= 0.7.0 =
+* Sell My Book: files made for book stores. An e-book with a tall cover (1600 x 2560) for Kindle and other stores, and for Amazon paperback the inside pages and one wide cover (back, spine, front) as PDF at the right size, with room for cutting and an empty corner for the barcode.
+* The PDF files are made in the app, so they are the same on a phone and a computer. The letters stay letters and the fonts are inside.
+* The words for the store page can be copied, with simple steps for Kindle and a list of what to look at before selling.
+
 = 0.6.1 =
 * A Back button with its name on every screen. Inside a window it goes to the window before.
 * Back from a scene or a drawing goes to the picture choices, not out of the studio.

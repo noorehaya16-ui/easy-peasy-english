@@ -101,10 +101,13 @@ B.readFile = function (f) {
 };
 
 /* ---------- the cover as a picture: exactly the cover the writer sees ---------- */
-B.coverCanvas = function (b, w, token) {
-	var z = B.size(b.meta), h = Math.round(w * z[3] / z[2]), box = document.createElement('div'), cv = document.createElement('canvas'), g = cv.getContext('2d'), m = b.meta;
-	cv.width = w; cv.height = h; box.className = 'lab'; box.style.width = w + 'px'; box.innerHTML = B.cover(b); document.body.appendChild(box);
-	var pg = box.firstChild; pg.style.setProperty('--u', w / 100 + 'px'); pg.style.width = w + 'px'; pg.style.height = h + 'px'; pg.style.borderRadius = 0;
+/* o: k = more on every side for cutting, h = height, html = another page than the front, back = keep the barcode corner empty */
+B.coverCanvas = function (b, w, token, o) {
+	o = o || {}; var z = B.size(b.meta), k0 = o.k || 0, u0 = w, h = (o.h || Math.round(w * z[3] / z[2])) + 2 * k0, box = document.createElement('div'), cv = document.createElement('canvas'), g = cv.getContext('2d'), m = b.meta;
+	w = Math.round(w + 2 * k0); h = Math.round(h); cv.width = w; cv.height = h; box.className = 'lab'; box.style.width = w + 'px'; box.innerHTML = o.html || B.cover(b); document.body.appendChild(box);
+	var pg = box.firstChild, pi0 = pg.querySelector('.pi'); pg.style.setProperty('--u', u0 / 100 + 'px', 'important'); pg.style.width = w + 'px'; pg.style.height = h + 'px'; pg.style.borderRadius = 0;
+	if (k0 && !pg.classList.contains('cv-band')) { var ps = getComputedStyle(pi0); pi0.style.inset = ['top', 'right', 'bottom', 'left'].map(function (s) { return (parseFloat(ps[s]) || 0) + k0 + 'px'; }).join(' '); }
+	if (o.back) { pi0.style.paddingBottom = 1.6 * 300 + 'px'; var fz = parseFloat(getComputedStyle(pi0).fontSize); while (pi0.scrollHeight > pi0.clientHeight + 2 && fz > 30) { fz *= .95; pi0.style.fontSize = fz + 'px'; } }
 	var face = getComputedStyle(pg).fontFamily.split(',')[0];
 	function rect(e) { var r = e.getBoundingClientRect(), o = pg.getBoundingClientRect(); return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }; }
 	function round(r, k) { k = Math.min(k, r.w / 2, r.h / 2); g.beginPath(); g.moveTo(r.x + k, r.y); g.arcTo(r.x + r.w, r.y, r.x + r.w, r.y + r.h, k); g.arcTo(r.x + r.w, r.y + r.h, r.x, r.y + r.h, k); g.arcTo(r.x, r.y + r.h, r.x, r.y, k); g.arcTo(r.x, r.y, r.x + r.w, r.y, k); g.closePath(); }
@@ -160,13 +163,13 @@ B.epub = function (b, token, step) {
 	var title = m.title || 'My Story Book', author = m.author || 'Unknown Writer', isbn = String(m.isbn || '').replace(/[^0-9Xx]/g, '').toUpperCase(), seen = {};
 	function doc(name, ti, body, cls, type) {
 		files.push(['OEBPS/' + name + '.xhtml', '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en"><head><title>' + x(ti) + '</title><link rel="stylesheet" type="text/css" href="book.css"/></head><body class="' + cls + '"><section' + (type ? ' epub:type="' + type + '"' : '') + '>' + body + '</section></body></html>']);
-		man.push('<item id="' + name + '" href="' + name + '.xhtml" media-type="application/xhtml+xml"/>'); spine.push('<itemref idref="' + name + '"/>');
+		man.push('<item id="' + name + '" href="' + name + '.xhtml" media-type="application/xhtml+xml"/>'); spine.push('<itemref idref="' + name + '"' + (name === 'cover' ? ' linear="no"' : '') + '/>');
 	}
 	function image(p, alt) {
 		var key = JSON.stringify(p), tag = function (n) { return '<div class="pic"><img src="' + n + '.jpg" alt="' + x(alt || '') + '"/></div>'; }; if (seen[key]) return Promise.resolve(tag(seen[key]));
 		return B.canvas(p, 1400, token).then(function (c) { if (!c) return ''; return B.jpeg(c).then(function (a) { var n = 'pic' + (++pics); seen[key] = n; files.push(['OEBPS/' + n + '.jpg', a]); man.push('<item id="' + n + '" href="' + n + '.jpg" media-type="image/jpeg"/>'); return tag(n); }); });
 	}
-	return B.coverCanvas(b, 1600, token).then(B.jpeg).then(function (a) {
+	return B.storeCover(b, token).then(B.jpeg).then(function (a) {
 		files.push(['OEBPS/cover.jpg', a]); man.push('<item id="cover-image" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>');
 		doc('cover', 'Cover', '<div class="pic"><img src="cover.jpg" alt="' + x('Cover of ' + title) + '"/></div>', 'cover', 'cover');
 		doc('title', title, '<h1 dir="auto">' + x(title) + '</h1>' + (m.subtitle ? '<p class="sub">' + x(m.subtitle) + '</p>' : '') + '<p class="au">' + x(author) + '</p>', 'ttl', 'titlepage');

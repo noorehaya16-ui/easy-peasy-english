@@ -238,3 +238,6 @@ html{overflow-x:clip}
 @media(max-width:400px){.bar:has(.tb) .goback.btn{padding:7px 9px 7px 4px;gap:0}.bar:has(.tb) .st{display:none}}
 .bar:has(#st) .btn.line.goback span{font-size:15px}.bar:has(#st) .btn.line.goback{gap:3px}
 @media(max-width:520px){.studio .bar .bt.bt{font-size:0}}
+/* files for book stores */
+.z-store.cv{--ph:78}.z-store.cv h1{font-size:calc(12*var(--u))}.cprow{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0}.cprow>div{flex:1;min-width:0}.cprow p{margin:2px 0;overflow-wrap:anywhere;max-height:7.5em;overflow:auto}.shb>h3{margin-top:18px}
+.lab.press .pg{background:#fff}.nocq .lab.press .pg{--u:12px!important}

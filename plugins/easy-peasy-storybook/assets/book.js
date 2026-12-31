@@ -8,7 +8,7 @@ B.fonts = [['lora', 'Classic Story'], ['nunito', 'Friendly'], ['patrick', 'Handw
 B.layouts = [['story', 'Words In The Picture'], ['top', 'Picture On Top'], ['bottom', 'Picture Below'], ['side', 'Picture At The Side'], ['full', 'Big Picture'], ['pic', 'Only A Picture'], ['two', 'Two Pictures'], ['text', 'Only Words'], ['chapter', 'New Chapter'], ['poem', 'Poem']];
 B.covers = [['scene', 'Whole Picture'], ['poster', 'Poster'], ['frame', 'Frame'], ['band', 'Band'], ['panel', 'Big Picture'], ['plain', 'Classic']];
 B.colors = ['#5b2a86', '#bc3265', '#2f7f78', '#2c5f9e', '#c2453d', '#c77a1b', '#3f7d4c', '#2b2f45', '#7a4a2b', '#8a3f7a', '#e9a7bd', '#f4dfae', '#cfe6f5', '#d7ecd2', '#ffffff', '#fdf3dc'];
-B.size = function (m) { return B.sizes.filter(function (s) { return s[0] === m.size; })[0] || B.sizes[0]; };
+B.size = function (m) { return m.size === 'store' ? ['store', '', 100, 160] : B.sizes.filter(function (s) { return s[0] === m.size; })[0] || B.sizes[0]; };
 var esc = B.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]; }); };
 function known(list, v, d) { return list.some(function (x) { return x[0] === v; }) ? v : d; }
 function hex(v, d) { return /^#[0-9a-f]{6}$/i.test(v || '') ? v : d; }
@@ -97,7 +97,7 @@ B.cover = function (b) {
 	if (c === 'scene' && m.pic) return shell(b, 'cv cv-scene haspic' + (!m.pic.img && A.dark(m.pic) ? ' dk' : ''), '<div class="bd">' + ti + '</div>' + au, '', B.whole(m, m.pic));
 	return shell(b, 'cv cv-' + c + (p ? ' haspic' : ''), c === 'band' ? (p || '<div class="pc cp none"></div>') + '<div class="bd">' + ti + au + '</div>' : c === 'panel' ? p + '<div class="bd">' + ti + '</div>' + au : '<div class="bd">' + ti + '</div>' + p + au);
 };
-B.back = function (b) { var m = b.meta; return shell(b, 'cv back', (m.blurb ? '<div class="blurb">' + B.html(m.blurb) + '</div>' : '<h2 dir="auto">' + tp(m.title || '') + '</h2>') + '<p class="au" dir="auto">' + esc(m.author || '') + '</p>' + (m.isbn ? '<p class="isbn">ISBN ' + esc(m.isbn) + '</p>' : '') + '<p class="made">Made With Easy Peasy Story Book</p>'); };
+B.back = function (b, shop) { var m = b.meta; return shell(b, 'cv back', (m.blurb ? '<div class="blurb">' + B.html(m.blurb) + '</div>' : '<h2 dir="auto">' + tp(m.title || '') + '</h2>') + '<p class="au" dir="auto">' + esc(m.author || '') + '</p>' + (m.isbn && !shop ? '<p class="isbn">ISBN ' + esc(m.isbn) + '</p>' : '') + (shop ? '' : '<p class="made">Made With Easy Peasy Story Book</p>')); };
 
 B.year = function (b) { var d = new Date(+b.meta.created || Date.now()), y = d.getFullYear(); return y > 2000 ? y : new Date().getFullYear(); };
 B.isbnOk = function (v) { v = String(v || '').replace(/[^0-9Xx]/g, '').toUpperCase(); var n = 0, i; if (v.length === 13) { for (i = 0; i < 13; i++) n += +v[i] * (i % 2 ? 3 : 1); return n % 10 === 0; } if (v.length === 10) { for (i = 0; i < 10; i++) n += (v[i] === 'X' ? 10 : +v[i]) * (10 - i); return n % 11 === 0; } return false; };
