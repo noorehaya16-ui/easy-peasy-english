@@ -306,7 +306,7 @@ return json_decode( <<<'EPPJSON'
     ],
     [
      "Sign-Offs",
-     "Kind regards: safe for most work email. Best wishes: warmer, for people you know. Yours sincerely: named formal letters."
+     "Kind regards: safe for most work emails. Best wishes: warmer, for people you know. Yours sincerely: for formal letters to a named person."
     ],
     [
      "Idioms",

@@ -3,8 +3,8 @@ import glob,re,json
 P='/home/user/easy-peasy-english/plugins/easy-peasy-planner/'
 R=[
 (r'Draw a picture of ([\w ]+?) and ([\w ]+?)\. Write each word under its picture\.',r'Draw one picture for each word: \1, \2. Write the word under each picture.'),
-(r'Learn the words of ([A-Z][\w ]+)\.',r'Learn the \1 words.'),
-(r'Use the words of ([A-Z][\w ]+) in sentences\.',r'Use the \1 words in sentences.'),
+(r'Learn the words of ([A-Z][\w ]+)\.',r'Learn the words for \1.'),
+(r'Use the words of ([A-Z][\w ]+) in sentences\.',r'Use the words for \1 in sentences.'),
 (r'Parent: point to each one and say the word slowly: ([^.]+)\. Child says it back\.',r'Parent: point to each one and say the word slowly: \1. Your child says it back.'),
 (r'Press the sound button on each word: ([^.]+)\. Child points to',r'Press the sound button on each word: \1. Your child points to'),
 (r'Sound time\. Parent says these sounds out loud, short and clear: ([^.]+)\. Child copies\.',lambda m:'Sound time. The parent says these sounds, short and clear: '+m.group(1).replace(' and ',', ')+'. The child copies them.'),
@@ -23,6 +23,8 @@ R=[
 (r'Fill the focus, vocabulary',r'Fill in the focus, vocabulary'),
 (r'I live in Lahore ↘ · Where do you work ↘',r'I live in Lahore. ↘ · Where do you work? ↘'),
 (r'Are you ready ↗ · Really ↗ · Is that okay ↗',r'Are you ready? ↗ · Really? ↗ · Is that okay? ↗'),
+(r'safe for most work email\.',r'safe for most work emails.'),
+(r'Yours sincerely: named formal letters\.',r'Yours sincerely: for formal letters to a named person.'),
 (r'I am having headache',r'I am having a headache'),
 ]
 hit=[0]*len(R)

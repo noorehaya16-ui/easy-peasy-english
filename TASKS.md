@@ -11,7 +11,7 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
   - [x] easy-peasy-wordpower **v0.1.0** (15 Dec live) (new)
   - [ ] easy-peasy-wordpower **v0.3.0** (0.1.1 aur 0.2.0 ki jagah seedha ye): "My Words" box, Mastered ki wazahat. Real photos wala v0.3.1 aa raha hai
   - [x] easy-peasy-mascot **v0.1.0** (15 Dec live, abhi kisi page par shortcode nahi) (new). Pehle ek test page par `[easy_peasy_mascot]` lagayen, phir homepage par.
-- [ ] **Planner plugin**: v1.8.1 live hai (private). easy-peasy-planner **v1.9.1** upload karein (Plugins > Add New > Upload > Replace Current), phir LiteSpeed Cache > Purge All.
+- [ ] **Planner plugin**: v1.8.1 live hai (private). easy-peasy-planner **v1.9.2** upload karein (Plugins > Add New > Upload > Replace Current), phir LiteSpeed Cache > Purge All.
 - [ ] Ye draft posts trash karein: 3398, 3424, 3332, 3643.
 - [ ] "View Course" wale course pages banayen: Pre A1, A1, A2, IELTS. Phir un ke links Settings → Easy Peasy Mascot mein daalein.
 
@@ -116,5 +116,5 @@ Last updated: 15 December 2026. Claude updates this file after every piece of wo
 - [x] v1.8.0: poora planner user ki nazar se recheck. Backup theek (blank page, naye phone par progress ka mitna, do phones ka milaap), aaj ka page khatam hone par "Today Is Done", timer screen band par bhi sahi, kids "My Words" tasveeron ke sath, neeche ka menu aur Peasy button screen par qaim, planner app ki tarah poori screen par (website header, footer aur WhatsApp button ke baghair), Previous/Next day, week plan student ke sath chalta hai.
 - [x] v1.8.1: Kids planner ke baqi 118 words ki tasveerein khud draw ki (original SVG, tools/planner-build/draw_pics.py). Ab har word par tasveer hai.
 - [x] v1.9.0: school ka logo har jagah; planner ke pages website theme ke styling se alag (buttons, fonts, Urdu sahi); layered animated glass dashboard; Home par aaj ka ek kaam, tick wale daire, My Top 3; "How It Works" page aur "?" buttons; har likhne wale khaanay ke neeche tayyar options (assets/planner-options.js) aur 144 tayyar alfaaz Urdu ma'ni ke sath; grammar theek
-- [x] v1.9.1: Scrapbook page style (washi tape, sticky note, spiral, index tabs, haath ki likhai wali headings, phool; Theme > Page Style se band ho sakta hai); 12 free classic English books (Project Gutenberg); har khaanay mein tap karke chunna; day page par Step 1, 2, 3; chhota menu; poore planner ki grammar aur spacing theek (tools/planner-build/fix_grammar.py, build_data.py ke baad chalayein)
+- [x] v1.9.1 aur v1.9.2 (baqi grammar): Scrapbook page style (washi tape, sticky note, spiral, index tabs, haath ki likhai wali headings, phool; Theme > Page Style se band ho sakta hai); 12 free classic English books (Project Gutenberg); har khaanay mein tap karke chunna; day page par Step 1, 2, 3; chhota menu; poore planner ki grammar aur spacing theek (tools/planner-build/fix_grammar.py, build_data.py ke baad chalayein)
 - [ ] Kids ki glass planner ka Pre A1 level mobile par jaanch live site par

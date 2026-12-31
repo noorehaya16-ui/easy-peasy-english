@@ -69,10 +69,10 @@ return json_decode( <<<'EPPJSON'
   "This is my ___."
  ],
  "steps": [
-  "Learn the My Body words.",
-  "Use the My Body words in sentences.",
-  "Learn the My Family words.",
-  "Use the My Family words in sentences."
+  "Learn the words for My Body.",
+  "Use the words for My Body in sentences.",
+  "Learn the words for My Family.",
+  "Use the words for My Family in sentences."
  ],
  "days": [
   {

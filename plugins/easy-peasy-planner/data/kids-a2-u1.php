@@ -69,10 +69,10 @@ return json_decode( <<<'EPPJSON'
   "The ___ square is bigger than the ___ circle."
  ],
  "steps": [
-  "Learn the About Me words.",
-  "Use the About Me words in sentences.",
-  "Learn the Colours And Shapes words.",
-  "Use the Colours And Shapes words in sentences."
+  "Learn the words for About Me.",
+  "Use the words for About Me in sentences.",
+  "Learn the words for Colours And Shapes.",
+  "Use the words for Colours And Shapes in sentences."
  ],
  "days": [
   {

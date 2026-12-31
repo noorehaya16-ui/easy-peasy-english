@@ -69,10 +69,10 @@ return json_decode( <<<'EPPJSON'
   "I go to the ___ by ___ with my ___."
  ],
  "steps": [
-  "Learn the Weather And Seasons words.",
-  "Use the Weather And Seasons words in sentences.",
-  "Learn the Places Around Town words.",
-  "Use the Places Around Town words in sentences."
+  "Learn the words for Weather And Seasons.",
+  "Use the words for Weather And Seasons in sentences.",
+  "Learn the words for Places Around Town.",
+  "Use the words for Places Around Town in sentences."
  ],
  "days": [
   {

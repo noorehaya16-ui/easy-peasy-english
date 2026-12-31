@@ -69,10 +69,10 @@ return json_decode( <<<'EPPJSON'
   "For breakfast I usually eat ___, but yesterday I ate ___."
  ],
  "steps": [
-  "Learn the Animals words.",
-  "Use the Animals words in sentences.",
-  "Learn the Food And Drink words.",
-  "Use the Food And Drink words in sentences."
+  "Learn the words for Animals.",
+  "Use the words for Animals in sentences.",
+  "Learn the words for Food And Drink.",
+  "Use the words for Food And Drink in sentences."
  ],
  "days": [
   {

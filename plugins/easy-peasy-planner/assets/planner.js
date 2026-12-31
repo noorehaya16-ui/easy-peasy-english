@@ -550,7 +550,7 @@ V.goals = function () {
   h += '<div class="epp-card"><h3>My Six-Month Roadmap</h3>' + ['Months 1 And 2: Foundation', 'Months 3 And 4: Expansion', 'Months 5 And 6: Fluency'].map(function (t, i) { return '<label>' + t + '</label>' + bind('goalsx.road' + i); }).join('') + '<label>The One Thing That Must Be True On Day 180</label>' + bind('goalsx.day180') + '</div>';
   h += '<div class="epp-card"><h3>Milestones</h3>' + [30, 60, 120, 180].map(function (d) { return '<label>Day ' + d + ': Proof I Will Show Myself</label>' + bind('goalsx.m' + d); }).join('') + '</div>';
   h += '<div class="epp-card"><h3>Obstacles And Rewards</h3><label>Three Obstacles I Already Expect</label>' + bind('goalsx.obs', '', 'ta', 3) + '<label>My Plan For A Missed Day</label>' + bind('goalsx.missday', '', 'ta', 2) + '<label>How I Restart After A Missed Week</label>' + bind('goalsx.missweek', '', 'ta', 2) + '<label>Rewards For Day 30, 90 And 180</label>' + bind('goalsx.rew', '', 'ta', 2) + '</div>';
-  h += '<div class="epp-card"><h3>How I Learn Best</h3><div class="epp-seg v">' + [['listening', 'By Listening', 'Podcasts on the way, repeat sentences aloud, record yourself weekly.'], ['seeing', 'By Seeing', 'Colour-coded word pages, sticky notes, small pictures beside hard words.'], ['doing', 'By Doing', 'Order and ask in English, teach one word a day, write a three-line diary.']].map(function (o) { return '<button type="button" class="' + (S.style === o[0] ? 'on' : '') + '" data-act="setv" data-path="style" data-v="' + o[0] + '"><b>' + o[1] + '</b><span>' + o[2] + '</span></button>'; }).join('') + '</div></div>';
+  h += '<div class="epp-card"><h3>How I Learn Best</h3><div class="epp-seg v">' + [['listening', 'By Listening', 'Listen to podcasts on the way, repeat sentences aloud and record yourself every week.'], ['seeing', 'By Seeing', 'Use colour-coded word pages, sticky notes and small pictures beside hard words.'], ['doing', 'By Doing', 'Order and ask in English, teach one word a day, write a three-line diary.']].map(function (o) { return '<button type="button" class="' + (S.style === o[0] ? 'on' : '') + '" data-act="setv" data-path="style" data-v="' + o[0] + '"><b>' + o[1] + '</b><span>' + o[2] + '</span></button>'; }).join('') + '</div></div>';
   return h;
 };
 
@@ -1204,7 +1204,7 @@ var INFO = {
   'Month By Month': ['Finished days in each month. Tap a month to open its plan.', 'ہر مہینے کے مکمل دن۔ مہینے پر دبائیں تو اس کا پورا پلان کھل جائے گا۔'],
   'Practice Calendar': ['The coloured dates are the days you practised. Tap one to open that page.', 'رنگین تاریخیں وہ دن ہیں جب آپ نے مشق کی۔ تاریخ دبائیں تو وہ صفحہ کھل جائے گا۔'],
   'Skill Balance': ['It fills from your finished days. The small sides show the skill that needs more practice.', 'یہ آپ کے مکمل دنوں سے خود بھرتا ہے۔ جو حصہ چھوٹا ہے اس مہارت کو زیادہ مشق چاہیے۔'],
-  'My Skills': ['It fills from the finished days. The small sides show the skill that needs more practice.', 'یہ مکمل دنوں سے خود بھرتا ہے۔ جو حصہ چھوٹا ہے اس مہارت کو زیادہ مشق چاہیے۔'],
+  'My Skills': ['It fills up from the days you finish. The small sides show the skill that needs more practice.', 'یہ مکمل دنوں سے خود بھرتا ہے۔ جو حصہ چھوٹا ہے اس مہارت کو زیادہ مشق چاہیے۔'],
   'Word Strength': ['It comes from the word cards. Each time you remember a word, it gets stronger.', 'یہ لفظوں کے کارڈ سے بنتا ہے۔ جتنی بار لفظ یاد آئے گا، وہ اتنا پکا ہو جائے گا۔'],
   'How I Felt': ['It comes from the feeling you mark on each day page.', 'یہ اس احساس سے بنتا ہے جو آپ ہر دن کے صفحے پر چنتے ہیں۔'],
   'My Medals': ['The planner gives these by itself when you reach a step.', 'یہ تمغے منزل پوری ہونے پر خود مل جاتے ہیں۔'],
@@ -1534,7 +1534,7 @@ root.addEventListener('click', function (e) {
   if (a === 'info') { var gh = b.closest('.gh'), nx = gh.nextElementSibling; if (nx && nx.className === 'qinfo') { nx.remove(); b.setAttribute('aria-expanded', 'false'); return; } var inf = INFO[b.dataset.v], dv = document.createElement('div'); dv.className = 'qinfo'; dv.innerHTML = '<p>' + esc(inf[0]) + '</p><p class="epp-ur">' + esc(inf[1]) + '</p>'; gh.parentNode.insertBefore(dv, gh.nextSibling); b.setAttribute('aria-expanded', 'true'); return; }
   if (a === 'finish') {
     var n2 = +b.dataset.n, d = D(n2), auto = 0;
-    if (d.done) { if (!confirm('Take the Done mark off Day ' + n2 + '? Your writing stays.')) return; d.was = d.dt; d.done = 0; d.dt = ''; save(); return route(); }
+    if (d.done) { if (!confirm('Remove the Done mark from Day ' + n2 + '? Your writing stays.')) return; d.was = d.dt; d.done = 0; d.dt = ''; save(); return route(); }
     if (TM.n === n2 && TM.left < TM.total) tmAdd(false, true);
     if (!+d.mins) { d.mins = goalMins(); auto = 1; } d.done = 1; d.dt = d.was || today(); d.was = ''; save();
     var st = stats(); if (KIDS) stickerPop(n2); else toast('Day ' + n2 + ' Done. ' + (auto ? d.mins + ' Minutes Added' : 'Well Done!'));
