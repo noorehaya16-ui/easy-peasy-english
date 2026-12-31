@@ -108,7 +108,7 @@ body .epw-inst .epw-inst-x,body .epw-inst .epw-inst-x:is(:hover,:focus,:active){
 	<?php
 }, 3 );
 
-/** "Install The App" card. Hidden inside the app, and for 7 days after "Not Now". */
+/** "Install the App" card. Hidden inside the app, and for 7 days after "Not Now". */
 add_action( 'wp_footer', function () {
 	if ( ! epw_app_here() ) return;
 	?>
@@ -135,8 +135,8 @@ add_action( 'wp_footer', function () {
 	card.querySelector('.epw-inst-b').addEventListener('click',function(){
 		if(ask){var a=ask;ask=null;a.prompt();a.userChoice.then(function(c){if(c&&c.outcome==='accepted')card.hidden=true;});return;}
 		how.innerHTML=ios
-			?'<ol><li>Open this page in Safari.</li><li>Tap the Share button (a square with an arrow).</li><li>Tap <b>Add To Home Screen</b>, then <b>Add</b>.</li></ol><p lang="ur" dir="rtl">سفاری میں شیئر کا بٹن دبائیں، پھر Add To Home Screen دبائیں۔</p>'
-			:'<ol><li>Open this page in Chrome.</li><li>Tap the menu (three dots at the top).</li><li>Tap <b>Install App</b> or <b>Add To Home Screen</b>.</li></ol><p lang="ur" dir="rtl">کروم میں اوپر تین نقطے دبائیں، پھر Install App دبائیں۔</p>';
+			?'<ol><li>Open this page in Safari.</li><li>Tap the Share button (a square with an arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol><p lang="ur" dir="rtl">سفاری میں شیئر کا بٹن دبائیں، پھر Add to Home Screen دبائیں۔</p>'
+			:'<ol><li>Open this page in Chrome.</li><li>Tap the menu (three dots at the top).</li><li>Tap <b>Install App</b> or <b>Add to Home Screen</b>.</li></ol><p lang="ur" dir="rtl">کروم میں اوپر تین نقطے دبائیں، پھر Install App دبائیں۔</p>';
 		how.hidden=false;
 	});
 	card.querySelector('.epw-inst-x').addEventListener('click',function(){card.hidden=true;try{localStorage.setItem(KEY,Date.now()+7*864e5);}catch(e){}});
