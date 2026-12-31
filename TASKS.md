@@ -156,6 +156,7 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 22 Dec owner: student side recheck + highlight. Live theme CSS ke saath sab student pages (phone + laptop), hover/tap/check answers, har game khel kar check. Theek: Hello naam, table headings, Lessons done tile, Log out, active tab hover, phone par page chaurai, Lessons done sirf asal lessons gine. Eman ka 0/1: us ko 'My Body: Phonics And Song' release hua hai.
 
 ## Social Media (Instagram, TikTok, Facebook)
+- **31 Dec: Privacy Policy LIVE** (/privacy-policy/, page 3, matn `content/privacy-policy.html`), owner ki ijazat se. Agla: owner Meta app mein link daal kar Publish karein. Poochna baqi: recordings 30 din, info@ email kaun dekhta hai. Footer mein link abhi nahi.
 - **31 Dec: 3 carousels studio mein draft** (5018 Ammi Ki Daant, 5026 Bacha Zid Kare, 5033 Dua Dein). Owner ko dekhni hain; waqt aur publish sirf un ki ijazat se.
 - **31 Dec: Facebook aur Instagram CONNECT ho gaye** (Page Easy Peasy English, Instagram easypeasyenglish_1; followers 30,123 aur 20,832). Kuch publish nahi hua. Baqi: Privacy Policy page (abhi draft, id 3, sirf WordPress ka namoona) likh kar owner ki ijazat se publish, phir Meta app ko Publish karna, warna posts sirf owner ko nazar aati hain.
 - **31 Dec: Social Studio 0.6.3** (0.6.2 bhi shamil): Chrome ab App ID aur Secret mein website ka login khud nahi bharta. Owner ko upload karni hai, jaldi nahi.
