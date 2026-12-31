@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 add_action( 'rest_api_init', function () {
 	$r = function ( $path, $cb ) {
 		register_rest_route( 'epta/v1', $path, array( 'methods' => 'POST', 'callback' => function ( $req ) use ( $cb ) {
-			foreach ( array( 'key', 'id', 'website', 'video_link', 'email', 'token', 'ts', 'text', 'kind', 'uid', 'name', 'total', 'at' ) as $k ) if ( null !== $req[ $k ] && ! is_scalar( $req[ $k ] ) ) return epta_err( 'The form could not be read. Please refresh the page.' );
+			foreach ( array( 'key', 'id', 'website', 'video_link', 'email', 'token', 'ts', 'text', 'kind', 'uid', 'name', 'total', 'at', 'q' ) as $k ) if ( null !== $req[ $k ] && ! is_scalar( $req[ $k ] ) ) return epta_err( 'The form could not be read. Please refresh the page.' );
 			nocache_headers();
 			do_action( 'litespeed_control_set_nocache', 'teacher application' );
 			return call_user_func( $cb, $req );
@@ -20,6 +20,8 @@ add_action( 'rest_api_init', function () {
 	$r( '/no-time', 'epta_rest_no_time' );
 	$r( '/extra', 'epta_rest_extra' );
 	$r( '/extra-done', 'epta_rest_extra_done' );
+	$r( '/test-next', 'epta_rest_test_next' );
+	$r( '/test-file', 'epta_rest_test_file' );
 	$r( '/withdraw', 'epta_rest_withdraw' );
 } );
 
@@ -127,7 +129,7 @@ function epta_send_locked( $req, $d ) {
 	$app    = epta_get( $id );
 	$mailed = epta_mail_received( $app );
 	epta_mail_new( $app );
-	return array( 'ok' => true, 'ref' => epta_ref( $id ), 'url' => epta_status_url( $app ), 'mailed' => $mailed );
+	return array( 'ok' => true, 'ref' => epta_ref( $id ), 'url' => epta_status_url( $app ), 'mailed' => $mailed, 'test' => epta_speaking_open( $app ) );
 }
 
 function epta_send_link_again( $app ) {
@@ -191,6 +193,7 @@ function epta_rest_no_time( $req ) {
 }
 function epta_rest_extra( $req ) {
 	$a = epta_rest_app( $req, array( 'info' ) );
+	if ( 'extra' !== (string) $req['kind'] ) return epta_err( 'This file cannot be added here.' );
 	return is_wp_error( $a ) ? $a : epta_take_chunk( array( 'app' => $a ), $req );
 }
 function epta_rest_extra_done( $req ) {

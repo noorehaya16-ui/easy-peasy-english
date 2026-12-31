@@ -50,7 +50,7 @@ function epta_take_chunk( $owner, $req ) {
 	$name  = sanitize_file_name( (string) $req['name'] );
 	$uid   = (string) $req['uid'];
 	$own   = isset( $owner['app'] ) ? 'app' . $owner['app']->id : $owner['draft'];
-	if ( ! isset( $kinds[ $kind ] ) || ( isset( $owner['app'] ) !== ( 'extra' === $kind ) ) ) return epta_err( 'This file cannot be added here.' );
+	if ( ! isset( $kinds[ $kind ] ) || ( isset( $owner['app'] ) !== in_array( $kind, array( 'extra', 'speak' ), true ) ) ) return epta_err( 'This file cannot be added here.' );
 	if ( ! preg_match( '/^[A-Za-z0-9]{12,40}$/', $uid ) || $total < 1 || $at < 0 ) return epta_err( 'The file could not be read. Please choose it again.' );
 	$k = $kinds[ $kind ];
 	if ( $total > $k['mb'] * MB_IN_BYTES ) return epta_err( 'This file is too big. The limit is ' . $k['mb'] . ' MB.' );

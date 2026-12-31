@@ -29,7 +29,7 @@ function epta_team_mail( $app, $subject, $title, $body ) {
 }
 function epta_mail_received( $app ) {
 	return epta_mail( $app->email, 'We Have Your Application (' . epta_ref( $app->id ) . ')', 'Thank You, ' . epta_first( $app ),
-		"Assalam o Alaikum " . epta_first( $app ) . ",\n\nWe have your application to teach with Easy Peasy English. Your application number is " . epta_ref( $app->id ) . ".\n\nOur team will read it and watch your video. You can see where your application is at any time with your private link. Please do not share this link.",
+		"Assalam o Alaikum " . epta_first( $app ) . ",\n\nWe have your application to teach with Easy Peasy English. Your application number is " . epta_ref( $app->id ) . ".\n\n" . ( epta_speaking_open( $app ) ? "Your next step is the speaking test: three questions that you answer on camera. It takes about 5 minutes, and you can start it from your application page.\n\n" : '' ) . "Our team will read it and watch your video. You can see where your application is at any time with your private link. Please do not share this link.",
 		'See My Application', epta_status_url( $app ), epta_opt( 'email' ), $app->id );
 }
 function epta_mail_new( $app ) {
@@ -52,7 +52,7 @@ function epta_templates() {
 	return array(
 		'review'    => array( 'Your Application Is Being Read', $hi . "Our team is now reading your application. We will write to you again soon, in sha Allah." ),
 		'info'      => array( 'We Need Something From You', $hi . "Thank you for your application. Before we go on, please add this on your application page:\n\n- " ),
-		'speaking'  => array( 'Your Live Speaking Test', $hi . "We have read your application. The next step is a short live speaking test with our team. We will ask you to explain a word, talk about a topic for one minute and answer a few questions. Please join on the laptop or computer you will teach on, with your headphones.\n\nPlease open your application page and choose the time that suits you." ),
+		'speaking'  => array( 'Your Speaking Test', $hi . "The next step is your speaking test. You will get three questions, one at a time, and answer them on camera. It takes about 5 minutes. Please open your application page in a quiet place and start when you are ready." ),
 		'interview' => array( 'Interview With Easy Peasy English', $hi . "We liked your application and we would like to meet you online. Please open your application page and choose the time that suits you." ),
 		'lesson'    => array( 'Your Sample Lesson', $hi . "Thank you for meeting us. The next step is a short sample lesson for our team. Please open your application page and choose the time that suits you." ),
 		'waiting'   => array( 'Your Application', $hi . "Thank you for your application. We liked it, but we do not have a class for you right now. We have kept your name on our list and will contact you when a class opens." ),

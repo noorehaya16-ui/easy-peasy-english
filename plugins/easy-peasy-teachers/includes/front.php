@@ -120,8 +120,8 @@ function epta_faq() {
 	return array(
 		array( 'Do I need a degree?', 'We look for teachers with a relevant degree, such as English, Linguistics or Education. Please add your degree or your latest marksheet, and your CV.' ),
 		array( 'Do I need a TEFL or TESOL certificate?', 'It is good if you have one. If you do not, you can also do it during your teaching.' ),
-		array( 'I have never taught before. Can I apply?', 'You can apply. Every applicant goes through the same steps: we check the documents, hold a live speaking test and an interview, and watch a sample lesson before we decide.' ),
-		array( 'What is the live speaking test?', 'It is a short online call in English with our team, about 15 minutes. You explain a word, talk about a topic for one minute and answer a few questions. Please join on the laptop or computer you will teach on.' ),
+		array( 'I have never taught before. Can I apply?', 'You can apply. Every applicant goes through the same steps: we check the documents, watch the speaking test, hold an interview and watch a sample lesson before we decide.' ),
+		array( 'What is the speaking test?', 'After you send the form, you get three questions, one at a time, and answer them on camera. It takes about 5 minutes. The questions are different for each person.' ),
 		array( 'Can I teach on my phone?', 'No. You need a laptop or computer with a camera, and headphones with a mic. You can still fill in this form on your phone.' ),
 		array( 'How much is the pay?', 'We talk about pay in the interview. You can write the pay you expect in the form.' ),
 		array( 'Can I apply from outside Pakistan?', 'Right now we only take teachers who live in Pakistan.' ),
@@ -152,11 +152,11 @@ function epta_apply_page() {
 	$h .= '<section class="sec"><div class="in"><h2>What Teaching Here Is Like</h2><div class="why">';
 	foreach ( $why as $w ) $h .= '<div>' . epta_icon( $w[0] ) . '<h3>' . $w[1] . '</h3><p>' . $w[2] . '</p></div>';
 	$h .= '</div></div></section>';
-	$h .= '<section class="sec tint"><div class="in two"><div><h2>Who We Are Looking For</h2><p>Qualified teachers who speak clear English, are kind to learners and make them talk. We choose with care: we check the documents, hold a live speaking test and an interview, and watch a sample lesson before anyone teaches our students.</p></div><ul class="need">';
+	$h .= '<section class="sec tint"><div class="in two"><div><h2>Who We Are Looking For</h2><p>Qualified teachers who speak clear English, are kind to learners and make them talk. We choose with care: we check the documents, watch a speaking test, hold an interview and watch a sample lesson before anyone teaches our students.</p></div><ul class="need">';
 	foreach ( array( 'You are 18 or older and live in Pakistan', 'You have a relevant degree, such as English, Linguistics or Education', 'You speak and write good English', 'You have a laptop or computer with a camera, and steady internet', 'You have headphones with a mic', 'You can share your CV and education documents', 'A TEFL or TESOL certificate is good to have. If you do not have it, you can do it while teaching' ) as $n ) $h .= '<li>' . epta_icon( 'check' ) . esc_html( $n ) . '</li>';
 	$h .= '</ul></div></section>';
 	$h .= '<section class="sec" id="how"><div class="in"><h2>How It Works</h2><ol class="steps">';
-	foreach ( array( array( 'Apply Online', 'Fill in the form, add your documents and record a video of 1 to 2 minutes.' ), array( 'We Read It', 'Our team looks at your answers and watches your video. You can follow it on your private page.' ), array( 'Live Speaking Test', 'You choose a time and speak English with our team for about 15 minutes. We also check your camera, sound and internet.' ), array( 'Interview', 'We meet online and talk about your experience, your schedule and pay.' ), array( 'Sample Lesson', 'You teach a short lesson for our team.' ), array( 'Start Teaching', 'You get your teacher account and your first class.' ) ) as $s ) $h .= '<li><h3>' . $s[0] . '</h3><p>' . $s[1] . '</p></li>';
+	foreach ( array( array( 'Apply Online', 'Fill in the form, add your documents and record a video of 1 to 2 minutes.' ), array( 'Speaking Test', 'You get three questions, one at a time, and answer them on camera. It takes about 5 minutes.' ), array( 'We Read It', 'Our team reads your answers and watches your videos. You can follow it on your private page.' ), array( 'Interview', 'You choose a time that suits you. We meet online and talk about your experience, your schedule and pay.' ), array( 'Sample Lesson', 'You teach a short lesson for our team.' ), array( 'Start Teaching', 'You get your teacher account and your first class.' ) ) as $s ) $h .= '<li><h3>' . $s[0] . '</h3><p>' . $s[1] . '</p></li>';
 	$h .= '</ol></div></section>';
 	$h .= '<section class="sec tint" id="questions"><div class="in two"><h2>Questions Teachers Ask</h2><div class="faq">';
 	foreach ( epta_faq() as $q ) $h .= '<details><summary>' . esc_html( $q[0] ) . '</summary><p>' . esc_html( $q[1] ) . '</p></details>';
@@ -192,7 +192,7 @@ function epta_form_html() {
 		$h .= '</div></section>';
 	}
 	$h .= '<p class="err big" id="formerr" role="alert" hidden></p><div class="nav"><button type="button" class="btn line" id="back">Back</button><button type="submit" class="btn" id="next">Next</button></div><p class="small"><button type="button" class="txt" id="leave">Save And Leave</button> <button type="button" class="txt" id="startover">Clear The Form</button></p></form>'
-		. '<section id="done" class="in slim done" hidden><div class="ok">' . epta_icon( 'check' ) . '</div><h2 tabindex="-1">Your Application Is Sent</h2><p>Your application number is <b id="dref"></b>. <span id="dmail"></span></p><p>Please save your private link. With it you can follow your application and choose your interview time.</p><div class="copy"><input id="durl" readonly aria-label="Your Private Link"><button type="button" class="btn sm line" id="dcopy">Copy Link</button></div><p><a class="btn" id="dgo" href="#">See My Application</a></p></section></div>';
+		. '<section id="done" class="in slim done" hidden><div class="ok">' . epta_icon( 'check' ) . '</div><h2 tabindex="-1">Your Application Is Sent</h2><p>Your application number is <b id="dref"></b>. <span id="dmail"></span></p><p>Please save your private link. With it you can follow your application and choose your interview time.</p><p id="dnext" hidden><b>One more step:</b> take your speaking test now, or come back later with your private link. It takes about 5 minutes.</p><div class="copy"><input id="durl" readonly aria-label="Your Private Link"><button type="button" class="btn sm line" id="dcopy">Copy Link</button></div><p><a class="btn" id="dgo" href="#">See My Application</a></p></section></div>';
 	return $h;
 }
 function epta_video_html( $x ) {
@@ -212,15 +212,24 @@ function epta_status_page( $a ) {
 		return $h . '<section class="card"><h1>We Could Not Find This Application</h1><p>The link may be incomplete. Please open it again from your email, or ask for it once more.</p><p><a class="btn" href="' . esc_url( epta_page_url() . '#find' ) . '">Get My Link</a></p></section></main>' . epta_foot() . '</body></html>';
 	}
 	$st = epta_statuses(); $s = $a->status; $m = $a->meet;
-	$at = array( 'new' => 0, 'review' => 1, 'info' => 1, 'waiting' => 1, 'speaking' => 2, 'interview' => 3, 'lesson' => 4, 'hired' => 5 );
+	$sp = 'speaking' === $s || epta_speaking_done( $a ) || epta_speaking_open( $a ); // is the speaking test part of this application?
+	$at = array( 'new' => 2, 'review' => 2, 'info' => 2, 'waiting' => 2, 'speaking' => 1, 'interview' => 3, 'lesson' => 4, 'hired' => 5 );
+	if ( 'new' === $s && $sp && ! epta_speaking_done( $a ) ) $at['new'] = 1;
 	$h .= '<section class="card"><p class="ref">' . esc_html( epta_ref( $a->id ) . ' · Sent ' . epta_when( $a->created, 'j M Y' ) ) . '</p><h1>' . esc_html( $st[ $s ][1] ) . '</h1><p>' . esc_html( $st[ $s ][2] ) . '</p>';
 	if ( isset( $at[ $s ] ) ) {
 		$h .= '<ol class="path">';
-		foreach ( array( 'Received', 'Review', 'Speaking Test', 'Interview', 'Sample Lesson', 'Welcome' ) as $i => $n ) $h .= '<li class="' . ( $i < $at[ $s ] || 'hired' === $s ? 'was' : ( $i === $at[ $s ] ? 'now' : '' ) ) . '"' . ( $i === $at[ $s ] ? ' aria-current="step"' : '' ) . '><i>' . ( $i < $at[ $s ] || 'hired' === $s ? epta_icon( 'check' ) : $i + 1 ) . '</i>' . $n . '</li>';
+		$no = 0;
+		foreach ( array( 'Received', 'Speaking Test', 'Review', 'Interview', 'Sample Lesson', 'Welcome' ) as $i => $n ) {
+			if ( 1 === $i && ! $sp ) continue;
+			$no++;
+			$was = 'hired' === $s || ( $i < $at[ $s ] && ( 1 !== $i || epta_speaking_done( $a ) ) );
+			$h .= '<li class="' . ( $was ? 'was' : ( $i === $at[ $s ] ? 'now' : '' ) ) . '"' . ( $i === $at[ $s ] ? ' aria-current="step"' : '' ) . '><i>' . ( $was ? epta_icon( 'check' ) : $no ) . '</i>' . $n . '</li>';
+		}
 		$h .= '</ol>';
 	}
 	$h .= '</section>';
 	if ( $a->msg ) $h .= '<section class="card msg"><h2>' . epta_icon( 'chat' ) . 'Message From Our Team</h2><p>' . nl2br( make_clickable( esc_html( $a->msg ) ) ) . '</p></section>';
+	$h .= epta_speaking_html( $a );
 	if ( in_array( $s, epta_meet_steps(), true ) ) {
 		$what = epta_status_name( $s ); $mins = (int) ( $m['mins'] ?? 30 );
 		if ( $a->meet_at ) {

@@ -13,3 +13,5 @@
 .epta-quiz li{padding:4px 0}.epta-quiz .y b{color:#1e7a46}.epta-quiz .n b{color:#b3261e}.epta-del{text-align:right;margin:20px 4px}.epta-none{clear:both;text-align:center;padding:48px}.epta-up li{margin:6px 0}
 @media(max-width:1000px){.epta-cols{grid-template-columns:1fr}}
 @media(max-width:782px){.epta-find{float:none;clear:both;flex-wrap:wrap}.epta-act{margin:0}.epta dl div{grid-template-columns:1fr}.epta-docs li{flex-wrap:wrap}.epta-list thead{display:none}.epta-list tr{display:block;padding:10px 0;border-bottom:1px solid #dcd3df}.epta-list td{display:block;padding:4px 12px}.epta-list td:not(:first-child):before{content:attr(data-l) ": ";color:#67546d}.epta-card{padding:16px}}
+
+.epta-sp+.epta-sp{margin-top:24px}

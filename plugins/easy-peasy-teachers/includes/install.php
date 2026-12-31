@@ -43,6 +43,7 @@ function epta_install() {
 		scores text NULL,
 		score decimal(3,1) NOT NULL DEFAULT 0,
 		meet longtext NULL,
+		test longtext NULL,
 		meet_at bigint(20) NOT NULL DEFAULT 0,
 		reminded bigint(20) NOT NULL DEFAULT 0,
 		msg longtext NULL,
@@ -134,7 +135,7 @@ add_action( 'epta_hourly', function () {
 	global $wpdb;
 	$t    = epta_table( 'apps' );
 	$now  = time();
-	$rows = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM $t WHERE status IN ('speaking','interview','lesson') AND meet_at > %d AND meet_at <= %d AND reminded <> meet_at LIMIT 50", $now + 600, $now + 20 * HOUR_IN_SECONDS ) );
+	$rows = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM $t WHERE status IN ('interview','lesson') AND meet_at > %d AND meet_at <= %d AND reminded <> meet_at LIMIT 50", $now + 600, $now + 20 * HOUR_IN_SECONDS ) );
 	foreach ( $rows as $id ) {
 		$app = epta_get( $id );
 		if ( ! $app ) continue;

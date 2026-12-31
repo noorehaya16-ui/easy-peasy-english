@@ -11,8 +11,8 @@ var T = JSON.parse(document.getElementById('epta-tpl').textContent), to = f.to, 
 to.addEventListener('change', function () {
 	var v = to.value, t = T[v];
 	var s = f.querySelector('.epta-slots');
-	s.hidden = ['speaking', 'interview', 'lesson'].indexOf(v) < 0;
-	if (!s.hidden) f.mins.value = v === 'speaking' ? 15 : 30;
+	s.hidden = v !== 'interview' && v !== 'lesson';
+	document.getElementById('epta-again').hidden = v !== 'speaking';
 	s.querySelectorAll('input').forEach(function (i) { i.disabled = s.hidden; }); // a hidden wrong time must not stop the form
 	f.querySelector('.epta-msg').hidden = !v;
 	if (t && (!f.message.value || f.message.value === last)) { f.subject.value = t[0]; f.message.value = last = t[1]; }

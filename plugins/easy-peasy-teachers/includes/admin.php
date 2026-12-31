@@ -2,16 +2,13 @@
 /** WordPress admin: Teacher Applications (list, one application, settings, export). */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-/** What the team does in the live speaking test. */
-function epta_speaking_guide() {
+/** Ideas for the live interview. */
+function epta_interview_guide() {
 	return array(
 		array( 'Camera, Sound And Internet', 'Is the picture clear? Is the voice clear with headphones? Does the call stop or freeze?' ),
-		array( 'Warm-Up, 1 To 2 Minutes', 'Please tell me about yourself and your city.' ),
-		array( 'Explain A Word, 1 Minute', 'Explain one of these words to a child without using Urdu: borrow, neighbour, careful.' ),
-		array( 'Talk About A Topic, 1 Minute', 'Choose one: a teacher I remember, my city in winter, or how children can learn English at home.' ),
 		array( 'Read Aloud', 'Ask for a short paragraph from one of our lessons. Listen for sounds and word stress.' ),
-		array( 'Correct A Student', 'A student says, "Yesterday I go to market." How do you help the student kindly?' ),
-		array( 'Follow-Up Questions', 'Ask two questions about the answers above, so that you hear English that was not prepared.' ),
+		array( 'Speaking Test', 'Ask two more questions about the answers in the videos, so that you hear English that was not prepared.' ),
+		array( 'Work', 'Talk about experience, free times, the start date and pay.' ),
 	);
 }
 function epta_criteria() { return array( 'english' => 'English', 'sound' => 'Pronunciation', 'energy' => 'Energy And Smile', 'teach' => 'Teaching Skill', 'setup' => 'Camera, Sound And Internet' ); }
@@ -85,8 +82,10 @@ epta_action( 'move', function ( $app ) {
 		$set['meet_at'] = 0; $set['reminded'] = 0;
 	} else $set['meet_at'] = 0;
 	if ( 'info' === $to ) $m['info_at'] = time();
+	if ( 'speaking' === $to ) $set['test'] = array(); // a fresh test
 	$set['meet'] = $m;
 	if ( ! epta_update( $app->id, $set ) ) epta_go( $back, 'This could not be saved. Please try again.', 'error' );
+	if ( 'speaking' === $to ) epta_speaking_reset( $app );
 	epta_log( $app->id, 'team', 'Moved to "' . epta_status_name( $to ) . '".' . ( $msg ? "\nMessage: " . $msg : '' ) );
 	$now  = epta_get( $app->id );
 	$text = $msg;
@@ -140,6 +139,7 @@ epta_action( 'settings', function () {
 	$o['open']        = '' !== epta_p( 'open' ) ? 1 : 0;
 	if ( $o['open'] && ( ! $was || ! $o['open_since'] ) ) $o['open_since'] = wp_date( 'Y-m-d', null, epta_tz() );
 	$o['quiz']        = '' !== epta_p( 'quiz' ) ? 1 : 0;
+	$o['speaking']    = '' !== epta_p( 'speaking' ) ? 1 : 0;
 	$o['auto_update'] = '' !== epta_p( 'auto_update' ) ? 1 : 0;
 	$cm               = sanitize_textarea_field( epta_p( 'closed_msg' ) );
 	$o['closed_msg']  = $cm ? $cm : epta_defaults()['closed_msg'];
@@ -200,7 +200,7 @@ function epta_view_list() {
 	echo '<h1 class="wp-heading-inline">Teacher Applications</h1> <a class="page-title-action" target="_blank" href="' . esc_url( epta_page_url() ) . '">See The Page</a> <a class="page-title-action" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=epta_export' ), 'epta_export' ) ) . '">Download For Excel</a><hr class="wp-header-end">';
 	epta_notice();
 	if ( ! epta_opt( 'open' ) ) echo '<div class="notice notice-warning"><p>Applications are closed. You can open them in <a href="' . esc_url( admin_url( 'admin.php?page=epta-settings' ) ) . '">Settings</a>.</p></div>';
-	$up = $wpdb->get_results( $wpdb->prepare( "SELECT id, name, status, meet_at FROM $t WHERE status IN ('speaking','interview','lesson') AND meet_at > %d ORDER BY meet_at LIMIT 6", time() - 1800 ) );
+	$up = $wpdb->get_results( $wpdb->prepare( "SELECT id, name, status, meet_at FROM $t WHERE status IN ('interview','lesson') AND meet_at > %d ORDER BY meet_at LIMIT 6", time() - 1800 ) );
 	if ( $up ) {
 		echo '<div class="epta-card"><h2>Next Meetings</h2><ul class="epta-up">';
 		foreach ( $up as $u ) echo '<li><b>' . esc_html( epta_when( $u->meet_at ) ) . '</b> <a href="' . esc_url( epta_admin_url( array( 'app' => $u->id ) ) ) . '">' . esc_html( $u->name ) . '</a> ' . esc_html( epta_status_name( $u->status ) ) . '</li>'; // phpcs:ignore
@@ -229,7 +229,7 @@ function epta_view_list() {
 	echo '<table class="wp-list-table widefat striped epta-list"><thead><tr><th>Name</th><th>Status</th><th>Experience</th><th>TEFL Or TESOL</th><th>English Check</th><th>Team Marks</th><th>Sent</th></tr></thead><tbody>';
 	foreach ( $rows as $r ) {
 		$r = epta_row( $r );
-		echo '<tr' . ( $r->seen ? '' : ' class="epta-new"' ) . '><td data-l="Name"><a class="row-title" href="' . esc_url( epta_admin_url( array( 'app' => $r->id ) ) ) . '">' . esc_html( $r->name ) . '</a><br><span class="epta-s">' . esc_html( epta_ref( $r->id ) . ', ' . $r->city ) . '</span></td><td data-l="Status">' . epta_badge( $r->status ) . ( $r->meet_at ? '<br><span class="epta-s">' . esc_html( epta_when( $r->meet_at ) ) . '</span>' : '' ) . '</td><td data-l="Experience">' . esc_html( epta_answer_text( 'experience', $r->data['experience'] ?? '' ) ) . '</td><td data-l="TEFL Or TESOL">' . esc_html( epta_answer_text( 'tefl', $r->data['tefl'] ?? '' ) ) . '</td><td data-l="English Check">' . ( $r->quiz >= 0 ? (int) $r->quiz . ' / 10' : 'Off' ) . '</td><td data-l="Team Marks">' . ( (float) $r->score ? esc_html( (float) $r->score ) . ' / 5' : 'Not Yet' ) . '</td><td data-l="Sent">' . esc_html( epta_when( $r->created, 'j M Y' ) ) . '</td></tr>';
+		echo '<tr' . ( $r->seen ? '' : ' class="epta-new"' ) . '><td data-l="Name"><a class="row-title" href="' . esc_url( epta_admin_url( array( 'app' => $r->id ) ) ) . '">' . esc_html( $r->name ) . '</a><br><span class="epta-s">' . esc_html( epta_ref( $r->id ) . ', ' . $r->city ) . '</span></td><td data-l="Status">' . epta_badge( $r->status ) . ( $r->meet_at ? '<br><span class="epta-s">' . esc_html( epta_when( $r->meet_at ) ) . '</span>' : '' ) . '</td><td data-l="Experience">' . esc_html( epta_answer_text( 'experience', $r->data['experience'] ?? '' ) ) . '</td><td data-l="TEFL Or TESOL">' . esc_html( epta_answer_text( 'tefl', $r->data['tefl'] ?? '' ) ) . '</td><td data-l="English Check">' . ( $r->quiz >= 0 ? (int) $r->quiz . ' / 10' : 'Off' ) . ( epta_speaking_done( $r ) ? '<br><span class="epta-s">Speaking Test Done</span>' : '' ) . '</td><td data-l="Team Marks">' . ( (float) $r->score ? esc_html( (float) $r->score ) . ' / 5' : 'Not Yet' ) . '</td><td data-l="Sent">' . esc_html( epta_when( $r->created, 'j M Y' ) ) . '</td></tr>';
 	}
 	echo '</tbody></table>';
 	if ( $all > $per ) echo '<div class="tablenav"><div class="tablenav-pages">' . paginate_links( array( 'base' => add_query_arg( 'pg', '%#%' ), 'format' => '', 'current' => $pg, 'total' => (int) ceil( $all / $per ) ) ) . '</div></div>'; // phpcs:ignore
@@ -256,9 +256,22 @@ function epta_view_app( $id ) {
 	}
 	echo '</div>';
 
+	// Speaking test
+	if ( $a->test || 'speaking' === $a->status || epta_speaking_open( $a ) ) {
+		echo '<div class="epta-card"><h2>Speaking Test</h2>';
+		$fs = array(); foreach ( $files['speak'] ?? array() as $f ) $fs[ (int) $f->id ] = $f;
+		$n = 0;
+		foreach ( (array) ( $a->test['s'] ?? array() ) as $i => $q ) {
+			$f = $fs[ (int) ( $q['f'] ?? 0 ) ] ?? null; if ( ! $f ) continue; $n++;
+			echo '<div class="epta-sp"><p><b>' . ( (int) $i + 1 ) . '. ' . esc_html( epta_speaking_text( $q['q'] ) ) . '</b></p><video controls playsinline preload="metadata" src="' . esc_url( epta_file_url( $f->id ) ) . '"></video><p class="epta-s"><a href="' . esc_url( epta_file_url( $f->id, true ) ) . '">Download</a>' . ( (int) $q['n'] > 1 ? ' · Opened ' . (int) $q['n'] . ' times, with a new question each time' : '' ) . '</p></div>';
+		}
+		if ( ! epta_speaking_done( $a ) ) echo '<p>' . ( $n ? (int) $n . ' of 3 answers are here. The applicant has not finished yet.' : 'The applicant has not taken the test yet.' ) . '</p>';
+		echo '</div>';
+	}
+
 	// Documents
 	echo '<div class="epta-card"><h2>Documents</h2><ul class="epta-docs">'; $any = false;
-	foreach ( epta_file_kinds() as $k => $x ) if ( 'video' !== $k && ! empty( $files[ $k ] ) ) foreach ( $files[ $k ] as $f ) { $any = true; echo '<li><div><b>' . esc_html( $x['l'] ) . '</b><span class="epta-s">' . esc_html( $f->name . ' (' . size_format( $f->size ) . ')' ) . '</span></div><span>' . ( preg_match( '#pdf|image#', $f->mime ) ? '<a class="button" target="_blank" href="' . esc_url( epta_file_url( $f->id ) ) . '">Open</a> ' : '' ) . '<a class="button" href="' . esc_url( epta_file_url( $f->id, true ) ) . '">Download</a></span></li>'; }
+	foreach ( epta_file_kinds() as $k => $x ) if ( ! in_array( $k, array( 'video', 'speak' ), true ) && ! empty( $files[ $k ] ) ) foreach ( $files[ $k ] as $f ) { $any = true; echo '<li><div><b>' . esc_html( $x['l'] ) . '</b><span class="epta-s">' . esc_html( $f->name . ' (' . size_format( $f->size ) . ')' ) . '</span></div><span>' . ( preg_match( '#pdf|image#', $f->mime ) ? '<a class="button" target="_blank" href="' . esc_url( epta_file_url( $f->id ) ) . '">Open</a> ' : '' ) . '<a class="button" href="' . esc_url( epta_file_url( $f->id, true ) ) . '">Download</a></span></li>'; }
 	echo ( $any ? '' : '<li>No documents.</li>' ) . '</ul></div>';
 
 	// Answers
@@ -294,9 +307,9 @@ function epta_view_app( $id ) {
 		echo '</div>';
 	}
 
-	if ( 'speaking' === $a->status ) {
-		echo '<div class="epta-card"><h2>Speaking Test Guide</h2><p>About 15 minutes. Only your team sees this.</p><ol>';
-		foreach ( epta_speaking_guide() as $q ) echo '<li><b>' . esc_html( $q[0] ) . '</b><br>' . esc_html( $q[1] ) . '</li>';
+	if ( 'interview' === $a->status ) {
+		echo '<div class="epta-card"><h2>Interview Guide</h2><p>Only your team sees this.</p><ol>';
+		foreach ( epta_interview_guide() as $q ) echo '<li><b>' . esc_html( $q[0] ) . '</b><br>' . esc_html( $q[1] ) . '</li>';
 		echo '</ol></div>';
 	}
 
@@ -305,7 +318,7 @@ function epta_view_app( $id ) {
 	foreach ( epta_templates() as $k => $x ) $tpl[ $k ] = array( $x[0], str_replace( '{first}', $first, $x[1] ) );
 	echo '<div class="epta-card"><h2>Next Step</h2>' . epta_form( 'move', $a, 'epta-move' ) . '<label>Move To<select name="to" required><option value="">Please Choose</option>'; // phpcs:ignore
 	foreach ( epta_statuses() as $k => $s ) if ( ! in_array( $k, array( 'new', 'withdrawn' ), true ) ) echo '<option value="' . $k . '">' . esc_html( $s[0] ) . '</option>';
-	echo '</select></label><div class="epta-slots" hidden><p><b>Times You Offer</b> (Pakistan time). The applicant chooses one. A time another applicant has booked is hidden by itself.</p><div class="epta-sl">';
+	echo '</select></label><p class="epta-s" id="epta-again" hidden>The applicant gets three new questions. Old answers of the speaking test are deleted.</p><div class="epta-slots" hidden><p><b>Times You Offer</b> (Pakistan time). The applicant chooses one. A time another applicant has booked is hidden by itself.</p><div class="epta-sl">';
 	$min = wp_date( 'Y-m-d\TH:i', null, epta_tz() );
 	for ( $i = 0; $i < 3; $i++ ) echo '<input type="datetime-local" name="slots[]" min="' . esc_attr( $min ) . '" aria-label="Time ' . ( $i + 1 ) . '">';
 	echo '</div><button type="button" class="button" data-more>Add Another Time</button><label>Minutes<input type="number" name="mins" min="10" max="120" value="30"></label><label>Meeting Link (You Can Add It Later)<input type="text" inputmode="url" name="link" value="' . esc_attr( epta_opt( 'meeting' ) ) . '" placeholder="Zoom, Google Meet or class guest link"></label></div>'
@@ -354,6 +367,7 @@ function epta_settings_page() {
 	foreach ( epta_courses() as $k => $n ) echo '<label class="epta-tick"><input type="checkbox" name="courses[]" value="' . esc_attr( $k ) . '"' . checked( in_array( $k, (array) $o['courses'], true ), true, false ) . '> <span>' . esc_html( $n ) . '</span></label>';
 	echo '</fieldset>';
 	$t( 'quiz', 'Ask The 10 English Questions' );
+	$t( 'speaking', 'Ask For The Speaking Test', 'After the form, the applicant answers three random questions on camera.' );
 	echo '<label>Send New Applications To<input type="email" name="notify" value="' . esc_attr( $o['notify'] ) . '" placeholder="Empty: the website\'s admin email"></label><label>Email Shown To Applicants<input type="email" name="email" required value="' . esc_attr( $o['email'] ) . '"></label><label>WhatsApp Shown To Applicants<input type="text" name="whatsapp" required value="' . esc_attr( $o['whatsapp'] ) . '"></label><label>Your Usual Meeting Link<input type="text" inputmode="url" name="meeting" value="' . esc_attr( $o['meeting'] ) . '" placeholder="Zoom or Google Meet. It is filled in for you at each interview."></label>';
 	$t( 'auto_update', 'Install New Versions By Itself', 'When an administrator adds a newer zip of this plugin to the Media Library, WordPress installs it without a click.' );
 	echo '<button class="button button-primary button-large">Save Settings</button></form></div><div class="epta-card epta-set"><h2>Emails</h2><p>Check that the website can send emails.</p>' . epta_form( 'testmail' ) . '<button class="button">Send A Test Email</button></form></div><div class="epta-card epta-set"><h2>The Page</h2><p><a target="_blank" href="' . esc_url( epta_page_url() ) . '">' . esc_html( epta_page_url() ) . '</a></p><p>For a button on any other page, use the shortcode <code>[easy_peasy_teacher_apply]</code></p></div></div>'; // phpcs:ignore

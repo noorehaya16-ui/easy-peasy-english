@@ -225,7 +225,7 @@ function applyPage() {
 		needKey().then(function () { return post('/send', { key: key, data: v, quiz: q, video_link: of('video').length ? '' : $('#vlink').value.trim(), website: form.website.value }); }).then(function (j) {
 			try { localStorage.removeItem(SAVE); } catch (e) {}
 			clearTimeout(tm); S = {}; rec.sent = true; form.hidden = true; $('.prog').hidden = true;
-			$('#dref').textContent = j.ref; $('#durl').value = j.url; $('#dgo').href = j.url;
+			$('#dref').textContent = j.ref; $('#durl').value = j.url; $('#dgo').href = j.url; if (j.test) { $('#dgo').textContent = 'Take My Speaking Test'; $('#dnext').hidden = false; }
 			$('#dmail').textContent = j.mailed === false ? 'We could not send you an email, so please copy the link below.' : 'We have also sent an email to ' + v.email.trim() + '. Please check your spam folder if you do not see it.';
 			$('#done').hidden = false; scrollTo(0, 0); $('#done h2').focus();
 		}).catch(function (e) {
@@ -367,6 +367,62 @@ function applyPage() {
 	fill(); needTefl(); label(); route();
 }
 
+/* ---------- Speaking test: three random questions, one at a time ---------- */
+function speakingTest(auth) {
+	var cam = $('#cam'), box = $('#tcam'), err = $('#terr'), at = +$('#test').dataset.at, st = null, blob = null, q = null, timer;
+	function only(id) { ['topen', 'tgo', 'tend', 'tagain'].forEach(function (i) { $('#' + i).hidden = i !== id; }); }
+	function stop() { if (st) st.getTracks().forEach(function (t) { t.stop(); }); st = null; cam.srcObject = null; }
+	function openCam() {
+		show(err, '');
+		if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) return show(err, 'This browser cannot record video. Please open this page in Chrome or Safari.');
+		$('#topen').disabled = true;
+		navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 720 }, frameRate: { ideal: 25, max: 30 } }, audio: { echoCancellation: true, noiseSuppression: true } }).then(function (s) {
+			$('#topen').disabled = false; st = s; cam.srcObject = s; cam.muted = true; cam.classList.add('mir'); box.hidden = false; cam.play().catch(function () {});
+			$('#tgo').textContent = 'Show Question ' + (at + 1); only('tgo'); $('#tgo').focus();
+		}, function (e) {
+			$('#topen').disabled = false;
+			show(err, e.name === 'NotAllowedError' ? 'The camera or mic is blocked. Please allow both for this website in your browser settings.' : e.name === 'NotFoundError' ? 'We could not find a camera and a mic on this device.' : 'The camera could not open. Please close other apps that use it and try again.');
+		});
+	}
+	$('#topen').onclick = openCam;
+	$('#tgo').onclick = function () {
+		var b = this;
+		show(err, '');
+		if (!st || st.getTracks().some(function (t) { return t.readyState === 'ended'; })) { stop(); only('topen'); return show(err, 'The camera stopped. Please open it again.'); }
+		b.disabled = true;
+		post('/test-next', { token: auth.token }).then(function (j) { b.disabled = false; q = j; at = j.i - 1; record(); }, function (e) { b.disabled = false; show(err, e.message); });
+	};
+	function record() {
+		var types = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'], ty = types.filter(function (t) { return MediaRecorder.isTypeSupported(t); })[0], parts = [], mr, t0 = Date.now(), k = $('#clock');
+		try { mr = new MediaRecorder(st, ty ? { mimeType: ty, videoBitsPerSecond: 900000, audioBitsPerSecond: 96000 } : {}); } catch (e) { try { mr = new MediaRecorder(st); } catch (x) { return show(err, 'This browser cannot record video. Please open this page in Chrome or Safari.'); } }
+		rec.live = true;
+		$('#tintro').hidden = true; $('#tnum').hidden = $('#tq').hidden = false; $('#tnum').textContent = 'Question ' + q.i + ' Of 3'; $('#tq').textContent = q.text; only(''); $('#tq').focus(); $('#test').scrollIntoView();
+		mr.ondataavailable = function (e) { if (e.data && e.data.size) parts.push(e.data); };
+		mr.onstop = function () {
+			clearInterval(timer); rec.live = false; k.hidden = true;
+			var type = (mr.mimeType || ty || 'video/webm').split(';')[0], sec = (Date.now() - t0) / 1000;
+			blob = new Blob(parts, { type: type }); blob.ext = type.indexOf('mp4') > -1 ? 'mp4' : 'webm';
+			if (sec < 8 || blob.size < 2000) { blob = null; stop(); only('topen'); box.hidden = true; $('#tq').hidden = $('#tnum').hidden = true; return show(err, 'The recording stopped too early. Please open the camera again. You will get a new question.'); }
+			send();
+		};
+		mr.start(1000);
+		function tick() { var s = Math.floor((Date.now() - t0) / 1000), l = Math.max(0, q.secs - s); k.textContent = Math.floor(l / 60) + ':' + ('0' + l % 60).slice(-2); if (s >= 10) $('#tend').hidden = false; if (s >= q.secs && mr.state !== 'inactive') mr.stop(); }
+		k.hidden = false; tick(); timer = setInterval(tick, 250);
+		$('#tend').onclick = function () { if (mr.state !== 'inactive') mr.stop(); };
+	}
+	function send() {
+		var p = $('#tp');
+		show(err, ''); only(''); p.hidden = false; p.value = 0; $('#tnum').textContent = 'Sending Your Answer. Please Keep This Page Open.'; $('#tq').hidden = true;
+		rec.live = true; // ask before leaving while an answer is not sent
+		upload(blob, 'answer-' + q.i + '.' + blob.ext, 'speak', { token: auth.token, q: q.q }, '/test-file', C.chunk, function (v) { p.value = v; }, {}).then(function () {
+			rec.live = false; blob = null; p.hidden = true; at++;
+			if (at > 2) { stop(); location.reload(); return; }
+			$('#tnum').textContent = 'Answer ' + at + ' Of 3 Is Saved'; $('#tgo').textContent = 'Show Question ' + (at + 1); only('tgo'); $('#tgo').focus();
+		}, function (e) { p.hidden = true; $('#tnum').textContent = 'Your Answer Is Not Sent Yet'; show(err, e.message); only('tagain'); });
+	}
+	$('#tagain').onclick = send;
+}
+
 /* ---------- Status page ---------- */
 function statusPage() {
 	var auth = { token: C.token };
@@ -383,6 +439,7 @@ function statusPage() {
 			if (d === 'withdraw' && confirm('Do you want to take back your application? You cannot undo this.')) { var p = el('p', '', 'err'); b.after(p); act(d, {}, p, b); }
 		};
 	});
+	if ($('#test')) speakingTest(auth);
 	var x = $('#extra .file'); if (!x) return;
 	var i = $('input', x), err = $('.err', x), list = $('.list', x);
 	i.addEventListener('change', function () {

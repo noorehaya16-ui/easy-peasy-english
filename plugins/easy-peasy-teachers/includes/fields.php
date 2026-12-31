@@ -104,6 +104,7 @@ function epta_file_kinds() {
 		'exp'    => array( 'l' => 'Experience Letters Or Other Certificates', 'h' => 'Only if you have them. Up to 5 files.', 'm' => $doc, 'mb' => 15, 'n' => 5, 'r' => 0 ),
 		'photo'  => array( 'l' => 'Your Photo', 'h' => 'Not compulsory. Only our team sees it.', 'm' => array( 'jpg|jpeg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp' ), 'mb' => 10, 'n' => 1, 'r' => 0 ),
 		'video'  => array( 'l' => 'Intro Video', 'h' => '', 'm' => array( 'mp4|m4v' => 'video/mp4', 'mov' => 'video/quicktime', 'webm' => 'video/webm', '3gp' => 'video/3gpp' ), 'mb' => 300, 'n' => 1, 'r' => 0 ),
+		'speak'  => array( 'l' => 'Speaking Test', 'h' => '', 'm' => array( 'mp4|m4v' => 'video/mp4', 'webm' => 'video/webm' ), 'mb' => 80, 'n' => 3, 'r' => 0 ),
 		'extra'  => array( 'l' => 'Extra Documents', 'h' => '', 'm' => $cv, 'mb' => 15, 'n' => 8, 'r' => 0 ),
 	);
 }
