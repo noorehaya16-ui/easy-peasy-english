@@ -49,9 +49,12 @@ B.pic = function (p, cls) {
 	return '<div class="pc sc ' + (cls || '') + '" style="aspect-ratio:' + B.ratio(p) + '">' + A.scene(p, 'preserveAspectRatio="xMidYMid meet"') + '</div>';
 };
 /* A picture that fills the whole page or cover. */
-B.whole = function (m, p) {
+/* the picture in another shape; k makes the people and things smaller, they stay on the ground */
+B.sized = function (p, ar, k) { p = A.shape(p, ar); if (k && k !== 1) p.items.forEach(function (i) { i.x = 50 + (i.x - 50) * k; i.y = 100 - (100 - i.y) * k; i.w *= k; }); return p; };
+B.whole = function (m, p, ar, k) {
+	ar = ar || B.ar(m);
 	if (p.img) return '<div class="whole"><img data-img="' + esc(p.img) + '" alt=""></div>';
-	return '<div class="whole">' + A.scene(A.shape(p, B.ar(m)), 'preserveAspectRatio="xMidYMax slice"') + '</div>';
+	return '<div class="whole" data-ar="' + ar + '" data-k="' + (k || 1) + '">' + A.scene(B.sized(p, ar, k), 'preserveAspectRatio="xMidYMax slice"') + '</div>';
 };
 B.ar = function (m) { return { square: 'square', wide: 'wide' }[B.size(m)[0]] || 'tall'; };
 /* Fills in photos and drawings after the page is on the screen. Gives a promise when all are there. */
@@ -65,6 +68,7 @@ B.hydrate = function (el, token) {
 };
 
 /* ---------- pages ---------- */
+B.hex = hex; B.shell = shell;
 function shell(b, cls, inner, style, under) {
 	var m = b.meta, z = B.size(m);
 	return '<div class="pg z-' + z[0] + (m.para === 'book' ? ' bk-p' : '') + ' f-' + known(B.fonts, m.font, 'lora') + ' t-' + (/^[snml]$/.test(m.text) ? m.text : 'm') + ' ' + cls + '" style="--c1:' + hex(m.c1, '#5b2a86') + ';--c2:' + hex(m.c2, '#fdf3dc') + ';--i1:' + B.ink(hex(m.c1, '#5b2a86')) + ';--i2:' + B.ink(hex(m.c2, '#fdf3dc')) + ';' + (style || '') + '">' + (under || '') + '<div class="pi">' + inner + '</div></div>';
@@ -92,12 +96,13 @@ B.label = function (no, h) { return no ? 'Chapter ' + no + (h ? ': ' + h : '') :
 B.chapterNo = function (b, d) { var n = 0, r = 0; if (B.FRONT.test(d.head || '')) return 0; b.order.some(function (i) { var q = b.pages[i] && b.pages[i].d; if (q && q.lay === 'chapter' && !B.FRONT.test(q.head || '')) { n++; if (q === d) { r = n; return true; } } return false; }); return r; };
 function tsize(t, a) { var n = String(t || '').length; return n > 60 ? a * .55 : n > 38 ? a * .68 : n > 22 ? a * .82 : a; }
 B.cover = function (b) {
+	if (B.isPro(b.meta)) return B.proCover(b);
 	var m = b.meta, c = known(B.covers, m.cover, 'poster'), t = m.title || 'My Story Book', p = B.pic(m.pic, 'cp');
 	var ti = '<h1 dir="auto" style="font-size:calc(' + tsize(t, c === 'plain' ? 12 : 11).toFixed(2) + ' * var(--u))">' + tp(t) + '</h1>' + (m.subtitle ? '<p class="sub" dir="auto">' + tp(m.subtitle) + '</p>' : ''), au = '<p class="au" dir="auto"><small>Written By</small>' + esc(m.author || 'Me') + '</p>';
 	if (c === 'scene' && m.pic) return shell(b, 'cv cv-scene haspic' + (!m.pic.img && A.dark(m.pic) ? ' dk' : ''), '<div class="bd">' + ti + '</div>' + au, '', B.whole(m, m.pic));
 	return shell(b, 'cv cv-' + c + (p ? ' haspic' : ''), c === 'band' ? (p || '<div class="pc cp none"></div>') + '<div class="bd">' + ti + au + '</div>' : c === 'panel' ? p + '<div class="bd">' + ti + '</div>' + au : '<div class="bd">' + ti + '</div>' + p + au);
 };
-B.back = function (b, shop) { var m = b.meta; return shell(b, 'cv back', (m.blurb ? '<div class="blurb">' + B.html(m.blurb) + '</div>' : '<h2 dir="auto">' + tp(m.title || '') + '</h2>') + '<p class="au" dir="auto">' + esc(m.author || '') + '</p>' + (m.isbn && !shop ? '<p class="isbn">ISBN ' + esc(m.isbn) + '</p>' : '') + (shop ? '' : '<p class="made">Made With Easy Peasy Story Book</p>')); };
+B.back = function (b, shop) { if (B.isPro(b.meta)) return B.proBack(b, shop); var m = b.meta; return shell(b, 'cv back', (m.blurb ? '<div class="blurb">' + B.html(m.blurb) + '</div>' : '<h2 dir="auto">' + tp(m.title || '') + '</h2>') + '<p class="au" dir="auto">' + esc(m.author || '') + '</p>' + (m.isbn && !shop ? '<p class="isbn">ISBN ' + esc(m.isbn) + '</p>' : '') + (shop ? '' : '<p class="made">Made With Easy Peasy Story Book</p>')); };
 
 B.year = function (b) { var d = new Date(+b.meta.created || Date.now()), y = d.getFullYear(); return y > 2000 ? y : new Date().getFullYear(); };
 B.isbnOk = function (v) { v = String(v || '').replace(/[^0-9Xx]/g, '').toUpperCase(); var n = 0, i; if (v.length === 13) { for (i = 0; i < 13; i++) n += +v[i] * (i % 2 ? 3 : 1); return n % 10 === 0; } if (v.length === 10) { for (i = 0; i < 10; i++) n += (v[i] === 'X' ? 10 : +v[i]) * (10 - i); return n % 11 === 0; } return false; };

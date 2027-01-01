@@ -34,7 +34,7 @@ function store(cv) { return new Promise(function (ok, no) { cv.toBlob(function (
 function photo(f) {
 	var u = URL.createObjectURL(f), im = new Image();
 	im.onerror = function () { URL.revokeObjectURL(u); O.toast('This file is not a picture that we can open. Please try a JPG or PNG.', 1); };
-	im.onload = function () { var k = Math.min(1, 1500 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'), g = c.getContext('2d'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k)); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); store(c).then(finish, function (e) { O.toast(e.message || 'This picture could not be saved.', 1); }); }; im.src = u;
+	im.onload = function () { var k = Math.min(1, 2200 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'), g = c.getContext('2d'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k)); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); store(c).then(finish, function (e) { O.toast(e.message || 'This picture could not be saved.', 1); }); }; im.src = u;
 }
 
 /* ---------- 3D scene ---------- */

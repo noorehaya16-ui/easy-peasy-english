@@ -3,7 +3,7 @@ Contributors: easypeasyenglish
 Requires at least: 6.2
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 0.7.0
+Stable tag: 0.8.0
 License: GPLv2 or later
 
 Writers make their own illustrated story book or e-book, page by page, in their own words. It opens like an app and can be installed on a phone or computer.
@@ -24,6 +24,12 @@ Writers make their own illustrated story book or e-book, page by page, in their 
 * Fonts: Baloo 2, Nunito, Lora, Patrick Hand, Atkinson Hyperlegible, Noto Nastaliq Urdu: SIL Open Font License.
 
 == Changelog ==
+= 0.8.0 =
+* Six new cover designs that look like the books in a shop: Picture Book, Big Adventure, Thriller, Novel, Modern and Handbook, with their own title letters, colours for every kind of book, and a matching back and spine. Long titles always fit.
+* Store Check in Sell My Book: finds what makes a store send a book back (words that are not allowed in a title, the same page two times, pattern text, links and phone numbers, double words, emoji, small photos, language).
+* Fixed in the PDF for paperbacks: an empty page was not written correctly, an emoji became a dark spot, brackets in Urdu lines looked the wrong way, and long back cover words ran out of the page.
+* Photos are kept bigger, so they look sharp on paper. An Urdu e-book now says that it is in Urdu.
+
 = 0.7.0 =
 * Sell My Book: files made for book stores. An e-book with a tall cover (1600 x 2560) for Kindle and other stores, and for Amazon paperback the inside pages and one wide cover (back, spine, front) as PDF at the right size, with room for cutting and an empty corner for the barcode.
 * The PDF files are made in the app, so they are the same on a phone and a computer. The letters stay letters and the fonts are inside.

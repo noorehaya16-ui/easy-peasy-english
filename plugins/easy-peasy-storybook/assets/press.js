@@ -27,6 +27,29 @@ B.storeCover = function (b, token) {
 	});
 };
 
+/* ---------- what makes a store send a book back ---------- */
+var UR = /[\u0600-\u06ff]/g;
+B.lang = function (b) { var t = b.order.map(function (i) { return (b.pages[i] && b.pages[i].d.text) || ''; }).join(' ') + (b.meta.title || ''), n = (t.match(UR) || []).length; return n > (t.match(/[a-z]/gi) || []).length ? 'ur' : 'en'; };
+/* Gives [words for the writer, page or "cover"]. */
+B.storeCheck = function (b) {
+	var m = b.meta, o = [], names = [m.title, m.subtitle, m.author].join(' '), hit, seen = {}, twice = null, find = function (r) { return b.order.filter(function (i) { var d = b.pages[i].d; return r.test((d.head || '') + ' ' + (d.text || '') + ' ' + (d.cap || '')); }); }, tell = function (l, s) { if (l.length) o.push([s + (l.length > 1 ? ' (' + l.length + ' pages)' : ''), l[0]]); };
+	if (((m.title || '') + (m.subtitle || '')).length > 190) o.push(['The title and the smaller title are too long together. Use less than 200 letters.', 'cover']);
+	hit = names.match(/best[- ]?sell(?:er|ing)|number one book|#\s?1\b|for free|free book|\bamazon\b|\bkindle\b|\bon sale\b|discount|https?:|www\.|\.com\b|<[^>]*>/i); if (hit) o.push(['Take \u201c' + hit[0] + '\u201d out of the title and the names. Stores do not allow it there.', 'cover']);
+	b.order.forEach(function (i) { var t = (b.pages[i].d.text || '').replace(/\s+/g, ' ').trim().toLowerCase(); if (t.length < 60) return; if (seen[t] && !twice) twice = i; seen[t] = 1; }); if (twice) o.push(['Two pages have the same words', twice]);
+	tell(find(/lorem ipsum|(?:write|type) (?:your (?:text|words|story) )?here\b|\[(?:name|place|title|your [a-z ]+)\]/i), 'Some words are still from a pattern. Write your own words there.');
+	tell(find(/https?:\/\/|www\.|\S+@\S+\.\w|(?:\+?\d[\s-]?){10,}/i), 'There is a link, an email or a phone number. Take it out if it is private.');
+	tell(find(/(^|[^a-z'])(the|a|an|and|to|of|in|is|was|it|he|she|they|we|my|his|her|for|with|on|at)\s+\2(?![a-z'])/i), 'The same small word is there two times, like \u201cthe the\u201d');
+	tell(find(/[\u2600-\u27bf\u2b00-\u2bff]|[\ud83c-\ud83e][\udc00-\udfff]/), 'Some e-book readers show an emoji as an empty box. Use words.');
+	if (B.lang(b) === 'ur') o.push(['Most of this book is in Urdu. We did not find Urdu in the language list of Amazon. Ask the store first.', '']);
+	return o;
+};
+/* Photos that are too small look soft on paper. Gives the pages. */
+B.smallPhotos = function (b, token) {
+	var t = TRIM[B.size(b.meta)[0]], l = [], add = function (p, w, at) { if (p && p.img) l.push([p.img, w, at]); };
+	add(b.meta.pic, B.full(b.meta) ? t[0] : t[0] * .6, 'cover'); b.order.forEach(function (i) { var d = b.pages[i].d; if (d.lay === 'text') return; var w = d.lay === 'story' ? t[0] : d.lay === 'side' || d.lay === 'two' ? t[0] * .4 : t[0] * .75; add(d.pic, w, i); if (d.lay === 'two') add(d.pic2, w, i); });
+	return Promise.all(l.map(function (x) { return X.imageUrl(x[0], token).then(function (u) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i.naturalWidth / x[1] < 150 ? x[2] : null); }; i.onerror = function () { ok(null); }; if (u) i.src = u; else ok(null); }); }, function () { return null; }); })).then(function (r) { return r.filter(Boolean); });
+};
+
 /* ---------- fonts ---------- */
 var FILES = { Lora: { n: 'lora-400', i: 'lora-400-italic', b: 'lora-700' }, Nunito: { n: 'nunito-400', i: 'nunito-400-italic', b: 'nunito-700' }, 'Patrick Hand': { n: 'patrick-hand-400' }, 'Baloo 2': { b: 'baloo-2-700' }, 'Atkinson Hyperlegible': { n: 'atkinson-hyperlegible-400', i: 'atkinson-hyperlegible-400-italic', b: 'atkinson-hyperlegible-700' } };
 var got = {};
@@ -50,10 +73,14 @@ Pdf.prototype.obj = function (id, head, data) { this.at[id] = this.len; this.put
 Pdf.prototype.jpg = function (cv) { var me = this; return new Promise(function (ok, no) { cv.toBlob(function (z) { if (!z) { no(new Error('This picture is too big for this device.')); return; } ok(me.obj(me.id(), '<</Type/XObject/Subtype/Image/Width ' + cv.width + '/Height ' + cv.height + '/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ' + z.size + '>>', z)); }, 'image/jpeg', .92); }); };
 /* letters that are not in our fonts (Urdu for example) go in as a very sharp picture */
 Pdf.prototype.stamp = function (cv, rgb) {
-	var d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data, a = new Uint8Array(cv.width * cv.height), i; for (i = 0; i < a.length; i++) a[i] = d[i * 4 + 3];
-	var me = this, zip = window.CompressionStream ? new Response(new Blob([a]).stream().pipeThrough(new CompressionStream('deflate'))).blob() : Promise.resolve(null);
-	return zip.catch(function () { return null; }).then(function (z) {
+	var d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data, a = new Uint8Array(cv.width * cv.height), i, c = 0, px; for (i = 0; i < a.length; i++) { a[i] = d[i * 4 + 3]; if (a[i] > 200 && d[i * 4] + d[i * 4 + 1] + d[i * 4 + 2] > 90) c = 1; }
+	/* an emoji has its own colours */
+	if (c) { px = new Uint8Array(a.length * 3); for (i = 0; i < a.length; i++) { px[i * 3] = d[i * 4]; px[i * 3 + 1] = d[i * 4 + 1]; px[i * 3 + 2] = d[i * 4 + 2]; } }
+	var me = this, pack = function (q) { return q && window.CompressionStream ? new Response(new Blob([q]).stream().pipeThrough(new CompressionStream('deflate'))).blob().catch(function () { return null; }) : Promise.resolve(null); };
+	return Promise.all([pack(a), pack(px)]).then(function (zz) {
+		var z = zz[0], y = zz[1];
 		var m = me.obj(me.id(), '<</Type/XObject/Subtype/Image/Width ' + cv.width + '/Height ' + cv.height + '/ColorSpace/DeviceGray/BitsPerComponent 8' + (z ? '/Filter/FlateDecode' : '') + '/Length ' + (z ? z.size : a.length) + '>>', z || a);
+		if (px) return me.obj(me.id(), '<</Type/XObject/Subtype/Image/Width ' + cv.width + '/Height ' + cv.height + '/ColorSpace/DeviceRGB/BitsPerComponent 8/SMask ' + m + ' 0 R' + (y ? '/Filter/FlateDecode' : '') + '/Length ' + (y ? y.size : px.length) + '>>', y || px);
 		return me.obj(me.id(), '<</Type/XObject/Subtype/Image/Width 1/Height 1/ColorSpace/DeviceRGB/BitsPerComponent 8/SMask ' + m + ' 0 R/Length 3>>', new Uint8Array(rgb));
 	});
 };
@@ -126,6 +153,9 @@ function drawPage(pdf, b, html, odd, tw, th, token) {
 				var w = q[0], ok = true, i, ch = []; for (i = 0; i < w.length; i++) if (!f.map[w.charCodeAt(i)]) ok = false;
 				if (!ok) { rg.setStart(n, q.index); rg.setEnd(n, q.index + w.length); var r0 = rg.getClientRects()[0]; if (r0 && r0.top - O.top < low) jobs.push([w, { x: r0.left - O.left, y: r0.top - O.top, w: r0.width, h: r0.height }]); continue; }
 				for (i = 0; i < w.length; i++) { rg.setStart(n, q.index + i); rg.setEnd(n, q.index + i + 1); var r = rg.getClientRects(); r = r.length > 1 && (r[0].width < .5 || r[r.length - 1].top > r[0].top + 2) ? r[r.length - 1] : r[0]; if (r) ch.push([up ? w[i].toUpperCase() : w[i], r.left - O.left, r.top - O.top, r.height]); }
+				/* in an Urdu line the brackets look the other way */
+				if (/[()\[\]{}<>\u00ab\u00bb]/.test(w)) ch.forEach(function (x, j) { var o = '([{<\u00ab'.indexOf(x[0]), c0 = ')]}>\u00bb'.indexOf(x[0]), nx = ch[j + 1], pv = ch[j - 1]; if (o >= 0 && nx && Math.abs(nx[2] - x[2]) < 2 && nx[1] < x[1] - .5) x.m = ')]}>\u00bb'[o]; if (c0 >= 0 && pv && Math.abs(pv[2] - x[2]) < 2 && pv[1] > x[1] + .5) x.m = '([{<\u00ab'[c0]; });
+				ch.forEach(function (x) { if (x.m) x[0] = x.m; });
 				while (ch.length) {
 					var run = [ch.shift()]; while (ch.length && Math.abs(ch[0][2] - run[0][2]) < size * .4) run.push(ch.shift());
 					/* the browser cut a long word at the end of the line: the little line has to be in the file too */
@@ -159,7 +189,7 @@ function drawPage(pdf, b, html, odd, tw, th, token) {
 	/* which scene belongs to which drawing */
 	var sv = [].slice.call(pg.querySelectorAll('svg')), list = (b._pics || []).slice(); sv.forEach(function (v, i) { var w = v.closest('.whole'); (w || v)._pic = list[i]; });
 	return Promise.all([B.hydrate(L.box, token), document.fonts.ready]).then(function () { return blankPi ? null : walk(pg); }).then(function () {
-		L.box.remove(); pdf.page(W, H, odd ? [0, k0, tw * IN, k0 + th * IN] : [k0, k0, k0 + tw * IN, k0 + th * IN], out.join('\n'), xo);
+		L.box.remove(); pdf.page(W, H, odd ? [0, k0, tw * IN, k0 + th * IN] : [k0, k0, k0 + tw * IN, k0 + th * IN], out.join('\n') || 'q Q', xo);
 	}, function (e) { L.box.remove(); throw e; });
 }
 function wait() { return new Promise(function (ok) { setTimeout(ok, 0); }); }
@@ -182,7 +212,7 @@ B.pressInside = function (b, token, step) {
 /* One wide cover: back, spine and front, with the extra paper for cutting. The corner for the barcode stays empty. */
 B.pressCover = function (b, paper, token) {
 	var pr = B.press(b, paper), pdf = new Pdf(), z = B.size(b.meta), w = Math.round(pr.w * DPI), k = BLEED * DPI, h = Math.round(pr.h * DPI), W = pr.coverW * IN, H = pr.coverH * IN, pw = (pr.w + 2 * BLEED) * IN, bl = BLEED * IN, sx = bl + pr.w * IN, sw = pr.spine * IN, c1 = /^#[0-9a-f]{6}$/i.test(b.meta.c1 || '') ? b.meta.c1 : '#5b2a86', out = [], xo = [];
-	var ink = B.ink(c1), rgb = [1, 3, 5].map(function (i) { return parseInt(c1.slice(i, i + 2), 16); });
+	var pro = B.isPro(b.meta), tf = pro && B.tfont(b.meta), ink = B.ink(c1), rgb = [1, 3, 5].map(function (i) { return parseInt(c1.slice(i, i + 2), 16); });
 	return B.coverCanvas(b, w, token, { html: B.back(b, 1), k: k, h: h, back: 1 }).then(function (c) { return pdf.jpg(c); }).then(function (id) {
 		xo.push(id); out.push(col(rgb) + ' rg 0 0 ' + f3(W) + ' ' + f3(H) + ' re f'); out.push('q 0 0 ' + f3(sx + .5) + ' ' + f3(H) + ' re W n ' + f3(pw) + ' 0 0 ' + f3(H) + ' 0 0 cm /I' + id + ' Do Q');
 		return B.coverCanvas(b, w, token, { k: k, h: h });
@@ -193,7 +223,8 @@ B.pressCover = function (b, paper, token) {
 		/* the words on the spine, from the top down, with room on both sides */
 		var ph = Math.round(pr.spine * DPI), cv = document.createElement('canvas'), g = cv.getContext('2d'), L = Math.round((pr.h - .8) * DPI), max = (pr.spine - .13) * DPI, fam = { nunito: 'Nunito', patrick: '"Patrick Hand"', baloo: '"Baloo 2"', atkinson: '"Atkinson Hyperlegible"' }[b.meta.font] || 'Lora', t = B.typoRaw(b.meta.title || 'My Story Book'), au = b.meta.author || '';
 		cv.width = L; cv.height = ph; g.fillStyle = c1; g.fillRect(0, 0, L, ph); g.fillStyle = ink; g.textBaseline = 'middle';
-		var s = Math.min(max / 1.25, 75), f = function (n, wt) { g.font = wt + ' ' + n + 'px ' + fam + ', "Noto Nastaliq Urdu"'; };
+		var s = Math.min(max / 1.25, 75), f = function (n, wt) { g.font = pro ? (wt === 700 ? tf[3] + ' ' + n + 'px ' + tf[2] : '600 ' + n * .8 + 'px Montserrat') + ', "Noto Nastaliq Urdu"' : wt + ' ' + n + 'px ' + fam + ', "Noto Nastaliq Urdu"'; };
+		if (pro) { if (tf[4]) t = t.toUpperCase(); au = au.toUpperCase(); }
 		while (s > 14) { f(s, 700); var a = g.measureText(t).width; f(s * .8, 400); if (a + g.measureText(au).width + s * 2 < L) break; s -= 1; }
 		f(s, 700); g.textAlign = 'left'; g.fillText(t, 0, ph / 2); f(s * .8, 400); g.textAlign = 'right'; g.fillText(au, L, ph / 2);
 		return pdf.jpg(cv).then(function (n) { xo.push(n); out.push('q 0 ' + f3(-L / DPI * IN) + ' ' + f3(sw) + ' 0 ' + f3(sx) + ' ' + f3(H / 2 + L / DPI * IN / 2) + ' cm /I' + n + ' Do Q'); });

@@ -20,7 +20,7 @@ function epsb_no_optimise() {
 }
 
 function epsb_files() {
-	$js = array( 'stickers', 'cast', 'art', 'people3d', 'guide', 'tools', 'words', 'helper', 'urdu', 'store', 'book', 'author', 'press', 'studio', 'app' );
+	$js = array( 'stickers', 'cast', 'art', 'people3d', 'guide', 'tools', 'words', 'helper', 'urdu', 'store', 'book', 'covers', 'author', 'press', 'studio', 'app' );
 	return array_merge( array( 'app.css' ), array_map( function ( $f ) { return $f . '.js'; }, $js ) );
 }
 
