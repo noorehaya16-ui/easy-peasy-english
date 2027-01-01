@@ -169,7 +169,7 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 30 Dec: WordPower **v0.7.0** live, Claude ne check kiya: 18 pack covers, 4 situations, 60 picture files ka sample theek, phone view theek, home aur /games/ bhi theek
 - [x] 31 Dec owner: "mera rule nahi, English grammar ke rule follow karo". CLAUDE.md aur FACTS.md mein headings ka rule badla (and, the, to, a beech mein small). WordPower **v0.7.1**: sab headings aur buttons theek, 7 jumle behtar
 - [ ] Owner upload kare: easy-peasy-wordpower **v0.7.1**. Games app card (includes/app.php) mein bhi theek kiya, Games ke agle version mein jayega
-- [ ] Naya rule abhi yahan nahi laga: rozana wale Games task ka prompt ("small words too"), aur website, LMS aur games ki purani headings (owner se poochna)
+- [x] 1 Jan: naya heading rule games par poora lag chuka (136 live titles aur rozana task check kiye, aaj ki 10 games theek). Baqi: website pages aur LMS lessons ki purani headings (owner se poochna)
 - [ ] Batch 1 mein sirf 6 / 100 words par picture hai (the, of, and jaise words); behtar karne ka tareeqa: example sentence ka scene
 - [ ] Bina picture: packs mein cupboard, curtain, iron, stairs; kids mein fan, guava, jump; baqi adult words (zyada tar aise jin ki tasveer nahi banti). Rozana wale naye words ki pictures agle version mein
 - **Har plugin zip bhejne se pehle:** `tools/wp-local-test.sh <folder> <zip...>` chalana hai (poora WordPress, saare plugins ek saath). Sirf "ALL OK" par zip bhejni hai (0.5.0 ki ghalti dobara na ho)
