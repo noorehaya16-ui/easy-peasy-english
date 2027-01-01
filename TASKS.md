@@ -36,10 +36,13 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 
 ## SEO (29 Dec)
 - [x] Poori website ka SEO audit (205 pages), sirf dekha, website par kuch nahi badla: docs/seo/SEO-PLAN.md. Check tool: `python3 -I tools/seo-audit.py`
-- [ ] Owner: Site Kit mein Google permission poori karna (Search Console aur PageSpeed ka data "missing_required_scopes" deta hai)
+- [x] Owner: Site Kit mein "Sign in with Google" karna (31 Dec: Site Kit ek purane admin user, id 3, ne joda tha jo ab website par nahi; is waqt koi admin Google se juda nahi)
 - [x] 29 Dec, owner ki haan: 8 pages ke naye Google titles aur descriptions (Home, Courses, Spoken, Basic, Business, One-on-One, Games, WordPower) Yoast Bulk Editor route `yoast/v1/bulk_editor/update_search` se. Page content aur Elementor data waisa hi (check kiya). Purani copy: audits/backups/seo-meta-29dec-before.json
 - [x] 8 naye titles live check kiye: sab nazar aa rahe hain
-- [ ] Supermetrics connector jur gaya (trial 12 Jan 2027 tak), lekin us mein Google Ads aur Search Console ka login baqi (owner)
+- [x] 31 Dec: Search Console ka data aa raha hai (Supermetrics, trial 12 Jan 2027 tak); pehli report docs/seo/SEARCH-CONSOLE-2026-12-31.md
+- [x] 31 Dec: LMS **1.28.0** LIVE aur checked: Karachi page /online-english-classes-karachi/ (200, title aur picture theek), /student-portal/ ab login page kholta hai. Karachi page ka abhi kisi page ya menu se link nahi (owner se poochna)
+- [ ] 31 Dec: naya plugin **Easy Peasy SEO 0.1.0** (`plugins/easy-peasy-seo/`), Social Studio mein SEO ka button, page /social-studio/seo/ (sirf admin). WordPress 7.0, Yoast 29.0 aur Site Kit 1.187.0 ke sath test kiya. Zip owner ko bheji; upload ke baad: live check, Search Console ke numbers `POST /wp-json/epseo/v1/search` se bhejna, pehla Website Check. Numbers repo mein na rakhen (repo public hai). Google Texts save hone ke baad page alag request mein parha jata hai, kyun ke Yoast apna kaam request ke aakhir mein karta hai
+- [ ] SEO agla: best-online-english-course-in-pakistan blog ka naya text (pehle owner ko dikhana); Google Ads ka login
 - [ ] Google Ads (29 Dec): owner ne chuna Kids course, Rs 500 rozana, Pakistan, WhatsApp. Poora ad draft: docs/ads/KIDS-GOOGLE-AD.md. Baqi: owner ka account aur billing, ad text par haan
 - [x] 29 Dec: LMS v1.20.0 (ab 1.23.0 mein shamil): course pages par Site Kit ka Analytics code, WhatsApp aur Enroll ke taps ki ginti (`whatsapp_click`, `enroll_click`, poori public website par), schema, poora text HTML mein. Naya course page `epe_course_page_list()` mein dalne se ye sab khud lagta hai (includes/course-seo.php, content/course-page/prerender.js)
 - [x] 30 Dec: LMS **v1.23.0** (sirf ye upload karna hai): naya IELTS page /ielts-preparation-course/ (data/course/ielts.php, preview docs/course-preview/ielts.html). Upload hote hi page khud ban kar publish hota hai
@@ -48,9 +51,11 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [ ] Owner: LiteSpeed Purge All, taake games ki nayi descriptions Google ko nazar aayen (cache 7 din tak purani copy dikhata hai)
 - [x] 30 Dec: **Games v1.7.0** (1.6.3 ke upar; includes/seo.php): 30 category pages ke title, description, heading, sharing picture (nayi category ke khud), "More Games Like This", "Find Games By Level", category par 60 games, phone par page numbers theek, schema
 - [x] 30 Dec: **LMS v1.26.0** (Google + Games Room + Ready Homework, dono 1.25.0 shamil; includes/site-seo.php): Urdu blogs ki zaban Urdu, sharing picture jahan na ho, certificate/tour/blog categories ki description, students ke certificate links sitemap se bahar, Pre A1 ka chhota title. Agla LMS number 1.26.0 se upar, agla Games number 1.7.0 se upar
-- [ ] Owner: **LMS 1.26.0 + Games 1.7.0 + WordPower 0.7.0** upload (teeno saath local WordPress par test hue), phir LiteSpeed Purge All; phir Claude live check (`python3 -I tools/seo-audit.py`), khas taur par category titles, og:image aur page-sitemap (Yoast yahan install nahi ho sakta tha, us ke filters ka stub se test hua)
+- [x] 30 Dec live check: Games 1.7.0 live; Google wala LMS hissa live (IELTS page, Urdu zaban, sharing pictures, sitemap). Audit: 154 bina description se 1, 22 aik jaise titles se 0
+- [x] 31 Dec: LMS 1.26.0 live aur check ho gaya (pages, login, IELTS, SEO theek)
+- [ ] Owner: live par WordPower 0.6.0 hai; **WordPower 0.7.0** (tasveerein) abhi upload karna hai, phir LiteSpeed Purge All
 - [ ] Owner: IELTS ka 6-week plan dekh kar haan karein; v1.26.0 upload, phir LiteSpeed Purge All; phir Claude live check
-- [ ] IELTS page live hone ke baad (owner ki haan se): main menu > Courses mein link, docs/BLOG-LINKS.md mein IELTS ka link
+- [x] 31 Dec owner ki haan: main menu > Courses mein "IELTS Preparation Course" (menu item 5003; pehle ki copy audits/backups/menu-items-31dec-before.json); docs/BLOG-LINKS.md mein IELTS ka link
 - [ ] Google Ads mein `whatsapp_click` ko conversion banana (account banne ke baad)
 - [ ] Owner ka jawab: purane Kids Level 1/2 pages, Spoken/Kids ka "60 minutes" text, IELTS page
 - Rule: SEO ki koi bhi tabdeeli owner ki haan ke baghair nahi

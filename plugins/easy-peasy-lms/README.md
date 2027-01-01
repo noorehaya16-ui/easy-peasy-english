@@ -1,5 +1,10 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.28.0
+Holds everything from 1.27.0 below, plus:
+- New page **Online English Classes In Karachi** (/online-english-classes-karachi/): made by itself after the upload, for people in Karachi who search on Google. It says clearly that all classes are online.
+- The old /student-portal/ address (still shown by Google) opens the LMS login.
+
 ## 1.27.0
 Class timer: a clock counts down to the class as soon as the class link is opened (also before the camera is allowed), in the waiting room and on the dashboards of students and parents. After the class time it says that the teacher is coming. English and Urdu. If slow internet keeps the class room from loading for 15 seconds, the family gets a Try Again button.
 
