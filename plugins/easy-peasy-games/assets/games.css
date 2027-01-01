@@ -721,3 +721,37 @@ body .ezg-wrap.ezg-wrap .ezg-filters input[type="search"]:not([type="button"]):n
 .ezg-wrap .ezg-level.is-premium .ezg-level-lock .ezg-level-crown svg { width: 22px; height: 22px; padding: 0; background: none; box-shadow: none; }
 .ezg-wrap .ezg-level.is-premium .ezg-level-lock b { font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: .5px; color: #7a5a12; }
 .ezg-wrap .ezg-level.is-premium .ezg-level-lock small { font-size: 12px; font-weight: 700; color: #7a5a12; }
+
+/* 1.6.3 glass premium (owner, 1 Jan 2027): frosted glass card over soft purple and gold circles. Solid colours only. */
+.ezg-prem { isolation: isolate; background: rgba(255,255,255,.52); color: #2b1640; border: 1.5px solid rgba(255,255,255,.85); box-shadow: 0 24px 50px -28px rgba(91,42,134,.75), inset 0 1px 0 rgba(255,255,255,.9); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); }
+.ezg-prem::before, .ezg-prem::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; filter: blur(34px); }
+.ezg-prem::before { width: 230px; height: 230px; left: -70px; top: -60px; background: #b88be0; opacity: .75; }
+.ezg-prem::after { width: 210px; height: 210px; right: -60px; bottom: -70px; top: auto; background: #e6c46d; opacity: .8; }
+.ezg-prem-glass-dot { position: absolute; z-index: -1; width: 120px; height: 120px; right: 18%; top: -40px; border-radius: 50%; background: #f7a8c8; opacity: .55; filter: blur(30px); pointer-events: none; }
+.ezg-prem-tag { background: rgba(255,255,255,.7); color: #7a5a12; border: 1.5px solid #c9a24a; box-shadow: 0 4px 14px -8px rgba(150,110,30,.8); }
+.ezg-prem-tag .ezg-i { color: #c9a24a; }
+.ezg-prem-h { color: #4a1f74; }
+.ezg-prem-p { color: #3f2a55; }
+.ezg-prem-list li { background: rgba(255,255,255,.58); border: 1px solid rgba(255,255,255,.9); border-radius: 14px; padding: 9px 12px; color: #2b1640; box-shadow: 0 6px 16px -12px rgba(91,42,134,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.ezg-prem-list .ezg-i { background: #c9a24a; color: #fff; }
+.ezg-prem-ur { color: #3f2a55 !important; }
+.ezg-wrap.ezg-wrap .ezg-prem-go, .ezg-wrap.ezg-wrap .ezg-prem-go:visited { background: #5b2a86; color: #fff; border: 2px solid #c9a24a; }
+.ezg-wrap.ezg-wrap .ezg-prem-go:hover { background: #47206a; }
+@keyframes ezg-prem-glow { 0%, 100% { box-shadow: 0 10px 22px -10px rgba(91,42,134,.8), 0 0 0 0 rgba(201,162,74,.65); } 50% { box-shadow: 0 10px 22px -10px rgba(91,42,134,.8), 0 0 0 10px rgba(201,162,74,0); } }
+.ezg-wrap.ezg-wrap .ezg-prem-trial, .ezg-wrap.ezg-wrap .ezg-prem-trial:visited { background: rgba(255,255,255,.65); color: #4a1f74; border: 1.5px solid rgba(91,42,134,.35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.ezg-wrap.ezg-wrap .ezg-prem-trial:hover { background: rgba(255,255,255,.9); }
+.ezg-prem-login { color: #3f2a55; }
+.ezg-wrap .ezg-prem-login a { color: #5b2a86; }
+/* locked levels: glass cards with a gold crown */
+.ezg-wrap.ezg-wrap .ezg-level.is-premium { background: rgba(255,255,255,.5); border: 1.5px solid rgba(201,162,74,.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 14px 30px -22px rgba(150,110,30,.9), inset 0 1px 0 rgba(255,255,255,.9); }
+.ezg-wrap .ezg-level.is-premium::before { background: none; }
+.ezg-wrap .ezg-level.is-premium::after { content: ""; position: absolute; width: 90px; height: 90px; right: -20px; top: -20px; border-radius: 50%; background: #e6c46d; opacity: .45; filter: blur(22px); pointer-events: none; }
+.ezg-wrap .ezg-level.is-premium .ezg-level-lock { z-index: 1; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ezg-prem { background: rgba(255,255,255,.92); } .ezg-wrap.ezg-wrap .ezg-level.is-premium { background: #fffaf0; } }
+.ezg-prem::before { width: 280px; height: 280px; left: -80px; top: -80px; background: #a974dc; opacity: .95; filter: blur(38px); }
+.ezg-prem::after { width: 260px; height: 260px; right: -70px; bottom: -80px; background: #e3bb55; opacity: .95; filter: blur(38px); }
+.ezg-prem-glass-dot { width: 170px; height: 170px; right: 8%; top: 38%; background: #f38db6; opacity: .7; filter: blur(36px); }
+.ezg-prem-h { font-size: 26px; }
+.ezg-prem-h::after { content: ""; display: block; width: 64px; height: 4px; border-radius: 4px; background: #c9a24a; margin: 8px auto 0; }
+.ezg-wrap.ezg-wrap .ezg-level.is-premium.is-locked::before { background: none !important; }
+.ezg-wrap .ezg-level.is-premium .ezg-level-in { visibility: hidden; }

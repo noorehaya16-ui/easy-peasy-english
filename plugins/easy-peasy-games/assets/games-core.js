@@ -486,6 +486,7 @@
 		/* Premium levels: what course students get, with Enroll Now and Book a Trial Class (1.6.3). */
 		premiumBox: function (after) {
 			var d = this.d, p = d.premium || {}, lv = d.levels || [], b = el('div', 'ezg-prem');
+			b.appendChild(el('span', 'ezg-prem-glass-dot'));
 			var locked = lv.filter(function (x, i) { return !x.open && !(d.signup && i === 0); });
 			var n = locked.reduce(function (a, x) { return a + (x.n || 0); }, 0), w = d.word || 'items';
 			var top = el('div', 'ezg-prem-top');
