@@ -217,5 +217,5 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [ ] 30 Dec owner: ek parent ke paas website load nahi hui. Yahan se site 0.4 second mein khuli, DNS theek; wajah maloom nahi, parent ka screenshot/network chahiye. Home page ki do purani PNG tasveerein 837 KB aur 550 KB hain: chhoti ki ja sakti hain.
 
 - [ ] 31 Dec check: 660 lessons live, koi khali nahi, har lesson ki games hain. Tasveer nahi: 337 (kids 87, adults 250; owner ki ijazat baqi). LMS 1.28.0 live hai (timer shamil), us ka source branch `claude/admiring-maxwell-s00k1a` mein hai, main mein merge baqi: agla LMS number 1.28.0 se upar.
-- [ ] 1 Jan owner: naye account foran khulein; teacher/admin ke lessons alag hisse mein naam ke sath; class se remove hua bacha wapas aa sake (Ask to Join Again / Let In). LMS **1.29.0** zip bheji (1.28.0 shamil); upload baqi.
+- [x] 1 Jan owner: naye account foran khulein; teacher/admin ke lessons alag hisse mein naam ke sath; class se remove hua bacha wapas aa sake (Ask to Join Again / Let In). LMS **1.29.0** zip bheji (1.28.0 shamil); 1 Jan live (check kiya).
 - [x] 1 Jan: 28 unit covers live (140 kids lessons, Pre A1 units 21-30, A1, A2; tools/lesson-covers, links live.json). Baqi bina tasveer: sirf adults 250.
