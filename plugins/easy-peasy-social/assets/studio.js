@@ -62,10 +62,10 @@
 		canvas: function (card) { var c = h('canvas', { class: 'pic', width: 4, height: 5 }); EPSOCard.draw(c, card, B.site); return c; },
 		start: function (x) { E = Object.assign(blank(), JSON.parse(JSON.stringify(x))); cur = 0; go('create'); dirty = true; },
 		again: function (id, b) { var p = posts.find(function (x) { return x.id === id; }); if (p) duplicate(p, b, true); } };
-	var X = window.EPSOMore(U), R = window.EPSOResearch(U), G = window.EPSOGrow(U);
+	var X = window.EPSOMore(U), R = window.EPSOResearch(U), G = window.EPSOGrow(U), V = window.EPSORivals(U);
 
 	/* ---- Frame ---- */
-	var TABS = { calendar: 'Calendar', plan: 'My Plan', series: 'Series', research: 'Research', approve: 'Approve', create: 'Create', posts: 'Posts', inbox: 'Inbox', results: 'Results', ideas: 'Ready Ideas', accounts: 'Accounts' };
+	var TABS = { calendar: 'Calendar', plan: 'My Plan', series: 'Series', rivals: 'Competitors', research: 'Research', approve: 'Approve', create: 'Create', posts: 'Posts', inbox: 'Inbox', results: 'Results', ideas: 'Ready Ideas', accounts: 'Accounts' };
 	/* owner: everything. manage: approves and publishes. make: drafts only. */
 	/* Chrome offers to put the studio on the phone or computer as an app. Never redraw over words being typed. */
 	var install = null;
@@ -93,7 +93,7 @@
 				h('nav', { class: 'nav', 'aria-label': 'Studio' }, Object.keys(TABS).map(function (k) {
 					return h('button', { type: 'button', 'aria-current': k === view ? 'page' : null, onclick: function () { if (k === 'create') fresh(); else go(k); } }, TABS[k] + (k === 'approve' && waiting().length ? ' (' + waiting().length + ')' : k === 'inbox' && S.waiting ? ' (' + S.waiting + ')' : ''));
 				}), install ? h('button', { type: 'button', class: 'app', onclick: function () { var x = install; install = null; x.prompt(); draw(); } }, 'Get The App') : null, OWNER ? null : h('a', { class: 'out', href: B.out }, 'Log Out')))), main);
-		({ calendar: calendar, plan: plan, series: G, research: R, approve: approve, create: editor, posts: list, inbox: X.inbox, results: X.results, ideas: ideas, accounts: accounts })[view](main);
+		({ calendar: calendar, plan: plan, series: G, rivals: V, research: R, approve: approve, create: editor, posts: list, inbox: X.inbox, results: X.results, ideas: ideas, accounts: accounts })[view](main);
 	}
 	function alerts(main) {
 		if (S.reconnect) main.append(h('div', { class: 'note bad', style: 'margin-bottom:18px' }, 'Facebook has ended the connection. ' + (OWNER ? 'Open Accounts and connect again. ' : ADMIN)));

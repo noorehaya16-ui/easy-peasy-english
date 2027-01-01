@@ -19,6 +19,14 @@ const EPSO_WATCH = array(
 	array( 'place' => 'youtube', 'id' => 'UCcsEWoK5WchvOxuwQmq57gQ', 'name' => 'Learn English with Roshni' ),
 	array( 'place' => 'youtube', 'id' => 'UCjkgIhfQslrvum53c4yZvGw', 'name' => 'English With Faatima' ),
 	array( 'place' => 'youtube', 'id' => 'UCTYn3gi104-gKrWMDiPAA6Q', 'name' => 'Angrezify' ),
+	array( 'place' => 'instagram', 'id' => 'imangreziwala', 'name' => 'Muhammad Akmal' ),
+	array( 'place' => 'instagram', 'id' => 'englishwithpalak_', 'name' => 'English With Palak' ),
+	array( 'place' => 'instagram', 'id' => 'asaaanenglish', 'name' => 'Asaan English' ),
+	array( 'place' => 'instagram', 'id' => 'dominoenglishlearning', 'name' => 'Domino English Learning' ),
+	array( 'place' => 'tiktok', 'id' => 'englishwithez', 'name' => 'EnglishWithEz' ),
+	array( 'place' => 'tiktok', 'id' => 'engrary_yt', 'name' => 'Rehan English Wala' ),
+	array( 'place' => 'facebook', 'id' => 'englishwithfarahadil', 'name' => 'English with Farah Adil' ),
+	array( 'place' => 'facebook', 'id' => 'dailylifevocabularyandsentence', 'name' => 'Daily Life English Vocabulary' ),
 );
 const EPSO_PLACES = array( 'youtube' => 'YouTube', 'instagram' => 'Instagram', 'tiktok' => 'TikTok', 'facebook' => 'Facebook' );
 
@@ -58,8 +66,23 @@ function epso_plain_title( $t ) {
 
 /* ---------- Looking ---------- */
 
+/** YouTube has one list of everything new, and more lists of the same channel: new Shorts, most watched videos, most watched Shorts. */
 function epso_look_youtube( $s ) {
-	$r = wp_remote_get( 'https://www.youtube.com/feeds/videos.xml?channel_id=' . rawurlencode( $s['id'] ), array( 'timeout' => 15 ) );
+	$out = epso_youtube_list( 'channel_id=' . rawurlencode( $s['id'] ) );
+	if ( is_wp_error( $out ) ) return $out;
+	$code = rawurlencode( substr( $s['id'], 2 ) );
+	$new  = epso_youtube_list( 'playlist_id=UUSH' . $code );
+	if ( ! is_wp_error( $new ) ) $out += $new;
+	// A channel without Shorts has no such list, so an error here is nothing to tell.
+	foreach ( array( 'UULP', 'UUPS' ) as $kind ) {
+		$best = epso_youtube_list( 'playlist_id=' . $kind . $code );
+		if ( is_wp_error( $best ) ) continue;
+		foreach ( $best as $id => $x ) $out[ $id ] = ( $out[ $id ] ?? array( 'old' => true ) + $x ) + array( 'best' => true );
+	}
+	return $out;
+}
+function epso_youtube_list( $which ) {
+	$r = wp_remote_get( 'https://www.youtube.com/feeds/videos.xml?' . $which, array( 'timeout' => 10 ) );
 	if ( is_wp_error( $r ) ) return $r;
 	if ( 200 !== (int) wp_remote_retrieve_response_code( $r ) ) return new WP_Error( 'epso_look', 'YouTube gave no list for this channel (' . (int) wp_remote_retrieve_response_code( $r ) . ').' );
 	if ( ! function_exists( 'simplexml_load_string' ) ) return new WP_Error( 'epso_look', 'The website needs the PHP extension SimpleXML. Hostinger can switch it on.' );
@@ -83,14 +106,18 @@ function epso_look_youtube( $s ) {
 function epso_look_instagram( $s ) {
 	$a = epso_account();
 	if ( ! $a || empty( $a['ig_id'] ) || get_option( 'epso_reconnect' ) ) return new WP_Error( 'epso_later', 'Connect Instagram in Accounts first.' );
-	$q = 'business_discovery.username(' . $s['id'] . '){followers_count,media.limit(25){id,caption,like_count,comments_count,view_count,media_type,permalink,timestamp}}';
+	$q = 'business_discovery.username(' . $s['id'] . '){followers_count,media.limit(25){id,caption,like_count,comments_count,view_count,media_type,permalink,timestamp,media_url,thumbnail_url}}';
 	$r = epso_graph( 'GET', $a['ig_id'], array( 'fields' => $q ), epso_secret( 'page_token' ) );
+	// Some accounts give no picture addresses: then the numbers alone.
+	if ( is_wp_error( $r ) ) $r = epso_graph( 'GET', $a['ig_id'], array( 'fields' => str_replace( ',media_url,thumbnail_url', '', $q ) ), epso_secret( 'page_token' ) );
 	if ( is_wp_error( $r ) ) return $r;
+	update_option( 'epso_followers', array( epso_watch_key( $s ) => (int) ( $r['business_discovery']['followers_count'] ?? 0 ) ) + (array) get_option( 'epso_followers', array() ), false );
 	$out = array();
 	foreach ( (array) ( $r['business_discovery']['media']['data'] ?? array() ) as $m ) {
 		$out[ $m['id'] ] = array(
 			'title' => epso_plain_title( strtok( (string) ( $m['caption'] ?? '' ), "\n" ) ) ?: 'Post Without Words', 'url' => esc_url_raw( $m['permalink'] ?? '', array( 'https' ) ), 'at' => (int) strtotime( $m['timestamp'] ?? '' ),
 			'views' => (int) ( $m['view_count'] ?? 0 ), 'likes' => (int) ( $m['like_count'] ?? 0 ) + (int) ( $m['comments_count'] ?? 0 ), 'kind' => 'VIDEO' === ( $m['media_type'] ?? '' ) ? 'Reel' : 'Picture',
+			'pic' => esc_url_raw( (string) ( $m['thumbnail_url'] ?? ( 'VIDEO' === ( $m['media_type'] ?? '' ) ? '' : ( $m['media_url'] ?? '' ) ) ), array( 'https' ) ),
 		);
 	}
 	return $out;
@@ -115,10 +142,17 @@ function epso_look( $s ) {
 				$base      = array( $n, time() );
 			} elseif ( isset( $o['gain'] ) ) $x['gain'] = $o['gain'];
 			$x['base'] = $base;
+			if ( empty( $x['best'] ) && ! empty( $o['best'] ) ) $x['best'] = true;
+			if ( $o && empty( $o['old'] ) ) unset( $x['old'] );
 			$was['items'][ $id ] = $x;
 		}
 		uasort( $was['items'], function ( $a, $b ) { return $b['at'] <=> $a['at']; } );
-		$was = array( 'items' => array_slice( $was['items'], 0, 40, true ), 'at' => time() );
+		// The newest 60, and the 20 most watched of each kind however old they are.
+		$keep = array_slice( $was['items'], 0, 60, true );
+		$best = array_filter( $was['items'], function ( $x ) { return ! empty( $x['best'] ); } );
+		uasort( $best, function ( $a, $b ) { return $b['views'] <=> $a['views']; } );
+		foreach ( array( 'Short', 'Video' ) as $k ) $keep += array_slice( array_filter( $best, function ( $x ) use ( $k ) { return $k === $x['kind']; } ), 0, 20, true );
+		$was = array( 'items' => $keep, 'at' => time() );
 	}
 	$was['tried'] = time();
 	$all          = get_option( 'epso_seen', array() );
@@ -151,14 +185,15 @@ function epso_research_items( $days = 60 ) {
 		$items = $seen[ epso_watch_key( $s ) ]['items'] ?? array();
 		$nums  = array();
 		// Pictures have no views on Instagram, so views and likes are never mixed.
-		foreach ( $items as $x ) if ( $x['at'] < time() - 2 * DAY_IN_SECONDS ) $nums[ $x['views'] ? 'views' : 'likes' ][] = $x['views'] ?: ( $x['likes'] ?? 0 );
+		// Shorts and long videos have their own usual number. Old most-watched posts would make it too high.
+		foreach ( $items as $x ) if ( $x['at'] < time() - 2 * DAY_IN_SECONDS && empty( $x['old'] ) ) $nums[ ( $x['views'] ? 'views' : 'likes' ) . $x['kind'] ][] = $x['views'] ?: ( $x['likes'] ?? 0 );
 		foreach ( $nums as $k => $l ) { sort( $l ); $nums[ $k ] = count( $l ) > 4 ? max( 1, $l[ (int) floor( ( count( $l ) - 1 ) / 2 ) ] ) : 0; }
 		foreach ( $items as $x ) {
 			if ( $days && $x['at'] < time() - $days * DAY_IN_SECONDS ) continue;
 			$k     = $x['views'] ? 'views' : 'likes';
 			$n     = $x['views'] ?: ( $x['likes'] ?? 0 );
-			$usual = $nums[ $k ] ?? 0;
-			$out[] = array( 'place' => $s['place'], 'who' => $s['name'], 'title' => $x['title'], 'url' => $x['url'], 'kind' => $x['kind'], 'at' => $x['at'], 'n' => $n, 'what' => $k, 'gain' => $x['gain'] ?? null, 'times' => $usual ? round( $n / $usual, 1 ) : null, 'topic' => epso_topic( $x['title'] ) );
+			$usual = $nums[ $k . $x['kind'] ] ?? 0;
+			$out[] = array( 'place' => $s['place'], 'who' => $s['name'], 'title' => $x['title'], 'url' => $x['url'], 'kind' => $x['kind'], 'at' => $x['at'], 'n' => $n, 'what' => $k, 'gain' => $x['gain'] ?? null, 'times' => $usual ? round( $n / $usual, 1 ) : null, 'topic' => epso_topic( $x['title'] ), 'key' => epso_watch_key( $s ), 'pic' => $x['pic'] ?? '', 'best' => ! empty( $x['best'] ) );
 		}
 	}
 	return $out;

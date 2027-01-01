@@ -83,6 +83,7 @@ function epso_page() {
 <script src="<?php echo esc_url( EPSO_URL . "assets/more.js?v=$v" ); ?>"></script>
 <script src="<?php echo esc_url( EPSO_URL . "assets/research.js?v=$v" ); ?>"></script>
 <script src="<?php echo esc_url( EPSO_URL . "assets/grow.js?v=$v" ); ?>"></script>
+<script src="<?php echo esc_url( EPSO_URL . "assets/rivals.js?v=$v" ); ?>"></script>
 <script src="<?php echo esc_url( EPSO_URL . "assets/studio.js?v=$v" ); ?>"></script>
 </body></html><?php
 	exit;

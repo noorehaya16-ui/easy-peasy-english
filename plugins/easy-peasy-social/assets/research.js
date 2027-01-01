@@ -13,6 +13,7 @@ window.EPSOResearch = function (U) {
 		}, 'small main');
 		return btn('Copy For Claude', function () { U.copy('Is mauzu par mere liye apna original script banayein (sirf mauzu lena hai, alfaz copy nahi karne): "' + x.title + '" ' + x.url); }, 'small');
 	}
+	U.mine = mine; U.num = num;
 	function table(rows, rise) {
 		return h('div', { class: 'panel scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ['Post', rise ? 'New In A Day' : 'Seen', rise ? 'All' : 'Than Usual', ''].map(function (t) { return h('th', {}, t); }))), h('tbody', {}, rows.map(function (x) {
 			return h('tr', {}, h('td', {}, h('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.title), h('div', { class: 'muted' }, [PLACE[x.place] + (x.kind ? ' ' + x.kind : ''), x.who, x.why || x.topic].filter(Boolean).join(', '))),

@@ -24,6 +24,7 @@ function epso_routes() {
 		array( 'GET', '/research', 'epso_r_research', 'make' ),
 		array( 'POST', '/research', 'epso_r_research_add', 'make' ),
 		array( 'POST', '/research/now', 'epso_r_research_now', 'make' ),
+		array( 'GET', '/rivals', 'epso_r_rivals', 'make' ),
 		array( 'POST', '/research/watch', 'epso_r_watch', 'make' ),
 		array( 'GET', '/grow', 'epso_r_grow', 'make' ),
 		array( 'POST', '/grow/next', 'epso_r_grow_next', 'make' ),
