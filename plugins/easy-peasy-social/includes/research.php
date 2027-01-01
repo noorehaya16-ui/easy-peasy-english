@@ -8,26 +8,6 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-const EPSO_WATCH = array(
-	array( 'place' => 'youtube', 'id' => 'UCidwQmDhb04piVVK_eyBAdg', 'name' => 'AQ English' ),
-	array( 'place' => 'youtube', 'id' => 'UCLjnzxE22FZtN2oaQsFoI5A', 'name' => 'Vocabineer' ),
-	array( 'place' => 'youtube', 'id' => 'UCVKVq1rWnyWiDbyLsAcEpQg', 'name' => 'AW English' ),
-	array( 'place' => 'youtube', 'id' => 'UCr-w3Qy0J_tOWXbN0oWo6qQ', 'name' => 'English With Ak' ),
-	array( 'place' => 'youtube', 'id' => 'UCOtm57EUdtsWqQY7xtfTUBA', 'name' => 'Asad Yaqub IELTS' ),
-	array( 'place' => 'youtube', 'id' => 'UC6fI7yTsQSS2aU-4PS2Ucnw', 'name' => 'Syed Ejaz Bukhari' ),
-	array( 'place' => 'youtube', 'id' => 'UCfEUlJPs-C3zxhhlFxP7SYg', 'name' => 'English with Mubeen' ),
-	array( 'place' => 'youtube', 'id' => 'UCcsEWoK5WchvOxuwQmq57gQ', 'name' => 'Learn English with Roshni' ),
-	array( 'place' => 'youtube', 'id' => 'UCjkgIhfQslrvum53c4yZvGw', 'name' => 'English With Faatima' ),
-	array( 'place' => 'youtube', 'id' => 'UCTYn3gi104-gKrWMDiPAA6Q', 'name' => 'Angrezify' ),
-	array( 'place' => 'instagram', 'id' => 'imangreziwala', 'name' => 'Muhammad Akmal' ),
-	array( 'place' => 'instagram', 'id' => 'englishwithpalak_', 'name' => 'English With Palak' ),
-	array( 'place' => 'instagram', 'id' => 'asaaanenglish', 'name' => 'Asaan English' ),
-	array( 'place' => 'instagram', 'id' => 'dominoenglishlearning', 'name' => 'Domino English Learning' ),
-	array( 'place' => 'tiktok', 'id' => 'englishwithez', 'name' => 'EnglishWithEz' ),
-	array( 'place' => 'tiktok', 'id' => 'engrary_yt', 'name' => 'Rehan English Wala' ),
-	array( 'place' => 'facebook', 'id' => 'englishwithfarahadil', 'name' => 'English with Farah Adil' ),
-	array( 'place' => 'facebook', 'id' => 'dailylifevocabularyandsentence', 'name' => 'Daily Life English Vocabulary' ),
-);
 const EPSO_PLACES = array( 'youtube' => 'YouTube', 'instagram' => 'Instagram', 'tiktok' => 'TikTok', 'facebook' => 'Facebook' );
 
 /** What a title is about. The first match counts. */
@@ -48,9 +28,29 @@ const EPSO_TOPICS = array(
 	'Speaking Tips'        => 'speak|fluen|improve|beginner',
 );
 
+/** The list of 250 accounts is in data/channels.json. What the team adds or removes is kept on top of it. */
 function epso_watch() {
+	static $file = null;
+	if ( null === $file ) $file = (array) json_decode( (string) file_get_contents( EPSO_DIR . 'data/channels.json' ), true );
 	$w = get_option( 'epso_watch', null );
-	return is_array( $w ) ? $w : EPSO_WATCH;
+	if ( ! is_array( $w ) ) return $file;
+	if ( get_option( 'epso_watch_list' ) ) return $w;
+	// A list from an older version: our new accounts are added once.
+	$have = array_flip( array_map( 'epso_watch_key', $file ) );
+	foreach ( $w as $s ) if ( ! isset( $have[ epso_watch_key( $s ) ] ) ) $file[] = $s;
+	update_option( 'epso_watch_list', 1, false );
+	update_option( 'epso_watch', $file, false );
+	return $file;
+}
+/** What was seen of one account. Each account has its own row, because 250 in one row are too heavy. */
+function epso_seen_row( $key ) { return 'epso_seen_' . md5( $key ); }
+function epso_seen_all() {
+	global $wpdb;
+	$out = array();
+	foreach ( $wpdb->get_results( "SELECT option_name, option_value FROM $wpdb->options WHERE option_name LIKE 'epso\\_seen\\_%'" ) as $r ) $out[ $r->option_name ] = maybe_unserialize( $r->option_value );
+	$all = array();
+	foreach ( epso_watch() as $s ) { $k = epso_watch_key( $s ); $all[ $k ] = $out[ epso_seen_row( $k ) ] ?? array(); }
+	return $all;
 }
 function epso_watch_key( $s ) { return $s['place'] . ':' . strtolower( $s['id'] ); }
 
@@ -127,8 +127,8 @@ function epso_look_instagram( $s ) {
 function epso_look( $s ) {
 	$key = epso_watch_key( $s );
 	$new = 'youtube' === $s['place'] ? epso_look_youtube( $s ) : ( 'instagram' === $s['place'] ? epso_look_instagram( $s ) : new WP_Error( 'epso_later', 'The daily Claude task looks at this one.' ) );
-	$all = get_option( 'epso_seen', array() );
-	$was = $all[ $key ] ?? array( 'items' => array(), 'at' => 0 );
+	$was = get_option( epso_seen_row( $key ), null );
+	if ( ! is_array( $was ) ) $was = array( 'items' => array(), 'at' => 0 );
 	if ( is_wp_error( $new ) ) {
 		$was['note'] = $new->get_error_message();
 	} else {
@@ -147,39 +147,48 @@ function epso_look( $s ) {
 			$was['items'][ $id ] = $x;
 		}
 		uasort( $was['items'], function ( $a, $b ) { return $b['at'] <=> $a['at']; } );
-		// The newest 60, and the 20 most watched of each kind however old they are.
-		$keep = array_slice( $was['items'], 0, 60, true );
+		// The newest 40, and the 15 most watched of each kind however old they are.
+		$keep = array_slice( $was['items'], 0, 40, true );
 		$best = array_filter( $was['items'], function ( $x ) { return ! empty( $x['best'] ); } );
 		uasort( $best, function ( $a, $b ) { return $b['views'] <=> $a['views']; } );
-		foreach ( array( 'Short', 'Video' ) as $k ) $keep += array_slice( array_filter( $best, function ( $x ) use ( $k ) { return $k === $x['kind']; } ), 0, 20, true );
+		foreach ( array( 'Short', 'Video' ) as $k ) $keep += array_slice( array_filter( $best, function ( $x ) use ( $k ) { return $k === $x['kind']; } ), 0, 15, true );
 		$was = array( 'items' => $keep, 'at' => time() );
 	}
 	$was['tried'] = time();
-	$all          = get_option( 'epso_seen', array() );
-	$all[ $key ]  = $was;
-	update_option( 'epso_seen', $all, false );
+	update_option( epso_seen_row( $key ), $was, false );
+	$tried         = (array) get_option( 'epso_tried', array() );
+	$tried[ $key ] = array( time(), empty( $was['note'] ) ? 0 : 1 );
+	update_option( 'epso_tried', $tried, false );
 }
 
-/** Two competitors at each 5-minute tick until everyone was looked at today. */
-function epso_research_tick( $max = 2, $force = false ) {
-	$seen  = get_option( 'epso_seen', array() );
-	$until = time() + 40;
+/** Some accounts at each 5-minute tick, the longest waiting first, until everyone was looked at today. Gives back how many still wait. */
+function epso_research_tick( $max = 4, $force = false ) {
+	$tried = (array) get_option( 'epso_tried', array() );
+	$until = time() + ( $force ? 35 : 25 );
+	$wait  = array();
 	foreach ( epso_watch() as $s ) {
 		if ( ! in_array( $s['place'], array( 'youtube', 'instagram' ), true ) ) continue;
-		$was  = $seen[ epso_watch_key( $s ) ] ?? array();
-		$last = (int) ( $was['tried'] ?? 0 );
-		// No answer: ask again after 3 hours, not only tomorrow.
-		if ( $force ? time() - $last < 60 : ( empty( $was['note'] ) ? wp_date( 'Y-m-d', $last ) === wp_date( 'Y-m-d' ) : time() - $last < 3 * HOUR_IN_SECONDS ) ) continue;
-		if ( $max-- < 1 || time() > $until ) return;
-		epso_look( $s );
+		if ( $force && 'instagram' === $s['place'] && ( ! epso_account() || get_option( 'epso_reconnect' ) ) ) continue;
+		list( $last, $bad ) = $tried[ epso_watch_key( $s ) ] ?? array( 0, 0 );
+		// No answer: ask again after 8 hours, not only tomorrow.
+		if ( $force ? time() - $last < HOUR_IN_SECONDS : ( $bad ? time() - $last < 8 * HOUR_IN_SECONDS : wp_date( 'Y-m-d', $last ) === wp_date( 'Y-m-d' ) ) ) continue;
+		$wait[] = array( $last, $s );
 	}
+	usort( $wait, function ( $a, $b ) { return $a[0] <=> $b[0]; } );
+	$left = count( $wait );
+	foreach ( $wait as $w ) {
+		if ( $max-- < 1 || time() > $until ) break;
+		epso_look( $w[1] );
+		$left--;
+	}
+	return $left;
 }
 
 /* ---------- What it means ---------- */
 
 /** Every post of the last days (0: of any age) with "times": how many times the usual number of that same account. */
 function epso_research_items( $days = 60 ) {
-	$seen = get_option( 'epso_seen', array() );
+	$seen = epso_seen_all();
 	$out  = array();
 	foreach ( epso_watch() as $s ) {
 		$items = $seen[ epso_watch_key( $s ) ]['items'] ?? array();
@@ -193,7 +202,7 @@ function epso_research_items( $days = 60 ) {
 			$k     = $x['views'] ? 'views' : 'likes';
 			$n     = $x['views'] ?: ( $x['likes'] ?? 0 );
 			$usual = $nums[ $k . $x['kind'] ] ?? 0;
-			$out[] = array( 'place' => $s['place'], 'who' => $s['name'], 'title' => $x['title'], 'url' => $x['url'], 'kind' => $x['kind'], 'at' => $x['at'], 'n' => $n, 'what' => $k, 'gain' => $x['gain'] ?? null, 'times' => $usual ? round( $n / $usual, 1 ) : null, 'topic' => epso_topic( $x['title'] ), 'key' => epso_watch_key( $s ), 'pic' => $x['pic'] ?? '', 'best' => ! empty( $x['best'] ) );
+			$out[] = array( 'place' => $s['place'], 'who' => $s['name'], 'title' => $x['title'], 'url' => $x['url'], 'kind' => $x['kind'], 'at' => $x['at'], 'n' => $n, 'what' => $k, 'gain' => $x['gain'] ?? null, 'times' => $usual ? round( $n / $usual, 1 ) : null, 'topic' => epso_topic( $x['title'] ), 'key' => epso_watch_key( $s ), 'land' => $s['land'] ?? '', 'pic' => $x['pic'] ?? '', 'best' => ! empty( $x['best'] ) );
 		}
 	}
 	return $out;
@@ -210,7 +219,7 @@ function epso_research_view() {
 	$topics = array();
 	foreach ( $g as $t => $l ) if ( count( $l ) > 2 ) { sort( $l ); $topics[] = array( 'topic' => $t, 'posts' => count( $l ), 'times' => $l[ (int) floor( ( count( $l ) - 1 ) / 2 ) ] ); }
 	usort( $topics, function ( $a, $b ) { return $b['times'] <=> $a['times']; } );
-	$seen  = get_option( 'epso_seen', array() );
+	$seen  = epso_seen_all();
 	$watch = array();
 	foreach ( epso_watch() as $s ) {
 		$x       = $seen[ epso_watch_key( $s ) ] ?? array();
@@ -233,8 +242,8 @@ function epso_research_brief() {
 function epso_r_research() { return epso_research_view(); }
 function epso_r_research_now() {
 	if ( function_exists( 'set_time_limit' ) ) @set_time_limit( 90 );
-	epso_research_tick( 40, true );
-	return epso_research_view();
+	$left = epso_research_tick( 40, true );
+	return array( 'left' => $left ) + epso_research_view();
 }
 
 function epso_r_watch( $req ) {
@@ -242,16 +251,15 @@ function epso_r_watch( $req ) {
 	$list = epso_watch();
 	if ( ! empty( $b['remove'] ) ) {
 		$list = array_values( array_filter( $list, function ( $s ) use ( $b ) { return epso_watch_key( $s ) !== $b['remove']; } ) );
-		$seen = get_option( 'epso_seen', array() );
-		unset( $seen[ (string) $b['remove'] ] );
-		update_option( 'epso_seen', $seen, false );
+		delete_option( epso_seen_row( (string) $b['remove'] ) );
+		update_option( 'epso_watch_list', 1, false );
 		update_option( 'epso_watch', $list, false );
 		return epso_research_view();
 	}
 	$place = (string) ( $b['place'] ?? '' );
 	$name  = trim( (string) ( $b['name'] ?? '' ) );
 	if ( ! isset( EPSO_PLACES[ $place ] ) || '' === $name ) return new WP_Error( 'epso_bad', 'Write the name of the account.', array( 'status' => 400 ) );
-	if ( count( $list ) >= 40 ) return new WP_Error( 'epso_full', '40 accounts are the most. Remove one first.', array( 'status' => 409 ) );
+	if ( count( $list ) >= 400 ) return new WP_Error( 'epso_full', '400 accounts are the most. Remove one first.', array( 'status' => 409 ) );
 	// A full address or @name: only the name is used, so no other website is ever opened.
 	if ( preg_match( '#/(UC[\w-]{22})#', $name, $m ) || preg_match( '/^(UC[\w-]{22})$/', $name, $m ) ) $name = $m[1];
 	elseif ( preg_match( '#(?:youtube|instagram|tiktok|facebook)\.com/@?([\w.\-]+)#i', $name, $m ) ) $name = $m[1];
@@ -267,6 +275,7 @@ function epso_r_watch( $req ) {
 	}
 	foreach ( $list as $o ) if ( epso_watch_key( $o ) === epso_watch_key( $s ) ) return new WP_Error( 'epso_twice', 'This account is already in the list.', array( 'status' => 409 ) );
 	$list[] = $s;
+	update_option( 'epso_watch_list', 1, false );
 	update_option( 'epso_watch', $list, false );
 	epso_look( $s );
 	return epso_research_view();

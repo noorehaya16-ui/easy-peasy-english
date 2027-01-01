@@ -52,7 +52,7 @@ def frame(n):
         im=over(im,word(f'{i}-b'),ease((t-a)/.3)*(1-ease((t-u+.25)/.25)))
         q=(t-s['wait'][0])/3
         if 0<=q<1:
-            l=np.zeros((H,W,4),np.float32); c=(1342,746); cv2.circle(l,c,92,(.925,.89,.98,1),-1,16); cv2.ellipse(l,c,(92,92),-90,0,360*(1-q),(.396,.196,.737,1),16,16); x=str(3-int(q*3)); (tw,th),_=cv2.getTextSize(x,2,3,7); cv2.putText(l,x,(c[0]-tw//2,c[1]+th//2),2,3,(.447,.157,.408,1),7,16); im=over(im,l,min(1,q*12,(1-q)*12))
+            l=np.zeros((H,W,4),np.uint8); c=(1342,746); cv2.circle(l,c,92,(236,227,250,255),-1,16); cv2.ellipse(l,c,(92,92),-90,0,360*(1-q),(101,50,188,255),16,16); x=str(3-int(q*3)); (tw,th),_=cv2.getTextSize(x,2,3,7); cv2.putText(l,x,(c[0]-tw//2,c[1]+th//2),2,3,(114,40,104,255),7,16); l=l.astype(np.float32)/255; im=over(im,l,min(1,q*12,(1-q)*12))
         im=over(im,word(f'{i}-c'),ease((t-u)/.3),0,0,.9+.1*back((t-u)/.35),(1342,540))
         im=over(im,word(f'{i}-d'),ease((t-s['ex'][0]+.15)/.35),0,(1-ease((t-s['ex'][0]+.15)/.35))*30)
         im=over(im,word(f'{i}-e'),ease((t-s['exur'][0]+.15)/.35))

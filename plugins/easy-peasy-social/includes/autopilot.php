@@ -145,7 +145,7 @@ function epso_r_auto_get() {
 		'series' => $next && $slots ? array( 'name' => epso_auto()['series'], 'total' => epso_auto()['series_total'], 'next_day' => $next ) : null,
 		'learn' => epso_learn(), 'research' => epso_research_brief(), 'days_ahead' => epso_days( EPSO_AHEAD + 1 ), 'blog' => epso_blog( 3 ),
 		'worth_repeating' => $old ? $old[0]['title'] : '', // a post that did well more than 3 months ago
-		'rules' => epso_ai_rules() . "\n\nThe field \"research\" shows which topics work for other English teachers now. Let it guide at least 2 posts of the week. " . epso_research_brief()['rule'], 'used_titles' => wp_list_pluck( $recent, 'post_title' ),
+		'rules' => epso_ai_rules() . "\n\nThe field \"research\" shows which topics work for other English teachers now. The field \"trend_plan\" is made from the posts of all watched accounts: follow its topics and its title shapes for about half of the posts, unless the day, the series or \"learn\" (our own results, which are always more important) says something else. " . epso_research_brief()['rule'], 'trend_plan' => epso_trend_plan(), 'used_titles' => wp_list_pluck( $recent, 'post_title' ),
 	);
 }
 

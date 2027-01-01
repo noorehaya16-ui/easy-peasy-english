@@ -1,0 +1,405 @@
+[
+{
+"host": "hamariweb.com",
+"name": "Hamariweb",
+"land": "PK",
+"what": "A large Urdu portal with a dictionary, names, poetry and news.",
+"ours": "Pages that answer one search at a time, such as \"meaning of ... in Urdu\", for the words of our lessons.",
+"rank": 17129,
+"day": "2026-12-31"
+},
+{
+"host": "urdupoint.com",
+"name": "UrduPoint",
+"land": "PK",
+"what": "News in Urdu with a dictionary and pages for children.",
+"ours": "One page for each word or idiom, with the Urdu meaning and an example.",
+"rank": 21425,
+"day": "2026-12-31"
+},
+{
+"host": "ilmkidunya.com",
+"name": "Ilmkidunya",
+"land": "PK",
+"what": "Exam news, past papers, notes and online tests for Pakistani students.",
+"ours": "Short online tests by class and level, with the score at the end.",
+"rank": 67807,
+"day": "2026-12-31"
+},
+{
+"host": "taleem360.com",
+"name": "Taleem360",
+"land": "PK",
+"what": "Notes, guess papers and books as PDF for school classes.",
+"ours": "Short PDF practice sheets that parents can print.",
+"rank": 89094,
+"day": "2026-12-31"
+},
+{
+"host": "englishan.com",
+"name": "Englishan",
+"land": "PK",
+"what": "Vocabulary lists and sentences with pictures and Urdu meanings.",
+"ours": "Picture lists by topic, each with its own WordPower game.",
+"rank": 629322,
+"day": "2026-12-31"
+},
+{
+"host": "vocabineer.com",
+"name": "Vocabineer",
+"land": "PK",
+"what": "Sentences, vocabulary and idioms with Urdu meanings, as text, video and PDF.",
+"ours": "Give the same lesson as a page, a video and a PDF."
+},
+{
+"host": "byjus.com",
+"name": "BYJU'S",
+"land": "IN",
+"what": "School subjects with videos, notes and questions by class.",
+"ours": "Let parents find a lesson by the age of the child, not by a grammar name.",
+"rank": 12435,
+"day": "2026-12-31"
+},
+{
+"host": "vedantu.com",
+"name": "Vedantu",
+"land": "IN",
+"what": "Live classes and solved questions for school students.",
+"ours": "Show clearly how a live class works, step by step.",
+"rank": 14165,
+"day": "2026-12-31"
+},
+{
+"host": "unacademy.com",
+"name": "Unacademy",
+"land": "IN",
+"what": "Exam preparation with live classes and named teachers.",
+"ours": "A clear page for every course with its plan, week by week.",
+"rank": 35121,
+"day": "2026-12-31"
+},
+{
+"host": "shabdkosh.com",
+"name": "Shabdkosh",
+"land": "IN",
+"what": "Dictionary of English and Indian languages with sound, word lists and quizzes.",
+"ours": "A Word Of The Day with sound that also goes out as a daily post.",
+"rank": 43263,
+"day": "2026-12-31"
+},
+{
+"host": "planetspark.in",
+"name": "PlanetSpark",
+"land": "IN",
+"what": "Live speaking and creative writing classes for children.",
+"ours": "Show the speaking skill a child works on at each level.",
+"rank": 58032,
+"day": "2026-12-31"
+},
+{
+"host": "hinkhoj.com",
+"name": "HinKhoj",
+"land": "IN",
+"what": "Hindi and English dictionary with word games.",
+"ours": "Small daily word games that bring people back.",
+"rank": 130172,
+"day": "2026-12-31"
+},
+{
+"host": "successcds.net",
+"name": "SuccessCDs",
+"land": "IN",
+"what": "School English, grammar, and explained chapters and poems.",
+"ours": "Explain the English chapters of Pakistani school books in our own words.",
+"rank": 145304,
+"day": "2026-12-31"
+},
+{
+"host": "entri.app",
+"name": "Entri",
+"land": "IN",
+"what": "Job skills and spoken English courses in Indian languages.",
+"ours": "Explain in the learner's own language and practise in English.",
+"rank": 177967,
+"day": "2026-12-31"
+},
+{
+"host": "britishcouncil.in",
+"name": "British Council India",
+"land": "IN",
+"what": "English courses and exam information for children and adults.",
+"ours": "Sort courses by goal: school, work, IELTS, speaking.",
+"rank": 236222,
+"day": "2026-12-31"
+},
+{
+"host": "10minuteschool.com",
+"name": "10 Minute School",
+"land": "BD",
+"what": "Courses, free lessons and live classes in Bangla, with a spoken English course.",
+"ours": "Very short lessons, each with one aim and a small quiz.",
+"rank": 164186,
+"day": "2026-12-31"
+},
+{
+"host": "english-bangla.com",
+"name": "English-Bangla",
+"land": "BD",
+"what": "Dictionary of English and Bangla with sound and word lists.",
+"ours": "A search box for the words we teach, with Urdu meaning and sound.",
+"rank": 178950,
+"day": "2026-12-31"
+},
+{
+"host": "shikho.com",
+"name": "Shikho",
+"land": "BD",
+"what": "School learning app in Bangla with animated lessons.",
+"ours": "Animated lessons with our own characters, as in our reels.",
+"rank": 470850,
+"day": "2026-12-31"
+},
+{
+"host": "britishcouncil.org.bd",
+"name": "British Council Bangladesh",
+"land": "BD",
+"what": "English courses, exams and learning tips.",
+"ours": "A short level check before a learner picks a course.",
+"rank": 501380,
+"day": "2026-12-31"
+},
+{
+"host": "duolingo.com",
+"name": "Duolingo",
+"land": "World",
+"what": "Very short language lessons like a game, with daily streaks.",
+"ours": "A daily streak in our games and WordPower.",
+"rank": 439,
+"day": "2026-12-31"
+},
+{
+"host": "grammarly.com",
+"name": "Grammarly",
+"land": "World",
+"what": "Checks writing and explains mistakes; its blog answers grammar questions.",
+"ours": "\"Common Mistake\" pages: the wrong sentence, the right one, and why.",
+"rank": 341,
+"day": "2026-12-31"
+},
+{
+"host": "merriam-webster.com",
+"name": "Merriam-Webster",
+"land": "World",
+"what": "Dictionary with a word of the day, quizzes and word games.",
+"ours": "One new word game every day for everyone.",
+"rank": 658,
+"day": "2026-12-31"
+},
+{
+"host": "cambridge.org",
+"name": "Cambridge",
+"land": "World",
+"what": "Dictionary, exams and English course books.",
+"ours": "Show the CEFR level beside each word and lesson.",
+"rank": 674,
+"day": "2026-12-31"
+},
+{
+"host": "quizlet.com",
+"name": "Quizlet",
+"land": "World",
+"what": "Flash cards and games made from word lists.",
+"ours": "Turn each lesson's words into cards on one tap.",
+"rank": 1024,
+"day": "2026-12-31"
+},
+{
+"host": "wordwall.net",
+"name": "Wordwall",
+"land": "World",
+"what": "Teachers make quick class games from a word list.",
+"ours": "One word list, many kinds of games: match, spin, sort.",
+"rank": 1230,
+"day": "2026-12-31"
+},
+{
+"host": "starfall.com",
+"name": "Starfall",
+"land": "World",
+"what": "Reading and phonics games for small children.",
+"ours": "Big buttons and sound for children who cannot read yet.",
+"rank": 1490,
+"day": "2026-12-31"
+},
+{
+"host": "khanacademy.org",
+"name": "Khan Academy",
+"land": "World",
+"what": "Lessons in small steps with practice and progress.",
+"ours": "Show how much of a level is finished, and what comes next.",
+"rank": 2439,
+"day": "2026-12-31"
+},
+{
+"host": "quillbot.com",
+"name": "QuillBot",
+"land": "World",
+"what": "Rewrites and checks sentences.",
+"ours": "\"Say It Better\" posts: one simple sentence, three better ways.",
+"rank": 3702,
+"day": "2026-12-31"
+},
+{
+"host": "preply.com",
+"name": "Preply",
+"land": "World",
+"what": "Finds a teacher for one-on-one lessons.",
+"ours": "Good teacher profiles: what each one teaches and for whom.",
+"rank": 4648,
+"day": "2026-12-31"
+},
+{
+"host": "liveworksheets.com",
+"name": "Liveworksheets",
+"land": "World",
+"what": "Worksheets that are filled in online and check themselves.",
+"ours": "Homework sheets that check themselves in the LMS.",
+"rank": 6985,
+"day": "2026-12-31"
+},
+{
+"host": "vocabulary.com",
+"name": "Vocabulary.com",
+"land": "World",
+"what": "Teaches words with friendly explanations and questions that adapt.",
+"ours": "Explain a word like a friend, not like a dictionary.",
+"rank": 10471,
+"day": "2026-12-31"
+},
+{
+"host": "oxfordlearnersdictionaries.com",
+"name": "Oxford Learner's Dictionaries",
+"land": "World",
+"what": "Dictionary for learners with the Oxford 3000 word list and levels.",
+"ours": "Word lists by level: Pre A1, A1, A2.",
+"rank": 11466,
+"day": "2026-12-31"
+},
+{
+"host": "babbel.com",
+"name": "Babbel",
+"land": "World",
+"what": "Short lessons built on real conversations.",
+"ours": "Every lesson ends with a small real talk: shop, doctor, school.",
+"rank": 13495,
+"day": "2026-12-31"
+},
+{
+"host": "italki.com",
+"name": "italki",
+"land": "World",
+"what": "One-on-one lessons with teachers from many countries.",
+"ours": "A clear page for our one-on-one classes.",
+"rank": 16412,
+"day": "2026-12-31"
+},
+{
+"host": "ielts.org",
+"name": "IELTS",
+"land": "World",
+"what": "The official IELTS website with sample questions.",
+"ours": "Send IELTS learners to official samples and explain them in Urdu.",
+"rank": 17771,
+"day": "2026-12-31"
+},
+{
+"host": "memrise.com",
+"name": "Memrise",
+"land": "World",
+"what": "Words with short videos of people speaking.",
+"ours": "Short clips where a character says the word in a real place.",
+"rank": 19056,
+"day": "2026-12-31"
+},
+{
+"host": "test-english.com",
+"name": "Test-English",
+"land": "World",
+"what": "Grammar, reading and listening tests by CEFR level.",
+"ours": "Level tests that say which course fits.",
+"rank": 20386,
+"day": "2026-12-31"
+},
+{
+"host": "busuu.com",
+"name": "Busuu",
+"land": "World",
+"what": "Lessons with a study plan and help from other learners.",
+"ours": "A study plan by day for each course.",
+"rank": 25364,
+"day": "2026-12-31"
+},
+{
+"host": "cambly.com",
+"name": "Cambly",
+"land": "World",
+"what": "Video talks with English speakers.",
+"ours": "Topics for a talk: pictures and questions to speak about.",
+"rank": 33662,
+"day": "2026-12-31"
+},
+{
+"host": "englishclub.com",
+"name": "EnglishClub",
+"land": "World",
+"what": "Free lessons, lists and games for learners and teachers.",
+"ours": "One page where all our free lessons are easy to find.",
+"rank": 37647,
+"day": "2026-12-31"
+},
+{
+"host": "readingeggs.com",
+"name": "Reading Eggs",
+"land": "World",
+"what": "Reading programme for children with stories and rewards.",
+"ours": "Small story books that open one after the other.",
+"rank": 64608,
+"day": "2026-12-31"
+},
+{
+"host": "gamestolearnenglish.com",
+"name": "Games To Learn English",
+"land": "World",
+"what": "Simple games for words, grammar and spelling.",
+"ours": "Games for one grammar point each, easy to start.",
+"rank": 67334,
+"day": "2026-12-31"
+},
+{
+"host": "breakingnewsenglish.com",
+"name": "Breaking News English",
+"land": "World",
+"what": "News lessons in different levels with exercises.",
+"ours": "One true story in three levels: easy, middle, hard.",
+"rank": 139208,
+"day": "2026-12-31"
+},
+{
+"host": "ieltsliz.com",
+"name": "IELTS Liz",
+"land": "World",
+"what": "Clear IELTS lessons and tips by one teacher.",
+"ours": "IELTS tips in a clear order: first this, then that.",
+"rank": 149524,
+"day": "2026-12-31"
+},
+{
+"host": "perfect-english-grammar.com",
+"name": "Perfect English Grammar",
+"land": "World",
+"what": "Clear grammar explanations with many exercises.",
+"ours": "Each grammar post links to ten practice questions.",
+"rank": 135818,
+"day": "2026-12-31"
+}
+]

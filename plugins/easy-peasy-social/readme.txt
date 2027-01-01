@@ -1,5 +1,5 @@
 === Easy Peasy Social ===
-Stable tag: 0.8.0
+Stable tag: 0.9.0
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -40,6 +40,10 @@ The daily Claude task sends TikTok and Facebook findings and new original ideas:
 Only numbers that were really seen. Only the topic is taken from others, never their words.
 
 == Changelog ==
+= 0.9.0 =
+* 250 competitors from Pakistan, India and Bangladesh (YouTube, Instagram, Facebook, TikTok), with filters by time, country, topic and kind, and a search.
+* What Works Now: topics, kinds of titles and times that do well, and a plan that Auto Pilot follows.
+* Websites: the most visited English learning websites of the three countries and the world, with their rank and an idea for us.
 = 0.8.0 =
 * Competitors: every watched account with its posts as pictures, the numbers, the most watched ones of all time, and a player inside the studio. YouTube now also gives Shorts and most watched videos.
 * Shorts and long videos are compared with their own usual number.

@@ -33,6 +33,7 @@ function epso_tick() {
 	epso_talk_tick();
 	epso_stats_tick();
 	epso_research_tick();
+	epso_sites_tick();
 }
 
 /** What stops this post from going out? Returns a list of sentences, empty when it is ready. */

@@ -41,7 +41,7 @@ window.EPSOResearch = function (U) {
 		var place = h('select', {}, Object.keys(PLACE).map(function (k) { return h('option', { value: k }, PLACE[k]); })), name = h('input', { type: 'text', placeholder: '@name or the address of the account' });
 		main.append(h('section', { class: 'panel stack', style: 'margin-top:26px' }, h('h2', {}, 'Accounts We Watch'),
 			h('div', { class: 'two' }, U.field('Where', place), U.field('Account', name)), h('div', { class: 'row' }, btn('Add Account', function (e) { busy(e.target, 'Looking', function () { return api('POST', 'epso/v1/research/watch', { place: place.value, name: name.value }).then(set); }); }, 'small main')),
-			D.watch.map(function (w) { return h('div', { class: 'row' }, h('span', { class: 'pill' }, PLACE[w.place]), h('strong', {}, w.name), h('span', { class: 'muted', style: 'flex:1' }, w.note || (w.at ? U.when(w.at) : 'Not looked at yet')), btn('Remove', function (e) { busy(e.target, 'Removing', function () { return api('POST', 'epso/v1/research/watch', { remove: w.key }).then(set); }); }, 'small')); })));
+			h('details', {}, h('summary', {}, 'Show The ' + D.watch.length + ' Accounts'), D.watch.map(function (w) { return h('div', { class: 'row' }, h('span', { class: 'pill' }, PLACE[w.place]), h('strong', {}, w.name), h('span', { class: 'muted', style: 'flex:1' }, w.note || (w.at ? U.when(w.at) : 'Not looked at yet')), btn('Remove', function (e) { busy(e.target, 'Removing', function () { return api('POST', 'epso/v1/research/watch', { remove: w.key }).then(set); }); },'small')); }))));
 		// The very first visit starts the first look.
 		if (!D.last && !asked) { asked = true; now.click(); }
 	}
