@@ -12,6 +12,7 @@ Read this file, `FACTS.md`, `TASKS.md` and (for any lesson, quiz or game work) `
 | `plugins/easy-peasy-lms/` | The LMS: student, parent, teacher and admin portals, groups, homework, attendance, live class room, registration, lesson library |
 | `plugins/easy-peasy-games/` | Public games plugin (free level, paid levels locked), CEFR categories, scorecard |
 | `plugins/easy-peasy-wordpower/` | WordPower: word learning game (page /wordpower/, shortcode `[easy_peasy_wordpower]`) |
+| `plugins/easy-peasy-level-test/` | English level test (page /level-test/, shortcode `[easy_peasy_level_test]`) |
 | `plugins/easy-peasy-mascot/` | Peasy, the talking 3D homepage guide (shortcode `[easy_peasy_mascot]`) |
 | `plugins/easy-peasy-seo/` | SEO page of the Social Studio (/social-studio/seo/, admin only): website check, Google titles, searches, target words, old addresses, plan |
 | `mascot-preview/` | Stand-alone preview page of Peasy (published as a claude.ai artifact) |

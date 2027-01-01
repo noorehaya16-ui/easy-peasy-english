@@ -1,5 +1,17 @@
 # Kaam Ki List
 
+## Naye Features (Owner Ki Haan, 31 Dec 2026: "jo features hmary pas nhi hain unko add krna start kro")
+Top websites (British Council, Duolingo, Preply, ELSA, BBC, Cambridge) se compare karke ye tarteeb bani:
+- [x] 1. **Level Test** plugin v0.1.0 bana (plugins/easy-peasy-level-test, page /level-test/): 74 sawal, Pre A1 se C1, umar ke hisaab se, ghaltiyon ki wazahat, sahi course, WhatsApp button. Local WordPress par saare plugins ke sath test hua
+- [ ] Owner: Level Test ka preview dekhe, zip upload kare. Phir Claude live check, aur owner ki haan se main menu mein link
+- [ ] 2. Printable worksheets (public section)
+- [ ] 3. Podcast (transcript aur quiz ke sath; awaz ki script pehle owner ko)
+- [ ] 4. "Which English Test Do I Need?" tool, PTE course page (owner batayegi: PTE teacher hai ya nahi, kitne hafte)
+- [ ] 5. Computer par timed mock tests (IELTS, phir PTE; sawal apne)
+- [ ] 6. Teacher Training course page (owner se outline aur naam). CELTA nahi: wo sirf Cambridge ke centres karwate hain
+- [ ] 7. AI speaking aur writing feedback (har istemal par kharcha, pehle owner ko kharcha batana)
+- [ ] **LMS 1.28.0 live hai lekin repo mein sirf 1.27.0 hai (31 Dec).** Jis chat ne 1.28.0 banaya us ka kaam push hona zaroori hai. Us se pehle yahan se LMS ki nayi zip NA banayen, warna 1.28.0 ki cheezein mit jayengi
+
 
 ### 22 Dec (Night): LMS 1.12.0
 - Assigned Work page, no-repeat protection, Mark Taught, Guides in the portal (`docs/portal-manual/build.py` then `node pdf.js` builds the PDFs and `assets/guide`). **Whenever a portal feature changes: update build.py, retake the picture, run both, raise the plugin version.** Owner removes guide parts herself (Admin → Guides).
@@ -219,3 +231,4 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [ ] 31 Dec check: 660 lessons live, koi khali nahi, har lesson ki games hain. Tasveer nahi: 337 (kids 87, adults 250; owner ki ijazat baqi). LMS 1.28.0 live hai (timer shamil), us ka source branch `claude/admiring-maxwell-s00k1a` mein hai, main mein merge baqi: agla LMS number 1.28.0 se upar.
 - [x] 1 Jan owner: naye account foran khulein; teacher/admin ke lessons alag hisse mein naam ke sath; class se remove hua bacha wapas aa sake (Ask to Join Again / Let In). LMS **1.29.0** zip bheji (1.28.0 shamil); 1 Jan live (check kiya).
 - [x] 1 Jan: 28 unit covers live (140 kids lessons, Pre A1 units 21-30, A1, A2; tools/lesson-covers, links live.json). Baqi bina tasveer: sirf adults 250.
+- [ ] 1 Jan: **Level Test 0.1.1**: kamzor skill (jaise reading 0) ab level neeche lata hai aur result batata hai kis mein practice chahiye. 0.1.0 live hai; 0.1.1 zip bheji, upload baqi. Phir main menu mein link (owner ki haan se).
