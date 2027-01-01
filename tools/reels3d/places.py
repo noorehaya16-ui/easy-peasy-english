@@ -6,6 +6,7 @@ PL,W,H_,SPP,OUT=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),s
 reset(); s=setup(W,H_,SPP); random.seed(5)
 BZ=2.62; BW,BH=2.03,1.37
 def board(fr,post=False,thick=.055):
+    if os.environ.get('NOBOARD'): return # wide videos put their own card over the place
     box((0,1.70,BZ),(BW,.03,BH),mat('white','#fdfbf7',.55,emit=.42),b=0)
     for x in(-1,1): box((x*(BW/2+thick/2),1.68,BZ),(thick,.09,BH+thick*2),fr,b=.012)
     for z in(-1,1): box((0,1.68,BZ+z*(BH/2+thick/2)),(BW,.09,thick),fr,b=.012)
