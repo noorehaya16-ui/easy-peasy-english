@@ -48,7 +48,8 @@ window.EPSOMore = function (U) {
 				x.late && live ? h('p', { class: 'err' }, 'Older than 24 hours: Meta lets you answer this one only in the app.') : live ? h('label', { class: 'f' }, 'Your Answer', h('textarea', { rows: 2, style: 'min-height:64px', value: x.reply, oninput: function (e) { x.reply = e.target.value; } })) : x.reply ? h('p', {}, h('strong', {}, 'Easy Peasy English: '), x.reply) : null,
 				live && x.dm ? h('label', { class: 'f' }, 'And This As A Private Message', h('textarea', { rows: 2, style: 'min-height:64px', value: x.dm, oninput: function (e) { x.dm = e.target.value; } })) : null,
 				live || x.state === 'check' ? h('div', { class: 'row' }, live && !x.late ? btn('Send', function (e) { if (!x.reply.trim()) return note('Write an answer first.'); busy(e.target, 'Sending', function () { return send(x).then(function (n) { U.draw(); if (n.state !== 'replied') note(n.note); else note('Sent.', 'good'); }); }); }, 'small main') : null,
-					btn(x.state === 'check' ? 'I Checked It' : 'No Answer Needed', function (e) { busy(e.target, 'Saving', function () { return api('POST', 'epso/v1/talk/' + x.id, { state: 'skipped' }).then(function (n) { put(n); count(); U.draw(); }); }); }, 'small')) : null);
+					btn(x.state === 'check' ? 'I Checked It' : 'No Answer Needed', function (e) { busy(e.target, 'Saving', function () { return api('POST', 'epso/v1/talk/' + x.id, { state: 'skipped' }).then(function (n) { put(n); count(); U.draw(); }); }); }, 'small'),
+					x.words ? btn('Make A Post From This', function (e) { U.wish({ type: 'sentence', text: x.words }, e.target); }, 'small') : null) : null);
 		})));
 	}
 	function rules(main) {
@@ -90,7 +91,7 @@ window.EPSOMore = function (U) {
 		if (!rows.length) return main.append(h('div', { class: 'panel' }, 'The first numbers come a few hours after your first published post.'));
 		main.append(h('div', { class: 'panel scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ['Post', 'Seen', 'Likes', 'Comments', 'Saved', 'Shared', ''].map(function (t) { return h('th', {}, t); }))), h('tbody', {}, rows.slice(0, 60).map(function (p) {
 			return h('tr', {}, h('td', {}, h('strong', {}, p.title), h('div', { class: 'muted' }, KIND[p.kind] + ', ' + U.when(p.at))), [p.seen, p.likes, p.comments, p.saves, p.shares].map(function (n) { return h('td', { class: 'n' }, num(n)); }),
-				h('td', {}, Date.now() / 1000 - p.at > 60 * 86400 ? btn('Make Again', function (e) { U.again(p.id, e.target); }, 'small') : null));
+				h('td', {}, Date.now() / 1000 - p.at > 60 * 86400 ? btn('Make Again', function (e) { U.again(p.id, e.target); }, 'small') : null, btn('Make 3 More', function (e) { U.wish({ type: 'hit', post: p.id }, e.target); }, 'small')));
 		})))));
 	}
 

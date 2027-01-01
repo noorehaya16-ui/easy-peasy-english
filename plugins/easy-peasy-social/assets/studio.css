@@ -88,3 +88,7 @@ dialog.wide{max-width:760px}dialog.wide canvas,dialog.player canvas,dialog.playe
 .door label{font-weight:800}.door label input:not([type=checkbox]){display:block;width:100%;margin-top:6px;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:17px;font-weight:500}
 .door .tick{display:flex;align-items:center;gap:8px;font-weight:600}.door .tick input{width:20px;height:20px;accent-color:var(--pink)}
 .door form .btn{padding:13px;font-size:17px;text-align:center}.door .app{margin-top:8px}.door [hidden]{display:none}
+.series-next { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: start; }
+.series-next .pic { width: 100%; border-radius: 12px; }
+.grow-text { flex: 1; min-width: 160px; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .series-next { grid-template-columns: 96px 1fr; gap: 12px; } }

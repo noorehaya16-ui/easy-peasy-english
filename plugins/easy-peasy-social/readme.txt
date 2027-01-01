@@ -1,5 +1,5 @@
 === Easy Peasy Social ===
-Stable tag: 0.6.4
+Stable tag: 0.7.0
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -40,6 +40,9 @@ The daily Claude task sends TikTok and Facebook findings and new original ideas:
 Only numbers that were really seen. Only the topic is taken from others, never their words.
 
 == Changelog ==
+= 0.7.0 =
+* Series: posts in parts, with the first 7 parts of Ammi Ki Daant ready. Each part goes to Approve with the next free day.
+* Make 3 More (Results) and Make A Post From This (Inbox): a list that the daily Claude task reads and answers with drafts.
 = 0.6.4 =
 * The studio has its own login page, which can be put on the phone as an app. The team makes a password there and stays logged in for 90 days.
 = 0.6.3 =
