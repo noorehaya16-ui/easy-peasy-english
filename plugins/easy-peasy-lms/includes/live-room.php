@@ -197,8 +197,7 @@ function epe_guest_seat( $x, $device, $make = false ) {
 	$device = substr( preg_replace( '/[^A-Za-z0-9]/', '', (string) $device ), 0, 40 );
 	if ( strlen( $device ) < 12 ) return epe_room_err( 'Please reload the page and try again.', 400 );
 	$seat = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $t WHERE parent_id = %d AND device = %s AND kind = 'seat'", $x->id, $device ) );
-	if ( $seat && 'blocked' === $seat->status ) {
-		if ( $seat->class_date === epe_today() ) return epe_room_err( 'Your teacher removed you from this class.' );
+	if ( $seat && 'blocked' === $seat->status ) { // before 1.29.0; now see epe_room_out()
 		$wpdb->update( $t, array( 'status' => 'open' ), array( 'id' => $seat->id ) );
 		$seat->status = 'open';
 	}
@@ -269,12 +268,52 @@ add_action( 'rest_api_init', function () {
 	register_rest_route( $ns, '/room/state', array( 'methods' => 'GET', 'callback' => 'epe_room_rest_state', 'permission_callback' => $in ) );
 	register_rest_route( $ns, '/room/join', array( 'methods' => 'POST', 'callback' => 'epe_room_rest_join', 'permission_callback' => $in ) );
 	register_rest_route( $ns, '/room/send', array( 'methods' => 'POST', 'callback' => 'epe_room_rest_send', 'permission_callback' => $in ) );
+	register_rest_route( $ns, '/room/ask', array( 'methods' => 'POST', 'callback' => 'epe_room_rest_ask', 'permission_callback' => $in ) );
 	register_rest_route( $ns, '/room/poll', array( 'methods' => 'GET', 'callback' => 'epe_room_rest_poll', 'permission_callback' => $in ) );
 	register_rest_route( $ns, '/room/end', array( 'methods' => 'POST', 'callback' => 'epe_room_rest_end', 'permission_callback' => $in ) );
 	register_rest_route( $ns, '/room/rec', array( 'methods' => 'POST', 'callback' => 'epe_room_rest_rec', 'permission_callback' => $in ) );
 } );
 
 function epe_room_err( $msg, $code = 403 ) { return new WP_Error( 'epe_room', $msg, array( 'status' => $code ) ); }
+
+/* ---------- 1.29.0: a student the teacher removed can ask to come back ---------- */
+
+/** Removed today from this class: user id => array( name, last asked ). Empty again when the teacher ends the class. */
+function epe_room_out( $gid ) {
+	$o = get_transient( 'epe_out_' . (int) $gid );
+	return is_array( $o ) && isset( $o['day'], $o['list'] ) && epe_today() === $o['day'] ? $o['list'] : array();
+}
+function epe_room_out_save( $gid, $list ) {
+	if ( $list ) set_transient( 'epe_out_' . (int) $gid, array( 'day' => epe_today(), 'list' => $list ), 12 * HOUR_IN_SECONDS );
+	else delete_transient( 'epe_out_' . (int) $gid );
+}
+/** For the teacher's page: id => name. */
+function epe_room_out_names( $gid ) { return (object) array_map( function ( $x ) { return $x[0]; }, epe_room_out( $gid ) ); }
+
+/** The removed student's page: am I in again? With ask=1 the teacher sees "wants to join again". */
+function epe_room_rest_ask( WP_REST_Request $q ) {
+	if ( '' !== (string) $q['g'] ) {
+		$x = epe_guest_get( $q['g'] );
+		if ( ! $x ) return epe_room_err( 'This class link is not active any more. Please ask your teacher for the new link.' );
+		$g    = epe_get_group( $x->group_id );
+		$seat = epe_guest_seat( $x, $q['d'] );
+		if ( is_wp_error( $seat ) ) return $seat;
+		$uid = epe_guest_uid( $seat );
+	} else {
+		$g = epe_get_group( (int) $q['group'] );
+		if ( 'student' !== epe_room_role( $g ) ) return epe_room_err( 'You are not in this class.' );
+		$uid = get_current_user_id();
+	}
+	$list = epe_room_out( $g->id );
+	if ( ! isset( $list[ $uid ] ) ) return array( 'in' => true );
+	$r = epe_room_live( $g->id );
+	if ( $r && $q['ask'] && time() - (int) $list[ $uid ][1] > 15 ) {
+		$list[ $uid ][1] = time();
+		epe_room_out_save( $g->id, $list );
+		epe_room_signal( $r->id, $uid, (int) $r->teacher_id, 'ask', wp_json_encode( array( 'name' => $list[ $uid ][0] ) ) );
+	}
+	return array( 'in' => false, 'live' => (bool) $r );
+}
 
 /** Room + role check shared by the routes. Returns array( room, group, role, my id ) or WP_Error. */
 function epe_room_ctx( $q, $join = false ) {
@@ -286,10 +325,12 @@ function epe_room_ctx( $q, $join = false ) {
 		if ( ! $x || (int) $x->group_id !== (int) $r->group_id ) return epe_room_err( 'This class link is not active any more. Please ask your teacher for the new link.' );
 		$seat = epe_guest_seat( $x, $q['d'], $join );
 		if ( is_wp_error( $seat ) ) return $seat;
+		if ( isset( epe_room_out( $g->id )[ epe_guest_uid( $seat ) ] ) ) return new WP_Error( 'epe_out', 'Your teacher removed you from this class.', array( 'status' => 403, 'removed' => true ) );
 		return array( $r, $g, 'guest', epe_guest_uid( $seat ), $seat );
 	}
 	$role = epe_room_role( $g );
 	if ( ! $role ) return epe_room_err( 'You are not in this class.' );
+	if ( 'student' === $role && isset( epe_room_out( $g->id )[ get_current_user_id() ] ) ) return new WP_Error( 'epe_out', 'Your teacher removed you from this class.', array( 'status' => 403, 'removed' => true ) );
 	if ( 'teacher' === $role && ( $q['w'] || ( 'live' === $r->status && (int) $r->teacher_id !== get_current_user_id() ) ) ) $role = 'watch'; // only the person who teaches now can lead the class
 	return array( $r, $g, $role, get_current_user_id(), null );
 }
@@ -327,7 +368,7 @@ function epe_room_rest_start( WP_REST_Request $q ) {
 	// tell students who are already waiting
 	foreach ( epe_group_student_ids( $g->id ) as $sid ) epe_room_signal( $id, get_current_user_id(), $sid, 'hello', '' );
 	foreach ( (array) $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'room_guests' ) . " WHERE room_id = %d AND kind = 'seat' AND status = 'open'", $id ) ) as $gid ) epe_room_signal( $id, get_current_user_id(), EPE_GUEST_BASE + (int) $gid, 'hello', '' );
-	return array( 'room' => $id );
+	return array( 'room' => $id, 'out' => epe_room_out_names( $g->id ) );
 }
 
 /** Classes that are live now, for the class cards of the school and the teacher: group id => who teaches. */
@@ -408,13 +449,23 @@ function epe_room_rest_send( WP_REST_Request $q ) {
 	list( $r, $g, $role, $uid ) = $c;
 	if ( 'live' !== $r->status ) return epe_room_err( 'This class has ended.', 410 );
 	$kind = sanitize_key( (string) $q['kind'] );
-	if ( ! in_array( $kind, array( 'offer', 'answer', 'ice', 'bye', 'hello', 'kick' ), true ) ) return epe_room_err( 'Unknown message.', 400 );
+	if ( ! in_array( $kind, array( 'offer', 'answer', 'ice', 'bye', 'hello', 'kick', 'allow' ), true ) ) return epe_room_err( 'Unknown message.', 400 );
 	$to = (int) $q['to'];
 	if ( 'teacher' !== $role && $to !== (int) $r->teacher_id ) return epe_room_err( 'Students talk to the teacher only.' );
+	if ( 'allow' === $kind ) { // let a removed student come back
+		if ( 'teacher' !== $role ) return epe_room_err( 'Only the teacher can do this.' );
+		$list = epe_room_out( $g->id );
+		unset( $list[ $to ] );
+		epe_room_out_save( $g->id, $list );
+		return array( 'ok' => true );
+	}
 	if ( 'teacher' === $role && ! epe_room_may_reach( $r, $g, $to ) ) return epe_room_err( 'Not a student of this class.' );
-	if ( 'kick' === $kind ) { // a removed guest cannot come back today with the same device
+	if ( 'kick' === $kind ) { // out until the teacher lets the student in again or ends the class
 		global $wpdb;
-		if ( 'teacher' === $role && $to > EPE_GUEST_BASE ) $wpdb->update( epe_table( 'room_guests' ), array( 'status' => 'blocked', 'class_date' => epe_today() ), array( 'id' => $to - EPE_GUEST_BASE, 'group_id' => $g->id, 'kind' => 'seat' ) );
+		if ( 'teacher' !== $role ) return epe_room_err( 'Only the teacher can do this.' );
+		$list = epe_room_out( $g->id );
+		$list[ $to ] = array( $to > EPE_GUEST_BASE ? (string) $wpdb->get_var( $wpdb->prepare( 'SELECT guest_name FROM ' . epe_table( 'room_guests' ) . ' WHERE id = %d', $to - EPE_GUEST_BASE ) ) . ' (Guest)' : epe_name( $to ), 0 );
+		epe_room_out_save( $g->id, $list );
 		return array( 'ok' => true );
 	}
 	$body = (string) $q['body'];
@@ -456,6 +507,7 @@ function epe_room_rest_end( WP_REST_Request $q ) {
 	list( $r, $g, $role ) = $c;
 	if ( 'teacher' !== $role ) return epe_room_err( 'Only the teacher can end the class.' );
 	epe_room_close( $r->id );
+	epe_room_out_save( $g->id, array() ); // everyone may come to the next class
 	if ( (int) $q['secs'] ) $wpdb->update( epe_table( 'rooms' ), array( 'rec_secs' => min( 6 * 3600, (int) $q['secs'] ) ), array( 'id' => $r->id ) );
 	return array( 'ok' => true );
 }

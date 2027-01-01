@@ -43,6 +43,7 @@ class EPE_Webm {
 			if ( '1a45dfa3' === $id && $max ) $base = $max + 60;
 			if ( '18538067' === $id || '1f43b675' === $id ) continue; // segment, cluster: go inside
 			if ( $len < 0 || ftell( $this->f ) + $len > $this->size ) break; // the last piece is not complete
+			if ( 0 === (int) $len ) continue; // an empty piece of a damaged recording
 			if ( 'e7' === $id ) { $ct = self::num( fread( $this->f, $len ) ); continue; }
 			if ( 'a3' === $id ) {
 				$h = $len ? fread( $this->f, $data ? $len : min( 8, $len ) ) : ''; if ( ! $data && $len > 8 ) fseek( $this->f, $len - 8, SEEK_CUR );

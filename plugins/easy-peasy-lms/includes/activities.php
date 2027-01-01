@@ -367,7 +367,7 @@ function epe_view_student_practice() {
 			elseif ( ! $next && ! $g['locked'] ) $next = $g;
 			$by[ (int) $g['par'] ][] = $g;
 		}
-		$out .= '<div class="epe-unit epe-unit-games"><div class="epe-unit-head"><span class="epe-unit-no">Unit ' . (int) $u . '</span><h4>' . esc_html( epe_strip_emoji( preg_replace( '/^Unit\s*\d+\s*·\s*/u', '', $names[ $u ][0] ) ) ) . '</h4><small>' . (int) $done . ' of ' . count( $list ) . ' played</small></div>';
+		$out .= '<div class="epe-unit epe-unit-games"><div class="epe-unit-head">' . epe_student_unit_head( $u, $names[ $u ][0] ) . '<small>' . (int) $done . ' of ' . count( $list ) . ' played</small></div>';
 		foreach ( $by as $p => $gs ) {
 			$pl   = $p && isset( $ser[ $p ] ) ? $ser[ $p ]['lesson'] : null;
 			$out .= '<div class="epe-game-set">' . ( $pl ? '<p class="epe-part-title">Lesson ' . (int) $ser[ $p ]['n'] . ': ' . esc_html( epe_lesson_short_title( $pl ) ) . '</p>' : '' ) . '<div class="epe-gcards">' . implode( '', array_map( 'epe_game_card_html', $gs ) ) . '</div></div>';

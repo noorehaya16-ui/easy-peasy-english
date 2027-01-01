@@ -19,16 +19,16 @@ function epe_student_serials( $sid ) {
 		$num = epe_lesson_numbers( $l->level );
 		$x   = isset( $num[ (int) $l->id ] ) ? $num[ (int) $l->id ] : array( 'unit' => 99, 'unit_name' => $l->topic ? $l->topic : 'Other', 'n' => 0, 'parent' => 0 );
 		$lv  = array_search( $l->level, $order, true );
-		$list[] = array( 'l' => $l, 'x' => $x, 'sort' => sprintf( '%02d|%03d|%05d|%08d', false === $lv ? 99 : $lv, $x['unit'], $x['n'] ? $x['n'] : 99999, $l->id ) );
+		$list[] = array( 'l' => $l, 'x' => $x, 'sort' => ( $x['unit'] >= EPE_ADDED_UNIT ? '1|' : '0|' ) . sprintf( '%02d|%03d|%05d|%08d', false === $lv ? 99 : $lv, $x['unit'], $x['n'] ? $x['n'] : 99999, $l->id ) );
 	}
 	usort( $list, function ( $a, $b ) { return strcmp( $a['sort'], $b['sort'] ); } );
-	$out = array(); $units = array(); $n = 0; $last = array();
+	$out = array(); $units = array(); $n = 0; $last = array(); $na = 0; $nu = 0;
 	foreach ( $list as $it ) {
 		$l  = $it['l'];
 		$uk = $l->level . '|' . $it['x']['unit'];
-		if ( ! isset( $units[ $uk ] ) ) $units[ $uk ] = count( $units ) + 1;
+		if ( ! isset( $units[ $uk ] ) ) $units[ $uk ] = $it['x']['unit'] >= EPE_ADDED_UNIT ? EPE_ADDED_UNIT + count( $units ) : ++$nu;
 		$kind = $l->kind ? $l->kind : 'lesson';
-		if ( 'lesson' === $kind ) { $n++; $last[ $uk ] = $n; $ln = $n; }
+		if ( 'lesson' === $kind ) { $ln = $units[ $uk ] >= EPE_ADDED_UNIT ? ++$na : ++$n; $last[ $uk ] = $ln; }
 		else {
 			$p  = ! empty( $it['x']['parent'] ) && isset( $out[ $it['x']['parent'] ] ) ? $out[ $it['x']['parent'] ]['n'] : ( isset( $last[ $uk ] ) ? $last[ $uk ] : 0 );
 			$ln = $p;
@@ -38,13 +38,19 @@ function epe_student_serials( $sid ) {
 	return $cache[ $sid ] = $out;
 }
 
+/** Head of one unit on the student's pages. Lessons added by a teacher or the admin are a part of their own. */
+function epe_student_unit_head( $u, $name ) {
+	if ( $u >= EPE_ADDED_UNIT ) return '<span class="epe-unit-no">Extra</span><h4>Extra Lessons from Your Teacher</h4>';
+	return '<span class="epe-unit-no">Unit ' . (int) $u . '</span><h4>' . esc_html( epe_strip_emoji( preg_replace( '/^Unit\s*\d+\s*·\s*/u', '', $name ) ) ) . '</h4>';
+}
+
 /** Label for students: their own numbers. */
 function epe_student_lesson_label( $l, $sid ) {
 	$s = epe_student_serials( $sid );
 	if ( empty( $s[ (int) $l->id ] ) ) return '';
 	$x    = $s[ (int) $l->id ];
 	$kind = $l->kind ? $l->kind : 'lesson';
-	$lab  = 'Unit ' . $x['unit'] . ( $x['n'] ? ' · Lesson ' . $x['n'] : '' );
+	$lab  = ( $x['unit'] >= EPE_ADDED_UNIT ? 'Extra' : 'Unit ' . $x['unit'] ) . ( $x['n'] ? ' · Lesson ' . $x['n'] : '' );
 	if ( 'lesson' !== $kind ) $lab .= ' · ' . ( 'game' === $kind ? 'Game' : ( 'listening' === $kind ? 'Listening' : 'Quiz' ) );
 	return $lab;
 }

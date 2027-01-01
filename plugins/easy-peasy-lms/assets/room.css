@@ -323,3 +323,10 @@ html.epe-room-open, html.epe-room-open body { overflow: hidden; }
 @media (max-width: 760px) { .epe-room-wmain { grid-template-columns: 1fr; align-content: start; } .epe-room-wme { height: 30vh; } .epe-room-wcard { padding: 14px; } }
 /* 1.19.3: the teacher turned reactions off */
 .epe-room .epe-room-b.is-locked { opacity: .45; }
+
+/* 1.29.0: a removed student asks to come back */
+.epe-room-asks { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 100011; display: grid; gap: 8px; width: min(440px, 92%); } .epe-room-asks[hidden] { display: none; }
+.epe-room-asks div { background: #fff; color: #1f1534; border: 2px solid #5b2a86; border-radius: 16px; padding: 12px 14px; font-size: 15px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.epe-room-asks span { display: flex; gap: 8px; margin-top: 8px; }
+.epe-room .epe-room-asks button { flex: 1; min-height: 44px; border: 0; border-radius: 12px; background: #5b2a86; color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; }
+.epe-room .epe-room-asks button.is-no { background: #fce4ec; color: #5b2a86; }

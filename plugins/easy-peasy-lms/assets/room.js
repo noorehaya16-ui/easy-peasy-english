@@ -188,7 +188,7 @@
 		go.addEventListener('click', function () {
 			if (gn) { var nm = gn.value.trim(); if (!nm) { st.textContent = 'Please write your name first.'; st.classList.add('is-bad'); gn.focus(); return; } C.myName = nm; try { localStorage.setItem('epeGuestName', nm); } catch (e) {} }
 			if (!IS_T && !roomId) return waitRoom();
-			go.disabled = true; go.textContent = 'Connecting...'; clearInterval(W.t); (IS_T ? startTeacher() : startStudent()).catch(function (e) { if (e.data && e.data.busy) { location.href = location.href.replace(/([?&])take=1(&|$)/, '$1'); return; } if (!IS_T && e.status === 410) { roomId = 0; return waitRoom(); } go.disabled = false; go.textContent = 'Try again'; st.textContent = e.message; st.classList.add('is-bad'); }); });
+			go.disabled = true; go.textContent = 'Connecting...'; clearInterval(W.t); (IS_T ? startTeacher() : startStudent()).catch(function (e) { if (e.data && e.data.busy) { location.href = location.href.replace(/([?&])take=1(&|$)/, '$1'); return; } if (!IS_T && e.status === 410) { roomId = 0; return waitRoom(); } if (!IS_T && e.data && e.data.removed) return outOr(e); go.disabled = false; go.textContent = 'Try again'; st.textContent = e.message; st.classList.add('is-bad'); }); });
 	}
 	/* 1.11.0: camera and mic can be turned off before joining */
 	function ptState() {
@@ -288,7 +288,7 @@
 			return startStudent().then(function () { waitStop(); chime('join'); toast('Your teacher is here. The class starts now.'); });
 		}).catch(function (e) {
 			if (!W.in || ended) return;
-			if (e.status === 403 || e.status === 409) { waitStop(); return classOver(e.message); }
+			if (e.status === 403 || e.status === 409) { waitStop(); return outOr(e); }
 			roomId = 0; W.t = setTimeout(waitAsk, 5000);
 		});
 	}
@@ -308,7 +308,7 @@
 			setTimeout(poll, pollWait);
 		}).catch(function (e) {
 			polling = false;
-			if (!IS_T && (e.status === 403 || e.status === 404)) return classOver(e.message || 'You are not in this class any more.');
+			if (!IS_T && (e.status === 403 || e.status === 404)) return outOr(e);
 			setTimeout(poll, 4000);
 		});
 	}
@@ -334,7 +334,7 @@
 	function fast() { pollWait = 700; clearTimeout(fast.t); fast.t = setTimeout(function () { pollWait = baseWait(); }, 20000); }
 
 	/* ================= TEACHER ================= */
-	var T = { peers: {}, memo: {}, log: {}, rules: { mic: false, chat: false, react: false }, bag: [], marks: [], recBase: 0, recT0: 0, recN: 0, quiet: null, gone: null, ac: null, micSrc: null, recDest: null, screen: null, screenAudio: null, screenSrc: null, spot: 0, rec: null, recQ: [], recSeq: 0, recSending: false, recStart: 0, pid: 0 };
+	var T = { out: {}, asks: {}, peers: {}, memo: {}, log: {}, rules: { mic: false, chat: false, react: false }, bag: [], marks: [], recBase: 0, recT0: 0, recN: 0, quiet: null, gone: null, ac: null, micSrc: null, recDest: null, screen: null, screenAudio: null, screenSrc: null, spot: 0, rec: null, recQ: [], recSeq: 0, recSending: false, recStart: 0, pid: 0 };
 
 	function startTeacher() {
 		if (!T.ac) T.ac = new (window.AudioContext || window.webkitAudioContext)(); // made inside the tap, so the browser lets the sound run
@@ -342,7 +342,7 @@
 		function wake() { if (!ended && T.ac.state !== 'running') T.ac.resume().catch(function () {}); }
 		T.ac.onstatechange = wake; document.addEventListener('click', wake); document.addEventListener('visibilitychange', wake);
 		return api('start', { group: C.group, take: C.take ? 1 : 0 }).then(function (j) {
-			roomId = j.room; after = 0;
+			roomId = j.room; after = 0; T.out = j.out || {};
 			T.micSrc = micTrack ? T.ac.createMediaStreamSource(new MediaStream([micTrack])) : null;
 			T.recDest = T.ac.createMediaStreamDestination();
 			if (T.micSrc) T.micSrc.connect(T.recDest);
@@ -356,7 +356,7 @@
 		T.wantRec = $('#epe-room-rec') && $('#epe-room-rec').checked;
 		T.autoCut = !$('#epe-room-cut') || $('#epe-room-cut').checked;
 		T.hideFace = !$('#epe-room-noface') || $('#epe-room-noface').checked;
-		body.innerHTML = '<div class="epe-room-t"><div class="epe-room-boardwrap" hidden><div class="epe-room-board"><video muted playsinline autoplay hidden></video></div></div><div class="epe-room-timer" hidden></div><div class="epe-room-pop" hidden></div><div class="epe-room-more" hidden></div><div class="epe-room-turn" hidden></div><div class="epe-room-stage"><div class="epe-room-me"><video muted playsinline autoplay></video>' + face(C.myName, 'epe-room-myface') + '<span class="epe-room-name">You (teacher)</span></div>' +
+		body.innerHTML = '<div class="epe-room-t"><div class="epe-room-asks" role="alert" hidden></div><div class="epe-room-boardwrap" hidden><div class="epe-room-board"><video muted playsinline autoplay hidden></video></div></div><div class="epe-room-timer" hidden></div><div class="epe-room-pop" hidden></div><div class="epe-room-more" hidden></div><div class="epe-room-turn" hidden></div><div class="epe-room-stage"><div class="epe-room-me"><video muted playsinline autoplay></video>' + face(C.myName, 'epe-room-myface') + '<span class="epe-room-name">You (teacher)</span></div>' +
 			'<div class="epe-room-grid"></div></div>' +
 			'<div class="epe-room-wait"></div>' +
 			'<div class="epe-room-bar">' + btn('mic', I.mic, 'Mic') + btn('cam', I.cam, 'Camera') + btn('screen', I.screen, 'Share screen') + btn('hl', I.hl, 'Highlighter') + btn('board', I.board, 'Board') + btn('timer', I.timer, 'Timer') + btn('poll', I.poll, 'Question') + btn('muteall', I.micOff, 'Mute all') + btn('rec', I.rec, 'Record') + btn('react', I.smile, 'React') + btn('chat', I.chat, 'Chat') + btn('more', I.more, 'More') + btn('full', I.full, 'Full screen') +
@@ -366,6 +366,7 @@
 		bar(onTeacherButton);
 		boardSetup($('.epe-room-board'), $('.epe-room-board video'));
 		$('.epe-room-pop').addEventListener('click', pollPop);
+		$('.epe-room-asks').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('data-ok')) { b.disabled = true; letIn(b.getAttribute('data-ok')); } else { delete T.asks[b.getAttribute('data-no')]; asksShow(); } }); asksShow();
 		$('.epe-room-t').addEventListener('click', function (e) { if (!e.target.closest('.epe-room-tile')) root.querySelectorAll('.epe-room-tile.is-open').forEach(function (x) { x.classList.remove('is-open'); }); });
 		$('.epe-room-wait').addEventListener('click', function (e) { if (!e.target.closest('.epe-room-hpill')) return; var m = $('.epe-room-more'); if (!m.hidden && m.getAttribute('data-v') === 'hands') m.hidden = true; else handsPop(); });
 		T.began = T.began || Date.now(); setRecBtn(); updateWait(); barState(); liveOn(); moreSetup();
@@ -472,6 +473,7 @@
 			else if (m.kind === 'answer') { var p = T.peers[m.from]; if (p && b.pid === p.pid) p.pc.setRemoteDescription({ type: 'answer', sdp: b.sdp }).then(function () { p.ready = true; addIce(p); }).catch(function (e) { console.warn(e); }); }
 			else if (m.kind === 'ice') { var q = T.peers[m.from]; if (q && b.pid === q.pid) addIce(q, b.c); }
 			else if (m.kind === 'bye') dropPeer(m.from, true);
+			else if (m.kind === 'ask') { T.out[m.from] = b.name || 'A student'; T.asks[m.from] = 1; asksShow(); chime('join'); }
 		} else {
 			if (m.kind === 'offer') { fast(); acceptOffer(b); }
 			else if (m.kind === 'ice') { if (S.pid === b.pid) addIce(S.peer, b.c); }
@@ -532,6 +534,13 @@
 		}).catch(function (e) { console.warn(e); });
 		updateWait();
 	}
+	/* a removed student wants to come back */
+	function asksShow() {
+		var box = $('.epe-room-asks'); if (!box) return; var l = Object.keys(T.asks);
+		box.hidden = !l.length;
+		box.innerHTML = l.map(function (k) { return '<div><strong>' + esc(T.out[k]) + '</strong> wants to join again. <span><button type="button" data-ok="' + k + '">Let In</button><button type="button" class="is-no" data-no="' + k + '">Not Now</button></span></div>'; }).join('');
+	}
+	function letIn(k) { var nm = T.out[k]; return sendSure(+k, 'allow').then(function () { delete T.out[k]; delete T.asks[k]; asksShow(); fast(); toast(nm + ' can join again.'); }).catch(function () { toast('Please try again.'); }); }
 	/* lost: the internet of the child stopped for good, so it counts as gone, but the hand and the draw permission are kept */
 	function dropPeer(uid, left, lost) {
 		var p = T.peers[uid]; if (!p) return;
@@ -559,7 +568,7 @@
 			if (b.getAttribute('data-a') === 'spot') { T.spot = T.spot === uid ? 0 : uid; root.querySelectorAll('.epe-room-tile').forEach(function (t) { t.classList.toggle('is-spot', +t.getAttribute('data-u') === T.spot); }); refreshSends(); }
 			else if (b.getAttribute('data-a') === 'star') { p.stars = (p.stars || 0) + 1; dcSend(p, { t: 'star', n: p.stars }); var sm = { t: 'chat', from: C.myName + ' (teacher)', text: p.name + ' got a star!' }; addChat(sm); each(function (o, id) { if (id !== uid) dcSend(o, sm); }); toast(p.name + ' got a star'); flags(uid); }
 			else if (b.getAttribute('data-a') === 'draw') { p.draw = !p.draw; dcSend(p, { t: 'drawok', on: p.draw }); b.lastChild.textContent = p.draw ? 'Stop draw' : 'Let draw'; flags(uid); if (p.draw && !B.open) setBoard(true, T.screen ? 'screen' : 'board'); }
-			else if (b.getAttribute('data-a') === 'kick') { if (confirm('Remove ' + p.name + ' from the class?')) { dcSend(p, { t: 'kick' }); send(uid, 'kick').catch(function () {}); setTimeout(function () { dropPeer(uid, false); }, 800); } return; }
+			else if (b.getAttribute('data-a') === 'kick') { if (confirm('Remove ' + p.name + ' from the class?')) { var nm = p.name; dcSend(p, { t: 'kick' }); delete T.asks[uid]; sendSure(uid, 'kick').then(function () { T.out[uid] = nm; toast(nm + ' was removed. To undo: More, Removed Students.'); }).catch(function () { toast(nm + ' could not be removed. Please try again.'); }); setTimeout(function () { dropPeer(uid, false); }, 800); } return; }
 			else if (b.getAttribute('data-a') === 'talk') { dcSend(p, { t: 'talk' }); toast('Asked ' + p.name + ' to speak.'); }
 			else { dcSend(p, { t: 'mute' }); }
 			if (b.getAttribute('data-a') === 'talk') handDown(uid);
@@ -883,7 +892,24 @@
 		if (d.t === 'timer') timerSet(+d.s || 0);
 		if (d.t === 'poll' || d.t === 'pollres' || d.t === 'pollend') studentPoll(d);
 		if (d.t === 'star') { var ms = $('.epe-room-mystars'); ms.hidden = false; ms.innerHTML = I.star + '<b>' + (+d.n || 1) + '</b>'; if (!d.quiet) beep([660, 880, 1100]); d.quiet || toast('Well done! You got a star from your teacher.'); }
-		if (d.t === 'kick') classOver('Your teacher removed you from the class.');
+		if (d.t === 'kick') removedBox();
+	}
+	function outOr(e) { if (e.data && e.data.removed) return removedBox(); classOver(e.message || 'You are not in this class any more.'); }
+	/* the teacher removed this student: ask to come back, and go in when the teacher says yes */
+	function removedBox() {
+		if (removedBox.on) return; removedBox.on = true;
+		classOver('Your Teacher Removed You from the Class');
+		$('.epe-room-end').innerHTML = '<h3>Your Teacher Removed You from the Class</h3><p>Do you want to come back? Ask your teacher.</p><p lang="ur" dir="rtl">دوبارہ کلاس میں آنے کے لیے نیچے بٹن دبائیں، پھر ٹیچر کی اجازت کا انتظار کریں۔</p><p><button type="button" class="epe-btn epe-btn-big">Ask to Join Again</button></p><p class="epe-room-next" role="status"></p>';
+		try { $('.epe-room-end').scrollIntoView({ block: 'center' }); } catch (x) {}
+		var b = $('.epe-room-end button'), s = $('.epe-room-end .epe-room-next'), asked = 0;
+		function look(ask) {
+			return api('ask', { group: C.group, ask: ask ? 1 : 0 }).then(function (j) {
+				if (j.in) { clearInterval(t); s.textContent = 'You can join again. Please tap Join class.'; setTimeout(function () { location.reload(); }, 1200); }
+				else if (ask) s.textContent = j.live ? 'We asked your teacher. Please wait here.' : 'The class has ended.';
+			}).catch(function (e) { if (ask) s.textContent = e.message; });
+		}
+		b.addEventListener('click', function () { asked = Date.now(); b.disabled = true; b.textContent = 'Waiting for Your Teacher'; look(true); });
+		var t = setInterval(function () { if (asked && Date.now() - asked > 45000) { asked = 0; b.disabled = false; b.textContent = 'Ask Again'; } look(false); }, 4000);
 	}
 	function classOver(msg) {
 		ended = true;
@@ -1258,6 +1284,7 @@
 	function moreHTML() {
 		var m = $('.epe-room-more'); m.setAttribute('data-v', 'more');
 		m.innerHTML = (IS_T ? '<h4>Class Tools</h4><div class="epe-room-pre"><button type="button" data-m="pick">' + I.star + 'Pick A Student</button><button type="button" data-m="pic">' + I.pic + 'Show A Picture</button></div>' +
+				(Object.keys(T.out).length ? '<h4>Removed Students</h4><div class="epe-room-pre">' + Object.keys(T.out).map(function (k) { return '<button type="button" data-m="back" data-k="' + k + '">' + I.out + 'Let ' + esc(T.out[k]) + ' Back In</button>'; }).join('') + '</div>' : '') +
 				'<h4>Class Rules</h4><div class="epe-room-pre"><button type="button" data-m="lmic" class="' + (T.rules.mic ? 'is-on' : '') + '">' + I.micOff + (T.rules.mic ? 'Unlock Microphones' : 'Lock Microphones') + '</button><button type="button" data-m="lchat" class="' + (T.rules.chat ? 'is-on' : '') + '">' + I.chat + (T.rules.chat ? 'Open Chat' : 'Close Chat') + '</button><button type="button" data-m="lreact" class="' + (T.rules.react ? 'is-on' : '') + '">' + I.smile + (T.rules.react ? 'Turn Reactions On' : 'Turn Reactions Off') + '</button></div>' : '') +
 			(IS_W ? '' : '<h4>Camera And Microphone</h4><div class="epe-room-devs"></div>') + '<h4>Class Sounds</h4><div class="epe-room-pre"><button type="button" data-m="snd" class="' + (soundsOn() ? 'is-on' : '') + '">' + (soundsOn() ? 'Sounds Are On' : 'Sounds Are Off') + '</button></div><div class="epe-room-poprow"><button type="button" data-m="x">Close</button></div>';
 		m.hidden = false; $('.epe-room-chat').hidden = true; if ($('.epe-room-pop')) $('.epe-room-pop').hidden = true; if (!IS_W) devices();
@@ -1281,6 +1308,7 @@
 			if (k === 'htalk') { var u = +b.getAttribute('data-k'); dcSend(T.peers[u], { t: 'talk' }); toast('Asked ' + (T.peers[u] ? T.peers[u].name : 'the student') + ' to speak.'); handDown(u); return; }
 			if (k === 'hdown') { handDown(+b.getAttribute('data-k')); return; }
 			if (k === 'hall') { hands().forEach(function (x) { handDown(+x); }); return; }
+			if (k === 'back') letIn(b.getAttribute('data-k'));
 			if (k === 'pick') pickStudent();
 			if (k === 'pic') pickPic();
 			if (k === 'flip') { reCam({ deviceId: undefined, facingMode: root.classList.contains('is-back') ? 'user' : 'environment' }).catch(function () { barState(); toast('The camera could not be opened.'); }); }

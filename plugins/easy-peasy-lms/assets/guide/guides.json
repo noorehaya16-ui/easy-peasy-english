@@ -710,7 +710,8 @@
     "steps": [
      "Level chunein, phir <b>Which Class Is This For?</b> mein apni class chunein.",
      "<b>Taught</b> matlab parha chuke. <b>Given</b> matlab de chuke. <b>Homework Given</b> matlab homework bhi de chuke.",
-     "<b>Show only new lessons</b> par nishan lagayein to sirf naye lessons nazar aayein ge."
+     "<b>Show only new lessons</b> par nishan lagayein to sirf naye lessons nazar aayein ge.",
+     "<b>Added by Teachers and Admin</b>: jo lessons aap ne ya school ne khud dale, naam ke sath."
     ],
     "tip": "Lesson dene se pehle hamesha class chunein. Is se koi lesson dobara nahi jaye ga.",
     "since": "1.12.0",
@@ -897,6 +898,10 @@
    {
     "q": "Student kehta hai lesson nazar nahi aa raha.",
     "a": "Assigned Work mein dekhein. \"Opens\" likha ho to woh us tareekh ko khule ga."
+   },
+   {
+    "q": "Bachay ko class se Remove kar diya, ab wapas bulana hai.",
+    "a": "Bacha <b>Ask to Join Again</b> dabaye to aap Let In dabayein. Ya khud More mein Removed Students se wapas bula lein."
    },
    {
     "q": "Class mein camera ya mic nahi chal raha.",

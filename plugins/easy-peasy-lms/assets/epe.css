@@ -1580,3 +1580,6 @@ body .epe-app .epe-gcard strong, .epe-ghero h2, .epg-chip-pic span { text-transf
 .epe-count.is-small .epe-count-n span { min-width: 60px; padding: 7px 5px 5px; border-radius: 12px; } .epe-count.is-small .epe-count-n b { font-size: 22px; } .epe-count.is-small .epe-count-n i { font-size: 11px; }
 .epe-room-wcard .epe-count { background: #fce4ec; padding: 12px; margin: 0 0 10px; box-shadow: none; }
 @media (max-width: 600px) { .epe-live .epe-count { width: 100%; } }
+
+/* 1.29.0: who added a lesson */
+.epe-added-by { color: #5b2a86; font-weight: 700; font-size: 13px; }

@@ -288,6 +288,9 @@ epe_handler( 'epe_delete_teacher', 'admin', function () {
 	$me = get_current_user_id();
 	// Classes go to the chosen teacher (or wait for a new one). Lessons, homework and feedback she made stay, under the admin.
 	$wpdb->update( epe_table( 'groups' ), array( 'teacher_id' => $to ), array( 'teacher_id' => $tid ) );
+	$kept = (array) get_option( 'epe_lesson_added_by', array() ); // the library still says who added them
+	foreach ( (array) $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM ' . epe_table( 'lessons' ) . " WHERE created_by = %d AND ext_id = ''", $tid ) ) as $lid ) $kept[ (int) $lid ] = $u->display_name;
+	update_option( 'epe_lesson_added_by', $kept, false );
 	$wpdb->update( epe_table( 'lessons' ), array( 'created_by' => $me ), array( 'created_by' => $tid ) );
 	$wpdb->update( epe_table( 'homework' ), array( 'created_by' => $me ), array( 'created_by' => $tid ) );
 	$name = $u->display_name;
@@ -447,7 +450,7 @@ epe_handler( 'epe_save_lesson', 'staff', function () {
 		if ( is_wp_error( $chk ) ) epe_notice( 'Saved, but: ' . $chk->get_error_message(), 'error' );
 	} elseif ( 'game' === $data['kind'] && count( epe_parse_words( $data['activity'] ) ) < 2 ) epe_notice( 'Saved, but the game needs at least 2 lines like “cat = a small pet animal”.', 'error' );
 	if ( in_array( $data['kind'], array( 'quiz', 'listening' ), true ) && ! epe_parse_quiz( $data['activity'] ) ) epe_notice( 'Saved, but no questions could be read. Please check the question format.', 'error' );
-	epe_done( 'Saved.' );
+	epe_done( $id ? 'Saved.' : 'Saved. It is in the part <a href="' . esc_url( epe_tab_url( 'library', array( 'level' => $data['level'], 'part' => 'added' ) ) ) . '">Added by Teachers and Admin</a>.' );
 } );
 
 epe_handler( 'epe_rename_unit', 'admin', function () {

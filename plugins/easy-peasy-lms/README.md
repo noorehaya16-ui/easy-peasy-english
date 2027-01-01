@@ -1,5 +1,11 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.29.0
+- **Course Library in two parts:** Easy Peasy Lessons, and Added by Teachers and Admin. Every added lesson shows who added it and when, and has its own numbers, so the course numbers do not move. Students see them as Extra Lessons from Your Teacher.
+- **Removed from a live class:** the student taps Ask to Join Again and the teacher taps Let In. More > Removed Students also lets a student back in. Before, a guest was blocked for the whole day. Ending the class clears the list.
+- **New accounts open at once**, also when the fee starts on a later date. The last day still counts from the fee date.
+- A damaged recording with an empty piece no longer stops the daily clean-up.
+
 ## 1.28.0
 Holds everything from 1.27.0 below, plus:
 - New page **Online English Classes In Karachi** (/online-english-classes-karachi/): made by itself after the upload, for people in Karachi who search on Google. It says clearly that all classes are online.

@@ -134,18 +134,18 @@ function epe_lesson_numbers( $level ) {
 		if ( false === $i ) { $topics[] = $topic; $i = count( $topics ) - 1; }
 		return $i + 1;
 	};
-	usort( $rows, function ( $a, $b ) use ( $unit_of ) {
-		$ua = $unit_of( $a->topic ? $a->topic : 'Other' ); $ub = $unit_of( $b->topic ? $b->topic : 'Other' );
+	$unit = function ( $r ) use ( $unit_of ) { return '' === (string) $r->ext_id ? EPE_ADDED_UNIT : $unit_of( $r->topic ? $r->topic : 'Other' ); };
+	usort( $rows, function ( $a, $b ) use ( $unit ) {
+		$ua = $unit( $a ); $ub = $unit( $b );
 		if ( $ua !== $ub ) return $ua - $ub;
 		if ( (int) $a->sort_order !== (int) $b->sort_order ) return (int) $a->sort_order - (int) $b->sort_order;
 		return (int) $a->id - (int) $b->id;
 	} );
-	$out = array(); $n = 0; $lessons = array();
+	$out = array(); $n = 0; $na = 0; $lessons = array();
 	foreach ( $rows as $r ) {
-		$u = $unit_of( $r->topic ? $r->topic : 'Other' );
+		$u = $unit( $r );
 		if ( 'lesson' === ( $r->kind ? $r->kind : 'lesson' ) ) {
-			$n++;
-			$out[ (int) $r->id ] = array( 'unit' => $u, 'unit_name' => $r->topic ? $r->topic : 'Other', 'n' => $n, 'parent' => 0 );
+			$out[ (int) $r->id ] = array( 'unit' => $u, 'unit_name' => $r->topic ? $r->topic : 'Other', 'n' => EPE_ADDED_UNIT === $u ? ++$na : ++$n, 'parent' => 0 );
 			$lessons[ (int) $r->id ] = $r->title;
 		}
 	}
@@ -155,10 +155,21 @@ function epe_lesson_numbers( $level ) {
 		foreach ( $lessons as $lid => $t ) {
 			if ( 0 === strpos( $r->title, $t . ' –' ) || 0 === strpos( $r->title, $t . ' -' ) || 0 === strpos( $r->title, $t . ':' ) ) { $parent = $lid; break; }
 		}
-		$out[ (int) $r->id ] = array( 'unit' => $unit_of( $r->topic ? $r->topic : 'Other' ), 'unit_name' => $r->topic ? $r->topic : 'Other', 'n' => $parent ? $out[ $parent ]['n'] : 0, 'parent' => $parent );
+		$out[ (int) $r->id ] = array( 'unit' => $parent && ( EPE_ADDED_UNIT === $out[ $parent ]['unit'] || '' === (string) $r->ext_id ) ? $out[ $parent ]['unit'] : $unit( $r ), 'unit_name' => $r->topic ? $r->topic : 'Other', 'n' => $parent ? $out[ $parent ]['n'] : 0, 'parent' => $parent );
 	}
 	return $cache[ $level ] = $out;
 }
+
+/** 1.29.0: who added this lesson on the website ("Teacher Amna", "Admin"), or '' for a lesson of the Easy Peasy course (those have an ext_id). */
+function epe_lesson_added_by( $l ) {
+	if ( '' !== (string) $l->ext_id ) return '';
+	$kept = (array) get_option( 'epe_lesson_added_by', array() ); // teachers whose account was deleted later
+	if ( ! empty( $kept[ (int) $l->id ] ) ) return 'Teacher ' . $kept[ (int) $l->id ];
+	$uid = (int) $l->created_by;
+	return $uid && epe_is_teacher( $uid ) && ! epe_is_admin( $uid ) ? 'Teacher ' . epe_name( $uid ) : 'Admin';
+}
+/** Added lessons are one part of their own, after the units of the course, with their own numbers. */
+define( 'EPE_ADDED_UNIT', 900 );
 
 /** "Unit 2 · Lesson 05" (or "Lesson 05 · Quiz"). */
 function epe_lesson_label( $l ) {
@@ -170,7 +181,7 @@ function epe_lesson_label( $l ) {
 	if ( empty( $num[ (int) $l->id ] ) ) return '';
 	$x    = $num[ (int) $l->id ];
 	$kind = $l->kind ? $l->kind : 'lesson';
-	$s    = 'Unit ' . $x['unit'];
+	$s    = $x['unit'] >= EPE_ADDED_UNIT ? 'Added' : 'Unit ' . $x['unit'];
 	if ( $x['n'] ) $s .= ' · Lesson ' . sprintf( '%02d', $x['n'] );
 	if ( 'lesson' !== $kind ) $s .= ' · ' . ( 'game' === $kind ? 'Game' : ( 'listening' === $kind ? 'Listening' : 'Quiz' ) );
 	return $s;
@@ -199,6 +210,8 @@ function epe_lesson_hero( $l ) {
 	$h .= '<div class="epe-hero-in">';
 	$h .= '<div class="epe-hero-chips"><span class="epe-chip">' . esc_html( epe_level_label( $l->level ) ) . '</span>';
 	if ( $l->topic ) $h .= '<span class="epe-chip epe-chip-soft">' . esc_html( epe_strip_emoji( $l->topic ) ) . '</span>';
+	$by = epe_lesson_added_by( $l );
+	if ( $by ) $h .= '<span class="epe-chip epe-chip-soft">' . esc_html( 'Added by ' . $by ) . '</span>';
 	$h .= '</div>';
 	if ( $label ) $h .= '<div class="epe-hero-num">' . epe_icon( 'lesson' === $kind ? 'lesson' : ( 'game' === $kind ? 'game' : 'quiz' ), 18 ) . esc_html( $label ) . '</div>';
 	$h .= '<h2 class="epe-hero-title">' . esc_html( epe_lesson_short_title( $l ) ) . '</h2>';

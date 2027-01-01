@@ -215,7 +215,18 @@ function epe_view_library() {
 	$h   .= epe_card( 'Which Class Is This For?', epe_target_picker( 'Class or student', $hist ? ' <label class="epe-check-line"><input type="checkbox" name="left" value="1"' . checked( $left, true, false ) . ' onchange="this.form.submit()"> Show only new lessons</label>' : '', array( 'left' ) )
 		. '<p class="epe-muted">' . ( $hist ? 'Lessons this class already has are marked Taught, Given or Homework Given. <a href="' . esc_url( epe_tab_url( 'assigned', array( 'for' => $for[0] . ':' . $for[1] ) ) ) . '">See all assigned work</a>' : 'Choose a class to see which lessons it already has, so you do not repeat them.' ) . '</p>' );
 
-	$lessons = epe_get_lessons( $level );
+	// 1.29.0: two parts: the lessons of the course, and the lessons that a teacher or the admin added here.
+	$all   = epe_get_lessons( $level );
+	$added = array_values( array_filter( $all, 'epe_lesson_added_by' ) );
+	$part  = isset( $_GET['part'] ) && 'added' === $_GET['part'] ? 'added' : 'course';
+	$count = function ( $list ) { return count( array_filter( $list, function ( $l ) { return ! epe_is_activity( $l ); } ) ); };
+	$tab   = function ( $k, $label, $n ) use ( $part, $level, $for ) {
+		$a = array( 'level' => $level, 'part' => 'added' === $k ? 'added' : null, 'for' => $for ? $for[0] . ':' . $for[1] : null, 'left' => ! empty( $_GET['left'] ) ? 1 : null );
+		return '<a class="' . ( $part === $k ? 'is-on' : '' ) . '" href="' . esc_url( epe_tab_url( 'library', array_filter( $a ) ) ) . '"' . ( $part === $k ? ' aria-current="page"' : '' ) . '>' . epe_icon( 'added' === $k ? 'edit' : 'lesson', 17 ) . ' ' . $label . ' <span class="epe-tab-n">' . (int) $n . '</span></a>';
+	};
+	$h .= '<nav class="epe-lesson-tabs" aria-label="Parts of the library">' . $tab( 'course', 'Easy Peasy Lessons', $count( $all ) - $count( $added ) ) . $tab( 'added', 'Added by Teachers and Admin', $count( $added ) ) . '</nav>';
+	$lessons = 'added' === $part ? $added : array_values( array_filter( $all, function ( $l ) { return ! epe_lesson_added_by( $l ); } ) );
+	if ( 'added' === $part && ! $lessons ) return $h . epe_card( 'Added by Teachers and Admin', '<p class="epe-muted">No teacher has added a lesson to this level yet. A lesson that you add with the button above comes here, with your name.</p>' );
 	if ( ! $lessons ) {
 		$h .= epe_card( $levels[ $level ]['label'] . ' library', '<p class="epe-muted">No lessons yet for this level. Suggested topics: ' . esc_html( implode( ', ', $levels[ $level ]['topics'] ) ) . '.</p>' );
 		return $h;
@@ -223,7 +234,7 @@ function epe_view_library() {
 
 	// Group by topic.
 	$by = array();
-	foreach ( $lessons as $l ) $by[ $l->topic ? $l->topic : 'Other' ][] = $l;
+	foreach ( $lessons as $l ) $by[ 'added' === $part ? 'Added by ' . epe_lesson_added_by( $l ) : ( $l->topic ? $l->topic : 'Other' ) ][] = $l;
 
 	$targets = epe_target_options();
 	$body    = epe_form( 'epe_release_lessons' );
@@ -237,7 +248,7 @@ function epe_view_library() {
 			} ) );
 			if ( ! $by[ $topic ] ) unset( $by[ $topic ] );
 		}
-		if ( ! $by ) $body .= '<p class="epe-muted">This class already has every lesson of this level.</p>';
+		if ( ! $by ) $body .= '<p class="epe-muted">This class already has every lesson of this part.</p>';
 	}
 	uksort( $by, function ( $a, $b ) use ( $by, $num ) {
 		$ua = isset( $num[ (int) $by[ $a ][0]->id ] ) ? $num[ (int) $by[ $a ][0]->id ]['unit'] : 99;
@@ -250,14 +261,16 @@ function epe_view_library() {
 			return $na - $nb ?: (int) $a->id - (int) $b->id;
 		} );
 		$u     = isset( $num[ (int) $list[0]->id ] ) ? $num[ (int) $list[0]->id ]['unit'] : 0;
-		$body .= '<h4 class="epe-topic"><span class="epe-unit-no">' . ( 0 === strpos( $topic, 'Week' ) ? 'Week ' : 'Unit ' ) . (int) $u . '</span> ' . esc_html( epe_strip_emoji( preg_replace( '/^(?:Unit|Week)\s*\d+\s*[·–\-:]\s*/u', '', $topic ) ) ) . ' <small>(' . count( $list ) . ')</small></h4>';
-		if ( epe_is_admin() ) $body .= epe_unit_rename_link( $level, $topic );
+		if ( 'added' === $part ) $body .= '<h4 class="epe-topic">' . esc_html( $topic ) . ' <small>(' . count( $list ) . ')</small></h4>';
+		else $body .= '<h4 class="epe-topic"><span class="epe-unit-no">' . ( 0 === strpos( $topic, 'Week' ) ? 'Week ' : 'Unit ' ) . (int) $u . '</span> ' . esc_html( epe_strip_emoji( preg_replace( '/^(?:Unit|Week)\s*\d+\s*[·–\-:]\s*/u', '', $topic ) ) ) . ' <small>(' . count( $list ) . ')</small></h4>';
+		if ( epe_is_admin() && 'added' !== $part ) $body .= epe_unit_rename_link( $level, $topic );
 		$body .= '<ul class="epe-lesson-list">';
 		foreach ( $list as $l ) {
 			$own   = epe_is_admin() || (int) $l->created_by === $uid;
 			$kind  = $l->kind ? $l->kind : 'lesson';
-			$body .= '<li class="epe-li-' . esc_attr( $kind ) . '"><label><input type="checkbox" name="lessons[]" value="' . (int) $l->id . '"> <span class="epe-li-ico">' . epe_icon( 'lesson' === $kind ? 'lesson' : ( 'game' === $kind ? 'game' : 'quiz' ), 17 ) . '</span> <span class="epe-li-num">' . esc_html( preg_replace( '/^Unit \d+ · /', '', epe_lesson_label( $l ) ) ) . '</span> <strong>' . esc_html( epe_lesson_short_title( $l ) ) . '</strong>' . ( ! empty( $l->games ) && '[]' !== $l->games ? ' <span class="epe-badge epe-badge-active">🎮 games</span>' : '' ) . '</label>'
+			$body .= '<li class="epe-li-' . esc_attr( $kind ) . '"><label><input type="checkbox" name="lessons[]" value="' . (int) $l->id . '"> <span class="epe-li-ico">' . epe_icon( 'lesson' === $kind ? 'lesson' : ( 'game' === $kind ? 'game' : 'quiz' ), 17 ) . '</span> <span class="epe-li-num">' . esc_html( preg_replace( '/^(?:Unit \d+|Added) · /', '', epe_lesson_label( $l ) ) ) . '</span> <strong>' . esc_html( epe_lesson_short_title( $l ) ) . '</strong>' . ( ! empty( $l->games ) && '[]' !== $l->games ? ' <span class="epe-badge epe-badge-active">🎮 games</span>' : '' ) . '</label>'
 				. ( $l->description ? ' <span class="epe-muted">— ' . esc_html( wp_trim_words( $l->description, 14 ) ) . '</span>' : '' )
+				. ( 'added' === $part ? ' <small class="epe-added-by">' . esc_html( ( $l->topic ? epe_strip_emoji( $l->topic ) . ' · ' : '' ) . 'Added ' . epe_fmt_date( substr( $l->created_at, 0, 10 ) ) ) . '</small>' : '' )
 				. epe_history_badges( (int) $l->id, $hist, isset( $num[ (int) $l->id ] ) ? (int) $num[ (int) $l->id ]['parent'] : 0 )
 				. ' <span class="epe-actions"><a href="' . esc_url( epe_tab_url( 'library', array( 'lesson' => $l->id ) ) ) . '">Open</a>'
 				. ( $own ? ' · <a href="' . esc_url( epe_tab_url( 'library', array( 'edit' => $l->id ) ) ) . '">Edit</a>' : '' ) . '</span></li>';
@@ -273,7 +286,7 @@ function epe_view_library() {
 		$body .= '<p class="epe-muted">You have no groups or students yet, so lessons cannot be released.</p>';
 	}
 	$body .= '</form>';
-	$h .= epe_card( $levels[ $level ]['label'] . ' library (' . count( $lessons ) . ' lessons)', $body );
+	$h .= epe_card( 'added' === $part ? $levels[ $level ]['label'] . ': Added by Teachers and Admin' : $levels[ $level ]['label'] . ' library (' . count( $lessons ) . ' lessons)', $body );
 	return $h;
 }
 

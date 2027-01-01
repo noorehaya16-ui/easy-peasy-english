@@ -366,7 +366,7 @@ function epe_handle_registration() {
 	$kid_ids  = array();
 	$student_meta = function ( $sid, $kphone, $klevel = '', $kgroup = 0 ) use ( $inv, $fee, $phone, $as_admin ) {
 		update_user_meta( $sid, 'epe_level', $inv ? $inv->level : $klevel );
-		update_user_meta( $sid, 'epe_start', $inv ? ( $inv->start_date ? $inv->start_date : epe_today() ) : $fee['start'] );
+		update_user_meta( $sid, 'epe_start', $inv ? ( $inv->start_date ? $inv->start_date : epe_today() ) : min( $fee['start'], epe_today() ) ); // the account opens at once; the fee months still count from the chosen date
 		update_user_meta( $sid, 'epe_expiry', $inv ? (string) $inv->expiry : $fee['expiry'] );
 		update_user_meta( $sid, 'epe_status', 'active' ); // lessons open straight away; the fee screenshot is kept for the record
 		update_user_meta( $sid, 'epe_source', $fee ? ( $fee['file'] ? 'registration form (fee proof sent)' : 'registration form (no fee proof yet)' ) : ( $as_admin ? 'registration link (filled by admin)' : 'registration link' ) );
@@ -639,7 +639,7 @@ function epe_signups_card() {
 			$f  .= epe_field( $k->display_name . ': level', epe_select( 'kid_level[' . (int) $k->ID . ']', epe_level_options(), $kl2, 'Choose level' ) );
 			$f  .= epe_field( $k->display_name . ': group (class time)', epe_select( 'kid_group[' . (int) $k->ID . ']', $kg2 && ! isset( $groups[ $kg2 ] ) ? $groups + array( $kg2 => epe_group_label( epe_get_group( $kg2 ) ) ) : $groups, $kg2 ? $kg2 : '', 'No group yet' ) . '<input type="hidden" name="kid_was[' . (int) $k->ID . ']" value="' . $kg2 . '">' );
 		}
-		$f .= epe_field( 'Access start', epe_input( 'start', $sg['start'], 'date' ) );
+		$f .= epe_field( 'Access start', epe_input( 'start', min( $sg['start'], epe_today() ), 'date' ), 'The account is open from this day. Fee starts ' . epe_fmt_date( $sg['start'] ) . '.' );
 		$f .= epe_field( 'Access until', epe_input( 'expiry', $sg['expiry'], 'date' ) );
 		$f .= '</div><button class="epe-btn">💾 Save</button></form> ';
 		$f .= epe_button_form( 'epe_signup_seen', array( 'parent' => $pid ), 'Done', '', 'epe-btn epe-btn-small epe-btn-light' )

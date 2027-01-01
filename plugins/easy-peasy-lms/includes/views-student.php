@@ -112,10 +112,11 @@ function epe_view_student_lessons() {
 			$inner   = '<span class="epe-tile-img"' . ( $img ? ' style="background-image:url(' . esc_url( $img ) . ')"' : '' ) . '>' . ( $img ? '' : epe_icon( 'lesson', 34 ) ) . '</span>'
 				. '<span class="epe-tile-body"><span class="epe-tile-num">Lesson ' . (int) $x['n'] . '</span>'
 				. '<strong>' . esc_html( epe_lesson_short_title( $l ) ) . '</strong>'
+				. ( epe_lesson_added_by( $l ) ? '<small class="epe-added-by">' . esc_html( 'Added by ' . epe_lesson_added_by( $l ) ) . '</small>' : '' )
 				. '<span class="epe-tag">' . $tag . '</span></span>';
 			$items  .= $locked ? '<div class="epe-lesson-tile ' . $cls . '">' . $inner . '</div>' : '<a class="epe-lesson-tile ' . $cls . '" href="' . esc_url( epe_tab_url( 'lessons', array( 'lesson' => $l->id ) ) ) . '">' . $inner . '</a>';
 		}
-		$out .= '<div class="epe-unit"><div class="epe-unit-head"><span class="epe-unit-no">Unit ' . (int) $u . '</span><h4>' . esc_html( epe_strip_emoji( preg_replace( '/^Unit\s*\d+\s*·\s*/u', '', $unit['name'] ) ) ) . '</h4><small>' . esc_html( epe_level_label( $unit['level'] ) ) . '</small></div>'
+		$out .= '<div class="epe-unit"><div class="epe-unit-head">' . epe_student_unit_head( $u, $unit['name'] ) . '<small>' . esc_html( epe_level_label( $unit['level'] ) ) . '</small></div>'
 			. ( $items ? '<div class="epe-tiles">' . $items . '</div>' : '' )
 			. '</div>';
 	}
