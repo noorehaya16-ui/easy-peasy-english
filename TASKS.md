@@ -218,3 +218,4 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 
 - [ ] 31 Dec check: 660 lessons live, koi khali nahi, har lesson ki games hain. Tasveer nahi: 337 (kids 87, adults 250; owner ki ijazat baqi). LMS 1.28.0 live hai (timer shamil), us ka source branch `claude/admiring-maxwell-s00k1a` mein hai, main mein merge baqi: agla LMS number 1.28.0 se upar.
 - [ ] 1 Jan owner: naye account foran khulein; teacher/admin ke lessons alag hisse mein naam ke sath; class se remove hua bacha wapas aa sake (Ask to Join Again / Let In). LMS **1.29.0** zip bheji (1.28.0 shamil); upload baqi.
+- [ ] 1 Jan: 87 kids lessons ki tasveerein = 28 unit covers (tools/lesson-covers). 3 samples owner ko bheje (Numbers 11 to 20, Where Is It?, Giving Directions). Pasand aane par baqi 25 banayein, phir live lagayein. Abhi live kuch nahi badla.

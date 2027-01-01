@@ -1,0 +1,19 @@
+const {chromium}=require('playwright');const fs=require('fs');const P='/home/user/epe-repo/plugins/easy-peasy-lms/assets/pics/';
+const u=f=>'data:image/'+(f.endsWith('webp')?'webp':'png')+';base64,'+fs.readFileSync(f).toString('base64');const pic=(c,x,y,w,e='')=>`<img src="${u(P+c+'.webp')}" style="left:${x}px;top:${y}px;width:${w}px;filter:drop-shadow(0 8px 6px rgba(60,30,20,.35));${e}">`;
+const ch=(k,side,x,h,base=590)=>`<img src="${u('t-'+k+'.png')}" style="${side}:${x}px;bottom:${720-base}px;height:${h}px;filter:drop-shadow(0 6px 14px rgba(40,20,50,.25))">`;
+const cols=['#e53950','#ff8a1f','#ffc21a','#3fae4a','#2f7de1','#8a3fc4'];
+const block=(n,x,y,c,s=104)=>`<div style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:22px;background:${c};box-shadow:inset 0 9px 10px rgba(255,255,255,.45),inset 0 -12px 12px rgba(0,0,0,.22),0 10px 12px rgba(70,35,15,.35);display:flex;align-items:center;justify-content:center;font:900 48px Nunito;color:#fff;text-shadow:0 3px 3px rgba(0,0,0,.25)">${n}</div>`;
+const table=`<div style="left:0;top:572px;width:1280px;height:148px;background:linear-gradient(#f3bd83,#e3a164 30%,#c9813f);box-shadow:inset 0 6px 6px rgba(255,255,255,.45)"></div>`;
+const wood='linear-gradient(#e0a061,#b97434)';
+const S={
+'numbers-11-to-20':{bg:'in',h:()=>ch('b5','left',-34,478)+ch('g5','right',-30,452)+table+[...Array(10)].map((_,i)=>{const r=i<5?0:1;return block(11+i,402+(i%5)*96,r?516:420,cols[(i+r)%6],90)}).join('')},
+'where-is-it':{bg:'in',h:()=>ch('b8','left',0,490)+ch('g10','right',-24,470)+table
+ +`<div style="left:492px;top:362px;width:30px;height:232px;border-radius:12px;background:${wood}"></div><div style="left:742px;top:362px;width:30px;height:232px;border-radius:12px;background:${wood}"></div><div style="left:464px;top:336px;width:336px;height:38px;border-radius:19px;background:linear-gradient(#f0b57a,#c98443);box-shadow:inset 0 6px 5px rgba(255,255,255,.4),0 12px 14px rgba(60,30,10,.3)"></div>`
+ +pic('1f9f8',548,172,172)+pic('26bd',566,466,130)+pic('1f381',790,474,122)},
+'giving-directions':{bg:'out',h:()=>ch('b10','left',0,480)+ch('g1','right',0,470)+table
+ +pic('1f3eb',392,402,178)+pic('1f333',700,392,186)
+ +`<div style="left:624px;top:150px;width:32px;height:450px;border-radius:14px;background:${wood};box-shadow:inset 6px 0 6px rgba(255,255,255,.3),0 10px 12px rgba(60,30,10,.35)"></div><div style="left:596px;top:584px;width:88px;height:26px;border-radius:50%;background:#a9652b"></div>`
+ +[['School',432,186,'#5b2a86','polygon(17% 0,100% 0,100% 100%,17% 100%,0 50%)','26px'],['Park',590,290,'#2f9a4a','polygon(0 0,83% 0,100% 50%,83% 100%,0 100%)','-26px']].map(([t,x,y,c,p,m])=>`<div style="left:${x}px;top:${y}px;width:266px;height:86px;filter:drop-shadow(0 10px 8px rgba(50,25,20,.4))"><div style="position:static;width:100%;height:100%;clip-path:${p};background:${c};box-shadow:inset 0 9px 8px rgba(255,255,255,.35),inset 0 -10px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font:900 48px Nunito;color:#fff;text-indent:${m}">${t}</div></div>`).join('')}};
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});const F=fs.readdirSync('/home/user/epe-repo/plugins/easy-peasy-lms/assets',{recursive:true}).filter(f=>/nunito.*woff2$/i.test(f));
+const ff=F.length?u('/home/user/epe-repo/plugins/easy-peasy-lms/assets/'+F[0]).replace('image/png','font/woff2'):'';console.log('font',F);
+for(const k in S){await p.setContent(`<style>@font-face{font-family:Nunito;src:url(${ff});font-weight:200 1000}body{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;background:url(${u('bg-'+S[k].bg+'.png')})}body>*{position:absolute}</style>`+S[k].h());await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(200);await p.screenshot({path:'s-'+k+'.png'})}await b.close()})()
