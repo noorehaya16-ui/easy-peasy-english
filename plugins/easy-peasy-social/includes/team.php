@@ -41,7 +41,13 @@ function epso_only_team( $u ) { return $u instanceof WP_User && in_array( 'epso_
 add_filter( 'login_redirect', 'epso_team_login', 20, 3 );
 function epso_team_login( $to, $asked, $user ) {
 	if ( ! $user instanceof WP_User || ! epso_role( $user->ID ) ) return $to;
-	return epso_only_team( $user ) || 0 === strpos( (string) $asked, epso_studio_url() ) ? epso_studio_url() : $to;
+	$plain = ! array_diff( (array) $user->roles, array( 'subscriber', 'epso_team' ) ); // no job at the school besides the studio
+	return $plain || 0 === strpos( (string) $asked, epso_studio_url() ) ? epso_studio_url() : $to;
+}
+/** The team stays logged in for 90 days on its own phone or computer, like in an app. Admins keep the usual time. */
+add_filter( 'auth_cookie_expiration', 'epso_team_stay', 20, 3 );
+function epso_team_stay( $time, $uid, $remember ) {
+	return $remember && in_array( epso_role( $uid ), array( 'make', 'manage' ), true ) ? max( $time, 90 * DAY_IN_SECONDS ) : $time;
 }
 add_action( 'admin_init', 'epso_team_admin', 5 );
 function epso_team_admin() {

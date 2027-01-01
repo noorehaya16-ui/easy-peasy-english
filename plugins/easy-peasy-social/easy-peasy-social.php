@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Easy Peasy Social
  * Description: Social media studio at /social-studio/ (admins only): Auto Pilot posts approved with one button, pictures, carousels, reels and long videos made in the browser, a calendar, publishing to Facebook, Instagram and YouTube, daily research of competitors, answers to comments and messages, results, and a public links page at /links/.
- * Version:     0.6.3
+ * Version:     0.6.4
  * Author:      Easy Peasy English
  * Text Domain: easy-peasy-social
  * Requires PHP: 7.4
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'EPSO_VERSION', '0.6.3' );
+define( 'EPSO_VERSION', '0.6.4' );
 define( 'EPSO_FILE', __FILE__ );
 define( 'EPSO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EPSO_URL', plugin_dir_url( __FILE__ ) );
@@ -29,6 +29,7 @@ require_once EPSO_DIR . 'includes/autopilot.php';
 require_once EPSO_DIR . 'includes/plan.php';
 require_once EPSO_DIR . 'includes/research.php';
 require_once EPSO_DIR . 'includes/rest.php';
+require_once EPSO_DIR . 'includes/door.php';
 require_once EPSO_DIR . 'includes/studio.php';
 require_once EPSO_DIR . 'includes/updater.php';
 

@@ -1,5 +1,5 @@
 === Easy Peasy Social ===
-Stable tag: 0.6.3
+Stable tag: 0.6.4
 Requires PHP: 7.4
 License: GPLv2 or later
 
@@ -40,6 +40,8 @@ The daily Claude task sends TikTok and Facebook findings and new original ideas:
 Only numbers that were really seen. Only the topic is taken from others, never their words.
 
 == Changelog ==
+= 0.6.4 =
+* The studio has its own login page, which can be put on the phone as an app. The team makes a password there and stays logged in for 90 days.
 = 0.6.3 =
 * The browser no longer fills the website login into the App ID and App Secret boxes.
 = 0.6.2 =

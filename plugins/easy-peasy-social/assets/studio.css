@@ -82,3 +82,9 @@ dialog.wide{max-width:760px}dialog.wide canvas,dialog.player canvas,dialog.playe
 .person>div{overflow-wrap:anywhere}
 @media(max-width:760px){.person{grid-template-columns:auto auto 1fr}.person>div,.person>select{grid-column:1/-1}}
 .nav .out{color:#fff;text-decoration:none;font-weight:700;padding:9px 13px;white-space:nowrap}
+.door main{max-width:420px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center;padding:28px 22px}
+.door img{border-radius:22px}.door h1{margin-bottom:-12px}.door .note{width:100%;text-align:left}
+.door form{width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px;text-align:left}
+.door label{font-weight:800}.door label input:not([type=checkbox]){display:block;width:100%;margin-top:6px;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:17px;font-weight:500}
+.door .tick{display:flex;align-items:center;gap:8px;font-weight:600}.door .tick input{width:20px;height:20px;accent-color:var(--pink)}
+.door form .btn{padding:13px;font-size:17px;text-align:center}.door .app{margin-top:8px}.door [hidden]{display:none}

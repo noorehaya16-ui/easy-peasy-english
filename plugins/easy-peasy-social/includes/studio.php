@@ -49,8 +49,7 @@ function epso_page() {
 	header( 'X-Robots-Tag: noindex, nofollow' );
 	header( 'Referrer-Policy: same-origin' );
 	header( 'X-Frame-Options: SAMEORIGIN' );
-	if ( ! is_user_logged_in() ) { wp_safe_redirect( wp_login_url( epso_studio_url() ) ); exit; }
-	if ( ! epso_can() ) wp_die( 'This page is only for the school admin and the social media team.', 'Social Studio', array( 'response' => 403 ) );
+	if ( ! epso_can() ) { epso_door(); exit; }
 
 	if ( epso_is_owner() && ( isset( $_GET['code'], $_GET['state'] ) || isset( $_GET['error'] ) ) ) {
 		$yt = 0 === strpos( sanitize_text_field( wp_unslash( $_GET['state'] ?? '' ) ), 'yt' );
