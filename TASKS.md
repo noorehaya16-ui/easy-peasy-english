@@ -157,6 +157,7 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 
 ## Social Media (Instagram, TikTok, Facebook)
 - **1 Jan: YouTube connected** (channel Easy Peasy English; Google Cloud project easy-peasy-studio). Pehli reel par dekhna hai ke Google video ko Private to nahi kar deta; agar kare to YouTube API audit ki darkhwast deni hogi.
+- **2 Jan: muft awaz**: Kokoro awaz owner ko pasand nahi aayi. Ab VoxCPM2 (Apache 2.0, `tools/longvideo/say.py`) ke 3 namune bheje. Owner awaz chune ya 30 second ki recording de. Monika ki copy nahi banani.
 - **1 Jan: Social Studio 0.9.0**: 250 competitors (117 YouTube, 59 Instagram, 51 Facebook, 23 TikTok), What Works Now + Auto Pilot ka plan, Websites ka corner (45, Tranco rank). Owner sirf 0.9.0 upload kare. Upload ke baad: live check, Look Now, Instagram ke numbers dekhna, aur rozana ka Series/wish wala Claude task banana.
 - **1 Jan: Social Studio 0.8.0**: naya safha Competitors (har account ke numbers, sab se zyada dekhi gayi posts, studio ke andar player). Is mein 0.7.0 bhi shamil hai, is liye owner sirf 0.8.0 upload kare. Instagram competitors ke numbers upload ke baad live check karne hain.
 - **1 Jan: Lambi YouTube video**: tools/longvideo (20 idioms, muft Kokoro awaz). Namuna owner ko dikhana hai, poori video us ki haan ke baad.
