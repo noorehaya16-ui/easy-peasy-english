@@ -77,7 +77,9 @@
 		return q.querySelector('input,textarea').value;
 	}
 	function answers(q) { try { return JSON.parse(q.getAttribute('data-a') || '[]'); } catch (e) { return []; } }
-	function isRight(q) { var v = norm(value(q)); return v !== '' && answers(q).some(function (a) { return norm(a) === v; }); }
+	// 1.30.0: in a choice the capital letters and the end mark count ("Monday" / "monday"); a typed answer stays flexible
+	function same(q, x, a) { return q.classList.contains('epe-pq-choice') ? String(x).trim() === String(a).trim() : norm(x) === norm(a); }
+	function isRight(q) { var v = value(q); return v.trim() !== '' && answers(q).some(function (a) { return same(q, v, a); }); }
 	function lock(q, on) {
 		q.classList.toggle('is-locked', on);
 		var f = q.querySelector('input,textarea'); if (f) f.readOnly = on;
@@ -91,8 +93,8 @@
 	function showFix(q) {
 		if (q.querySelector('.epe-pq-fix')) return;
 		if (q.classList.contains('epe-pq-choice')) {
-			var a = norm(answers(q)[0]);
-			q.querySelectorAll('.epe-pq-opt').forEach(function (x) { if (norm(x.textContent) === a) x.classList.add('is-answer'); });
+			var a = answers(q)[0];
+			q.querySelectorAll('.epe-pq-opt').forEach(function (x) { if (same(q, x.textContent, a)) x.classList.add('is-answer'); });
 		} else if (q.classList.contains('epe-pq-gap')) {
 			q.appendChild(el('span', 'epe-pq-fix', answers(q).join(' / ')));
 		}
