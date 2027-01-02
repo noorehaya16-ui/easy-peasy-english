@@ -3,8 +3,8 @@
 ## Naye Features (Owner Ki Haan, 31 Dec 2026: "jo features hmary pas nhi hain unko add krna start kro")
 Top websites (British Council, Duolingo, Preply, ELSA, BBC, Cambridge) se compare karke ye tarteeb bani:
 - [x] 1. **Level Test** plugin v0.1.0 bana (plugins/easy-peasy-level-test, page /level-test/): 74 sawal, Pre A1 se C1, umar ke hisaab se, ghaltiyon ki wazahat, sahi course, WhatsApp button. Local WordPress par saare plugins ke sath test hua
-- [ ] Owner: Level Test ka preview dekhe, zip upload kare. Phir Claude live check, aur owner ki haan se main menu mein link
-- [ ] 2. Printable worksheets (public section)
+- [ ] Level Test 0.1.1 live hai (2 Jan check). Owner ki haan se main menu mein link
+- [ ] 2. Printable worksheets (public section). 2 Jan: sample PDF bana (content/worksheets/, build.py phir pdf.js): A1 "Where Is the Cat?", A2 "At the Market", jawab. Owner ki pasand ka intezar, website par abhi kuch nahi
 - [ ] 3. Podcast (transcript aur quiz ke sath; awaz ki script pehle owner ko)
 - [ ] 4. "Which English Test Do I Need?" tool, PTE course page (owner batayegi: PTE teacher hai ya nahi, kitne hafte)
 - [ ] 5. Computer par timed mock tests (IELTS, phir PTE; sawal apne)
