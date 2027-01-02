@@ -47,5 +47,5 @@ When a plugin changes: raise its version number, build a zip named `<plugin>-v<v
 ## Scheduled Tasks (Run In The Cloud)
 - Daily blog (09:47 PKT): one storytelling post with SEO (focus keyword, meta description, slug) and course/games/WordPower links, published automatically (owner asked on 29 Dec 2026). Links: `docs/BLOG-LINKS.md`.
 - Easy Peasy Games: 10 new games daily with photos (12:47 PKT).
-- WordPower: 3 new word batches daily (14:13 PKT).
+- WordPower: 10 new word batches (1,000 words) daily until 40,000 words (14:13 PKT).
 - LMS lessons: batches of lessons with quizzes and games, with a day summary (19:23 PKT).
