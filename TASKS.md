@@ -194,6 +194,7 @@ Last updated: 29 December 2026. Claude updates this file after every piece of wo
 - [x] 21 Dec: rozana wala WordPower task dobara chala diya (14:13 PKT, 3 batches roz). Kids words ko dobara bhejne se wo station badal leta hai, ye hifazati rule task mein dal diya
 - [x] 25 Dec (owner ke kehne par): adult batches 23 se 27 live (500 words), dobara parh kar check kiye. Ab 2972 adult + 200 kids words. Copy: wordpower-data/2026-12-25-batch23..27.json. Rozana task batch 28 se chalega
 - [ ] **WordPower ka target: 40,000 words (owner, 2 Jan 2027).** 2 Jan ko 6,472 (6,272 adult + 200 kids). Batches 57 se 60 aaj dale. Rozana task (14:13 PKT) ab 300 ki jagah 1,000 words dalta hai aur list 12,000 se 60,000 tak barhayi, saath phrases, phrasal verbs, idioms: taqreeban 34 din
+- [x] 2 Jan: naye rozana task ka pehla round check kiya: batches 61 se 70, 1,000 words (382 phrases), kul 7,472 (7,272 adult + 200 kids). Sab par automatic check, 70 random words parhe, koi ghalti nahi mili. Baqi 32,528: 1,000 rozana par taqreeban 33 din
 - [ ] WordPower: 400 batches ke liye adults page ko chhota karna (levels band/khul sakein), naye words ki 3D pictures agle version mein
 - [ ] Kids map ke baqi worlds (Story City, Explorer Hills, Thinker Island, Master Mountain) mein abhi koi station nahi; naye stations ke liye plugin mein naam dalne honge
 
