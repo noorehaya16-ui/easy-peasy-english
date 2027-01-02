@@ -158,7 +158,7 @@ function epe_enqueue() {
 /** Admin menu shortcut into the portal. */
 add_action( 'admin_menu', function () {
 	add_menu_page( 'Easy Peasy LMS', 'Easy Peasy LMS', 'epe_manage', 'epe-lms', function () {
-		echo '<div class="wrap"><h1>Easy Peasy English LMS</h1><p>The LMS dashboard opens on your website so it matches your branding and works on phones.</p><p><a class="button button-primary button-hero" href="' . esc_url( epe_portal_url() ) . '">Open the LMS Admin Dashboard</a></p><p>Login page for students, parents and teachers: <a href="' . esc_url( get_permalink( (int) get_option( 'epe_page_login' ) ) ) . '">' . esc_html( get_permalink( (int) get_option( 'epe_page_login' ) ) ) . '</a></p>' . ( function_exists( 'epe_site_font_admin_box' ) ? epe_site_font_admin_box() : '' ) . '</div>';
+		echo '<div class="wrap"><h1>Easy Peasy English LMS</h1><p>The LMS dashboard opens on your website so it matches your branding and works on phones.</p><p><a class="button button-primary button-hero" href="' . esc_url( epe_portal_url() ) . '">Open the LMS Admin Dashboard</a></p><p>Login page for students, parents and teachers: <a href="' . esc_url( get_permalink( (int) get_option( 'epe_page_login' ) ) ) . '">' . esc_html( get_permalink( (int) get_option( 'epe_page_login' ) ) ) . '</a></p>' . ( function_exists( 'epe_site_header_admin_box' ) ? epe_site_header_admin_box() : '' ) . ( function_exists( 'epe_site_font_admin_box' ) ? epe_site_font_admin_box() : '' ) . '</div>';
 	}, 'dashicons-welcome-learn-more', 3 );
 } );
 

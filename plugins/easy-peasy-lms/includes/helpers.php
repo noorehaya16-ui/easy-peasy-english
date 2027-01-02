@@ -9,6 +9,9 @@ function epe_levels() {
 		'a1'     => array( 'label' => 'A1', 'ages' => '6–9 years', 'topics' => array( 'Grammar', 'Vocabulary', 'Reading', 'Writing', 'Listening', 'Speaking' ) ),
 		'a2'     => array( 'label' => 'A2', 'ages' => '10–13 years', 'topics' => array( 'Grammar', 'Reading Comprehension', 'Creative Writing', 'Listening', 'Speaking Activities' ) ),
 		'b1'     => array( 'label' => 'B1', 'ages' => 'Adults', 'topics' => array( 'Everyday English', 'Conversation', 'Fluency', 'Pronunciation', 'Listening Practice' ) ),
+		'b2'     => array( 'label' => 'B2', 'ages' => 'Adults', 'topics' => array( 'Everyday English', 'Conversation', 'Grammar', 'Vocabulary', 'Reading', 'Writing', 'Listening Practice' ) ), // 1.30.0
+		'c1'     => array( 'label' => 'C1', 'ages' => 'Adults', 'topics' => array( 'Everyday English', 'Conversation', 'Grammar', 'Vocabulary', 'Reading', 'Writing', 'Listening Practice' ) ),
+		'ielts'  => array( 'label' => 'IELTS Preparation', 'ages' => 'Adults', 'topics' => array( 'Listening', 'Reading', 'Writing Task 1', 'Writing Task 2', 'Speaking', 'Grammar for IELTS', 'Vocabulary for IELTS' ) ),
 		'basic'    => array( 'label' => 'Basic English Course', 'ages' => 'Adults · 4 weeks', 'topics' => array( 'Week 1 – Communication & Grammar Basics', 'Week 2 – Tenses in Daily Life', 'Week 3 – Pronouns', 'Week 4 – Prepositions, Articles & Punctuation' ) ),
 		'spoken'   => array( 'label' => 'Spoken English Course', 'ages' => 'Adults · 8 weeks', 'topics' => array( 'Week 1 – Getting Comfortable', 'Week 2 – Fluency & Intonation', 'Week 3 – Idioms & Phrasal Verbs', 'Week 4 – Conversation Skills', 'Week 5 – Vocabulary & Role Plays', 'Week 6 – Culture, Debates & Storytelling', 'Week 7 – Accents & Listening', 'Week 8 – Professional Communication & Interviews' ) ),
 		'business-starter' => array( 'label' => 'Business English: Starter (A2)', 'ages' => 'Professionals · basic English · 8 weeks', 'topics' => epe_business_topics() ),

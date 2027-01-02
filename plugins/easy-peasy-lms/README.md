@@ -1,5 +1,11 @@
 # Easy Peasy English LMS — WordPress plugin
 
+## 1.30.0
+Holds everything from 1.29.0 below, plus:
+- **New website menu** (`includes/site-header.php`): every course, game and page in sight on the computer; big tiles on the phone. It takes the place of the Elementor header; pages with their own design do not change. Back to the old menu: WordPress admin > Easy Peasy LMS > Website Menu.
+- New levels in the library: B2, C1 and IELTS Preparation.
+- Lesson practice: in a choice, capital letters and the end mark now count ("Monday" is right, "monday" is wrong). Typed answers stay flexible.
+
 ## 1.29.0
 - **Course Library in two parts:** Easy Peasy Lessons, and Added by Teachers and Admin. Every added lesson shows who added it and when, and has its own numbers, so the course numbers do not move. Students see them as Extra Lessons from Your Teacher.
 - **Removed from a live class:** the student taps Ask to Join Again and the teacher taps Let In. More > Removed Students also lets a student back in. Before, a guest was blocked for the whole day. Ending the class clears the list.

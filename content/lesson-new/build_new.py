@@ -8,7 +8,7 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(
 import build_md, build_adult as A
 build_md.tcase = lambda t: t
 body, answers, check_game = build_md.body, build_md.answers, build_md.check_game
-CEFR = {'business-starter': 'A2 (Business English: Starter)', 'business': 'B1 (Business English: Intermediate)', 'business-advanced': 'B2 (Business English: Advanced)', 'basic': 'A1 to A2 (Basic English)', 'spoken': 'A2 to B1 (Spoken English)', 'b1': 'B1 (General English)'}
+CEFR = {'business-starter': 'A2 (Business English: Starter)', 'business': 'B1 (Business English: Intermediate)', 'business-advanced': 'B2 (Business English: Advanced)', 'basic': 'A1 to A2 (Basic English)', 'spoken': 'A2 to B1 (Spoken English)', 'b1': 'B1 (General English)', 'b2': 'B2 (General English)', 'c1': 'C1 (Advanced English)', 'ielts': 'B2 to C1 (IELTS Preparation)'}
 NEED = {'b': ['Lead In', 'Vocabulary', 'Useful Phrases', 'Model', 'Listening', 'Reading', 'Grammar in Context', 'Practice', 'Case Study', 'Writing', 'Professional Tip', 'Homework'],
         'a': ['Warm Up', 'New Words', 'Pronunciation', 'Dialogue', 'Listening', 'Reading', 'Practice', 'Speaking Task', 'Writing', 'Real Life Tip', 'Homework']}
 SMALL = 'a an the and but or to of in on at for with from by'.split()
@@ -67,11 +67,12 @@ def build(raw, level, out):
         if n == 'Homework':
             H_.append('<h3>Self Check</h3>\n<p>Read each sentence. Can you do it? Ask your teacher to help with anything you are not sure about.</p>\n' + clist); h += '\n<p>Then play all the games for this lesson. Your best marks go to your report.</p>'
         options_ok(h, (T, n)); H_.append('<h3>%s</h3>\n%s' % (n, h)); al += answers(n, h)
+    for w, a, b in re.findall(r'\((\d+) to (\d+) words\)[^\[]*\[\[write: (.+?)\]\]', raw): assert int(w) <= len(b.split()) <= int(a), (T, 'model has', len(b.split()), 'words, the task says', w, a)
     c = '\n\n'.join(H_); heads = re.findall(r'<h3>(.*?)</h3>', c); assert len(set(heads)) == len(heads), (T, heads)
     for x in NEED['b' if level.startswith('business') else 'a']: assert any(y.startswith(x) for y in heads), (T, 'missing', x)
     for x in re.findall(r'<h[34]>(.*?)</h[34]>', c): assert not re.search(r'answer|\bkey\b', x, re.I), (T, 'hidden heading', x)
     c += '\n\n<h3>Answers</h3>\n<ul>' + al + '</ul>'
-    w = {x.strip().lower() for x in re.findall(r'\[\[write: (.+?)\]\]', c)}; rd = re.search(r'<h3>Reading.*?(?=<h3>)', c, re.S).group(0); assert 90 <= len(A.txt(re.sub(r'<ol>.*', '', rd, flags=re.S)).split()) <= 230, (T, 'reading length')
+    w = {x.strip().lower() for x in re.findall(r'\[\[write: (.+?)\]\]', c)}; rd = re.search(r'<h3>Reading.*?(?=<h3>)', c, re.S).group(0); assert 90 <= len(A.txt(re.sub(r'<ol>.*', '', rd, flags=re.S)).split()) <= (420 if level in ('b2', 'c1', 'ielts', 'business-advanced') else 230), (T, 'reading length')
     G = [{'kind': 'quiz', 'title': T + ' – Quiz', 'activity': quiz([x.strip() for x in qz if x.strip()], T)}]
     for t, name, b in games:
         L = [x for x in b if x.strip()]; title_ok(name)
