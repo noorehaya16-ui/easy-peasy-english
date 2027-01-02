@@ -10,7 +10,7 @@ Owner's rules: English only (no Hinglish), no mistakes, no repeated topics, each
 4. Proofread the file line by line (see below), correct it, then build: `python3 -I content/lesson-new/build_new.py <file> <level> content/lesson-new/<level>/built-NN`. It must say `errors: 0`.
 5. Proofread a second time, now only the questions: for each one, is exactly one option right? Is the reply really in the text? Do sums, times, days and counted things match in the whole lesson?
 6. `python3 -I tools/push-new-lessons.py content/lesson-new/<level>/built-NN <file> --dry`, then without `--dry`. It must say `problems: 0`.
-7. Commit and push to main after each file. At the end, write the new number in TASKS.md (goal 10,000) and any problem.
+7. With push access: commit and push to main after each file and write the new total in TASKS.md (goal 10,000). Scheduled runs have no push access and skip this; the live site is the record.
 Fewer good lessons are better than many with mistakes. Stop early when you cannot check properly.
 
 ## Formats (Change After Every 100 Lessons)
